@@ -1,0 +1,14 @@
+id: saa-card-0026
+deck: "SAA-C03/d2/Amazon Route 53"
+bullet: "2.2.k6"
+type: basic
+front: "What does Amazon Route 53 failover routing do?"
+back: "Routes traffic to a resource while it is healthy and to a different resource when the first one is unhealthy."
+hint: null
+services: ["Amazon Route 53"]
+sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

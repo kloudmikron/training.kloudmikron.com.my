@@ -1,0 +1,14 @@
+id: saa-card-0046
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.s2"
+type: basic
+front: "What must you do before you change the instance type (scale vertically) of an EBS-backed EC2 instance?"
+back: "Stop the instance. Its instance type can be changed only while it is stopped."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-type-of-ebs-backed-instance.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

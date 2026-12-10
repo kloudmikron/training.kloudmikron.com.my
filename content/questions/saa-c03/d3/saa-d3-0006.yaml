@@ -1,0 +1,34 @@
+id: saa-d3-0006
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s7"
+services: ["AWS Glue", "Amazon Athena"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company receives daily CSV files in Amazon S3 and queries them with Amazon Athena. Each query scans entire files, so queries are becoming slow and costly. The company wants a serverless job that converts each day's files to a columnar format so that Athena reads only the columns it needs. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Run an AWS Glue ETL job that reads the CSV files and writes them to Amazon S3 in Apache Parquet format" }
+  - { id: b, text: "Run a daily Amazon EMR cluster with a Spark job that writes the CSV files to Amazon S3 in Parquet format" }
+  - { id: c, text: "Compress the CSV files with gzip by using an AWS Lambda function before Athena runs any queries" }
+  - { id: d, text: "Schedule an AWS Data Pipeline activity on Amazon EC2 that rewrites the CSV files as JSON documents" }
+correct: [a]
+explanation: "AWS Glue is a serverless data integration service, so there is no infrastructure to manage, and it can read data sources and write Apache Parquet. Parquet is a columnar storage format that Athena handles well. Athena can use Parquet statistics to read or skip blocks, which improves query performance."
+whyWrong:
+  b: "Amazon EMR is a managed cluster platform, so the company would create and work with clusters. The stem asks for a serverless job with the LEAST operational overhead, which fits Glue."
+  c: "Compressing CSV files with gzip does not convert them to a columnar format, which is what the stem wants so that Athena reads only the columns it needs."
+  d: "The option writes JSON documents, not a columnar format. AWS Data Pipeline is also in maintenance mode and no longer available to new customers."
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-parquet-home.html"
+  - "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html"
+  - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+  - "https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html"
+tags: ["etl", "columnar"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

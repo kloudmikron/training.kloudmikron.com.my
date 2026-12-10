@@ -1,0 +1,32 @@
+id: saa-d1-0101
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k1"
+services: ["AWS Control Tower", "AWS Organizations"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A startup expects to grow from 3 to 30 AWS accounts over the next year. The security lead wants a ready-made multi-account environment with centrally collected security logs, preventive and detective rules that apply to every account, and a self-service way for teams to request new accounts that start compliant. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Set up a landing zone with AWS Control Tower and provision new accounts through Account Factory" }
+  - { id: b, text: "Create an organization in AWS Organizations and write custom SCPs and AWS Config rules for each account" }
+  - { id: c, text: "Publish an account baseline as an AWS Service Catalog product and ask teams to launch it in new accounts" }
+  - { id: d, text: "Enable AWS IAM Identity Center and create permission sets that restrict what each team can configure" }
+correct: [a]
+explanation: "AWS Control Tower offers a way to set up and govern a multi-account AWS environment that follows prescriptive best practices. It applies controls (guardrails) that help ensure security logs and cross-account access permissions are created and not altered, and controls can be preventive, detective or proactive. Account Factory provides configurable account templates so new accounts are provisioned in a compliant state. Building the same result by hand would take far more effort to create and maintain."
+whyWrong:
+  b: "AWS Organizations with hand-written SCPs and Config rules can reach a similar result, but the team must design, deploy and maintain every piece itself, which adds operational overhead."
+  c: "A Service Catalog product is an approved IT service that teams choose to launch. It is not a managed multi-account landing zone with controls that apply to every account."
+  d: "IAM Identity Center connects workforce users to AWS accounts and applications through permission sets. It does not set up a landing zone with detective controls for new accounts."
+sources:
+  - "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+  - "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+tags: ["legacy-focus", "focus-7", "control-tower", "multi-account"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

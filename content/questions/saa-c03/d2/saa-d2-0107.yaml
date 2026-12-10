@@ -1,0 +1,33 @@
+id: saa-d2-0107
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k2"
+services: ["Amazon Translate"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An online retailer uses Amazon Translate to translate product pages into six languages. Reviewers report that brand names and some product line names are translated inconsistently or translated when they should stay unchanged. The retailer wants to fix this without training its own model. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an Amazon Translate custom terminology and apply it to translation requests" }
+  - { id: b, text: "Create an Amazon Comprehend custom entity recognizer for the brand names" }
+  - { id: c, text: "Create an Amazon Polly pronunciation lexicon that lists the brand names" }
+  - { id: d, text: "Create an Amazon Transcribe custom vocabulary that includes the brand names" }
+correct: [a]
+explanation: "Custom terminology in Amazon Translate defines how specific terms, such as brand and product names, are translated. When the terminology file is included with a translation request, Amazon Translate uses the defined target term each time, so brand names stay consistent or unchanged across languages without a custom-trained model."
+whyWrong:
+  b: "Comprehend uses natural language processing to extract insights such as entities from documents. It does not change how Amazon Translate translates terms."
+  c: "Polly lexicons control how words are pronounced in synthesized speech. They have no effect on text translation."
+  d: "A Transcribe custom vocabulary improves speech-to-text recognition of terms. It does not control translation output."
+sources:
+  - "https://docs.aws.amazon.com/translate/latest/dg/how-custom-terminology.html"
+  - "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html"
+tags: ["legacy-focus", "focus-36", "translate"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

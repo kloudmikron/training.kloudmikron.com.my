@@ -1,0 +1,33 @@
+id: saa-d2-0108
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k2"
+services: ["Amazon Transcribe", "Amazon S3"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A call center stores recorded customer calls as audio files in Amazon S3. Quality managers want text transcripts of every call that show which parts were spoken by the agent and which by the customer, so they can review calls without listening to them. Which AWS service should a solutions architect use?"
+options:
+  - { id: a, text: "Amazon Transcribe with speaker partitioning for each recorded call" }
+  - { id: b, text: "Amazon Polly with speech marks generated for each recorded call" }
+  - { id: c, text: "Amazon Lex with a bot that processes each recorded call file" }
+  - { id: d, text: "Amazon Comprehend with sentiment analysis of each recorded call" }
+correct: [a]
+explanation: "Amazon Transcribe is an automatic speech recognition service that converts audio to text. It can partition the speech of individual speakers in a recording, so the transcript shows which speaker said each part. Jobs can read audio files directly from Amazon S3."
+whyWrong:
+  b: "Amazon Polly converts text into speech. It does not transcribe recorded calls."
+  c: "Amazon Lex builds conversational interfaces using voice and text. It is not the service for producing transcripts of stored call recordings."
+  d: "Amazon Comprehend uses natural language processing on text. It would need a transcript from another service before it could analyze sentiment."
+sources:
+  - "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+tags: ["legacy-focus", "focus-38", "transcribe"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

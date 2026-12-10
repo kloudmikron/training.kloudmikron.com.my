@@ -1,0 +1,33 @@
+id: saa-d3-0009
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.s1"
+services: ["AWS Transit Gateway", "Amazon VPC", "AWS Site-to-Site VPN"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company has 30 VPCs in one Region and two on-premises data centers. It maintains a full mesh of VPC peering connections and a separate Site-to-Site VPN connection from each data center to many of the VPCs, and the route tables are hard to manage. New VPCs are added every quarter. All VPCs and both data centers must reach each other. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an AWS Transit Gateway, attach every VPC and both VPN connections, and route through transit gateway route tables" }
+  - { id: b, text: "Keep the VPC peering mesh and send traffic between VPCs through a central shared services VPC as a transit hub" }
+  - { id: c, text: "Create one VPN connection from each data center to every VPC, and add static routes to the route tables in each VPC" }
+  - { id: d, text: "Create AWS PrivateLink endpoint services in every VPC so that all VPCs and both data centers can reach each other" }
+correct: [a]
+explanation: "AWS Transit Gateway is a network transit hub that interconnects VPCs and on-premises networks. VPCs and VPN connections are attached to it, so a new VPC needs one new attachment, instead of new peering connections and VPN connections."
+whyWrong:
+  b: "VPC peering does not support transitive peering relationships. A shared services VPC cannot pass traffic between peered VPCs or on to the data centers."
+  c: "This keeps the many separate VPN connections that the company already finds hard to manage, and each new VPC would need new connections and routes."
+  d: "PrivateLink privately connects a VPC to specific services and resources, so that you control the specific endpoints that are reachable. It is not a way to route between all networks."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+tags: ["network-topology", "hybrid-network"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

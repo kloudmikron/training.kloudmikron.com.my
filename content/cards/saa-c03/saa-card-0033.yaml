@@ -1,0 +1,14 @@
+id: saa-card-0033
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.k7"
+type: cloze
+front: "In provisioned mode, each Kinesis Data Streams shard supports writes of up to {{c1::1 MB per second or 1,000 records per second}}."
+back: "Reads: up to 2 MB per second or 2,000 records per second per shard."
+hint: null
+services: ["Amazon Kinesis"]
+sources: ["https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

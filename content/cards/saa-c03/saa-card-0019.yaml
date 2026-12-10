@@ -1,0 +1,14 @@
+id: saa-card-0019
+deck: "SAA-C03/d2/Amazon Textract"
+bullet: "2.2.k2"
+type: basic
+front: "What can Amazon Textract extract from images and scans of documents?"
+back: "Printed text, handwriting, forms, tables and layout information."
+hint: null
+services: ["Amazon Textract"]
+sources: ["https://docs.aws.amazon.com/textract/latest/dg/what-is.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

@@ -1,0 +1,34 @@
+id: saa-d4-0008
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.s5"
+services: ["AWS DMS", "Amazon Aurora"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company wants to move an on-premises Oracle database to Amazon Aurora PostgreSQL to cut licensing costs. The database has many tables and stored procedures, and the application can accept only a few minutes of downtime during cutover. Which combination of steps should a solutions architect take? (Select TWO.)"
+options:
+  - { id: a, text: "Use DMS Schema Conversion to convert the Oracle schema and code objects to PostgreSQL" }
+  - { id: b, text: "Use an AWS DMS task with full load and change data capture to keep data in sync until cutover" }
+  - { id: c, text: "Restore Oracle native backup files directly into the Aurora PostgreSQL DB cluster" }
+  - { id: d, text: "Ship a full export on an AWS Snowball Edge device and import the export into Aurora" }
+  - { id: e, text: "Use AWS Data Pipeline to copy all tables to Aurora PostgreSQL once each night until cutover" }
+correct: [a, b]
+explanation: "DMS Schema Conversion converts your source database schemas to a format compatible with the target database, and it converts the schema, not the data. An AWS DMS task with full load plus CDC migrates the existing data and then updates the target based on changes to the source, which keeps the downtime short."
+whyWrong:
+  c: "DMS Schema Conversion is described as converting the schema, not the data, and the documentation describes DMS for the data. The option of restoring Oracle backup files into Aurora PostgreSQL does not do either of the migration steps."
+  d: "A Snowball Edge export is a one-time copy of the data at one point in time. The stem requires only a few minutes of downtime, so the changes made after the export must be carried over too, which is what CDC does."
+  e: "AWS Data Pipeline is in maintenance mode and no longer available to new customers. A nightly copy also does not replicate ongoing changes the way full load plus CDC does."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
+  - "https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html"
+  - "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+tags: ["database-migration", "heterogeneous"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

@@ -1,0 +1,33 @@
+id: saa-d3-0012
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.s1"
+services: ["Amazon SQS", "Amazon EC2 Auto Scaling"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "An image upload service saves each upload to Amazon S3 and then calls a thumbnail tier synchronously. During peak hours the thumbnail tier cannot keep up, and uploads fail. The company wants uploads to succeed even when thumbnail processing is slow, and it wants the processing tier to scale on its own. Which combination of actions meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Send a message for each upload to an Amazon SQS queue that the thumbnail workers poll" }
+  - { id: b, text: "Scale the thumbnail workers' Auto Scaling group on the queue backlog for each instance" }
+  - { id: c, text: "Move the thumbnail tier to larger instances so that it can handle peak load synchronously" }
+  - { id: d, text: "Publish each upload to an SNS topic that pushes it to the thumbnail tier's HTTPS endpoint" }
+  - { id: e, text: "Move the thumbnail tier into the same Availability Zone as the upload tier to cut latency" }
+correct: [a, b]
+explanation: "Amazon SQS offers a hosted queue that lets you integrate and decouple distributed software systems, so the upload tier only sends a message and the workers read it when they are ready. You can scale an Auto Scaling group in response to changes in the load on an SQS queue, using the queue backlog per instance."
+whyWrong:
+  c: "Handling peak load synchronously with larger instances keeps the two tiers coupled. The stem requires uploads to succeed even when thumbnail processing is slow, which needs a queue between them."
+  d: "SNS delivers a published message to subscribed endpoints, such as HTTP(S) endpoints, and does not hold work in a queue for workers to poll. The stem needs the work to wait while processing is slow."
+  e: "Moving the thumbnail tier into the same Availability Zone does not decouple it from the upload tier, so a slow thumbnail tier would still cause upload failures."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+  - "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+tags: ["decoupling", "scaling"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

@@ -1,0 +1,34 @@
+id: saa-d1-0104
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.s1"
+services: ["AWS Network Firewall", "Amazon VPC"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's workloads in a VPC must reach only a short list of approved external software repositories over HTTPS. The security team also wants outbound and inbound traffic inspected against intrusion prevention signatures so that known exploit patterns are blocked. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Deploy AWS Network Firewall with a stateful domain list rule group and IPS rules in the traffic path" }
+  - { id: b, text: "Add network ACL rules that allow outbound HTTPS only to the repository domain names" }
+  - { id: c, text: "Attach an AWS WAF web ACL with a managed rule group to the VPC's internet gateway" }
+  - { id: d, text: "Configure security group egress rules that allow port 443 only to the approved domain names" }
+correct: [a]
+explanation: "AWS Network Firewall is a managed firewall and intrusion detection and prevention service for VPCs. Its stateful domain list rule groups can allow or deny HTTPS traffic based on the TLS Server Name Indication, so egress can be limited to approved domains. Its stateful engine uses the open source Suricata IPS, so signature-based rules can block known exploit traffic."
+whyWrong:
+  b: "Network ACL rules are defined by protocol, port range and a CIDR range for the source or destination. They cannot match domain names and provide no intrusion prevention signatures."
+  c: "AWS WAF protects specific resource types such as Amazon CloudFront distributions, Application Load Balancers and Amazon API Gateway REST APIs. An internet gateway is not one of them, and WAF does not filter general VPC egress."
+  d: "Security group rules specify a source or destination such as an IP address range, prefix list or another security group, not a domain name. They do not inspect traffic for exploit patterns."
+sources:
+  - "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+  - "https://docs.aws.amazon.com/network-firewall/latest/developerguide/stateful-rule-groups-domain-names.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+tags: ["legacy-focus", "focus-19", "network-firewall", "ips"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

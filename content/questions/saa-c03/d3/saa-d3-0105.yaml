@@ -1,0 +1,31 @@
+id: saa-d3-0105
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s2"
+services: ["Amazon Managed Streaming for Apache Kafka (Amazon MSK)", "AWS PrivateLink"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company is moving event producers and consumers that use the Apache Kafka client libraries to AWS. Traffic is very spiky: near zero at night and many times higher during sales. The team does not want to choose broker sizes, add storage or rebalance partitions, and it wants to keep its Kafka client code. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an Amazon MSK Serverless cluster and connect the existing Kafka clients to it" }
+  - { id: b, text: "Create a provisioned Amazon MSK cluster with broker storage auto scaling turned on" }
+  - { id: c, text: "Rewrite the producers and consumers to use Amazon Kinesis Data Streams on-demand mode" }
+  - { id: d, text: "Run Apache Kafka brokers on Amazon EC2 instances in an Auto Scaling group across AZs" }
+correct: [a]
+explanation: "Amazon MSK Serverless runs Apache Kafka without the need to manage and scale cluster capacity. It automatically provisions and scales capacity and manages topic partitions, which suits on-demand streaming capacity that rises and falls. It is fully compatible with Apache Kafka, so existing client applications keep working, using IAM for authentication."
+whyWrong:
+  b: "A provisioned MSK cluster still needs the team to choose and manage cluster capacity. MSK Serverless is the cluster type that manages and scales capacity and partitions automatically."
+  c: "Kinesis Data Streams is a different service from Apache Kafka, so producers and consumers that use Kafka client libraries would have to be rewritten."
+  d: "Self-managed Kafka on EC2 leaves broker sizing, patching and partition rebalancing with the team, which is the work it wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/msk/latest/developerguide/serverless.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+tags: ["legacy-focus", "focus-14", "msk", "kafka", "serverless"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

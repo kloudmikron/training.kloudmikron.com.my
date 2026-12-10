@@ -1,0 +1,33 @@
+id: saa-d3-0101
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k7"
+services: ["Amazon Kinesis Video Streams", "Amazon Rekognition"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A city transport authority plans to stream live video from 4,000 cameras at stations to AWS. Operators need to watch live and recent footage, keep video for 30 days, and run computer vision analysis on the streams to detect crowding. The authority wants a managed service that handles ingestion and durable storage. Which service should a solutions architect choose?"
+options:
+  - { id: a, text: "Amazon Kinesis Video Streams to ingest, store and play back the video" }
+  - { id: b, text: "Amazon Kinesis Data Streams to ingest each camera frame as a record" }
+  - { id: c, text: "Amazon SQS standard queues to buffer the video from each camera" }
+  - { id: d, text: "Amazon S3 with each camera uploading video files on a schedule" }
+correct: [a]
+explanation: "Amazon Kinesis Video Streams ingests live video from millions of devices such as security cameras and durably stores, encrypts and time-indexes it. Applications can play back live and archived video and process streams for real-time or batch analytics, for example with Amazon Rekognition Video. Retention is configurable on each stream."
+whyWrong:
+  b: "Kinesis Data Streams is built for data records, not media. The authority would have to build its own chunking, storage, indexing and playback for video."
+  c: "SQS queues pass small messages between components. They are not designed to carry or store continuous video streams for playback."
+  d: "Scheduled file uploads to S3 add delay, so operators could not watch live footage, and playback and indexing would need custom work."
+sources:
+  - "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+  - "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+tags: ["legacy-focus", "focus-4", "kinesis-video-streams", "streaming"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

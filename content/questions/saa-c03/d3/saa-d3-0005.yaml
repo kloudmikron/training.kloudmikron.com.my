@@ -1,0 +1,32 @@
+id: saa-d3-0005
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k7"
+services: ["Amazon MSK", "Amazon Kinesis"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs Apache Kafka on premises for clickstream events. It plans to move to AWS and wants to keep its existing Kafka producers, consumers, and open-source Kafka tools without code changes. The company does not want to manage Kafka broker servers itself. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an Amazon MSK cluster and point the existing Kafka clients at its bootstrap brokers" }
+  - { id: b, text: "Create a Kinesis data stream and rewrite the clients to use the Kinesis Data Streams API" }
+  - { id: c, text: "Install Apache Kafka on EC2 instances in an Auto Scaling group across three Availability Zones" }
+  - { id: d, text: "Create Amazon SQS FIFO queues and change the producers to send each event as an SQS message" }
+correct: [a]
+explanation: "Amazon MSK runs open-source versions of Apache Kafka, so existing applications, tooling and plugins from partners and the Kafka community are supported. MSK handles control-plane operations such as creating and deleting clusters, so the company does not manage the Kafka brokers itself."
+whyWrong:
+  b: "Kinesis Data Streams is a different service with its own API for collecting and processing data records in real time. The stem requires keeping the Kafka clients unchanged."
+  c: "Installing Kafka on EC2 keeps the clients unchanged, but the company would then run the brokers itself. The stem asks for no broker server management and the LEAST overhead, which MSK provides."
+  d: "Amazon SQS is a hosted queue service with its own web services API. The stem requires keeping the Kafka producers and consumers without code changes."
+sources:
+  - "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+tags: ["streaming", "migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

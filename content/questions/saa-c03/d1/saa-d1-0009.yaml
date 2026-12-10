@@ -1,0 +1,31 @@
+id: saa-d1-0009
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k4"
+services: ["IAM", "AWS IAM Identity Center"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A startup created its AWS account with a shared email address, and administrators have used the root user for daily work ever since. A security review flags this practice. The company wants to follow AWS best practices for the root user and keep the ability to recover the account. What should the company do?"
+options:
+  - { id: a, text: "Enable MFA for the root user, delete any root access keys, and use IAM Identity Center or IAM roles for daily work" }
+  - { id: b, text: "Delete the root user and make an IAM user with the AdministratorAccess policy the new owner of the account" }
+  - { id: c, text: "Create access keys for the root user and store them in AWS Secrets Manager for use by administration scripts" }
+  - { id: d, text: "Enable MFA for the root user and keep using it for daily administration with a long and complex password" }
+correct: [a]
+explanation: "AWS recommends a strong password, MFA and no access keys for the root user. It says to create an administrative user for everyday tasks instead of using the root user, and for multiple accounts to use IAM Identity Center workforce users with temporary credentials rather than long-term IAM users. The root user is kept for tasks that require root user credentials, and its account recovery mechanisms must be secured."
+whyWrong:
+  b: "The guidance is to secure the root user and use it only for tasks that require root user credentials, not to replace it. An IAM user with AdministratorAccess does not replace those tasks or the account recovery that the root user supports."
+  c: "AWS says not to create access keys for the root user. Access keys are long-term credentials, and AWS recommends temporary credentials instead."
+  d: "AWS says to create an administrative user for everyday tasks instead of accessing the root user. MFA protects the root user but does not make daily use acceptable."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+tags: ["root-user", "least-privilege"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

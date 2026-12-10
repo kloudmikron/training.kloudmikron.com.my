@@ -1,0 +1,32 @@
+id: saa-d4-0005
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k9"
+services: ["Amazon EC2 Auto Scaling", "Amazon EC2"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company runs an analytics API on Amazon EC2 instances in an Auto Scaling group. Each new instance spends 8 minutes loading a large reference dataset into memory before it can serve traffic, so scaling out during morning spikes is slow. The company wants faster scale-out without paying for extra instances to run all day. The instance type supports hibernation. Which solution meets these requirements MOST cost-effectively?"
+options:
+  - { id: a, text: "Add a warm pool to the Auto Scaling group and keep the warm pool instances in the Hibernated state" }
+  - { id: b, text: "Add a warm pool to the Auto Scaling group and keep the warm pool instances in the Running state" }
+  - { id: c, text: "Raise the minimum capacity of the Auto Scaling group so that it covers the morning peak all day" }
+  - { id: d, text: "Replace the On-Demand Instances with Spot Instances so that more instances launch for the same cost" }
+correct: [a]
+explanation: "A warm pool can keep instances in the Stopped, Running or Hibernated state. A hibernated instance saves the contents of its RAM to the Amazon EBS root volume, and when it starts again the RAM contents are reloaded. While instances are hibernated, you pay only for the EBS volumes and attached Elastic IP addresses, not for the instances themselves."
+whyWrong:
+  b: "Keeping warm pool instances in the Running state is possible, but the page says it is highly discouraged to avoid unnecessary charges. The company wants to avoid paying for instances that run all day."
+  c: "Raising the minimum capacity keeps peak capacity running all day, which the stem rules out because it does not want to pay for extra instances running all day."
+  d: "Spot Instances use spare EC2 capacity at a lower price. The stem's problem is the 8 minutes each new instance needs to load data, which a lower price does not shorten."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+tags: ["scaling", "hibernation"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

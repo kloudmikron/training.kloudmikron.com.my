@@ -1,0 +1,33 @@
+id: saa-d2-0001
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k8"
+services: ["Amazon ECR", "Amazon ECS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company is moving a monolithic Java application into containers that will run on Amazon ECS. Developers have built Docker images on their laptops. The company needs a managed, private image registry in AWS that controls access with IAM and works directly with Amazon ECS. Where should the company store the images?"
+options:
+  - { id: a, text: "In Amazon ECR private repositories with IAM-based repository permissions" }
+  - { id: b, text: "In an Amazon S3 bucket that holds the exported images as archive objects" }
+  - { id: c, text: "On an Amazon EFS file system that every container instance mounts" }
+  - { id: d, text: "In a self-managed registry container that runs on an Amazon EC2 instance" }
+correct: [a]
+explanation: "Amazon ECR is an AWS managed container image registry service. It supports private repositories with resource-based permissions using IAM, so specified users or EC2 instances can access the repositories and images. Developers can push their Docker images with their preferred CLI. Amazon ECS is integrated with Amazon ECR."
+whyWrong:
+  b: "Amazon S3 is an object storage service, not a container image registry. It is not the managed registry with IAM repository permissions that the stem asks for."
+  c: "Amazon EFS is a file system service. It is not an image registry and does not give per-repository access control through IAM repository permissions."
+  d: "A registry that the company runs itself in a container on EC2 is not the AWS managed registry service. Amazon ECR is described as an AWS managed container image registry, which is what the stem asks for."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+tags: ["containers", "migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

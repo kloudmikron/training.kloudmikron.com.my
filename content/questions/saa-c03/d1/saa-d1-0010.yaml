@@ -1,0 +1,32 @@
+id: saa-d1-0010
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s3"
+services: ["IAM", "AWS STS"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company has a production account and a separate auditing account. Auditors sign in to the auditing account and need read-only access to resources in the production account. The company does not want to create IAM users or long-term credentials in the production account. Which combination of steps meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "In the production account, create a read-only IAM role whose trust policy allows the auditing account" }
+  - { id: b, text: "In the auditing account, allow the auditors to call sts:AssumeRole for the production account role" }
+  - { id: c, text: "In the production account, create IAM users for the auditors and attach the ReadOnlyAccess policy" }
+  - { id: d, text: "In the auditing account, create access keys for the auditors and add them to the production account" }
+  - { id: e, text: "In the production account, add a resource-based policy that names the auditors to every resource" }
+correct: [a, b]
+explanation: "Cross-account access uses an IAM role in the trusting account (production). The role's trust policy names the trusted account (auditing), and its permissions policy grants read-only access. In the trusted account, an identity policy allows the auditors to call sts:AssumeRole on that role. AWS STS then returns temporary credentials, so no long-term credentials exist in production."
+whyWrong:
+  c: "IAM users in the production account would have long-term credentials such as passwords or access keys. AWS recommends temporary credentials from roles instead, and the company wants to avoid long-term credentials."
+  d: "Access keys are long-term credentials, which the company does not want. AWS recommends temporary security credentials, such as those from IAM roles, instead of long-term access keys."
+  e: "A role that the auditors assume gives them temporary credentials, which is the pattern in the cross-account tutorial. A resource-based policy on every resource would be far more work and would not use that pattern."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+tags: ["cross-account", "rbac"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

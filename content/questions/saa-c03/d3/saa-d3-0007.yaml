@@ -1,0 +1,33 @@
+id: saa-d3-0007
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.s4"
+services: ["AWS Lambda"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An AWS Lambda function that resizes images is configured with 128 MB of memory. Monitoring shows that the function uses only 90 MB of memory, but each invocation is CPU-bound and takes about 9 seconds. The company wants to cut the duration of each invocation without changing the code. What should a solutions architect do?"
+options:
+  - { id: a, text: "Increase the function's memory setting, because Lambda allocates CPU power in proportion to memory" }
+  - { id: b, text: "Increase the function's timeout setting so that each invocation has more time to complete" }
+  - { id: c, text: "Configure provisioned concurrency so that execution environments are already initialized" }
+  - { id: d, text: "Increase the function's ephemeral storage so that more image data fits in the /tmp directory" }
+correct: [a]
+explanation: "Lambda allocates CPU power in proportion to the memory that is configured for a function. A CPU-bound function can run faster with a higher memory setting even if it does not need the extra memory. Shorter runs can offset the higher price per millisecond."
+whyWrong:
+  b: "The timeout setting only sets how long a function can run. The stem wants a shorter duration, and a CPU-bound function needs more CPU, which comes from the memory setting."
+  c: "Provisioned concurrency allocates pre-initialized execution environments to reduce cold start latency. The stem's problem is a CPU-bound 9 second run, not start-up time."
+  d: "Ephemeral storage configures the size of the /tmp directory. It does not change CPU, so it does not shorten a CPU-bound run."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"
+tags: ["right-sizing", "serverless"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

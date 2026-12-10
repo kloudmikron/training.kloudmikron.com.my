@@ -1,0 +1,33 @@
+id: saa-d2-0011
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k6"
+services: ["Amazon Aurora", "Amazon RDS"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company runs a global ticketing application on Amazon Aurora MySQL in us-east-1. The company needs a cross-Region failover plan for the database with an RPO of seconds and an RTO of minutes. During normal operation, users in Europe also need low-latency local reads from eu-west-1. Which combination of actions meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Convert the cluster into an Aurora global database with a secondary cluster in eu-west-1" }
+  - { id: b, text: "During a Regional outage, fail over the global database so that eu-west-1 becomes the writer" }
+  - { id: c, text: "Copy automated backups to eu-west-1 and restore the latest copy there during an outage" }
+  - { id: d, text: "Turn on Multi-AZ for the cluster and add Aurora Replicas in a second AZ of us-east-1" }
+  - { id: e, text: "Use AWS DMS to replicate the cluster into DynamoDB global tables in eu-west-1" }
+correct: [a, b]
+explanation: "An Aurora global database replicates to secondary Regions over dedicated infrastructure, with latency typically under a second. A secondary cluster can serve reads in its own Region. If the primary Region fails, the chosen secondary cluster typically assumes the primary role within a few minutes, which fits the RPO and RTO."
+whyWrong:
+  c: "Restoring a backup in another Region does not give the continuous replication needed for an RPO of seconds, and it provides no local read endpoint during normal operation."
+  d: "Multi-AZ and replicas in a second AZ stay inside the same Region. The stem asks for protection against a Regional outage and for reads in eu-west-1."
+  e: "Moving to DynamoDB global tables would change the database engine from Aurora MySQL. The stem asks for a failover plan for the Aurora database, so this does not fit."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+tags: ["failover", "multi-region"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

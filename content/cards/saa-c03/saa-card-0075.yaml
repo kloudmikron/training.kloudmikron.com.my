@@ -1,0 +1,14 @@
+id: saa-card-0075
+deck: "SAA-C03/d3/Amazon CloudFront"
+bullet: "3.2.k2"
+type: scenario
+front: "A CloudFront distribution needs edge code that calls a third-party library and runs for several milliseconds. CloudFront Functions or Lambda@Edge?"
+back: "Lambda@Edge. CloudFront Functions suit lightweight, short-running work such as cache key normalization."
+hint: null
+services: ["Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

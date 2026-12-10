@@ -1,0 +1,14 @@
+id: saa-card-0060
+deck: "SAA-C03/d1/AWS WAF"
+bullet: "1.2.s3"
+type: basic
+front: "What does an AWS WAF rate-based rule do?"
+back: "It counts incoming requests, groups them by the keys you choose, such as IP address, and rate limits a group whose requests arrive too fast within the evaluation window."
+hint: null
+services: ["AWS WAF"]
+sources: ["https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

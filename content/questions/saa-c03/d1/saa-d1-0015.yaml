@@ -1,0 +1,31 @@
+id: saa-d1-0015
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s6"
+services: ["Amazon S3"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A financial company stores trade records in Amazon S3. Regulations require that no user, including the root user, can overwrite or delete a record for 7 years after it is written. Auditors also require that nobody can shorten the retention period during that time. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Enable S3 Object Lock on the bucket with a default retention of 7 years in compliance mode" }
+  - { id: b, text: "Enable S3 Object Lock on the bucket with a default retention of 7 years in governance mode" }
+  - { id: c, text: "Enable S3 Versioning and add a bucket policy that denies s3:DeleteObject to all principals" }
+  - { id: d, text: "Add an S3 Lifecycle rule that moves new records to S3 Glacier Deep Archive after one day" }
+correct: [a]
+explanation: "In S3 Object Lock compliance mode, no user can overwrite or delete a protected object version, including the root user of the account. The retention mode cannot be changed, and the retention period cannot be shortened. A default retention setting on the bucket applies this protection to every new object automatically."
+whyWrong:
+  b: "In governance mode, users can't overwrite or delete an object version or alter its lock settings unless they have special permissions. The stem requires that nobody can, so compliance mode is needed."
+  c: "Versioning and a bucket policy are not a retention lock. Compliance mode is the setting in which no user, including the root user, can overwrite or delete the version or shorten the retention period."
+  d: "S3 Lifecycle rules transition objects to other storage classes or delete expired objects. Changing the storage class does not stop users from deleting or overwriting the records, which Object Lock retention does."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+tags: ["worm", "data-protection"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

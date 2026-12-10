@@ -1,0 +1,14 @@
+id: saa-card-0011
+deck: "SAA-C03/d1/AWS PrivateLink"
+bullet: "1.2.k2"
+type: basic
+front: "What does AWS create in your subnet when you add an interface VPC endpoint?"
+back: "An endpoint network interface with a private IP address from the subnet. It is the entry point for traffic to the service."
+hint: null
+services: ["AWS PrivateLink","Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html","https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

@@ -1,0 +1,14 @@
+id: saa-card-0041
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k1"
+type: basic
+front: "What is an Amazon S3 access point?"
+back: "A named network endpoint attached to a data source such as a bucket. Each access point enforces its own access point policy."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

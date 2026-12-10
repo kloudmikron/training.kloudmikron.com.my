@@ -1,0 +1,33 @@
+id: saa-d3-0003
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k1"
+services: ["Amazon Athena", "Amazon Redshift", "Amazon OpenSearch Service"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company stores application logs as files in an Amazon S3 bucket. A few times each month, analysts need to run ad hoc SQL queries against the logs. The company does not want to load the data into a database or manage any infrastructure, and it wants to pay only for the queries that it runs. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use Amazon Athena to query the log files in place in Amazon S3 with standard SQL" }
+  - { id: b, text: "Load the log files into an Amazon Redshift provisioned cluster and query them there" }
+  - { id: c, text: "Index the log files in an Amazon OpenSearch Service domain and query the index" }
+  - { id: d, text: "Import the log files into an Amazon RDS for PostgreSQL instance and query the tables" }
+correct: [a]
+explanation: "Amazon Athena is an interactive query service that analyzes data directly in Amazon S3 using standard SQL. Athena is serverless, so there is no infrastructure to set up or manage, and you pay only for the queries you run."
+whyWrong:
+  b: "A provisioned Redshift cluster is a data warehouse that the company manages as clusters. The stem wants no infrastructure to manage and payment only for the queries that run, which describes Athena."
+  c: "An OpenSearch Service domain is a search and analytics domain that must be set up and sized. The stem wants no infrastructure and no loading of data, so Athena fits better."
+  d: "An RDS for PostgreSQL instance is a managed database instance that needs the data loaded into it. The stem does not want to load data into a database or pay for running infrastructure."
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+  - "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+tags: ["analytics"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

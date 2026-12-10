@@ -1,0 +1,36 @@
+id: saa-d3-0008
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.k1"
+services: ["AWS Global Accelerator", "Amazon CloudFront"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company runs a multiplayer game backend that uses a custom UDP protocol on Amazon EC2 instances in two AWS Regions. Players around the world see unstable latency over the public internet. Some corporate players must add fixed IP addresses to their firewall allow lists. A solutions architect plans to place AWS Global Accelerator in front of the game servers. Which Global Accelerator capabilities meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "It provides static anycast IP addresses that stay the same when the endpoints behind them change" }
+  - { id: b, text: "It supports UDP and carries the traffic over the AWS global network to the optimal healthy endpoint based on the user's location" }
+  - { id: c, text: "It caches the game server responses at edge locations to reduce the load on the EC2 instances" }
+  - { id: d, text: "It converts the UDP traffic into HTTPS requests so that the traffic can pass corporate firewalls" }
+  - { id: e, text: "It runs the game logic at edge locations by using functions that are deployed close to players" }
+correct: [a, b]
+explanation: "Global Accelerator provides static IP addresses that are anycast from the AWS edge network and serve as single fixed entry points for clients. They remain assigned to the accelerator for as long as it exists, so corporate players can allow-list them. A listener can be configured for TCP, UDP, or both, and for standard accelerators traffic is routed over the AWS global network to the optimal endpoint based on the user's location and the health of the endpoint."
+whyWrong:
+  c: "Global Accelerator improves performance by proxying TCP or UDP packets at the edge to applications in AWS Regions. Caching content at edge locations is described as a CloudFront capability, and the FAQ lists Global Accelerator as a fit for non-HTTP use cases such as gaming over UDP."
+  d: "Global Accelerator listeners are configured for TCP, UDP, or both, and it proxies packets over TCP or UDP. It is not described as converting UDP into HTTPS requests."
+  e: "Code that runs close to viewers is described as CloudFront edge functions, which customize how CloudFront processes HTTP requests and responses. Global Accelerator proxies packets to the application, so the game logic stays on the EC2 instances."
+sources:
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-components.html"
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html"
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  - "https://aws.amazon.com/global-accelerator/faqs/"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions.html"
+tags: ["edge-networking"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

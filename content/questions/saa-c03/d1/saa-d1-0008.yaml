@@ -1,0 +1,33 @@
+id: saa-d1-0008
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s1"
+services: ["AWS Artifact", "AWS Config", "AWS Security Hub"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company's compliance officer is preparing for an external audit. The auditor asks for the AWS SOC 2 report and the AWS PCI DSS attestation of compliance, to confirm controls that AWS operates. The officer wants to download these documents directly from AWS, on demand. Which service should the officer use?"
+options:
+  - { id: a, text: "AWS Artifact, to download AWS security and compliance reports" }
+  - { id: b, text: "AWS Config, to record configuration changes of company resources" }
+  - { id: c, text: "AWS Security Hub, to run security standard checks on the accounts" }
+  - { id: d, text: "AWS CloudTrail, to record the API calls made in the company accounts" }
+correct: [a]
+explanation: "AWS Artifact provides on-demand downloads of AWS security and compliance documents. These include reports on compliance with ISO and PCI standards, SOC reports, and certifications from accreditation bodies. The documents describe controls that AWS operates, which is what the auditor asked for."
+whyWrong:
+  b: "AWS Config records and evaluates the configuration of the company's own resources. AWS compliance documents such as SOC and PCI reports come from AWS Artifact."
+  c: "Security Hub CSPM assesses the company's own environment against security standards. It is not where AWS's own SOC and PCI documents are downloaded, which is AWS Artifact."
+  d: "CloudTrail records actions taken by a user, role or AWS service in the company's account. It is not the source of AWS's own compliance reports."
+sources:
+  - "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+  - "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+tags: ["compliance"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

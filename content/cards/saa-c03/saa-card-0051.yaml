@@ -1,0 +1,14 @@
+id: saa-card-0051
+deck: "SAA-C03/d1/AWS Resource Access Manager (AWS RAM)"
+bullet: "1.1.k1"
+type: basic
+front: "With AWS RAM, who can you share a resource with inside AWS Organizations?"
+back: "All accounts in the organization or only accounts in specified OUs. You can also share with individual accounts and with IAM roles and users."
+hint: null
+services: ["AWS Resource Access Manager (AWS RAM)"]
+sources: ["https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

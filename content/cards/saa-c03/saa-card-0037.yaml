@@ -1,0 +1,14 @@
+id: saa-card-0037
+deck: "SAA-C03/d3/Amazon VPC"
+bullet: "3.4.s1"
+type: basic
+front: "VPC A is peered with VPC B, and VPC B is peered with VPC C. Can A reach C through B?"
+back: "No. VPC peering does not support transitive peering relationships."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

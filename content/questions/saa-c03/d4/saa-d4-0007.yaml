@@ -1,0 +1,33 @@
+id: saa-d4-0007
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.s4"
+services: ["Amazon Redshift", "Amazon Keyspaces", "Amazon DynamoDB"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company stores 5 years of sales transactions. Analysts run complex aggregation queries that read a few columns across billions of rows. The current row-based transactional database is slow and expensive for these queries. Which database type and service should the company choose for this analytics workload?"
+options:
+  - { id: a, text: "Amazon Redshift, a columnar data warehouse for large analytical queries" }
+  - { id: b, text: "Amazon DynamoDB, a key-value database with on-demand read capacity" }
+  - { id: c, text: "Amazon Keyspaces, a wide-column database for Cassandra workloads" }
+  - { id: d, text: "Amazon RDS for MySQL, a larger instance with added read replicas" }
+correct: [a]
+explanation: "Amazon Redshift uses columnar storage, which the documentation calls an important factor in optimizing analytic query performance. Each data block stores values of a single column for multiple rows, which drastically reduces the overall disk I/O and the amount of data loaded from disk."
+whyWrong:
+  b: "Amazon DynamoDB is described as a serverless, fully managed NoSQL database. It is not the columnar data warehouse that the stem needs for aggregation queries across billions of rows."
+  c: "Amazon Keyspaces is an Apache Cassandra-compatible database service. It is not described as a columnar data warehouse for analytic queries."
+  d: "Redshift documentation describes row-wise storage as optimal for OLTP databases. A read replica is a read-only copy of a DB instance and does not change the row-based storage."
+sources:
+  - "https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+  - "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+tags: ["database-selection", "columnar"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

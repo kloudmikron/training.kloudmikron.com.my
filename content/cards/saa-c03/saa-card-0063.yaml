@@ -1,0 +1,14 @@
+id: saa-card-0063
+deck: "SAA-C03/d2/Amazon CloudWatch"
+bullet: "2.2.s3"
+type: cloze
+front: "A CloudWatch alarm is always in one of three states: OK, {{c1::ALARM}} or {{c2::INSUFFICIENT_DATA}}."
+back: "INSUFFICIENT_DATA means the alarm just started, the metric is not available, or there is not enough data to decide the state."
+hint: null
+services: ["Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

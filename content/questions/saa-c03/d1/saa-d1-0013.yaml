@@ -1,0 +1,34 @@
+id: saa-d1-0013
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k6"
+services: ["AWS WAF", "AWS Shield", "Elastic Load Balancing (ELB)"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company's public web application runs behind an Application Load Balancer. Security logs show repeated requests that try to insert SQL commands into query string parameters. The company wants to block these requests before they reach the application, by using rules that AWS maintains. What should the company do?"
+options:
+  - { id: a, text: "Associate an AWS WAF web ACL that uses the AWS managed SQL database rule group with the load balancer" }
+  - { id: b, text: "Subscribe to AWS Shield Advanced and add the load balancer to the list of protected resources" }
+  - { id: c, text: "Add network ACL rules that deny inbound port 443 traffic that contains common SQL keywords" }
+  - { id: d, text: "Turn on Amazon GuardDuty and configure it to block web requests that contain SQL commands" }
+correct: [a]
+explanation: "AWS WAF inspects HTTP requests at the Application Load Balancer and can block them. The AWS managed SQL database rule group contains rules that block request patterns linked to SQL injection, such as malicious query strings. AWS maintains the rules, so the company does not have to write its own."
+whyWrong:
+  b: "Shield protects against DDoS attacks. Blocking SQL injection attempts in query strings takes AWS WAF rules."
+  c: "Network ACLs allow or deny traffic at the subnet level with rules similar to security group rules. The AWS WAF managed SQL database rule group is what inspects query parameters for malicious SQL code."
+  d: "GuardDuty is a threat detection service that monitors and analyzes AWS data sources and logs. It detects threats rather than blocking web requests."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-use-case.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+  - "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-basics.html"
+tags: ["sql-injection", "waf"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

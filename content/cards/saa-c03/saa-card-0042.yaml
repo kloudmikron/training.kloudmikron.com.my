@@ -1,0 +1,14 @@
+id: saa-card-0042
+deck: "SAA-C03/d4/AWS Budgets"
+bullet: "4.1.k2"
+type: basic
+front: "Which AWS Budgets alerts can warn you before a cost overrun happens?"
+back: "Notifications on forecasted spend, sent when you are forecasted to exceed the budgeted amount. Budgets can also alert on actual spend after it accrues."
+hint: null
+services: ["AWS Budgets"]
+sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

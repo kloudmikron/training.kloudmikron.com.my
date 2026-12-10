@@ -1,0 +1,14 @@
+id: saa-card-0006
+deck: "SAA-C03/d1/AWS Site-to-Site VPN"
+bullet: "1.2.s4"
+type: cloze
+front: "Each AWS Site-to-Site VPN connection has {{c1::two}} tunnels, each with its own public IP address."
+back: "Configure both tunnels on the customer gateway device for redundancy."
+hint: null
+services: ["AWS Site-to-Site VPN"]
+sources: ["https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

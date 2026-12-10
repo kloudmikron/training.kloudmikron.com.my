@@ -1,0 +1,14 @@
+id: saa-card-0062
+deck: "SAA-C03/d2/Amazon EventBridge"
+bullet: "2.1.k5"
+type: scenario
+front: "A team wants to resend last week's events from an EventBridge event bus to a fixed target after a bug fix. Which feature helps?"
+back: "Archive and replay. An archive stores events from one event bus; you replay them later. AWS recommends waiting about 10 minutes after archiving before you replay."
+hint: null
+services: ["Amazon EventBridge"]
+sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

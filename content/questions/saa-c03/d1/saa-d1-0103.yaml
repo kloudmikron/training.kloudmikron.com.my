@@ -1,0 +1,33 @@
+id: saa-d1-0103
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k5"
+services: ["Amazon GuardDuty", "AWS Organizations"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company runs 60 accounts in AWS Organizations and adds new accounts every month. The security team wants Amazon GuardDuty findings from all accounts to be visible in a dedicated security tooling account. GuardDuty must be turned on automatically in every current and future member account without manual steps. Which combination of actions will meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Designate the security tooling account as the delegated GuardDuty administrator for the organization" }
+  - { id: b, text: "Enable GuardDuty separately in each member account and forward its findings with Amazon EventBridge" }
+  - { id: c, text: "Set the organization auto-enable preference in GuardDuty to apply to all member accounts" }
+  - { id: d, text: "Enable Amazon Detective in the management account and add every member account to its behavior graph" }
+  - { id: e, text: "Attach an SCP that requires GuardDuty to be enabled before member accounts can launch any resources" }
+correct: [a, c]
+explanation: "With AWS Organizations, any account can be designated as the delegated GuardDuty administrator, which then sees and manages findings for member accounts. The administrator sets organization auto-enable preferences, either for new member accounts only or for all member accounts, so GuardDuty is turned on without manual work. Together these give central visibility and automatic coverage for existing and future accounts."
+whyWrong:
+  b: "Enabling GuardDuty account by account and forwarding findings works, but every new account needs manual setup, which breaks the requirement for automatic coverage."
+  d: "Amazon Detective helps analyze and investigate security findings. It does not turn GuardDuty on in member accounts. GuardDuty organization setup uses a delegated administrator and auto-enable preferences."
+  e: "SCPs do not grant permissions. They set limits on the actions that principals in member accounts can perform, so an SCP cannot turn GuardDuty on in those accounts."
+sources:
+  - "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_organizations.html"
+  - "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+tags: ["legacy-focus", "focus-18", "guardduty", "organizations"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

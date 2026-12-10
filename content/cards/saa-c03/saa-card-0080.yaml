@@ -1,0 +1,14 @@
+id: saa-card-0080
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.k4"
+type: cloze
+front: "EC2 sends a Spot Instance interruption notice {{c1::two minutes}} before it stops or terminates the instance."
+back: "If the interruption behavior is hibernate, there is no two-minute warning; hibernation starts right away."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

@@ -1,0 +1,32 @@
+id: saa-d1-0109
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s1"
+services: ["AWS Artifact", "AWS Organizations"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A healthcare company is moving workloads that process protected health information (PHI) to AWS. It uses AWS Organizations with many member accounts. Compliance staff need a Business Associate Addendum (BAA) with AWS that covers every current account and any account created later, with the least effort. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Accept the BAA as an organization agreement in AWS Artifact from the management account" }
+  - { id: b, text: "Accept the BAA in AWS Artifact separately in each member account when the account is created" }
+  - { id: c, text: "Deploy an AWS Config conformance pack for HIPAA in each account to put the BAA in place" }
+  - { id: d, text: "Enable the HIPAA standard in AWS Security Hub to register the accounts under the BAA" }
+correct: [a]
+explanation: "AWS Artifact lets customers review, accept and manage agreements with AWS, including the BAA. When the management account of an organization accepts the BAA as an organization agreement, it applies to all AWS accounts in the organization, and existing and later member accounts are covered automatically."
+whyWrong:
+  b: "Accepting the agreement account by account works, but it adds manual steps for each new account and risks missing one, so it is not the least effort."
+  c: "Conformance packs check resource configurations against rules. They do not create or accept any legal agreement with AWS."
+  d: "Security Hub standards report on security controls. Enabling one does not put a BAA in place for any account."
+sources:
+  - "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
+  - "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+tags: ["legacy-focus", "focus-45", "artifact", "compliance"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

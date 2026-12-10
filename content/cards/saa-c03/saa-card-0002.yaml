@@ -1,0 +1,14 @@
+id: saa-card-0002
+deck: "SAA-C03/d1/AWS Organizations"
+bullet: "1.1.s4"
+type: basic
+front: "Do service control policies (SCPs) restrict users and roles in the organization's management account?"
+back: "No. SCPs don't affect users or roles in the management account; they apply to member accounts."
+hint: null
+services: ["AWS Organizations"]
+sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

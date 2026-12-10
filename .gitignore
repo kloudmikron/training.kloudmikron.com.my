@@ -1,0 +1,14 @@
+node_modules/
+.local/
+dist/
+.env
+.env.*
+.dev.vars
+# The legacy app is private and never enters this repo.
+aws-cert-trainer/
+../aws-cert-trainer/
+.dev.vars.*
+.wrangler/
+*.log
+playwright-report/
+test-results/

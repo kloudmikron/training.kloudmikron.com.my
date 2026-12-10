@@ -1,0 +1,14 @@
+id: saa-card-0076
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s2"
+type: cloze
+front: "With enhanced fan-out, each registered consumer gets its own dedicated read throughput of up to {{c1::2 MB}} per second per shard."
+back: "Consumers no longer share the shard's read throughput with each other."
+hint: null
+services: ["Amazon Kinesis"]
+sources: ["https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

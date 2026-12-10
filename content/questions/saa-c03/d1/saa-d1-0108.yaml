@@ -1,0 +1,33 @@
+id: saa-d1-0108
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.k3"
+services: ["Amazon Comprehend", "Amazon S3"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company stores support chat transcripts as text files in Amazon S3. Before the transcripts are shared with an analytics team, names, phone numbers and other personal data must be replaced in the text. The company wants a managed service and does not want to build its own detection model. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Run an Amazon Comprehend asynchronous PII redaction job on the transcripts" }
+  - { id: b, text: "Enable Amazon Macie on the bucket to find and mask the personal data" }
+  - { id: c, text: "Process the transcripts with Amazon Textract to extract and remove personal data" }
+  - { id: d, text: "Translate the transcripts with Amazon Translate using a profanity masking setting" }
+correct: [a]
+explanation: "Amazon Comprehend can detect personally identifiable information such as names, addresses and phone numbers in text. It can either locate PII entities or redact them. Redaction is done with an asynchronous batch job that reads documents from Amazon S3 and writes redacted copies, so no custom model is needed."
+whyWrong:
+  b: "Amazon Macie discovers sensitive data in Amazon S3 and reports it through findings. Redacting the text is the PII redaction feature of Amazon Comprehend."
+  c: "Amazon Textract extracts text and data from scanned documents and images. It does not identify and replace personal data in plain text files."
+  d: "Amazon Translate converts text between languages. Profanity masking hides profane words, not names or phone numbers."
+sources:
+  - "https://docs.aws.amazon.com/comprehend/latest/dg/pii.html"
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  - "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-profanity.html"
+tags: ["legacy-focus", "focus-34", "comprehend", "pii"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

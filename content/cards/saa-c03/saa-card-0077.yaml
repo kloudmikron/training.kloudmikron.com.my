@@ -1,0 +1,14 @@
+id: saa-card-0077
+deck: "SAA-C03/d3/Amazon ECS"
+bullet: "3.2.k6"
+type: basic
+front: "What is an Amazon ECS task definition?"
+back: "A blueprint for your application: a JSON text file that describes the parameters and one or more containers that form the application."
+hint: null
+services: ["Amazon ECS"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

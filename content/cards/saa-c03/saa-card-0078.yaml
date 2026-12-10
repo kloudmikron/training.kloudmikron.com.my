@@ -1,0 +1,14 @@
+id: saa-card-0078
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.s4"
+type: basic
+front: "What do DynamoDB global tables give you?"
+back: "A multi-active table replicated across AWS Regions, and optionally across accounts, with no replication solution to build or run."
+hint: null
+services: ["Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

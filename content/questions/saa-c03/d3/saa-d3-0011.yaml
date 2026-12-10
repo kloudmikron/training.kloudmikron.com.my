@@ -1,0 +1,33 @@
+id: saa-d3-0011
+exam: SAA-C03
+domain: d3
+task: "3.1"
+bullet: "3.1.k3"
+services: ["Amazon EFS", "Amazon EBS", "Amazon S3"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs a content management system on Amazon EC2 instances in an Auto Scaling group across three Availability Zones. All instances must read and write the same set of files at the same time with standard Linux file system semantics. The storage must stay available if one Availability Zone fails. Which storage option meets these requirements?"
+options:
+  - { id: a, text: "An Amazon EFS file system that uses Regional storage and is mounted on every instance" }
+  - { id: b, text: "An Amazon EBS General Purpose SSD volume attached to one instance and shared with the others" }
+  - { id: c, text: "An Amazon S3 bucket that each instance mounts as a local block storage device" }
+  - { id: d, text: "An instance store volume on each instance, kept in sync by a scheduled copy script" }
+correct: [a]
+explanation: "Amazon EFS supports the NFS protocol, so applications and tools work with it, and it is accessible across multiple instances. Regional file systems store data redundantly across multiple Availability Zones, which provides continuous availability even when an Availability Zone is unavailable."
+whyWrong:
+  b: "An EBS volume is block storage that you attach to an instance, and it is not a Regional file system. The page lists Multi-Attach only for Provisioned IOPS SSD volumes, not General Purpose SSD."
+  c: "Amazon S3 is an object storage service, not a block device or a file system. The stem requires standard Linux file system semantics."
+  d: "Instance store provides temporary block-level storage from disks physically attached to the host computer. It is not a shared file system that all instances can read and write at once."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+tags: ["storage-types"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

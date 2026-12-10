@@ -1,0 +1,344 @@
+﻿domain_id,domain_name,domain_weight,task_id,task_statement,bullet_type,bullet_text,services,target_questions,target_cards,notes,bullet_id
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,knowledge,Access controls and management across multiple accounts,AWS Organizations; IAM; AWS RAM,3,3,,1.1.k1
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,knowledge,"AWS federated access and identity services (for example, IAM, AWS IAM Identity Center)",IAM; AWS IAM Identity Center; AWS STS,3,3,,1.1.k2
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,knowledge,"AWS global infrastructure (for example, Availability Zones, AWS Regions)",AWS Regions; Availability Zones,3,3,,1.1.k3
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,knowledge,"AWS security best practices (for example, the principle of least privilege)",IAM,3,3,,1.1.k4
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,knowledge,The AWS shared responsibility model,,3,3,Thin in legacy coverage map (gaps.md): shared responsibility model.,1.1.k5
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,skill,"Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])",IAM,3,3,,1.1.s1
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,skill,"Designing a flexible authorization model that includes IAM users, groups, roles, and policies",IAM,3,3,,1.1.s2
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,skill,"Designing a role-based access control strategy (for example, AWS STS, role switching, cross-account access)",AWS STS; IAM,3,3,,1.1.s3
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,skill,"Designing a security strategy for multiple AWS accounts (for example, AWS Control Tower, service control policies [SCPs])",AWS Control Tower; AWS Organizations,3,3,Thin in legacy coverage map (gaps.md): AWS Control Tower topic.,1.1.s4
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,skill,Determining the appropriate use of resource policies for AWS services,Amazon S3; AWS KMS; Amazon SQS; AWS Lambda,3,3,,1.1.s5
+d1,Design Secure Architectures,0.3,1.1,Design secure access to AWS resources,skill,Determining when to federate a directory service with IAM roles,AWS Directory Service; AWS IAM Identity Center; IAM,3,3,,1.1.s6
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,knowledge,Application configuration and credentials security,AWS Secrets Manager; AWS Systems Manager,3,3,,1.2.k1
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,knowledge,AWS service endpoints,Amazon VPC; AWS PrivateLink,3,3,,1.2.k2
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,knowledge,"Control ports, protocols, and network traffic on AWS",Amazon VPC; AWS Network Firewall,3,3,Thin in legacy coverage map (gaps.md): AWS Network Firewall.,1.2.k3
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,knowledge,Secure application access,Amazon Cognito; AWS IAM Identity Center,3,3,,1.2.k4
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,knowledge,"Security services with appropriate use cases (for example, Amazon Cognito, Amazon GuardDuty, Amazon Macie)",Amazon Cognito; Amazon GuardDuty; Amazon Macie; Amazon Inspector; Amazon Detective; AWS Security Hub,3,3,Thin in legacy coverage map (gaps.md): Amazon Detective.,1.2.k5
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,knowledge,"Threat vectors external to AWS (for example, DDoS, SQL injection)",AWS Shield; AWS WAF,3,3,,1.2.k6
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,skill,"Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)",Amazon VPC,3,3,,1.2.s1
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,skill,"Determining network segmentation strategies (for example, using public subnets and private subnets)",Amazon VPC,3,3,,1.2.s2
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,skill,"Integrating AWS services to secure applications (for example, AWS Shield, AWS WAF, IAM Identity Center, AWS Secrets Manager)",AWS Shield; AWS WAF; AWS IAM Identity Center; AWS Secrets Manager; AWS Firewall Manager,3,3,Thin in legacy coverage map (gaps.md): AWS Firewall Manager.,1.2.s3
+d1,Design Secure Architectures,0.3,1.2,Design secure workloads and applications,skill,"Securing external network connections to and from the AWS Cloud (for example, VPN, AWS Direct Connect)",AWS Site-to-Site VPN; AWS Client VPN; AWS Direct Connect,3,3,Thin in legacy coverage map (gaps.md): AWS Client VPN.,1.2.s4
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,knowledge,Data access and governance,AWS Lake Formation; AWS Config; AWS CloudTrail,3,3,,1.3.k1
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,knowledge,Data recovery,AWS Backup,3,3,,1.3.k2
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,knowledge,Data retention and classification,Amazon Macie; Amazon S3,3,3,,1.3.k3
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,knowledge,Encryption and appropriate key management,AWS KMS; AWS CloudHSM,3,3,Thin in legacy coverage map (gaps.md): AWS CloudHSM.,1.3.k4
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,skill,Aligning AWS technologies to meet compliance requirements,AWS Artifact; AWS Config; AWS Security Hub,3,3,Thin in legacy coverage map (gaps.md): AWS Artifact (0 items).,1.3.s1
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,skill,"Encrypting data at rest (for example, AWS KMS)",AWS KMS,3,3,,1.3.s2
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,skill,"Encrypting data in transit (for example, AWS Certificate Manager [ACM] using TLS)",AWS Certificate Manager (ACM),3,3,,1.3.s3
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,skill,Implementing access policies for encryption keys,AWS KMS,3,3,,1.3.s4
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,skill,Implementing data backups and replications,AWS Backup; Amazon S3,3,3,,1.3.s5
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,skill,"Implementing policies for data access, lifecycle, and protection",Amazon S3; AWS Backup,3,3,,1.3.s6
+d1,Design Secure Architectures,0.3,1.3,Determine appropriate data security controls,skill,Rotating encryption keys and renewing certificates,AWS KMS; AWS Certificate Manager (ACM); AWS Secrets Manager,3,3,,1.3.s7
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"API creation and management (for example, Amazon API Gateway, REST API)",Amazon API Gateway,3,3,,2.1.k1
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"AWS managed services with appropriate use cases (for example, AWS Transfer Family, Amazon SQS, AWS Secrets Manager)",AWS Transfer Family; Amazon SQS; AWS Secrets Manager,3,3,,2.1.k2
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,Caching strategies,Amazon ElastiCache; Amazon CloudFront; Amazon API Gateway,3,3,,2.1.k3
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"Design principles for microservices (for example, stateless workloads compared with stateful workloads)",,3,3,,2.1.k4
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,Event-driven architectures,Amazon EventBridge; Amazon SNS; AWS Lambda,3,3,,2.1.k5
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,Horizontal scaling and vertical scaling,Amazon EC2 Auto Scaling,3,3,,2.1.k6
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"How to appropriately use edge accelerators (for example, content delivery network [CDN])",Amazon CloudFront; AWS Global Accelerator,3,3,,2.1.k7
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,How to migrate applications into containers,Amazon ECS; Amazon EKS; Amazon ECR,3,3,"Thin in legacy coverage map (gaps.md): Amazon ECR, ECS Anywhere, EKS Anywhere.",2.1.k8
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"Load balancing concepts (for example, Application Load Balancer [ALB])",Elastic Load Balancing (ELB),3,3,Thin in legacy coverage map (gaps.md): ALB path-based routing.,2.1.k9
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,Multi-tier architectures,,3,3,,2.1.k10
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"Queuing and messaging concepts (for example, publish/subscribe)",Amazon SQS; Amazon SNS; Amazon MQ,3,3,Thin in legacy coverage map (gaps.md): Amazon MQ.,2.1.k11
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"Serverless technologies and patterns (for example, AWS Fargate, AWS Lambda)",AWS Fargate; AWS Lambda,3,3,,2.1.k12
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"Storage types with associated characteristics (for example, object, file, block)",Amazon S3; Amazon EFS; Amazon EBS,3,3,,2.1.k13
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"The orchestration of containers (for example, Amazon ECS, Amazon EKS)",Amazon ECS; Amazon EKS,3,3,,2.1.k14
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,When to use read replicas,Amazon RDS; Amazon Aurora,3,3,,2.1.k15
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,knowledge,"Workflow orchestration (for example, AWS Step Functions)",AWS Step Functions,3,3,,2.1.k16
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,skill,"Designing event-driven, microservice, and/or multi-tier architectures based on requirements",,3,3,,2.1.s1
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,skill,Determining scaling strategies for components used in an architecture design,AWS Auto Scaling; Amazon EC2 Auto Scaling,3,3,,2.1.s2
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,skill,Determining the AWS services required to achieve loose coupling based on requirements,Amazon SQS; Amazon SNS; Amazon EventBridge,3,3,,2.1.s3
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,skill,Determining when to use containers,Amazon ECS; Amazon EKS; AWS Fargate,3,3,,2.1.s4
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,skill,Determining when to use serverless technologies and patterns,AWS Lambda; AWS Fargate,3,3,,2.1.s5
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,skill,"Recommending appropriate compute, storage, networking, and database technologies based on requirements",,3,3,,2.1.s6
+d2,Design Resilient Architectures,0.26,2.1,Design scalable and loosely coupled architectures,skill,Using purpose-built AWS services for workloads,,3,3,,2.1.s7
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"AWS global infrastructure (for example, Availability Zones, AWS Regions, Amazon Route 53)",Amazon Route 53,3,3,,2.2.k1
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"AWS managed services with appropriate use cases (for example, Amazon Comprehend, Amazon Polly)",Amazon Comprehend; Amazon Polly; Amazon Rekognition; Amazon Textract; Amazon Transcribe; Amazon Translate; Amazon Lex,3,3,"Thin in legacy coverage map (gaps.md): ML services (Comprehend, Textract, Translate, Rekognition, Transcribe, SageMaker AI).",2.2.k2
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"Basic networking concepts (for example, route tables)",Amazon VPC,3,3,,2.2.k3
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"Disaster recovery (DR) strategies (for example, backup and restore, pilot light, warm standby, active-active failover, recovery point objective [RPO], recovery time objective [RTO])",AWS Backup; Amazon Route 53,3,3,"Thin in legacy coverage map (gaps.md): backup and restore, pilot light, warm standby.",2.2.k4
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,Distributed design patterns,,3,3,,2.2.k5
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,Failover strategies,Amazon Route 53; Amazon RDS,3,3,,2.2.k6
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,Immutable infrastructure,AWS CloudFormation,3,3,Thin in legacy coverage map (gaps.md): immutable infrastructure.,2.2.k7
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"Load balancing concepts (for example, ALB)",Elastic Load Balancing (ELB),3,3,,2.2.k8
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"Proxy concepts (for example, Amazon RDS Proxy)",Amazon RDS,3,3,,2.2.k9
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"Service quotas and throttling (for example, how to configure the service quotas for a workload in a standby environment)",Service Quotas,3,3,,2.2.k10
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"Storage options and characteristics (for example, durability, replication)",Amazon S3; Amazon EBS; Amazon EFS,3,3,,2.2.k11
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,knowledge,"Workload visibility (for example, AWS X-Ray)",AWS X-Ray; Amazon CloudWatch,3,3,Thin in legacy coverage map (gaps.md): AWS X-Ray; Managed Grafana / Managed Prometheus.,2.2.k12
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,skill,Determining automation strategies to ensure infrastructure integrity,AWS CloudFormation; AWS Systems Manager; AWS Config,3,3,,2.2.s1
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,skill,Determining the AWS services required to provide a highly available and/or fault-tolerant architecture across AWS Regions or Availability Zones,,3,3,,2.2.s2
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,skill,Identifying metrics based on business requirements to deliver a highly available solution,Amazon CloudWatch,3,3,,2.2.s3
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,skill,Implementing designs to mitigate single points of failure,,3,3,,2.2.s4
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,skill,"Implementing strategies to ensure the durability and availability of data (for example, backups)",AWS Backup,3,3,,2.2.s5
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,skill,Selecting an appropriate DR strategy to meet business requirements,,3,3,Thin in legacy coverage map (gaps.md): DR strategies.,2.2.s6
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,skill,"Using AWS services that improve the reliability of legacy applications and applications not built for the cloud (for example, when application changes are not possible)",,3,3,,2.2.s7
+d2,Design Resilient Architectures,0.26,2.2,Design highly available and/or fault-tolerant architectures,skill,Using purpose-built AWS services for workloads,,3,3,,2.2.s8
+d3,Design High-Performing Architectures,0.24,3.1,Determine high-performing and/or scalable storage solutions,knowledge,Hybrid storage solutions to meet business requirements,AWS Storage Gateway; AWS DataSync; Amazon FSx,2,2,,3.1.k1
+d3,Design High-Performing Architectures,0.24,3.1,Determine high-performing and/or scalable storage solutions,knowledge,"Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS)",Amazon S3; Amazon EFS; Amazon EBS,2,2,,3.1.k2
+d3,Design High-Performing Architectures,0.24,3.1,Determine high-performing and/or scalable storage solutions,knowledge,"Storage types with associated characteristics (for example, object, file, block)",Amazon S3; Amazon EFS; Amazon EBS; Amazon FSx,2,2,,3.1.k3
+d3,Design High-Performing Architectures,0.24,3.1,Determine high-performing and/or scalable storage solutions,skill,Determining storage services and configurations that meet performance demands,Amazon EBS; Amazon FSx; Amazon S3,2,2,,3.1.s1
+d3,Design High-Performing Architectures,0.24,3.1,Determine high-performing and/or scalable storage solutions,skill,Determining storage services that can scale to accommodate future needs,Amazon S3; Amazon EFS,2,2,,3.1.s2
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,knowledge,"AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate)",AWS Batch; Amazon EMR; AWS Fargate,2,2,,3.2.k1
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,knowledge,Distributed computing concepts supported by AWS global infrastructure and edge services,AWS Wavelength; AWS Outposts,3,3,Thin in legacy coverage map (gaps.md): AWS Wavelength and Local Zones.,3.2.k2
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,knowledge,"Queuing and messaging concepts (for example, publish/subscribe)",Amazon SQS; Amazon SNS,2,2,,3.2.k3
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,knowledge,"Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling)",Amazon EC2 Auto Scaling; AWS Auto Scaling,2,2,,3.2.k4
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,knowledge,"Serverless technologies and patterns (for example, AWS Lambda, Fargate)",AWS Lambda; AWS Fargate,2,2,,3.2.k5
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,knowledge,"The orchestration of containers (for example, Amazon ECS, Amazon EKS)",Amazon ECS; Amazon EKS,2,2,,3.2.k6
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,skill,Decoupling workloads so that components can scale independently,Amazon SQS,2,2,,3.2.s1
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,skill,Identifying metrics and conditions to perform scaling actions,Amazon CloudWatch; Amazon EC2 Auto Scaling,2,2,,3.2.s2
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,skill,"Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements",Amazon EC2,2,2,,3.2.s3
+d3,Design High-Performing Architectures,0.24,3.2,Design high-performing and elastic compute solutions,skill,"Selecting the appropriate resource type and size (for example, the amount of Lambda memory) to meet business requirements",AWS Lambda; AWS Compute Optimizer,2,2,,3.2.s4
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,knowledge,"AWS global infrastructure (for example, Availability Zones, AWS Regions)",,2,2,,3.3.k1
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,knowledge,"Caching strategies and services (for example, Amazon ElastiCache)",Amazon ElastiCache,2,2,,3.3.k2
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,knowledge,"Data access patterns (for example, read-intensive compared with write-intensive)",,2,2,,3.3.k3
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,knowledge,"Database capacity planning (for example, capacity units, instance types, Provisioned IOPS)",Amazon DynamoDB; Amazon RDS,2,2,,3.3.k4
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,knowledge,Database connections and proxies,Amazon RDS,2,2,,3.3.k5
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,knowledge,"Database engines with appropriate use cases (for example, heterogeneous migrations, homogeneous migrations)",AWS DMS,2,2,,3.3.k6
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,knowledge,"Database replication (for example, read replicas)",Amazon RDS; Amazon Aurora,2,2,,3.3.k7
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,knowledge,"Database types and services (for example, serverless, relational compared with non-relational, in-memory)",Amazon Aurora Serverless; Amazon DynamoDB; Amazon ElastiCache; Amazon DocumentDB; Amazon Neptune; Amazon Keyspaces,3,3,"Thin in legacy coverage map (gaps.md): Amazon Keyspaces (0 items), Amazon Neptune.",3.3.k8
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,skill,Configuring read replicas to meet business requirements,Amazon RDS; Amazon Aurora,2,2,,3.3.s1
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,skill,Designing database architectures,,2,2,,3.3.s2
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,skill,"Determining an appropriate database engine (for example, MySQL compared with PostgreSQL)",Amazon RDS; Amazon Aurora,2,2,,3.3.s3
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,skill,"Determining an appropriate database type (for example, Amazon Aurora, Amazon DynamoDB)",Amazon Aurora; Amazon DynamoDB,2,2,,3.3.s4
+d3,Design High-Performing Architectures,0.24,3.3,Determine high-performing database solutions,skill,Integrating caching to meet business requirements,Amazon ElastiCache,2,2,,3.3.s5
+d3,Design High-Performing Architectures,0.24,3.4,Determine high-performing and/or scalable network architectures,knowledge,"Edge networking services with appropriate use cases (for example, Amazon CloudFront, AWS Global Accelerator)",Amazon CloudFront; AWS Global Accelerator,2,2,,3.4.k1
+d3,Design High-Performing Architectures,0.24,3.4,Determine high-performing and/or scalable network architectures,knowledge,"How to design network architecture (for example, subnet tiers, routing, IP addressing)",Amazon VPC,2,2,,3.4.k2
+d3,Design High-Performing Architectures,0.24,3.4,Determine high-performing and/or scalable network architectures,knowledge,"Load balancing concepts (for example, Application Load Balancer [ALB])",Elastic Load Balancing (ELB),2,2,,3.4.k3
+d3,Design High-Performing Architectures,0.24,3.4,Determine high-performing and/or scalable network architectures,knowledge,"Network connection options (for example, AWS VPN, AWS Direct Connect, AWS PrivateLink)",AWS Site-to-Site VPN; AWS Direct Connect; AWS PrivateLink,2,2,,3.4.k4
+d3,Design High-Performing Architectures,0.24,3.4,Determine high-performing and/or scalable network architectures,skill,"Creating a network topology for various architectures (for example, global, hybrid, multi-tier)",AWS Transit Gateway; Amazon VPC,2,2,,3.4.s1
+d3,Design High-Performing Architectures,0.24,3.4,Determine high-performing and/or scalable network architectures,skill,Determining network configurations that can scale to accommodate future needs,AWS Transit Gateway; Amazon VPC,2,2,,3.4.s2
+d3,Design High-Performing Architectures,0.24,3.4,Determine high-performing and/or scalable network architectures,skill,Determining the appropriate placement of resources to meet business requirements,Amazon EC2; Amazon VPC,2,2,,3.4.s3
+d3,Design High-Performing Architectures,0.24,3.4,Determine high-performing and/or scalable network architectures,skill,Selecting the appropriate load balancing strategy,Elastic Load Balancing (ELB),2,2,,3.4.s4
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,knowledge,"Data analytics and visualization services with appropriate use cases (for example, Amazon Athena, AWS Lake Formation, Amazon Quick)",Amazon Athena; AWS Lake Formation; Amazon Quick; Amazon Redshift; Amazon OpenSearch Service,3,3,Thin in legacy coverage map (gaps.md): AWS Data Exchange.,3.5.k1
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,knowledge,"Data ingestion patterns (for example, frequency)",Amazon Kinesis; Amazon AppFlow,3,3,Thin in legacy coverage map (gaps.md): Amazon AppFlow.,3.5.k2
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,knowledge,"Data transfer services with appropriate use cases (for example, AWS DataSync, AWS Storage Gateway)",AWS DataSync; AWS Storage Gateway; AWS Snow Family; AWS Transfer Family,2,2,"Snow Family is flag-legacy (no devices for new customers, checked 2026-12-10, https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html): use DataSync, Direct Connect or Storage Gateway as correct answers for new designs.",3.5.k3
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,knowledge,"Data transformation services with appropriate use cases (for example, AWS Glue)",AWS Glue,2,2,,3.5.k4
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,knowledge,Secure access to ingestion access points,Amazon S3; AWS PrivateLink,2,2,,3.5.k5
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,knowledge,Sizes and speeds needed to meet business requirements,,2,2,,3.5.k6
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,knowledge,"Streaming data services with appropriate use cases (for example, Amazon Kinesis)",Amazon Kinesis; Amazon MSK,3,3,Thin in legacy coverage map (gaps.md): Amazon MSK; Amazon Kinesis Video Streams.,3.5.k7
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,skill,Building and securing data lakes,AWS Lake Formation; Amazon S3,2,2,,3.5.s1
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,skill,Designing data streaming architectures,Amazon Kinesis; Amazon MSK,2,2,,3.5.s2
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,skill,Designing data transfer solutions,AWS DataSync; AWS Snow Family,2,2,"Snow Family is flag-legacy (no devices for new customers, checked 2026-12-10, https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html): use DataSync, Direct Connect or Storage Gateway as correct answers for new designs.",3.5.s3
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,skill,Implementing visualization strategies,Amazon Quick,2,2,,3.5.s4
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,skill,"Selecting appropriate compute options for data processing (for example, Amazon EMR)",Amazon EMR; AWS Glue,2,2,,3.5.s5
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,skill,Selecting appropriate configurations for ingestion,Amazon Kinesis,2,2,,3.5.s6
+d3,Design High-Performing Architectures,0.24,3.5,Determine high-performing data ingestion and transformation solutions,skill,"Transforming data between formats (for example, .csv to .parquet)",AWS Glue,3,3,Thin in legacy coverage map (gaps.md): columnar formats (Parquet).,3.5.s7
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,"Access options (for example, an S3 bucket with Requester Pays object storage)",Amazon S3,2,2,Thin in legacy coverage map (gaps.md): S3 Requester Pays.,4.1.k1
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,"AWS cost management service features (for example, cost allocation tags, multi-account billing)",AWS Organizations,2,2,Thin in legacy coverage map (gaps.md): cost allocation tags.,4.1.k2
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,"AWS cost management tools with appropriate use cases (for example, AWS Cost Explorer, AWS Budgets, AWS Cost and Usage Report)",AWS Cost Explorer; AWS Budgets; AWS Cost and Usage Report,2,2,,4.1.k3
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,"AWS storage services with appropriate use cases (for example, Amazon FSx, Amazon EFS, Amazon S3, Amazon EBS)",Amazon FSx; Amazon EFS; Amazon S3; Amazon EBS,2,2,,4.1.k4
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,Backup strategies,AWS Backup,2,2,,4.1.k5
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,"Block storage options (for example, hard disk drive [HDD] volume types, solid state drive [SSD] volume types)",Amazon EBS,2,2,,4.1.k6
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,Data lifecycles,Amazon S3; Amazon Data Lifecycle Manager,2,2,,4.1.k7
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,"Hybrid storage options (for example, AWS DataSync, AWS Transfer Family, AWS Storage Gateway)",AWS DataSync; AWS Transfer Family; AWS Storage Gateway,2,2,,4.1.k8
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,Storage access patterns,Amazon S3,2,2,,4.1.k9
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,"Storage tiering (for example, cold tiering for object storage)",Amazon S3; Amazon S3 Glacier,2,2,"Use the S3 Glacier storage classes, not standalone Glacier vaults (closed to new customers, checked 2026-12-10, https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html).",4.1.k10
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,knowledge,"Storage types with associated characteristics (for example, object, file, block)",Amazon S3; Amazon EFS; Amazon EBS,2,2,,4.1.k11
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,"Designing appropriate storage strategies (for example, batch uploads to Amazon S3 compared with individual uploads)",Amazon S3,2,2,,4.1.s1
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Determining the correct storage size for a workload,Amazon EBS; AWS Compute Optimizer,2,2,,4.1.s2
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Determining the lowest cost method of transferring data for a workload to AWS storage,AWS DataSync; AWS Snow Family; AWS Direct Connect,2,2,"Snow Family is flag-legacy (no devices for new customers, checked 2026-12-10, https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html): use DataSync, Direct Connect or Storage Gateway as correct answers for new designs.",4.1.s3
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Determining when storage auto scaling is required,Amazon RDS; Amazon FSx,2,2,,4.1.s4
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Managing S3 object lifecycles,Amazon S3,2,2,,4.1.s5
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Selecting the appropriate backup and/or archival solution,AWS Backup; Amazon S3 Glacier,2,2,"Use the S3 Glacier storage classes, not standalone Glacier vaults (closed to new customers, checked 2026-12-10, https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html).",4.1.s6
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Selecting the appropriate service for data migration to storage services,AWS DataSync; AWS Snow Family; AWS Transfer Family,2,2,"Snow Family is flag-legacy (no devices for new customers, checked 2026-12-10, https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html): use DataSync, Direct Connect or Storage Gateway as correct answers for new designs.",4.1.s7
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Selecting the appropriate storage tier,Amazon S3,2,2,,4.1.s8
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Selecting the correct data lifecycle for storage,Amazon S3,2,2,,4.1.s9
+d4,Design Cost-Optimized Architectures,0.2,4.1,Design cost-optimized storage solutions,skill,Selecting the most cost-effective storage service for a workload,,2,2,,4.1.s10
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"AWS cost management service features (for example, cost allocation tags, multi-account billing)",AWS Organizations,2,2,Thin in legacy coverage map (gaps.md): cost allocation tags.,4.2.k1
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"AWS cost management tools with appropriate use cases (for example, AWS Cost Explorer, AWS Budgets, AWS Cost and Usage Report)",AWS Cost Explorer; AWS Budgets; AWS Cost and Usage Report,2,2,,4.2.k2
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"AWS global infrastructure (for example, Availability Zones, AWS Regions)",,2,2,,4.2.k3
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"AWS purchasing options (for example, Spot Instances, Reserved Instances, Savings Plans)",Amazon EC2; Savings Plans,2,2,,4.2.k4
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"Distributed compute strategies (for example, edge processing)",AWS Wavelength; Amazon CloudFront,2,2,,4.2.k5
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"Hybrid compute options (for example, AWS Outposts)",AWS Outposts; Amazon ECS Anywhere; Amazon EKS Anywhere; VMware Cloud on AWS,2,2,Thin in legacy coverage map (gaps.md): AWS Outposts; VMware Cloud on AWS (0 items).,4.2.k6
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"Instance types, families, and sizes (for example, memory optimized, compute optimized, virtualization)",Amazon EC2,2,2,,4.2.k7
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"Optimization of compute utilization (for example, containers, serverless computing, microservices)",AWS Compute Optimizer; AWS Fargate; AWS Lambda,2,2,,4.2.k8
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,knowledge,"Scaling strategies (for example, auto scaling, hibernation)",Amazon EC2 Auto Scaling; Amazon EC2,2,2,Thin in legacy coverage map (gaps.md): EC2 hibernation.,4.2.k9
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,skill,"Determining an appropriate load balancing strategy (for example, Application Load Balancer [Layer 7] compared with Network Load Balancer [Layer 4] compared with Gateway Load Balancer)",Elastic Load Balancing (ELB),2,2,,4.2.s1
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,skill,"Determining appropriate scaling methods and strategies for elastic workloads (for example, horizontal compared with vertical, EC2 hibernation)",Amazon EC2 Auto Scaling; Amazon EC2,2,2,Thin in legacy coverage map (gaps.md): EC2 hibernation.,4.2.s2
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,skill,"Determining cost-effective AWS compute services with appropriate use cases (for example, AWS Lambda, Amazon EC2, AWS Fargate)",AWS Lambda; Amazon EC2; AWS Fargate,2,2,,4.2.s3
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,skill,"Determining the required availability for different classes of workloads (for example, production workloads, non-production workloads)",,2,2,,4.2.s4
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,skill,Selecting the appropriate instance family for a workload,Amazon EC2,2,2,,4.2.s5
+d4,Design Cost-Optimized Architectures,0.2,4.2,Design cost-optimized compute solutions,skill,Selecting the appropriate instance size for a workload,Amazon EC2; AWS Compute Optimizer,2,2,,4.2.s6
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,"AWS cost management service features (for example, cost allocation tags, multi-account billing)",AWS Organizations,2,2,,4.3.k1
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,"AWS cost management tools with appropriate use cases (for example, AWS Cost Explorer, AWS Budgets, AWS Cost and Usage Report)",AWS Cost Explorer; AWS Budgets; AWS Cost and Usage Report,2,2,,4.3.k2
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,Caching strategies,Amazon ElastiCache,2,2,,4.3.k3
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,Data retention policies,AWS Backup; Amazon RDS,2,2,,4.3.k4
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,"Database capacity planning (for example, capacity units)",Amazon DynamoDB,2,2,,4.3.k5
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,Database connections and proxies,Amazon RDS,2,2,,4.3.k6
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,"Database engines with appropriate use cases (for example, heterogeneous migrations, homogeneous migrations)",AWS DMS,2,2,,4.3.k7
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,"Database replication (for example, read replicas)",Amazon RDS; Amazon Aurora,2,2,,4.3.k8
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,knowledge,"Database types and services (for example, relational compared with non-relational, Amazon Aurora, Amazon DynamoDB)",Amazon Aurora; Amazon DynamoDB; Amazon RDS,2,2,,4.3.k9
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,skill,"Designing appropriate backup and retention policies (for example, snapshot frequency)",AWS Backup; Amazon RDS,2,2,,4.3.s1
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,skill,"Determining an appropriate database engine (for example, MySQL compared with PostgreSQL)",Amazon RDS; Amazon Aurora,2,2,,4.3.s2
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,skill,"Determining cost-effective AWS database services with appropriate use cases (for example, DynamoDB compared with Amazon RDS, serverless)",Amazon DynamoDB; Amazon RDS; Amazon Aurora Serverless,2,2,,4.3.s3
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,skill,"Determining cost-effective AWS database types (for example, time series format, columnar format)",Amazon Redshift; Amazon Keyspaces,2,2,Thin in legacy coverage map (gaps.md): columnar formats.,4.3.s4
+d4,Design Cost-Optimized Architectures,0.2,4.3,Design cost-optimized database solutions,skill,Migrating database schemas and data to different locations and/or different database engines,AWS DMS,2,2,"Thin in legacy coverage map (gaps.md): AWS Application Discovery Service, AWS Application Migration Service.",4.3.s5
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,knowledge,"AWS cost management service features (for example, cost allocation tags, multi-account billing)",AWS Organizations,2,2,,4.4.k1
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,knowledge,"AWS cost management tools with appropriate use cases (for example, AWS Cost Explorer, AWS Budgets, AWS Cost and Usage Report)",AWS Cost Explorer; AWS Budgets; AWS Cost and Usage Report,2,2,,4.4.k2
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,knowledge,"Load balancing concepts (for example, ALB)",Elastic Load Balancing (ELB),2,2,,4.4.k3
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,knowledge,"NAT gateways (for example, NAT instance costs compared with NAT gateway costs)",Amazon VPC,2,2,,4.4.k4
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,knowledge,"Network connectivity (for example, private lines, dedicated lines, VPNs)",AWS Direct Connect; AWS Site-to-Site VPN,2,2,,4.4.k5
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,knowledge,"Network routing, topology, and peering (for example, AWS Transit Gateway, VPC peering)",AWS Transit Gateway; Amazon VPC,2,2,,4.4.k6
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,knowledge,"Network services with appropriate use cases (for example, DNS)",Amazon Route 53,2,2,,4.4.k7
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,skill,"Configuring appropriate NAT gateway types for a network (for example, a single shared NAT gateway compared with NAT gateways for each Availability Zone)",Amazon VPC,2,2,,4.4.s1
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,skill,"Configuring appropriate network connections (for example, AWS Direct Connect compared with VPN compared with internet)",AWS Direct Connect; AWS Site-to-Site VPN,2,2,,4.4.s2
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,skill,"Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",AWS Global Accelerator; AWS PrivateLink; Amazon VPC,2,2,,4.4.s3
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,skill,Determining strategic needs for content delivery networks (CDNs) and edge caching,Amazon CloudFront,2,2,,4.4.s4
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,skill,Reviewing existing workloads for network optimizations,AWS Cost Explorer; Amazon CloudWatch,2,2,,4.4.s5
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,skill,Selecting an appropriate throttling strategy,Amazon API Gateway,2,2,,4.4.s6
+d4,Design Cost-Optimized Architectures,0.2,4.4,Design cost-optimized network architectures,skill,"Selecting the appropriate bandwidth allocation for a network device (for example, a single VPN compared with multiple VPNs, Direct Connect speed)",AWS Site-to-Site VPN; AWS Direct Connect,2,2,,4.4.s7
+,,,,,service,Amazon Athena,Amazon Athena,0,0,In scope (Analytics).,
+,,,,,service,AWS Data Exchange,AWS Data Exchange,0,0,In scope (Analytics). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,AWS Data Pipeline,AWS Data Pipeline,0,0,"In scope (Analytics). STATUS: do-not-recommend (checked 2026-12-10). AWS docs: no longer available to new customers; existing customers continue; maintenance mode, no new features or Region expansion. Never the correct answer for a new design; allowed only as a distractor or a migrate-away scenario (to AWS Glue, Step Functions). 0 target cards. Source: https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html. Thin in legacy coverage map (gaps.md): thin.",
+,,,,,service,Amazon EMR,Amazon EMR,0,0,In scope (Analytics).,
+,,,,,service,AWS Glue,AWS Glue,0,0,In scope (Analytics).,
+,,,,,service,Amazon Kinesis,Amazon Kinesis,0,0,In scope (Analytics).,
+,,,,,service,AWS Lake Formation,AWS Lake Formation,0,0,In scope (Analytics).,
+,,,,,service,Amazon Managed Streaming for Apache Kafka (Amazon MSK),Amazon Managed Streaming for Apache Kafka (Amazon MSK),0,0,In scope (Analytics). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon OpenSearch Service,Amazon OpenSearch Service,0,0,In scope (Analytics).,
+,,,,,service,Amazon Quick,Amazon Quick,0,0,In scope (Analytics). Name used in guide v1.1 (QuickSight is now part of Amazon Quick). Use this name in items; QuickSight only as an alias in cards.,
+,,,,,service,Amazon Redshift,Amazon Redshift,0,0,In scope (Analytics). Listed under both Analytics and Database in the guide; one row here.,
+,,,,,service,Amazon AppFlow,Amazon AppFlow,0,0,In scope (Application Integration). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon EventBridge,Amazon EventBridge,0,0,In scope (Application Integration).,
+,,,,,service,Amazon MQ,Amazon MQ,0,0,In scope (Application Integration). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon SNS,Amazon SNS,0,0,In scope (Application Integration).,
+,,,,,service,Amazon SQS,Amazon SQS,0,0,In scope (Application Integration).,
+,,,,,service,AWS Step Functions,AWS Step Functions,0,0,In scope (Application Integration).,
+,,,,,service,AWS Budgets,AWS Budgets,0,0,In scope (AWS Cost Management).,
+,,,,,service,AWS Cost and Usage Report,AWS Cost and Usage Report,0,0,In scope (AWS Cost Management).,
+,,,,,service,AWS Cost Explorer,AWS Cost Explorer,0,0,In scope (AWS Cost Management).,
+,,,,,service,Savings Plans,Savings Plans,0,0,In scope (AWS Cost Management).,
+,,,,,service,AWS Batch,AWS Batch,0,0,In scope (Compute).,
+,,,,,service,Amazon EC2,Amazon EC2,0,0,In scope (Compute).,
+,,,,,service,Amazon EC2 Auto Scaling,Amazon EC2 Auto Scaling,0,0,In scope (Compute).,
+,,,,,service,AWS Elastic Beanstalk,AWS Elastic Beanstalk,0,0,In scope (Compute).,
+,,,,,service,AWS Outposts,AWS Outposts,0,0,In scope (Compute). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,AWS Serverless Application Repository,AWS Serverless Application Repository,0,0,In scope (Compute). Thin in legacy coverage map (gaps.md): 0 items.,
+,,,,,service,VMware Cloud on AWS,VMware Cloud on AWS,0,0,In scope (Compute). Thin in legacy coverage map (gaps.md): 0 items.,
+,,,,,service,AWS Wavelength,AWS Wavelength,0,0,In scope (Compute). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon ECR,Amazon ECR,0,0,In scope (Containers). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon ECS,Amazon ECS,0,0,In scope (Containers).,
+,,,,,service,Amazon ECS Anywhere,Amazon ECS Anywhere,0,0,In scope (Containers). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon EKS,Amazon EKS,0,0,In scope (Containers).,
+,,,,,service,Amazon EKS Anywhere,Amazon EKS Anywhere,0,0,In scope (Containers). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon EKS Distro,Amazon EKS Distro,0,0,In scope (Containers).,
+,,,,,service,Amazon Aurora,Amazon Aurora,0,0,In scope (Database).,
+,,,,,service,Amazon Aurora Serverless,Amazon Aurora Serverless,0,0,In scope (Database).,
+,,,,,service,Amazon DocumentDB,Amazon DocumentDB,0,0,In scope (Database).,
+,,,,,service,Amazon DynamoDB,Amazon DynamoDB,0,0,In scope (Database).,
+,,,,,service,Amazon ElastiCache,Amazon ElastiCache,0,0,In scope (Database).,
+,,,,,service,Amazon Keyspaces,Amazon Keyspaces,0,0,In scope (Database). Thin in legacy coverage map (gaps.md): 0 items.,
+,,,,,service,Amazon Neptune,Amazon Neptune,0,0,In scope (Database). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon RDS,Amazon RDS,0,0,In scope (Database).,
+,,,,,service,AWS X-Ray,AWS X-Ray,0,0,In scope (Developer Tools). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,AWS Amplify,AWS Amplify,0,0,In scope (Front-End Web and Mobile). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon API Gateway,Amazon API Gateway,0,0,In scope (Front-End Web and Mobile).,
+,,,,,service,AWS Device Farm,AWS Device Farm,0,0,In scope (Front-End Web and Mobile). Thin in legacy coverage map (gaps.md): 0 items.,
+,,,,,service,Amazon Comprehend,Amazon Comprehend,0,0,In scope (Machine Learning). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon Lex,Amazon Lex,0,0,In scope (Machine Learning).,
+,,,,,service,Amazon Polly,Amazon Polly,0,0,In scope (Machine Learning).,
+,,,,,service,Amazon Rekognition,Amazon Rekognition,0,0,In scope (Machine Learning). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon SageMaker AI,Amazon SageMaker AI,0,0,In scope (Machine Learning). Current name (formerly Amazon SageMaker). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon Textract,Amazon Textract,0,0,In scope (Machine Learning). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon Transcribe,Amazon Transcribe,0,0,In scope (Machine Learning). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon Translate,Amazon Translate,0,0,In scope (Machine Learning). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,AWS Auto Scaling,AWS Auto Scaling,0,0,In scope (Management and Governance).,
+,,,,,service,AWS CLI,AWS CLI,0,0,In scope (Management and Governance).,
+,,,,,service,AWS CloudFormation,AWS CloudFormation,0,0,In scope (Management and Governance).,
+,,,,,service,AWS CloudTrail,AWS CloudTrail,0,0,In scope (Management and Governance).,
+,,,,,service,Amazon CloudWatch,Amazon CloudWatch,0,0,In scope (Management and Governance).,
+,,,,,service,AWS Compute Optimizer,AWS Compute Optimizer,0,0,In scope (Management and Governance).,
+,,,,,service,AWS Config,AWS Config,0,0,In scope (Management and Governance).,
+,,,,,service,AWS Control Tower,AWS Control Tower,0,0,In scope (Management and Governance). Thin in legacy coverage map (gaps.md): thin topic.,
+,,,,,service,AWS Health Dashboard,AWS Health Dashboard,0,0,In scope (Management and Governance). Thin in legacy coverage map (gaps.md): 0 items.,
+,,,,,service,AWS License Manager,AWS License Manager,0,0,In scope (Management and Governance). Thin in legacy coverage map (gaps.md): 0 items.,
+,,,,,service,Amazon Managed Grafana,Amazon Managed Grafana,0,0,In scope (Management and Governance). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon Managed Service for Prometheus,Amazon Managed Service for Prometheus,0,0,In scope (Management and Governance). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,AWS Management Console,AWS Management Console,0,0,In scope (Management and Governance).,
+,,,,,service,AWS Organizations,AWS Organizations,0,0,In scope (Management and Governance).,
+,,,,,service,AWS Proton,AWS Proton,0,0,In scope (Management and Governance). STATUS: do-not-recommend (checked 2026-12-10). AWS docs: end of support on 2026-10-07; after that the Proton console and Proton resources are no longer accessible (deployed infrastructure stays). The guide v1.1 still lists it. Never the correct answer; avoid even as a distractor; 0 target cards (was 1). Source: https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html. Thin in legacy coverage map (gaps.md): 0 items.,
+,,,,,service,AWS Service Catalog,AWS Service Catalog,0,0,In scope (Management and Governance).,
+,,,,,service,AWS Systems Manager,AWS Systems Manager,0,0,In scope (Management and Governance).,
+,,,,,service,AWS Well-Architected Tool,AWS Well-Architected Tool,0,0,In scope (Management and Governance). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon Kinesis Video Streams,Amazon Kinesis Video Streams,0,0,In scope (Media Services). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,AWS Application Discovery Service,AWS Application Discovery Service,0,0,In scope (Migration and Transfer). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,AWS Application Migration Service,AWS Application Migration Service,0,0,In scope (Migration and Transfer). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,AWS DataSync,AWS DataSync,0,0,In scope (Migration and Transfer).,
+,,,,,service,AWS DMS,AWS DMS,0,0,In scope (Migration and Transfer).,
+,,,,,service,AWS Snow Family,AWS Snow Family,0,0,"In scope (Migration and Transfer). STATUS: flag-legacy (checked 2026-12-10). AWS docs: Snowball Edge is no longer available to new customers and AWS no longer offers any Snow Family device for new customers to order; existing customers are not affected. AWS points new customers to AWS DataSync (online), AWS Data Transfer Terminal (offline) or partners, and AWS Outposts for edge compute. Still in guide v1.1 scope: test it only as an existing-customer or concept item (offline bulk transfer), and do not make it the correct answer for a new-customer design. Target cards cut from 3 to 1. Source: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html.",
+,,,,,service,AWS Transfer Family,AWS Transfer Family,0,0,In scope (Migration and Transfer).,
+,,,,,service,AWS Client VPN,AWS Client VPN,0,0,In scope (Networking and Content Delivery). Thin in legacy coverage map (gaps.md): thin.,
+,,,,,service,Amazon CloudFront,Amazon CloudFront,0,0,In scope (Networking and Content Delivery).,
+,,,,,service,AWS Direct Connect,AWS Direct Connect,0,0,In scope (Networking and Content Delivery).,
+,,,,,service,Elastic Load Balancing (ELB),Elastic Load Balancing (ELB),0,0,In scope (Networking and Content Delivery).,
+,,,,,service,AWS Global Accelerator,AWS Global Accelerator,0,0,In scope (Networking and Content Delivery).,
+,,,,,service,AWS PrivateLink,AWS PrivateLink,0,0,In scope (Networking and Content Delivery).,
+,,,,,service,Amazon Route 53,Amazon Route 53,0,0,In scope (Networking and Content Delivery).,
+,,,,,service,AWS Site-to-Site VPN,AWS Site-to-Site VPN,0,0,In scope (Networking and Content Delivery).,
+,,,,,service,AWS Transit Gateway,AWS Transit Gateway,0,0,In scope (Networking and Content Delivery).,
+,,,,,service,Amazon VPC,Amazon VPC,0,0,In scope (Networking and Content Delivery).,
+,,,,,service,AWS Artifact,AWS Artifact,0,0,"In scope (Security, Identity, and Compliance). Thin in legacy coverage map (gaps.md): 0 items.",
+,,,,,service,AWS Certificate Manager (ACM),AWS Certificate Manager (ACM),0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS CloudHSM,AWS CloudHSM,0,0,"In scope (Security, Identity, and Compliance). Thin in legacy coverage map (gaps.md): thin.",
+,,,,,service,Amazon Cognito,Amazon Cognito,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,Amazon Detective,Amazon Detective,0,0,"In scope (Security, Identity, and Compliance). Thin in legacy coverage map (gaps.md): thin.",
+,,,,,service,AWS Directory Service,AWS Directory Service,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS Firewall Manager,AWS Firewall Manager,0,0,"In scope (Security, Identity, and Compliance). Thin in legacy coverage map (gaps.md): thin.",
+,,,,,service,Amazon GuardDuty,Amazon GuardDuty,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS IAM Identity Center,AWS IAM Identity Center,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,Amazon Inspector,Amazon Inspector,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS KMS,AWS KMS,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,Amazon Macie,Amazon Macie,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS Network Firewall,AWS Network Firewall,0,0,"In scope (Security, Identity, and Compliance). Thin in legacy coverage map (gaps.md): thin.",
+,,,,,service,AWS Resource Access Manager (AWS RAM),AWS Resource Access Manager (AWS RAM),0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS Secrets Manager,AWS Secrets Manager,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS Security Hub,AWS Security Hub,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS Shield,AWS Shield,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS WAF,AWS WAF,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,IAM,IAM,0,0,"In scope (Security, Identity, and Compliance).",
+,,,,,service,AWS Fargate,AWS Fargate,0,0,In scope (Serverless).,
+,,,,,service,AWS Lambda,AWS Lambda,0,0,In scope (Serverless).,
+,,,,,service,AWS Backup,AWS Backup,0,0,In scope (Storage).,
+,,,,,service,Amazon EBS,Amazon EBS,0,0,In scope (Storage).,
+,,,,,service,Amazon EFS,Amazon EFS,0,0,In scope (Storage).,
+,,,,,service,Amazon FSx (for all types),Amazon FSx (for all types),0,0,"In scope (Storage). Covers FSx for Windows File Server, Lustre, NetApp ONTAP and OpenZFS.",
+,,,,,service,Amazon S3,Amazon S3,0,0,In scope (Storage).,
+,,,,,service,Amazon S3 Glacier,Amazon S3 Glacier,0,0,"In scope (Storage). STATUS: keep for the S3 Glacier storage classes (Instant Retrieval, Flexible Retrieval, Deep Archive). Standalone vault-based Amazon Glacier (original 2012 vault API): do-not-recommend (checked 2026-12-10); AWS docs say it is no longer accepting new customers and existing data stays accessible. Write items on the storage classes via S3 buckets and lifecycle rules; never on vaults or the Glacier API. Source: https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html.",
+,,,,,service,AWS Storage Gateway,AWS Storage Gateway,0,0,In scope (Storage).,
+,,,,,out_of_scope_service,Amazon Managed Workflows for Apache Airflow (Amazon MWAA),Application Integration,0,0,Out of scope per guide v1.1 (Application Integration). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon Lightsail,Compute,0,0,Out of scope per guide v1.1 (Compute). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon RDS on VMware,Database,0,0,Out of scope per guide v1.1 (Database). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS CDK,Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS CloudShell,Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS CodeArtifact,Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS CodeBuild,Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS CodeCommit,Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS CodeDeploy,Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon Corretto,Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Fault Injection Service (AWS FIS),Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Tools and SDKs,Developer Tools,0,0,Out of scope per guide v1.1 (Developer Tools). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon Location Service,Front-End Web and Mobile,0,0,Out of scope per guide v1.1 (Front-End Web and Mobile). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon GameLift,Game Tech,0,0,Out of scope per guide v1.1 (Game Tech). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Internet of Things: all services,Internet of Things,0,0,Out of scope per guide v1.1 (Internet of Things). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Apache MXNet on AWS,Machine Learning,0,0,Out of scope per guide v1.1 (Machine Learning). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Deep Learning AMIs (DLAMI),Machine Learning,0,0,Out of scope per guide v1.1 (Machine Learning). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Deep Learning Containers,Machine Learning,0,0,Out of scope per guide v1.1 (Machine Learning). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon HealthLake,Machine Learning,0,0,Out of scope per guide v1.1 (Machine Learning). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Inferentia,Machine Learning,0,0,Out of scope per guide v1.1 (Machine Learning). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon Personalize,Machine Learning,0,0,Out of scope per guide v1.1 (Machine Learning). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,PyTorch on AWS,Machine Learning,0,0,Out of scope per guide v1.1 (Machine Learning). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,TensorFlow on AWS,Machine Learning,0,0,Out of scope per guide v1.1 (Machine Learning). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Console Mobile Application,Management and Governance,0,0,Out of scope per guide v1.1 (Management and Governance). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Distro for OpenTelemetry,Management and Governance,0,0,Out of scope per guide v1.1 (Management and Governance). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Elemental Appliances and Software,Media Services,0,0,Out of scope per guide v1.1 (Media Services). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Elemental MediaConnect,Media Services,0,0,Out of scope per guide v1.1 (Media Services). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Elemental MediaConvert,Media Services,0,0,Out of scope per guide v1.1 (Media Services). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Elemental MediaLive,Media Services,0,0,Out of scope per guide v1.1 (Media Services). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Elemental MediaPackage,Media Services,0,0,Out of scope per guide v1.1 (Media Services). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Elemental MediaTailor,Media Services,0,0,Out of scope per guide v1.1 (Media Services). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon Interactive Video Service (Amazon IVS),Media Services,0,0,Out of scope per guide v1.1 (Media Services). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Migration Evaluator,Migration and Transfer,0,0,Out of scope per guide v1.1 (Migration and Transfer). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Cloud Map,Networking and Content Delivery,0,0,Out of scope per guide v1.1 (Networking and Content Delivery). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,Amazon Braket,Quantum Technologies,0,0,Out of scope per guide v1.1 (Quantum Technologies). Do not test it; do not use it as a distractor.,
+,,,,,out_of_scope_service,AWS Ground Station,Satellite,0,0,Out of scope per guide v1.1 (Satellite). Do not test it; do not use it as a distractor.,

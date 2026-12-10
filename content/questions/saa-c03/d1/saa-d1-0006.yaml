@@ -1,0 +1,33 @@
+id: saa-d1-0006
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.s4"
+services: ["AWS Client VPN", "AWS Site-to-Site VPN", "AWS Direct Connect"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company's 300 remote employees need secure access from their laptops to internal applications that run in a VPC. The employees work from home networks and travel often. The company wants a managed VPN service and does not want to run its own VPN servers on Amazon EC2. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Set up AWS Client VPN and have employees connect with an OpenVPN-based client" }
+  - { id: b, text: "Set up an AWS Site-to-Site VPN connection to each employee's home router" }
+  - { id: c, text: "Order an AWS Direct Connect connection and share it with the remote employees" }
+  - { id: d, text: "Move the applications to public subnets and restrict them with security groups" }
+correct: [a]
+explanation: "AWS Client VPN is a managed, client-based VPN service. Users connect from any location with an OpenVPN-based client and reach resources in AWS and in on-premises networks. AWS manages the service and it scales with the number of users, so the company does not have to run VPN servers."
+whyWrong:
+  b: "Site-to-Site VPN is a connection between your VPC and your own on-premises network, made through a customer gateway device. It connects networks, not individual laptops that move between locations."
+  c: "Direct Connect links an internal network to a Direct Connect location over a fiber-optic cable. It connects a site, not individual laptops on home networks."
+  d: "A public subnet is one whose route table has a route to an internet gateway. Placing internal applications there exposes them to the internet instead of giving employees private VPN access."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+tags: ["hybrid-network"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

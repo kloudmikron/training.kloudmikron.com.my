@@ -1,0 +1,14 @@
+id: saa-card-0024
+deck: "SAA-C03/d2/Amazon API Gateway"
+bullet: "2.1.k3"
+type: cloze
+front: "API Gateway caching has a default TTL of {{c1::300 seconds}} and a maximum TTL of {{c2::3,600 seconds}}."
+back: "A TTL of 0 disables caching."
+hint: null
+services: ["Amazon API Gateway"]
+sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

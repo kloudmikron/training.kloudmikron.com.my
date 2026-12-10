@@ -1,0 +1,34 @@
+id: saa-d1-0005
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.s3"
+services: ["AWS Firewall Manager", "AWS WAF", "AWS Organizations"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company has 25 AWS accounts in AWS Organizations, and new accounts are added every month. Each account hosts public Application Load Balancers. The security team must make sure that a standard set of AWS WAF rules is applied to every existing and future Application Load Balancer without relying on account owners. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Use AWS Firewall Manager with an AWS WAF policy that is scoped to Application Load Balancers in the organization" }
+  - { id: b, text: "Deploy the web ACL to each account with AWS CloudFormation StackSets and ask account owners to associate it" }
+  - { id: c, text: "Subscribe every account to AWS Shield Advanced and turn on automatic application layer DDoS mitigation" }
+  - { id: d, text: "Run a scheduled AWS Lambda function in each account that finds new load balancers and attaches a web ACL" }
+correct: [a]
+explanation: "AWS Firewall Manager applies AWS WAF policies centrally across the accounts of an organization. Firewall Manager automatically applies the policy to new resources in scope, including resources in accounts that join later. Its prerequisites are AWS Organizations, a Firewall Manager administrator account, and AWS Config turned on in the accounts."
+whyWrong:
+  b: "StackSets can deploy stacks, such as a web ACL, to many accounts with one operation. This option leaves the association of the web ACL with each new load balancer to the account owners, which the stem says must not be relied on."
+  c: "Shield Advanced protects against DDoS attacks. Firewall Manager is the service that sets up protections once and applies them across accounts, so it fits a company-standard set of AWS WAF rules."
+  d: "A custom Lambda function in every account must be built, deployed and maintained by the company. That is more operational work than a Firewall Manager policy that applies protections automatically."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-policies.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/fms-prereq.html"
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+tags: ["multi-account", "waf"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

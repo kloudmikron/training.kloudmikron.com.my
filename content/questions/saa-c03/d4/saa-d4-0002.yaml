@@ -1,0 +1,33 @@
+id: saa-d4-0002
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k2"
+services: ["AWS Organizations", "AWS Cost Explorer", "AWS Cost and Usage Report"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company in AWS Organizations puts a CostCenter tag on every resource. The finance team wants to break down monthly costs by cost center in AWS Cost Explorer and in AWS Cost and Usage Reports, but the tag does not appear there as an option. What should a solutions architect do?"
+options:
+  - { id: a, text: "Activate CostCenter as a user-defined cost allocation tag in the Billing console of the management account" }
+  - { id: b, text: "Create an AWS Budgets budget for each cost center and add a filter on the CostCenter tag to each budget" }
+  - { id: c, text: "Turn on AWS Config in every member account to record the CostCenter tag value on each resource" }
+  - { id: d, text: "Tag each member account in AWS Organizations with CostCenter instead of tagging individual resources" }
+correct: [a]
+explanation: "User-defined tags are tags that you define and apply to resources. You must activate them in the Billing and Cost Management console before they can appear in Cost Explorer or on a cost allocation report. Activating the CostCenter tag is the step that makes it available for the finance team's breakdown."
+whyWrong:
+  b: "AWS Budgets tracks costs and usage against thresholds. The stem's problem is that the tag does not appear in Cost Explorer and the cost reports, and the cost allocation tag documentation says tags must be activated before they appear there."
+  c: "AWS Config records and evaluates resource configurations. It is not the way to activate a tag for cost allocation, which the billing documentation says is done in the Billing and Cost Management console."
+  d: "The stem says the tag is on the resources and does not appear in cost tools. Tagging accounts instead does not carry out the activation step that the cost allocation tag documentation describes."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/custom-tags.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+tags: ["cost-allocation-tags"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

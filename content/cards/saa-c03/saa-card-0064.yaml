@@ -1,0 +1,14 @@
+id: saa-card-0064
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
+bullet: "2.2.s4"
+type: cloze
+front: "On an Application Load Balancer, cross-zone load balancing is {{c1::always on}} at the load balancer level. On Network and Gateway Load Balancers it is {{c2::off}} by default."
+back: "For an ALB you can turn cross-zone load balancing off at the target group level."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

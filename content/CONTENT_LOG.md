@@ -1,0 +1,150 @@
+# Content log
+
+## 2026-12-10 · Quill · SAA-C03 coverage matrix (no items)
+- Checked the SAA-C03 exam guide: v1.1 (published 2026-10-29). Checked on 2026-12-10. Source: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html
+- Wrote `coverage/saa-c03-coverage.csv` with 189 bullets, 118 in-scope services and 36 out-of-scope entries. Wrote `coverage/README.md`.
+- Legacy input: `aws-cert-trainer/explanations/focus/gaps.md` only, used for thin-area flags. No other legacy file was opened.
+- Targets: 459 questions and 410 cards. The conflict with the domain weights is open (see README).
+
+## 2026-12-10 · Quill · SAA-C03 groundwork: guide pages, live service lists, status checks, content guide (no items)
+- Read the guide v1.1 pages Technologies and Concepts (13 areas, all mapped to existing bullets) and Mentions of AWS Services (use official short names). No bullet or mapping rows changed.
+- Compared the CSV by script against the live in-scope page (118 unique services) and out-of-scope page (36 entries), checked 2026-12-10. No differences found. Revisions page still shows v1.1 (2026-10-29).
+- Service status checks, each now noted with `STATUS:` in the CSV notes:
+  - AWS Proton: do-not-recommend. End of support was 2026-10-07. https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html
+  - Standalone Glacier vaults: do-not-recommend. The S3 Glacier storage classes: keep. https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html
+  - Snow Family: flag-legacy. No devices are offered to new customers. https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+  - AWS Data Pipeline: do-not-recommend. Closed to new customers, maintenance mode. https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html
+- CSV: notes changed on 10 rows (4 service rows, 6 bullet rows). Card targets: Proton 1 → 0, Snow Family 3 → 1, so the card total is now 407. Question targets are unchanged at 459.
+- Wrote `docs/CONTENT_GUIDE.md`. It is calibrated from the official SAA-C03 sample PDF (10 questions, measured by script for counts and patterns only; no sample text copied) and the guide's Response types section.
+- Legacy input: none opened in this task.
+
+## 2026-12-10 · Bryan · Content tooling and focus-* near-copy check (no items)
+- `content:check` is in place. On the empty bank: 0 errors, 4 coverage warnings (0/189 bullets at minimum).
+- Near-copy check of the 50 legacy `focus-*` items against 1,581 dump items. Scores only, no text read:
+  - **reject 2:** focus-8, focus-31
+  - **review 3:** focus-32, focus-35, focus-37. These are treated as rejected (decision 0001).
+  - **ok 45**
+
+  The scores are in `.local/nearcopy-2026-12-10.csv` (local only). The 45 ok items may become drafts. Each must still be rewritten into the new schema with sources and why-wrong, re-run through `content:nearcopy`, and verified by Verity.
+- Aggregate format numbers from the SAA dump are in `docs/legacy-style-stats.md`: stem median 64 words, options median 20 words, multi-answer 11.9%, 4 options 87.8%.
+- Bryan: added `bullet_id` column to `coverage/saa-c03-coverage.csv` (ids unchanged from row order). Card target is now 407 (Quill status check); plan D20 note updated.
+
+- 2026-12-10 · Quill · CONTENT_GUIDE v0.2: added the required `bullet` field (the CSV `bullet_id`), and the multi-answer wording rule now matches content:check ("(Select N.)" or "(Choose N.)").
+
+## 2026-12-10: topic ids locked
+- 189 SAA-C03 topic ids locked in `content/coverage/saa-c03-coverage.ids.json`. New topics get ids only through `npm run content:ids`.
+
+## 2026-12-10: SAA-C03 batch A (50 draft questions) · Quill
+- Files: `content/questions/saa-c03/d1..d4/`, saa-d1-0001..0015, saa-d2-0001..0013, saa-d3-0001..0012, saa-d4-0001..0010 (0101+ kept free for batch B). All `status: draft`, `author: quill`, guide 1.1.
+- Split d1 15 / d2 13 / d3 12 / d4 10. 30 thin bullets with 1 question each, plus 20 extra bullets with 1 question each: 1.1.k4 1.1.s3 1.2.k1 1.2.k2 1.2.k6 1.3.s3 1.3.s6 · 2.1.k3 2.1.k16 2.2.k6 2.2.k9 2.2.s7 · 3.1.k3 3.2.s1 3.2.s4 3.4.k1 3.4.s1 3.5.s1 · 4.1.s9 4.3.k7.
+- Difficulty L1/L2/L3: d1 5/7/3, d2 4/7/2, d3 4/6/2, d4 3/5/2 (total 16/25/9). Type: 40 single, 10 multi "(Select TWO.)", with 5 options each.
+- Service rules: no Proton. Snow Family (Snowball Edge) and Data Pipeline appear only as wrong options (d2-0010, d3-0006, d4-0008, d4-0010). No Glacier vaults.
+- Sources: 60+ docs.aws.amazon.com / aws.amazon.com pages. Each was fetched and grepped for the deciding fact before use, and pages that were only redirect or JS shells were replaced. No legacy bank files and no AWS sample questions were opened while writing. The hibernation item (d4-0005) uses an Auto Scaling warm pool scenario that does not match the sample.
+- Checks: `npm run content:check` gave 0 errors (links checked) and 4 coverage/mock warnings. `npm run content:nearcopy` gave reject 0 · review 0 · ok 50.
+- Open: qualifier use is 17/50 (34%), below the guide's 50–60%. Waiting for Verity's review.
+
+## 2026-12-10: launch targets (owner, decision 0003) · Bryan
+- Card targets now match question targets on every topic: 459 questions and 459 cards (81 topics at 3, 108 at 2). Before this, the targets were 459 questions and 407 cards.
+- Cap of 3 per topic (`maxPerBullet`), to be raised to 5 later. `content:check` fails on unmatched targets or anything over the cap.
+- No pre-publish human spot-check. The owner's list of questionable items from the live app sends each item back to `draft` for Verity to re-check.
+
+## 2026-12-10: SAA-C03 batch A verified and published (50/50) · Verity
+- Checked each item against its cited pages (fetched 2026-12-10), plus extra AWS pages where a claim was not on a cited page. Marked answers, whyWrong reasons, service names and service-status rules (no Proton; Snow Family and Data Pipeline only as wrong options in d2-0010, d3-0006, d4-0008, d4-0010; no Glacier vaults) all hold. No legacy folder or sample/dump content was opened.
+- Published 50, reviewer verity, reviewedAt 2026-12-10. Held back 0.
+- Fixes (no stem or key changes):
+  - d2-0010: explanation said Express is priced by requests and duration; the pricing page also bills memory. Wording now says requests, duration and memory. Added https://aws.amazon.com/step-functions/pricing/.
+  - d4-0001: presigned-URL whyWrong was not on the cited page. Added RequesterPaysExamples.html, which says the bucket owner is charged when a URL is signed with the owner's credentials. CloudFront whyWrong (distribution owner pays) rests on CloudFront pricing; not added as a source.
+  - d1-0005: "applies to new resources and accounts" was not on the cited pages. Added fms-chapter.html.
+  - d2-0003: AMQP/STOMP support was not on the cited page. Added amazon-mq-basic-elements.html. JMS is not stated there.
+  - d4-0003: Free Tier whyWrong had no source. Added useconsolidatedbilling-discounts.html (that page was a shell when fetched; the claim was confirmed through AWS docs search only).
+  - d2-0004: "neural machine translation" is not on the Translate page. Now "machine learning translation".
+- Aurora lag wording (d2-0008, d2-0011): "latency typically under one second" matches the Aurora global database page ("typically under a second"). No change.
+- Watch: d3-0008 option a (static anycast IPs) is true for Global Accelerator, but CloudFront can now offer static IPs too. It still holds because the other options are false and CloudFront has no UDP.
+- Checks: content:check 0 errors, 5 warnings (links checked). content:nearcopy reject 0, review 0, ok 50.
+
+## 2026-12-10: 4 batch A items back to draft · Bryan
+- saa-d4-0001 (whyWrong d, CloudFront billing, has no source), saa-d2-0003 (JMS support has no fetched source), saa-d4-0003 (Free Tier claim confirmed by search only): sent back to Verity for a source or a wording fix.
+- saa-d3-0008: option a (static anycast IPs) is not a difference from CloudFront, which now offers static IPs, so the "better than CloudFront" stem is ambiguous. Quill rewrites the stem, then Verity re-checks.
+- 46 of 50 batch A items stay published.
+
+## 2026-12-10: saa-d3-0008 stem rewrite · Quill
+- Stem no longer compares against CloudFront; it now asks which TWO Global Accelerator capabilities meet the UDP, latency and allow-list needs. Option a reworded (no "fixed" giveaway), explanation drops the CloudFront line. Correct stays [a, b]; status draft, reviewer null. content:check 0 errors; content:nearcopy 0 reject / 0 review. Needs Verity re-check.
+
+- 2026-12-10 · Verity · Re-check of 3 items Bryan returned; all republished (reviewer verity). d4-0001: whyWrong d reworded to rest only on fetched pages (CloudFront usage-based charges; Requester Pays needs authenticated requesters); added https://aws.amazon.com/cloudfront/faqs/. d2-0003: JMS kept; added https://aws.amazon.com/amazon-mq/features/ (JMS 1.1/2.0, AMQP, STOMP, fetched). d4-0003: whyWrong c reworded to "one Free Tier per organization" per the CloudFront FAQ; replaced the unfetchable useconsolidatedbilling-discounts.html with https://aws.amazon.com/cloudfront/faqs/. d3-0008 not touched (draft, Quill).
+
+- 2026-12-10 · Verity · Source audit of all published batch A items (every explanation and whyWrong line checked against fetched AWS pages). Sources added or whyWrong/explanations reworded on every d1-d4 item to rest only on fetched pages; unsourced absolutes removed. saa-d3-0008 re-verified against Global Accelerator intro pages, FAQ and CloudFront pages, then published (reviewer verity). d4-0003 c: CloudFront FAQ only states one Free Tier per Organization in a CloudFront context; reworded to the AWS Billing consolidated-billing page (Free Tier applies to total usage across the organization) and the AWS Free Tier terms. Stems, keys and counts unchanged. content:check 0 errors (links checked); content:nearcopy reject 0, review 0, ok 50.
+- 2026-12-10 · Bryan · saa-d3-0008 option b: "nearest healthy endpoint" changed to "optimal healthy endpoint based on the user's location", to match the Global Accelerator docs Verity cited. Same meaning, key unchanged.
+- Watch list: ACM email validation is being phased out through 2027 (d1-0014). AWS Support plan names change on 2027-01-01 (Developer Support is retired, Business Support+ replaces Business Support).
+
+## 2026-12-10: SAA-C03 batch A concept cards (50) · Quill
+- Files: `content/cards/saa-c03/saa-card-0001..0050.yaml`, one card for each batch A bullet (decision 0003: cards = questions, here 1 each). All `status: draft`, `author: quill`, `reviewer: null`.
+- Types: 28 basic, 15 cloze, 7 scenario. Every back is under 40 words; `services` use coverage CSV names; deck `SAA-C03/<domain>/<Service>`.
+- Each card tests a fact that supports its topic without repeating or giving away its batch A question. Two cards were moved off their first choice because they hinted at the answer (4.1.k2 → AWS Budgets forecast alerts, 4.2.k1 → Savings Plans types).
+- Sources: every source URL was fetched on 2026-12-10 and the back's fact was found on the page. Replaced: acm-regions.html (empty shell) → CloudFront cnames-and-https-requirements.html; sns-common-scenarios.html (shell) → sns-sqs-as-subscriber.html; ec2-instance-resize.html (fact not on page) → change-instance-type-of-ebs-backed-instance.html; DMS Welcome.html (fact not on page) → card rewritten to data validation (CHAP_Validating.html). The RDS Proxy 66% figure is only on https://aws.amazon.com/rds/proxy/, not in the user guide.
+- Dropped facts: the Lambda maximum timeout is now 1,800 seconds on configuration-timeout.html (no longer 15 minutes), so no card uses it; the 3.2.s4 card uses the memory range instead.
+- Service rules: no Proton, Snow Family, Data Pipeline or Glacier vaults on any card.
+- Checks: `content:check` 0 errors, 5 warnings (links checked). `content:nearcopy` (questions) reject 0, review 0, ok 50. The script scores questions only, so the cards were also scored as front+back text through `--dir` on a temp copy: first run 1 review (saa-card-0049, 0.39), reworded, rerun reject 0 · review 0 · ok 50.
+- Open: waiting for Verity's review.
+
+## 2026-12-11: SAA-C03 batch A concept cards (50) reviewed · Verity
+- Result: saa-card-0001..0050 all published (reviewer `verity`, reviewedAt 2026-12-11). None left draft.
+- Method: every source URL (52 pages) fetched fresh on 2026-12-11 (all HTTP 200); each front/back fact and cloze number found on the page: KMS rotation 365 / 90-2,560 days, AssumeRole 1 h default / 12 h max (role chaining 1 h), Parameter Store 4 KB / 8 KB and 10,000 / 100,000, API Gateway cache TTL 300 / 3,600 s, Kinesis 24 h / 8,760 h (365 d), shard write 1 MB/s or 1,000 records/s (read 2 MB/s, 2,000), Lambda memory 128-10,240 MB, SQS visibility 30 s / 12 h, Deep Archive 180 d (Glacier IR and FR 90 d, Standard-IA 30 d), hibernation < 150 GiB Linux + encrypted root, RDS Proxy "up to 66%" (aws.amazon.com/rds/proxy states it for Aurora and RDS, and for RDS and Aurora Multi-AZ; the card's wording matches), instance type change only while stopped (0046), DMS validation compares each row (0048).
+- Each card checked against its same-bullet batch A question: no card states or hints at that question's answer (one weak hint fixed, see 0035).
+- Fixes: 0005 added source enable-config.html (page states "To use Firewall Manager, you must enable AWS Config"; fms-prereq.html has AWS Config only as a step title). 0011 added source privatelink/concepts.html (the "entry point for traffic" wording is on that page, not the original). 0035 back "Memory is the main sizing setting..." -> "128 MB is the default setting and also the lowest possible value." (the old back hinted at saa-d3-0007's answer; the new fact is on configuration-memory.html). 0049 added source glacier-storage-classes.html (confirms 90 / 90 / 180 d).
+- Notes (not blocking): card `services` are a superset of the coverage CSV for 0001, 0005, 0014, 0016, 0023, 0028, 0036, 0042, 0043, 0049 (the CSV lists none or other services for those bullets); all names are current. 0005 says "three prerequisites"; the docs list a fourth step (AWS Marketplace) only for third-party policies. 0033: the Kinesis limits page also mentions 10 MiB bursts for large records; the 1 MB/s and 1,000 records/s figures are the stated per-shard limit.
+- Checks: `npm run content:check` (links checked) 0 errors, 4 warnings (coverage minimums, services without items, mock assembly). Nothing in questions/ touched.
+
+## 2026-12-11: SAA-C03 batch B (31 draft questions rebuilt from legacy focus-* candidates) · Quill
+- Input: `.local/focus-candidates.json` only (45 cleared candidates). Nothing in `../aws-cert-trainer/` was opened. Every item was rewritten from AWS docs in house style; the scenarios, options and explanations are new.
+- Files: d1 `saa-d1-0101..0110` (10), d2 `saa-d2-0101..0111` (11), d3 `saa-d3-0101..0107` (7), d4 `saa-d4-0101..0103` (3). All `status: draft`, `author: quill`, `examGuideVersion "1.1"`, and tags include `legacy-focus` and the source `focus-N`.
+- Map: 7→d1-0101, 17→d1-0102, 18→d1-0103, 19→d1-0104, 20→d1-0105, 21→d1-0106, 23→d1-0107, 34→d1-0108, 45→d1-0109, 49→d1-0110; 1→d2-0101, 3→d2-0102, 5→d2-0103, 6→d2-0104, 15→d2-0105, 16→d2-0106, 36→d2-0107, 38→d2-0108, 39→d2-0109, 40→d2-0110, 50→d2-0111; 4→d3-0101, 10→d3-0102, 11→d3-0103, 13→d3-0104, 14→d3-0105, 47→d3-0106, 48→d3-0107; 2→d4-0101, 9→d4-0102, 43→d4-0103.
+- Dropped (14):
+  - Premise no longer holds: focus-44 (AWS Proton, end of support 2026-10-07). focus-41 (VMware Cloud on AWS): aws.amazon.com/vmware, fetched 2026-12-11, no longer mentions it and points to Amazon EVS, which is not in guide v1.1 scope.
+  - Out of scope: focus-22 (AWS Elastic Disaster Recovery is not in the guide v1.1 in-scope service list).
+  - Duplicates the topic of a published batch A item: focus-12 (Wavelength), focus-24 (pilot light), focus-25 (warm standby), focus-26 (Requester Pays), focus-27 (X-Ray), focus-29 (cost allocation tags), focus-30 (Parquet conversion), focus-33 (immutable infrastructure), focus-42 (Keyspaces), focus-46 (ECS Anywhere).
+  - Duplicate and close to an AWS sample-question theme: focus-28 (EC2 hibernation).
+- Answers or angles changed from the legacy key:
+  - focus-50: the answer is now AWS Step Functions, as a migration away from Data Pipeline (was AWS Data Pipeline).
+  - New angle with a different answer, to avoid repeating batch A topics: focus-17 (KMS custom key store backed by CloudHSM, was CloudHSM directly); focus-18 (GuardDuty delegated administrator and auto-enable, Select TWO, was Detective); focus-23 (AWS Backup cross-Region copy, was a generic backup-and-restore strategy).
+  - Other items keep the legacy service as the answer with new scenarios: focus-20 (Firewall Manager security group policy, was WAF/Shield policies), focus-34 (Comprehend PII redaction, was sentiment and key phrases), focus-14 (MSK Serverless), focus-15 (AppFlow scheduled incremental flow), focus-16 (MQ active/standby), focus-21 (Client VPN with AD-group authorization rules), focus-36 (Translate custom terminology), focus-47 (EKS Anywhere for air-gapped sites), focus-49 (ECR enhanced scanning).
+- Mix: difficulty 8 easy / 16 medium / 7 hard (d1 3/5/2, d2 3/6/2, d3 2/4/1, d4 1/1/1). 2 multi-answer items (d1-0103, d2-0103). 16 of 31 stems use a qualifier (52%).
+- Sources: every URL was fetched on 2026-12-10/11 and the key fact was found on the page. Replaced empty shell pages: wellarchitected intro.html → milestones.html + workloads.html; amazon-mq active-standby-broker-deployment.html → amazon-mq-broker-architecture.html; amplify/latest welcome (Gen 2 page) → amplify/hosting welcome.html + pr-previews.html.
+- Checks: `content:check` (links checked) 0 errors, 4 warnings. `content:nearcopy` reject 0, review 0, ok 81 (whole bank).
+- Open: waiting for Verity's review, including her near-copy check against the focus-* originals.
+
+## 2026-12-11 · Batch B structure review (decision 0002) · Bryan
+- `content:nearcopy`: reject 0 · review 0 · ok 81. Batch B items at or above 0.25: saa-d1-0102 (0.263), saa-d1-0101 (0.261), saa-d4-0102 (0.256). Phrase containment was low on all three (0.025–0.069), so the score comes from shared topic, not wording.
+- Manual structure review against the nearest legacy item (check only, nothing reused):
+  - d1-0102: a regulatory requirement for single-tenant HSM key material, answered with a CloudHSM-backed custom key store. The legacy item asks about general key control with SSE-KMS. Different requirement, options and answer. **Pass.**
+  - d1-0101: an account-growth landing zone with self-service accounts. The legacy item is audit plus FSBP compliance, and its options argue about account placement. Same service family, different scenario and different distractors. **Pass.**
+  - d4-0102: agentless discovery for rightsizing. The legacy item is a lift-and-shift "choose three" with a different answer. **Pass.**
+- 31 drafts sent to Verity.
+
+## 2026-12-11: SAA-C03 batch B questions (31) reviewed · Verity
+- 30 published (reviewer verity, reviewedAt 2026-12-11); 1 left draft: saa-d4-0102 (AWS Application Discovery Service is no longer open to new customers and, with Migration Hub, retires 2027-03-31 per the AWS docs; question needs a rewrite around AWS Transform / current discovery tooling, by Quill).
+- Every cited source was opened fresh. Where a whyWrong line or stem detail had no support on a cited page, it was reworded or a source was added (no new facts introduced). Examples: d1-0101 stem "central log archive account" -> "centrally collected security logs"; d1-0110 stem "pushed months ago" -> "already in its repositories" and explanation now cites Inspector rescan on new CVE; d2-0111 "maintenance mode" -> "no longer available to new customers"; d2-0109 "managed notebooks/endpoint" -> managed/hosted environment; d3-0104 "single-digit millisecond" -> "low latency"; d3-0106 removed "supported by AWS" and rewrote explanation to the EKS deployment-options page, added Hybrid Nodes overview as source.
+- Changed-answer questions re-checked: d2-0111 (Step Functions, Data Pipeline not recommended), d1-0102, d1-0103 (Select TWO), d1-0107.
+- content:check 0 errors; content:nearcopy reject 0 / review 0.
+
+## 2026-12-11 · Batch B follow-up (assignment 4027e01c) · Quill
+
+**Bullet decisions (Verity's flags)**
+- saa-d2-0105 (AppFlow): moved 2.1.s3 → **2.1.k2** (AWS managed services with appropriate use cases). The item is about picking a managed SaaS-to-AWS integration service, not about loose coupling. Same task (2.1); 2.1.k2 goes from 0 to 1 question. Only the `bullet:` line changed; stem and answers untouched.
+- saa-d2-0104 (Well-Architected Tool): **kept on 2.2.s4**. It is a reliability review that finds high-risk issues, and no other d2 bullet fits better. 2.2.s4 now has 2 questions.
+- saa-d4-0101 (Device Farm): **kept on 4.2.s3**. Choosing a pay-per-use managed device service over owning a device fleet is a cost-effective compute choice; no d4 bullet fits better.
+- saa-d4-0103 (License Manager): **kept on 4.2.k4**. Compute purchasing options include Dedicated Hosts and BYOL; no d4 bullet fits better.
+
+**saa-d4-0102 replaced (id reused).** The Application Discovery Service draft was never published, so I overwrote it under the same id. The new item covers gp2 → gp3 with Elastic Volumes, on bullet **4.1.k6** (block storage options), which previously had 0 questions. It is difficulty 2, `status: draft`. It does not mention ADS or Migration Hub. Sources: ebs/latest/userguide/general-purpose.html, requesting-ebs-volume-modifications.html and ebs-volume-types.html.
+
+**Cards saa-card-0051..0081 (31, all draft, author quill).** There is one card per batch B question, with one fact per card. No card gives away its question's answer; each was checked against the correct option. The mix is 15 basic, 13 cloze and 3 scenario. Every back is under 40 words, and every fact was confirmed on its source page.
+- 0051 1.1.k1 RAM sharing scope · 0052 1.3.s2 S3 default SSE-S3 · 0053 1.2.k5 Cognito user vs identity pool · 0054 1.2.s1 SG rule source/destination · 0055 1.2.k3 NACL rule numbering · 0056 1.2.s4 Direct Connect not encrypted by default · 0057 1.3.s5 Replication needs versioning · 0058 1.3.k3 Object Lock modes · 0059 1.3.s1 Config conformance pack · 0060 1.2.s3 WAF rate-based rule
+- 0061 2.1.k12 Lambda function URL · 0062 2.1.k5 EventBridge archive/replay · 0063 2.2.s3 CloudWatch alarm states · 0064 2.2.s4 ELB cross-zone defaults · 0065 2.2.s4 RDS Multi-AZ standby no reads · 0066 2.1.k2 Transfer Family protocols · 0067 2.2.k2 Rekognition · 0068 2.2.k2 Lex V2 · 0069 2.2.s8 DocumentDB MongoDB compatibility · 0070 2.1.s5 provisioned concurrency · 0071 2.1.k16 Standard vs Express duration
+- 0072 3.5.k7 Data Firehose · 0073 3.5.k2 multipart upload 100 MB · 0074 3.4.s3 spread group 7 per AZ · 0075 3.2.k2 CloudFront Functions vs Lambda@Edge · 0076 3.5.s2 enhanced fan-out 2 MB/s · 0077 3.2.k6 ECS task definition · 0078 3.3.s4 DynamoDB global tables
+- 0079 4.2.s3 Lambda pricing · 0080 4.2.k4 Spot 2-minute notice · 0081 4.1.k6 st1/sc1 throughput. The boot-volume fact was left out because it would rule out a distractor in d4-0102.
+
+Parity: for every bullet, the active card count equals the active question count (published plus the d4-0102 draft). That holds across 69 bullets with 0 mismatches, and the maximum is 3 cards per bullet.
+
+**Checks (2026-12-11)**
+- `content:check` (links checked): questions 81 (80 published, 1 draft), cards 81, **0 errors, 5 warnings**. The warnings are coverage minimums and "28 bullets have different numbers of published questions and cards", because the new cards are draft until review. The fifth warning is that the mock is short by 1 in d4.
+- `content:nearcopy` (questions): reject 0 · review 0 · ok 81.
+- Card text (front + back, cloze markers stripped) via `--dir` on a temp copy: reject 0 · review 0 · ok 31.

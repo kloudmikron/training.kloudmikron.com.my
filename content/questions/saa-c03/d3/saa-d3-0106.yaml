@@ -1,0 +1,33 @@
+id: saa-d3-0106
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.k6"
+services: ["Amazon EKS Anywhere", "Amazon EKS", "Amazon ECS Anywhere"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A manufacturer runs Kubernetes workloads at a plant whose network is air-gapped from the internet for safety reasons. The platform team wants to create and upgrade Kubernetes clusters on its own servers at the plant by using tooling that is consistent with Amazon EKS. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Deploy Amazon EKS Anywhere clusters on the plant's own infrastructure" }
+  - { id: b, text: "Register the plant's servers with Amazon ECS Anywhere and run tasks" }
+  - { id: c, text: "Create an Amazon EKS cluster in a Region and add hybrid nodes at the plant" }
+  - { id: d, text: "Create an Amazon EKS cluster in the nearest AWS Local Zone to the plant" }
+correct: [a]
+explanation: "Amazon EKS Anywhere is the EKS option for self-contained, air-gapped environments. It automates infrastructure setup and Kubernetes cluster lifecycle operations in on-premises and edge environments, so the platform team can create and upgrade clusters on its own servers. Unlike Amazon EKS, it is a customer-managed product. Because the clusters run on the plant servers, they do not depend on a connection to an AWS Region."
+whyWrong:
+  b: "Amazon ECS Anywhere registers external instances to Amazon ECS clusters, which run ECS tasks rather than Kubernetes clusters."
+  c: "EKS Hybrid Nodes join on-premises servers to a cluster whose Kubernetes control plane is AWS-managed in an AWS Region, and they require a reliable connection from the on-premises environment to that Region, which an air-gapped plant does not have."
+  d: "A Local Zone is an AWS location in a metro area, not the plant's own servers, and it cannot be reached from an air-gapped network."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/hybrid-nodes-overview.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+tags: ["legacy-focus", "focus-47", "eks-anywhere", "hybrid"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

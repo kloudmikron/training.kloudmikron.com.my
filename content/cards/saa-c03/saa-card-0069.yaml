@@ -1,0 +1,14 @@
+id: saa-card-0069
+deck: "SAA-C03/d2/Amazon DocumentDB"
+bullet: "2.2.s8"
+type: basic
+front: "Why can many MongoDB applications move to Amazon DocumentDB with few code changes?"
+back: "Amazon DocumentDB is MongoDB compatible, so the same application code, drivers and tools often work as they are."
+hint: null
+services: ["Amazon DocumentDB"]
+sources: ["https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

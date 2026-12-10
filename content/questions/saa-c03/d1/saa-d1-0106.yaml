@@ -1,0 +1,33 @@
+id: saa-d1-0106
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.s4"
+services: ["AWS Client VPN", "AWS Directory Service", "Amazon VPC"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's remote employees need secure access to applications in a VPC from their laptops. Employees must sign in with their existing on-premises Active Directory credentials. Only members of the Finance AD group may reach the finance subnet, while all employees may reach the shared tools subnet. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use AWS Client VPN with Active Directory authentication and authorization rules for each AD group" }
+  - { id: b, text: "Use AWS Site-to-Site VPN from each laptop and filter traffic with network ACLs on each subnet" }
+  - { id: c, text: "Use AWS Client VPN with mutual certificate authentication and one security group for all users" }
+  - { id: d, text: "Use AWS Direct Connect from the head office and give remote employees a jump host in the VPC" }
+correct: [a]
+explanation: "AWS Client VPN is a managed, client-based VPN for remote users. It supports Active Directory authentication, so users sign in with existing directory credentials through AWS Directory Service. Authorization rules can grant access to specific network ranges based on AD group membership, so only the Finance group reaches the finance subnet while everyone reaches the shared subnet."
+whyWrong:
+  b: "Site-to-Site VPN connects networks through customer gateway devices, not individual laptops, and network ACLs cannot tell which AD group a user belongs to."
+  c: "Mutual certificate authentication does not use AD credentials, and a single security group gives every user the same access instead of access per group."
+  d: "Direct Connect is a dedicated link from a fixed location. It does not provide remote user access or group-based authorization for laptops."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/client-authentication.html"
+  - "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-rules.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+tags: ["legacy-focus", "focus-21", "client-vpn", "active-directory"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

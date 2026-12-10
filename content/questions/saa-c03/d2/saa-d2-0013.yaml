@@ -1,0 +1,32 @@
+id: saa-d2-0013
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s7"
+services: ["Amazon EC2", "Amazon CloudWatch"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs a legacy licensing server on a single Amazon EC2 instance. The software is tied to the instance's private IP address and cannot be changed or clustered. The company wants the instance to come back automatically if the underlying host fails, with the same instance ID and IP addresses. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use EC2 automatic instance recovery, adding a CloudWatch alarm with the recover action if needed" }
+  - { id: b, text: "Put the instance in an Auto Scaling group with a minimum, maximum, and desired size of one" }
+  - { id: c, text: "Create an AMI every hour and launch a new instance from the latest AMI after a failure" }
+  - { id: d, text: "Place the instance behind a Network Load Balancer that has target health checks turned on" }
+correct: [a]
+explanation: "Automatic instance recovery moves the instance to a different host. A recovered instance is identical to the original, and the preserved elements include the instance ID, the public, private and Elastic IP addresses, the instance metadata and the attached EBS volumes. Simplified automatic recovery is enabled by default on supported instances, and CloudWatch action based recovery requires manual configuration."
+whyWrong:
+  b: "Auto Scaling replaces terminated or impaired instances to maintain the desired capacity. A replacement is a new instance, so the stem requirement of the same instance ID is not met."
+  c: "Launching a new instance from an AMI creates a new instance, so it does not keep the same instance ID. It also needs someone or something to launch it after a failure."
+  d: "A Network Load Balancer routes requests to registered targets. It does not move the instance to a new host with the same instance ID and IP addresses."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+tags: ["legacy", "resilience"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

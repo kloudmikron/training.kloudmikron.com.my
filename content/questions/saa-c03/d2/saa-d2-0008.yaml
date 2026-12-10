@@ -1,0 +1,32 @@
+id: saa-d2-0008
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s6"
+services: ["Amazon Aurora", "Amazon Route 53", "AWS Backup"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A payment service runs on Amazon EC2 behind an Application Load Balancer, with an Amazon Aurora PostgreSQL database, in one Region. The business requires recovery in another Region within 15 minutes and accepts only a few seconds of data loss. The recovery Region must accept traffic as soon as DNS fails over, without launching servers first, but it can start at reduced capacity. Which approach meets these requirements MOST cost-effectively?"
+options:
+  - { id: a, text: "Warm standby, with an Aurora global database and a small, always-running copy of the application that scales out after failover" }
+  - { id: b, text: "Pilot light, with an Aurora global database and application AMIs that are launched in the recovery Region only after a disaster" }
+  - { id: c, text: "Backup and restore, with AWS Backup copies of Aurora snapshots and AMIs that are restored in the recovery Region" }
+  - { id: d, text: "Multi-site active/active, with full production capacity in both Regions and Route 53 latency-based routing" }
+correct: [a]
+explanation: "Warm standby deploys a scaled-down version of the core workload in the recovery Region, so it is already running when the DNS fails over, and it can then scale out. An Aurora global database replicates with latency typically under a second, and its RTO can be in the order of minutes, which fits the 15 minute RTO and the few seconds of data loss. Reduced capacity costs less than full active/active."
+whyWrong:
+  b: "In pilot light, the core infrastructure is ready and you switch on and scale out the application servers at recovery. The stem requires the Region to accept traffic without launching servers first."
+  c: "Backup and restore rebuilds the workload from backups after a disaster. That does not give a Region that is already running and able to accept traffic when DNS fails over."
+  d: "Multi-site active/active runs full production capacity in both Regions all the time. The stem says the recovery Region can start at reduced capacity, so this costs more than needed."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html"
+tags: ["disaster-recovery"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

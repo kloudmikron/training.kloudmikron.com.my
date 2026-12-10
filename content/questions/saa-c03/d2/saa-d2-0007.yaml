@@ -1,0 +1,36 @@
+id: saa-d2-0007
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k12"
+services: ["AWS X-Ray", "Amazon CloudWatch", "AWS Lambda", "Amazon API Gateway"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's serverless order API uses Amazon API Gateway, several AWS Lambda functions, and Amazon DynamoDB. Customers report that some requests are slow, but the average CloudWatch metrics for each service look normal. The team needs to follow single requests from start to finish and see which component adds the latency. What should the team do?"
+options:
+  - { id: a, text: "Turn on AWS X-Ray active tracing for the API Gateway stage and the Lambda functions, then review the traces" }
+  - { id: b, text: "Build a CloudWatch dashboard that shows the average latency metric of each service side by side" }
+  - { id: c, text: "Turn on AWS CloudTrail data events for the Lambda functions and query the events with Amazon Athena" }
+  - { id: d, text: "Turn on VPC Flow Logs for the Lambda functions and analyze the logs with CloudWatch Logs Insights" }
+correct: [a]
+explanation: "AWS X-Ray collects data about the requests that an application serves. It shows information about each request and about calls the application makes to downstream AWS resources. API Gateway and Lambda both support X-Ray active tracing, so the team can follow single requests across the components."
+whyWrong:
+  b: "A dashboard of CloudWatch metrics shows metrics for each service. It does not trace single requests across services, which the stem requires."
+  c: "CloudTrail records actions taken by a user, role or AWS service as events for auditing. It is not a request tracing tool, so it does not show where a request spends time."
+  d: "VPC Flow Logs capture information about IP traffic going to and from network interfaces. They do not trace application requests across API Gateway, Lambda and DynamoDB."
+sources:
+  - "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html"
+  - "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-apigateway.html"
+  - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+  - "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+tags: ["observability"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

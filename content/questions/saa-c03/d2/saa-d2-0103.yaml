@@ -1,0 +1,34 @@
+id: saa-d2-0103
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s3"
+services: ["Amazon Managed Service for Prometheus", "Amazon Managed Grafana", "Amazon EKS"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company runs microservices on Amazon EKS that already expose Prometheus metrics. The site reliability team wants to keep using PromQL queries and shared dashboards to track error rates and latency for its availability targets. The team no longer wants to patch, scale or back up its own Prometheus and Grafana servers. Which combination of services should the team use? (Select TWO.)"
+options:
+  - { id: a, text: "Amazon OpenSearch Service to store the metrics and serve the team's dashboards" }
+  - { id: b, text: "Amazon Managed Service for Prometheus to ingest, store and query the metrics" }
+  - { id: c, text: "Amazon Managed Grafana to build and share dashboards from the metric data" }
+  - { id: d, text: "Amazon Kinesis Data Streams to collect the metrics from each microservice pod" }
+  - { id: e, text: "Self-managed Prometheus servers on Amazon EC2 in an Auto Scaling group" }
+correct: [b, c]
+explanation: "Amazon Managed Service for Prometheus is a serverless, Prometheus-compatible monitoring service, so existing exporters and PromQL queries keep working without servers to run. Amazon Managed Grafana is a managed Grafana service that connects to data sources including Amazon Managed Service for Prometheus and CloudWatch, giving shared dashboards with access control and no Grafana servers to patch."
+whyWrong:
+  a: "OpenSearch Service is a search and analytics engine used for cases such as log analytics. It is not Prometheus-compatible, so the team would not keep its PromQL queries."
+  d: "Kinesis Data Streams collects and processes streams of data records. It does not provide a Prometheus-compatible store with PromQL or dashboards."
+  e: "Self-managed Prometheus on EC2 keeps the patching, scaling and backup work that the team wants to stop doing."
+sources:
+  - "https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html"
+  - "https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html"
+  - "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+tags: ["legacy-focus", "focus-5", "prometheus", "grafana", "observability"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

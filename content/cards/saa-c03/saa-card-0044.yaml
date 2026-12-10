@@ -1,0 +1,14 @@
+id: saa-card-0044
+deck: "SAA-C03/d4/AWS Outposts"
+bullet: "4.2.k6"
+type: scenario
+front: "A site with limited space and small capacity needs wants AWS infrastructure on premises. Which AWS Outposts form factor?"
+back: "Outposts servers (industry-standard 1U or 2U). Outposts racks are industry-standard 42U racks."
+hint: null
+services: ["AWS Outposts"]
+sources: ["https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

@@ -1,0 +1,34 @@
+id: saa-d1-0001
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k5"
+services: ["Amazon RDS", "Amazon EC2"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company is moving a self-managed MySQL database from an Amazon EC2 instance to Amazon RDS for MySQL. The security team is updating its runbooks and wants to remove any task that the company will no longer perform after the move. Which task becomes the responsibility of AWS after the migration?"
+options:
+  - { id: a, text: "Applying operating system security patches to the database host" }
+  - { id: b, text: "Configuring security group rules that allow traffic to the database" }
+  - { id: c, text: "Managing database user accounts and the privileges granted to them" }
+  - { id: d, text: "Choosing whether to encrypt the database storage with an AWS KMS key" }
+correct: [a]
+explanation: "On Amazon EC2 the customer manages the guest operating system, including updates and security patches. Amazon RDS is a managed service: RDS performs operating system and engine maintenance on the DB instance during maintenance windows. Under the shared responsibility model, network access rules, database users and privileges, and the choice to encrypt data stay with the customer for both EC2 and RDS."
+whyWrong:
+  b: "Security groups are configured by the customer for both EC2 and RDS. AWS provides the firewall feature, but the customer still decides which traffic to allow."
+  c: "Database users and grants live inside the database engine. The customer keeps creating and managing them after the move to Amazon RDS."
+  d: "Encryption at rest is an option that the customer chooses when it creates the DB instance. AWS does not make this decision for the customer."
+sources:
+  - "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.MasterAccounts.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html"
+tags: ["shared-responsibility", "rds"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

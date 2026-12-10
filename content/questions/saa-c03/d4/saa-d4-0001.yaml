@@ -1,0 +1,34 @@
+id: saa-d4-0001
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k1"
+services: ["Amazon S3"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A research institute shares a 200 TB genomics dataset in an Amazon S3 bucket with partner universities that use their own AWS accounts. The institute will keep paying for storage, but it wants each university to pay the request and data transfer charges when that university downloads data. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Turn on Requester Pays for the bucket and have partners include the requester-pays header" }
+  - { id: b, text: "Move the dataset to S3 Intelligent-Tiering so that frequently downloaded objects cost less" }
+  - { id: c, text: "Share the dataset through presigned URLs that the institute generates for each university" }
+  - { id: d, text: "Create an Amazon CloudFront distribution for the bucket and give the universities its URL" }
+correct: [a]
+explanation: "Normally the bucket owner pays for all storage and data transfer for a bucket. With Requester Pays, the requester pays for requests and for data downloaded from the bucket, while the owner still pays for storage. Requesters must be authenticated AWS users and must state in each request that they accept the charges."
+whyWrong:
+  b: "S3 Intelligent-Tiering is designed to optimize storage costs by moving data automatically between access tiers. It does not make the requester pay for requests and data transfer, which the stem requires."
+  c: "A presigned URL uses the credentials of the IAM principal who generated it. It does not set up Requester Pays, where authenticated requesters accept the charges for requests and downloads."
+  d: "CloudFront delivers content through edge locations. It is not the S3 feature that makes authenticated requesters pay the request and download charges, which the stem asks for."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysExamples.html"
+  - "https://aws.amazon.com/cloudfront/faqs/"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+tags: ["cost", "data-sharing"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

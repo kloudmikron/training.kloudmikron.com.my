@@ -1,0 +1,33 @@
+id: saa-d4-0004
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k6"
+services: ["Amazon ECS Anywhere", "AWS Outposts"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "Because of data residency rules, a company must keep part of a containerized workload on servers in its own data center. The rest of the workload runs on Amazon ECS in AWS. The operations team wants to manage both sets of containers with the same ECS APIs and console, and the company does not want to buy new hardware. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Register the on-premises servers as external instances in an ECS cluster with Amazon ECS Anywhere" }
+  - { id: b, text: "Order an AWS Outposts rack and run the on-premises containers on ECS in a subnet on the Outpost" }
+  - { id: c, text: "Install a self-managed Kubernetes cluster on the servers and run a separate deployment pipeline" }
+  - { id: d, text: "Move the on-premises containers to AWS Fargate in the AWS Region closest to the data center" }
+correct: [a]
+explanation: "Amazon ECS Anywhere provides support for registering an external instance, such as an on-premises server or virtual machine, to your Amazon ECS cluster. ECS added the EXTERNAL launch type for creating services or running tasks on external instances. The servers the company already owns can therefore join the same cluster as the containers in AWS."
+whyWrong:
+  b: "AWS Outposts runs AWS resources, including ECS clusters, in AWS-installed Outpost racks at the customer site. The stem says the company does not want to buy new hardware."
+  c: "A separate Kubernetes cluster is not an ECS cluster, so it would not be managed with the ECS APIs and console that the stem requires, and it needs its own deployment pipeline."
+  d: "The stem says part of the workload must stay on servers in the company's own data center. Running those containers in an AWS Region would not keep them there."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+tags: ["hybrid-compute"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

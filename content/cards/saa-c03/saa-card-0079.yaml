@@ -1,0 +1,14 @@
+id: saa-card-0079
+deck: "SAA-C03/d4/AWS Lambda"
+bullet: "4.2.s3"
+type: cloze
+front: "Lambda charges for the number of {{c1::requests}} and for {{c2::duration}}."
+back: "Duration is metered per 1 ms and priced by the memory allocated, in GB-seconds."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://aws.amazon.com/lambda/pricing/"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

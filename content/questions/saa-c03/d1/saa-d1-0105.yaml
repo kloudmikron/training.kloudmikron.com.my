@@ -1,0 +1,32 @@
+id: saa-d1-0105
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k3"
+services: ["AWS Firewall Manager", "AWS Organizations", "Amazon EC2"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company with 45 accounts in AWS Organizations finds that teams often open SSH to 0.0.0.0/0 in security groups. The security team wants to find and automatically fix these rules in every account, and it wants accounts that join later to be covered without extra work. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an AWS Firewall Manager content audit security group policy with automatic remediation" }
+  - { id: b, text: "Deploy an AWS Config rule and a remediation runbook separately in each account as it joins" }
+  - { id: c, text: "Review the AWS Trusted Advisor security checks every week and remove the rules by hand" }
+  - { id: d, text: "Route all VPC traffic through AWS Network Firewall and drop inbound SSH from the internet" }
+correct: [a]
+explanation: "AWS Firewall Manager security group policies can audit security group rules across an organization to locate and remediate noncompliant rules, and they can also apply common security groups. Firewall Manager continuously maintains the policies and applies them to accounts and resources as they are added, so new accounts are covered automatically from one administrator account."
+whyWrong:
+  b: "AWS Config rules with remediation can fix the rules, but deploying and updating them account by account adds the ongoing work the company wants to avoid."
+  c: "Trusted Advisor inspects the account and makes recommendations, but a weekly manual review is not automatic remediation and leaves exposed rules in place between reviews."
+  d: "Network Firewall can block the traffic, but it requires redesigning routing in every VPC and leaves the noncompliant security group rules unchanged."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/security-group-policies.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
+  - "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+tags: ["legacy-focus", "focus-20", "firewall-manager", "security-groups"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

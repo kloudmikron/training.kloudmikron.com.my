@@ -1,0 +1,14 @@
+id: saa-card-0015
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.s6"
+type: basic
+front: "How does an S3 Object Lock legal hold differ from a retention period?"
+back: "A legal hold has no expiration date and stays until removed. Any user with the s3:PutObjectLegalHold permission can place or remove it."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

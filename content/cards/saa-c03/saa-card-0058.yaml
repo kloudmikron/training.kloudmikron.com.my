@@ -1,0 +1,14 @@
+id: saa-card-0058
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.k3"
+type: basic
+front: "How do S3 Object Lock compliance mode and governance mode differ?"
+back: "Compliance mode: no user, including the root user, can overwrite or delete a protected object version. Governance mode: users with special permissions can change or remove the lock."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

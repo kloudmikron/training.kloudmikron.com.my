@@ -1,0 +1,32 @@
+id: saa-d2-0009
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k3"
+services: ["Amazon ElastiCache", "Amazon RDS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A product catalog application reads from an Amazon RDS database. Most reads are for a small set of popular items, and database CPU usage is high. The team adds Amazon ElastiCache and wants the cache to hold only data that the application actually requests. The team accepts that the first read of each item will be slower. Which caching strategy should the team use?"
+options:
+  - { id: a, text: "Lazy loading, where the application loads an item into the cache only after a cache miss" }
+  - { id: b, text: "Write-through, where the application writes every database update to the cache as well" }
+  - { id: c, text: "Read replicas, where the application sends all reads to an RDS read replica instead" }
+  - { id: d, text: "Preloading, where a scheduled job copies the entire catalog into the cache every hour" }
+correct: [a]
+explanation: "With lazy loading, the application reads from the cache first. On a cache miss, it reads the item from the database and writes it to the cache. Only requested data is cached, which matches the requirement. The cost is extra latency on the first read of each item, which the team accepts."
+whyWrong:
+  b: "Write-through updates the cache whenever the database is written. That adds data to the cache whether or not it is requested, while the stem wants only data that is actually requested."
+  c: "An RDS read replica is a read-only copy of a DB instance. It is not an ElastiCache caching strategy."
+  d: "Copying the entire catalog into the cache every hour does not limit the cache to requested data, which the stem requires."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+tags: ["caching"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

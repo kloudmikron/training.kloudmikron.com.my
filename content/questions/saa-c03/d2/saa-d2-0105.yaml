@@ -1,0 +1,32 @@
+id: saa-d2-0105
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k2"
+services: ["Amazon AppFlow", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company wants to copy incident records from its ServiceNow instance into an Amazon S3 data lake every hour. Only records that were added or changed since the last run should be copied, to keep transfer volume small. The company wants a managed integration with no custom code to maintain. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an Amazon AppFlow flow with a schedule trigger and incremental transfer" }
+  - { id: b, text: "Create an Amazon AppFlow flow with an on-demand trigger and full transfer" }
+  - { id: c, text: "Run a scheduled AWS Lambda function that calls the ServiceNow REST API" }
+  - { id: d, text: "Use AWS DataSync to copy the ServiceNow records into the S3 bucket" }
+correct: [a]
+explanation: "Amazon AppFlow transfers data between SaaS applications such as ServiceNow and AWS services such as Amazon S3. Schedule-triggered flows run at a set frequency, and for these flows you can choose incremental transfer, which copies only records added or changed since the last successful run. This meets the hourly and small-volume requirements without custom code."
+whyWrong:
+  b: "An on-demand flow runs only when someone starts it, and full transfer copies a snapshot of all records each time, which increases transfer volume."
+  c: "A Lambda function can call the API, but the company would have to write and maintain the code, including tracking which records changed."
+  d: "DataSync works with storage systems such as NFS, SMB, HDFS and object storage, and with AWS storage services. It is not an integration for SaaS applications like ServiceNow."
+sources:
+  - "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html"
+tags: ["legacy-focus", "focus-15", "appflow", "saas-integration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

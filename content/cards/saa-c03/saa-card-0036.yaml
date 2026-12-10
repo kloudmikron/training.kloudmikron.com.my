@@ -1,0 +1,14 @@
+id: saa-card-0036
+deck: "SAA-C03/d3/Amazon CloudFront"
+bullet: "3.4.k1"
+type: basic
+front: "Which CloudFront feature does AWS recommend for restricting access to an Amazon S3 origin, instead of legacy origin access identity (OAI)?"
+back: "Origin access control (OAC), with an S3 bucket policy that allows the CloudFront service principal to access the bucket."
+hint: null
+services: ["Amazon CloudFront","Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

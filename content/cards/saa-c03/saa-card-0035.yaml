@@ -1,0 +1,14 @@
+id: saa-card-0035
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.s4"
+type: cloze
+front: "You can configure Lambda function memory from {{c1::128 MB}} to {{c2::10,240 MB}} in 1-MB increments."
+back: "128 MB is the default setting and also the lowest possible value."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

@@ -1,0 +1,14 @@
+id: saa-card-0052
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.s2"
+type: cloze
+front: "Since {{c1::January 5, 2023}}, Amazon S3 encrypts every new object upload with {{c2::SSE-S3}} by default, at no extra cost."
+back: "SSE-S3 uses 256-bit Advanced Encryption Standard (AES-256) and needs no change to applications."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

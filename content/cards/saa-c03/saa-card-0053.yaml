@@ -1,0 +1,14 @@
+id: saa-card-0053
+deck: "SAA-C03/d1/Amazon Cognito"
+bullet: "1.2.k5"
+type: basic
+front: "What is the difference between an Amazon Cognito user pool and an identity pool?"
+back: "A user pool is a user directory that signs users in and issues JSON web tokens. An identity pool exchanges a trusted token for temporary, limited-privilege AWS credentials."
+hint: null
+services: ["Amazon Cognito"]
+sources: ["https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

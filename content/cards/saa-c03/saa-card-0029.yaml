@@ -1,0 +1,14 @@
+id: saa-card-0029
+deck: "SAA-C03/d3/AWS Wavelength"
+bullet: "3.2.k2"
+type: basic
+front: "In a Wavelength Zone, which gateway carries traffic between the subnet and the telecommunication carrier network?"
+back: "A carrier gateway. It allows inbound traffic from the carrier network and outbound traffic to the carrier network and the internet."
+hint: null
+services: ["AWS Wavelength"]
+sources: ["https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

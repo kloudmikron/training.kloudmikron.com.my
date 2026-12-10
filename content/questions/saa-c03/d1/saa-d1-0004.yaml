@@ -1,0 +1,33 @@
+id: saa-d1-0004
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k5"
+services: ["Amazon Detective", "Amazon GuardDuty"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A security team receives Amazon GuardDuty findings about unusual API calls made by one IAM role. Analysts spend hours collecting AWS CloudTrail and VPC Flow Logs data by hand to see what the role did before and after each finding. The team wants a service that collects this data automatically and presents linked visualizations to speed up investigations. Which service should the team use?"
+options:
+  - { id: a, text: "Amazon Detective, which builds behavior graphs from collected log data" }
+  - { id: b, text: "Amazon Inspector, which runs automated vulnerability scans of workloads" }
+  - { id: c, text: "Amazon Macie, which runs sensitive data discovery jobs on S3 buckets" }
+  - { id: d, text: "AWS Security Hub, which runs checks against security standards" }
+correct: [a]
+explanation: "Amazon Detective helps analysts investigate security findings and quickly find their root cause. It automatically collects log data, such as CloudTrail and VPC Flow Logs, from AWS resources. It then uses machine learning, statistical analysis, and graph theory to build linked visualizations of the activity around a finding, including GuardDuty findings."
+whyWrong:
+  b: "Amazon Inspector is a vulnerability management service that scans Amazon EC2 instances, container images in Amazon ECR and Lambda functions for software vulnerabilities and unintended network exposure. It does not build linked visualizations of what an IAM role did."
+  c: "Amazon Macie discovers sensitive data in Amazon S3 by using machine learning and pattern matching. It is for sensitive data, not for investigating the activity of an IAM role."
+  d: "Security Hub CSPM collects security data and assesses the environment against security standards and best practices. Amazon Detective is the service in this list that builds investigation graphs from log data."
+sources:
+  - "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+  - "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  - "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+tags: ["security-services"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

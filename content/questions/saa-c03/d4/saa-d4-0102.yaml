@@ -1,0 +1,32 @@
+id: saa-d4-0102
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k6"
+services: ["Amazon EBS", "Amazon EC2"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs 120 Amazon EC2 instances. Each instance has a 100 GiB General Purpose SSD (gp2) boot volume. During busy periods the volumes run out of burst credits and slow down. The company needs a steady 3,000 IOPS on each volume without downtime. Which solution meets these requirements MOST cost-effectively?"
+options:
+  - { id: a, text: "Change each volume type from gp2 to gp3 by using Elastic Volumes while the volumes stay attached" }
+  - { id: b, text: "Increase each gp2 volume to 1,000 GiB so that the volume's baseline performance reaches 3,000 IOPS" }
+  - { id: c, text: "Change each volume type to Provisioned IOPS SSD (io2) and provision 3,000 IOPS on every volume" }
+  - { id: d, text: "Change each volume type to Throughput Optimized HDD (st1) to get higher throughput at lower cost" }
+correct: [a]
+explanation: "gp2 baseline performance is 3 IOPS per GiB, so a 100 GiB volume relies on burst credits to reach 3,000 IOPS. gp3 volumes give a consistent baseline of 3,000 IOPS and 125 MiB/s at any size, do not use burst performance, and cost 20 percent less per GiB than gp2. Elastic Volumes can change the volume type without detaching the volume, so there is no downtime."
+whyWrong:
+  b: "A 1,000 GiB gp2 volume would reach 3,000 baseline IOPS, but the company would pay for ten times more storage than it needs on every volume."
+  c: "io2 volumes deliver the IOPS, but provisioned IOPS SSD costs more than gp3, whose included 3,000 IOPS baseline already meets the requirement."
+  d: "st1 volumes are HDD volumes built for large sequential workloads. They are not supported as boot volumes and have low IOPS for random I/O."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+tags: ["ebs", "gp3", "cost-optimization"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null
+examGuideVersion: "1.1"

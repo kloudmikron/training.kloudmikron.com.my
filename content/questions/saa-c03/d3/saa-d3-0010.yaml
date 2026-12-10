@@ -1,0 +1,32 @@
+id: saa-d3-0010
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s1"
+services: ["AWS Lake Formation", "Amazon S3", "Amazon Athena"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company keeps sales data for all countries in one table in an Amazon S3 data lake that is registered with AWS Lake Formation. Analysts in each country query the table with Amazon Athena. Each analyst group must see only the rows for its own country, and no group may see the customer_email column. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create Lake Formation data filters with row filter expressions and an excluded column, and grant one to each group" }
+  - { id: b, text: "Copy the table into a separate S3 prefix for each country and write an IAM policy that allows each group one prefix" }
+  - { id: c, text: "Create a separate Athena workgroup for each country and set a different query result location for each workgroup" }
+  - { id: d, text: "Encrypt the rows of each country with a different AWS KMS key and allow each analyst group to use only one key" }
+correct: [a]
+explanation: "Lake Formation data filtering restricts access to certain data in query results for integrated query engines. It supports row-level security through row filtering, column-level security, and cell-level security, which combines row and column filtering. Granting each group a filter applies both rules when it queries the table."
+whyWrong:
+  b: "Copying the table for each country creates separate copies to maintain, and an IAM prefix policy by itself is not described as hiding a column such as customer_email. Lake Formation filters do this on one table."
+  c: "Athena workgroups are not described by the Lake Formation page as a way to restrict the rows or columns that users see. Data filters are the feature that restricts query results."
+  d: "AWS KMS manages encryption keys. Encrypting rows with different keys does not filter rows or columns in query results the way Lake Formation data filters do."
+sources:
+  - "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+tags: ["data-lake", "fine-grained-access"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

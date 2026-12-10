@@ -1,0 +1,14 @@
+id: saa-card-0066
+deck: "SAA-C03/d2/AWS Transfer Family"
+bullet: "2.1.k2"
+type: cloze
+front: "AWS Transfer Family supports file transfers over SFTP, {{c1::AS2}}, FTPS and FTP, plus browser-based transfers."
+back: "It is a fully managed service, so you run no file transfer servers yourself."
+hint: null
+services: ["AWS Transfer Family"]
+sources: ["https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

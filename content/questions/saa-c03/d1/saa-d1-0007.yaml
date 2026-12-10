@@ -1,0 +1,33 @@
+id: saa-d1-0007
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.k4"
+services: ["AWS CloudHSM", "AWS KMS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A payment company must generate and store its encryption keys in hardware security modules (HSMs) that are single-tenant and that only the company controls. Auditors require FIPS-validated HSMs at Level 3, and the company must manage the key lifecycle itself, with no shared HSM infrastructure. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use AWS CloudHSM clusters and manage the keys with the CloudHSM client tools" }
+  - { id: b, text: "Use AWS KMS customer managed keys with automatic yearly key rotation turned on" }
+  - { id: c, text: "Use AWS KMS keys with key material imported from the company's own systems" }
+  - { id: d, text: "Use AWS Secrets Manager to store the keys, encrypted with an AWS KMS key" }
+correct: [a]
+explanation: "AWS CloudHSM provides single-tenant HSMs in the company's own cluster. The HSMs are validated at FIPS 140-2 Level 3 or FIPS 140-3 Level 3 when the cluster runs in FIPS mode, and the company has exclusive control over how its keys are used. AWS KMS is a fully managed service, and CloudHSM is the AWS option for single-tenant HSMs that the customer controls."
+whyWrong:
+  b: "AWS KMS is a fully managed service that protects keys with a FIPS-validated HSM, but it does not give the company its own single-tenant HSM cluster. The KMS FAQ presents CloudHSM as the single-tenant option with exclusive customer control."
+  c: "Imported key material is still used within AWS KMS, which uses a copy of it. It does not move the keys into a single-tenant HSM cluster that only the company controls."
+  d: "AWS Secrets Manager helps manage, retrieve and rotate secrets such as database credentials and API keys. It is not an HSM service and does not provide dedicated hardware."
+sources:
+  - "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+  - "https://aws.amazon.com/kms/faqs/"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html"
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+tags: ["encryption", "key-management"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

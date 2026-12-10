@@ -1,0 +1,34 @@
+id: saa-d1-0011
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k2"
+services: ["Amazon VPC", "AWS PrivateLink", "Amazon S3"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "Amazon EC2 instances in private subnets upload large files to an Amazon S3 bucket in the same Region through a NAT gateway, and NAT data processing charges are high. The security team also requires that the bucket accept requests only when they arrive through a VPC endpoint in this VPC. Which combination of steps meets these requirements MOST cost-effectively? (Select TWO.)"
+options:
+  - { id: a, text: "Create an S3 gateway endpoint in the VPC and associate it with the private subnet route tables" }
+  - { id: b, text: "Add a bucket policy that denies requests unless the aws:SourceVpce condition matches the endpoint" }
+  - { id: c, text: "Create an S3 interface endpoint in each Availability Zone and turn on private DNS for Amazon S3" }
+  - { id: d, text: "Add a bucket policy that allows requests only from the Elastic IP address of the NAT gateway" }
+  - { id: e, text: "Move the instances to public subnets and send the S3 traffic through an internet gateway" }
+correct: [a, b]
+explanation: "A gateway endpoint for Amazon S3 adds a route to the selected route tables and keeps the traffic off the NAT gateway. Gateway endpoints have no additional charge. A bucket policy that denies access unless aws:SourceVpce equals the endpoint ID makes the bucket reject requests that do not arrive through that endpoint."
+whyWrong:
+  c: "Interface endpoints would also avoid the NAT gateway, but they are billed for each hour the endpoint is provisioned in each Availability Zone, plus data processing charges, while gateway endpoints have no additional charge."
+  d: "The traffic would still go through the NAT gateway, so its data processing charges remain, and the requests would not arrive through a VPC endpoint."
+  e: "An internet gateway lets resources in public subnets reach the internet when they have a public IP address. That traffic does not use a VPC endpoint, so the bucket would not see the endpoint it requires."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html"
+  - "https://aws.amazon.com/privatelink/pricing/"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+tags: ["vpc-endpoints", "cost"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"
