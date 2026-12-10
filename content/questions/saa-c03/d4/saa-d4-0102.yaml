@@ -17,16 +17,16 @@ correct: [a]
 explanation: "gp2 baseline performance is 3 IOPS per GiB, so a 100 GiB volume relies on burst credits to reach 3,000 IOPS. gp3 volumes give a consistent baseline of 3,000 IOPS and 125 MiB/s at any size, do not use burst performance, and cost 20 percent less per GiB than gp2. Elastic Volumes can change the volume type without detaching the volume, so there is no downtime."
 whyWrong:
   b: "A 1,000 GiB gp2 volume would reach 3,000 baseline IOPS, but the company would pay for ten times more storage than it needs on every volume."
-  c: "io2 volumes deliver the IOPS, but provisioned IOPS SSD costs more than gp3, whose included 3,000 IOPS baseline already meets the requirement."
+  c: "io2 volumes are built for workloads that need sub-millisecond latency or very high IOPS. The gp3 baseline of 3,000 IOPS is included in the price of storage and already meets the requirement, so io2 is not the most cost-effective choice."
   d: "st1 volumes are HDD volumes built for large sequential workloads. They are not supported as boot volumes and have low IOPS for random I/O."
 sources:
   - "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
   - "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html"
   - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
 tags: ["ebs", "gp3", "cost-optimization"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11
 examGuideVersion: "1.1"
