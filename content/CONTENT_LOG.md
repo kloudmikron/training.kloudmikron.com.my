@@ -148,3 +148,13 @@ Parity: for every bullet, the active card count equals the active question count
 - `content:check` (links checked): questions 81 (80 published, 1 draft), cards 81, **0 errors, 5 warnings**. The warnings are coverage minimums and "28 bullets have different numbers of published questions and cards", because the new cards are draft until review. The fifth warning is that the mock is short by 1 in d4.
 - `content:nearcopy` (questions): reject 0 · review 0 · ok 81.
 - Card text (front + back, cloze markers stripped) via `--dir` on a temp copy: reject 0 · review 0 · ok 31.
+
+## 2026-12-11: Batch B follow-up reviewed (saa-d4-0102, cards 0051-0081, d2-0105 bullet) · Verity
+- Published (reviewer verity, reviewedAt 2026-12-11): saa-d4-0102 and saa-card-0051..0081 (32 items). Nothing left draft.
+- Every cited AWS page was fetched fresh and each card fact / whyWrong was checked against page text.
+- Fix saa-d4-0102 whyWrong c: "provisioned IOPS SSD costs more than gp3" (no opened page states this) -> io2 is for sub-millisecond latency or very high IOPS; gp3's included 3,000 IOPS baseline already meets the need. Answer, stem and key unchanged.
+- Fix saa-card-0056 back: now names the options the Direct Connect encryption page lists: IPsec VPN over Direct Connect, or MACsec on supporting connections. No question asks about Direct Connect encryption, so nothing is given away.
+- Card 0072 (Amazon Data Firehose): deck kept as "Amazon Kinesis" because coverage CSV service names must match exactly and the CSV has no Firehose entry; the front names Amazon Data Firehose.
+- d2-0105 bullet 2.1.k2 (AWS managed services with appropriate use cases) confirmed: AppFlow as a managed SaaS-to-S3 integration fits better than 2.1.s3.
+- Wording-overlap note: cards 0067 (Rekognition), 0068 (Lex) and 0059 (conformance pack) define services that appear as wrong options in d2-0109, d2-0108 and d1-0109. They state what each service does and do not mention the questions; kept.
+- content:check 0 errors, 3 warnings (coverage minimums, 21 services without items). The d4 mock shortfall and 28-bullet mismatch warnings are gone. content:nearcopy: reject 0, review 0, ok 81.
