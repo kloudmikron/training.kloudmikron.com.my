@@ -1,0 +1,39 @@
+# Changelog
+
+## Unreleased
+
+### 2026-12-10 · Phase 0 local scaffold (decisions 0004–0008)
+- One Worker: Hono API under `/api` + Vite/React SPA with Tailwind v4 and shadcn-style Button, Input, Label; light and dark themes; disclaimer footer.
+- D1 migration `0001_init` (users, sessions, login_codes, rate_limits, dev_outbox).
+- Email-passcode sign-in per plan D7: hashed codes and sessions, cool-down, per-email/IP limits, same response for unknown emails, Turnstile fails closed in production, real email only with `EMAIL_SENDING=on`.
+- `forUser()` helper that refuses unscoped per-user SQL.
+- Security headers, no-store, Origin and JSON checks on the API.
+- Tests: 18 API tests on a real local D1; Playwright e2e (desktop + Pixel 7) and axe a11y (light + dark) on a fresh local database each run.
+- `@cloudflare/vite-plugin` pinned to 1.72.1 (2.x drops `wrangler.jsonc`).
+- Docs: PRD, ARCHITECTURE, BACKLOG.
+
+### 2026-12-10 · Owner risk decisions (decision 0003)
+- `content:check` now requires equal question and card targets per topic, and fails on targets or live items above `maxPerBullet` (3).
+- The launch gate needs equal published questions and cards per topic.
+- The legal-copy test's "dumps" pattern now matches exam/brain/question dumps only, not database dumps such as `mysqldump`.
+- Fixed broken string literals in `tests/content/checks.test.ts`.
+
+### 2026-12-10 · Content tooling (step 3)
+- Added `package.json` (Node ≥ 22, ESM), TypeScript, Vitest, ESLint, Zod, yaml.
+- Added `content/exams/saa-c03.json`: guide v1.1, verified 2026-12-10, domains 30/26/24/20, 65 questions / 130 min / 720.
+- Added Zod schemas for exams, questions and cards (`scripts/content/schema.ts`).
+- Added `npm run content:check` and `content:check:launch`. They check:
+  - schema, answer counts, option and item ids, and file names
+  - bullet and task ids against the coverage CSV
+  - in-scope and out-of-scope services
+  - near-duplicates and source links (HTTP 200)
+  - per-bullet minimums, mock-exam domain mix (19/17/16/13) and the difficulty mix
+- Added the local-only `content:nearcopy` (similarity scores vs the private legacy dump) and `content:legacy-stats` (aggregate format numbers to `docs/legacy-style-stats.md`).
+- Added decision 0001 (check modes, bullet ids, calibrated similarity thresholds).
+- 31 unit tests.
+- Multi-answer stems accept "(Select N.)" (house style per CONTENT_GUIDE) as well as "(Choose N.)".
+- Coverage CSV: added a permanent `bullet_id` column (189 ids, 1.1.k1 … 4.4.s7).
+
+### Added (2026-12-10, later)
+- Topic id lock (`*.ids.json`) and `npm run content:ids`; content:check now fails on renumbered, missing or hand-made topic ids.
+- Legal copy in `src/web/i18n/en.json` (disclaimer, no pass guarantee, Estimated score labels), `tests/legal.test.ts`, README with disclaimer.
