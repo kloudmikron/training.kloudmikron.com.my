@@ -39,6 +39,13 @@ test("the whole flow works with the keyboard only", async ({ page }) => {
   await page.keyboard.type(await latestCode(page, email));
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Your account" })).toBeFocused();
+  await page.reload();
+  await expect(page.getByTestId("signed-in-as")).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+  await page.getByRole("button", { name: "Sign out" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeFocused();
 });
 
 test("session cookie is host-only, HttpOnly and SameSite=Lax", async ({ page, context }) => {
