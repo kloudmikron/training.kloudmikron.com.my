@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 2026-12-11 · Focus fix
+- First page load no longer moves focus to the page heading, so the skip link is the first Tab stop again (#6). The heading still takes focus after sending a code, signing in and signing out.
+
 ### 2026-12-11 · Rename and Cloudflare resources
 - Project renamed from `cert-practice` to `training-kloudmikron-com-my` (Worker, D1 database, package, page title, app name).
 - `DB` binding points at the remote D1 database `training-kloudmikron-com-my` (apac) with `0001_init` applied.
