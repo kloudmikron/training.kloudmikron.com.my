@@ -7,8 +7,8 @@ back: "SSE-S3 uses 256-bit Advanced Encryption Standard (AES-256) and needs no c
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11

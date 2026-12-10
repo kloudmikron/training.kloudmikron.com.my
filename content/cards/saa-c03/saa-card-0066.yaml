@@ -7,8 +7,8 @@ back: "It is a fully managed service, so you run no file transfer servers yourse
 hint: null
 services: ["AWS Transfer Family"]
 sources: ["https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11
