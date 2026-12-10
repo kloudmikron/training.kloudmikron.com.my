@@ -7,8 +7,8 @@ back: "A collection of AWS Config rules and remediation actions that you deploy 
 hint: null
 services: ["AWS Config"]
 sources: ["https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11

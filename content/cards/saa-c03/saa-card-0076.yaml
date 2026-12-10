@@ -7,8 +7,8 @@ back: "Consumers no longer share the shard's read throughput with each other."
 hint: null
 services: ["Amazon Kinesis"]
 sources: ["https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11

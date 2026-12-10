@@ -7,8 +7,8 @@ back: "Amazon DocumentDB is MongoDB compatible, so the same application code, dr
 hint: null
 services: ["Amazon DocumentDB"]
 sources: ["https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11
