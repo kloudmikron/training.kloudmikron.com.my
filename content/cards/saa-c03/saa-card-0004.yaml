@@ -1,0 +1,14 @@
+id: saa-card-0004
+deck: "SAA-C03/d1/Amazon Macie"
+bullet: "1.2.k5"
+type: basic
+front: "What does Amazon Macie do?"
+back: "Discovers sensitive data, such as personally identifiable information (PII), in Amazon S3 by using machine learning and pattern matching."
+hint: null
+services: ["Amazon Macie"]
+sources: ["https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

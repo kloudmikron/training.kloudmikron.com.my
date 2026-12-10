@@ -1,0 +1,34 @@
+id: saa-d2-0003
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k11"
+services: ["Amazon MQ", "Amazon SQS", "Amazon SNS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company is migrating an on-premises order system to AWS. The applications use Apache ActiveMQ through the JMS API and the AMQP and STOMP protocols. The company does not want to change the application code, and it wants AWS to handle broker setup, patching, and maintenance. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an Amazon MQ for ActiveMQ broker and point the applications at its endpoints" }
+  - { id: b, text: "Replace the queues with Amazon SQS queues and change the applications to use the SQS API" }
+  - { id: c, text: "Replace the topics with Amazon SNS topics and change the consumers to HTTPS endpoints" }
+  - { id: d, text: "Install Apache ActiveMQ on Amazon EC2 instances in an Auto Scaling group across two AZs" }
+correct: [a]
+explanation: "Amazon MQ is a managed message broker for Apache ActiveMQ Classic and RabbitMQ. It supports the industry-standard APIs and protocols that existing applications use, such as JMS, AMQP, and STOMP, so applications can move without code changes. AWS handles broker setup, operation, and maintenance."
+whyWrong:
+  b: "Amazon SQS is a queue service with its own API. The stem requires keeping the JMS, AMQP and STOMP code unchanged, which is what Amazon MQ supports. Moving to SQS would mean changing the application code."
+  c: "Amazon SNS is a publish and subscribe notification service with its own API. Moving to SNS would mean changing the application code, which the company does not want."
+  d: "Running ActiveMQ on EC2 keeps the code unchanged, but the company would then run the brokers itself. The stem asks for AWS to handle broker setup, patching and maintenance, which Amazon MQ does as a managed service."
+sources:
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-basic-elements.html"
+  - "https://aws.amazon.com/amazon-mq/features/"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+  - "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+tags: ["messaging", "migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

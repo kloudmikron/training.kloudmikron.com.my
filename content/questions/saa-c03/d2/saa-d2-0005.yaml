@@ -1,0 +1,30 @@
+id: saa-d2-0005
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k4"
+services: ["AWS Backup", "Amazon Route 53", "Amazon Aurora"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs a web application in one AWS Region with an Amazon Aurora MySQL database. For disaster recovery, the company requires an RPO of minutes and an RTO of a few hours. To keep costs low, it does not want any application servers running in the recovery Region until a disaster occurs. Which disaster recovery strategy meets these requirements?"
+options:
+  - { id: a, text: "Pilot light, with the data replicated continuously and the application servers started only during recovery" }
+  - { id: b, text: "Backup and restore, with daily snapshots that AWS Backup copies to the recovery Region" }
+  - { id: c, text: "Warm standby, with a scaled-down copy of the full application running in the recovery Region at all times" }
+  - { id: d, text: "Multi-site active/active, with full capacity serving production traffic in both Regions at all times" }
+correct: [a]
+explanation: "In a pilot light approach, you replicate your data from one Region to another and provision a copy of your core workload infrastructure. Continuous data replication to live databases is the best approach for a low RPO. The application servers stay switched off until you switch on and scale them out at recovery, which keeps ongoing cost low."
+whyWrong:
+  b: "Backup and restore takes point-in-time backups on a schedule. Daily snapshots cannot give an RPO of minutes, because the whitepaper says the backup frequency determines the achievable recovery point."
+  c: "Warm standby deploys a scaled-down version of the full workload in the recovery Region. The stem says no application servers may run there until a disaster occurs."
+  d: "Multi-site active/active serves traffic from both Regions all the time. The stem does not want application servers running in the recovery Region before a disaster."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+tags: ["disaster-recovery"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

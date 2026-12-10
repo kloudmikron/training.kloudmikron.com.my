@@ -1,0 +1,14 @@
+id: saa-card-0055
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.k3"
+type: cloze
+front: "Network ACL rules are numbered 1 to {{c1::32766}} and are evaluated starting with the {{c2::lowest}} number."
+back: "As soon as traffic matches a rule, that rule applies and no later rules are evaluated, so leave gaps between numbers for new rules."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

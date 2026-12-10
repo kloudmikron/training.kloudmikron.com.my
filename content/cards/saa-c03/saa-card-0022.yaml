@@ -1,0 +1,14 @@
+id: saa-card-0022
+deck: "SAA-C03/d2/Amazon CloudWatch"
+bullet: "2.2.k12"
+type: scenario
+front: "A team wants configurable scripts that run on a schedule to monitor its endpoints and APIs. Which feature?"
+back: "Amazon CloudWatch Synthetics canaries."
+hint: null
+services: ["Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

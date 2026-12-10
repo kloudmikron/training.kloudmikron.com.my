@@ -1,0 +1,33 @@
+id: saa-d3-0103
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.s3"
+services: ["AWS Outposts", "Amazon EC2", "Amazon RDS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A bank must keep customer account data within its own data center because of national regulations. A new application must also respond within a few milliseconds to a core banking system that runs in the same data center. The bank wants to use the same AWS APIs, tools and managed services that it uses in its AWS Region. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Install AWS Outposts in the bank's data center and run the application on it" }
+  - { id: b, text: "Deploy the application in an AWS Local Zone in the same metropolitan area" }
+  - { id: c, text: "Deploy the application in the nearest AWS Region over AWS Direct Connect" }
+  - { id: d, text: "Deploy the application in an AWS Wavelength Zone on the bank's mobile carrier" }
+correct: [a]
+explanation: "AWS Outposts extends AWS infrastructure, services, APIs and tools to customer premises as fully managed infrastructure. Running the application on an Outpost in the bank's own data center keeps the data on premises for residency and gives low-latency access to the core banking system, while teams keep using familiar AWS services such as Amazon EC2 and Amazon RDS."
+whyWrong:
+  b: "A Local Zone is an AWS-operated location in a metro area, not the bank's data center, so the data would leave the bank's premises."
+  c: "Direct Connect gives a private link to the Region, but the data would be stored in the Region outside the data center, and latency is higher."
+  d: "Wavelength Zones sit in carrier 5G networks for mobile devices. They are not in the bank's data center and do not meet the residency need."
+sources:
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+tags: ["legacy-focus", "focus-11", "outposts", "hybrid", "data-residency"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

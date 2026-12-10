@@ -1,0 +1,14 @@
+id: saa-card-0016
+deck: "SAA-C03/d2/AWS Fargate"
+bullet: "2.1.k8"
+type: scenario
+front: "A team moving applications into containers on Amazon ECS doesn't want to provision, configure or scale clusters of EC2 instances. Which compute option?"
+back: "AWS Fargate."
+hint: null
+services: ["AWS Fargate","Amazon ECS"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

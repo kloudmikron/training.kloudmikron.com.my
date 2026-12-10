@@ -1,0 +1,33 @@
+id: saa-d2-0101
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k12"
+services: ["AWS Amplify"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A three-person team builds a React single-page web application and keeps the code in a GitHub repository. The team wants every push to the main branch to build and deploy the site to a global CDN automatically, and it wants a temporary preview site for each pull request. The team does not want to manage servers or build infrastructure. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Connect the repository to AWS Amplify Hosting and enable web previews for pull requests" }
+  - { id: b, text: "Run the build on an Amazon EC2 instance with a cron job and copy the output to Amazon S3" }
+  - { id: c, text: "Deploy the application to AWS Elastic Beanstalk with a load-balanced Node.js environment" }
+  - { id: d, text: "Package the application in a container image and run it on Amazon ECS with AWS Fargate" }
+correct: [a]
+explanation: "AWS Amplify Hosting provides a Git-based workflow with continuous deployment for web applications and serves the app through the AWS global content delivery network. When a repository is connected, each push to a branch triggers a build and deployment. Web previews create a temporary deployment for each pull request so reviewers can test changes before merging, with no servers for the team to manage."
+whyWrong:
+  b: "A cron job on EC2 is build infrastructure that the team must run itself. Web previews for pull requests are an Amplify Hosting feature."
+  c: "Elastic Beanstalk deploys web applications onto provisioned environments, which is more infrastructure than a single-page app needs. Web previews for pull requests are an Amplify Hosting feature."
+  d: "Fargate removes the need to manage servers, but the team would still build and operate container images and tasks. Web previews for pull requests are an Amplify Hosting feature."
+sources:
+  - "https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html"
+  - "https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html"
+  - "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+tags: ["legacy-focus", "focus-1", "amplify", "ci-cd"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

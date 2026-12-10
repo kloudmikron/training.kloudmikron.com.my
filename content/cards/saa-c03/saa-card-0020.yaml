@@ -1,0 +1,14 @@
+id: saa-card-0020
+deck: "SAA-C03/d2/Amazon Route 53"
+bullet: "2.2.k4"
+type: basic
+front: "Which disaster recovery strategy serves traffic from every Region it is deployed in, and how does it rank on cost and complexity?"
+back: "Multi-site active/active. It is the most complex and costly disaster recovery approach."
+hint: null
+services: ["Amazon Route 53"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

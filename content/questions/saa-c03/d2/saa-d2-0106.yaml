@@ -1,0 +1,30 @@
+id: saa-d2-0106
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s4"
+services: ["Amazon MQ", "Amazon EFS"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A logistics application uses JMS with Apache ActiveMQ. It was moved to an Amazon MQ single-instance broker. During an Availability Zone outage the broker was unavailable and messages could not be sent. The company needs the broker to survive the loss of one Availability Zone with minimal application changes. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Deploy an Amazon MQ for ActiveMQ active/standby broker and use the failover transport in clients" }
+  - { id: b, text: "Keep the single-instance broker but switch its storage to Amazon EFS for Multi-AZ durability" }
+  - { id: c, text: "Run two single-instance brokers in different AZs behind a Network Load Balancer for failover" }
+  - { id: d, text: "Replace Amazon MQ with Amazon SQS standard queues and rewrite producers and consumers" }
+correct: [a]
+explanation: "An Amazon MQ for ActiveMQ active/standby broker is a redundant pair of brokers in two Availability Zones with shared Amazon EFS storage. Only one instance is active at a time; if it fails, the standby becomes active after a short time. Because each broker has its own endpoint, clients should use the ActiveMQ failover transport so they reconnect to whichever broker is active."
+whyWrong:
+  b: "EFS storage keeps message data durable across AZs, but a single-instance broker still runs in one AZ, so it is unavailable when that AZ fails."
+  c: "Amazon MQ provides redundancy through an active/standby broker, a redundant pair in two Availability Zones that share Amazon EFS storage. Two independent single-instance brokers are not that pair."
+  d: "This option requires rewriting producers and consumers, which is not minimal change. An active/standby broker keeps the same ActiveMQ protocols and uses the failover transport."
+sources:
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-broker-architecture.html"
+tags: ["legacy-focus", "focus-16", "amazon-mq", "high-availability"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

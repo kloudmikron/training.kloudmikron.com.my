@@ -1,0 +1,33 @@
+id: saa-d4-0010
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k7"
+services: ["AWS DMS", "Amazon RDS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company plans a homogeneous migration of a 2 TB on-premises MySQL database to Amazon RDS for MySQL over an existing AWS Direct Connect link. The database receives writes all day, and the business accepts less than 5 minutes of downtime. The schema does not need conversion. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Use an AWS DMS task with full load and change data capture, and cut over when replication lag is near zero" }
+  - { id: b, text: "Use DMS Schema Conversion on the schema, then take a full dump and restore it during a weekend outage" }
+  - { id: c, text: "Copy a nightly mysqldump file to Amazon S3 with AWS DataSync and restore the latest file at cutover" }
+  - { id: d, text: "Export the database to an AWS Snowball Edge device and import the data into Amazon RDS on delivery" }
+correct: [a]
+explanation: "An AWS DMS full load plus CDC task migrates the existing data and then updates the target database based on changes to the source. CDC captures changes while the migration runs, so the target stays in sync until the cutover."
+whyWrong:
+  b: "DMS Schema Conversion converts schemas, and the stem says the schema needs no conversion. A full dump and restore during a weekend outage does not meet the stem's limit of less than 5 minutes of downtime."
+  c: "A nightly dump restored at cutover contains only the data up to that dump. Writes made all day after it would be missing, unlike CDC which carries over the ongoing changes."
+  d: "A Snowball Edge export is a copy of the data at one point in time. It has no ongoing replication, so the writes made afterwards would not reach the target."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+tags: ["database-migration", "homogeneous"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

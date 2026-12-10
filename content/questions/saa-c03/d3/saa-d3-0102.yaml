@@ -1,0 +1,33 @@
+id: saa-d3-0102
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k2"
+services: ["AWS Data Exchange", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An investment research firm wants to bring third-party financial and weather data sets into its analytics platform on AWS. Data providers update these data sets regularly. The firm wants to find and subscribe to the products, receive new revisions in its own account, and avoid building custom file transfer pipelines with each provider. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Subscribe to the data products in AWS Data Exchange and export revisions to Amazon S3" }
+  - { id: b, text: "Ask each provider to upload files to an AWS Transfer Family SFTP server for the firm" }
+  - { id: c, text: "Set up an AWS DataSync task with each provider's storage as the source location" }
+  - { id: d, text: "Create an Amazon AppFlow flow from each provider's website into the firm's account" }
+correct: [a]
+explanation: "AWS Data Exchange lets data receivers find, subscribe to and use third-party data sets in AWS, and track their subscriptions in one place. Providers publish updates as new revisions, and subscribers can export revisions to Amazon S3 or access shared data types directly, so neither side has to build and run delivery infrastructure."
+whyWrong:
+  b: "Transfer Family gives the firm an SFTP endpoint, but it must set up and run the exchange with each provider, and it offers no catalog for finding data products."
+  c: "DataSync copies data between storage systems the firm can reach. It needs access to each provider's storage and offers no way to discover or subscribe to products."
+  d: "AppFlow connects to supported SaaS applications. It cannot pull data from arbitrary provider websites or handle data product subscriptions."
+sources:
+  - "https://docs.aws.amazon.com/data-exchange/latest/userguide/what-is.html"
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html"
+tags: ["legacy-focus", "focus-10", "data-exchange", "ingestion"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

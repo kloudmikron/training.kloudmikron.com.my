@@ -1,0 +1,14 @@
+id: saa-card-0017
+deck: "SAA-C03/d2/ELB"
+bullet: "2.1.k9"
+type: basic
+front: "At which OSI layer does a Network Load Balancer work, and how does it provide static IP addresses?"
+back: "Layer 4. Each load balancer node gets a static IP address in its Availability Zone, and you can optionally associate one Elastic IP address per subnet."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

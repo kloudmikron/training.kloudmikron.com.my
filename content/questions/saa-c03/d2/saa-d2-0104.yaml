@@ -1,0 +1,33 @@
+id: saa-d2-0104
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s4"
+services: ["AWS Well-Architected Tool"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "An architecture team wants to review its main production workloads against AWS best practices, record the high-risk issues it finds, and follow an improvement plan. Each quarter the team wants to compare the current state of each workload with earlier reviews to show progress. Which AWS service meets these requirements?"
+options:
+  - { id: a, text: "AWS Well-Architected Tool, with workload reviews and saved milestones" }
+  - { id: b, text: "AWS Trusted Advisor, with a weekly export of its check results" }
+  - { id: c, text: "AWS Config, with conformance packs deployed for each workload" }
+  - { id: d, text: "AWS Health Dashboard, with notifications for each production account" }
+correct: [a]
+explanation: "The AWS Well-Architected Tool lets teams define workloads and answer questions based on the Well-Architected Framework, which identifies high and medium risks and builds an improvement plan. A milestone records the state of a workload at a point in time, so saving a milestone after each round of improvements lets the team measure progress between reviews."
+whyWrong:
+  b: "Trusted Advisor inspects the AWS environment and makes recommendations. It is not a workload review with an improvement plan and saved milestones."
+  c: "AWS Config helps govern resource configurations and detect misconfigurations. It is not a review of workload design against the Well-Architected Framework."
+  d: "AWS Health Dashboard reports AWS Health events that affect your resources. It is not a tool for reviewing workload architecture or recording review history."
+sources:
+  - "https://docs.aws.amazon.com/wellarchitected/latest/userguide/milestones.html"
+  - "https://docs.aws.amazon.com/wellarchitected/latest/userguide/workloads.html"
+  - "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+tags: ["legacy-focus", "focus-6", "well-architected"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

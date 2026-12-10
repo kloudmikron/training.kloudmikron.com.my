@@ -1,0 +1,14 @@
+id: saa-card-0005
+deck: "SAA-C03/d1/AWS Firewall Manager"
+bullet: "1.2.s3"
+type: basic
+front: "Which three prerequisites must be in place before AWS Firewall Manager can manage security policies?"
+back: "Accounts joined to AWS Organizations, one Firewall Manager administrator account, and AWS Config enabled."
+hint: null
+services: ["AWS Firewall Manager","AWS Organizations"]
+sources: ["https://docs.aws.amazon.com/waf/latest/developerguide/fms-prereq.html","https://docs.aws.amazon.com/waf/latest/developerguide/enable-config.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

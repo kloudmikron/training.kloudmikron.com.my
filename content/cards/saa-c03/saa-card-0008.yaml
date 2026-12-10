@@ -1,0 +1,14 @@
+id: saa-card-0008
+deck: "SAA-C03/d1/AWS Config"
+bullet: "1.3.s1"
+type: basic
+front: "What does AWS Config provide that helps with compliance audits?"
+back: "A record of resource configurations and how they change over time, plus AWS Config rules that evaluate configuration settings against desired settings."
+hint: null
+services: ["AWS Config"]
+sources: ["https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

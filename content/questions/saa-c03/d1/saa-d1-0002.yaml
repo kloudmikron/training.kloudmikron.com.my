@@ -1,0 +1,34 @@
+id: saa-d1-0002
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s4"
+services: ["AWS Organizations", "IAM"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company uses AWS Organizations to manage 40 member accounts. Regulators require that workloads run only in eu-west-1 and eu-central-1. Account administrators have full IAM permissions in their own accounts, and the restriction must also apply to them. Global services such as IAM must keep working. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Attach an SCP to the organization root that denies actions outside the two Regions by using aws:RequestedRegion, with global services exempted" }
+  - { id: b, text: "Add an IAM permissions boundary to every role in each member account that allows actions only in the two approved Regions" }
+  - { id: c, text: "Deploy an AWS Config rule to each member account that detects resources created in other Regions and sends a notification" }
+  - { id: d, text: "Create IAM Identity Center permission sets that allow only the two Regions and remove the existing IAM users from each account" }
+correct: [a]
+explanation: "Service control policies set the maximum permissions for the IAM users and roles in member accounts, including the root user of each member account, so they also limit account administrators. An SCP applies to every account beneath the level where it is attached. A deny statement with the aws:RequestedRegion condition key controls which Regions can be requested. The stem requires global services such as IAM to keep working, so the deny must leave them out."
+whyWrong:
+  b: "A permissions boundary is set on an individual IAM user or role, so it would have to be applied to every role in every account. An SCP is one policy that applies to all the accounts beneath the level where it is attached."
+  c: "AWS Config rules evaluate resources and flag them as noncompliant, then send a notification. That reports a violation after the fact, while the regulators require that workloads run only in the two Regions."
+  d: "IAM Identity Center permission sets create permissions that are provisioned across accounts for users. They do not set a maximum for the IAM users and roles that already exist in each account, which an SCP does."
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+tags: ["scp", "multi-account"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

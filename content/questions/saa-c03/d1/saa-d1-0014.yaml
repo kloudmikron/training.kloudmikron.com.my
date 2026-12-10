@@ -1,0 +1,33 @@
+id: saa-d1-0014
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s3"
+services: ["AWS Certificate Manager (ACM)", "Elastic Load Balancing (ELB)", "Amazon Route 53"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company terminates HTTPS on an Application Load Balancer with a certificate that it bought from a third-party certificate authority and imported into AWS Certificate Manager (ACM). Last year the certificate expired and caused an outage. The company wants to stop expiry outages and will change how it gets certificates. Its domain is hosted in Amazon Route 53. Which combination of actions meets these requirements with the LEAST operational overhead? (Select TWO.)"
+options:
+  - { id: a, text: "Request a public certificate from ACM for the domain and attach it to the load balancer listener" }
+  - { id: b, text: "Use DNS validation with a CNAME record in Route 53 so that ACM can renew the certificate automatically" }
+  - { id: c, text: "Keep the imported certificate and turn on ACM managed renewal for it in the ACM console" }
+  - { id: d, text: "Use email validation so that the domain owners approve each renewal request that ACM sends" }
+  - { id: e, text: "Move TLS termination to the EC2 instances and install the third-party certificate on each instance" }
+correct: [a, b]
+explanation: "ACM managed renewal does not apply to imported certificates, so the company must renew those itself. A public certificate issued by ACM is eligible for managed renewal. With DNS validation, ACM renews the certificate automatically as long as the validation CNAME record stays in place. Route 53 can create that record."
+whyWrong:
+  c: "Imported certificates are not eligible for ACM managed renewal. The company would still have to renew the certificate and import it again."
+  d: "With email validation, ACM sends validation emails to the domain contacts, and someone must select the validation link, including for renewal when the certificate is 45 days from expiry. DNS validation avoids that manual step."
+  e: "A third-party certificate installed on instances stays outside ACM managed renewal, so the company would still have to renew it itself and the risk of an expiry outage remains."
+sources:
+  - "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+  - "https://docs.aws.amazon.com/acm/latest/userguide/email-validation.html"
+  - "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+tags: ["tls", "acm"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

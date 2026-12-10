@@ -1,0 +1,33 @@
+id: saa-d2-0002
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k9"
+services: ["Elastic Load Balancing (ELB)", "Amazon EC2 Auto Scaling"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs two services in separate Auto Scaling groups. Requests to example.com/orders/* must go to the order service, and requests to example.com/catalog/* must go to the catalog service. The company wants both services behind a single load balancer endpoint. Which solution meets these requirements?"
+options:
+  - { id: a, text: "An Application Load Balancer with listener rules that use path conditions to forward to two target groups" }
+  - { id: b, text: "A Network Load Balancer with one listener for each service that forwards the traffic by TCP port number" }
+  - { id: c, text: "A Gateway Load Balancer that sends the traffic through virtual appliances that read the URL path" }
+  - { id: d, text: "Two Classic Load Balancers behind one Route 53 record that uses a weighted routing policy" }
+correct: [a]
+explanation: "An Application Load Balancer works at the HTTP layer. Its listener rules can use path conditions, such as /orders/* and /catalog/*, to forward each request to a different target group. Each Auto Scaling group registers with its own target group, so one endpoint serves both services."
+whyWrong:
+  b: "A Network Load Balancer listener checks for connection requests using the protocol and port you configure. The stem needs routing by URL path, which is a path-pattern condition on Application Load Balancer rules."
+  c: "Gateway Load Balancers deploy, scale and manage virtual appliances such as firewalls and intrusion detection systems. They are not the load balancer type with path-based rules for routing to applications."
+  d: "Weighted routing in Route 53 chooses how much traffic goes to each resource by relative weight. It does not look at the URL path, so it cannot send orders and catalog requests to different services."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html"
+tags: ["alb", "routing"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

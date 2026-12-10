@@ -1,0 +1,32 @@
+id: saa-d1-0107
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s5"
+services: ["AWS Backup", "Amazon EBS", "Amazon RDS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company backs up Amazon EBS volumes and Amazon RDS databases every night. An audit finds that all backups are stored in the same AWS Region as the workloads. The company needs a copy of each nightly backup in a second Region and wants to avoid writing or maintaining any custom scripts. What should a solutions architect do?"
+options:
+  - { id: a, text: "Add a cross-Region copy rule to the AWS Backup plan that protects these resources" }
+  - { id: b, text: "Write an AWS Lambda function that copies each new snapshot to the second Region" }
+  - { id: c, text: "Turn on S3 Cross-Region Replication for the bucket that stores the nightly snapshots" }
+  - { id: d, text: "Convert the RDS databases to Multi-AZ deployments and add EBS volumes in two AZs" }
+correct: [a]
+explanation: "AWS Backup can copy backups to a different AWS Region either on demand or automatically as part of a scheduled backup plan. Adding a copy rule to the existing plan sends each recovery point to a backup vault in the second Region with no custom code. This protects the data if the primary Region is unavailable."
+whyWrong:
+  b: "A Lambda function can copy snapshots, but it is custom code that the company must build, schedule and maintain, which the requirement rules out."
+  c: "EBS snapshots are stored in Amazon S3 buckets that you cannot access directly, so S3 Cross-Region Replication cannot be configured for them."
+  d: "Multi-AZ improves availability inside one Region. It does not place any backup copy in a second Region."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+tags: ["legacy-focus", "focus-23", "aws-backup", "cross-region"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

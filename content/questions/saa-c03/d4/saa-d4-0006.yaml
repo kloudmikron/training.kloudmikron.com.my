@@ -1,0 +1,33 @@
+id: saa-d4-0006
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.s2"
+services: ["Amazon EC2 Auto Scaling"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A retailer's web tier runs on Amazon EC2 instances in an Auto Scaling group. Traffic rises sharply at 08:00 every weekday and drops after 18:00. Target tracking scaling reacts too late, so response times are poor for the first 15 minutes. The company wants capacity in place before the daily rise without maintaining a schedule by hand. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Add a predictive scaling policy that forecasts load from history and launches capacity in advance" }
+  - { id: b, text: "Change the instances to a larger instance type each morning and back to a smaller type each evening" }
+  - { id: c, text: "Add a step scaling policy that adds more instances when average CPU utilization goes above 80 percent" }
+  - { id: d, text: "Create scheduled actions for 08:00 and 18:00 and update them whenever the traffic pattern changes" }
+correct: [a]
+explanation: "Predictive scaling analyzes historical load data to detect daily or weekly patterns in traffic flows and uses it to forecast future capacity needs. It can scale faster by launching capacity in advance of forecasted load, compared with dynamic scaling, which is reactive."
+whyWrong:
+  b: "Changing instance types by hand each day is not an Auto Scaling policy and does not forecast load. The stem asks for capacity in place before the rise without manual maintenance."
+  c: "Step scaling policies change capacity in steps based on CloudWatch alarms, so they react after the alarm threshold is crossed. The stem says the reactive policy already reacts too late."
+  d: "Scheduled scaling sets up scaling based on predictable load changes by using scheduled actions that you create. The stem says the company does not want to maintain a schedule by hand."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+tags: ["scaling"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

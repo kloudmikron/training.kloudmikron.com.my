@@ -1,0 +1,14 @@
+id: saa-card-0047
+deck: "SAA-C03/d4/Amazon Keyspaces"
+bullet: "4.3.s4"
+type: basic
+front: "What are the two Amazon Keyspaces read/write capacity modes, and which is the default?"
+back: "On-demand (the default), with pay-per-request pricing, and provisioned."
+hint: null
+services: ["Amazon Keyspaces"]
+sources: ["https://docs.aws.amazon.com/keyspaces/latest/devguide/ReadWriteCapacityMode.html","https://docs.aws.amazon.com/keyspaces/latest/devguide/ReadWriteCapacityMode.OnDemand.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

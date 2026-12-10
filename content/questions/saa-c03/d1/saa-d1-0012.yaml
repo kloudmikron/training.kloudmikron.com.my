@@ -1,0 +1,34 @@
+id: saa-d1-0012
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k1"
+services: ["AWS Secrets Manager", "AWS Systems Manager", "Amazon ECS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An application on Amazon ECS reads its Amazon RDS for PostgreSQL password from a plain-text environment variable in the task definition. The company must encrypt the password, rotate it every 30 days, and avoid writing its own rotation code. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Store the password in AWS Secrets Manager, turn on automatic rotation every 30 days, and reference the secret in the task definition" }
+  - { id: b, text: "Store the password as a Systems Manager Parameter Store SecureString parameter and reference it in the task definition" }
+  - { id: c, text: "Encrypt the environment variable with an AWS KMS key and run a monthly script that updates the password in both places" }
+  - { id: d, text: "Store the password in an encrypted Amazon S3 object and have the application download the object each time it starts" }
+correct: [a]
+explanation: "AWS Secrets Manager encrypts secrets with AWS KMS and can rotate them automatically on a schedule. Amazon RDS offers managed rotation for master user credentials, and Secrets Manager rotation updates the credentials in both the secret and the database. Amazon ECS can inject a secret from Secrets Manager into a container at runtime, so the password no longer appears in plain text in the task definition."
+whyWrong:
+  b: "A SecureString parameter is encrypted, but AWS recommends Secrets Manager for secrets such as database credentials because it provides automatic rotation."
+  c: "A monthly script is custom rotation code that the company must build and maintain, which the requirements rule out."
+  d: "The company would have to build its own process to rotate a password stored in an S3 object, which the requirements rule out. Secrets Manager provides rotation."
+sources:
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+  - "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data-secrets.html"
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.html"
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+tags: ["secrets", "rotation"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

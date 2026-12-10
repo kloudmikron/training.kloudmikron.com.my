@@ -1,0 +1,14 @@
+id: saa-card-0025
+deck: "SAA-C03/d2/AWS Step Functions"
+bullet: "2.1.k16"
+type: scenario
+front: "A Step Functions workflow must pause until an external approval system returns a result. Which service integration pattern?"
+back: "The callback pattern (.waitForTaskToken). The task waits until the token is returned with SendTaskSuccess or SendTaskFailure. Standard Workflows only."
+hint: null
+services: ["AWS Step Functions"]
+sources: ["https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

@@ -1,0 +1,14 @@
+id: saa-card-0054
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.s1"
+type: cloze
+front: "An inbound security group rule names a {{c1::source}}; an outbound rule names a {{c2::destination}}. Both also set a protocol and port range."
+back: "Every new VPC comes with a default security group, which you can use or replace with your own."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

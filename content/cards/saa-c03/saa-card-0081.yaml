@@ -1,0 +1,14 @@
+id: saa-card-0081
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.k6"
+type: cloze
+front: "Maximum throughput per volume: st1 up to {{c1::500 MiB/s}}, sc1 up to {{c2::250 MiB/s}}."
+back: "Both HDD types support sizes from 125 GiB to 16 TiB."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

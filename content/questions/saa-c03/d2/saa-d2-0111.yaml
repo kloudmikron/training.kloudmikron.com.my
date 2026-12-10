@@ -1,0 +1,31 @@
+id: saa-d2-0111
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k16"
+services: ["AWS Step Functions", "AWS Data Pipeline", "AWS Lambda", "Amazon Redshift"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company has used AWS Data Pipeline for years to run a nightly job that exports tables to Amazon S3, loads them into Amazon Redshift, and retries failed steps. AWS Data Pipeline is no longer available to new customers. The company wants to move the workflow to a supported serverless orchestration service with built-in retries and error handling. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Rebuild the workflow as an AWS Step Functions state machine with service integrations and retries" }
+  - { id: b, text: "Create a new pipeline in AWS Data Pipeline and copy the existing pipeline definition into it" }
+  - { id: c, text: "Move each step into cron jobs on an Amazon EC2 instance and add retry logic to the scripts" }
+  - { id: d, text: "Send each step as a message to an Amazon SQS queue and process the queue with AWS Lambda" }
+correct: [a]
+explanation: "AWS Data Pipeline is no longer available to new customers, although existing customers can continue to use it. AWS guidance for migrating existing workloads includes AWS Step Functions to orchestrate AWS service components, and AWS Glue for Spark-based ETL. A Step Functions state machine is serverless, can call services such as AWS Lambda and AWS Glue through integrations, and has built-in retry and catch handling for failed steps."
+whyWrong:
+  b: "A new pipeline still runs on AWS Data Pipeline, which is no longer available to new customers. AWS points to AWS Glue, AWS Step Functions and Amazon MWAA as the services to migrate to."
+  c: "Cron jobs on EC2 need a server to patch and scale, and the retries and error handling must be written and maintained by the company."
+  d: "SQS with Lambda can pass work along, but Step Functions already provides workflows with built-in Retry and Catch error handling, which this design would have to build by hand."
+sources:
+  - "https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/migration.html"
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+tags: ["legacy-focus", "focus-50", "step-functions", "data-pipeline-migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

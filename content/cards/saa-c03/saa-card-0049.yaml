@@ -1,0 +1,14 @@
+id: saa-card-0049
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s9"
+type: cloze
+front: "Objects in the S3 Glacier Deep Archive storage class have a minimum storage duration of {{c1::180 days}}."
+back: "For comparison, Glacier Instant Retrieval and Glacier Flexible Retrieval are 90 days each, and Standard-IA is 30 days."
+hint: null
+services: ["Amazon S3","Amazon S3 Glacier"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html","https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

@@ -1,0 +1,32 @@
+id: saa-d2-0006
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k7"
+services: ["Amazon EC2 Auto Scaling", "Amazon EC2"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company runs a web tier on Amazon EC2 instances in an Auto Scaling group. Administrators log in to running instances to apply application updates, and the instances have drifted apart in configuration. The company wants to adopt immutable infrastructure, so that each release replaces instances instead of changing them. Which combination of steps meets this requirement? (Select TWO.)"
+options:
+  - { id: a, text: "Build a new AMI that contains each release and reference it in a new launch template version" }
+  - { id: b, text: "Start an instance refresh so that the Auto Scaling group replaces instances with the new version" }
+  - { id: c, text: "Use AWS Systems Manager Run Command to install each release on all the running instances" }
+  - { id: d, text: "Add a cron job to every instance that pulls the latest release from Amazon S3 each night" }
+  - { id: e, text: "Take EBS snapshots before each release so that administrators can restore volumes after errors" }
+correct: [a, b]
+explanation: "Immutable infrastructure replaces servers instead of changing them. A new AMI and a new launch template version hold each release, and an instance refresh replaces the instances in the Auto Scaling group with instances that use the new template, such as when deploying a new AMI."
+whyWrong:
+  c: "Run Command remotely manages the configuration of running instances. That changes instances in place, which is the practice the stem wants to stop."
+  d: "A cron job that pulls a release changes each running instance in place. It does not replace instances, so it does not meet the immutable requirement."
+  e: "EBS snapshots back up volumes. They do not replace instances with new ones for each release, which is what the stem requires."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+  - "https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html"
+tags: ["immutable", "deployment"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

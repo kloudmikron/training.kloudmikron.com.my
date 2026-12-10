@@ -1,0 +1,31 @@
+id: saa-d1-0102
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s2"
+services: ["AWS KMS", "AWS CloudHSM", "Amazon S3", "Amazon EBS"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A financial services company encrypts Amazon S3 objects and Amazon EBS volumes with AWS KMS keys. A new regulation requires that the key material for these keys be generated and stored in single-tenant hardware security modules that the company controls. The company wants to keep using the native S3 and EBS encryption integrations. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create the KMS keys in an AWS KMS custom key store that is backed by an AWS CloudHSM cluster" }
+  - { id: b, text: "Import key material from the company's own HSM into new KMS customer managed keys" }
+  - { id: c, text: "Encrypt data on the client side by calling the AWS CloudHSM cluster directly from the applications" }
+  - { id: d, text: "Switch to KMS customer managed keys with automatic key rotation turned on every 90 days" }
+correct: [a]
+explanation: "A CloudHSM key store is an AWS KMS custom key store backed by an AWS CloudHSM cluster that the customer owns and manages. When you create a KMS key in that key store, AWS KMS generates non-extractable key material in the cluster's HSMs and performs cryptographic operations there. The keys are still ordinary KMS keys, so integrated services such as Amazon S3 and Amazon EBS can use them without code changes."
+whyWrong:
+  b: "AWS KMS does not support KMS keys with imported key material in custom key stores, so imported key material cannot be held in the single-tenant HSMs of the company CloudHSM cluster."
+  c: "Client-side encryption with CloudHSM keeps keys in single-tenant HSMs, but it bypasses the native S3 and EBS encryption integrations, which the company wants to keep."
+  d: "Automatic key rotation is not supported for KMS keys in a custom key store. Turning it on for standard KMS keys does not place the key material in an HSM cluster that the company owns and manages."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html"
+  - "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+tags: ["legacy-focus", "focus-17", "kms", "cloudhsm", "encryption"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

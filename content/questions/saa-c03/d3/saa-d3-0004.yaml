@@ -1,0 +1,33 @@
+id: saa-d3-0004
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k2"
+services: ["Amazon AppFlow", "Amazon Kinesis"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A marketing team wants to copy new and changed Salesforce opportunity records into an Amazon S3 data lake every hour. The team does not want to write or host any integration code, and it wants a managed service with built-in connectors for SaaS applications. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an Amazon AppFlow flow from Salesforce to Amazon S3 that runs on an hourly schedule" }
+  - { id: b, text: "Create a Kinesis data stream and write a producer that polls the Salesforce API every hour" }
+  - { id: c, text: "Run an AWS Lambda function each hour that calls the Salesforce API and writes to Amazon S3" }
+  - { id: d, text: "Create an AWS DataSync task that copies records from Salesforce to Amazon S3 every hour" }
+correct: [a]
+explanation: "Amazon AppFlow is a fully managed integration service that securely exchanges data between SaaS applications, such as Salesforce, and AWS services, such as Amazon S3. You create flows without writing any code, and flows can run on demand or on a schedule."
+whyWrong:
+  b: "Kinesis Data Streams collects and processes streams of data records. A producer that polls Salesforce would be custom code that the team must write and host, which the stem rules out."
+  c: "A Lambda function that calls the Salesforce API is code that the team must write and maintain. The stem wants a managed service with built-in connectors and no integration code."
+  d: "AWS DataSync transfers file or object data between on-premises storage and AWS storage services. It is not described as a connector for SaaS applications such as Salesforce."
+sources:
+  - "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+tags: ["ingestion", "saas"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

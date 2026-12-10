@@ -1,0 +1,14 @@
+id: saa-card-0040
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.s1"
+type: cloze
+front: "The default Amazon SQS visibility timeout is {{c1::30 seconds}}, and the maximum is {{c2::12 hours}}."
+back: "The 12-hour limit counts from when the message is first received."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

@@ -1,0 +1,14 @@
+id: saa-card-0061
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.k12"
+type: basic
+front: "What is a Lambda function URL?"
+back: "A dedicated HTTP(S) endpoint for one Lambda function, which you create in the Lambda console or with the Lambda API."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

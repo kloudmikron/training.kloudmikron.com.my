@@ -1,0 +1,33 @@
+id: saa-d3-0002
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k8"
+services: ["Amazon Keyspaces", "Amazon DynamoDB", "Amazon DocumentDB"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs a self-managed Apache Cassandra cluster on Amazon EC2 for an IoT application. Operators spend many hours each week patching nodes and adding capacity. The company wants a serverless, managed database that keeps its existing CQL application code and drivers. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Migrate the data to Amazon Keyspaces (for Apache Cassandra) and point the applications at it" }
+  - { id: b, text: "Migrate the data to Amazon DynamoDB and rewrite the data access layer to use the DynamoDB API" }
+  - { id: c, text: "Migrate the data to Amazon DocumentDB and switch the application to MongoDB-compatible drivers" }
+  - { id: d, text: "Keep Cassandra on EC2 and place an Amazon ElastiCache cluster in front of it to reduce its load" }
+correct: [a]
+explanation: "Amazon Keyspaces is a scalable, highly available and managed Apache Cassandra-compatible database service. You do not have to provision, patch or manage servers, or install, maintain or operate software. It is serverless, and it scales tables up and down automatically in response to application traffic."
+whyWrong:
+  b: "Amazon DynamoDB is a serverless, fully managed NoSQL database, but it is not the Cassandra-compatible service. The option itself requires rewriting the data access layer, which the stem does not want."
+  c: "Amazon DocumentDB is described as having MongoDB compatibility, not Cassandra compatibility, so it does not keep the existing CQL code and drivers."
+  d: "ElastiCache is a caching service. Keeping Cassandra on EC2 means the company still patches and manages the nodes itself, which the stem wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+tags: ["nosql", "migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

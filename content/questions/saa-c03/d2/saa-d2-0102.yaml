@@ -1,0 +1,33 @@
+id: saa-d2-0102
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k5"
+services: ["AWS Health Dashboard", "Amazon EventBridge", "AWS Lambda"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An operations team is often surprised when AWS schedules maintenance on Amazon EC2 instances that run a critical application. The team wants each scheduled change to automatically open a ticket and start a runbook that moves traffic away from the affected instance. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an Amazon EventBridge rule for AWS Health events that invokes a Lambda function" }
+  - { id: b, text: "Create a CloudWatch alarm on the StatusCheckFailed metric that invokes a Lambda function" }
+  - { id: c, text: "Create an AWS CloudTrail trail and search the log files every hour for maintenance events" }
+  - { id: d, text: "Schedule a Lambda function to read AWS Trusted Advisor checks every hour for maintenance" }
+correct: [a]
+explanation: "AWS Health publishes events about your resources, including scheduled changes such as EC2 maintenance, to Amazon EventBridge. An EventBridge rule can match these events and invoke targets such as an AWS Lambda function that opens the ticket and runs the runbook. This is event-driven, so the automation reacts as soon as AWS Health reports the change."
+whyWrong:
+  b: "EC2 status checks determine whether there are problems that might prevent an instance from running applications. They do not announce scheduled maintenance that AWS Health reports in advance."
+  c: "CloudTrail records actions taken by users, roles and AWS services. It is not the source of scheduled maintenance notices, and searching logs every hour adds custom work."
+  d: "Trusted Advisor inspects the environment and makes best practice recommendations. It is not an event feed for scheduled maintenance, and polling it every hour is not event-driven."
+sources:
+  - "https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+  - "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+tags: ["legacy-focus", "focus-3", "aws-health", "eventbridge"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

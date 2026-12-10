@@ -1,0 +1,14 @@
+id: saa-card-0034
+deck: "SAA-C03/d3/AWS Glue"
+bullet: "3.5.s7"
+type: basic
+front: "What does an AWS Glue crawler do?"
+back: "Connects to a data store, infers the schema of the data, and writes table metadata to the AWS Glue Data Catalog."
+hint: null
+services: ["AWS Glue"]
+sources: ["https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

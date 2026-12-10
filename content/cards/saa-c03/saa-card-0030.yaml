@@ -1,0 +1,14 @@
+id: saa-card-0030
+deck: "SAA-C03/d3/Amazon Neptune"
+bullet: "3.3.k8"
+type: basic
+front: "Amazon Neptune is a graph database for highly connected datasets. Which query languages does it support?"
+back: "Gremlin and openCypher for property graphs, and SPARQL for RDF."
+hint: null
+services: ["Amazon Neptune"]
+sources: ["https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

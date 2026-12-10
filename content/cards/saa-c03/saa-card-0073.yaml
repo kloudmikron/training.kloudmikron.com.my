@@ -1,0 +1,14 @@
+id: saa-card-0073
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.k2"
+type: cloze
+front: "AWS recommends multipart upload for objects of {{c1::100 MB}} or larger."
+back: "Parts upload independently and in parallel, and a failed part can be retried without restarting the whole upload."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

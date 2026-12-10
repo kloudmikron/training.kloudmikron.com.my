@@ -1,0 +1,14 @@
+id: saa-card-0010
+deck: "SAA-C03/d1/AWS STS"
+bullet: "1.1.s3"
+type: cloze
+front: "An AWS STS AssumeRole session lasts {{c1::1 hour}} by default, and a role's maximum session duration can be set up to {{c2::12 hours}}."
+back: "Role chaining (assuming a role from a role session) limits the session to one hour."
+hint: null
+services: ["AWS STS","IAM"]
+sources: ["https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

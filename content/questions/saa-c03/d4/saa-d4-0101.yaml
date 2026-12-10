@@ -1,0 +1,31 @@
+id: saa-d4-0101
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.s3"
+services: ["AWS Device Farm"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A small company builds Android and iOS apps. Before each release, testers must run automated tests on dozens of real phone and tablet models. The company does not want to buy, store and update a large collection of physical devices. Which solution is the MOST cost-effective?"
+options:
+  - { id: a, text: "Run the tests on real devices hosted by AWS Device Farm and pay for usage" }
+  - { id: b, text: "Buy the device models and keep them in an office test lab with cables" }
+  - { id: c, text: "Run Android emulators on Amazon EC2 instances in an Auto Scaling group" }
+  - { id: d, text: "Use AWS Amplify Hosting to deploy test builds to each tester's own phone" }
+correct: [a]
+explanation: "AWS Device Farm is an application testing service that runs automated tests and remote sessions on real, physical phones and tablets hosted by AWS. The company can test across many device models without buying, storing or updating its own devices, which is more cost-effective than running a private device lab."
+whyWrong:
+  b: "Buying and maintaining many devices has high up-front and ongoing cost, which the company wants to avoid."
+  c: "Emulators are not the real, physical phones and tablets that Device Farm provides, and the company would manage the EC2 instances and images itself."
+  d: "Amplify Hosting deploys web applications. It does not run automated tests on a range of mobile device models."
+sources:
+  - "https://docs.aws.amazon.com/devicefarm/latest/developerguide/welcome.html"
+  - "https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html"
+tags: ["legacy-focus", "focus-2", "device-farm", "testing"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

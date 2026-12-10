@@ -1,0 +1,14 @@
+id: saa-card-0001
+deck: "SAA-C03/d1/Amazon EC2"
+bullet: "1.1.k5"
+type: basic
+front: "Under the AWS shared responsibility model, which three example controls are 'shared controls' for AWS and the customer?"
+back: "Patch management, configuration management, and awareness and training. AWS handles its infrastructure and employees; the customer handles its guest OS, applications and own staff."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://aws.amazon.com/compliance/shared-responsibility-model/"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

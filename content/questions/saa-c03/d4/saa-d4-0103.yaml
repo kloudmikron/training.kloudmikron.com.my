@@ -1,0 +1,33 @@
+id: saa-d4-0103
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k4"
+services: ["AWS License Manager", "Amazon EC2"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company brings its own Windows Server and SQL Server licenses, which are licensed per physical core, to Amazon EC2 Dedicated Hosts. Administrators spend hours tracking core counts and manually allocating hosts, and an audit found that the license limit was exceeded twice. The company wants to enforce the license limits and have hosts allocated automatically. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create License Manager license configurations and launch into a host resource group" }
+  - { id: b, text: "Track core counts in a spreadsheet and allocate Dedicated Hosts by hand" }
+  - { id: c, text: "Move the workloads to Dedicated Instances and use Savings Plans for the hours" }
+  - { id: d, text: "Switch to License Included instances on shared tenancy with Reserved Instances" }
+correct: [a]
+explanation: "AWS License Manager tracks license usage against rules such as per-core counts and can enforce limits so launches that would break them are stopped. A host resource group is a set of Dedicated Hosts managed as one entity: License Manager allocates hosts and places instances on them automatically based on the settings, which removes manual host management for BYOL."
+whyWrong:
+  b: "Manual tracking is the current process that already led to exceeded license limits, and it keeps the operational overhead high."
+  c: "Dedicated Instances give no visibility or control over instance placement and cannot target a specific host, so they do not support per-core host tracking. Savings Plans are a pricing commitment, not a license control."
+  d: "License Included instances come with the license, so they do not use the company existing licenses. Reserved Instances are a pricing option, not a license control."
+sources:
+  - "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+  - "https://docs.aws.amazon.com/license-manager/latest/userguide/host-resource-groups.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
+  - "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+tags: ["legacy-focus", "focus-43", "license-manager", "byol"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

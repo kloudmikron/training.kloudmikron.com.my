@@ -1,0 +1,32 @@
+id: saa-d1-0110
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.s3"
+services: ["Amazon ECR", "Amazon Inspector"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company stores container images in Amazon ECR. Basic scan on push finds operating system vulnerabilities only when an image is pushed. The security team now also needs findings for programming language packages, and it wants images that are already in its repositories to be rescanned automatically when new vulnerabilities are published. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Turn on Amazon ECR enhanced scanning with Amazon Inspector and use continuous scan filters" }
+  - { id: b, text: "Keep basic scanning and push every image again each night to trigger a new scan on push" }
+  - { id: c, text: "Run an open source scanner in a scheduled Amazon ECS task that pulls and checks each image" }
+  - { id: d, text: "Enable Amazon GuardDuty runtime monitoring for the clusters that run the container images" }
+correct: [a]
+explanation: "Amazon ECR enhanced scanning integrates with Amazon Inspector to scan for vulnerabilities in operating system and programming language packages. Scan filters choose which repositories use continuous scanning and which use scan on push. With continuous scanning, Inspector starts a new scan when it adds a relevant new CVE to its database, so images stay covered with no custom work."
+whyWrong:
+  b: "Pushing images again every night is a manual workaround that adds work and keeps basic scanning instead of the enhanced scanning that covers programming language package vulnerabilities."
+  c: "A scheduled scanner in ECS can work, but the company would have to build, update and operate it, which adds overhead compared with a managed feature."
+  d: "GuardDuty runtime monitoring detects threats in running workloads. It does not scan stored images in ECR for package vulnerabilities."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced.html"
+  - "https://docs.aws.amazon.com/inspector/latest/user/scanning-ecr.html"
+  - "https://docs.aws.amazon.com/guardduty/latest/ug/runtime-monitoring.html"
+tags: ["legacy-focus", "focus-49", "ecr", "inspector"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

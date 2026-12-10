@@ -1,0 +1,14 @@
+id: saa-card-0074
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.4.s3"
+type: cloze
+front: "A rack-level spread placement group can span Availability Zones and holds at most {{c1::seven}} running instances per Availability Zone."
+back: "For example, 21 instances across three Availability Zones, each on separate racks."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

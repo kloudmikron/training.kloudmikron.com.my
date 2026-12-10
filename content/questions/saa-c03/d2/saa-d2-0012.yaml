@@ -1,0 +1,32 @@
+id: saa-d2-0012
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k9"
+services: ["Amazon RDS", "AWS Lambda"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's AWS Lambda functions connect directly to an Amazon RDS for MySQL database. During traffic spikes, thousands of concurrent invocations open new connections, and the database runs out of connections and memory. The company wants to fix this without changing the database engine or adding connection pooling code. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Put Amazon RDS Proxy in front of the database and connect the functions to the proxy endpoint" }
+  - { id: b, text: "Add an RDS read replica and change the functions to send all queries to the replica endpoint" }
+  - { id: c, text: "Change the database to a larger instance class before each expected spike in traffic" }
+  - { id: d, text: "Put an Amazon ElastiCache cluster in front of the database to accept the new connections" }
+correct: [a]
+explanation: "Amazon RDS Proxy lets applications pool and share database connections. It establishes a connection pool and reuses connections in the pool, which helps with surges in database traffic. The application connects to the proxy instead of the database, so the engine does not change."
+whyWrong:
+  b: "A read replica is a read-only copy of a DB instance. It does not pool connections, so new connections would still be opened for each invocation."
+  c: "A larger instance class does not pool connections, and the change would have to be made before each spike. RDS Proxy pools and reuses connections instead."
+  d: "ElastiCache is a caching service. It does not pool connections to the RDS database, which is what RDS Proxy does."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+tags: ["proxy", "serverless"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

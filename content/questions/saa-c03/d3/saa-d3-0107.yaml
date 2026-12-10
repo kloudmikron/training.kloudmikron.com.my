@@ -1,0 +1,33 @@
+id: saa-d3-0107
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.s4"
+services: ["Amazon Neptune"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A payments company wants to detect fraud rings by finding accounts that share devices, cards and addresses several links apart. Analysts need queries that traverse these relationships in milliseconds across billions of connections. Which database service is the BEST fit for this workload?"
+options:
+  - { id: a, text: "Amazon Neptune, a managed graph database that supports Gremlin and openCypher" }
+  - { id: b, text: "Amazon DynamoDB, a key-value database with global secondary indexes on each key" }
+  - { id: c, text: "Amazon Redshift, a data warehouse with columnar storage for analytic SQL queries" }
+  - { id: d, text: "Amazon Keyspaces, a managed Cassandra-compatible database for wide-column data" }
+correct: [a]
+explanation: "Amazon Neptune is a fully managed graph database built to store billions of relationships and query them with millisecond latency. It supports the property graph query languages Apache TinkerPop Gremlin and openCypher, plus SPARQL, so queries can efficiently navigate highly connected data such as shared devices and addresses in fraud rings."
+whyWrong:
+  b: "DynamoDB is a serverless NoSQL database. It is not a purpose-built graph engine for navigating highly connected data."
+  c: "Redshift is a data warehouse service for analytics. It is not a purpose-built graph engine for relationship traversal."
+  d: "Keyspaces is a Cassandra-compatible database. It is not a graph engine for navigating highly connected data."
+sources:
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+  - "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+tags: ["legacy-focus", "focus-48", "neptune", "graph"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,14 @@
+id: saa-card-0056
+deck: "SAA-C03/d1/AWS Direct Connect"
+bullet: "1.2.s4"
+type: basic
+front: "Does AWS Direct Connect encrypt traffic in transit by default?"
+back: "No. Direct Connect traffic is not encrypted by default; you add encryption in transit with one of the transit encryption options AWS documents for Direct Connect."
+hint: null
+services: ["AWS Direct Connect"]
+sources: ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

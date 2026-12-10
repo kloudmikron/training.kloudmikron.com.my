@@ -1,0 +1,33 @@
+id: saa-d2-0109
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s8"
+services: ["Amazon SageMaker AI"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A subscription company wants to predict which customers are likely to cancel next month, using five years of its own billing and usage data. Data scientists need a managed environment to build and train a custom model and a hosted environment that serves predictions to the customer portal. Which AWS service BEST meets these requirements?"
+options:
+  - { id: a, text: "Amazon SageMaker AI to build, train and deploy the custom model" }
+  - { id: b, text: "Amazon Comprehend to classify customers by the text in their tickets" }
+  - { id: c, text: "Amazon Rekognition to analyze customer images for signs of churn" }
+  - { id: d, text: "Amazon Textract to extract cancellation risk from billing documents" }
+correct: [a]
+explanation: "Amazon SageMaker AI is a fully managed machine learning service that lets data scientists prepare data, build and train models, and deploy them into a production-ready hosted environment. A churn model trained on the company's own tabular billing and usage data is a custom ML workload that fits SageMaker AI."
+whyWrong:
+  b: "Comprehend uses natural language processing to analyze text. It is not the service for training a custom churn model on tabular billing data."
+  c: "Rekognition is an image and video analysis service. Churn prediction from billing and usage records does not involve image analysis."
+  d: "Textract extracts text and data from documents. It does not train or host a custom predictive model."
+sources:
+  - "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+  - "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+tags: ["legacy-focus", "focus-39", "sagemaker-ai", "ml"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

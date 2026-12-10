@@ -1,0 +1,36 @@
+id: saa-d4-0003
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k1"
+services: ["AWS Organizations", "Savings Plans"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company has 12 standalone AWS accounts, each paid separately. Several accounts run steady Amazon EC2 workloads, and two accounts own Savings Plans that are often underused. The company plans to move all accounts into AWS Organizations with consolidated billing. Which benefits will consolidated billing provide? (Select TWO.)"
+options:
+  - { id: a, text: "Usage is combined across all accounts, so the organization reaches volume pricing tiers sooner" }
+  - { id: b, text: "Savings Plans and Reserved Instance discounts can be shared with other accounts in the organization" }
+  - { id: c, text: "Each member account receives its own AWS Free Tier benefits, multiplied by the number of accounts" }
+  - { id: d, text: "EC2 On-Demand Instances in member accounts move automatically to Spot pricing when they are idle" }
+  - { id: e, text: "An AWS Support plan is included for every member account at no additional charge to the company" }
+correct: [a, b]
+explanation: "Consolidated billing gives one bill for multiple accounts. You can combine the usage across all accounts in the organization, which shares the volume pricing discounts, Reserved Instance discounts and Savings Plans. This is how an underused Savings Plan can benefit usage in other accounts."
+whyWrong:
+  c: "For services that support a free tier, such as Amazon EC2, AWS applies the free tier to the total usage across all accounts in an organization, not to each account individually. The AWS Free Tier terms add that an organization can benefit from the offers of only one account."
+  d: "A Spot Instance is an instance that uses spare EC2 capacity, at a Spot price set by Amazon EC2. The consolidated billing benefits do not include converting On-Demand Instances to Spot Instances."
+  e: "The consolidated billing benefits are one bill, easy tracking, combined usage and no extra fee, and a support plan is not among them. The Support plans page lists plans such as Business Support+ at a minimum monthly price per account."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+  - "https://aws.amazon.com/cloudfront/faqs/"
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-effective.html"
+  - "https://aws.amazon.com/free/terms/"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+  - "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+tags: ["consolidated-billing"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

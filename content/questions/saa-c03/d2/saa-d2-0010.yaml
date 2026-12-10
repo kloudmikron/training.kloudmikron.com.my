@@ -1,0 +1,33 @@
+id: saa-d2-0010
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k16"
+services: ["AWS Step Functions", "AWS Lambda"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company processes IoT sensor events with a workflow of three AWS Lambda functions that must run in order. The workflow runs about 50,000 times each hour, and each run finishes in under 10 seconds. The steps are idempotent, so an occasional duplicate run is acceptable. The company wants managed orchestration with built-in retries. Which solution meets these requirements MOST cost-effectively?"
+options:
+  - { id: a, text: "An AWS Step Functions Express Workflow that calls the three functions in sequence" }
+  - { id: b, text: "An AWS Step Functions Standard Workflow that calls the three functions in sequence" }
+  - { id: c, text: "An Amazon EventBridge rule that invokes all three functions at the same time" }
+  - { id: d, text: "An AWS Data Pipeline definition that schedules the three functions as activities" }
+correct: [a]
+explanation: "Express Workflows are ideal for high-volume, event-processing workloads such as IoT data ingestion. They can run for up to five minutes and use an at-least-once model, which suits idempotent steps. Express Workflows are charged by number of requests, duration and memory used, while Standard Workflows are charged by state transitions."
+whyWrong:
+  b: "Standard Workflows are charged by the number of state transitions. At this run volume, the stem asks for the MOST cost-effective option, which is the Express pricing model."
+  c: "An EventBridge rule routes events to targets. Invoking all three functions at once does not meet the requirement that they run in order."
+  d: "AWS Data Pipeline is in maintenance mode and no longer available to new customers, so it is not a suitable choice for a new workflow."
+sources:
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
+  - "https://aws.amazon.com/step-functions/pricing/"
+  - "https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html"
+  - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+tags: ["orchestration", "serverless"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

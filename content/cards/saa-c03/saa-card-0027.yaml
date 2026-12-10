@@ -1,0 +1,14 @@
+id: saa-card-0027
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.k9"
+type: cloze
+front: "Amazon RDS Proxy can reduce failover times for Aurora and RDS databases by up to {{c1::66%}}."
+back: "AWS states this figure for RDS and Aurora Multi-AZ databases."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://aws.amazon.com/rds/proxy/"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

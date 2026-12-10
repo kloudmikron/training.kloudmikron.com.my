@@ -1,0 +1,33 @@
+id: saa-d1-0003
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k3"
+services: ["AWS Network Firewall", "Amazon VPC"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs application servers in private subnets that reach the internet through a NAT gateway. A new policy says that the servers may make outbound HTTPS calls only to a short list of partner domain names, such as api.partner.example.com. The partners change their IP addresses often. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Deploy AWS Network Firewall with a stateful domain list rule group that allows only the approved domain names" }
+  - { id: b, text: "Update the server security groups to allow outbound port 443 traffic only to the approved partner domain names" }
+  - { id: c, text: "Add network ACL rules to the private subnets that allow outbound port 443 only to the approved partner domain names" }
+  - { id: d, text: "Configure Amazon Route 53 Resolver rules that forward the partner domain queries to an on-premises DNS server" }
+correct: [a]
+explanation: "AWS Network Firewall supports stateful inspection by domain name. A domain list rule group can allow or deny HTTP and HTTPS traffic, using the Host header or the TLS Server Name Indication. Because the rule matches names instead of IP addresses, it keeps working when the partners change their addresses."
+whyWrong:
+  b: "A security group rule names its source or destination as an IP address, a range of addresses in CIDR notation, a prefix list or another security group, not a domain name. It could not follow partners whose IP addresses change often."
+  c: "Network ACLs are stateless and allow or deny traffic at the subnet level, with rules similar to security group rules. Those rules match addresses, not domain names."
+  d: "Route 53 Resolver rules forward DNS queries for a domain to another resolver. They control where names are resolved, not which destinations the servers may connect to."
+sources:
+  - "https://docs.aws.amazon.com/network-firewall/latest/developerguide/stateful-rule-groups-domain-names.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-basics.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html"
+tags: ["egress-filtering"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

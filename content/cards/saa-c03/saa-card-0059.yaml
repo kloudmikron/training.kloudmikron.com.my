@@ -1,0 +1,14 @@
+id: saa-card-0059
+deck: "SAA-C03/d1/AWS Config"
+bullet: "1.3.s1"
+type: basic
+front: "What is an AWS Config conformance pack?"
+back: "A collection of AWS Config rules and remediation actions that you deploy as a single entity in an account and Region, or across an organization."
+hint: null
+services: ["AWS Config"]
+sources: ["https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

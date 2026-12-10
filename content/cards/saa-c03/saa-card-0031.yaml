@@ -1,0 +1,14 @@
+id: saa-card-0031
+deck: "SAA-C03/d3/Amazon OpenSearch Service"
+bullet: "3.5.k1"
+type: basic
+front: "Which use cases is the OpenSearch engine in Amazon OpenSearch Service built for, and which tool visualizes the data?"
+back: "Log analytics, real-time application monitoring and clickstream analysis. OpenSearch Dashboards provides the visualization."
+hint: null
+services: ["Amazon OpenSearch Service"]
+sources: ["https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

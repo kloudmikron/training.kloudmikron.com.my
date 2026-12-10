@@ -1,0 +1,32 @@
+id: saa-d2-0110
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s5"
+services: ["AWS Serverless Application Repository", "AWS Lambda"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A software vendor has built an open source log-processing application made of AWS Lambda functions and an Amazon S3 trigger. The vendor wants any AWS customer to be able to find the application in a searchable catalog in the console and deploy it into their own account with a few parameters. Which solution meets these requirements with the LEAST effort?"
+options:
+  - { id: a, text: "Publish the application publicly in the AWS Serverless Application Repository" }
+  - { id: b, text: "Share an AWS Service Catalog portfolio that contains the application template" }
+  - { id: c, text: "Publish the Lambda function code as a public Lambda layer for other accounts" }
+  - { id: d, text: "Store the CloudFormation template in a public S3 bucket and share the link" }
+correct: [a]
+explanation: "The AWS Serverless Application Repository lets developers find, deploy and publish serverless applications. A publisher can share an application publicly so any AWS customer can discover it in the repository and deploy it into their own account, setting parameters at deploy time. Applications can also be shared privately within a team or organization."
+whyWrong:
+  b: "Service Catalog portfolios are shared with specific accounts or an organization. They do not offer a public catalog that any AWS customer can search."
+  c: "A Lambda layer packages libraries and dependencies for functions. It does not deploy the full application with its trigger and parameters."
+  d: "A template link in a public S3 bucket can be shared, but it does not give customers a searchable catalog in the console like the Serverless Application Repository."
+sources:
+  - "https://docs.aws.amazon.com/serverlessrepo/latest/devguide/what-is-serverlessrepo.html"
+  - "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/catalogs_portfolios_sharing.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+tags: ["legacy-focus", "focus-40", "serverless-application-repository"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

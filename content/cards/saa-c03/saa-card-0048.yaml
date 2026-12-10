@@ -1,0 +1,14 @@
+id: saa-card-0048
+deck: "SAA-C03/d4/AWS DMS"
+bullet: "4.3.s5"
+type: scenario
+front: "After an AWS DMS migration, a team must confirm that every row arrived intact on the target. Which DMS feature?"
+back: "Data validation. DMS compares each row in the source with its corresponding row on the target."
+hint: null
+services: ["AWS DMS"]
+sources: ["https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

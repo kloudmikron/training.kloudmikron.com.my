@@ -1,0 +1,14 @@
+id: saa-card-0014
+deck: "SAA-C03/d1/AWS Certificate Manager (ACM)"
+bullet: "1.3.s3"
+type: basic
+front: "In which Region must you request or import an ACM certificate to use it with Amazon CloudFront?"
+back: "US East (N. Virginia), us-east-1."
+hint: null
+services: ["AWS Certificate Manager (ACM)","Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

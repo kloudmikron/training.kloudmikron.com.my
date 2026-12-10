@@ -1,0 +1,14 @@
+id: saa-card-0067
+deck: "SAA-C03/d2/Amazon Rekognition"
+bullet: "2.2.k2"
+type: basic
+front: "What can Amazon Rekognition do with images and videos?"
+back: "Detect objects, scenes, text and unsafe content, and compare faces, with no machine learning expertise needed."
+hint: null
+services: ["Amazon Rekognition"]
+sources: ["https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

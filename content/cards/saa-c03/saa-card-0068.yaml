@@ -1,0 +1,14 @@
+id: saa-card-0068
+deck: "SAA-C03/d2/Amazon Lex"
+bullet: "2.2.k2"
+type: basic
+front: "Which AWS service builds conversational interfaces, such as chatbots, that use voice and text?"
+back: "Amazon Lex V2. It provides natural language understanding and automatic speech recognition for applications."
+hint: null
+services: ["Amazon Lex"]
+sources: ["https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

@@ -1,0 +1,14 @@
+id: saa-card-0021
+deck: "SAA-C03/d2/AWS CloudFormation"
+bullet: "2.2.k7"
+type: basic
+front: "What does AWS CloudFormation drift detection tell you?"
+back: "Whether a stack's actual configuration differs from its expected configuration, for example a resource property that was changed or deleted."
+hint: null
+services: ["AWS CloudFormation"]
+sources: ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

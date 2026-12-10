@@ -1,0 +1,33 @@
+id: saa-d3-0001
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.k2"
+services: ["AWS Wavelength", "AWS Outposts"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company is building a mobile game with real-time multiplayer features. Players connect over 5G mobile networks, and game servers must respond with the lowest possible latency to devices on the carrier network. The company wants to run the game servers on standard AWS compute. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Deploy the game servers to AWS Wavelength Zones inside the telecommunication carrier networks" }
+  - { id: b, text: "Deploy the game servers on AWS Outposts racks that are installed in the company's own data center" }
+  - { id: c, text: "Deploy the game servers in one Region and deliver the traffic through Amazon CloudFront" }
+  - { id: d, text: "Deploy the game servers across three Availability Zones in the AWS Region closest to players" }
+correct: [a]
+explanation: "AWS Wavelength deploys standard AWS compute and storage services to the edge of communications service providers' networks, to deliver low latency to mobile devices. A VPC that has a subnet in a Wavelength Zone can use a carrier gateway to connect to 4G/LTE and 5G devices on the carrier network. This matches game servers that must answer 5G devices with the lowest latency."
+whyWrong:
+  b: "AWS Outposts brings AWS infrastructure to a customer-managed site, for running applications on premises. The stem needs servers at the edge of the carrier network, which is what Wavelength provides."
+  c: "CloudFront delivers static and dynamic web content through edge locations. The stem needs the game servers themselves to run on standard AWS compute at the carrier edge, which CloudFront does not provide."
+  d: "Servers in the AWS Region are not deployed at the edge of the carrier network. The stem asks for the lowest possible latency to devices on the carrier network, which Wavelength Zones are built for."
+sources:
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html"
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+tags: ["edge", "5g"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

@@ -1,0 +1,14 @@
+id: saa-card-0070
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.s5"
+type: scenario
+front: "A Lambda-backed API must answer first requests without cold-start delay during a known daily peak. Which Lambda feature fits?"
+back: "Provisioned concurrency. It keeps pre-initialized execution environments ready to respond immediately."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"]
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-11
+reviewedAt: null

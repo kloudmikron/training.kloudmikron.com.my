@@ -1,0 +1,35 @@
+id: saa-d2-0004
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k2"
+services: ["Amazon Translate", "Amazon Comprehend"]
+difficulty: 1
+type: multi
+caseStudyId: null
+stem: "A travel company receives customer reviews in 12 languages. The company wants to turn every review into English text and then find out whether each review is positive, negative, neutral, or mixed. The company has no machine learning experts and wants to use fully managed AI services. Which combination of services meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Amazon Translate, to convert the reviews from their source languages into English" }
+  - { id: b, text: "Amazon Comprehend, to determine the overall sentiment of each translated review" }
+  - { id: c, text: "Amazon Polly, to convert each review into speech so it can be analyzed later" }
+  - { id: d, text: "Amazon Textract, to extract the opinions from each review as structured data" }
+  - { id: e, text: "Amazon Lex, to build a chatbot that asks each customer to rate their stay" }
+correct: [a, b]
+explanation: "Amazon Translate is a text translation service that uses machine learning. Amazon Comprehend sentiment determination returns Positive, Negative, Mixed or Neutral. Both are managed services, so the company does not have to build its own models."
+whyWrong:
+  c: "Amazon Polly is a cloud service that converts text into lifelike speech. It does not translate text or determine sentiment."
+  d: "Amazon Textract is a document analysis service for text detection and analysis in documents. It does not return sentiment."
+  e: "Amazon Lex V2 builds conversational interfaces using voice and text. It does not translate or determine sentiment for reviews that the company already has."
+sources:
+  - "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html"
+  - "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+tags: ["ai-services"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-10
+examGuideVersion: "1.1"

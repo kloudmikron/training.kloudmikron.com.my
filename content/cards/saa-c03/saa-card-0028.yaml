@@ -1,0 +1,14 @@
+id: saa-card-0028
+deck: "SAA-C03/d2/Amazon EC2"
+bullet: "2.2.s7"
+type: basic
+front: "How can an Elastic IP address help a legacy application that clients reach at one fixed public IP address?"
+back: "If the instance fails, you can quickly remap the Elastic IP address to another instance in your account, masking the failure."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-10
+reviewedAt: 2026-12-11

@@ -1,0 +1,33 @@
+id: saa-d3-0104
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.k2"
+services: ["Amazon EC2", "Amazon EBS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A post-production studio in a large city edits high-resolution video on remote workstations. Editors need low latency to the workstations, but the nearest AWS Region is several hundred kilometers away. The studio has no data center and wants to run Amazon EC2 instances closer to its editors. Which solution MOST cost-effectively meets these requirements?"
+options:
+  - { id: a, text: "Launch the workstations in an AWS Local Zone in the studio's metropolitan area" }
+  - { id: b, text: "Order an AWS Outposts rack and install it in a colocation facility near the studio" }
+  - { id: c, text: "Serve the workstations from the nearest Region through Amazon CloudFront edge locations" }
+  - { id: d, text: "Keep the workstations in the Region and route editors through AWS Global Accelerator" }
+correct: [a]
+explanation: "AWS Local Zones place AWS compute, storage and other services close to large population centers, so low-latency applications such as virtual workstations can run near end users. The studio can extend its VPC to the Local Zone and launch EC2 instances there with no hardware to buy or host."
+whyWrong:
+  b: "An Outpost is capacity deployed at a customer site that AWS operates. The studio has no data center, so it would have to provide and host a site for it, which a Local Zone avoids."
+  c: "CloudFront caches and delivers content from edge locations. It does not run interactive EC2 workstations closer to the editors."
+  d: "Global Accelerator improves the network path to applications, but the instances would still run in the distant Region, so the latency requirement is unlikely to be met."
+sources:
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+tags: ["legacy-focus", "focus-13", "local-zones", "edge"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"
