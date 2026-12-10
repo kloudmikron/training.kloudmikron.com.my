@@ -18,15 +18,30 @@ function Footer() {
   );
 }
 
-function SignIn({ onSignedIn }: { onSignedIn: (u: User) => void }) {
+/**
+ * Moves focus to the heading when the view changes after a user action.
+ * On first page load focus is left alone so the skip link stays first.
+ */
+const NOT_SEEN = Symbol("not-seen");
+
+function useHeadingFocus(focusOnMount: boolean, key?: unknown) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  // Compares keys instead of counting mounts: StrictMode runs effects twice.
+  const last = useRef<unknown>(focusOnMount ? NOT_SEEN : key);
+  useEffect(() => {
+    if (last.current !== key) heading.current?.focus();
+    last.current = key;
+  }, [key]);
+  return heading;
+}
+
+function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; focusOnMount: boolean }) {
   const [step, setStep] = useState<"email" | "code">("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => heading.current?.focus(), [step]);
+  const heading = useHeadingFocus(focusOnMount, step);
 
   async function send(e?: FormEvent) {
     e?.preventDefault();
@@ -112,9 +127,8 @@ function SignIn({ onSignedIn }: { onSignedIn: (u: User) => void }) {
   );
 }
 
-function Account({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+function Account({ user, onSignedOut, focusOnMount }: { user: User; onSignedOut: () => void; focusOnMount: boolean }) {
+  const heading = useHeadingFocus(focusOnMount);
   return (
     <section className="space-y-4">
       <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
@@ -131,7 +145,13 @@ function Account({ user, onSignedOut }: { user: User; onSignedOut: () => void })
 
 export function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
+  // false until the user signs in or out, so the first load keeps focus
+  const [userAction, setUserAction] = useState(false);
   useEffect(() => void me().then(setUser), []);
+  const changeUser = (u: User | null) => {
+    setUserAction(true);
+    setUser(u);
+  };
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -148,9 +168,9 @@ export function App() {
         {user === undefined ? (
           <p role="status">{t("app.loading")}</p>
         ) : user ? (
-          <Account user={user} onSignedOut={() => setUser(null)} />
+          <Account user={user} onSignedOut={() => changeUser(null)} focusOnMount={userAction} />
         ) : (
-          <SignIn onSignedIn={setUser} />
+          <SignIn onSignedIn={changeUser} focusOnMount={userAction} />
         )}
       </main>
       <Footer />
