@@ -1,4 +1,4 @@
-# cert-practice
+# training-kloudmikron-com-my
 
 Exam simulator and spaced-repetition flash cards for AWS certification study. The first exam is SAA-C03.
 

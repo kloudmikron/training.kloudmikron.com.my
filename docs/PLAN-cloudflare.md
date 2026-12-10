@@ -232,7 +232,7 @@ Visibility:
 - [ ] Public. The code and content are open to anyone, so answers can be read from the repo.
 
 Owner account: ___ (needed). Repo name:
-- [x] **`cert-practice`** (placeholder, same as this folder)
+- [x] **`training-kloudmikron-com-my`** (Worker, D1 database and package name; renamed from `cert-practice` on 2026-12-11)
 - [ ] Other: ___
 
 Notes:

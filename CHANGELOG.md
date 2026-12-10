@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-11 · Rename and Cloudflare resources
+- Project renamed from `cert-practice` to `training-kloudmikron-com-my` (Worker, D1 database, package, page title, app name).
+- `DB` binding points at the remote D1 database `training-kloudmikron-com-my` (apac) with `0001_init` applied.
+- Worker secrets `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY` and `AUTH_SECRET` are set; nothing is deployed yet.
+
 ### 2026-12-10 · Phase 0 local scaffold (decisions 0004–0008)
 - One Worker: Hono API under `/api` + Vite/React SPA with Tailwind v4 and shadcn-style Button, Input, Label; light and dark themes; disclaimer footer.
 - D1 migration `0001_init` (users, sessions, login_codes, rate_limits, dev_outbox).
