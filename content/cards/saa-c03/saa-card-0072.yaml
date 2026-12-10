@@ -7,8 +7,8 @@ back: "It is a fully managed service that delivers real-time streaming data to d
 hint: null
 services: ["Amazon Kinesis"]
 sources: ["https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11

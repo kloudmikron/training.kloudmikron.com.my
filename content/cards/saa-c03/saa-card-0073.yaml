@@ -7,8 +7,8 @@ back: "Parts upload independently and in parallel, and a failed part can be retr
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11

@@ -7,8 +7,8 @@ back: "INSUFFICIENT_DATA means the alarm just started, the metric is not availab
 hint: null
 services: ["Amazon CloudWatch"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11

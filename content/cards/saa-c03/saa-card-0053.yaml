@@ -7,8 +7,8 @@ back: "A user pool is a user directory that signs users in and issues JSON web t
 hint: null
 services: ["Amazon Cognito"]
 sources: ["https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11

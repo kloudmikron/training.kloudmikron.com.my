@@ -7,8 +7,8 @@ back: "Provisioned concurrency. It keeps pre-initialized execution environments 
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"]
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-11
