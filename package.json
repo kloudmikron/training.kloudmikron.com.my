@@ -1,5 +1,5 @@
 {
-  "name": "cert-practice",
+  "name": "training-kloudmikron-com-my",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -19,7 +19,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "db:migrate:local": "wrangler d1 migrations apply cert-practice --local",
+    "db:migrate:local": "wrangler d1 migrations apply training-kloudmikron-com-my --local",
     "test:e2e": "playwright test --project=e2e --project=e2e-mobile",
     "test:a11y": "playwright test --project=a11y"
   },
