@@ -3,7 +3,7 @@
   // secrets (RESEND_API_KEY, TURNSTILE_SECRET_KEY, AUTH_SECRET) are set with `wrangler secret put`,
   // and locally in .dev.vars (git-ignored).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cert-practice",
+  "name": "training-kloudmikron-com-my",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
@@ -13,9 +13,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "cert-practice",
-      // Placeholder until the owner's Cloudflare account exists (plan §5). Local dev ignores it.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "training-kloudmikron-com-my",
+      "database_id": "0e1345a8-e2ac-4c1a-94b2-f744e1b24ee5",
       "migrations_dir": "migrations"
     }
   ],

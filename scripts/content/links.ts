@@ -9,7 +9,7 @@ export async function checkLinks(urls: string[], concurrency = 6, timeoutMs = 20
           method: "GET",
           redirect: "follow",
           signal: AbortSignal.timeout(timeoutMs),
-          headers: { "user-agent": "cert-practice-content-check/0.1" },
+          headers: { "user-agent": "training-kloudmikron-com-my-content-check/0.1" },
         });
         results.set(url, res.status === 200 ? null : `HTTP ${res.status}`);
         await res.body?.cancel();
