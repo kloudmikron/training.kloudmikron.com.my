@@ -1,0 +1,15 @@
+id: saa-card-0222
+deck: "SAA-C03/d1/Amazon EBS"
+bullet: "1.3.s2"
+type: basic
+front: "What happens to storage cost when you copy an EBS snapshot and encrypt it to a new KMS key?"
+back: "The copy is a complete, non-incremental copy of the snapshot, which adds storage costs."
+hint: null
+services: ["Amazon EBS", "AWS KMS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

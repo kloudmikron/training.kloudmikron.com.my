@@ -1,0 +1,15 @@
+id: saa-card-0227
+deck: "SAA-C03/d2/Amazon ECR"
+bullet: "2.1.k8"
+type: basic
+front: "What does an Amazon ECR lifecycle policy do with images that match its rules?"
+back: "It archives or expires them, usually within 24 hours. You can preview the rules before applying them."
+hint: null
+services: ["Amazon ECR"]
+sources: ["https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

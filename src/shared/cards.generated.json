@@ -3000,6 +3000,612 @@
    "sources": [
     "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
    ]
+  },
+  {
+   "id": "saa-card-0194",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "cloze",
+   "front": "AWS Backup continuous backups support point-in-time restore going back a maximum of {{c1::35}} days.",
+   "back": "Continuous backups cannot transition to cold storage, because cold storage needs a minimum transition period of 90 days.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html"
+   ]
+  },
+  {
+   "id": "saa-card-0195",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3 Glacier"
+   ],
+   "type": "basic",
+   "front": "Which S3 Glacier storage class lets you read objects immediately with GET, without a restore request?",
+   "back": "S3 Glacier Instant Retrieval. Objects in Flexible Retrieval and Deep Archive must be restored before you can read them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+   ]
+  },
+  {
+   "id": "saa-card-0196",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EBS",
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "Amazon EBS volumes persist {{c1::independently from the running life}} of an EC2 instance.",
+   "back": "One instance can have several EBS volumes attached, and a volume can outlive the instance that used it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+   ]
+  },
+  {
+   "id": "saa-card-0197",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "cloze",
+   "front": "AWS Direct Connect charges for {{c1::port hours}} even when no data is passing through the port.",
+   "back": "Pricing also depends on connection capacity and data transfer out through the Direct Connect location.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/directconnect/pricing/"
+   ]
+  },
+  {
+   "id": "saa-card-0198",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "basic",
+   "front": "Why does a second Amazon EBS snapshot of the same volume usually cost less to store than the first?",
+   "back": "Snapshots are incremental: only the blocks changed since the most recent snapshot are saved.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+   ]
+  },
+  {
+   "id": "saa-card-0199",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "cloze",
+   "front": "The EFS {{c1::Archive}} storage class is cost-optimized for data accessed only a few times each year or less.",
+   "back": "EFS lifecycle management can move files from Standard or Infrequent Access into it, based on when files were last accessed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+   ]
+  },
+  {
+   "id": "saa-card-0200",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "What do AWS Local Zones provide?",
+   "back": "Compute, storage, database and other select AWS resources placed close to large population and industry centers, for low-latency access by nearby users.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+   ]
+  },
+  {
+   "id": "saa-card-0201",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "For a Network Load Balancer target group, when is client IP preservation disabled by default?",
+   "back": "When the target type is IP address and the target group protocol is TCP or TLS. Otherwise it is enabled by default.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+   ]
+  },
+  {
+   "id": "saa-card-0202",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Compute Optimizer"
+   ],
+   "type": "cloze",
+   "front": "Activating enhanced infrastructure metrics extends the AWS Compute Optimizer lookback period to up to {{c1::93}} days.",
+   "back": "The default lookback period is 14 days. A longer history gives more accurate right-sizing recommendations.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html"
+   ]
+  },
+  {
+   "id": "saa-card-0203",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "basic",
+   "front": "Who must activate the AWS-generated createdBy cost allocation tag, and where?",
+   "back": "A management account owner, in the Billing and Cost Management console. AWS then applies it to supported resources for cost allocation.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html"
+   ]
+  },
+  {
+   "id": "saa-card-0204",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "How does RDS Proxy make applications more resilient to database failures?",
+   "back": "It automatically connects to a standby DB instance while preserving application connections.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+   ]
+  },
+  {
+   "id": "saa-card-0205",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "cloze",
+   "front": "An Aurora DB cluster can contain up to {{c1::15}} Aurora Replicas.",
+   "back": "If the writer instance becomes unavailable, Aurora automatically promotes one of the readers to be the new writer.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+   ]
+  },
+  {
+   "id": "saa-card-0206",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "What are the two licensing options for Amazon RDS for Oracle?",
+   "back": "License Included (LI) and Bring Your Own License (BYOL). You can change the model later by modifying the DB instance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"
+   ]
+  },
+  {
+   "id": "saa-card-0207",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "basic",
+   "front": "With consolidated billing in AWS Organizations, which account pays the charges of all member accounts?",
+   "back": "The management account. Consolidated billing has no extra fee.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+   ]
+  },
+  {
+   "id": "saa-card-0208",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "Which four dimensions make up an Application Load Balancer capacity unit (LCU)?",
+   "back": "New connections, active connections, processed bytes and rule evaluations. You are charged only on the dimension with the highest usage.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/elasticloadbalancing/pricing/"
+   ]
+  },
+  {
+   "id": "saa-card-0209",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "basic",
+   "front": "Which origin setting helps raise a CloudFront distribution's cache hit ratio?",
+   "back": "Add a Cache-Control max-age directive to objects and use the longest practical value. Shorter durations make CloudFront check the origin more often.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-hit-ratio.html"
+   ]
+  },
+  {
+   "id": "saa-card-0210",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudWatch",
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "Which NAT gateway CloudWatch metric shows traffic going to the internet from clients behind the gateway?",
+   "back": "BytesOutToDestination. A value greater than zero means clients behind the NAT gateway are sending traffic to the internet.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/metrics-dimensions-nat-gateway.html"
+   ]
+  },
+  {
+   "id": "saa-card-0211",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "basic",
+   "front": "Which AWS Organizations feature set is required to use service control policies (SCPs)?",
+   "back": "All features. An organization with only consolidated billing features can generate a single bill but cannot use SCPs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html"
+   ]
+  },
+  {
+   "id": "saa-card-0212",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS IAM Identity Center"
+   ],
+   "type": "basic",
+   "front": "What is a permission set in AWS IAM Identity Center?",
+   "back": "A template that defines a collection of one or more IAM policies, used to assign AWS account access to users and groups.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html"
+   ]
+  },
+  {
+   "id": "saa-card-0213",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "basic",
+   "front": "Why does AWS publish the geography of each Region?",
+   "back": "The geography is the specific physical location of the Region's infrastructure, which helps customers meet regulatory, compliance and operational requirements.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+   ]
+  },
+  {
+   "id": "saa-card-0214",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "basic",
+   "front": "An identity-based policy allows an action and a resource-based policy explicitly denies it. What happens?",
+   "back": "The request is denied. An explicit deny in either policy overrides any allow.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+   ]
+  },
+  {
+   "id": "saa-card-0215",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "Under the shared responsibility model, {{c1::physical and environmental}} controls are inherited controls that the customer fully inherits from AWS.",
+   "back": "Shared controls, such as patch management, apply to both AWS and the customer in separate contexts.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+   ]
+  },
+  {
+   "id": "saa-card-0216",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "basic",
+   "front": "In a cross-account IAM role, which policy specifies who is allowed to assume the role?",
+   "back": "The trust policy. The permissions policy grants what the role can do. A trust policy cannot use a wildcard (*) in an ARN in the principal element.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html"
+   ]
+  },
+  {
+   "id": "saa-card-0217",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Control Tower"
+   ],
+   "type": "basic",
+   "front": "Which three kinds of controls does AWS Control Tower implement, and what does a control apply to?",
+   "back": "Preventive, detective and proactive controls. A control applies to an entire organizational unit, affecting every account in it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/controltower/latest/controlreference/controls.html"
+   ]
+  },
+  {
+   "id": "saa-card-0218",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "basic",
+   "front": "Can a resource-based policy be a managed policy that you reuse across resources?",
+   "back": "No. Resource-based policies are inline only: each is attached directly to its resource.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
+   ]
+  },
+  {
+   "id": "saa-card-0219",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC",
+    "AWS PrivateLink"
+   ],
+   "type": "basic",
+   "front": "What access does the default VPC endpoint policy grant?",
+   "back": "Full access through the endpoint: Allow, Principal *, Action *, Resource *. Attach a custom endpoint policy to restrict it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"
+   ]
+  },
+  {
+   "id": "saa-card-0220",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Cognito"
+   ],
+   "type": "basic",
+   "front": "Which third-party identity providers can a Cognito user pool federate with?",
+   "back": "Social sign-in through Facebook, Google, Amazon and Apple, plus OpenID Connect (OIDC) and SAML identity providers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html"
+   ]
+  },
+  {
+   "id": "saa-card-0221",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "What bucket setting must be enabled before S3 Object Lock can protect objects?",
+   "back": "S3 Versioning. Object Lock protects individual object versions and stores the lock information in each version's metadata.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+   ]
+  },
+  {
+   "id": "saa-card-0222",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon EBS",
+    "AWS KMS"
+   ],
+   "type": "basic",
+   "front": "What happens to storage cost when you copy an EBS snapshot and encrypt it to a new KMS key?",
+   "back": "The copy is a complete, non-incremental copy of the snapshot, which adds storage costs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html"
+   ]
+  },
+  {
+   "id": "saa-card-0223",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "cloze",
+   "front": "To require SSL/TLS for connections to RDS for PostgreSQL, set the {{c1::rds.force_ssl}} parameter to 1 in a custom DB parameter group.",
+   "back": "It is already 1 by default for RDS for PostgreSQL version 15 and later, and 0 for versions 14 and older.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html"
+   ]
+  },
+  {
+   "id": "saa-card-0224",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "What must be true of two AWS accounts before AWS Backup can copy backups from one to the other?",
+   "back": "Both accounts must belong to the same organization in AWS Organizations.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"
+   ]
+  },
+  {
+   "id": "saa-card-0225",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "cloze",
+   "front": "S3 Block Public Access has {{c1::four}} independent settings that can be applied to an access point, a bucket or an account.",
+   "back": "Account-level settings apply to all buckets and access points in the account.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+   ]
+  },
+  {
+   "id": "saa-card-0226",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "scenario",
+   "front": "An application must never read stale data from its Amazon ElastiCache cache and can accept slower writes. Which caching strategy fits?",
+   "back": "Write-through. The cache is updated every time data is written to the database, so every write takes two trips.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+   ]
+  },
+  {
+   "id": "saa-card-0227",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECR"
+   ],
+   "type": "basic",
+   "front": "What does an Amazon ECR lifecycle policy do with images that match its rules?",
+   "back": "It archives or expires them, usually within 24 hours. You can preview the rules before applying them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html"
+   ]
+  },
+  {
+   "id": "saa-card-0228",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "cloze",
+   "front": "Amazon SQS keeps a message for {{c1::4 days}} by default. Retention can be set from 60 seconds up to {{c2::14 days}}.",
+   "back": "Messages older than the retention period are deleted automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
+   ]
+  },
+  {
+   "id": "saa-card-0229",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Fargate"
+   ],
+   "type": "basic",
+   "front": "On AWS Fargate, what does one Amazon ECS task share with other tasks?",
+   "back": "Nothing at the host level. Each task runs in its own isolated virtual environment with its own network interface, ephemeral storage, CPU and memory.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-security-considerations.html"
+   ]
+  },
+  {
+   "id": "saa-card-0230",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS X-Ray"
+   ],
+   "type": "cloze",
+   "front": "The default AWS X-Ray sampling rule records the {{c1::first request each second}} and {{c2::5 percent}} of any additional requests.",
+   "back": "Custom sampling rules can change the rate for specific services or paths.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"
+   ]
+  },
+  {
+   "id": "saa-card-0231",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Compute Optimizer",
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "Which Lambda functions get memory recommendations from AWS Compute Optimizer?",
+   "back": "Functions with configured memory of 1,792 MB or less that were invoked at least 50 times in the last 14 days.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"
+   ]
+  },
+  {
+   "id": "saa-card-0232",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Glue"
+   ],
+   "type": "basic",
+   "front": "What does AWS Glue DataBrew offer for cleaning and normalizing data without writing code?",
+   "back": "A visual data preparation tool with over 250 ready-made transformations, such as filtering anomalies and converting data to standard formats.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0233",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "basic",
+   "front": "Where does Amazon Aurora keep the data in its cluster volume?",
+   "back": "In copies spread across three Availability Zones in one AWS Region, so data is highly durable.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"
+   ]
   }
  ]
 }

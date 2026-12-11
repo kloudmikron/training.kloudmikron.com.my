@@ -1,0 +1,15 @@
+id: saa-card-0218
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s5"
+type: basic
+front: "Can a resource-based policy be a managed policy that you reuse across resources?"
+back: "No. Resource-based policies are inline only: each is attached directly to its resource."
+hint: null
+services: ["IAM"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,15 @@
+id: saa-card-0205
+deck: "SAA-C03/d4/Amazon Aurora"
+bullet: "4.3.k8"
+type: cloze
+front: "An Aurora DB cluster can contain up to {{c1::15}} Aurora Replicas."
+back: "If the writer instance becomes unavailable, Aurora automatically promotes one of the readers to be the new writer."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

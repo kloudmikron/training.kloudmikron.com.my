@@ -1,0 +1,15 @@
+id: saa-card-0220
+deck: "SAA-C03/d1/Amazon Cognito"
+bullet: "1.2.k4"
+type: basic
+front: "Which third-party identity providers can a Cognito user pool federate with?"
+back: "Social sign-in through Facebook, Google, Amazon and Apple, plus OpenID Connect (OIDC) and SAML identity providers."
+hint: null
+services: ["Amazon Cognito"]
+sources: ["https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

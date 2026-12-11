@@ -1,0 +1,34 @@
+id: saa-d2-0139
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k12"
+services: ["AWS Lambda", "AWS Fargate"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs the backend of a mobile app on AWS Lambda behind Amazon API Gateway. Traffic is steady during business hours. Users complain that the first requests after a quiet period are slow, and logs show long initialization times for new execution environments. The company wants to keep a serverless design. Which solution will reduce this latency?"
+options:
+  - { id: a, text: "Configure provisioned concurrency on the function alias for business hours" }
+  - { id: b, text: "Set reserved concurrency on the function to the expected peak number of requests" }
+  - { id: c, text: "Move the backend to AWS Fargate tasks behind an Application Load Balancer" }
+  - { id: d, text: "Raise the function timeout so that initialization has more time to finish" }
+correct: [a]
+explanation: "Provisioned concurrency keeps a set number of execution environments initialized before requests arrive, so they respond immediately without cold-start delays. It can be scheduled with Application Auto Scaling to cover business hours. It adds charges, but it removes the initialization latency the users notice while the design stays on Lambda."
+whyWrong:
+  b: "Reserved concurrency sets aside and caps concurrency for a function at no charge, but it does not pre-initialize environments, so cold starts remain."
+  c: "Moving to Fargate means rebuilding the backend as container images behind a load balancer. Provisioned concurrency fixes the initialization latency without leaving the existing Lambda design."
+  d: "The timeout is the maximum time a function can run. A longer timeout does not pre-initialize environments, so users still wait for initialization."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+tags: ["serverless", "lambda"]
+compares: [serverless-compute]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

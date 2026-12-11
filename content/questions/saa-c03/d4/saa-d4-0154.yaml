@@ -1,0 +1,34 @@
+id: saa-d4-0154
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.s4"
+services: ["Amazon CloudFront"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company serves a video training site through an Amazon CloudFront distribution that uses the default settings. Almost all viewers are in North America and Europe, and a few users elsewhere can accept slightly higher latency. The company wants to lower its CloudFront costs without changing the origin. What should a solutions architect do?"
+options:
+  - { id: a, text: "Change the distribution's price class so that CloudFront serves content only from lower-priced Regions" }
+  - { id: b, text: "Add AWS Global Accelerator in front of the distribution to route viewers over the AWS network" }
+  - { id: c, text: "Turn on CloudFront Origin Shield in a Region close to the origin to add a caching layer" }
+  - { id: d, text: "Lower the cache TTL values so that objects expire sooner from the edge caches" }
+correct: [a]
+explanation: "By default, CloudFront serves objects from edge locations in all CloudFront Regions. The price class setting lets the company choose the maximum price it wants to pay, so a class that excludes the more expensive Regions lowers cost. Viewers in excluded areas are still served, but from edge locations farther away, which this company accepts."
+whyWrong:
+  b: "Global Accelerator routes traffic over the AWS global network to improve availability and performance. It is a separate service and does not reduce what CloudFront charges for serving content."
+  c: "Origin Shield is an additional caching layer that minimizes load on the origin and has its own costs to estimate. It does not change which edge locations serve viewers."
+  d: "Shorter TTLs send more requests back to the origin, which lowers the cache hit ratio and does not reduce delivery cost."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesGeneral.html"
+  - "https://aws.amazon.com/cloudfront/pricing/"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html"
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+tags: ["cdn", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

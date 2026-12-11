@@ -1,0 +1,15 @@
+id: saa-card-0217
+deck: "SAA-C03/d1/AWS Control Tower"
+bullet: "1.1.s4"
+type: basic
+front: "Which three kinds of controls does AWS Control Tower implement, and what does a control apply to?"
+back: "Preventive, detective and proactive controls. A control applies to an entire organizational unit, affecting every account in it."
+hint: null
+services: ["AWS Control Tower"]
+sources: ["https://docs.aws.amazon.com/controltower/latest/controlreference/controls.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

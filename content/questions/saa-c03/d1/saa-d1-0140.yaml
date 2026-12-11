@@ -1,0 +1,35 @@
+id: saa-d1-0140
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s2"
+services: ["Amazon EBS", "Amazon EC2", "AWS KMS"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A security audit finds unencrypted Amazon EBS volumes in one AWS Region. The company requires that every new EBS volume in the Region be encrypted from now on, even if a user forgets to choose encryption, and that the existing unencrypted data volumes also end up encrypted. Which TWO actions meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Modify each existing volume and change its encryption setting to enabled" }
+  - { id: b, text: "Enable Amazon EBS encryption by default in the account for that Region" }
+  - { id: c, text: "Attach an AWS KMS key policy that denies the creation of unencrypted volumes" }
+  - { id: d, text: "Turn on default encryption for the S3 buckets that store EBS snapshots" }
+  - { id: e, text: "Snapshot each unencrypted volume, then create a new encrypted volume from the snapshot and swap it in" }
+correct: [b, e]
+explanation: "EBS encryption by default is a Region-specific setting that makes the account encrypt new EBS volumes and snapshot copies, but it has no effect on existing volumes. Existing unencrypted volumes cannot be encrypted directly. To encrypt one, create a snapshot of it and use the snapshot to create a new encrypted volume."
+whyWrong:
+  a: "Existing unencrypted volumes cannot be encrypted directly, so there is no setting that changes them in place."
+  c: "A key policy is a resource policy that controls who can use a KMS key. It is not a setting that makes EBS encrypt new volumes, and it does not change existing volumes."
+  d: "S3 default encryption applies server-side encryption to objects in S3 buckets. It is not an EBS setting and does not change whether EBS volumes are encrypted."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"
+tags: ["encryption", "multi-answer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

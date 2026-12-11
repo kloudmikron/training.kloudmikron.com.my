@@ -1,0 +1,34 @@
+id: saa-d4-0155
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.s5"
+services: ["Amazon VPC", "Amazon S3", "Amazon DynamoDB", "AWS Cost Explorer"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "AWS Cost Explorer shows that NAT gateway data processing is the largest cost in a company's VPC. The VPC has private subnets in three Availability Zones but only one NAT gateway, in the first zone. VPC Flow Logs show that most bytes through the NAT gateway come from instances in the other two zones and are sent to Amazon S3 and Amazon DynamoDB in the same Region. Which TWO changes will reduce these costs? (Select TWO.)"
+options:
+  - { id: a, text: "Move the NAT gateway to a public subnet in the second Availability Zone" }
+  - { id: b, text: "Create gateway VPC endpoints for Amazon S3 and Amazon DynamoDB and add them to the private route tables" }
+  - { id: c, text: "Replace the NAT gateway with an internet gateway route in each private subnet's route table" }
+  - { id: d, text: "Turn on S3 Transfer Acceleration for the buckets that the instances write to" }
+  - { id: e, text: "Create a NAT gateway in each Availability Zone and route each private subnet to the NAT gateway in its zone" }
+correct: [b, e]
+explanation: "AWS suggests two ways to cut NAT gateway data charges. If most traffic goes to AWS services that support gateway or interface endpoints, create those endpoints so the traffic no longer passes through the NAT gateway. If resources send traffic across Availability Zones to reach the NAT gateway, create a NAT gateway in each zone so traffic stays in its own zone."
+whyWrong:
+  a: "Moving the single NAT gateway only changes which two zones send cross-zone traffic. All S3 and DynamoDB traffic would still be processed by the NAT gateway."
+  c: "A route to an internet gateway makes the subnets public, and instances without public IP addresses still could not reach the services. It removes the private design."
+  d: "Transfer Acceleration speeds up long-distance transfers to S3 for an extra fee. It does not remove NAT gateway processing for traffic from the VPC."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html"
+tags: ["networking", "cost", "multi-answer"]
+compares: [vpc-endpoints]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"
