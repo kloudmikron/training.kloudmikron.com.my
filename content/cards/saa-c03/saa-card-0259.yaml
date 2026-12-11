@@ -1,0 +1,15 @@
+id: saa-card-0259
+deck: "SAA-C03/d4/Amazon FSx (for all types)"
+bullet: "4.1.s4"
+type: basic
+front: "How can an FSx for Windows File Server file system get more storage automatically before it fills up?"
+back: "Use the AWS-developed CloudFormation template that increases storage capacity when free capacity falls below a threshold you set. Capacity can't be decreased."
+hint: null
+services: ["Amazon FSx (for all types)"]
+sources: ["https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

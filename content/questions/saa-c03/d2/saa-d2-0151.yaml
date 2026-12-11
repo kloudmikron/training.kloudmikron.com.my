@@ -1,0 +1,32 @@
+id: saa-d2-0151
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s7"
+services: ["Amazon Polly"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A news publisher wants to offer an audio version of every written article so that readers can listen while commuting. Thousands of articles are published each week in several languages, and recording them with voice actors is too slow and costly. The team wants a managed AWS service that produces natural-sounding audio from the article text. Which service should a solutions architect recommend?"
+options:
+  - { id: a, text: "Amazon Polly, which converts text into lifelike speech" }
+  - { id: b, text: "Amazon Transcribe, which converts audio into written text" }
+  - { id: c, text: "Amazon Textract, which extracts text and data from documents" }
+  - { id: d, text: "Amazon Translate, which converts text between languages" }
+correct: [a]
+explanation: "Amazon Polly is a cloud service that converts text into lifelike speech. It supports multiple languages and offers a variety of lifelike voices, so the publisher can generate audio for each article from its text without recording sessions. This purpose-built service fits better than building speech synthesis in-house."
+whyWrong:
+  b: "Amazon Transcribe does the opposite task. It turns speech in audio or video into text, so it cannot produce audio for articles."
+  c: "Amazon Textract detects and extracts printed text, handwriting, forms and tables from documents. It produces no audio."
+  d: "Amazon Translate changes text from one language to another. It could add translations, but it does not create speech."
+sources:
+  - "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+  - "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+tags: ["purpose-built", "ai-services"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

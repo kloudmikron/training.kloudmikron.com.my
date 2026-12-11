@@ -1,0 +1,15 @@
+id: saa-card-0268
+deck: "SAA-C03/d3/Amazon ElastiCache"
+bullet: "3.3.k2"
+type: basic
+front: "With the lazy loading caching strategy, when is data written to the cache?"
+back: "Only after a cache miss: the application reads from the data store and then writes that data to the cache. Only requested data is cached."
+hint: null
+services: ["Amazon ElastiCache"]
+sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

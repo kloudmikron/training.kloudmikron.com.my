@@ -1,0 +1,15 @@
+id: saa-card-0270
+deck: "SAA-C03/d3/AWS Direct Connect"
+bullet: "3.4.k4"
+type: basic
+front: "What does MACsec add to an AWS Direct Connect connection?"
+back: "Layer 2 point-to-point encryption over the cross-connect to AWS, with data confidentiality, data integrity and data origin authenticity."
+hint: null
+services: ["AWS Direct Connect"]
+sources: ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

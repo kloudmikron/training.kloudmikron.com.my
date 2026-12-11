@@ -1,0 +1,31 @@
+id: saa-d2-0142
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k2"
+services: ["AWS Transfer Family", "Amazon S3"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A retailer receives daily inventory files from 30 suppliers. The suppliers use SFTP clients and will not change their tools. The files must land in an Amazon S3 bucket so that an analytics pipeline can process them. The retailer does not want to run or patch any file transfer servers. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Run an SFTP server on an Amazon EC2 instance that copies files to the bucket" }
+  - { id: b, text: "Give each supplier an IAM user and ask them to upload with the AWS CLI" }
+  - { id: c, text: "Create an S3 bucket policy that allows uploads from the suppliers' IP addresses" }
+  - { id: d, text: "Create an AWS Transfer Family SFTP server that stores files in the S3 bucket" }
+correct: [d]
+explanation: "AWS Transfer Family is a fully managed service for file transfers into and out of Amazon S3 or Amazon EFS over protocols that include SFTP. AWS lists uploads from vendors and partners into an S3 data lake as a common use case. Suppliers keep their SFTP clients, and the retailer runs no servers."
+whyWrong:
+  a: "A self-managed SFTP server on EC2 works, but the retailer would have to run, scale and patch it, which it wants to avoid."
+  b: "Suppliers would have to switch from their SFTP clients to the AWS CLI, which they will not do. Transfer Family lets them keep their existing client-side setup."
+  c: "A bucket policy only controls access to the bucket. The suppliers use SFTP, and Transfer Family is the service that provides SFTP transfers into S3."
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+tags: ["managed-services", "file-transfer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

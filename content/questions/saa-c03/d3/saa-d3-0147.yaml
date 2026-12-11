@@ -1,0 +1,32 @@
+id: saa-d3-0147
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.k1"
+services: ["Amazon EMR", "AWS Batch", "AWS Fargate"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs nightly data processing jobs written for Apache Spark and Apache Hadoop on an on-premises cluster. The cluster is old, and the company wants to move the jobs to AWS with as few code changes as possible while reducing the effort of managing the cluster. Which AWS service should a solutions architect recommend?"
+options:
+  - { id: a, text: "AWS Batch with container images built from the job code" }
+  - { id: b, text: "AWS Fargate tasks in an Amazon ECS cluster that run each job" }
+  - { id: c, text: "AWS Lambda functions that each process one partition of the data" }
+  - { id: d, text: "Amazon EMR, a managed platform for running Spark and Hadoop" }
+correct: [d]
+explanation: "Amazon EMR is a managed cluster platform that simplifies running big data frameworks such as Apache Hadoop and Apache Spark on AWS. The existing Spark and Hadoop jobs can run on EMR with few changes, and AWS manages much of the cluster setup work that the company does today."
+whyWrong:
+  a: "AWS Batch runs containerized batch workloads, so the Spark and Hadoop jobs would have to be packaged and run in containers rather than on the frameworks they are written for."
+  b: "Fargate runs containers without servers, but the company would have to build and run its own Spark and Hadoop setup inside them."
+  c: "Splitting jobs written for Spark and Hadoop into Lambda functions means rewriting them, which the company wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+  - "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+tags: ["big-data", "compute-choice"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

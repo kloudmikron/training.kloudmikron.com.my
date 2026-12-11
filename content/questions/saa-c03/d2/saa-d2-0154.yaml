@@ -1,0 +1,32 @@
+id: saa-d2-0154
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k6"
+services: ["Amazon Route 53", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's website runs behind an Application Load Balancer in us-east-1, and its domain is hosted in Amazon Route 53. If the site becomes unhealthy, visitors must automatically see a static maintenance page instead of an error, without anyone changing DNS records by hand. Which solution meets this requirement with the LEAST operational effort?"
+options:
+  - { id: a, text: "Use weighted records that send 90 percent of traffic to the load balancer and 10 percent to the maintenance page" }
+  - { id: b, text: "Ask the operations team to update the record to an S3 website when an alarm fires" }
+  - { id: c, text: "Use a latency record for the load balancer and a geolocation record for the S3 website" }
+  - { id: d, text: "Use failover records, with the load balancer as primary with a health check and an S3 static website as secondary" }
+correct: [d]
+explanation: "Route 53 active-passive failover uses the failover routing policy. Route 53 answers with the primary record while its health check passes and with the secondary record when the primary is unhealthy. An Amazon S3 bucket can host a static website, so it makes a simple secondary that shows the maintenance page with no servers to run."
+whyWrong:
+  a: "Weighted routing always sends part of the traffic to the maintenance page, even when the site is healthy."
+  b: "A manual DNS change depends on people reacting to the alarm, which the company wants to avoid."
+  c: "Latency and geolocation records are not the active-passive setup. Active-passive failover with a primary and a secondary record uses the failover routing policy."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html"
+tags: ["failover", "route53"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

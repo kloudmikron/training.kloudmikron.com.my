@@ -1,0 +1,33 @@
+id: saa-d4-0159
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s4"
+services: ["Amazon EFS", "Amazon FSx (for all types)", "Amazon EBS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A research team runs Linux analysis jobs on a fleet of Amazon EC2 instances that share files over NFS. The amount of data could grow tenfold during a project and then drop sharply when results are archived. The team does not want to plan capacity or resize storage, and it wants to pay only for the storage it uses. Which storage service should a solutions architect recommend?"
+options:
+  - { id: a, text: "Amazon FSx for Windows File Server, increasing storage as the data grows" }
+  - { id: b, text: "An NFS server on Amazon EC2 with a large Amazon EBS volume" }
+  - { id: c, text: "Amazon EFS, which grows and shrinks as files are added and removed" }
+  - { id: d, text: "Amazon FSx for NetApp ONTAP with SSD storage sized for the largest expected project" }
+correct: [c]
+explanation: "Amazon EFS is built to scale on demand to petabytes without disrupting applications, growing and shrinking automatically as files are added and removed. Linux instances mount it over NFS, and no storage capacity needs to be provisioned or resized. This removes capacity planning and avoids paying for space the team is not using."
+whyWrong:
+  a: "For FSx for Windows File Server you can only increase storage capacity and cannot decrease it, so it would not shrink after archiving, and the team would have to plan and increase capacity."
+  b: "For most EBS volume types you pay for the GB you provision, whether used or not, and the team would also have to run and manage the NFS server."
+  d: "FSx for ONTAP bills SSD storage capacity per GB-month, so sizing it for the largest project means paying for provisioned capacity that is unused most of the time."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html"
+  - "https://aws.amazon.com/ebs/pricing/"
+tags: ["elastic-storage"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

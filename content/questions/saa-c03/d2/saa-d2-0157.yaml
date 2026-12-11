@@ -1,0 +1,33 @@
+id: saa-d2-0157
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s1"
+services: ["AWS CloudFormation", "Amazon RDS"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company manages its production environment with AWS CloudFormation. The stack includes an Amazon RDS DB instance. Last quarter, a template change caused CloudFormation to replace the DB instance during a stack update, and the team had to restore data. The company wants to prevent stack updates from replacing or deleting the DB instance and wants the DB instance kept even if someone deletes the stack. Which TWO actions should a solutions architect take? (Select TWO.)"
+options:
+  - { id: a, text: "Set a stack policy that denies Update:Replace and Update:Delete on the DB instance" }
+  - { id: b, text: "Turn on drift detection for the stack and run it after every update" }
+  - { id: c, text: "Enable Multi-AZ on the DB instance so that a standby copy is kept" }
+  - { id: d, text: "Add an AWS Config rule that checks whether the DB instance has backups enabled" }
+  - { id: e, text: "Set the DeletionPolicy attribute of the DB instance resource to Retain" }
+correct: [a, e]
+explanation: "A stack policy is a JSON document that defines which update actions can be performed on which resources, and it protects resources from being unintentionally updated or deleted during a stack update. Denying Update:Replace and Update:Delete on the DB instance stops replacement. The DeletionPolicy attribute set to Retain keeps the resource when its stack is deleted."
+whyWrong:
+  b: "Drift detection is not how updates to a resource are prevented. A stack policy is the document that defines which update actions can be performed on designated resources."
+  c: "Multi-AZ is an RDS availability setting. It does not stop CloudFormation from replacing the resource, which a stack policy does."
+  d: "A Config rule evaluates a setting. A stack policy, not a Config rule, protects stack resources from being unintentionally updated or deleted during a stack update."
+sources:
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html"
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html"
+tags: ["infrastructure-integrity", "multi-answer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

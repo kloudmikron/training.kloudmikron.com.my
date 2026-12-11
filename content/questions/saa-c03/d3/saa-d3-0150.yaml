@@ -1,0 +1,33 @@
+id: saa-d3-0150
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.k4"
+services: ["AWS Site-to-Site VPN", "AWS Direct Connect", "AWS PrivateLink"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company is opening a small branch office that must reach applications in a VPC within the next few days. Traffic volume is moderate, the office already has a reliable internet connection, and all traffic between the office and AWS must be encrypted. The company wants the LOWEST cost option. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Order an AWS Direct Connect dedicated connection at a nearby Direct Connect location" }
+  - { id: b, text: "Create an interface VPC endpoint with AWS PrivateLink for the office to use" }
+  - { id: c, text: "Set up VPC peering between the VPC and the office network" }
+  - { id: d, text: "Create an AWS Site-to-Site VPN connection to the VPC over the internet" }
+correct: [d]
+explanation: "AWS Site-to-Site VPN creates IPsec connections between an on-premises network and a VPC over the internet. Each VPN tunnel is an encrypted link, and each connection includes two tunnels for high availability. It uses the office's existing internet connection, so no dedicated network circuits are needed."
+whyWrong:
+  a: "A dedicated Direct Connect connection needs network circuits between a Direct Connect location and the office, which are established with a partner in the Direct Connect Partner Program. That is more to arrange than a VPN over the internet connection the office already has."
+  b: "PrivateLink exposes services privately to VPCs. It does not connect an office network to a VPC by itself."
+  c: "VPC peering connects two VPCs. It cannot connect a VPC to an on-premises office network."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html"
+tags: ["hybrid-network"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

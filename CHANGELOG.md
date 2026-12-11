@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-12 · Content batch G
+- 40 questions and 40 flash cards on new angles for topics that had one item, weighted to Design High-Performing Architectures (#32); first items on Amazon FSx, Amazon Polly, AWS RAM and Availability Zones.
+- Bank: 273 published questions and 273 published cards.
+
 ### 2026-12-12 · Content batch F
 - 40 questions and 40 flash cards across all four SAA-C03 domains (#29).
 - Bank: 233 published questions and 233 published cards.

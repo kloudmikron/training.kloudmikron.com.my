@@ -1,0 +1,15 @@
+id: saa-card-0235
+deck: "SAA-C03/d2/AWS Secrets Manager"
+bullet: "2.1.k2"
+type: basic
+front: "What is managed rotation in AWS Secrets Manager?"
+back: "The service that owns the secret, such as Amazon RDS for master user credentials, rotates it for you, so you do not write or run a rotation function."
+hint: null
+services: ["AWS Secrets Manager", "Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

@@ -1,0 +1,15 @@
+id: saa-card-0249
+deck: "SAA-C03/d2/Service Quotas"
+bullet: "2.2.k10"
+type: basic
+front: "What does the Service Quotas console show when you select a service?"
+back: "Its quotas and whether each quota is adjustable at the AWS account level. Applied quotas are overrides for a specific account or Region."
+hint: null
+services: ["Service Quotas"]
+sources: ["https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

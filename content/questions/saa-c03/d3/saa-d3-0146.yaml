@@ -1,0 +1,32 @@
+id: saa-d3-0146
+exam: SAA-C03
+domain: d3
+task: "3.1"
+bullet: "3.1.k1"
+services: ["AWS Storage Gateway"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company backs up its servers with backup software that writes to a physical tape library. Buying, storing and shipping tapes has become expensive. The company wants to keep its backup software and processes but archive the backups in AWS instead. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Deploy Tape Gateway so the backup software writes to virtual tapes stored in AWS" }
+  - { id: b, text: "Deploy Amazon S3 File Gateway and point the backup jobs at an NFS file share" }
+  - { id: c, text: "Deploy Volume Gateway and present iSCSI block volumes to the backup servers" }
+  - { id: d, text: "Use AWS DataSync to copy the backup files to an Amazon S3 bucket each night" }
+correct: [a]
+explanation: "Tape Gateway provides cloud-backed virtual tape storage. Backup software keeps working with a virtual tape infrastructure, and the company can archive backup data durably in S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive. This removes the work of provisioning, scaling and maintaining a physical tape library."
+whyWrong:
+  b: "S3 File Gateway presents file shares, not a virtual tape library, so backup processes built around tapes would have to change."
+  c: "Volume Gateway is the volume-based Storage Gateway type, not the tape-based type, so it does not give the backup software a virtual tape infrastructure."
+  d: "AWS DataSync is a data transfer service. It does not give the backup software a virtual tape library to write to, so the tape-based backup processes would have to change."
+sources:
+  - "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+tags: ["hybrid-storage", "backup"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

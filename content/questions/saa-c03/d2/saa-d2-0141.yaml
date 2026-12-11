@@ -1,0 +1,33 @@
+id: saa-d2-0141
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k1"
+services: ["Amazon API Gateway", "AWS Lambda"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company is building a customer support chat feature for its web app. Agents' replies must appear in the customer's browser as soon as they are sent, without the browser asking the server for updates every few seconds. The backend logic runs in AWS Lambda. Which type of Amazon API Gateway API should a solutions architect use?"
+options:
+  - { id: a, text: "A REST API with a usage plan and a short cache TTL" }
+  - { id: b, text: "A WebSocket API with routes that integrate with Lambda functions" }
+  - { id: c, text: "An HTTP API with a JWT authorizer and Lambda proxy integrations" }
+  - { id: d, text: "A private REST API with an interface VPC endpoint for the browsers" }
+correct: [b]
+explanation: "API Gateway WebSocket APIs are bidirectional: a client can send messages to a service, and the service can push messages to clients without the client making a request. AWS lists chat applications as a typical use case. Routes integrate with Lambda functions, so the backend can push each agent reply to the right browser connection."
+whyWrong:
+  a: "A REST API is a request and response API. Only WebSocket APIs let services push data to clients without a request, so the browser would still have to poll for new replies."
+  c: "HTTP APIs are RESTful, like REST APIs. A JWT authorizer controls who can call the API, but it does not give the server a way to push messages to clients."
+  d: "A private API is a REST API that is only callable from within an Amazon VPC, so it does not suit customers' browsers on the internet."
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-apis.html"
+tags: ["api-gateway", "real-time"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

@@ -1,0 +1,15 @@
+id: saa-card-0263
+deck: "SAA-C03/d4/AWS Lambda"
+bullet: "4.4.s6"
+type: basic
+front: "How can Lambda reserved concurrency protect a downstream database?"
+back: "It sets both the maximum and minimum concurrent instances for a function, so the function cannot open more database connections than that limit allows."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
