@@ -1,0 +1,31 @@
+id: saa-d3-0134
+exam: SAA-C03
+domain: d3
+task: "3.1"
+bullet: "3.1.s2"
+services: ["Amazon EFS", "Amazon EBS", "Amazon FSx (for all types)"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A content management system runs on Linux EC2 instances in an Auto Scaling group across three Availability Zones. All instances must read and write the same set of files. The files take 2 TB today and will grow at an unknown rate. The company does not want to plan or resize storage capacity. Which storage service will meet these requirements?"
+options:
+  - { id: a, text: "Amazon EFS with a Regional file system that every instance mounts over NFS" }
+  - { id: b, text: "Amazon FSx for Windows File Server with SMB shares mounted on every instance" }
+  - { id: c, text: "One large EBS gp3 volume attached to an NFS server instance in one Availability Zone" }
+  - { id: d, text: "An EBS gp3 volume on each instance, with a nightly job that syncs the files between them" }
+correct: [a]
+explanation: "Amazon EFS grows and shrinks automatically as files are added and removed, up to petabytes, with no capacity to provision. A Regional file system stores data across multiple Availability Zones, and Linux instances in every zone can mount it at the same time over NFS, so the whole group shares one set of files."
+whyWrong:
+  b: "FSx for Windows File Server is built for Windows SMB workloads, and you choose and increase its storage capacity yourself."
+  c: "A single NFS server is a point of failure in one Availability Zone, and the company must grow the volume as the files grow."
+  d: "Separate volumes do not share files. A nightly sync leaves instances with different data during the day, and each volume needs resizing."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+tags: ["storage", "scalability"]
+compares: [block-file-object]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

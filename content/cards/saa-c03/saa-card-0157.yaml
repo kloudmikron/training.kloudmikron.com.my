@@ -1,0 +1,15 @@
+id: saa-card-0157
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.s2"
+type: cloze
+front: "In every subnet, AWS reserves the first {{c1::four}} IP addresses and the {{c2::last}} IP address."
+back: "So a /24 subnet has 251 usable addresses. Subnet sizes range from /28 to /16."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

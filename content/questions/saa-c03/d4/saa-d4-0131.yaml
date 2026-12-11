@@ -1,0 +1,33 @@
+id: saa-d4-0131
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.s4"
+services: ["Amazon RDS", "Amazon EC2 Auto Scaling"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company runs the same web stack in production, staging and development accounts. Each stack has an Auto Scaling group across three Availability Zones and an RDS Multi-AZ DB instance deployment, running 24 hours a day. Production must stay highly available. Development and staging are used only during office hours and can tolerate an outage of a few hours. Which changes will reduce cost while meeting these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Use single-AZ RDS DB instances instead of Multi-AZ deployments in development and staging" }
+  - { id: b, text: "Convert the production RDS deployment to a single-AZ DB instance with daily snapshots" }
+  - { id: c, text: "Run the production Auto Scaling group in one Availability Zone with a larger minimum size" }
+  - { id: d, text: "Add read replicas in development and staging so that they can be promoted during outages" }
+  - { id: e, text: "Add scheduled actions that scale development and staging groups to zero outside office hours" }
+correct: [a, e]
+explanation: "Availability should match the workload class. Non-production stacks can tolerate a few hours of outage, so single-AZ DB instances meet their needs at a lower cost than Multi-AZ deployments. Scheduled scaling actions can set the development and staging groups to zero instances outside office hours and scale them back up each morning. Production keeps its Multi-AZ design."
+whyWrong:
+  b: "Production must stay highly available. A single-AZ instance with daily snapshots could lose data and take hours to restore."
+  c: "A single Availability Zone makes production depend on one location, which fails the high-availability requirement."
+  d: "Read replicas add instances and cost to environments that can already tolerate an outage, which is the opposite of the goal."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+tags: ["availability-requirements", "non-production"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

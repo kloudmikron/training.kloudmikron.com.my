@@ -1,0 +1,15 @@
+id: saa-card-0187
+deck: "SAA-C03/d4/Amazon ElastiCache"
+bullet: "4.3.k3"
+type: basic
+front: "What is cache churn, the main drawback of the write-through caching strategy?"
+back: "Every write goes to the cache, so most cached data may never be read, which wastes resources. Adding a TTL reduces the wasted space."
+hint: null
+services: ["Amazon ElastiCache"]
+sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

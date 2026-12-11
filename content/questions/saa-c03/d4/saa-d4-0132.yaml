@@ -1,0 +1,31 @@
+id: saa-d4-0132
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k3"
+services: ["Amazon ElastiCache", "Amazon RDS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An online store's product pages run the same few hundred catalog queries on an Amazon RDS for PostgreSQL DB instance thousands of times each minute. The results change a few times each day, and pages may show data up to 10 minutes old. The company plans to buy a larger DB instance class to handle the load. Which solution is the MOST cost-effective?"
+options:
+  - { id: a, text: "Add three read replicas and spread the catalog queries across them with a load balancer" }
+  - { id: b, text: "Change the DB instance to a Multi-AZ DB cluster and send the queries to its reader instances" }
+  - { id: c, text: "Cache query results in ElastiCache with a 10-minute TTL and keep the current DB instance class" }
+  - { id: d, text: "Buy the larger DB instance class as a reserved DB instance with a 3-year term to lower its price" }
+correct: [c]
+explanation: "The same queries return the same results many times, so caching them removes most of the load from the database. Results are stored in ElastiCache the first time they are requested, and a 10-minute TTL keeps data within the allowed age. The company keeps its current instance, and a small cache costs less than larger or extra DB instances."
+whyWrong:
+  a: "Three replicas each cost about as much as the primary, and every repeated query still runs in a database."
+  b: "A Multi-AZ DB cluster adds two more DB instances for availability, which costs more and still runs every repeated query."
+  d: "A reservation lowers the price of the bigger instance, but the company still pays for capacity that repeated queries waste."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+tags: ["caching", "database-cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

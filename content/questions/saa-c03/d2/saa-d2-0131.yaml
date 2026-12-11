@@ -1,0 +1,31 @@
+id: saa-d2-0131
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k3"
+services: ["Amazon VPC", "AWS Transit Gateway"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A subnet's route table has a route for 10.20.0.0/16 to a transit gateway and a route for 10.20.8.0/24 to a VPC peering connection. An EC2 instance in the subnet sends traffic to 10.20.8.25. A solutions architect must predict how the VPC routes this traffic. Which target will the traffic use?"
+options:
+  - { id: a, text: "The VPC peering connection, because the /24 route is the most specific route that matches the address" }
+  - { id: b, text: "The transit gateway, because a transit gateway route always takes priority over a peering connection" }
+  - { id: c, text: "Both targets, because the VPC spreads traffic across overlapping routes by using equal-cost multipath" }
+  - { id: d, text: "Neither target, because the VPC drops traffic whose destination matches more than one route" }
+correct: [a]
+explanation: "A VPC route table sends traffic by the most specific route that matches the destination, known as the longest prefix match. 10.20.8.25 matches both routes, and the /24 route is more specific than the /16 route, so the traffic goes to the VPC peering connection. Other priority rules apply only when routes have the same prefix length."
+whyWrong:
+  b: "Target type does not override prefix length. Priority between route types applies only when the prefixes are the same."
+  c: "A VPC route table does not split traffic between a /16 and a /24 route. The single most specific route wins."
+  d: "Overlapping routes are allowed and common. The VPC resolves them by longest prefix match instead of dropping traffic."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html"
+tags: ["route-tables", "networking"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

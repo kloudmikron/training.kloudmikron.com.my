@@ -1,0 +1,31 @@
+id: saa-d4-0125
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k3"
+services: ["AWS Cost Explorer", "AWS Budgets", "AWS Cost and Usage Report"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A finance team sees that the company's daily EC2 cost jumped on several days last week. It must find which EC2 instances caused the jumps and at which hours, using a console with built-in charts. The team does not want to build its own queries or reports. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Turn on EC2 resource-level data at hourly granularity in Cost Explorer and filter the EC2 costs by hour" }
+  - { id: b, text: "Create a cost budget in AWS Budgets with a daily period and alerts when actual EC2 costs pass the limit" }
+  - { id: c, text: "Turn on the AWS Cost and Usage Report, deliver it to Amazon S3, and query the line items in Athena" }
+  - { id: d, text: "Create a CloudWatch alarm on the EstimatedCharges billing metric with a threshold for EC2 spending" }
+correct: [a]
+explanation: "Cost Explorer offers granular data, including EC2 instance resource-level data at hourly granularity. With this turned on, the team can chart and filter EC2 costs by hour and by instance in the console to find the cause of each jump, with no queries or reports to build."
+whyWrong:
+  b: "A budget alerts on future spending against a limit. It does not break past costs down by instance and hour."
+  c: "The Cost and Usage Report has the detail, but analyzing it in Athena means building queries, which the team does not want."
+  d: "The EstimatedCharges metric alerts on total estimated charges. It cannot show which instances caused past cost jumps."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-granular-data.html"
+tags: ["cost-tools", "cost-explorer"]
+compares: [cost-tools]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

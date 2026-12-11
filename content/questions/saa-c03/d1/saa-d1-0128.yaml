@@ -1,0 +1,32 @@
+id: saa-d1-0128
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s4"
+services: ["AWS KMS", "AWS Lambda", "IAM"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company encrypts files with a customer managed AWS KMS key in account A. A Lambda function in account B must decrypt these files. The key policy still has only its default statements, and the function's execution role has no AWS KMS permissions. Which combination of steps will give the function permission to decrypt with the key? (Select TWO.)"
+options:
+  - { id: a, text: "Attach a service control policy to account B that allows the kms:Decrypt action on all keys" }
+  - { id: b, text: "Add a statement to the key policy in account A that allows account B to use the key for kms:Decrypt" }
+  - { id: c, text: "Turn on automatic key rotation for the key in account A so that account B receives the new key material" }
+  - { id: d, text: "Create a KMS key in account B with the same alias as the key in account A and decrypt with that key" }
+  - { id: e, text: "Attach an IAM policy to the function's execution role that allows kms:Decrypt on the key's ARN in account A" }
+correct: [b, e]
+explanation: "Cross-account use of a KMS key needs permission in two places. The key policy in account A must allow account B (or the role) to use the key. In account B, an IAM policy must allow the function's role to call kms:Decrypt on that key's ARN. The key owner controls access, and account B delegates it to the role."
+whyWrong:
+  a: "Service control policies only limit permissions. They never grant access, so an SCP cannot give the role permission to use the key."
+  c: "Rotation creates new key material inside the same key. It does not share the key with another account or change who can use it."
+  d: "A different key in account B, even with the same alias, has different key material and cannot decrypt data encrypted under the key in account A."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html"
+tags: ["kms", "cross-account"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

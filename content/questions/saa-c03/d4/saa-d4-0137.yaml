@@ -1,0 +1,34 @@
+id: saa-d4-0137
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.s3"
+services: ["Amazon EC2", "Amazon S3", "AWS Global Accelerator", "Amazon VPC"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "An analytics cluster on EC2 in us-east-1 reads a 5 TB dataset from an S3 bucket in eu-west-1 every night, and only about 1% of the objects change each day. In the same VPC, microservices in one Availability Zone call each other through Elastic IP addresses. Data transfer is now the largest item on the bill. Which combination of changes will reduce transfer costs the MOST? (Select TWO.)"
+options:
+  - { id: a, text: "Add AWS Global Accelerator in front of the S3 bucket for the cluster's nightly reads" }
+  - { id: b, text: "Replicate the bucket to us-east-1 with S3 Replication and read from the replica bucket" }
+  - { id: c, text: "Route the microservice traffic through a NAT gateway in the same Availability Zone" }
+  - { id: d, text: "Move the analytics cluster to a larger instance type so that each nightly run finishes sooner" }
+  - { id: e, text: "Change the microservices to call each other through their private IP addresses" }
+correct: [b, e]
+explanation: "Reading 5 TB across Regions each night pays cross-Region transfer for the whole dataset. With S3 Replication, only new and changed objects cross Regions, about 1% a day, and the cluster reads its local replica. Traffic to and from public or Elastic IPv4 addresses is charged in each direction, so using them between services in one Availability Zone costs money, while traffic between instances over private IP addresses in the same zone is free."
+whyWrong:
+  a: "Global Accelerator improves the path to application endpoints and adds its own charges. It does not remove the cross-Region transfer."
+  c: "A NAT gateway adds hourly and per-GB processing charges, so the service traffic would cost more."
+  d: "A larger instance changes compute cost and run time but still moves the same 5 TB across Regions."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+  - "https://aws.amazon.com/ec2/pricing/on-demand/"
+  - "https://aws.amazon.com/blogs/mt/using-aws-cost-explorer-to-analyze-data-transfer-costs/"
+tags: ["data-transfer-cost", "volatile"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

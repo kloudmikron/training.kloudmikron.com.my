@@ -1,0 +1,32 @@
+id: saa-d1-0125
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s2"
+services: ["IAM"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company has 40 software projects and starts new ones every week. Developers assume IAM roles and must reach only the AWS resources of their own project. Today an administrator edits IAM policies to add resource ARNs each time a project creates a resource, and the policies are close to their size limit. Which authorization design will meet these requirements with the LEAST ongoing policy maintenance?"
+options:
+  - { id: a, text: "Create one IAM user group for each project and attach a policy that lists the ARNs of that project's resources" }
+  - { id: b, text: "Name each project's IAM user group as the principal in the resource-based policies of that project's resources" }
+  - { id: c, text: "Move each project into its own AWS account and apply a service control policy that lists the allowed resources" }
+  - { id: d, text: "Tag roles and resources with a project key and use one policy that matches aws:PrincipalTag to aws:ResourceTag" }
+correct: [d]
+explanation: "Attribute-based access control (ABAC) compares tags on the principal with tags on the resource. One policy that allows access when aws:PrincipalTag/project matches aws:ResourceTag/project works for every project. New resources only need the right tag, and the administrator does not have to edit policies, so permissions scale as projects grow."
+whyWrong:
+  a: "Listing ARNs per project is the role-based approach the company has today. Every new resource still needs a policy edit, and the policies keep growing."
+  b: "IAM user groups cannot be a principal in a policy, because groups relate to permissions, not authentication. The developers also use roles."
+  c: "An account per project is a large migration, and an SCP that lists resources would still need updates whenever resources are added."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+tags: ["abac", "least-privilege"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

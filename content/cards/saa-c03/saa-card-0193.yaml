@@ -1,0 +1,15 @@
+id: saa-card-0193
+deck: "SAA-C03/d4/Amazon API Gateway"
+bullet: "4.4.s6"
+type: cloze
+front: "API Gateway throttles requests with the {{c1::token bucket}} algorithm. Throttled clients can receive {{c2::429 Too Many Requests}} responses."
+back: "Clients should retry throttled requests in a way that stays within the limits."
+hint: null
+services: ["Amazon API Gateway"]
+sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

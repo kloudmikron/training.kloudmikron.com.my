@@ -1,0 +1,31 @@
+id: saa-d4-0129
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k5"
+services: ["Amazon CloudFront", "AWS Lambda"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A news website serves millions of requests per second through Amazon CloudFront. For every viewer request, the company must add a security header and rewrite old article URLs to a new path based on the request path. The code is a few lines with no network calls. The company wants this processing at the edge. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Run the logic in a Lambda@Edge function on the origin request event for every article" }
+  - { id: b, text: "Send all requests to an API Gateway REST API that rewrites the path before the origin" }
+  - { id: c, text: "Write the logic as a CloudFront Functions function on the viewer request event" }
+  - { id: d, text: "Place the rewrite rules in an Application Load Balancer in front of the origin servers" }
+correct: [c]
+explanation: "CloudFront Functions run lightweight JavaScript at CloudFront edge locations and scale to millions of requests per second. Header manipulation and URL rewrites or redirects are typical use cases. Because the code is short and makes no network calls, CloudFront Functions fit it, and the work happens on the viewer request before the request reaches the origin."
+whyWrong:
+  a: "Lambda@Edge suits heavier code, such as functions that make network calls. Its scale is up to 10,000 requests per second per Region, while CloudFront Functions scale to millions of requests per second."
+  b: "Routing every request through API Gateway adds per-request charges and latency, and the logic runs in a Region rather than at the edge."
+  d: "Rules on a load balancer run at the origin, not at the edge, so every request still travels to the Region before it is rewritten."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+tags: ["edge-processing", "cloudfront-functions"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

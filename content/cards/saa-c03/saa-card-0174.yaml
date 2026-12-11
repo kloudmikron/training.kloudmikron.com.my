@@ -1,0 +1,15 @@
+id: saa-card-0174
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k3"
+type: cloze
+front: "One DynamoDB write unit covers one write of an item up to {{c1::1 KB}}. One read unit covers one strongly consistent read of an item up to {{c2::4 KB}}."
+back: "An eventually consistent read of up to 4 KB needs half a read unit. Larger items consume more units."
+hint: null
+services: ["Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

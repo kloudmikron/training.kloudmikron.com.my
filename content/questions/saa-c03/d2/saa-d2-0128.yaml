@@ -1,0 +1,31 @@
+id: saa-d2-0128
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s1"
+services: ["Amazon DynamoDB", "AWS Lambda"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An order service writes orders to an Amazon DynamoDB table. A fulfillment service must receive each new or changed order within seconds, including the item values before and after the change. The order service code cannot be changed. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Enable DynamoDB Streams with new and old images and add a Lambda function that sends records to fulfillment" }
+  - { id: b, text: "Schedule a Lambda function each minute that scans the table and sends any items with a newer timestamp" }
+  - { id: c, text: "Create an AWS CloudTrail trail with data events for the table and send the events to fulfillment" }
+  - { id: d, text: "Export the table to Amazon S3 every hour and start an AWS Glue job that finds and sends the changes" }
+correct: [a]
+explanation: "DynamoDB Streams records every item-level change in order, in near-real time, and the NEW_AND_OLD_IMAGES view includes the item before and after the change. A Lambda event source mapping reads the stream and calls the fulfillment service. This is event-driven, needs no change to the order service, and has no servers or schedules to run."
+whyWrong:
+  b: "Scanning the whole table every minute is slow and costly as the table grows, misses the old item values, and can be up to a minute late."
+  c: "CloudTrail data events record API calls, not the full item images before and after each change, and they are meant for auditing, not order processing."
+  d: "Hourly exports cannot deliver changes within seconds, and comparing exports to find changes is heavy custom processing."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html"
+tags: ["event-driven", "change-data-capture"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

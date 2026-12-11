@@ -1,0 +1,15 @@
+id: saa-card-0154
+deck: "SAA-C03/d1/Amazon EC2"
+bullet: "1.1.k3"
+type: cloze
+front: "Each AWS Region has at least {{c1::three}} Availability Zones."
+back: "An Availability Zone code is the Region code followed by a letter, for example us-east-2a."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

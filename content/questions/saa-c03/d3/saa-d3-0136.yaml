@@ -1,0 +1,32 @@
+id: saa-d3-0136
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k1"
+services: ["Amazon RDS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs Amazon RDS for PostgreSQL in a Region in the United States. A new reporting team in Europe runs read-heavy dashboards against the database and sees high query latency. All writes must stay in the US Region. The company wants the lowest read latency for the European team. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Convert the DB instance to a Multi-AZ DB instance deployment and send the dashboard queries to the standby" }
+  - { id: b, text: "Create a cross-Region read replica in a European Region and point the dashboards at the replica" }
+  - { id: c, text: "Create a read replica in another Availability Zone of the US Region and point the dashboards at it" }
+  - { id: d, text: "Change the DB instance to a larger memory optimized class so that the dashboard queries run faster" }
+correct: [b]
+explanation: "An RDS read replica in a different AWS Region scales read operations into a Region closer to users. The European dashboards read from a nearby replica, which removes most of the network round-trip time, while all writes still go to the source DB instance in the US Region."
+whyWrong:
+  a: "The standby in a Multi-AZ DB instance deployment cannot serve reads, and it would still be in the US Region, far from the users."
+  c: "A replica in the same US Region spreads read load but does not shorten the distance to Europe, which causes the latency."
+  d: "A bigger instance speeds up query processing but cannot remove the network latency between Europe and the US Region."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+tags: ["global-infrastructure", "read-replicas"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

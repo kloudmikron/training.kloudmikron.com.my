@@ -1,0 +1,15 @@
+id: saa-card-0170
+deck: "SAA-C03/d2/Amazon EBS"
+bullet: "2.2.s5"
+type: cloze
+front: "io2 volumes are designed for {{c1::99.999%}} durability; gp2, gp3 and io1 for {{c2::99.8% to 99.9%}}."
+back: "That is an annual failure rate of 0.001% for io2, compared with 0.1% to 0.2% for the other SSD types."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

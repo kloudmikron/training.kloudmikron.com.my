@@ -1,0 +1,31 @@
+id: saa-d2-0130
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s7"
+services: ["Amazon DynamoDB", "Amazon OpenSearch Service"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An online store keeps its product catalog in an Amazon DynamoDB table. The company wants to add full-text search with relevance ranking and typo tolerance on product descriptions. The search data must stay in sync with the table within seconds, and the team does not want to build or run a data pipeline. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Run DynamoDB Scan operations with filter expressions that match words in the product descriptions" }
+  - { id: b, text: "Add a DynamoDB Accelerator (DAX) cluster in front of the table and query descriptions from the cache" }
+  - { id: c, text: "Use the DynamoDB zero-ETL integration with Amazon OpenSearch Service to index the table for search" }
+  - { id: d, text: "Export the table to Amazon S3 every hour and run Amazon Athena queries that search the descriptions" }
+correct: [c]
+explanation: "Amazon OpenSearch Service is the purpose-built search engine for full-text search with relevance scoring and fuzzy matching. The DynamoDB zero-ETL integration uses the DynamoDB plugin for OpenSearch Ingestion, a fully managed, no-code way to keep OpenSearch indexes in sync with DynamoDB tables. DynamoDB stays the system of record."
+whyWrong:
+  a: "Scans read the whole table, which is slow and costly as the catalog grows, and filter expressions do not rank results or tolerate typos."
+  b: "DAX caches DynamoDB reads to cut latency. It uses the same key-based access patterns as DynamoDB and adds no text search features."
+  d: "Hourly exports cannot keep the search data in sync within seconds, and Athena is built for SQL analytics, not ranked search for a shopping site."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/OpenSearchIngestionForDynamoDB.html"
+tags: ["purpose-built", "search"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

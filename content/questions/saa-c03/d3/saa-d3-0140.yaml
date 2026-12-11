@@ -1,0 +1,31 @@
+id: saa-d3-0140
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.k2"
+services: ["Amazon VPC", "AWS Organizations"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company creates about 20 new VPCs each month across many accounts in AWS Organizations. Network engineers assign IPv4 CIDR blocks by hand from a spreadsheet, and two VPCs that must be connected through a transit gateway were given the same range. The company wants CIDRs allocated automatically by business rules and IP usage tracked across the organization. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Give every new VPC the same /16 range and use NAT gateways to translate addresses between VPCs" }
+  - { id: b, text: "Create an AWS Config rule that reports VPCs whose CIDR blocks overlap after they have been created" }
+  - { id: c, text: "Store the next free CIDR in AWS Systems Manager Parameter Store and update it after each new VPC" }
+  - { id: d, text: "Use Amazon VPC IP Address Manager (IPAM) pools to allocate CIDRs to VPCs and monitor IP address use" }
+correct: [d]
+explanation: "Amazon VPC IP Address Manager (IPAM) helps plan, track and monitor IP addresses across an organization. IPAM pools can allocate CIDRs to new VPCs automatically by business rules, so ranges come from one managed space instead of a spreadsheet. IPAM also monitors address space in use and keeps a history of IP assignments."
+whyWrong:
+  a: "Identical ranges break routing between VPCs through a transit gateway, and translating addresses everywhere adds cost and complexity."
+  b: "A Config rule could only report an overlap after the VPC exists. It does not allocate ranges or prevent the problem."
+  c: "A shared parameter is still a manual process that teams can skip or get wrong, and it does not track the IP address use of resources."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html"
+tags: ["ip-addressing", "network-design"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

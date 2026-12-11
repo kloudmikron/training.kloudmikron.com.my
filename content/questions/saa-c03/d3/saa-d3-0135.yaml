@@ -1,0 +1,32 @@
+id: saa-d3-0135
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.s3"
+services: ["Amazon EC2"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs a stateless web API on compute optimized x86 EC2 instances. The API is written in Python and Java, and its container images can be rebuilt for the arm64 architecture with no code changes. The company wants the best price performance for this steady, CPU-bound workload. Which instance choice will meet these requirements?"
+options:
+  - { id: a, text: "Move to larger x86 instances in the same compute optimized family to add vCPUs" }
+  - { id: b, text: "Move to burstable T-family instances that earn CPU credits while the API is idle" }
+  - { id: c, text: "Move to accelerated computing instances with GPUs to process API requests in parallel" }
+  - { id: d, text: "Move to compute optimized instances that use AWS Graviton processors after rebuilding images" }
+correct: [d]
+explanation: "AWS Graviton processors are built by AWS to give the best price performance for workloads on Amazon EC2. Because the API runs in containers that can be rebuilt for arm64 with no code changes, moving to Graviton-based compute optimized instances keeps the right instance family for a CPU-bound workload while lowering cost for the same work."
+whyWrong:
+  a: "Larger x86 instances add capacity at a higher price. They do not improve price performance for the same work."
+  b: "Burstable instances give a baseline of CPU with credits to burst above it. A steady CPU-bound API would spend credits faster than it earns them and then run at the baseline or pay for surplus credits."
+  c: "GPU instances are for machine learning and graphics work. A web API in Python and Java would not use the GPUs and would cost far more."
+sources:
+  - "https://aws.amazon.com/ec2/graviton/"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html"
+tags: ["instance-selection", "graviton"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,15 @@
+id: saa-card-0159
+deck: "SAA-C03/d1/AWS KMS"
+bullet: "1.3.s4"
+type: basic
+front: "Why are AWS KMS grants often used for temporary permissions?"
+back: "You can create a grant, use its permissions and then retire or revoke it, without changing the key policy or any IAM policy. AWS services often use grants this way."
+hint: null
+services: ["AWS KMS"]
+sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

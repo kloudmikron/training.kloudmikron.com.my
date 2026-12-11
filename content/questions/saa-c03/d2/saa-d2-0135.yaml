@@ -1,0 +1,35 @@
+id: saa-d2-0135
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s5"
+services: ["Amazon S3"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company stores new medical images in an S3 bucket in one Region. A regulator requires a copy of every new object in a second Region, and the company's recovery plan says 99.9% of new objects must be copied within 15 minutes. The company also wants metrics that show replication that is pending or late. Which combination of steps will meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Turn on S3 Versioning for both the source bucket and the destination bucket" }
+  - { id: b, text: "Run an S3 Batch Replication job each night to copy the day's new objects" }
+  - { id: c, text: "Create a Same-Region Replication rule to a second bucket with S3 Object Lock" }
+  - { id: d, text: "Turn on S3 Transfer Acceleration for the source bucket to speed up the copies" }
+  - { id: e, text: "Add a Cross-Region Replication rule with S3 Replication Time Control enabled" }
+correct: [a, e]
+explanation: "S3 replication needs versioning on both the source and destination buckets. A Cross-Region Replication rule copies new objects to the second Region, and S3 Replication Time Control replicates 99.9% of objects within 15 minutes. It also turns on replication metrics, so the company can see pending and late replication."
+whyWrong:
+  b: "Batch Replication is for existing objects or objects that failed to replicate. A nightly job cannot copy objects within 15 minutes."
+  c: "Same-Region Replication keeps the copy in the same Region, which fails the regulator's requirement for a second Region."
+  d: "Transfer Acceleration speeds up client uploads over long distances to the bucket. It does not copy objects to another Region."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+tags: ["durability", "replication"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

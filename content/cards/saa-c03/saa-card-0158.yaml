@@ -1,0 +1,15 @@
+id: saa-card-0158
+deck: "SAA-C03/d1/AWS Backup"
+bullet: "1.3.k2"
+type: basic
+front: "What does AWS Backup restore testing do?"
+back: "It runs scheduled test restores from your recovery points to check that they can be restored, records how long restore jobs take, and then deletes the test resources."
+hint: null
+services: ["AWS Backup"]
+sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

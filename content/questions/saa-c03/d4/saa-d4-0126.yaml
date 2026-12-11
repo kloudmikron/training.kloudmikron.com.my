@@ -1,0 +1,32 @@
+id: saa-d4-0126
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k9"
+services: ["Amazon S3", "Amazon S3 Glacier"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company stores about 400 TB of user uploads in S3 Standard. Most objects are larger than 1 MB. Some files stay popular for months, while others are never opened again after the first week, and the company cannot predict which. Retrieval must stay in milliseconds with no retrieval fees. Which storage class is the MOST cost-effective?"
+options:
+  - { id: a, text: "S3 Standard-IA for every object as soon as it is uploaded" }
+  - { id: b, text: "S3 One Zone-IA for every object after it is one week old" }
+  - { id: c, text: "S3 Glacier Flexible Retrieval for objects older than 30 days" }
+  - { id: d, text: "S3 Intelligent-Tiering for all of the uploaded objects" }
+correct: [d]
+explanation: "S3 Intelligent-Tiering suits unknown or changing access patterns. For a small monitoring charge, it moves objects that have not been accessed for 30 days to a lower-cost tier and moves them back when they are read, with millisecond access and no retrieval fees. Most objects here are well above the 128 KB monitoring minimum."
+whyWrong:
+  a: "Standard-IA charges a retrieval fee per GB, which the company must avoid, and the popular files would pay that fee often."
+  b: "One Zone-IA also charges retrieval fees and stores data in a single Availability Zone, and some files are still popular after one week."
+  c: "Glacier Flexible Retrieval takes minutes to hours to restore objects and charges for retrieval, so it fails the millisecond requirement."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+tags: ["storage-classes", "access-patterns"]
+compares: [s3-storage-classes]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

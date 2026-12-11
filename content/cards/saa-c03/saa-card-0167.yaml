@@ -1,0 +1,15 @@
+id: saa-card-0167
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.2.k5"
+type: basic
+front: "Why add jitter to exponential backoff when clients retry failed calls?"
+back: "Jitter adds randomness to the wait time, so many clients do not retry at the same moment and overload a service that is trying to recover."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

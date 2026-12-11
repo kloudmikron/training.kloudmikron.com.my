@@ -1,0 +1,15 @@
+id: saa-card-0181
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k9"
+type: basic
+front: "Which objects does S3 Intelligent-Tiering not monitor or tier automatically?"
+back: "Objects smaller than 128 KB. They stay in the Frequent Access tier and are not charged the monitoring and automation fee."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
