@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { secureHeaders } from "hono/secure-headers";
+import { accountRoutes } from "./account.ts";
 import { authRoutes, loadUser, requireUser } from "./auth.ts";
 import { type AppEnv, isLocal } from "./env.ts";
 
@@ -21,6 +22,7 @@ app.use("*", loadUser);
 app.get("/health", (c) => c.json({ ok: true }));
 app.route("/auth", authRoutes);
 app.get("/me", requireUser, (c) => c.json({ user: c.get("user") }));
+app.route("/me", accountRoutes);
 
 // Local development only: read the last code "emailed" to an address. 404 everywhere else.
 // Needs both a local APP_ENV and a localhost request, so a mis-set deploy can't expose codes.

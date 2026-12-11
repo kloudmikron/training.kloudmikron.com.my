@@ -24,3 +24,12 @@ export const requestCode = (email: string, turnstileToken?: string) =>
   post<{ ok: true }>("/api/auth/request-code", turnstileToken ? { email, turnstileToken } : { email });
 export const verifyCode = (email: string, code: string) => post<{ user: User }>("/api/auth/verify", { email, code });
 export const logout = () => post<{ ok: true }>("/api/auth/logout", {});
+export const EXPORT_URL = "/api/me/export";
+export async function deleteAccount(): Promise<{ ok: true } | ApiError> {
+  try {
+    const res = await fetch("/api/me", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: "{}", credentials: "same-origin" });
+    return (await res.json()) as { ok: true } | ApiError;
+  } catch {
+    return { error: "network" };
+  }
+}

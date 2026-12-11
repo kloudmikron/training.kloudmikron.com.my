@@ -2,7 +2,161 @@
   "legal": {
     "disclaimer": "Independent study tool. Not affiliated with, endorsed by or sponsored by Amazon Web Services. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.",
     "noGuarantee": "This app helps you practise. It does not guarantee a pass and cannot predict your official exam score.",
-    "originalContent": "All questions and cards are original, written from public AWS documentation. They are not real exam questions."
+    "originalContent": "All questions and cards are original, written from public AWS documentation. They are not real exam questions.",
+    "updated": "Last updated: {date}",
+    "links": {
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
+      "nav": "Legal"
+    },
+    "agree": "By signing in you agree to the {terms} and the {privacy}.",
+    "back": "Back to the app",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "KloudMikron Training is a free study tool for AWS certification exams, run by KloudMikron in Malaysia (\"we\"). This policy explains what personal data we keep, why, and the choices you have. We follow Malaysia's Personal Data Protection Act 2010 (PDPA).",
+      "sections": [
+        {
+          "heading": "What we collect",
+          "body": [
+            "Your email address, so you can sign in. It is the only personal detail we ask for.",
+            "When your account was created and when you last signed in.",
+            "Sign-in codes and session tokens, stored only as one-way hashes. A code expires after 10 minutes; a session after 30 days or when you sign out.",
+            "Your IP address, only as a one-way hash inside hourly counters that stop abuse of sign-in. We do not store the address itself.",
+            "Your study progress (flash card reviews and scheduling) once those features are available, linked to your account."
+          ]
+        },
+        {
+          "heading": "Why we use it",
+          "body": [
+            "To sign you in, keep your account secure, save your progress and stop abuse. We do not use your data for advertising, we do not sell it, and we do not use third-party analytics or trackers."
+          ]
+        },
+        {
+          "heading": "Who processes it for us",
+          "body": [
+            "Cloudflare hosts the app and its database (stored in the Asia-Pacific region) and runs the Turnstile check that tells people from bots. Cloudflare may also keep short-lived technical logs, such as request times and errors.",
+            "Resend sends the sign-in email, using servers in Japan.",
+            "These providers may process data outside Malaysia. They act on our instructions and protect it under their own security and data processing terms."
+          ]
+        },
+        {
+          "heading": "Cookies",
+          "body": [
+            "We set one strictly necessary cookie that keeps you signed in. It is not used for tracking. The Turnstile check may use its own cookie or browser storage to work."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "body": [
+            "We keep your account and progress until you delete your account. Hashed sign-in codes, sessions and rate-limit counters expire on their own. When you delete your account, we remove your account, sessions and progress straight away; short-lived provider logs expire on their own schedule."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "body": [
+            "You can see and download your data at any time with \"Download my data\" on your account page, and delete your account with \"Delete my account\".",
+            "Under the PDPA you may also ask us to access or correct your data, or to stop processing it. Email privacy@kloudmikron.com.my and we will reply within 21 days."
+          ]
+        },
+        {
+          "heading": "Security",
+          "body": [
+            "Traffic is encrypted with HTTPS. Codes and session tokens are stored as hashes, and each account can only reach its own data. No system is perfectly secure; if a breach affects you, we will tell you."
+          ]
+        },
+        {
+          "heading": "Children",
+          "body": [
+            "The app is meant for people aged 13 and over. If you are under 18, ask a parent or guardian before signing up."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "If we change this policy, we will update the date above and, for important changes, tell you in the app before they apply."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "body": [
+            "Questions or requests: privacy@kloudmikron.com.my."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These terms apply when you use KloudMikron Training, a free study tool run by KloudMikron in Malaysia. By signing in, you agree to them.",
+      "sections": [
+        {
+          "heading": "An independent study tool",
+          "body": [
+            "Independent study tool. Not affiliated with, endorsed by or sponsored by Amazon Web Services. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.",
+            "All questions and cards are original, written from public AWS documentation. They are not real exam questions."
+          ]
+        },
+        {
+          "heading": "No guarantee of results",
+          "body": [
+            "The app helps you practise. It does not guarantee a pass and cannot predict your official exam score. Any score it shows is an estimate."
+          ]
+        },
+        {
+          "heading": "Accuracy",
+          "body": [
+            "We check every item against AWS documentation and link the source, but AWS services change and mistakes can happen. Use the official AWS documentation and exam guide as the final word, and tell us if you spot an error."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "body": [
+            "Use an email address you control and keep access to it private. You are responsible for what happens under your account. One account per person."
+          ]
+        },
+        {
+          "heading": "Fair use",
+          "body": [
+            "Do not copy, scrape or bulk-download the questions or cards, use bots or automated tools against the app, try to get around its security or limits, or share real exam content here."
+          ]
+        },
+        {
+          "heading": "Content and licence",
+          "body": [
+            "The questions, cards, explanations and software belong to KloudMikron. We give you a personal, non-commercial, non-transferable licence to use them for your own study while you have an account."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "body": [
+            "The app is free and provided \"as is\". We may change, pause or end features at any time, and we do not promise it will always be available or error-free."
+          ]
+        },
+        {
+          "heading": "Liability",
+          "body": [
+            "To the extent the law allows, we are not liable for indirect or consequential loss, or for exam results. Nothing in these terms limits rights you have under Malaysian consumer law that cannot be excluded."
+          ]
+        },
+        {
+          "heading": "Ending your use",
+          "body": [
+            "You can delete your account at any time from your account page. We may suspend or close an account that breaks these terms."
+          ]
+        },
+        {
+          "heading": "Changes and law",
+          "body": [
+            "We may update these terms; we will change the date above and tell you in the app about important changes. These terms are governed by the laws of Malaysia."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "body": [
+            "Questions about these terms: privacy@kloudmikron.com.my."
+          ]
+        }
+      ]
+    }
   },
   "results": {
     "rawScore": "Raw score",
@@ -11,7 +165,7 @@
     "estimatedPassMark": "Estimated passing mark"
   },
   "app": {
-    "name": "training-kloudmikron-com-my",
+    "name": "KloudMikron Training",
     "tagline": "Exam practice and flash cards for AWS certification study",
     "skipToContent": "Skip to main content",
     "loading": "Loading…"
@@ -43,6 +197,18 @@
     "title": "Your account",
     "signedInAs": "Signed in as {email}",
     "comingSoon": "The exam simulator and flash cards are coming next.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "yourData": "Your data",
+    "exportHelp": "Download a copy of everything we keep about your account, as a JSON file.",
+    "export": "Download my data",
+    "deleteHelp": "Delete your account and all its data. This can't be undone.",
+    "delete": "Delete my account",
+    "deleteConfirmTitle": "Delete your account?",
+    "deleteConfirm": "This permanently deletes your account, sessions and study progress. You can sign up again later with the same email, but your progress will not come back.",
+    "deleteYes": "Yes, delete my account",
+    "deleteNo": "Cancel",
+    "deleting": "Deleting…",
+    "deleteFailed": "We couldn't delete your account. Try again.",
+    "deleted": "Your account has been deleted."
   }
 }
