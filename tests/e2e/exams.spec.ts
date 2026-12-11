@@ -89,7 +89,7 @@ test("drill: untimed, multi-answer limit, replace prompt, all answered, no pass 
     await expect(page.getByRole("heading", { name: `Question ${i} of 10` })).toBeVisible();
     await answerCurrent(page);
     // A multi question stops further choices at its limit.
-    const unchecked = page.getByRole("group").getByRole("checkbox", { checked: false });
+    const unchecked = page.getByRole("main").getByRole("group").getByRole("checkbox", { checked: false });
     if (await unchecked.count()) await expect(unchecked.first()).toBeDisabled();
     await page.getByRole("button", { name: i < 10 ? "Next" : "Review answers" }).first().click();
   }

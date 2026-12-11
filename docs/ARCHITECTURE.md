@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-Browser (React SPA, Tailwind v4 + shadcn/ui)
+Browser (React SPA, Tailwind v4 + shadcn/ui, Sage + Amber tokens: docs/DESIGN.md)
    │  same origin, cookie __Host-session
    ▼
 Cloudflare Worker  (wrangler.jsonc)

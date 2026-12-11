@@ -109,3 +109,14 @@ test("buttons and inputs meet the 24px target size and show a focus ring", async
     expect(outline).not.toBe("nonenone");
   }
 });
+
+for (const forced of ["light", "dark"] as const)
+  test(`sign-in screen has no axe violations with the ${forced} theme chosen on an opposite device`, async ({ browser }) => {
+    const ctx = await browser.newContext({ colorScheme: forced === "dark" ? "light" : "dark" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await page.getByRole("group", { name: "Theme" }).getByText(forced === "dark" ? "Dark" : "Light", { exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", forced);
+    expect(await scan(page)).toEqual([]);
+    await ctx.close();
+  });
