@@ -158,3 +158,6 @@ Parity: for every bullet, the active card count equals the active question count
 - d2-0105 bullet 2.1.k2 (AWS managed services with appropriate use cases) confirmed: AppFlow as a managed SaaS-to-S3 integration fits better than 2.1.s3.
 - Wording-overlap note: cards 0067 (Rekognition), 0068 (Lex) and 0059 (conformance pack) define services that appear as wrong options in d2-0109, d2-0108 and d1-0109. They state what each service does and do not mention the questions; kept.
 - content:check 0 errors, 3 warnings (coverage minimums, 21 services without items). The d4 mock shortfall and 28-bullet mismatch warnings are gone. content:nearcopy: reject 0, review 0, ok 81.
+
+### 2026-12-11 · Card near-copy check (Bryan)
+- Near-copy scoring on all card text (front + back) against the legacy bank after the saa-card-0056 edit: 81 cards, reject 0 · review 0 · ok 81. saa-card-0056 scores 0.207; the highest is saa-card-0072 at 0.325, still below review. Run locally; output was ids and numbers only.
