@@ -343,3 +343,43 @@ Fixes:
 - Verified, no change: saa-d4-0139, 0147, 0149, 0150, 0151, 0155; saa-d1-0129, 0133, 0136; all 40 cards.
 
 Checks: content:check --no-links 0 errors, 3 warnings (coverage only); content:bundle wrote 233 cards and 233 questions; content:nearcopy reject 0 · review 0 · ok 233 (questions and cards).
+
+## 2026-12-12 · Batch G drafts (issue #32) · Quill
+- Done. 80 drafts (status: draft, author: quill): one question and one card on the same bullet for 40 bullets that had exactly one question, each on a new angle. Difficulty 12 easy / 20 medium / 8 hard; 5 multi-answer; single-answer letters a 9, b 8, c 9, d 9. In-scope services added: Amazon Polly (saa-d2-0151), Availability Zones (saa-d2-0152, saa-card-0245), AWS RAM (saa-d4-0158, saa-card-0245), Amazon FSx (saa-d4-0156, saa-d4-0159, saa-card-0259, saa-card-0266). All 107 source URLs returned 200.
+- Bullets: d2 2.1.k1, 2.1.k2, 2.1.k4, 2.1.k5, 2.1.k6, 2.1.k7, 2.1.k9, 2.1.k13, 2.1.k15, 2.1.s3, 2.1.s7, 2.2.k1, 2.2.k4, 2.2.k6, 2.2.k7, 2.2.k10, 2.2.s1, 2.2.s3 → saa-d2-0141..0158; d4 4.1.k4, 4.2.k6, 4.4.k6, 4.1.s4, 4.2.k5, 4.3.k5, 4.4.k4, 4.4.s6, 4.1.k1, 4.3.s4 → saa-d4-0156..0165; d3 3.1.k1, 3.2.k1, 3.3.k2, 3.3.k8, 3.4.k4, 3.5.s2, 3.2.s3, 3.4.k1 → saa-d3-0146..0153; d1 1.1.s1, 1.1.s6, 1.3.s4, 1.3.s7 → saa-d1-0144..0147. Cards saa-card-0234..0273.
+- Group 1 written: saa-d2-0141..0150 (2.1.k1, 2.1.k2, 2.1.k4, 2.1.k5, 2.1.k6, 2.1.k7, 2.1.k9, 2.1.k13, 2.1.k15, 2.1.s3) and cards saa-card-0234..0243. content:check flagged saa-card-0241 as a near-duplicate of saa-card-0164 (EBS Multi-Attach); replaced with a gp3 baseline IOPS card. content:check --no-links: 0 errors.
+- Group 2 written: saa-d2-0151..0158 (2.1.s7 Amazon Polly, 2.2.k1 Availability Zones, 2.2.k4, 2.2.k6, 2.2.k7, 2.2.k10, 2.2.s1, 2.2.s3), saa-d1-0144..0145 (1.1.s1, 1.1.s6), cards saa-card-0244..0253. content:check flagged saa-card-0244 (near saa-card-0019, Textract) and saa-card-0250 (near saa-card-0059, conformance packs); replaced with an Amazon Comprehend card and a stack termination protection card. content:check --no-links: 0 errors.
+- Group 3 written: saa-d1-0146..0147 (1.3.s4, 1.3.s7), saa-d4-0156..0163 (4.1.k4 Amazon FSx, 4.2.k6, 4.4.k6 AWS RAM, 4.1.s4, 4.2.k5, 4.3.k5, 4.4.k4, 4.4.s6), cards saa-card-0254..0263. VMware Cloud on AWS not used: the AWS FAQ says AWS stopped reselling it on 2024-04-30 and it is sold to existing customers through Broadcom, so 4.2.k6 uses EKS Anywhere instead. content:check --no-links: 0 errors.
+- Group 4 written: saa-d4-0164..0165 (4.1.k1, 4.3.s4), saa-d3-0146..0153 (3.1.k1, 3.2.k1, 3.3.k2, 3.3.k8, 3.4.k4, 3.5.s2, 3.2.s3, 3.4.k1), cards saa-card-0264..0273. Planned Kinesis retention, Spot notice and ACU-size cards skipped because published cards already cover them. content:check --no-links: 0 errors.
+- Question near-copy flagged saa-d1-0147 (reject, score 0.42, containment 0.19, cosine 0.65); rewritten as an Aurora MySQL admin-login scenario with new options.
+- Final checks: content:check --no-links "0 errors, 3 warnings" (standing coverage warnings); content:nearcopy "reject 0 · review 0 · ok 273"; card near-copy (.local/tmp/cardnc, 40 cards) "reject 0 · review 0 · ok 40".
+
+## Batch G review (issue #32) — 2026-12-12, verity
+
+80 items reviewed against their cited AWS pages: 40 questions (saa-d2-0141..0158, saa-d4-0156..0165, saa-d3-0146..0153, saa-d1-0144..0147) and 40 cards (saa-card-0234..0273). 80 published, 0 draft. reviewer verity, reviewedAt 2026-12-12. No card needed a change; no card gives away its paired question's answer. Every changed whyWrong or explanation line was reworded to what an opened AWS page states; unsourced claims were removed or a source was added.
+
+Fixes:
+- saa-d2-0141: whyWrong a/c/d reworded (WebSocket is bidirectional; REST/HTTP are request/response; private APIs are callable only from within a VPC); unsourced caching claim removed; two API Gateway sources added.
+- saa-d2-0142: whyWrong b/c reworded (unsourced IAM-credential and bucket-policy claims removed).
+- saa-d2-0143: whyWrong b/c/d reworded to SQS standard-queue at-least-once delivery, visibility timeout, reserved concurrency and DLQ pages; four sources added.
+- saa-d2-0144, 0146, 0149, 0150, 0154, 0155: whyWrong reworded to cited pages.
+- saa-d2-0147: explanation says "commonly used when" instead of "AWS recommends"; whyWrong b/c/d reworded; ALB and NLB intro sources added.
+- saa-d2-0148: whyWrong b/d reworded; EFS and S3 sources added.
+- saa-d2-0153: explanation says "low-cost, low-complexity end"; whyWrong a/c/d reworded to the DR whitepaper.
+- saa-d2-0156, 0157, 0158: whyWrong reworded to SDK standard retry mode, stack policy/DeletionPolicy, and CloudWatch Synthetics pages.
+- saa-d4-0156: whyWrong a (IOPS above 3 per GB billed per IOPS-month), c, e reworded.
+- saa-d4-0157: whyWrong d reworded; ECS Anywhere source added.
+- saa-d4-0158 (flagged): the "fewer NAT gateways and attachments" claim was inferred. Explanation now cites fewer VPCs to create and manage (VPC sharing page) plus hourly NAT gateway and attachment charges (pricing pages); whyWrong b/c/d reworded; transit gateway pricing and Site-to-Site VPN sources added.
+- saa-d4-0159: whyWrong a/b/d reworded (FSx for Windows capacity can only increase; EBS pay for provisioned GB; FSx ONTAP SSD billed per GB-month); EBS pricing source added.
+- saa-d4-0161, 0162, 0164, 0165: whyWrong reworded to cited pages (DynamoDB on-demand, NAT instance vs gateway, presigned URLs, Redshift Serverless).
+- saa-d3-0146: whyWrong c/d reworded; DataSync source added.
+- saa-d3-0147: whyWrong a/c reworded.
+- saa-d3-0148: whyWrong d reworded (dropped the unstated "millions of rows").
+- saa-d3-0150 (flagged): Direct Connect "costs more and takes longer" had no source. whyWrong a now says it needs network circuits through a partner (Direct Connect page); explanation says no dedicated circuits are needed.
+- saa-d3-0151, 0152: whyWrong reworded (Parquet columnar; T family low-cost).
+- saa-d1-0145: whyWrong b/d reworded. saa-d1-0147: whyWrong a reworded (Aurora managed rotation).
+- Verified, no change: saa-d2-0145, 0151, 0152; saa-d4-0160, 0163; saa-d3-0149, 0153; saa-d1-0144, 0146; all 40 cards.
+- Volatile cards re-checked against current docs: 0258 (transit gateway: hourly attachment charge plus per-GB data processing), 0267 (Batch array size 2 to 10,000), 0269 (Aurora Serverless 0 to 384 ACUs, platform version 4). All match.
+- VMware Cloud on AWS skip confirmed: AWS FAQ says AWS and partners stopped reselling it on 2024-04-30; d4-0157 uses EKS Anywhere.
+
+Checks: content:check --no-links 0 errors, 3 warnings (coverage only); content:bundle wrote 273 cards and 273 questions; content:nearcopy reject 0 · review 0 · ok 273 (questions and cards).
