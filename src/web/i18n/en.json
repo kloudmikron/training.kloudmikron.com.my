@@ -215,6 +215,7 @@
   "nav": {
     "label": "Main",
     "cards": "Flash cards",
+    "exams": "Exams",
     "account": "Account"
   },
   "cards": {
@@ -298,5 +299,141 @@
     },
     "loading": "Loading your cards…",
     "loadFailed": "We couldn't load your cards. Try again."
+  },
+  "exams": {
+    "title": "Exam practice",
+    "beta": "Beta",
+    "betaNote": "The question bank is still growing ({n} questions so far), so you will see repeats sooner than in a finished bank.",
+    "loading": "Loading exams…",
+    "loadFailed": "Couldn't load exams.",
+    "error": "Something went wrong. Please try again.",
+    "notEnough": "There aren't enough questions for that yet.",
+    "back": "Back to exams",
+    "full": {
+      "heading": "Full mock exam: {exam} {name}",
+      "rules": [
+        "{count} questions, {minutes} minutes. The timer starts when you press Start and keeps running if you leave.",
+        "One question at a time. Go back, change answers and flag questions to come back to.",
+        "Answers save as you go, so you can continue on another device.",
+        "Answers and explanations are shown after you submit. When time runs out, the exam submits itself.",
+        "Every question counts. The scaled score is an estimate, not your official result."
+      ],
+      "start": "Start mock exam"
+    },
+    "drill": {
+      "heading": "Domain drill",
+      "intro": "Practise one domain. Timed at 2 minutes per question, or untimed.",
+      "domain": "Domain",
+      "count": "Questions",
+      "timed": "Use a timer",
+      "start": "Start drill",
+      "available": "{n} questions available"
+    },
+    "active": {
+      "heading": "In progress",
+      "summary": "{name}: {answered} of {total} answered",
+      "timeLeft": "{time} left",
+      "untimed": "No time limit",
+      "continue": "Continue",
+      "continueName": "Continue {name}"
+    },
+    "replace": {
+      "title": "Start again?",
+      "body": "You already have a {name} in progress. Starting a new one ends it, and it won't be scored.",
+      "yes": "End it and start new",
+      "no": "Keep it"
+    },
+    "history": {
+      "heading": "Past attempts",
+      "none": "No finished attempts yet.",
+      "row": "{date} · {name} · {correct} of {total}",
+      "scaled": "Estimated {scaled}",
+      "view": "Results",
+      "viewName": "Results for {name} on {date}"
+    },
+    "mode": {
+      "full": "mock exam",
+      "drill": "drill: {domain}"
+    },
+    "run": {
+      "questionOf": "Question {n} of {total}",
+      "chooseOne": "Choose one answer.",
+      "chooseN": "Choose {n} answers.",
+      "chosenOf": "{n} of {max} chosen",
+      "flag": "Flag for review",
+      "flagged": "Flagged",
+      "previous": "Previous",
+      "next": "Next",
+      "review": "Review answers",
+      "timer": "Time left",
+      "untimed": "No time limit",
+      "warn": "{n} minutes left.",
+      "warn1": "1 minute left.",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "saveFailed": "Your last change wasn't saved. Check your connection and try again.",
+      "retry": "Try again",
+      "navigator": "All questions ({answered} of {total} answered)",
+      "navItem": "Question {n}, {state}",
+      "stateAnswered": "answered",
+      "stateUnanswered": "not answered",
+      "stateFlagged": "flagged",
+      "current": "current",
+      "leave": "Back to exams (the timer keeps running)",
+      "timeUp": "Time's up. Submitting your exam…"
+    },
+    "reviewScreen": {
+      "heading": "Review your answers",
+      "counts": "{answered} answered · {unanswered} not answered · {flagged} flagged",
+      "unanswered": "Not answered",
+      "flagged": "Flagged",
+      "none": "None",
+      "goTo": "Go to question {n}",
+      "backToQuestions": "Back to questions",
+      "submit": "Submit exam",
+      "confirmTitle": "Submit now?",
+      "confirmBody": "You can't change answers after you submit.",
+      "confirmUnanswered": "{n} questions are not answered and will count as wrong.",
+      "confirmYes": "Submit",
+      "confirmNo": "Keep working",
+      "submitting": "Submitting…"
+    },
+    "results": {
+      "heading": "Results: {name}",
+      "autoSubmitted": "Time ran out, so the exam was submitted automatically.",
+      "raw": "{correct} of {total} correct ({percent}%)",
+      "above": "Above the estimated passing mark",
+      "below": "Below the estimated passing mark",
+      "notPrediction": "This is practice feedback, not a prediction of your real exam result.",
+      "time": "Time taken",
+      "domains": "Score by domain",
+      "domain": "Domain",
+      "score": "Correct",
+      "weakest": "Weakest: {domains}. A drill on it is a good next step.",
+      "retake": "Retake mock exam",
+      "drillWeakest": "Drill {domain}",
+      "inProgress": "You already have one in progress.",
+      "continueIt": "Continue it",
+      "reviewHeading": "Review every question",
+      "onlyWrong": "Show only questions I got wrong or skipped",
+      "item": "Question {n}",
+      "correct": "Correct",
+      "wrong": "Wrong",
+      "skipped": "Not answered",
+      "flagged": "Flagged",
+      "timeOn": "Time: {time}",
+      "yourAnswer": "Your answer",
+      "correctAnswer": "Correct answer",
+      "why": "Why it's right",
+      "whyNot": "Why not: {text}",
+      "sources": "AWS sources",
+      "retired": "This question has since been retired, so its text isn't shown.",
+      "abandoned": "This attempt was ended without being scored."
+    },
+    "time": {
+      "h": "{h} h {m} min",
+      "m": "{m} min {s} s",
+      "s": "{s} s"
+    }
   }
 }

@@ -83,3 +83,83 @@ export const rateCard = (sessionId: string, cardId: string, rating: number, elap
 export const skipCard = (sessionId: string, cardId: string) => call<SessionReply>("POST", "/api/cards/skip", { sessionId, cardId });
 export const restoreSkipped = (deck: string) => call<{ restored: number }>("POST", "/api/cards/restore", { deck });
 export const saveCardSettings = (newPerDay: number) => call<{ settings: Overview["settings"] }>("PUT", "/api/cards/settings", { newPerDay });
+
+// Exams (/api/exams, decision 0014)
+
+export type ExamInfo = {
+  code: string;
+  name: string;
+  questionCount: number;
+  durationMinutes: number;
+  passingScaledScore: number;
+  scaleMin: number;
+  scaleMax: number;
+  available: number;
+  domains: { id: string; name: string; weight: number; available: number }[];
+};
+export type AttemptSummary = {
+  id: string;
+  exam: string;
+  examName: string;
+  mode: "full" | "drill";
+  domain: string | null;
+  domainName: string | null;
+  status: "active" | "submitted" | "abandoned";
+  startedAt: number;
+  endsAt: number | null;
+  submittedAt: number | null;
+  total: number;
+  answered?: number;
+  correct?: number | null;
+  scaled?: number | null;
+  passed?: boolean | null;
+};
+export type ExamsOverview = { now: number; exams: ExamInfo[]; active: AttemptSummary[]; history: AttemptSummary[] };
+export type ExamOption = { id: string; text: string };
+export type ActiveAttempt = AttemptSummary & {
+  status: "active";
+  now: number;
+  questions: { id: string; position: number; type: "single" | "multi"; choose: number; stem: string; options: ExamOption[] }[];
+  answers: Record<string, { selected: string[]; flagged: boolean }>;
+};
+export type ReviewItem = {
+  position: number;
+  id: string;
+  domain: string;
+  selected: string[];
+  isCorrect: boolean;
+  flagged: boolean;
+  timeMs: number;
+  retired: boolean;
+  type: "single" | "multi";
+  stem: string | null;
+  options: ExamOption[];
+  correct: string[];
+  explanation: string | null;
+  whyWrong: Record<string, string>;
+  sources: string[];
+};
+export type AttemptResults = AttemptSummary & {
+  status: "submitted";
+  correct: number;
+  scaled: number;
+  passed: boolean | null;
+  autoSubmitted: boolean;
+  timeMs: number;
+  percent: number;
+  passingScaledScore: number | null;
+  scaleMin: number | null;
+  scaleMax: number | null;
+  domains: { id: string; name: string; correct: number; total: number }[];
+  weakest: string[];
+  items: ReviewItem[];
+};
+export type AnyAttempt = ActiveAttempt | AttemptResults | (AttemptSummary & { status: "abandoned" });
+export type StartAttempt = { exam: string; mode: "full" | "drill"; domain?: string; count?: number; timed?: boolean; replace?: boolean };
+
+export const examsOverview = () => call<ExamsOverview>("GET", "/api/exams");
+export const startAttempt = (body: StartAttempt) => call<{ attempt: ActiveAttempt }>("POST", "/api/exams/attempts", body);
+export const getAttempt = (id: string) => call<{ attempt: AnyAttempt }>("GET", `/api/exams/attempts/${encodeURIComponent(id)}`);
+export const saveAnswer = (id: string, qid: string, body: { selected?: string[]; flagged?: boolean; timeMs?: number }) =>
+  call<{ ok: true; now: number }>("PUT", `/api/exams/attempts/${encodeURIComponent(id)}/answers/${encodeURIComponent(qid)}`, body);
+export const submitAttempt = (id: string) => call<{ attempt: AttemptResults }>("POST", `/api/exams/attempts/${encodeURIComponent(id)}/submit`, {});
