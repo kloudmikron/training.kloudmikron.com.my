@@ -148,8 +148,10 @@ function summary(a: AttemptRow, answered?: number) {
   return {
     id: a.id,
     exam: a.exam,
+    examName: exam?.name ?? a.exam,
     mode: a.mode,
     domain: a.domain,
+    domainName: exam?.domains.find((d) => d.id === a.domain)?.name ?? null,
     status: a.status,
     startedAt: a.started_at,
     endsAt: a.ends_at,
