@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import { readYamlDir } from "./bank.ts";
 import { runChecks, type Finding } from "./checks.ts";
 import { loadCoverage } from "./coverage.ts";
+import { loadConfusables } from "./confusables.ts";
 import { checkBulletIds, lockPathFor, type IdLock } from "./bullet-ids.ts";
 import { existsSync } from "node:fs";
 import { checkLinks } from "./links.ts";
@@ -54,6 +55,7 @@ for (const file of examFiles) {
       coverage,
       questions: readYamlDir(join(root, exam.questionDir)),
       cards: readYamlDir(join(root, exam.cardDir)),
+      confusables: exam.confusablesFile ? loadConfusables(join(root, exam.confusablesFile)) : undefined,
     },
     { launch },
   );
@@ -62,7 +64,13 @@ for (const file of examFiles) {
 
   if (links) {
     const live = [...result.questions, ...result.cards].filter((i) => i.status !== "retired");
-    const status = await checkLinks(live.flatMap((i) => i.sources));
+    const groups = exam.confusablesFile ? loadConfusables(join(root, exam.confusablesFile)) : [];
+    const status = await checkLinks([...live.flatMap((i) => i.sources), ...groups.flatMap((g) => g.sources)]);
+    for (const g of groups)
+      for (const url of g.sources) {
+        const problem = status.get(url);
+        if (problem) result.findings.push({ level: "error", where: `${exam.confusablesFile}: ${g.id}`, message: `source ${url} → ${problem}` });
+      }
     for (const item of live)
       for (const url of item.sources) {
         const problem = status.get(url);
@@ -88,6 +96,10 @@ for (const file of examFiles) {
       .join(" · ")}`,
   );
   console.log(`  bullets at published minimum: ${reached}/${result.bullets.length}${links ? "" : " · links not checked (--no-links)"}`);
+  if (result.groups.length) {
+    const full = result.groups.filter((g) => g.cards > 0 && g.questions > 0).length;
+    console.log(`  confusable groups with a published comparison card and question: ${full}/${result.groups.length}`);
+  }
   errors.forEach(show);
   warnings.forEach(show);
   console.log(`  ${errors.length} errors, ${warnings.length} warnings`);

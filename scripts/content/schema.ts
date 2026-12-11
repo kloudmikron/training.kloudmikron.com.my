@@ -37,6 +37,8 @@ export const examSchema = z
     examGuideUrl: sourceUrl,
     verifiedOn: isoDate,
     coverageFile: z.string().min(1),
+    /** Optional list of confusable service groups (decision 0013). */
+    confusablesFile: z.string().min(1).optional(),
     questionDir: z.string().min(1),
     cardDir: z.string().min(1),
     idPrefix: z.string().regex(/^[a-z]+$/),
@@ -74,6 +76,8 @@ export const questionSchema = z
     whyWrong: z.record(optionId, z.string().min(5)),
     sources: z.array(sourceUrl).min(1),
     tags: z.array(z.string()).default([]),
+    /** Confusable group ids (content/coverage/<exam>-confusables.csv) this item tells apart. */
+    compares: z.array(z.string().min(1)).default([]),
     status: statusSchema,
     author: z.string().min(1),
     reviewer: z.string().nullable().default(null),
@@ -140,6 +144,8 @@ export const cardSchema = z
     hint: z.string().nullable().default(null),
     services: z.array(z.string().min(1)).min(1),
     sources: z.array(sourceUrl).min(1),
+    /** Confusable group ids (content/coverage/<exam>-confusables.csv) this item tells apart. */
+    compares: z.array(z.string().min(1)).default([]),
     status: statusSchema,
     author: z.string().min(1).default("agent"),
     reviewer: z.string().nullable().default(null),

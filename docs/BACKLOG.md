@@ -8,8 +8,10 @@ Updated 2026-12-11. Launch target (decision 0003): 459 published questions and 4
 - [x] Privacy policy, terms, data export and account deletion (decision 0011)
 - [x] Phase 3 flash cards (ts-fsrs), decision 0012
 - [x] Content batches A, B and C: 121 questions and 121 cards published
+- [x] Confusable service groups and their coverage check (decision 0013)
 
 ## Now
+- [ ] Batch D: a comparison card and question for each of the 32 confusable groups (decision 0013)
 - [ ] Content toward 459/459: about 8 more batches of 40 + 40 (Quill writes → near-copy → Verity publishes)
 
 ## Next (exam simulator)

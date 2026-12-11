@@ -3,6 +3,7 @@ import { assembleMock, domainQuota } from "./mock.ts";
 import { cardSchema, questionSchema, type Card, type Exam, type Question } from "./schema.ts";
 import { compare, fingerprint, NEAR_DUPLICATE, questionText, verdict } from "./similarity.ts";
 import { stemOf, type RawFile } from "./bank.ts";
+import { GROUP_ID, type ConfusableGroup } from "./confusables.ts";
 
 export interface Finding {
   level: "error" | "warning";
@@ -15,6 +16,8 @@ export interface CheckInput {
   coverage: Coverage;
   questions: RawFile[];
   cards: RawFile[];
+  /** Confusable service groups; omitted when the exam has none. */
+  confusables?: ConfusableGroup[];
 }
 
 export interface CheckOptions {
@@ -36,6 +39,13 @@ export interface CheckResult {
   bullets: BulletCount[];
   byDomain: Record<string, { active: number; published: number; quota: number }>;
   byStatus: Record<string, number>;
+  groups: GroupCount[];
+}
+
+export interface GroupCount {
+  id: string;
+  cards: number;
+  questions: number;
 }
 
 const DIFFICULTY_MIX = { 1: 0.3, 2: 0.5, 3: 0.2 } as const;
@@ -55,6 +65,38 @@ export function runChecks(input: CheckInput, opts: CheckOptions = {}): CheckResu
   for (const b of coverage.bullets) {
     if (!tasksByDomain.get(b.domain)?.has(b.task)) err(exam.coverageFile, `bullet ${b.id}: task ${b.task} is not in ${b.domain} of the exam config`);
   }
+
+  // Confusable groups: valid ids, known service names, a source each.
+  const groups = input.confusables ?? [];
+  const groupById = new Map<string, ConfusableGroup>();
+  const groupsFile = exam.confusablesFile ?? "confusables";
+  for (const g of groups) {
+    const where = `${groupsFile}: ${g.id || "(no id)"}`;
+    if (!GROUP_ID.test(g.id)) err(where, "group_id must be lowercase words joined by hyphens");
+    if (groupById.has(g.id)) err(where, "group_id is used twice");
+    groupById.set(g.id, g);
+    if (g.compares.length < 2) err(where, "compares needs at least 2 things");
+    if (!g.services.length) err(where, "services is empty");
+    if (!g.distinction) err(where, "distinction is empty");
+    if (!g.sources.length) err(where, "needs at least one AWS source");
+    for (const u of g.sources) if (!/^https:\/\/([a-z0-9-]+\.)*aws\.amazon\.com\//.test(u)) err(where, `source ${u} is not an AWS page`);
+    for (const s of g.services) {
+      if (coverage.outOfScope.has(s)) err(where, `service "${s}" is out of scope for ${exam.code}`);
+      else if (!coverage.knownServices.has(s)) err(where, `service "${s}" is not a name from the coverage file`);
+    }
+  }
+  const checkCompares = (compares: string[], services: string[], path: string) => {
+    for (const id of compares) {
+      const g = groupById.get(id);
+      if (!g) {
+        err(path, `compares "${id}" is not a confusable group`);
+        continue;
+      }
+      // A comparison names at least two of the group's services, unless the group is features of one service.
+      const named = g.services.filter((s) => services.includes(s)).length;
+      if (named < Math.min(2, g.services.length)) warn(path, `compares "${id}" but names ${named} of its services (${g.services.join(", ")})`);
+    }
+  };
 
   const seenIds = new Map<string, string>();
   const checkId = (id: string, path: string) => {
@@ -93,6 +135,7 @@ export function runChecks(input: CheckInput, opts: CheckOptions = {}): CheckResu
     if (q.examGuideVersion !== exam.examGuideVersion)
       warn(f.path, `written for guide ${q.examGuideVersion}; current is ${exam.examGuideVersion} (recheck)`);
     checkServices(q.services, f.path);
+    checkCompares(q.compares, q.services, f.path);
     questions.push(q);
   }
 
@@ -115,6 +158,7 @@ export function runChecks(input: CheckInput, opts: CheckOptions = {}): CheckResu
     if (!tasksByDomain.has(deckDomain!)) err(f.path, `deck domain ${deckDomain} is not in ${exam.code}`);
     if (c.bullet && !bulletById.has(c.bullet)) err(f.path, `bullet ${c.bullet} is not in the coverage file`);
     checkServices(c.services, f.path);
+    checkCompares(c.compares, c.services, f.path);
     cards.push(c);
   }
 
@@ -175,6 +219,17 @@ export function runChecks(input: CheckInput, opts: CheckOptions = {}): CheckResu
   const unusedServices = [...coverage.inScope.keys()].filter((s) => !usedServices.has(s));
   if (unusedServices.length) gate(exam.coverageFile, `${unusedServices.length} in-scope services have no published question or card`);
 
+  // ---- Confusable groups: each needs a published comparison card and question
+  const groupCounts: GroupCount[] = groups.map((g) => ({
+    id: g.id,
+    cards: pubCards.filter((c) => c.compares.includes(g.id)).length,
+    questions: published.filter((q) => q.compares.includes(g.id)).length,
+  }));
+  const noCard = groupCounts.filter((g) => g.cards === 0);
+  const noQuestion = groupCounts.filter((g) => g.questions === 0);
+  if (noCard.length) gate(groupsFile, `${noCard.length} of ${groups.length} confusable groups have no published comparison card: ${noCard.map((g) => g.id).join(", ")}`);
+  if (noQuestion.length) gate(groupsFile, `${noQuestion.length} of ${groups.length} confusable groups have no published comparison question: ${noQuestion.map((g) => g.id).join(", ")}`);
+
   // ---- Mock exam domain mix
   const quota = domainQuota(exam);
   for (const d of exam.domains) {
@@ -211,5 +266,5 @@ export function runChecks(input: CheckInput, opts: CheckOptions = {}): CheckResu
   const byStatus: Record<string, number> = {};
   for (const q of questions) byStatus[q.status] = (byStatus[q.status] ?? 0) + 1;
 
-  return { findings, questions, cards, bullets, byDomain, byStatus };
+  return { findings, questions, cards, bullets, byDomain, byStatus, groups: groupCounts };
 }
