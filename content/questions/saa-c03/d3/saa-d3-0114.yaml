@@ -1,0 +1,32 @@
+id: saa-d3-0114
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.s5"
+services: ["Amazon ElastiCache"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company uses Amazon ElastiCache in front of an Amazon RDS database for a product catalog. Users sometimes see outdated prices after updates, and the cache fills with items that are never read again. A solutions architect must keep cached prices current after each update and limit how long unused items stay in the cache. Which combination of actions meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Use a write-through strategy that updates the cache every time the database is written." }
+  - { id: b, text: "Set a time to live (TTL) value on cached items so that unused items expire automatically." }
+  - { id: c, text: "Use lazy loading only, so that items are cached only after a cache miss has occurred." }
+  - { id: d, text: "Move to a larger node type so that the cache can hold every item without any eviction." }
+  - { id: e, text: "Add read replicas to the RDS database so that cached reads return the latest prices." }
+correct: [a, b]
+explanation: "With write-through, the application writes to the cache whenever it writes to the database, so cached data is never stale. Write-through on its own can fill the cache with items that are rarely read. Adding a TTL to each item lets unused items expire automatically, which limits cache churn while recently written prices stay current."
+whyWrong:
+  c: "Lazy loading writes to the cache only after a miss, so an item cached before a price change stays outdated until it expires or is evicted."
+  d: "A bigger node holds more items but keeps unread items longer, and it does nothing to correct outdated prices after updates."
+  e: "Read replicas do not change what the cache returns. Outdated cached prices would still be served, and replica replication is asynchronous."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+tags: ["caching"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,14 @@
+id: saa-card-0102
+deck: "SAA-C03/d3/AWS Direct Connect"
+bullet: "3.4.k4"
+type: cloze
+front: "Direct Connect dedicated connection port speeds: {{c1::1}}, {{c2::10}}, {{c3::100}}, or {{c4::400}} Gbps."
+back: "You cannot change the port speed after you create the connection request."
+hint: null
+services: ["AWS Direct Connect"]
+sources: ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,31 @@
+id: saa-d4-0105
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k7"
+services: ["Amazon Data Lifecycle Manager", "Amazon EBS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs 300 EC2 instances with EBS volumes. Administrators take snapshots with scripts that often fail and leave old snapshots behind, which raises storage costs. The company needs daily snapshots kept for 14 days, with older snapshots deleted automatically. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an Amazon Data Lifecycle Manager policy that targets the volumes by tag." }
+  - { id: b, text: "Schedule an AWS Lambda function with EventBridge to create and prune snapshots." }
+  - { id: c, text: "Take snapshots from one backup instance that has every volume attached to it." }
+  - { id: d, text: "Add an S3 Lifecycle configuration that expires the EBS snapshots after 14 days." }
+correct: [a]
+explanation: "Amazon Data Lifecycle Manager automates the creation, retention, and deletion of EBS snapshots and EBS-backed AMIs. A snapshot policy backs up all volumes that have matching target tags on a schedule, keeps each snapshot for the set retention period, and deletes older snapshots, so there are no scripts to maintain."
+whyWrong:
+  b: "A custom function can work, but it is new code to write, test, and maintain, which is the same kind of scripting that already fails."
+  c: "A single backup instance would still need custom scripts to create and delete snapshots, which is the same scripting problem the company already has."
+  d: "S3 Lifecycle rules apply to objects in S3 buckets. Snapshot creation, retention, and deletion are automated by an Amazon Data Lifecycle Manager policy."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-ami-policy.html"
+tags: ["backup", "cost"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

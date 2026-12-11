@@ -1251,6 +1251,607 @@
    "sources": [
     "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
    ]
+  },
+  {
+   "id": "saa-card-0082",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "basic",
+   "front": "What is the primary way to control access to an AWS KMS key?",
+   "back": "Its key policy. IAM policies and grants can also control access, but every KMS key must have a key policy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+   ]
+  },
+  {
+   "id": "saa-card-0083",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS IAM Identity Center"
+   ],
+   "type": "basic",
+   "front": "How many identity sources can an organization's IAM Identity Center use at one time?",
+   "back": "One: the Identity Center directory, Active Directory, or an external identity provider.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html"
+   ]
+  },
+  {
+   "id": "saa-card-0084",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Cognito"
+   ],
+   "type": "cloze",
+   "front": "Amazon Cognito user pools support MFA through {{c1::SMS}} messages, {{c2::email}} messages, and {{c3::TOTP}} authenticator apps.",
+   "back": "MFA adds a second sign-in factor after the user's password.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html"
+   ]
+  },
+  {
+   "id": "saa-card-0085",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS CloudTrail"
+   ],
+   "type": "cloze",
+   "front": "CloudTrail event history shows the past {{c1::90 days}} of {{c2::management}} events in an AWS Region.",
+   "back": "Event history is on by default and does not require creating a trail.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+   ]
+  },
+  {
+   "id": "saa-card-0086",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "cloze",
+   "front": "The default automatic rotation period for a customer managed KMS key is {{c1::365 days}}.",
+   "back": "Automatic and on-demand rotation are supported only for customer managed keys.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+   ]
+  },
+  {
+   "id": "saa-card-0087",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "cloze",
+   "front": "API Gateway account-level throttling: {{c1::10,000}} requests per second per Region, with a burst of {{c2::5,000}} requests.",
+   "back": "Customers cannot change the burst quota. Quotas change over time, so check the current page.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html"
+   ]
+  },
+  {
+   "id": "saa-card-0088",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS"
+   ],
+   "type": "basic",
+   "front": "What does the Amazon ECS service scheduler do when a task in a service fails or stops?",
+   "back": "It launches a replacement task to keep the service at its desired task count.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html"
+   ]
+  },
+  {
+   "id": "saa-card-0089",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "Is replication from an RDS DB instance to its read replicas synchronous or asynchronous?",
+   "back": "Asynchronous, so a read replica can lag behind its source instance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+   ]
+  },
+  {
+   "id": "saa-card-0090",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "With a target tracking scaling policy, who creates the CloudWatch alarms that trigger scaling?",
+   "back": "Amazon EC2 Auto Scaling creates and manages them for you.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+   ]
+  },
+  {
+   "id": "saa-card-0091",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "cloze",
+   "front": "SQS visibility timeout: default {{c1::30 seconds}}, maximum {{c2::12 hours}}.",
+   "back": "Calling ChangeMessageVisibility does not reset the 12-hour maximum.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   ]
+  },
+  {
+   "id": "saa-card-0092",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Service Quotas"
+   ],
+   "type": "scenario",
+   "front": "Your organization creates new accounts often, and each one needs higher quotas from day one. Which Service Quotas feature helps?",
+   "back": "A quota request template, which automatically requests your chosen increases when a new account is created in the organization.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/servicequotas/latest/userguide/organization-templates.html"
+   ]
+  },
+  {
+   "id": "saa-card-0093",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A team keeps re-creatable thumbnails in S3 One Zone-IA. What happens to them if that Availability Zone is destroyed?",
+   "back": "They can be lost. One Zone-IA stores data in a single AZ and is not resilient to the loss of that AZ.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ]
+  },
+  {
+   "id": "saa-card-0094",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Systems Manager"
+   ],
+   "type": "basic",
+   "front": "Which Systems Manager tool keeps managed nodes and other AWS resources in a state that you define?",
+   "back": "State Manager.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html"
+   ]
+  },
+  {
+   "id": "saa-card-0095",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Storage Gateway"
+   ],
+   "type": "basic",
+   "front": "Where can you deploy an Amazon S3 File Gateway?",
+   "back": "As a VM on VMware ESXi, Microsoft Hyper-V, Linux KVM, or Nutanix AHV, as a hardware appliance, or on Amazon EC2.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+   ]
+  },
+  {
+   "id": "saa-card-0096",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon FSx (for all types)"
+   ],
+   "type": "basic",
+   "front": "Is data on an FSx for Lustre scratch file system replicated?",
+   "back": "No. Scratch file systems are for temporary storage and shorter-term processing, and their data is not replicated.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0097",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EMR"
+   ],
+   "type": "basic",
+   "front": "In an Amazon EMR cluster, which node type runs tasks but does not store data in HDFS?",
+   "back": "Task nodes. Core nodes run tasks and also store HDFS data.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-overview.html"
+   ]
+  },
+  {
+   "id": "saa-card-0098",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon CloudWatch",
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "EC2 basic monitoring sends instance metrics in {{c1::5-minute}} periods; detailed monitoring uses {{c2::1-minute}} periods.",
+   "back": "Detailed monitoring is turned on per instance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html"
+   ]
+  },
+  {
+   "id": "saa-card-0099",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "cloze",
+   "front": "One RCU gives one {{c1::strongly consistent}} read per second, or two eventually consistent reads, for an item up to {{c2::4 KB}}.",
+   "back": "One WCU gives one write per second for an item up to 1 KB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+   ]
+  },
+  {
+   "id": "saa-card-0100",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "basic",
+   "front": "How many Availability Zones does an Aurora cluster volume keep copies of data in?",
+   "back": "Three AZs in the cluster's AWS Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"
+   ]
+  },
+  {
+   "id": "saa-card-0101",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "When is Memcached a good ElastiCache engine choice?",
+   "back": "When you need the simplest model, large nodes with multiple cores or threads, and the ability to scale out and in.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"
+   ]
+  },
+  {
+   "id": "saa-card-0102",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "cloze",
+   "front": "Direct Connect dedicated connection port speeds: {{c1::1}}, {{c2::10}}, {{c3::100}}, or {{c4::400}} Gbps.",
+   "back": "You cannot change the port speed after you create the connection request.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html"
+   ]
+  },
+  {
+   "id": "saa-card-0103",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "cloze",
+   "front": "Gateway Load Balancer exchanges traffic with appliances by using the {{c1::GENEVE}} protocol on port {{c2::6081}}.",
+   "back": "GWLB operates at Layer 3, the network layer.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+   ]
+  },
+  {
+   "id": "saa-card-0104",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS DataSync"
+   ],
+   "type": "basic",
+   "front": "How do DataSync Basic mode and Enhanced mode differ when they process files?",
+   "back": "Basic mode works through the transfer steps sequentially; Enhanced mode runs them in parallel.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-transfer-works.html"
+   ]
+  },
+  {
+   "id": "saa-card-0105",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "basic",
+   "front": "How does Amazon QuickSight relate to Amazon Quick?",
+   "back": "Amazon Quick (called AWS Quick in the user guide) evolved from QuickSight, which continues as its Quick Sight feature; existing QuickSight APIs keep working.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"
+   ]
+  },
+  {
+   "id": "saa-card-0106",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Glue"
+   ],
+   "type": "basic",
+   "front": "What kind of engine runs AWS Glue ETL jobs?",
+   "back": "A serverless Apache Spark-based engine. AWS Glue Studio lets you build those jobs visually.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+   ]
+  },
+  {
+   "id": "saa-card-0107",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon FSx (for all types)"
+   ],
+   "type": "scenario",
+   "front": "A team wants one managed file system that Linux hosts mount over NFS, Windows hosts map over SMB, and database servers reach as iSCSI block storage. Which FSx type fits?",
+   "back": "FSx for NetApp ONTAP, which offers multi-protocol access over NFS, SMB, iSCSI, and NVMe.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+   ]
+  },
+  {
+   "id": "saa-card-0108",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "basic",
+   "front": "Are EBS snapshots full copies or incremental?",
+   "back": "Incremental: after the first snapshot, only blocks that changed since the last snapshot are saved.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+   ]
+  },
+  {
+   "id": "saa-card-0109",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Storage Gateway"
+   ],
+   "type": "basic",
+   "front": "Volume Gateway: how do cached volumes differ from stored volumes?",
+   "back": "Cached volumes keep primary data in Amazon S3 with frequently used data cached locally; stored volumes keep all data locally and back it up to AWS asynchronously.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html"
+   ]
+  },
+  {
+   "id": "saa-card-0110",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "cloze",
+   "front": "Largest object in a single S3 PUT: {{c1::5 GB}}. Largest file through the S3 console: {{c2::160 GB}}.",
+   "back": "For larger files, use the AWS CLI, AWS SDKs, or the S3 REST API.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"
+   ]
+  },
+  {
+   "id": "saa-card-0111",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Compute Optimizer"
+   ],
+   "type": "cloze",
+   "front": "Compute Optimizer needs at least {{c1::30 hours}} of metric data from the past {{c2::14 days}} to recommend changes for an EC2 instance.",
+   "back": "Other resource types have their own data requirements.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"
+   ]
+  },
+  {
+   "id": "saa-card-0112",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon FSx (for all types)"
+   ],
+   "type": "basic",
+   "front": "Can you reduce the storage capacity of an FSx for Windows File Server file system?",
+   "back": "No. Storage capacity can only be increased after the file system is created.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html"
+   ]
+  },
+  {
+   "id": "saa-card-0113",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "Which two instruction set architectures can a Lambda function use?",
+   "back": "arm64, which uses AWS Graviton processors, and x86_64.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html"
+   ]
+  },
+  {
+   "id": "saa-card-0114",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "How do burstable performance (T) instances deliver CPU?",
+   "back": "They provide a baseline level of CPU and can burst above it when the workload needs more.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html"
+   ]
+  },
+  {
+   "id": "saa-card-0115",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer"
+   ],
+   "type": "cloze",
+   "front": "Cost Explorer shows up to {{c1::13 months}} of cost history and forecasts up to {{c2::18 months}} ahead.",
+   "back": "It is a console tool for viewing and analyzing costs and usage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0116",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "AWS Backup Vault Lock: how does governance mode differ from compliance mode?",
+   "back": "Governance mode can be removed by users with the right IAM permissions; compliance mode cannot be changed or deleted after its grace time ends.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+   ]
+  },
+  {
+   "id": "saa-card-0117",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Aurora Serverless"
+   ],
+   "type": "cloze",
+   "front": "Each Aurora Serverless v2 ACU is about {{c1::2 GiB}} of memory with matching CPU and networking.",
+   "back": "You set a capacity range for each Serverless v2 DB instance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+   ]
+  },
+  {
+   "id": "saa-card-0118",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Budgets"
+   ],
+   "type": "basic",
+   "front": "Besides cost and usage, what can AWS Budgets track for Reserved Instances and Savings Plans?",
+   "back": "Their utilization and coverage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html"
+   ]
+  },
+  {
+   "id": "saa-card-0119",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Transit Gateway"
+   ],
+   "type": "scenario",
+   "front": "A networking account owns a transit gateway that other accounts in the organization must attach their VPCs to. How is it shared?",
+   "back": "Through AWS Resource Access Manager (AWS RAM).",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html"
+   ]
+  },
+  {
+   "id": "saa-card-0120",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "cloze",
+   "front": "A NAT gateway supports {{c1::5 Gbps}} of bandwidth and scales up to {{c2::100 Gbps}}.",
+   "back": "Packet processing starts at 1 million packets per second and scales to 10 million.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+   ]
+  },
+  {
+   "id": "saa-card-0121",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Site-to-Site VPN"
+   ],
+   "type": "basic",
+   "front": "How many tunnels does each Site-to-Site VPN connection have?",
+   "back": "Two, each with its own public IP address. Configure both for redundancy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"
+   ]
   }
  ]
 }

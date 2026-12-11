@@ -1,0 +1,14 @@
+id: saa-card-0115
+deck: "SAA-C03/d4/AWS Cost Explorer"
+bullet: "4.3.k2"
+type: cloze
+front: "Cost Explorer shows up to {{c1::13 months}} of cost history and forecasts up to {{c2::18 months}} ahead."
+back: "It is a console tool for viewing and analyzing costs and usage."
+hint: null
+services: ["AWS Cost Explorer"]
+sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,31 @@
+id: saa-d3-0112
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k4"
+services: ["Amazon DynamoDB"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A startup is launching a mobile game backed by Amazon DynamoDB. Traffic is unpredictable: some days are quiet, and a social media mention can bring sudden spikes. The team has no usage history to plan read and write capacity and does not want to manage any scaling settings. Which table configuration should a solutions architect recommend?"
+options:
+  - { id: a, text: "Create the table in on-demand capacity mode" }
+  - { id: b, text: "Create the table in provisioned mode with fixed capacity" }
+  - { id: c, text: "Create the table in provisioned mode with auto scaling" }
+  - { id: d, text: "Create the table with one year of reserved capacity" }
+correct: [a]
+explanation: "On-demand mode scales automatically to serve the table's traffic, with no read or write capacity to plan or provision, and the company pays per request. It suits new workloads with unknown traffic and applications with unpredictable spikes, which matches a game launch with no usage history."
+whyWrong:
+  b: "Fixed provisioned capacity must be estimated in advance. Spikes above it are throttled, and quiet days still pay for the unused capacity."
+  c: "Auto scaling still requires minimum, maximum, and target utilization settings, which is the capacity planning and management the team wants to avoid."
+  d: "Reserved capacity is a commitment for steady, predictable usage. Without usage history, the startup cannot size a one-year commitment well."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+tags: ["serverless"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

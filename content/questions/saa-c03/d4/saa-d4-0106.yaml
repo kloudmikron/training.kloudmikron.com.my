@@ -1,0 +1,32 @@
+id: saa-d4-0106
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k8"
+services: ["AWS Storage Gateway"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company backs up its data center to physical tapes by using a commercial backup application. Tapes are shipped offsite, and the tape hardware is due for replacement. The company must keep backups for 10 years, rarely restores them, and wants to keep its existing backup application and process. Which solution is MOST cost-effective?"
+options:
+  - { id: a, text: "Deploy Tape Gateway and archive the virtual tapes to S3 Glacier Deep Archive." }
+  - { id: b, text: "Deploy S3 File Gateway and write the backups as objects in S3 Standard-IA." }
+  - { id: c, text: "Deploy Volume Gateway with cached volumes and keep snapshots of each volume." }
+  - { id: d, text: "Copy the backups to Amazon EFS with AWS DataSync and stop using the tapes." }
+correct: [a]
+explanation: "Tape Gateway presents a virtual tape library that supported backup applications use like physical tapes, so the process stays the same and tape hardware is no longer needed. Virtual tapes are stored in Amazon S3, and archived tapes move to S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive. Deep Archive is the lowest-cost storage option in AWS, which suits rarely restored 10-year backups."
+whyWrong:
+  b: "File Gateway would make the backup application write to file shares instead of tapes, which changes the process, and S3 Standard-IA costs more than archival storage."
+  c: "Volume Gateway serves iSCSI block volumes, not a tape library, so the backup application would need a new target and the existing tape process would change."
+  d: "DataSync and EFS replace the tape workflow with a new file copy process, and EFS is not a tape target that the existing backup application can use."
+sources:
+  - "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"
+  - "https://docs.aws.amazon.com/storagegateway/latest/tgw/Requirements.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+tags: ["backup", "archive", "cost"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

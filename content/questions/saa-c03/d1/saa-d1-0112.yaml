@@ -1,0 +1,32 @@
+id: saa-d1-0112
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s6"
+services: ["AWS IAM Identity Center", "AWS Directory Service"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs Microsoft Active Directory in its on-premises data center and uses AWS Organizations with 40 member accounts. Employees must sign in to the AWS access portal with their existing AD credentials, and the company does not want directory data cached in AWS. Access to each account must be granted by AD group. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Connect IAM Identity Center to the on-premises AD through AD Connector and assign permission sets to AD groups." }
+  - { id: b, text: "Deploy Simple AD in the management account, sync AD users into it, and connect it to IAM Identity Center." }
+  - { id: c, text: "Create IAM users in each member account that match the AD user names and require MFA for each IAM user." }
+  - { id: d, text: "Create a SAML identity provider in every member account and map AD groups to roles in each account separately." }
+correct: [a]
+explanation: "AD Connector is a directory gateway that redirects directory requests to the on-premises Active Directory without caching any information in the cloud. IAM Identity Center can use it as its identity source, so users sign in to the AWS access portal with their AD credentials. Permission sets assigned to AD groups create IAM roles in the selected accounts, so per-account access is managed from one place."
+whyWrong:
+  b: "Simple AD is not a supported identity source for IAM Identity Center, and syncing users into a separate directory would copy directory data into AWS, which the company wants to avoid."
+  c: "IAM users in 40 accounts create long-term credentials to manage, and employees could not use their existing AD passwords or sign in through one access portal."
+  d: "Per-account SAML providers can federate users, but they must be built and maintained in all 40 accounts and do not provide the central access portal that IAM Identity Center offers."
+sources:
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-ad.html"
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html"
+  - "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html"
+tags: ["federation", "multi-account"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

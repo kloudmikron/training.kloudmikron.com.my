@@ -1,0 +1,31 @@
+id: saa-d3-0109
+exam: SAA-C03
+domain: d3
+task: "3.1"
+bullet: "3.1.s1"
+services: ["Amazon FSx (for all types)", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A research company stores large genome datasets in Amazon S3. Each week it runs a compute-intensive job on hundreds of Linux EC2 instances that need a shared POSIX file system with sub-millisecond latency and very high throughput. Results must end up in the same S3 bucket. Which storage solution meets these requirements?"
+options:
+  - { id: a, text: "Amazon FSx for Lustre linked to the S3 bucket through a data repository association" }
+  - { id: b, text: "Amazon EFS with a scheduled job that copies the results to the S3 bucket afterward" }
+  - { id: c, text: "Amazon EBS io2 volumes on each instance, filled from the bucket by a startup script" }
+  - { id: d, text: "Amazon S3 File Gateway on an EC2 instance that exports the bucket over NFS to the fleet" }
+correct: [a]
+explanation: "FSx for Lustre is a POSIX-compliant file system that provides sub-millisecond latency and very high throughput for compute-intensive workloads. It can be linked to an S3 bucket through a data repository association, so objects appear as files and changes can be exported back to the bucket automatically. Hundreds of instances share one file system while S3 keeps the long-term copy."
+whyWrong:
+  b: "EFS is a shared file system, but copying results to the bucket needs a custom scheduled job. FSx for Lustre can export changes to the linked S3 bucket through a data repository association."
+  c: "EBS volumes attach to individual instances, so hundreds of instances would not share one file system, and the startup script adds custom code to maintain."
+  d: "One gateway instance becomes a throughput bottleneck for hundreds of nodes. File Gateway gives on-premises applications file access to S3, not HPC file system performance."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/create-dra-linked-data-repo.html"
+tags: ["hpc"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

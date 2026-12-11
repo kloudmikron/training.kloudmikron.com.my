@@ -1,0 +1,14 @@
+id: saa-card-0082
+deck: "SAA-C03/d1/AWS KMS"
+bullet: "1.1.s5"
+type: basic
+front: "What is the primary way to control access to an AWS KMS key?"
+back: "Its key policy. IAM policies and grants can also control access, but every KMS key must have a key policy."
+hint: null
+services: ["AWS KMS"]
+sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,14 @@
+id: saa-card-0086
+deck: "SAA-C03/d1/AWS KMS"
+bullet: "1.3.s7"
+type: cloze
+front: "The default automatic rotation period for a customer managed KMS key is {{c1::365 days}}."
+back: "Automatic and on-demand rotation are supported only for customer managed keys."
+hint: null
+services: ["AWS KMS"]
+sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

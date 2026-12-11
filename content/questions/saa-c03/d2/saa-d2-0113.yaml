@@ -1,0 +1,31 @@
+id: saa-d2-0113
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k14"
+services: ["Amazon EKS", "Amazon ECS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A media company runs 30 microservices on a Kubernetes cluster that its own engineers operate in a colocation facility. Deployments use existing Kubernetes manifests and kubectl-based pipelines that the company wants to keep unchanged. After the move to AWS, the engineers want to stop patching and scaling the Kubernetes control plane. Which solution should a solutions architect recommend?"
+options:
+  - { id: a, text: "Create an Amazon EKS cluster and apply the existing manifests with the current pipelines." }
+  - { id: b, text: "Create an Amazon ECS cluster and convert each manifest into an ECS task definition." }
+  - { id: c, text: "Install Kubernetes on EC2 instances with kubeadm and run the control plane on them." }
+  - { id: d, text: "Package each microservice as an AWS Lambda function and route to it with API Gateway." }
+correct: [a]
+explanation: "Amazon EKS is certified Kubernetes-conformant, so the existing manifests and kubectl-based pipelines keep working against the new cluster. In EKS standard, AWS manages the Kubernetes control plane, including the components that schedule workloads and store cluster state, so the engineers no longer patch or scale it and run only their own workloads."
+whyWrong:
+  b: "Amazon ECS is a managed container orchestrator, but it uses its own task definitions instead of Kubernetes APIs, so every manifest and pipeline would have to change."
+  c: "A self-installed cluster on EC2 keeps the company responsible for patching and scaling the control plane, which is the work the engineers want to stop doing."
+  d: "Lambda functions do not use Kubernetes manifests or kubectl, so 30 microservices would need to be redesigned and their pipelines rebuilt."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html"
+tags: ["containers", "migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

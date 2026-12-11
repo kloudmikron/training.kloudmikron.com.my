@@ -1,0 +1,31 @@
+id: saa-d2-0114
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k15"
+services: ["Amazon Aurora"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs a reporting application on an Amazon Aurora MySQL DB cluster with a single DB instance. Read traffic has grown and is slowing down writes on that instance. The company wants to spread read queries across several instances and wants the application to use one connection string for all reads. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Add Aurora Replicas to the cluster and send read queries to the cluster's reader endpoint." }
+  - { id: b, text: "Add Aurora Replicas to the cluster and send read queries to the cluster's cluster endpoint." }
+  - { id: c, text: "Move the primary to a larger instance class and send read queries to its instance endpoint." }
+  - { id: d, text: "Turn on Multi-AZ for the cluster and send read queries to the endpoint of the standby copy." }
+correct: [a]
+explanation: "An Aurora DB cluster can contain up to 15 Aurora Replicas, and the primary instance and replicas all see the data in the same cluster volume. The reader endpoint load-balances connections across the available Aurora Replicas, so the application uses one connection string for reads while the primary instance handles writes."
+whyWrong:
+  b: "The cluster endpoint connects to the current primary (writer) instance, so read queries would still run on the instance that handles writes."
+  c: "A larger instance adds capacity, but reads and writes stay on one instance. It does not spread read queries across several instances."
+  d: "Aurora has no separate standby endpoint for reads. Aurora Replicas serve reads and act as failover targets, and they are reached through the reader endpoint."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+tags: ["read-scaling"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

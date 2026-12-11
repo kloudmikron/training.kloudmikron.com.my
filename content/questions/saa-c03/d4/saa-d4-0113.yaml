@@ -1,0 +1,31 @@
+id: saa-d4-0113
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.s1"
+services: ["AWS Backup", "Amazon EFS"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company must keep weekly backups of its Amazon EFS file systems for 5 years for compliance. Restores of backups older than 3 months are rare. A solutions architect wants to lower backup storage costs by configuring an AWS Backup plan. Which combination of backup rule settings meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Add a lifecycle setting that moves recovery points to cold storage after 90 days." }
+  - { id: b, text: "Set total retention to 5 years, which is more than 90 days after the cold transition." }
+  - { id: c, text: "Set retention to end 60 days after the cold storage transition to reduce cost." }
+  - { id: d, text: "Change the rule to daily backups so that each backup stores less changed data." }
+  - { id: e, text: "Copy each recovery point to a second vault in the same Region for faster restores." }
+correct: [a, b]
+explanation: "AWS Backup can move recovery points of supported resources, including Amazon EFS, to a lower-cost cold storage tier. Backups must stay in cold storage for at least 90 days, so retention must be at least 90 days longer than the transition setting. Moving backups to cold storage after 90 days and keeping them for 5 years meets both the rule and the compliance need."
+whyWrong:
+  c: "Recovery points must stay in cold storage for at least 90 days, so 60 days breaks that rule, and the backups would be deleted long before the 5-year requirement."
+  d: "Daily backups create more recovery points to keep for 5 years than the weekly schedule needs, and the cost saving comes from moving recovery points to cold storage, not from changing the frequency."
+  e: "A same-Region copy doubles the stored backups and adds cost without using cold storage or changing retention."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html"
+tags: ["backup", "cost"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

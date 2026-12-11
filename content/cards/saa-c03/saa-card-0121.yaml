@@ -1,0 +1,14 @@
+id: saa-card-0121
+deck: "SAA-C03/d4/AWS Site-to-Site VPN"
+bullet: "4.4.s7"
+type: basic
+front: "How many tunnels does each Site-to-Site VPN connection have?"
+back: "Two, each with its own public IP address. Configure both for redundancy."
+hint: null
+services: ["AWS Site-to-Site VPN"]
+sources: ["https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

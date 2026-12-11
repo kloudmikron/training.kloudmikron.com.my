@@ -1,0 +1,14 @@
+id: saa-card-0118
+deck: "SAA-C03/d4/AWS Budgets"
+bullet: "4.4.k2"
+type: basic
+front: "Besides cost and usage, what can AWS Budgets track for Reserved Instances and Savings Plans?"
+back: "Their utilization and coverage."
+hint: null
+services: ["AWS Budgets"]
+sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

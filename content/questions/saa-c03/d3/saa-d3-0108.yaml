@@ -1,0 +1,31 @@
+id: saa-d3-0108
+exam: SAA-C03
+domain: d3
+task: "3.1"
+bullet: "3.1.k1"
+services: ["AWS Storage Gateway"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's on-premises applications write files to an NFS share. The company wants the files stored durably in Amazon S3 so that analytics jobs in AWS can read them as objects. On-premises users must keep low-latency access to recently used files. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Deploy Amazon S3 File Gateway on premises and expose an NFS file share backed by an S3 bucket." }
+  - { id: b, text: "Deploy Volume Gateway in stored mode and expose iSCSI volumes that are backed up to Amazon S3." }
+  - { id: c, text: "Use AWS DataSync to copy the NFS share to Amazon EFS once a day for the analytics jobs to read." }
+  - { id: d, text: "Deploy Tape Gateway and have the applications write their files to virtual tapes in Amazon S3." }
+correct: [a]
+explanation: "S3 File Gateway presents NFS and SMB file shares on premises and stores each file as an object in an S3 bucket. Recently used data is kept in a local cache for low-latency access. Because files are written as native S3 objects, analytics jobs in AWS can read them directly from the bucket."
+whyWrong:
+  b: "Volume Gateway serves block storage over iSCSI, not NFS file shares. Analytics jobs could not read the individual files in the volumes as S3 objects."
+  c: "DataSync can copy the data, but daily copies to EFS do not store the files in Amazon S3 as objects, and the cloud copy would be up to a day old."
+  d: "Tape Gateway provides virtual tapes for backup applications. Files written to tapes cannot be read as individual S3 objects by analytics jobs."
+sources:
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+  - "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html"
+tags: ["hybrid-storage"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

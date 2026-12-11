@@ -1,0 +1,14 @@
+id: saa-card-0092
+deck: "SAA-C03/d2/Service Quotas"
+bullet: "2.2.k10"
+type: scenario
+front: "Your organization creates new accounts often, and each one needs higher quotas from day one. Which Service Quotas feature helps?"
+back: "A quota request template, which automatically requests your chosen increases when a new account is created in the organization."
+hint: null
+services: ["Service Quotas"]
+sources: ["https://docs.aws.amazon.com/servicequotas/latest/userguide/organization-templates.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

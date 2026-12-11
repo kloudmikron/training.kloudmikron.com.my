@@ -1,0 +1,33 @@
+id: saa-d2-0119
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s1"
+services: ["AWS Config", "AWS Systems Manager"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company requires every Amazon S3 bucket in its production account to block public access. Developers sometimes change bucket settings by hand. The security team wants any noncompliant bucket to be detected and corrected automatically, and it does not want to write or maintain custom code. Which combination of steps meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Deploy an AWS Config managed rule that evaluates the public access settings of S3 buckets." }
+  - { id: b, text: "Configure automatic remediation on the rule with an AWS Systems Manager Automation runbook." }
+  - { id: c, text: "Run CloudFormation drift detection on the stacks every hour to change bucket settings back." }
+  - { id: d, text: "Turn on CloudTrail data events for Amazon S3 so that CloudTrail reverts public access changes." }
+  - { id: e, text: "Create an Amazon Macie job that scans the buckets and blocks access to any public bucket." }
+correct: [a, b]
+explanation: "AWS Config rules evaluate resource configurations and mark resources that do not comply. Config can remediate noncompliant resources automatically by running AWS Systems Manager Automation documents, including AWS-provided runbooks, so no custom code is needed. Together, the rule and the remediation detect a bucket that loses its public access block and restore the setting."
+whyWrong:
+  c: "Drift detection only reports differences between stack templates and actual resource settings. It does not change resources back, and it covers only CloudFormation-managed resources."
+  d: "CloudTrail records API activity, so it can show who changed a bucket. It does not evaluate compliance or revert configuration changes."
+  e: "Macie discovers sensitive data and reports on S3 security risks. It does not enforce bucket settings or remediate configuration changes."
+sources:
+  - "https://docs.aws.amazon.com/config/latest/developerguide/remediation.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/setup-autoremediation.html"
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+tags: ["compliance", "automation"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

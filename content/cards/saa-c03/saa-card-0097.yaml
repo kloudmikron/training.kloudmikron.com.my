@@ -1,0 +1,14 @@
+id: saa-card-0097
+deck: "SAA-C03/d3/Amazon EMR"
+bullet: "3.2.k1"
+type: basic
+front: "In an Amazon EMR cluster, which node type runs tasks but does not store data in HDFS?"
+back: "Task nodes. Core nodes run tasks and also store HDFS data."
+hint: null
+services: ["Amazon EMR"]
+sources: ["https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-overview.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

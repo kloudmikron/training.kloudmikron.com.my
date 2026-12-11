@@ -1,0 +1,33 @@
+id: saa-d4-0118
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.s7"
+services: ["AWS Site-to-Site VPN", "AWS Transit Gateway"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company connects its data center to one VPC with an AWS Site-to-Site VPN connection on a virtual private gateway. Nightly replication now needs about 4 Gbps, and transfers are slow. The company wants to keep using VPN over its existing internet link and plans to connect more VPCs next year. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Attach a new VPN connection to a transit gateway and use Large Bandwidth Tunnels." }
+  - { id: b, text: "Turn on Large Bandwidth Tunnels for the existing VPN on the virtual private gateway." }
+  - { id: c, text: "Deploy an AWS Client VPN endpoint and connect each replication server to the VPC." }
+  - { id: d, text: "Order an AWS Direct Connect dedicated connection and remove the VPN tunnels." }
+correct: [a]
+explanation: "A standard Site-to-Site VPN tunnel supports up to 1.25 Gbps. Large Bandwidth Tunnels support up to 5 Gbps per tunnel, but only for VPN connections attached to a transit gateway or AWS Cloud WAN. Moving the VPN to a transit gateway gives the needed bandwidth over the existing internet link and lets the company attach more VPCs later."
+whyWrong:
+  b: "Large Bandwidth Tunnels are not available for VPN connections on a virtual private gateway, so those tunnels stay at the standard bandwidth."
+  c: "Client VPN is a managed client-based VPN for users who connect with an OpenVPN-based client. It is not designed for site-to-site replication traffic."
+  d: "Direct Connect can provide high bandwidth, but it is a dedicated connection that bypasses the internet, which does not meet the requirement to keep using VPN over the existing link."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html"
+  - "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+tags: ["hybrid-networking", "volatile"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

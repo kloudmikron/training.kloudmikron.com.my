@@ -1,0 +1,14 @@
+id: saa-card-0103
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.s4"
+type: cloze
+front: "Gateway Load Balancer exchanges traffic with appliances by using the {{c1::GENEVE}} protocol on port {{c2::6081}}."
+back: "GWLB operates at Layer 3, the network layer."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

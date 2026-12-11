@@ -1,0 +1,32 @@
+id: saa-d2-0117
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k10"
+services: ["Service Quotas", "Amazon CloudWatch"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company runs production in us-east-1 and keeps a pilot light disaster recovery environment in us-west-2 in the same account. During a failover test, the Auto Scaling groups in us-west-2 could not launch the required number of instances. A solutions architect must prevent this problem during a real event. Which combination of actions should the solutions architect take? (Select TWO.)"
+options:
+  - { id: a, text: "Request quota increases in us-west-2 that match the quotas the workload uses in us-east-1." }
+  - { id: b, text: "Create CloudWatch alarms on quota utilization in us-west-2 that warn before quotas are reached." }
+  - { id: c, text: "Rely on the raised quotas in us-east-1, because quotas apply across all Regions in an account." }
+  - { id: d, text: "Plan to request quota increases in us-west-2 only after a failover has been declared." }
+  - { id: e, text: "Add a scheduled action in us-west-2 that launches every instance at once during failover." }
+correct: [a, b]
+explanation: "Service quotas can be specific to an AWS Region (for example, VPCs per Region), so increases approved for us-east-1 do not apply in us-west-2. Requesting the increases in the recovery Region ahead of time lets the full environment launch during failover. Service Quotas integrates with Amazon CloudWatch, so alarms on quota utilization warn the team when usage approaches a quota."
+whyWrong:
+  c: "Region-based quotas are tracked separately in each Region. An increase in us-east-1 does not change the quota values that apply to launches in us-west-2."
+  d: "Quota increase requests are reviewed before they take effect. Waiting until a disaster is declared puts the recovery time at risk."
+  e: "Launching everything at once does not raise any quota. The groups would reach the same quota and still fail to launch the required capacity."
+sources:
+  - "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/servicequotas/latest/userguide/configure-cloudwatch.html"
+tags: ["disaster-recovery", "quotas"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

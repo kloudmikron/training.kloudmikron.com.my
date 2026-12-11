@@ -1,0 +1,14 @@
+id: saa-card-0088
+deck: "SAA-C03/d2/Amazon ECS"
+bullet: "2.1.k14"
+type: basic
+front: "What does the Amazon ECS service scheduler do when a task in a service fails or stops?"
+back: "It launches a replacement task to keep the service at its desired task count."
+hint: null
+services: ["Amazon ECS"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,14 @@
+id: saa-card-0109
+deck: "SAA-C03/d4/AWS Storage Gateway"
+bullet: "4.1.k8"
+type: basic
+front: "Volume Gateway: how do cached volumes differ from stored volumes?"
+back: "Cached volumes keep primary data in Amazon S3 with frequently used data cached locally; stored volumes keep all data locally and back it up to AWS asynchronously."
+hint: null
+services: ["AWS Storage Gateway"]
+sources: ["https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

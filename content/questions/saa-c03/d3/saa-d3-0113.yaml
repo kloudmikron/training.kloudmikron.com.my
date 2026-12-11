@@ -1,0 +1,30 @@
+id: saa-d3-0113
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.s3"
+services: ["Amazon RDS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A logistics company is moving an on-premises PostgreSQL database to AWS. The application stores delivery routes and runs spatial queries by using the PostGIS extension. The company wants a managed relational database and as few application changes as possible. Which database should a solutions architect choose?"
+options:
+  - { id: a, text: "Amazon RDS for PostgreSQL with the PostGIS extension installed" }
+  - { id: b, text: "Amazon Aurora MySQL-Compatible Edition with spatial indexes" }
+  - { id: c, text: "Amazon RDS for SQL Server with the geography data type" }
+  - { id: d, text: "Amazon DynamoDB with geohash values stored in a sort key" }
+correct: [a]
+explanation: "RDS for PostgreSQL supports PostGIS, an extension that adds spatial data types and functions to PostgreSQL. The team creates the extension in the database and keeps its existing spatial queries, so the migration needs few application changes while AWS manages the database engine."
+whyWrong:
+  b: "MySQL has its own spatial features, but it is a different engine. PostGIS functions and PostgreSQL-specific SQL would have to be rewritten."
+  c: "SQL Server uses different spatial functions and a different SQL dialect, so the PostgreSQL schema and spatial queries would need conversion."
+  d: "DynamoDB is a NoSQL key-value database. Moving relational tables and PostGIS queries to it would require a major application redesign."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.PostGIS.html"
+tags: ["database-selection", "migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

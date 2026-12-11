@@ -1,0 +1,30 @@
+id: saa-d4-0110
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k8"
+services: ["AWS Fargate", "Amazon ECS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs nightly data-processing tasks on Amazon ECS with AWS Fargate. The tasks save checkpoints of their progress and can restart if they are stopped. The company wants to lower compute costs for these tasks and does not want to manage any EC2 instances. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Add the FARGATE_SPOT capacity provider to the cluster's capacity provider strategy." }
+  - { id: b, text: "Buy EC2 Reserved Instances and register them with the ECS cluster as capacity." }
+  - { id: c, text: "Give each task more CPU and memory so that the nightly work runs on fewer tasks." }
+  - { id: d, text: "Switch the tasks to the EC2 launch type with On-Demand Instances in an Auto Scaling group." }
+correct: [a]
+explanation: "Fargate Spot runs interruption-tolerant ECS tasks on spare capacity at a discount from the Fargate price. When AWS needs the capacity back, tasks receive a two-minute warning before they are stopped. Because these tasks checkpoint and can restart, they can run on Fargate Spot and lower costs without any EC2 instances to manage."
+whyWrong:
+  b: "Registering EC2 instances means managing servers, which the company wants to avoid, and Reserved Instances add a long-term commitment for a nightly workload."
+  c: "Larger tasks are billed for more vCPU and memory, so this does not reliably lower cost, and it does not use discounted spare capacity."
+  d: "The EC2 launch type requires managing instances, and On-Demand pricing gives no discount for the tasks' ability to tolerate interruption."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
+tags: ["cost", "containers"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

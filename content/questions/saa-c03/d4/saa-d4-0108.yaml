@@ -1,0 +1,31 @@
+id: saa-d4-0108
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s2"
+services: ["AWS Compute Optimizer", "Amazon EBS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs hundreds of EBS volumes across several workloads. The finance team suspects that many volumes have more IOPS or capacity than they need. The company wants recommendations for volume type, size, and IOPS based on actual usage, without building its own analysis. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Opt in to AWS Compute Optimizer and review the EBS volume findings and recommendations." }
+  - { id: b, text: "Build CloudWatch dashboards of volume metrics and size each volume by hand from them." }
+  - { id: c, text: "Create AWS Budgets alerts on EBS spending and shrink any volume that exceeds its budget." }
+  - { id: d, text: "Use Amazon Data Lifecycle Manager policies to resize the volumes on a weekly schedule." }
+correct: [a]
+explanation: "AWS Compute Optimizer analyzes utilization metrics for EBS volumes and classifies each one, for example as Not optimized. Its recommendations suggest a volume type, size, and IOPS or throughput setting that better fit the observed workload, often at lower cost. The company reviews the findings instead of building its own analysis."
+whyWrong:
+  b: "Dashboards show metrics but leave the analysis and sizing decisions to the team, which is the custom work the company wants to avoid."
+  c: "Budget alerts report when spending passes a threshold. They do not identify overprovisioned volumes or suggest a type, size, or IOPS setting."
+  d: "Data Lifecycle Manager automates snapshots and AMIs. It does not analyze utilization or change a volume's type, size, or IOPS."
+sources:
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ebs-recommendations.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+tags: ["rightsizing", "cost"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

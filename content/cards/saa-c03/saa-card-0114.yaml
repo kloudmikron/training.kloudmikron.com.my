@@ -1,0 +1,14 @@
+id: saa-card-0114
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.s5"
+type: basic
+front: "How do burstable performance (T) instances deliver CPU?"
+back: "They provide a baseline level of CPU and can burst above it when the workload needs more."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

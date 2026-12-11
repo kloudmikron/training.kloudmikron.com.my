@@ -1,0 +1,14 @@
+id: saa-card-0096
+deck: "SAA-C03/d3/Amazon FSx (for all types)"
+bullet: "3.1.s1"
+type: basic
+front: "Is data on an FSx for Lustre scratch file system replicated?"
+back: "No. Scratch file systems are for temporary storage and shorter-term processing, and their data is not replicated."
+hint: null
+services: ["Amazon FSx (for all types)"]
+sources: ["https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

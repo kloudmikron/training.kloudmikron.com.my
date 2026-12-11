@@ -1,0 +1,31 @@
+id: saa-d4-0114
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.s3"
+services: ["Amazon Aurora Serverless"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs dozens of development databases on Amazon Aurora PostgreSQL. Each database is used for a few hours on weekdays and is idle at night and on weekends. Developers must be able to connect without manual steps to start a database. Which solution is MOST cost-effective?"
+options:
+  - { id: a, text: "Use Aurora Serverless v2 with a minimum capacity of 0 ACUs to turn on auto-pause." }
+  - { id: b, text: "Use provisioned instances and stop each cluster with a script every evening." }
+  - { id: c, text: "Use Aurora Serverless v2 with a minimum capacity of 8 ACUs to keep it responsive." }
+  - { id: d, text: "Use provisioned instances and buy Reserved Instances for every development cluster." }
+correct: [a]
+explanation: "Aurora Serverless v2 can scale down to 0 ACUs and pause automatically after a period with no connections, so idle databases stop incurring compute charges. When a developer connects, the database resumes automatically. During the working day, capacity scales within the configured range as load changes."
+whyWrong:
+  b: "A stop script saves cost but adds code to maintain, and developers would have to start each cluster before connecting, which is the manual step they want to avoid."
+  c: "A minimum of 8 ACUs keeps compute billed through nights and weekends when the databases are idle."
+  d: "Reserved Instances lower the hourly rate, but every hour is still charged, including the long idle periods."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+tags: ["cost", "serverless"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

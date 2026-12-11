@@ -1,0 +1,14 @@
+id: saa-card-0120
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.s1"
+type: cloze
+front: "A NAT gateway supports {{c1::5 Gbps}} of bandwidth and scales up to {{c2::100 Gbps}}."
+back: "Packet processing starts at 1 million packets per second and scales to 10 million."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
