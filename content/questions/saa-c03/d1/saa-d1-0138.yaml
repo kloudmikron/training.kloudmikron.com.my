@@ -1,0 +1,34 @@
+id: saa-d1-0138
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k4"
+services: ["Amazon Cognito"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A retail app signs in customers with username and password through an Amazon Cognito user pool. After a large password leak at another website, the company sees many sign-in attempts that use leaked passwords. The company wants Cognito to detect passwords that appear in public leaks and to respond automatically to risky sign-ins from unusual locations or devices. What should the solutions architect do?"
+options:
+  - { id: a, text: "Add an AWS WAF rate-based rule to the app's API to limit the number of sign-in requests from each IP address" }
+  - { id: b, text: "Create a Cognito identity pool and give unauthenticated users a role with no permissions" }
+  - { id: c, text: "Enable Amazon GuardDuty in the account to find unusual sign-ins to the user pool" }
+  - { id: d, text: "Turn on threat protection in the user pool by using the Plus feature plan for these checks" }
+correct: [d]
+explanation: "Cognito threat protection includes compromised credentials detection, which compares users' credentials to lists from public leaks and checks for commonly guessed passwords, and adaptive authentication, which reviews location and device information in sign-in requests and applies an automatic response to suspicious activity. Threat protection is available in the Plus feature plan."
+whyWrong:
+  a: "A rate-based rule counts incoming requests and rate limits those that arrive too fast. It cannot tell whether a password has appeared in a public leak."
+  b: "An identity pool is a directory of federated identities that you exchange for temporary AWS credentials. It does not check passwords against leaked lists or assess sign-in risk."
+  c: "GuardDuty monitors AWS data sources such as CloudTrail events, VPC flow logs and DNS logs to detect threats. It is not the Cognito feature that compares users' passwords with lists of leaked credentials."
+sources:
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-threat-protection.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+  - "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+tags: ["authentication", "app-security"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

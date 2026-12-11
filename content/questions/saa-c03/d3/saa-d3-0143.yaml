@@ -1,0 +1,32 @@
+id: saa-d3-0143
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.s4"
+services: ["AWS Lambda", "Amazon EC2"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "An AWS Lambda function downloads video files of up to 3 GB from Amazon S3, writes them to the /tmp directory and creates a short preview clip. The function fails with an error that there is no space left on the device. Memory and run time are within limits. Which change will fix the problem with the LEAST effort?"
+options:
+  - { id: a, text: "Move the processing to an Amazon EC2 instance with a larger EBS volume" }
+  - { id: b, text: "Increase the memory setting of the function to its maximum" }
+  - { id: c, text: "Mount an Amazon EFS file system and rewrite the code to stream the files" }
+  - { id: d, text: "Increase the ephemeral storage setting of the function to 4,096 MB" }
+correct: [d]
+explanation: "Each Lambda function has ephemeral storage in /tmp that is separate from memory. It can be configured from 512 MB up to 10,240 MB. Raising it to 4,096 MB gives the function room for a 3 GB file with only a configuration change, so it is the least effort."
+whyWrong:
+  a: "Moving to EC2 means building and running servers, which is far more effort than changing one Lambda setting."
+  b: "Ephemeral storage in /tmp has its own setting. Raising memory does not change how much space /tmp has."
+  c: "Lambda can mount an Amazon EFS file system, but that needs a file system, a mount and code changes, which is more work than changing one setting."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html"
+tags: ["lambda", "sizing", "volatile"]
+compares: [serverless-compute]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

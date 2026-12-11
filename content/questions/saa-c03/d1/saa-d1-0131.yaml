@@ -1,0 +1,31 @@
+id: saa-d1-0131
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k3"
+services: ["AWS Regions", "AWS Management Console"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company with a single standalone AWS account wants to deploy an application in an AWS Region that launched in 2023 to serve users in that country. When an engineer opens the console, the Region does not appear in the navigation bar, and API calls to create resources there fail. The account is not part of an organization. What should the engineer do first?"
+options:
+  - { id: a, text: "Open a support case to raise the service quotas for Amazon EC2 in that Region" }
+  - { id: b, text: "Enable the Region in the account's AWS Regions settings" }
+  - { id: c, text: "Choose a different Availability Zone name in the console for the same Region" }
+  - { id: d, text: "Create a new IAM user and sign in again so that the console shows the Region" }
+correct: [b]
+explanation: "Regions launched after March 20, 2019 are opt-in Regions and are disabled by default. A disabled opt-in Region is not shown in the console navigation bar and cannot be used to create workloads until it is enabled. Enabling it in the account settings makes the Region available."
+whyWrong:
+  a: "Service quotas limit how much of a resource you can use in a Region that is already enabled. They do not make a disabled Region available."
+  c: "Availability Zones belong to a Region. Choosing a zone name does not help when the Region itself is disabled."
+  d: "A new IAM user in the same account sees the same enabled Regions, so the Region would still be hidden."
+sources:
+  - "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html"
+tags: ["global-infrastructure"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

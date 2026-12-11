@@ -1,0 +1,15 @@
+id: saa-card-0231
+deck: "SAA-C03/d3/AWS Compute Optimizer"
+bullet: "3.2.s4"
+type: basic
+front: "Which Lambda functions get memory recommendations from AWS Compute Optimizer?"
+back: "Functions with configured memory of 1,792 MB or less that were invoked at least 50 times in the last 14 days."
+hint: null
+services: ["AWS Compute Optimizer", "AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

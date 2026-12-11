@@ -1,0 +1,32 @@
+id: saa-d4-0145
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k3"
+services: ["Amazon EC2", "Amazon VPC"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company runs a nightly simulation on 50 Amazon EC2 instances spread across three Availability Zones in one AWS Region. The nodes exchange about 40 TB of data with each other every night, and data transfer is the largest item on the bill. Results are saved to Amazon S3, and the job can simply be rerun the next night if an Availability Zone fails. Which change will reduce cost the MOST while keeping network performance high?"
+options:
+  - { id: a, text: "Move the instances into a spread placement group that keeps one instance on each rack in all three Availability Zones" }
+  - { id: b, text: "Create a NAT gateway in each Availability Zone so that traffic between nodes stays inside its own zone" }
+  - { id: c, text: "Launch all instances in one Availability Zone inside a cluster placement group" }
+  - { id: d, text: "Enable enhanced networking on each instance so that traffic between the nodes is not billed" }
+correct: [c]
+explanation: "Data transferred between EC2 instances across Availability Zones in the same Region is charged in each direction, so 40 TB a night across zones is expensive. Because the job can be rerun, it does not need multi-AZ resilience. A cluster placement group is a grouping of instances in a single Availability Zone, recommended for low latency and high throughput when most traffic is between the instances, and it removes the cross-AZ transfer charge."
+whyWrong:
+  a: "A spread placement group puts instances on separate hardware to reduce correlated failures. Instances placed across three zones still pay the per-GB charge for traffic between zones."
+  b: "A NAT gateway carries outbound traffic to the internet. It does not route traffic between instances in the VPC, and a NAT gateway adds its own data processing charges."
+  d: "Data transferred across Availability Zones is charged per GB in each direction whatever networking features the instances use, so enhanced networking does not remove the charge."
+sources:
+  - "https://aws.amazon.com/ec2/pricing/on-demand/"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"
+tags: ["global-infrastructure", "data-transfer", "cost", "volatile"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

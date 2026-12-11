@@ -1,0 +1,32 @@
+id: saa-d4-0153
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.k3"
+services: ["Elastic Load Balancing (ELB)", "Amazon EC2"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company hosts 25 small internal web applications. Each application has its own Application Load Balancer that receives a few requests per minute, and each uses its own host name such as payroll.example.com. The applications all run on Amazon EC2 in the same VPC. The company wants to reduce load balancing costs without changing the host names. What should a solutions architect do?"
+options:
+  - { id: a, text: "Replace each Application Load Balancer with a Network Load Balancer, because it costs less per hour" }
+  - { id: b, text: "Remove the load balancers and give each EC2 instance an Elastic IP address in public DNS" }
+  - { id: c, text: "Put an Amazon CloudFront distribution in front of the 25 load balancers to cache the responses" }
+  - { id: d, text: "Use one Application Load Balancer with listener rules that route each host-header value to its target group" }
+correct: [d]
+explanation: "Each Application Load Balancer is billed for every hour it runs plus the capacity it uses, so 25 lightly used load balancers pay 25 hourly charges. One Application Load Balancer can route requests by host name with host-header rule conditions, sending each application's host name to its own target group, which removes 24 hourly charges while keeping the names."
+whyWrong:
+  a: "Twenty-five Network Load Balancers still mean 25 hourly charges, and a Network Load Balancer cannot route by HTTP host name."
+  b: "Giving each instance its own Elastic IP address removes load balancing altogether instead of consolidating it, and it changes how the applications are reached."
+  c: "CloudFront does not remove any of the 25 load balancers, so every Application Load Balancer keeps running and keeps its hourly charge."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+  - "https://aws.amazon.com/elasticloadbalancing/pricing/"
+tags: ["load-balancing", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

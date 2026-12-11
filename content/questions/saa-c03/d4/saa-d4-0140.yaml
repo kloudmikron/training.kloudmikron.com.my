@@ -1,0 +1,32 @@
+id: saa-d4-0140
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k10"
+services: ["Amazon S3", "Amazon S3 Glacier"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A media company stores finished video projects in Amazon S3 Standard. After 90 days the files are almost never opened. A few times each year, an editor needs one archived clip, usually smaller than 200 MB, within about 10 minutes. The files do not need real-time access. Which storage class should a lifecycle rule move the files to after 90 days to meet these needs MOST cost-effectively?"
+options:
+  - { id: a, text: "S3 Glacier Deep Archive, and use Expedited retrieval when an editor needs a clip quickly" }
+  - { id: b, text: "S3 Standard-IA, because objects in that class are available within milliseconds" }
+  - { id: c, text: "S3 Glacier Flexible Retrieval, and use Expedited retrieval for the occasional urgent request" }
+  - { id: d, text: "S3 One Zone-IA, because it stores the data in a single Availability Zone at a lower price" }
+correct: [c]
+explanation: "S3 Glacier Flexible Retrieval is meant for archives where portions of the data might need to be retrieved in minutes. Its Expedited retrieval is for occasional urgent requests, and objects under 250 MB are typically available within 1-5 minutes. Glacier storage classes are designed for low-cost, long-term storage of rarely accessed data, so they are the low-cost choice for rarely accessed data such as this."
+whyWrong:
+  a: "Expedited retrieval is not available for S3 Glacier Deep Archive. Its Standard retrievals typically finish within 12 hours, which misses the 10-minute need."
+  b: "S3 Standard-IA gives millisecond access that this workload does not need, and it is not one of the low-cost archive classes built for rarely accessed data."
+  d: "S3 One Zone-IA keeps data in only one Availability Zone and is an infrequent access class, not an archive class, so it is not the lowest-cost fit for rarely opened archives."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+tags: ["storage-classes", "cost"]
+compares: [s3-storage-classes]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

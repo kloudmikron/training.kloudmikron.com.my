@@ -1,0 +1,31 @@
+id: saa-d1-0134
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s3"
+services: ["IAM", "AWS STS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company signs up for a third-party cost analysis service. The vendor's AWS account will assume an IAM role in the company's account to read billing data. The vendor uses the same AWS account to assume roles for all of its customers. The security team is concerned that another vendor customer could trick the vendor into using the company's role. What should the solutions architect add to the role?"
+options:
+  - { id: a, text: "A permissions policy that allows only read actions on the billing data" }
+  - { id: b, text: "A maximum session duration of one hour for the role in this account" }
+  - { id: c, text: "A trust policy condition that requires the external ID the vendor issued" }
+  - { id: d, text: "A trust policy that lists only the vendor account root as the principal" }
+correct: [c]
+explanation: "This is the confused deputy problem. The external ID is an optional identifier in a role trust policy that designates who can assume the role, and its primary purpose is to prevent the confused deputy problem. The vendor generates a unique external ID for each customer and sends it when assuming the role, so a request made for another customer cannot use this role."
+whyWrong:
+  a: "Read-only permissions limit what the role can do, but another customer could still trick the vendor into reading this company's data."
+  b: "A shorter session reduces how long credentials last. It does not stop the vendor from assuming the role on another customer's behalf."
+  d: "The vendor account must be trusted anyway, and it is the same account for every customer, so trusting it alone does not tell requests apart."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html"
+tags: ["cross-account", "iam"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

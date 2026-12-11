@@ -1,0 +1,33 @@
+id: saa-d2-0137
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k8"
+services: ["Amazon EKS", "Amazon ECS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs its microservices on a self-managed Kubernetes cluster in its data center. The teams deploy with existing Kubernetes manifests and Helm charts and want to keep using them after moving to AWS. The company no longer wants to run the Kubernetes control plane itself. Which service should a solutions architect choose?"
+options:
+  - { id: a, text: "Amazon ECS with task definitions created from each service" }
+  - { id: b, text: "AWS Elastic Beanstalk with a Docker platform for each service" }
+  - { id: c, text: "Amazon EKS with a managed Kubernetes control plane" }
+  - { id: d, text: "Amazon EC2 instances that run a Kubernetes cluster the team builds" }
+correct: [c]
+explanation: "Amazon EKS is a managed Kubernetes service. AWS runs and scales the Kubernetes control plane, and EKS is certified Kubernetes-conformant, so Kubernetes-compatible applications deploy without refactoring and Kubernetes community tooling works. This keeps the teams' tooling and removes the control plane work."
+whyWrong:
+  a: "Amazon ECS describes applications with its own task definitions rather than Kubernetes manifests, so the manifests and Helm charts would have to be rewritten."
+  b: "Elastic Beanstalk with a Docker platform deploys Docker containers, so the teams would have to redo their deployments instead of reusing their existing Kubernetes manifests and Helm charts."
+  d: "A self-built cluster on EC2 keeps the manifests but leaves the company running the control plane, which it wants to stop doing."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+  - "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+tags: ["containers", "migration"]
+compares: [containers]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

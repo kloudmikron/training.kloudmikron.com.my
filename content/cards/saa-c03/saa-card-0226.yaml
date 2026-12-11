@@ -1,0 +1,15 @@
+id: saa-card-0226
+deck: "SAA-C03/d2/Amazon ElastiCache"
+bullet: "2.1.k3"
+type: scenario
+front: "An application must never read stale data from its Amazon ElastiCache cache and can accept slower writes. Which caching strategy fits?"
+back: "Write-through. The cache is updated every time data is written to the database, so every write takes two trips."
+hint: null
+services: ["Amazon ElastiCache"]
+sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

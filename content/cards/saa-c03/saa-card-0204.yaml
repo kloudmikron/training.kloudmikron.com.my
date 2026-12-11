@@ -1,0 +1,15 @@
+id: saa-card-0204
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.k6"
+type: basic
+front: "How does RDS Proxy make applications more resilient to database failures?"
+back: "It automatically connects to a standby DB instance while preserving application connections."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

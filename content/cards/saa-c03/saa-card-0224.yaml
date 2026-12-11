@@ -1,0 +1,15 @@
+id: saa-card-0224
+deck: "SAA-C03/d1/AWS Backup"
+bullet: "1.3.s5"
+type: basic
+front: "What must be true of two AWS accounts before AWS Backup can copy backups from one to the other?"
+back: "Both accounts must belong to the same organization in AWS Organizations."
+hint: null
+services: ["AWS Backup"]
+sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

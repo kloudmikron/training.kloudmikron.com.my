@@ -1,0 +1,15 @@
+id: saa-card-0212
+deck: "SAA-C03/d1/AWS IAM Identity Center"
+bullet: "1.1.k2"
+type: basic
+front: "What is a permission set in AWS IAM Identity Center?"
+back: "A template that defines a collection of one or more IAM policies, used to assign AWS account access to users and groups."
+hint: null
+services: ["AWS IAM Identity Center"]
+sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
