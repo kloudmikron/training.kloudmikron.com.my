@@ -1,0 +1,35 @@
+id: saa-d2-0143
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k4"
+services: ["AWS Lambda", "Amazon SQS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A payment microservice runs on AWS Lambda and is triggered by messages from an Amazon SQS standard queue. Each message charges a customer's card. During a recent incident, some messages were delivered twice and a few customers were charged twice. The team wants to keep the standard queue for its throughput. What should a solutions architect recommend?"
+options:
+  - { id: a, text: "Make the function idempotent by recording each payment ID and skipping payments that were already processed" }
+  - { id: b, text: "Increase the queue's visibility timeout so that a message is never delivered more than once to the function" }
+  - { id: c, text: "Set the function's reserved concurrency to 1 so that only one copy of each message can be processed" }
+  - { id: d, text: "Add a dead-letter queue so that messages that were delivered twice are moved out of the source queue" }
+correct: [a]
+explanation: "Standard queues deliver each message at least once, so duplicates can happen. AWS recommends writing idempotent Lambda code that validates events and handles duplicate events the same way, for example by storing a unique payment ID and ignoring repeats. Powertools for AWS Lambda includes an idempotency utility for this pattern."
+whyWrong:
+  b: "The visibility timeout hides a received message from other consumers while it is processed. Standard queues deliver at least once, so more than one copy of a message can still be delivered."
+  c: "Reserved concurrency sets how much concurrency the function can use. It does not stop a standard queue from delivering a message twice, so a duplicate would still be processed."
+  d: "A dead-letter queue is a target for messages that are not processed successfully. It does not detect or remove messages that were delivered twice."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+tags: ["microservices", "idempotency"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

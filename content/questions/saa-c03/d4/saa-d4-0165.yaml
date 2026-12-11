@@ -1,0 +1,32 @@
+id: saa-d4-0165
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.s4"
+services: ["Amazon Redshift", "Amazon Keyspaces"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A finance team runs complex SQL reports against an Amazon Redshift provisioned cluster during the first three days of each month. For the rest of the month the cluster sits almost idle, but the company still pays for it. The team wants to keep its SQL reports and BI tools unchanged. Which solution is MOST cost-effective?"
+options:
+  - { id: a, text: "Add nodes to the provisioned cluster so month-end reports finish faster" }
+  - { id: b, text: "Move the reporting data to Amazon Keyspaces and query it with CQL" }
+  - { id: c, text: "Move the data warehouse to Amazon Redshift Serverless and keep the SQL reports" }
+  - { id: d, text: "Copy the data to an Amazon RDS for MySQL read replica for reporting" }
+correct: [c]
+explanation: "Amazon Redshift Serverless automatically provisions and scales data warehouse capacity for demanding and unpredictable workloads, and you pay only for the capacity that you use. Existing analytics and BI applications can keep working without changes. The finance team pays mainly during the busy days instead of for an idle cluster all month."
+whyWrong:
+  a: "Adding nodes makes the provisioned cluster larger, and the team keeps paying for a cluster that sits almost idle most of the month, whereas Redshift Serverless charges only for capacity used."
+  b: "Amazon Keyspaces is a Cassandra-compatible database queried with CQL, so the team would need to rewrite its SQL reports."
+  d: "An RDS for MySQL read replica is a relational database replica rather than a data warehouse, and it adds a second database to run all month. Redshift Serverless is the option that keeps the existing SQL and BI tools while paying only for capacity used."
+sources:
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-serverless.html"
+  - "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+tags: ["data-warehouse", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

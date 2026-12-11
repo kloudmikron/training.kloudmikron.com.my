@@ -1,0 +1,32 @@
+id: saa-d3-0148
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k2"
+services: ["Amazon ElastiCache", "Amazon RDS", "Amazon DynamoDB"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A mobile game shows a live top-100 leaderboard for millions of players. Scores change constantly. Today the game runs an ORDER BY query on an Amazon RDS for MySQL table each time a player opens the leaderboard, and the database CPU is overloaded during tournaments. Players must see rankings that reflect score changes within a second. Which solution should a solutions architect recommend?"
+options:
+  - { id: a, text: "Cache the result of the ORDER BY query in ElastiCache for Memcached with a 10-minute TTL" }
+  - { id: b, text: "Store scores in an ElastiCache for Valkey sorted set and read the top 100 from it" }
+  - { id: c, text: "Put DynamoDB Accelerator (DAX) in front of the RDS for MySQL database" }
+  - { id: d, text: "Add RDS read replicas and run the ORDER BY query on the replicas" }
+correct: [b]
+explanation: "Valkey and Redis OSS sorted sets guarantee both uniqueness and element ordering. Each time a score is added or updated, the set reranks it in real time, so the top 100 can be read directly without sorting in the database. AWS describes this as moving the computational complexity of leaderboards from the application to the cache cluster."
+whyWrong:
+  a: "A 10-minute TTL shows rankings that can be minutes old, which breaks the one-second requirement, and every refresh still runs the heavy query."
+  c: "DAX is a cache for DynamoDB only. It cannot sit in front of an RDS for MySQL database."
+  d: "Read replicas spread the read load, but each leaderboard request still runs the ORDER BY query in the database instead of reading a precomputed ranking."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+tags: ["caching", "leaderboard"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

@@ -1,0 +1,15 @@
+id: saa-card-0272
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.2.s3"
+type: basic
+front: "Which applications benefit from a cluster placement group?"
+back: "Applications that need low network latency, high network throughput, or both. Instances are grouped in a single Availability Zone."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

@@ -1,0 +1,31 @@
+id: saa-d2-0156
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k10"
+services: ["Service Quotas", "Amazon EC2"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A nightly job uses the AWS SDK to call an AWS service API thousands of times in a short burst. Some calls fail with ThrottlingException, and the job's custom code retries each failed call immediately in a loop, which makes the throttling worse. The job can take a few extra minutes to finish. What should a solutions architect recommend first?"
+options:
+  - { id: a, text: "Run the job on a larger EC2 instance so that more calls are made in parallel" }
+  - { id: b, text: "Disable the SDK's built-in retries and keep the custom retry loop for full control" }
+  - { id: c, text: "Use the SDK's standard retry mode, which retries with exponential backoff and jitter" }
+  - { id: d, text: "Split the job across many threads so that each thread sends fewer calls in sequence" }
+correct: [c]
+explanation: "The AWS SDKs' standard retry mode retries failed requests using exponential backoff with jitter. It uses longer delays for throttling errors such as ThrottlingException, giving the service time to recover, and the randomness spreads out retries from many clients. The job takes a little longer but stops making the throttling worse."
+whyWrong:
+  a: "A larger instance does not change how the SDK retries. Standard mode uses longer delays for throttling errors, which a bigger instance does not add."
+  b: "Retrying immediately has no delay, which is the current problem. Standard mode retries with exponential backoff and jitter, and longer delays for throttling errors."
+  d: "Splitting the work across threads changes how calls are issued, not how failed calls are retried. Throttling errors need the longer backoff delays of standard mode."
+sources:
+  - "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+tags: ["throttling", "retries"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

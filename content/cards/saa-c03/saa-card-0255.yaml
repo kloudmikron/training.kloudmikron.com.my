@@ -1,0 +1,15 @@
+id: saa-card-0255
+deck: "SAA-C03/d1/AWS Certificate Manager (ACM)"
+bullet: "1.3.s7"
+type: basic
+front: "When does ACM automatically renew a DNS-validated public certificate without any action from you?"
+back: "When the certificate is in use by an AWS service and all its ACM-provided DNS CNAME records are present and resolvable in public DNS."
+hint: null
+services: ["AWS Certificate Manager (ACM)"]
+sources: ["https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

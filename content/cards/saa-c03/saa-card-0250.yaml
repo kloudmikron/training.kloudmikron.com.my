@@ -1,0 +1,15 @@
+id: saa-card-0250
+deck: "SAA-C03/d2/AWS CloudFormation"
+bullet: "2.2.s1"
+type: cloze
+front: "CloudFormation stack termination protection is {{c1::disabled}} by default. When it is on, an attempt to delete the stack {{c2::fails and leaves the stack unchanged}}."
+back: "Enable it when you create a stack or later. It also applies to the stack's nested stacks."
+hint: null
+services: ["AWS CloudFormation"]
+sources: ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-protect-stacks.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

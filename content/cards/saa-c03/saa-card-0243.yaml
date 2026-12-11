@@ -1,0 +1,15 @@
+id: saa-card-0243
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.1.s3"
+type: basic
+front: "In an Amazon SQS redrive policy, what does maxReceiveCount set?"
+back: "How many times a consumer can receive a message from the source queue before SQS moves it to the dead-letter queue."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

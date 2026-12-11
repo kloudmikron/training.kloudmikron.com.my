@@ -1,0 +1,15 @@
+id: saa-card-0246
+deck: "SAA-C03/d2/AWS Backup"
+bullet: "2.2.k4"
+type: basic
+front: "How can AWS Backup copy backups to other AWS Regions?"
+back: "On demand, or automatically as part of a scheduled backup plan."
+hint: null
+services: ["AWS Backup"]
+sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

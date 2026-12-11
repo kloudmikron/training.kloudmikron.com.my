@@ -1,0 +1,35 @@
+id: saa-d3-0153
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.k1"
+services: ["Amazon CloudFront", "Amazon S3", "Elastic Load Balancing (ELB)"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A global retailer serves its website through one Amazon CloudFront distribution. Images, scripts and style sheets are in a private Amazon S3 bucket. Shopping cart and pricing calls go to /api/* on an Application Load Balancer and return different data for each user. Static files must be cached at the edge, API responses must never be cached, and the bucket must stay private. Which TWO actions should a solutions architect take? (Select TWO.)"
+options:
+  - { id: a, text: "Make the S3 bucket public so that browsers can download static files directly" }
+  - { id: b, text: "Use the S3 bucket as the default behavior's origin with origin access control and a caching policy" }
+  - { id: c, text: "Use one cache behavior for all paths with a long TTL so that API responses are cached as well" }
+  - { id: d, text: "Use S3 Transfer Acceleration for the static files instead of caching them in CloudFront" }
+  - { id: e, text: "Add a /api/* cache behavior that routes to the load balancer with the CachingDisabled policy" }
+correct: [b, e]
+explanation: "A cache behavior applies settings to a URL path pattern, so one distribution can treat paths differently. The default behavior can serve static files from the S3 bucket with origin access control, which keeps the bucket private, and a caching policy such as CachingOptimized. A /api/* behavior routes to the load balancer with the managed CachingDisabled policy, which AWS describes as useful for dynamic content."
+whyWrong:
+  a: "A public bucket breaks the requirement to keep it private, and direct downloads skip the edge caching."
+  c: "Caching API responses with a long TTL would show one user's cart or prices to other users."
+  d: "Transfer Acceleration speeds up transfers to and from a bucket over long distances, but it does not cache files at the edge."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+tags: ["cdn", "multi-answer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

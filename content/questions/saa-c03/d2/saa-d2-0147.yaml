@@ -1,0 +1,33 @@
+id: saa-d2-0147
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k9"
+services: ["Elastic Load Balancing (ELB)"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An Application Load Balancer sends requests to a target group of identical EC2 instances. Some requests finish in milliseconds, while report requests take up to 40 seconds. Monitoring shows that some instances are overloaded with long requests while others sit nearly idle, even though each instance receives about the same number of requests. Which change will spread the load more evenly?"
+options:
+  - { id: a, text: "Change the target group's routing algorithm to least outstanding requests" }
+  - { id: b, text: "Turn on sticky sessions so that each client stays on one target" }
+  - { id: c, text: "Replace the Application Load Balancer with a Network Load Balancer" }
+  - { id: d, text: "Lower the health check interval so that busy targets are marked unhealthy" }
+correct: [a]
+explanation: "The default round robin algorithm routes requests evenly across targets in sequence, and it is commonly used when requests are similar in complexity. The least outstanding requests algorithm routes requests to the targets with the lowest number of in-progress requests, and it is commonly used when requests vary in complexity. Long report requests then stop piling up on a few instances."
+whyWrong:
+  b: "With sticky sessions, future requests from the same client go to the same target and bypass the routing algorithm, so they do not even out long and short requests."
+  c: "A Network Load Balancer works at the fourth layer, while an Application Load Balancer works at the application layer. The fix is the target group's routing algorithm, not a different load balancer type."
+  d: "Health checks decide which targets are healthy. They do not change how requests are spread across healthy targets, which is the job of the routing algorithm."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+tags: ["load-balancing", "alb"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

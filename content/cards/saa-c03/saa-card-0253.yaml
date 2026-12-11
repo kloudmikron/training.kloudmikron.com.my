@@ -1,0 +1,15 @@
+id: saa-card-0253
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s6"
+type: basic
+front: "What does SAML 2.0 federation with IAM let users from a corporate identity provider do?"
+back: "Sign in to AWS and assume an IAM role without having IAM users created for them. The role's trust policy names the SAML provider."
+hint: null
+services: ["IAM"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

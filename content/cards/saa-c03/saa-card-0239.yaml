@@ -1,0 +1,15 @@
+id: saa-card-0239
+deck: "SAA-C03/d2/Amazon CloudFront"
+bullet: "2.1.k7"
+type: scenario
+front: "Subscribers need access to all the files of an HLS video through CloudFront, and the site's URLs must not change. Signed URLs or signed cookies?"
+back: "Signed cookies. They give access to multiple restricted files without changing current URLs. Signed URLs suit single files or clients without cookies."
+hint: null
+services: ["Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

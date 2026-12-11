@@ -1,0 +1,32 @@
+id: saa-d2-0155
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k7"
+services: ["AWS Elastic Beanstalk", "Amazon EC2 Auto Scaling"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company deploys a web application with AWS Elastic Beanstalk. Rolling deployments update the existing instances in place, and a failed deployment last month left some instances on the old version and some on the new one. The company wants each deployment to launch fresh instances and wants a failed deployment to be undone quickly. Which deployment policy should a solutions architect choose?"
+options:
+  - { id: a, text: "Immutable, which launches new instances in a temporary Auto Scaling group" }
+  - { id: b, text: "All at once, which deploys the new version to every instance at the same time" }
+  - { id: c, text: "Rolling with additional batch, which adds one batch and then updates instances in place" }
+  - { id: d, text: "Rolling, with a smaller batch size so that fewer instances change at once" }
+correct: [a]
+explanation: "An immutable update makes Elastic Beanstalk create a second, temporary Auto Scaling group behind the load balancer for the new instances. It launches one new instance first, then the rest, and the old instances are not changed. If the deployment fails, rolling back only means terminating the temporary Auto Scaling group, which is faster than another rolling update."
+whyWrong:
+  b: "All at once deploys to all instances at the same time and updates the existing instances in place, so it does not launch fresh instances."
+  c: "Rolling with additional batch keeps capacity during the deployment, but it still updates the existing instances in place."
+  d: "A smaller batch size still updates instances in place, and a failed rolling update needs another rolling update to roll back."
+sources:
+  - "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environmentmgmt-updates-immutable.html"
+  - "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
+tags: ["immutable-infrastructure", "deployments"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"
