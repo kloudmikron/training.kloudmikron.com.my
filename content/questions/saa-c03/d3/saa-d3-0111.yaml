@@ -1,0 +1,30 @@
+id: saa-d3-0111
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.s2"
+services: ["Amazon EC2 Auto Scaling", "Elastic Load Balancing (ELB)"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs a stateless API on EC2 instances behind an Application Load Balancer. Load tests show that latency rises once each instance receives more than a certain number of requests, while CPU utilization stays below 40 percent. The Auto Scaling group scales on average CPU utilization and adds instances too late. Which scaling policy should a solutions architect configure?"
+options:
+  - { id: a, text: "Target tracking on ALBRequestCountPerTarget, set to the per-instance request rate from testing" }
+  - { id: b, text: "Target tracking on average CPU utilization, with the target value set to 40 percent" }
+  - { id: c, text: "Scheduled scaling that adds instances at the hours when traffic usually reaches its peak" }
+  - { id: d, text: "Simple scaling that adds one instance whenever NetworkIn rises above a fixed threshold" }
+correct: [a]
+explanation: "The bottleneck is request volume, not CPU, so scaling should follow a metric that measures request load per instance. ALBRequestCountPerTarget is a predefined target tracking metric for the average request count per target in a target group. With target tracking, EC2 Auto Scaling adjusts capacity to keep the metric near the target value that load testing identified."
+whyWrong:
+  b: "CPU stays below 40 percent when latency rises, so a 40 percent CPU target would rarely trigger and instances would still be added too late."
+  c: "Scheduled scaling helps only with predictable peaks. It does not respond to unplanned surges in requests, which would still overload the instances."
+  d: "Network input does not map directly to the request rate that limits each instance, and adding one instance at a time scales slowly during large surges."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+tags: ["auto-scaling"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

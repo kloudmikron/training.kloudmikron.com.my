@@ -1,0 +1,14 @@
+id: saa-card-0116
+deck: "SAA-C03/d4/AWS Backup"
+bullet: "4.3.s1"
+type: basic
+front: "AWS Backup Vault Lock: how does governance mode differ from compliance mode?"
+back: "Governance mode can be removed by users with the right IAM permissions; compliance mode cannot be changed or deleted after its grace time ends."
+hint: null
+services: ["AWS Backup"]
+sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

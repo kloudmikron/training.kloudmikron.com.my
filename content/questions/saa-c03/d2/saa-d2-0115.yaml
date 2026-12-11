@@ -1,0 +1,30 @@
+id: saa-d2-0115
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s2"
+services: ["Amazon EC2 Auto Scaling"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs a web application on EC2 instances in an Auto Scaling group with a target tracking policy. Traffic follows the same pattern every weekday and rises sharply at 08:00. New instances need about 10 minutes to initialize, so users see slow responses each morning while scaling catches up. Which solution will improve morning performance with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Add a predictive scaling policy so that the group launches capacity ahead of the forecast daily rise." }
+  - { id: b, text: "Lower the target value of the target tracking policy so that instances are added earlier in the day." }
+  - { id: c, text: "Add a step scaling policy that launches more instances when average CPU passes 50 percent." }
+  - { id: d, text: "Write a Lambda function that reads past metrics each night and sets the group's desired capacity." }
+correct: [a]
+explanation: "Predictive scaling analyzes historical load to forecast cyclical patterns and launches instances ahead of the forecast. It suits applications with recurring daily traffic and long initialization times, because capacity is ready before the 08:00 rise instead of being added after metrics change. It is a managed policy, so no custom code or manual schedules are needed."
+whyWrong:
+  b: "Target tracking still reacts after load rises. A lower target keeps more instances running all day and still leaves the 10-minute warm-up gap each morning."
+  c: "Step scaling is also reactive. It adds instances only after CPU crosses the threshold, so the new instances are still initializing when the morning traffic arrives."
+  d: "A custom forecasting function rebuilds what predictive scaling already provides and must be written, tested, and maintained, which adds operational overhead."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+tags: ["auto-scaling"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,31 @@
+id: saa-d3-0115
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.k4"
+services: ["AWS PrivateLink", "Elastic Load Balancing (ELB)"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A SaaS provider runs an API on EC2 instances in its own VPC. Hundreds of customer VPCs, owned by many different AWS accounts, must reach only this API privately. Customers must not gain network access to any other resources in the provider's VPC, and traffic must not use the internet. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a VPC endpoint service behind a Network Load Balancer and allow the customers' principals." }
+  - { id: b, text: "Create VPC peering connections to each customer VPC and restrict access with security groups." }
+  - { id: c, text: "Attach every customer VPC to a shared transit gateway and limit traffic with route tables." }
+  - { id: d, text: "Create Site-to-Site VPN connections from each customer network to a virtual private gateway." }
+correct: [a]
+explanation: "With AWS PrivateLink, the provider creates an endpoint service behind a Network Load Balancer and grants access to specific AWS principals. Each customer creates an interface VPC endpoint in its own VPC. Traffic stays private without an internet gateway, NAT device, or public IP address, and customers reach only the service, not the rest of the provider's VPC."
+whyWrong:
+  b: "Peering connects whole networks, so customers could route to other resources unless every rule is tightly managed. Hundreds of peering connections also add heavy overhead."
+  c: "A transit gateway connects whole VPCs. Route tables can limit paths, but customers still get network-level access to the provider's VPC instead of access to one service."
+  d: "Hundreds of VPN connections would need to be built and managed, and each one gives network-level access instead of exposing only the API."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-share-your-services.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+tags: ["saas", "private-connectivity"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

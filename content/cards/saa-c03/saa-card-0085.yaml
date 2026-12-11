@@ -1,0 +1,14 @@
+id: saa-card-0085
+deck: "SAA-C03/d1/AWS CloudTrail"
+bullet: "1.3.k1"
+type: cloze
+front: "CloudTrail event history shows the past {{c1::90 days}} of {{c2::management}} events in an AWS Region."
+back: "Event history is on by default and does not require creating a trail."
+hint: null
+services: ["AWS CloudTrail"]
+sources: ["https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

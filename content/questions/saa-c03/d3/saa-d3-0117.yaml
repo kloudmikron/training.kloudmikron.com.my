@@ -1,0 +1,34 @@
+id: saa-d3-0117
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s3"
+services: ["AWS DataSync", "AWS Direct Connect"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company must migrate 200 TB of files from an on-premises NFS server to Amazon S3 over its existing AWS Direct Connect connection. Security requires that the data does not travel over the public internet, and auditors need evidence that the copied data matches the source. Which combination of steps meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Deploy an AWS DataSync agent on premises and run a transfer task to the S3 bucket." }
+  - { id: b, text: "Activate the DataSync agent with a VPC service endpoint reached over Direct Connect." }
+  - { id: c, text: "Mount the NFS share on an EC2 instance and copy the files with a scheduled rsync script." }
+  - { id: d, text: "Turn off DataSync data verification to shorten the task and compare files by hand later." }
+  - { id: e, text: "Turn on S3 Transfer Acceleration so that uploads reach the bucket through edge locations." }
+correct: [a, b]
+explanation: "DataSync uses an agent to read on-premises storage such as NFS and copies the data to AWS storage services, including Amazon S3. Activating the agent with a VPC service endpoint keeps the transfer on a private path over Direct Connect instead of the public internet. DataSync checks data integrity during the transfer and can verify that data at the destination matches the source."
+whyWrong:
+  c: "A custom rsync script must be built, monitored, and rerun by hand, and it does not produce the built-in integrity verification that the auditors need."
+  d: "Turning off verification removes the check that shows the destination matches the source, which is the evidence the auditors require."
+  e: "Transfer Acceleration routes uploads through CloudFront edge locations to public S3 endpoints. It does not keep the traffic on the private Direct Connect path."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-transfer-works.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+tags: ["migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

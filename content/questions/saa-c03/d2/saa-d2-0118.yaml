@@ -1,0 +1,30 @@
+id: saa-d2-0118
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k11"
+services: ["Amazon EFS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs a content management system on EC2 instances in three Availability Zones. All instances share uploaded files through an Amazon EFS Regional file system. To cut costs, a developer proposes moving the files to an EFS One Zone file system. The application must keep serving files if an Availability Zone fails. What should a solutions architect recommend?"
+options:
+  - { id: a, text: "Keep the Regional file system, which stores data redundantly across multiple Availability Zones." }
+  - { id: b, text: "Use EFS One Zone and mount it from all three Availability Zones to make the files redundant." }
+  - { id: c, text: "Use EFS One Zone and replicate it to a second One Zone file system in the same Availability Zone." }
+  - { id: d, text: "Move the files to one EBS volume on an instance that shares the volume with the others over NFS." }
+correct: [a]
+explanation: "EFS Regional file systems store data redundantly across multiple geographically separated Availability Zones in a Region, so the files stay available if one AZ fails. One Zone file systems store data within a single Availability Zone. Instances in other AZs can mount a One Zone file system, but the data depends on that one AZ, which does not meet the requirement."
+whyWrong:
+  b: "Mounting from three AZs changes where clients connect, not where data is stored. A One Zone file system still keeps its data in a single AZ."
+  c: "A replica in the same Availability Zone shares the same failure domain, so an AZ outage would affect both copies of the files."
+  d: "One EBS volume and one NFS server sit in a single Availability Zone and add a server to manage, so an AZ failure would stop file access."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+tags: ["high-availability", "storage"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

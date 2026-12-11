@@ -1,0 +1,34 @@
+id: saa-d1-0114
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.k1"
+services: ["AWS CloudTrail", "AWS Organizations"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company uses AWS Organizations with 60 member accounts and adds new accounts every month. The security team must keep a record of API activity from every account in a central Amazon S3 bucket for 7 years. Member account administrators must not be able to stop or change this logging, and new accounts must be covered without manual steps. Which combination of actions will meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Create an organization trail from the management account or a delegated administrator account." }
+  - { id: b, text: "Deliver the trail to an S3 bucket in a dedicated logging account with lifecycle rules for 7-year retention." }
+  - { id: c, text: "Create a separate trail in each member account by running a scheduled AWS Lambda function." }
+  - { id: d, text: "Turn on AWS Config in each account and use its configuration timeline as the API activity record." }
+  - { id: e, text: "Enable Amazon Macie for the organization and export its findings to the central S3 bucket." }
+correct: [a, b]
+explanation: "An organization trail, created by the management account or a delegated administrator, logs events for all accounts in the organization. When an account joins, the trail is added to it and logging starts automatically. Member accounts can see the trail but cannot modify it. Delivering the logs to a central bucket in a dedicated logging account, with S3 Lifecycle rules that expire objects after 7 years, meets the retention requirement."
+whyWrong:
+  c: "Per-account trails created by a script can be stopped or changed by member administrators and depend on custom automation to reach new accounts, so both requirements fail."
+  d: "AWS Config records resource configurations and how they change over time. It is not a record of all API activity, so it cannot replace CloudTrail for this requirement."
+  e: "Macie discovers sensitive data in Amazon S3 by using machine learning and pattern matching. It does not record the API calls made in member accounts."
+sources:
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+tags: ["audit", "multi-account"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

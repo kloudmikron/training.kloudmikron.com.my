@@ -1,0 +1,14 @@
+id: saa-card-0111
+deck: "SAA-C03/d4/AWS Compute Optimizer"
+bullet: "4.1.s2"
+type: cloze
+front: "Compute Optimizer needs at least {{c1::30 hours}} of metric data from the past {{c2::14 days}} to recommend changes for an EC2 instance."
+back: "Other resource types have their own data requirements."
+hint: null
+services: ["AWS Compute Optimizer"]
+sources: ["https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

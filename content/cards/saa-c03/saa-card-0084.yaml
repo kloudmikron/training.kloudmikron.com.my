@@ -1,0 +1,14 @@
+id: saa-card-0084
+deck: "SAA-C03/d1/Amazon Cognito"
+bullet: "1.2.k4"
+type: cloze
+front: "Amazon Cognito user pools support MFA through {{c1::SMS}} messages, {{c2::email}} messages, and {{c3::TOTP}} authenticator apps."
+back: "MFA adds a second sign-in factor after the user's password."
+hint: null
+services: ["Amazon Cognito"]
+sources: ["https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,14 @@
+id: saa-card-0087
+deck: "SAA-C03/d2/Amazon API Gateway"
+bullet: "2.1.k1"
+type: cloze
+front: "API Gateway account-level throttling: {{c1::10,000}} requests per second per Region, with a burst of {{c2::5,000}} requests."
+back: "Customers cannot change the burst quota. Quotas change over time, so check the current page."
+hint: null
+services: ["Amazon API Gateway"]
+sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

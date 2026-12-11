@@ -1,0 +1,34 @@
+id: saa-d3-0119
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s5"
+services: ["Amazon EMR", "AWS Glue"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company runs an on-premises Hadoop cluster that processes clickstream data with Apache Spark and Hive programs. The team wants to move to AWS, keep using these open-source frameworks with minimal code changes, keep control over cluster instance types, and be able to replace clusters without losing data. Which combination of actions meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Launch an Amazon EMR cluster with Spark and Hive and choose the instance types for each node group." }
+  - { id: b, text: "Store the input and output datasets in Amazon S3 and have the EMR steps read and write there." }
+  - { id: c, text: "Rewrite the Spark and Hive jobs as AWS Glue ETL jobs that run without any cluster to manage." }
+  - { id: d, text: "Load the clickstream data into Amazon DynamoDB and run the processing in AWS Lambda functions." }
+  - { id: e, text: "Retire the Spark jobs and run every processing step as an Amazon Athena SQL query." }
+correct: [a, b]
+explanation: "Amazon EMR is a managed cluster platform for big data frameworks such as Apache Hadoop and Apache Spark, so existing Spark and Hive programs move with few changes, and the team chooses the EC2 instance types for each node group. EMR steps can read input from and write output to Amazon S3, so data stays in S3 when clusters are resized or replaced."
+whyWrong:
+  c: "AWS Glue is a serverless Spark-based ETL service. Rewriting the jobs conflicts with minimal code changes, and a serverless service has no cluster whose instance types the team chooses."
+  d: "DynamoDB and Lambda are not Hadoop frameworks. Moving to them would mean rewriting the processing logic and redesigning the data model."
+  e: "Athena is an interactive query service that analyzes data in S3 with standard SQL. Replacing Spark programs with SQL queries would require rewriting the processing."
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-overview.html"
+  - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+tags: ["big-data", "migration"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

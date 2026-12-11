@@ -1,0 +1,32 @@
+id: saa-d4-0117
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.s1"
+services: ["Amazon VPC"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company has a development VPC and a production VPC, each with private subnets in three Availability Zones and one NAT gateway in each AZ. The company wants to lower NAT costs in development, where short outages are acceptable, and keep production resilient to the failure of an AZ. Which combination of actions meets these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "In the development VPC, route all private subnets through one shared NAT gateway." }
+  - { id: b, text: "In the production VPC, keep a NAT gateway per AZ and route each subnet to its own AZ." }
+  - { id: c, text: "In the production VPC, replace the NAT gateways with one NAT instance in one AZ." }
+  - { id: d, text: "In the development VPC, add a second NAT gateway in each AZ for extra bandwidth." }
+  - { id: e, text: "In both VPCs, route private subnets to an internet gateway to remove NAT charges." }
+correct: [a, b]
+explanation: "NAT gateways are billed for each hour they are provisioned and for each GB they process. In development, one shared NAT gateway removes two hourly charges, at the cost of an AZ dependency and some cross-AZ data charges that are acceptable there. In production, a NAT gateway in each AZ, with each subnet routed to the one in its own AZ, keeps outbound access working if one AZ fails."
+whyWrong:
+  c: "One NAT instance in one AZ is a single point of failure and must be patched and scaled by the company, which breaks production's resilience requirement."
+  d: "Extra NAT gateways add hourly charges, which is the opposite of the cost goal for development."
+  e: "A route to an internet gateway makes the subnets public and needs public IP addresses on the instances, which removes the private design both VPCs rely on."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+tags: ["cost", "networking"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,32 @@
+id: saa-d1-0115
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s7"
+services: ["AWS Certificate Manager (ACM)"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company serves a public website through an Application Load Balancer. The TLS certificate was bought from a third-party certificate authority and imported into AWS Certificate Manager (ACM). Last year the certificate expired unnoticed and caused an outage. The company wants certificates to renew without manual work. Which solution meets this requirement with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Request a public ACM certificate with DNS validation and replace the imported certificate on the listener." }
+  - { id: b, text: "Turn on automatic renewal for the imported certificate in ACM and keep it attached to the listener." }
+  - { id: c, text: "Store the certificate in AWS Secrets Manager and turn on automatic rotation on a fixed schedule." }
+  - { id: d, text: "Store the certificate in AWS KMS as a customer managed key and turn on automatic key rotation." }
+correct: [a]
+explanation: "ACM provides managed renewal for the public certificates that it issues, and certificates that use DNS validation are renewed automatically. ACM does not renew imported certificates: the owner must get a new certificate from the issuer and reimport it before it expires. Replacing the imported certificate with an ACM-issued, DNS-validated certificate removes the manual renewal step that caused the outage."
+whyWrong:
+  b: "ACM does not provide managed renewal for imported certificates. The company would still need to get a new certificate from the third-party authority and reimport it before expiry."
+  c: "Secrets Manager rotation needs a custom rotation function that would request and deploy certificates, which adds code to maintain. The load balancer also does not read certificates from Secrets Manager."
+  d: "KMS keys are used for encryption and signing, not as TLS certificates on a load balancer. Rotating key material does not renew a certificate."
+sources:
+  - "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+  - "https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+tags: ["certificates", "encryption-in-transit"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

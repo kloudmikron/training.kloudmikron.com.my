@@ -1,0 +1,31 @@
+id: saa-d4-0115
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.k2"
+services: ["AWS Cost and Usage Report"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A finance team must analyze AWS costs down to individual resources and hours, join the data with internal project codes, and run SQL queries over several months of history. The monthly summaries in the billing console are not detailed enough. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Export CUR 2.0 to Amazon S3 with AWS Data Exports and query it with Amazon Athena." }
+  - { id: b, text: "Create a monthly cost budget for each project and export the budget alert history." }
+  - { id: c, text: "Use Cost Explorer with daily granularity and filter the results by service each month." }
+  - { id: d, text: "Turn on AWS Compute Optimizer and export its findings to an S3 bucket each month." }
+correct: [a]
+explanation: "The Cost and Usage Report contains the most comprehensive set of AWS cost and usage data. It can break costs down by the hour and by resource and delivers the data to an S3 bucket; AWS Data Exports provides it as CUR 2.0. The data integrates with Amazon Athena, so the team can run SQL over months of history and join it with project data."
+whyWrong:
+  b: "Budgets track spending against thresholds and send alerts. Alert history does not contain resource-level line items for SQL analysis."
+  c: "Cost Explorer is good for visual analysis, but the console does not let the team run SQL joins with internal project codes on hourly, resource-level data."
+  d: "Compute Optimizer gives rightsizing recommendations based on utilization. Its findings are not a record of billed costs."
+sources:
+  - "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+  - "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html"
+tags: ["cost", "billing"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

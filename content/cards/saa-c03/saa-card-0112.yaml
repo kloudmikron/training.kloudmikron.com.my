@@ -1,0 +1,14 @@
+id: saa-card-0112
+deck: "SAA-C03/d4/Amazon FSx (for all types)"
+bullet: "4.1.s4"
+type: basic
+front: "Can you reduce the storage capacity of an FSx for Windows File Server file system?"
+back: "No. Storage capacity can only be increased after the file system is created."
+hint: null
+services: ["Amazon FSx (for all types)"]
+sources: ["https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

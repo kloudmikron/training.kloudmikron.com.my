@@ -1,0 +1,14 @@
+id: saa-card-0113
+deck: "SAA-C03/d4/AWS Lambda"
+bullet: "4.2.k8"
+type: basic
+front: "Which two instruction set architectures can a Lambda function use?"
+back: "arm64, which uses AWS Graviton processors, and x86_64."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

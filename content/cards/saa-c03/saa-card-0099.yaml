@@ -1,0 +1,14 @@
+id: saa-card-0099
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k4"
+type: cloze
+front: "One RCU gives one {{c1::strongly consistent}} read per second, or two eventually consistent reads, for an item up to {{c2::4 KB}}."
+back: "One WCU gives one write per second for an item up to 1 KB."
+hint: null
+services: ["Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,31 @@
+id: saa-d4-0109
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s4"
+services: ["Amazon RDS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs an Amazon RDS for MySQL database whose storage grows unpredictably. Twice this year the database ran low on free storage, and the team had to add storage in a hurry. The company wants storage to grow automatically but also wants a cap on how large it can get. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Turn on RDS storage autoscaling and set a maximum storage threshold." }
+  - { id: b, text: "Create a CloudWatch alarm on free storage that sends the team an email." }
+  - { id: c, text: "Move the database to an instance class that has more memory available." }
+  - { id: d, text: "Add a read replica so that it stores part of the database's growing data." }
+correct: [a]
+explanation: "With storage autoscaling, RDS increases storage automatically when free space runs low, for example when it stays at 10 percent or less of allocated storage for at least 5 minutes. The maximum storage threshold sets the upper limit that autoscaling can reach, which caps growth and cost while preventing outages caused by full storage."
+whyWrong:
+  b: "An alarm only notifies the team. Someone still has to add storage by hand, which is the urgent manual work the company wants to stop."
+  c: "Instance memory does not change allocated storage, so the database can still run out of free storage space."
+  d: "A read replica holds its own full copy of the data for reads. It does not add storage capacity to the primary database."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+tags: ["storage", "volatile"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

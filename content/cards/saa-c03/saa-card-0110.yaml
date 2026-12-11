@@ -1,0 +1,14 @@
+id: saa-card-0110
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s1"
+type: cloze
+front: "Largest object in a single S3 PUT: {{c1::5 GB}}. Largest file through the S3 console: {{c2::160 GB}}."
+back: "For larger files, use the AWS CLI, AWS SDKs, or the S3 REST API."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

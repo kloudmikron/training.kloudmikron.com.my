@@ -1,0 +1,30 @@
+id: saa-d1-0111
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s5"
+services: ["Amazon SQS", "Amazon SNS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company publishes order events to an Amazon SNS topic. A solutions architect subscribes an Amazon SQS standard queue in the same account to the topic, but no messages arrive in the queue. The queue still has its default access policy. What should the solutions architect do to allow delivery while following the principle of least privilege?"
+options:
+  - { id: a, text: "Add a queue policy allowing sns.amazonaws.com to call sqs:SendMessage, with an aws:SourceArn condition set to the topic ARN." }
+  - { id: b, text: "Attach an IAM policy to the publisher's role that allows sqs:SendMessage on every queue in the account." }
+  - { id: c, text: "Add a topic policy allowing sqs.amazonaws.com to call sns:Subscribe and sns:Receive on the topic ARN." }
+  - { id: d, text: "Add a queue policy allowing any principal to call sqs:SendMessage, with no condition keys attached." }
+correct: [a]
+explanation: "SNS delivers to an SQS queue by sending the message as the SNS service principal, so the queue's resource-based policy must allow sns.amazonaws.com the sqs:SendMessage action. An aws:SourceArn condition that matches the topic ARN limits that permission to this one topic. The queue accepts messages from the topic and from nothing else, which keeps the policy least privilege."
+whyWrong:
+  b: "The publisher's IAM permissions do not control delivery. SNS itself sends the message, so the queue must grant the SNS service principal access. Allowing every queue is also far broader than needed."
+  c: "SQS does not subscribe to or pull from SNS topics. SNS pushes messages to the queue, so the permission must be granted in the queue policy, not in the topic policy."
+  d: "Allowing any principal to send messages opens the queue to anyone. It might restore delivery, but it fails the least-privilege requirement in the scenario."
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/subscribe-sqs-queue-to-sns-topic.html"
+tags: ["resource-policy", "least-privilege"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

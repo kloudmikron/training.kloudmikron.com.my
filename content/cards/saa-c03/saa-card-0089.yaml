@@ -1,0 +1,14 @@
+id: saa-card-0089
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.1.k15"
+type: basic
+front: "Is replication from an RDS DB instance to its read replicas synchronous or asynchronous?"
+back: "Asynchronous, so a read replica can lag behind its source instance."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

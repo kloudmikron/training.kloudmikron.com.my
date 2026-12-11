@@ -1,0 +1,14 @@
+id: saa-card-0100
+deck: "SAA-C03/d3/Amazon Aurora"
+bullet: "3.3.s3"
+type: basic
+front: "How many Availability Zones does an Aurora cluster volume keep copies of data in?"
+back: "Three AZs in the cluster's AWS Region."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,32 @@
+id: saa-d3-0118
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s4"
+services: ["Amazon Quick", "Amazon Redshift"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's sales analysts use Amazon Quick dashboards that query an Amazon Redshift cluster directly. Dashboards are slow during business hours, and every visual sends queries to the cluster, which competes with the ETL jobs. The data changes only once each night. Which solution will MOST cost-effectively speed up the dashboards and reduce load on the cluster?"
+options:
+  - { id: a, text: "Import the datasets into SPICE and schedule a refresh after the nightly ETL jobs finish." }
+  - { id: b, text: "Keep direct queries and add more nodes to the Redshift cluster to cover business hours." }
+  - { id: c, text: "Keep direct queries and create a Redshift materialized view for every dashboard visual." }
+  - { id: d, text: "Export the tables to Amazon S3 each night and query the files directly from each visual." }
+correct: [a]
+explanation: "SPICE is the in-memory engine that Amazon Quick uses for imported datasets. Dashboards query the in-memory copy instead of sending each visual's query to the database, which speeds up visuals and removes that load from Redshift without new infrastructure. Because the data changes nightly, a scheduled refresh after ETL keeps the dashboards current."
+whyWrong:
+  b: "More nodes add cost for every hour they run, and each visual still queries the cluster, so dashboard traffic keeps competing with other jobs."
+  c: "Materialized views can speed up some queries, but every visual still queries the cluster, and the team must build and maintain a view for each visual."
+  d: "Querying files in S3 still runs a query for every visual through another engine and adds a nightly export pipeline without an in-memory copy."
+sources:
+  - "https://docs.aws.amazon.com/quicksight/latest/user/spice.html"
+  - "https://docs.aws.amazon.com/quicksight/latest/user/refreshing-imported-data.html"
+  - "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"
+tags: ["analytics", "cost"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

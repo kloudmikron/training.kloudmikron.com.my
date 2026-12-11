@@ -1,0 +1,14 @@
+id: saa-card-0093
+deck: "SAA-C03/d2/Amazon S3"
+bullet: "2.2.k11"
+type: scenario
+front: "A team keeps re-creatable thumbnails in S3 One Zone-IA. What happens to them if that Availability Zone is destroyed?"
+back: "They can be lost. One Zone-IA stores data in a single AZ and is not resilient to the loss of that AZ."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

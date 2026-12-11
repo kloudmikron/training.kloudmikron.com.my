@@ -1,0 +1,32 @@
+id: saa-d1-0113
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k4"
+services: ["Amazon Cognito", "Elastic Load Balancing (ELB)"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs a web application on Amazon EC2 instances behind an Application Load Balancer that has an HTTPS listener. The developers want users to sign in with social identity providers before any request reaches the application. They do not want to write authentication code in the application. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an Amazon Cognito user pool with social identity providers and add an authenticate-cognito action to the listener rules." }
+  - { id: b, text: "Create an Amazon Cognito identity pool and add its unauthenticated IAM role to the instance profile used by the EC2 instances." }
+  - { id: c, text: "Associate an AWS WAF web ACL with the load balancer and add a rule that blocks any request that has no session cookie." }
+  - { id: d, text: "Issue client certificates with AWS Certificate Manager and turn on mutual TLS verification on the HTTPS listener." }
+correct: [a]
+explanation: "An Application Load Balancer can authenticate users through an authenticate action in HTTPS listener rules. With authenticate-cognito, the load balancer sends users to an Amazon Cognito user pool, which can federate social, SAML, or OIDC identity providers. Only authenticated requests are forwarded to the targets, so the work of authenticating users is offloaded from the application code."
+whyWrong:
+  b: "Identity pools exchange identities for temporary AWS credentials. Adding a role to the instance profile does not sign users in or stop unauthenticated requests from reaching the application."
+  c: "AWS WAF monitors and filters web requests, but it is not an identity provider. Blocking requests without a cookie does not let users sign in with their social accounts."
+  d: "Mutual TLS authenticates clients by certificate, so every user would need an issued certificate. It does not provide sign-in through social identity providers."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html"
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+tags: ["authentication"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

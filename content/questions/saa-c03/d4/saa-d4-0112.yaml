@@ -1,0 +1,31 @@
+id: saa-d4-0112
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k2"
+services: ["AWS Budgets"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A startup's monthly AWS bill sometimes jumps because developers leave test resources running. The founders want an email when the month's spending is forecast to exceed $2,000, and another email if actual spending passes that amount, so they can act before the bill arrives. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a cost budget in AWS Budgets with forecasted and actual alert thresholds." }
+  - { id: b, text: "Open Cost Explorer every Friday and review the forecast for the current month." }
+  - { id: c, text: "Create CloudWatch alarms on the CPU use of each EC2 instance to find idle ones." }
+  - { id: d, text: "Turn on the Cost and Usage Report and query it with Amazon Athena each month." }
+correct: [a]
+explanation: "AWS Budgets tracks cost against an amount you set and sends alerts by email or Amazon SNS when actual or forecasted spend crosses a threshold. One $2,000 cost budget with a forecasted alert and an actual alert gives the founders an early warning and a second notice if spending passes the limit."
+whyWrong:
+  b: "Cost Explorer shows forecasts, but someone must remember to check it, and it does not send an alert when the forecast passes $2,000."
+  c: "CPU alarms watch single instances, not total spending, and they miss costs from other services and from busy test resources."
+  d: "The Cost and Usage Report gives detailed billing data for analysis, but monthly queries are manual and do not alert on forecasted spend."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+tags: ["cost"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

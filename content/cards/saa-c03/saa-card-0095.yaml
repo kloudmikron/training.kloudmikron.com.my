@@ -1,0 +1,14 @@
+id: saa-card-0095
+deck: "SAA-C03/d3/AWS Storage Gateway"
+bullet: "3.1.k1"
+type: basic
+front: "Where can you deploy an Amazon S3 File Gateway?"
+back: "As a VM on VMware ESXi, Microsoft Hyper-V, Linux KVM, or Nutanix AHV, as a hardware appliance, or on Amazon EC2."
+hint: null
+services: ["AWS Storage Gateway"]
+sources: ["https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

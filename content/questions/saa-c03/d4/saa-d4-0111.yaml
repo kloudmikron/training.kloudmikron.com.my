@@ -1,0 +1,30 @@
+id: saa-d4-0111
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.s5"
+services: ["Amazon EC2"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs an in-memory analytics engine that loads a 400 GiB dataset into RAM and runs queries against it. On general purpose instances the engine pages to disk and queries are slow, while CPU use stays moderate. Which EC2 instance family should a solutions architect choose to improve performance cost-effectively?"
+options:
+  - { id: a, text: "Memory optimized instances, such as the R family" }
+  - { id: b, text: "Compute optimized instances, such as the C family" }
+  - { id: c, text: "Storage optimized instances, such as the I family" }
+  - { id: d, text: "Accelerated computing instances, such as the P family" }
+correct: [a]
+explanation: "Memory optimized instances are designed to deliver fast performance for workloads that process large data sets in memory. They provide more memory for each vCPU than general purpose instances, so the dataset fits in RAM without paying for extra CPU that the engine does not need."
+whyWrong:
+  b: "Compute optimized instances favor CPU over memory. The engine is limited by RAM, not CPU, so they would not hold the dataset cost-effectively."
+  c: "Storage optimized instances are built for high disk I/O. Faster disks make paging less painful but do not keep the dataset in memory."
+  d: "Accelerated computing instances add GPUs or other accelerators. The engine does not use them, so they add cost without solving the memory limit."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+tags: ["rightsizing"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

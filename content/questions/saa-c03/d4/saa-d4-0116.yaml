@@ -1,0 +1,33 @@
+id: saa-d4-0116
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.k6"
+services: ["Amazon VPC", "AWS Transit Gateway"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company has two VPCs in the same Region that exchange about 50 TB of data each month between application tiers. No other networks need to connect to them, and none are planned. A solutions architect must connect the two VPCs at the LOWEST cost. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Create a VPC peering connection and add routes to both VPCs' route tables." }
+  - { id: b, text: "Attach both VPCs to a transit gateway and route the traffic through it." }
+  - { id: c, text: "Create Site-to-Site VPN connections and send the traffic over the tunnels." }
+  - { id: d, text: "Send the traffic through NAT gateways to public endpoints in each VPC." }
+correct: [a]
+explanation: "VPC peering connects two VPCs privately, and there is no charge to create a peering connection. Data that stays within an Availability Zone over a peering connection is free, and cross-AZ traffic uses standard data transfer rates. A transit gateway charges per attachment hour and per GB processed, which pays off only when many networks must connect."
+whyWrong:
+  b: "A transit gateway simplifies connecting many networks, but with only two VPCs its hourly attachment and per-GB processing charges add cost without a benefit."
+  c: "Each standard VPN tunnel is limited to 1.25 Gbps, and VPN connections add their own charges and setup for traffic that peering carries directly."
+  d: "NAT gateways charge for each GB processed, and sending internal traffic to public endpoints adds cost and exposes the tiers unnecessarily."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+tags: ["cost", "networking", "volatile"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

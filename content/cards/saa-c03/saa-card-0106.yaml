@@ -1,0 +1,14 @@
+id: saa-card-0106
+deck: "SAA-C03/d3/AWS Glue"
+bullet: "3.5.s5"
+type: basic
+front: "What kind of engine runs AWS Glue ETL jobs?"
+back: "A serverless Apache Spark-based engine. AWS Glue Studio lets you build those jobs visually."
+hint: null
+services: ["AWS Glue"]
+sources: ["https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

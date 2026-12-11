@@ -1,0 +1,30 @@
+id: saa-d2-0116
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s3"
+services: ["Amazon SNS", "Amazon SQS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's order service publishes each new order once. Three independent systems for billing, shipping, and analytics must each process every order at their own pace. An outage in one system must not cause that system or the others to lose orders. Which design meets these requirements?"
+options:
+  - { id: a, text: "Publish orders to an Amazon SNS topic that has a separate Amazon SQS queue subscribed for each system." }
+  - { id: b, text: "Publish orders to one Amazon SQS queue and have all three systems poll and delete from that queue." }
+  - { id: c, text: "Publish orders to an Amazon SNS topic and subscribe each system's HTTPS endpoint directly to it." }
+  - { id: d, text: "Write orders to one Amazon SQS FIFO queue and use message group IDs to route orders to each system." }
+correct: [a]
+explanation: "In the fanout pattern, Amazon SNS sends a copy of each message to every subscribed SQS queue. Each system reads from its own queue, so it receives every order and processes it at its own pace. If one system is down, its messages wait in its queue until it recovers, and the other systems are not affected."
+whyWrong:
+  b: "Consumers of one queue compete for messages. When one system deletes a message, the others never see it, so each order reaches only one of the three systems."
+  c: "Direct HTTPS delivery has no queue of its own for each system. An SQS queue keeps messages so that a system can process them later, which is what the requirement needs."
+  d: "Message group IDs keep ordering within a group, but each message is still consumed once. The three systems would not each receive a copy of every order."
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+tags: ["decoupling", "fanout"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

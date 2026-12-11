@@ -1,0 +1,14 @@
+id: saa-card-0098
+deck: "SAA-C03/d3/Amazon CloudWatch"
+bullet: "3.2.s2"
+type: cloze
+front: "EC2 basic monitoring sends instance metrics in {{c1::5-minute}} periods; detailed monitoring uses {{c2::1-minute}} periods."
+back: "Detailed monitoring is turned on per instance."
+hint: null
+services: ["Amazon CloudWatch", "Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

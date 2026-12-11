@@ -1,0 +1,14 @@
+id: saa-card-0105
+deck: "SAA-C03/d3/Amazon Quick"
+bullet: "3.5.s4"
+type: basic
+front: "How does Amazon QuickSight relate to Amazon Quick?"
+back: "Amazon Quick (called AWS Quick in the user guide) evolved from QuickSight, which continues as its Quick Sight feature; existing QuickSight APIs keep working."
+hint: null
+services: ["Amazon Quick"]
+sources: ["https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

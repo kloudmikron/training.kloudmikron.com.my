@@ -1,0 +1,31 @@
+id: saa-d3-0116
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.s4"
+services: ["Elastic Load Balancing (ELB)"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company is moving a multiplayer game server to AWS. Clients connect over UDP, and partners must add the service's IP addresses to their firewall allow lists, so the addresses must not change. The service must handle millions of requests per second. Which load balancer configuration should a solutions architect use?"
+options:
+  - { id: a, text: "Network Load Balancer with an Elastic IP address assigned for each enabled subnet" }
+  - { id: b, text: "Network Load Balancer with a TCP listener and client IP preservation turned on" }
+  - { id: c, text: "Application Load Balancer with a UDP listener and target group stickiness turned on" }
+  - { id: d, text: "Application Load Balancer with listeners that accept HTTP/2 and gRPC requests" }
+correct: [a]
+explanation: "A Network Load Balancer operates at Layer 4, supports UDP as well as TCP, and can handle millions of requests per second. It provides one static IP address per enabled subnet, and an Elastic IP address can be assigned to each subnet, so partners can allow-list addresses that do not change."
+whyWrong:
+  b: "Clients connect over UDP, so a TCP listener would not accept their traffic. Client IP preservation does not change the protocol that the listener accepts."
+  c: "An Application Load Balancer works at the application layer for HTTP and HTTPS traffic. It does not support UDP listeners for game traffic."
+  d: "HTTP/2 and gRPC are application-layer protocols that run over TCP. An Application Load Balancer cannot accept the game's UDP traffic."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+tags: ["load-balancing"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

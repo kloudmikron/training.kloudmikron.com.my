@@ -1,0 +1,14 @@
+id: saa-card-0119
+deck: "SAA-C03/d4/AWS Transit Gateway"
+bullet: "4.4.k6"
+type: scenario
+front: "A networking account owns a transit gateway that other accounts in the organization must attach their VPCs to. How is it shared?"
+back: "Through AWS Resource Access Manager (AWS RAM)."
+hint: null
+services: ["AWS Transit Gateway"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

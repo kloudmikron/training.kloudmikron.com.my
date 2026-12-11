@@ -1,0 +1,31 @@
+id: saa-d4-0104
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k4"
+services: ["Amazon FSx (for all types)"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company is moving Windows-based applications to Amazon EC2. The applications use shared folders over the SMB protocol and rely on Microsoft Active Directory for file permissions. The company wants shared file storage that is fully managed by AWS. Which storage service should a solutions architect recommend?"
+options:
+  - { id: a, text: "Amazon FSx for Windows File Server joined to the Active Directory domain" }
+  - { id: b, text: "Amazon EFS with mount targets in each Availability Zone the instances use" }
+  - { id: c, text: "Amazon S3 with a bucket policy that grants access to Active Directory groups" }
+  - { id: d, text: "Amazon EBS volumes attached to a self-managed Windows file server instance" }
+correct: [a]
+explanation: "FSx for Windows File Server provides fully managed shared file storage built on Windows Server and accessed over the SMB protocol. It integrates with Microsoft Active Directory, so the applications keep their existing folder permissions while AWS manages the file servers and storage."
+whyWrong:
+  b: "Amazon EFS uses the NFS protocol and is not supported on Windows instances, so it cannot serve SMB shares to these applications."
+  c: "S3 is object storage accessed through APIs, not SMB file shares, and bucket policies use IAM principals rather than Active Directory groups."
+  d: "A self-managed Windows file server on EBS can serve SMB, but it is not fully managed. The company would have to patch, scale, and protect the server itself."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+tags: ["file-storage"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

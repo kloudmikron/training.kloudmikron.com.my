@@ -1,0 +1,14 @@
+id: saa-card-0090
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
+bullet: "2.1.s2"
+type: basic
+front: "With a target tracking scaling policy, who creates the CloudWatch alarms that trigger scaling?"
+back: "Amazon EC2 Auto Scaling creates and manages them for you."
+hint: null
+services: ["Amazon EC2 Auto Scaling"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

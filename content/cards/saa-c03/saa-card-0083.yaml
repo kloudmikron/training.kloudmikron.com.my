@@ -1,0 +1,14 @@
+id: saa-card-0083
+deck: "SAA-C03/d1/AWS IAM Identity Center"
+bullet: "1.1.s6"
+type: basic
+front: "How many identity sources can an organization's IAM Identity Center use at one time?"
+back: "One: the Identity Center directory, Active Directory, or an external identity provider."
+hint: null
+services: ["AWS IAM Identity Center"]
+sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

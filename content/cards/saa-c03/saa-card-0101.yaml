@@ -1,0 +1,14 @@
+id: saa-card-0101
+deck: "SAA-C03/d3/Amazon ElastiCache"
+bullet: "3.3.s5"
+type: basic
+front: "When is Memcached a good ElastiCache engine choice?"
+back: "When you need the simplest model, large nodes with multiple cores or threads, and the ability to scale out and in."
+hint: null
+services: ["Amazon ElastiCache"]
+sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

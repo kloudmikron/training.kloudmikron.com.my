@@ -1,0 +1,32 @@
+id: saa-d4-0107
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s1"
+services: ["Amazon S3"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company stores 2 billion log objects in S3 Standard, and most are about 20 KB. It plans an S3 Lifecycle rule, with an object size filter that includes the small objects, that moves objects older than 30 days to S3 Glacier Deep Archive to reduce costs. A solutions architect must avoid charges that would outweigh the savings. Which combination of actions should the solutions architect recommend? (Select TWO.)"
+options:
+  - { id: a, text: "Combine the small log files into larger archive objects before they are transitioned." }
+  - { id: b, text: "Include per-request transition charges and per-object archive overhead in the estimate." }
+  - { id: c, text: "Add an object size filter so that only objects smaller than 128 KB are transitioned." }
+  - { id: d, text: "Transition the objects to S3 Glacier Deep Archive one day after they are created." }
+  - { id: e, text: "Turn on S3 Versioning so that each transitioned object keeps a copy in S3 Standard." }
+correct: [a, b]
+explanation: "Lifecycle transitions are charged per request, so moving billions of small objects adds large request costs. Each object in an archive class also carries 40 KB of overhead: 8 KB billed at S3 Standard rates and 32 KB at the archive rate, which is more than a 20 KB log. Aggregating logs into larger objects reduces both charges, and estimating them first shows whether the rule saves money."
+whyWrong:
+  c: "Transitioning only small objects targets exactly the objects whose overhead and request charges are highest relative to their size, which works against the goal."
+  d: "Transitioning sooner does not reduce per-object overhead or request charges, and archive classes have minimum storage duration charges if objects are deleted early."
+  e: "Versioning keeps extra object versions and adds storage cost. It does nothing to reduce transition charges or archive overhead."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+tags: ["cost", "lifecycle", "volatile"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

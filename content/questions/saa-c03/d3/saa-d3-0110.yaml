@@ -1,0 +1,32 @@
+id: saa-d3-0110
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.k1"
+services: ["AWS Batch"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs thousands of independent video-rendering jobs each night. Each job runs in a container for 2 to 4 hours. The company wants jobs to wait in a queue and wants compute capacity to be provisioned and removed automatically based on the queued work, without running its own scheduler. Which AWS service should a solutions architect use?"
+options:
+  - { id: a, text: "AWS Batch with a compute environment that uses EC2 Spot or On-Demand capacity" }
+  - { id: b, text: "Amazon EMR with a cluster that runs the rendering jobs as Spark applications" }
+  - { id: c, text: "AWS Lambda with each rendering job packaged as a container image function" }
+  - { id: d, text: "Amazon ECS with a service that keeps a fixed number of rendering tasks running" }
+correct: [a]
+explanation: "AWS Batch is a fully managed batch computing service. Jobs are submitted to job queues, and Batch provisions compute resources in its compute environments based on the volume and resource needs of the queued jobs, then scales them down when the work is done. Compute environments can use EC2 On-Demand or Spot capacity, or Fargate."
+whyWrong:
+  b: "EMR is built for big data frameworks such as Apache Spark and Hadoop. Rewriting rendering containers as Spark applications adds work and does not fit independent jobs."
+  c: "A Lambda invocation can run for at most 30 minutes, or 90 minutes for some invocation types on Lambda Managed Instances, so jobs of 2 to 4 hours cannot finish."
+  d: "An ECS service keeps a desired number of long-running tasks. It does not queue jobs or size compute to a job backlog by itself."
+sources:
+  - "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+  - "https://docs.aws.amazon.com/batch/latest/userguide/job_queues.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+tags: ["batch", "volatile"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

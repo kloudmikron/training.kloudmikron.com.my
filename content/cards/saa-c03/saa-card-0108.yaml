@@ -1,0 +1,14 @@
+id: saa-card-0108
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.k7"
+type: basic
+front: "Are EBS snapshots full copies or incremental?"
+back: "Incremental: after the first snapshot, only blocks that changed since the last snapshot are saved."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
