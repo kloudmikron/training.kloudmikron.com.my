@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-11 · Confusable service groups (decision 0013)
+- New `content/coverage/saa-c03-confusables.csv`: 32 groups of services or features that learners mix up, each with the distinction and an AWS source (#20).
+- Questions and cards take an optional `compares` list of group ids. content:check rejects unknown ids, warns when a comparison names too few of the group's services, and link-checks group sources.
+- content:check prints how many groups have a published comparison card and question, and lists the gaps (errors under `--launch`).
+
 ### 2026-12-11 · Flash cards (decision 0012)
 - Signed-in home is now **Flash cards**: today's due and new counts, streak and recall, and decks for all SAA-C03 cards, each domain and each service (#16).
 - Study screen: show the answer, rate Again / Hard / Good / Easy with the next interval on each button, or "I know this" to skip. Space and 1–4 on the keyboard; tap and swipe on touch.

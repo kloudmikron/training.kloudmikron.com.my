@@ -147,6 +147,16 @@ Cards hold facts and limits; questions hold scenarios. Each card covers one fact
 - `back` is under 40 words. `hint` is optional and doesn't give the answer away.
 - `deck` is `SAA-C03/<domain>/<Service short name>`, for example `SAA-C03/d1/AWS KMS`.
 
+### 7.1 Comparison items (confusable groups, decision 0013)
+
+`content/coverage/saa-c03-confusables.csv` lists sets of services or features learners mix up (RDS vs Aurora vs Aurora Serverless, SQS vs SNS vs EventBridge, ALB vs NLB vs GWLB, …). Each group has an id, the things compared, the coverage service names, the distinction in one line and the AWS page that explains it.
+
+- A comparison card or question names the group in `compares: [<group_id>]` and lists at least two of the group's services in `services` (one is enough when the group is features of one service, such as load balancer types).
+- A comparison card says what decides between them, for example "Spiky or unknown load and you want capacity to follow it → Aurora Serverless v2; steady load on a fixed instance class → provisioned Aurora."
+- A comparison question puts the group's members in the options and makes the scenario's deciding detail the reason one wins. `whyWrong` says which detail rules out each other member.
+- Comparison items still belong to one coverage bullet and count toward its targets and the cap of 3.
+- content:check reports each group with no published comparison card or question; under `--launch` that is an error.
+
 ---
 
 ## 8. Schemas and file layout
@@ -157,6 +167,7 @@ content/
   questions/saa-c03/<domain>/<id>.yaml   # e.g. content/questions/saa-c03/d1/saa-d1-0001.yaml
   cards/saa-c03/<id>.yaml                # e.g. content/cards/saa-c03/saa-card-0001.yaml
   coverage/saa-c03-coverage.csv
+  coverage/saa-c03-confusables.csv     # confusable groups (section 7.1)
   CONTENT_LOG.md
 ```
 - Question IDs are `saa-<domain>-<4 digits>` (`saa-d3-0042`). Card IDs are `saa-card-<4 digits>`. IDs are never reused, even after an item is retired.
@@ -184,6 +195,7 @@ explanation: "Why the correct answer is best."
 whyWrong: { a: "...", c: "...", d: "..." }
 sources: ["https://docs.aws.amazon.com/..."]
 tags: [secrets, rotation]
+compares: []             # confusable group ids (section 7.1), optional
 status: draft            # draft | reviewed | published | retired
 author: agent
 reviewer: null
@@ -211,6 +223,7 @@ back: "..."
 hint: null
 services: [AWS KMS]
 sources: ["https://docs.aws.amazon.com/..."]
+compares: []             # confusable group ids (section 7.1), optional
 status: draft
 ```
 
