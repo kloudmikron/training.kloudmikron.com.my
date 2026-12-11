@@ -1,0 +1,32 @@
+id: saa-d1-0121
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.k1"
+services: ["AWS Config", "AWS CloudTrail", "Amazon CloudWatch"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "An auditor asks a company to show how the rules of each security group have changed over the past six months. The auditor also wants every security group that allows SSH from 0.0.0.0/0 flagged as noncompliant, now and whenever a group changes later. Which service should a solutions architect use?"
+options:
+  - { id: a, text: "Amazon CloudWatch with an alarm on network traffic metrics for inbound SSH connections" }
+  - { id: b, text: "Amazon CloudWatch Logs Insights queries that search VPC Flow Logs for SSH connections" }
+  - { id: c, text: "AWS Config with resource recording and a managed rule that checks for open SSH access" }
+  - { id: d, text: "AWS CloudTrail with a trail that logs the management events for security group API calls" }
+correct: [c]
+explanation: "AWS Config records the configuration of each resource over time, so it shows how every security group's rules looked and changed. AWS Config rules evaluate resources against a desired setting, and a managed rule can flag security groups that allow unrestricted SSH, re-evaluating whenever a group changes."
+whyWrong:
+  a: "CloudWatch alarms watch metrics such as traffic volume. They do not show configuration history or check rule settings for compliance."
+  b: "Flow log queries show connections that happened. They do not show how rules changed or flag a group whose rules allow SSH even when no one connects."
+  d: "CloudTrail records who made which API call and when. It does not keep a timeline of each group's resulting rules or evaluate them against a compliance rule."
+sources:
+  - "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+tags: ["governance", "compliance"]
+compares: [audit-monitoring]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-11 · Content batch D: comparison items
+- 32 questions and 32 flash cards that compare commonly confused services, one of each for every confusable group (#22). All 32 groups now have a published comparison card and question.
+- Bank: 153 published questions and 153 published cards.
+
 ### 2026-12-11 · Confusable service groups (decision 0013)
 - New `content/coverage/saa-c03-confusables.csv`: 32 groups of services or features that learners mix up, each with the distinction and an AWS source (#20).
 - Questions and cards take an optional `compares` list of group ids. content:check rejects unknown ids, warns when a comparison names too few of the group's services, and link-checks group sources.

@@ -1,0 +1,32 @@
+id: saa-d3-0132
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k1"
+services: ["Amazon Redshift", "Amazon Athena", "Amazon EMR"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company loads sales data once each night. During the day, 300 analysts use dashboards that run the same complex SQL reports, with many joins across large fact and dimension tables, hundreds of times. Reports must return in seconds with consistent performance as more analysts are added. Which solution will be the MOST performant for these dashboards?"
+options:
+  - { id: a, text: "Load the nightly data into Amazon RDS for PostgreSQL and add read replicas." }
+  - { id: b, text: "Query the nightly files in Amazon S3 directly with Amazon Athena from each dashboard." }
+  - { id: c, text: "Load the nightly data into an Amazon Redshift data warehouse that the dashboards query." }
+  - { id: d, text: "Run Spark SQL on an Amazon EMR cluster each time a dashboard asks for a report." }
+correct: [c]
+explanation: "Amazon Redshift is a data warehouse built for repeated, complex analytic SQL on loaded data. Columnar storage, massively parallel processing and result caching keep join-heavy reports fast, and concurrency scaling adds capacity for many dashboard users. That gives consistent, seconds-level performance as analyst numbers grow."
+whyWrong:
+  a: "RDS for PostgreSQL is a row-based transactional database. Large analytic joins over big fact tables run far slower than on a columnar warehouse."
+  b: "Athena suits ad hoc SQL on S3 and charges per data scanned. Running the same heavy joins hundreds of times a day rescans the files and gives less consistent dashboard performance."
+  d: "EMR runs Spark and Hadoop clusters that the team tunes. Starting Spark jobs for each dashboard request adds latency and is not built for high-concurrency reporting."
+sources:
+  - "https://docs.aws.amazon.com/decision-guides/latest/analytics-on-aws-how-to-choose/analytics-on-aws-how-to-choose.html"
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+tags: ["analytics"]
+compares: [analytics-query]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

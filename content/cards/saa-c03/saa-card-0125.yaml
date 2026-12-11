@@ -1,0 +1,15 @@
+id: saa-card-0125
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k2"
+type: basic
+front: "What decides between DynamoDB Accelerator (DAX) and Amazon ElastiCache for caching?"
+back: "DAX: a write-through, API-compatible cache for DynamoDB only, with microsecond reads and no cache logic in the app. ElastiCache: a general cache the app manages itself, for any data source."
+hint: null
+services: ["Amazon DynamoDB", "Amazon ElastiCache"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"]
+compares: [caching]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

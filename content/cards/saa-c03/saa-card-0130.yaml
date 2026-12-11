@@ -1,0 +1,15 @@
+id: saa-card-0130
+deck: "SAA-C03/d2/Amazon Route 53"
+bullet: "2.2.k1"
+type: basic
+front: "Which Route 53 routing policy answers by weight, by lowest latency, by health of a primary, by user location, or with several healthy records?"
+back: "Weight: weighted. Lowest latency: latency. Primary and secondary by health: failover. User location: geolocation, or geoproximity with a bias. Several healthy answers: multivalue answer."
+hint: null
+services: ["Amazon Route 53"]
+sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"]
+compares: [route53-routing]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

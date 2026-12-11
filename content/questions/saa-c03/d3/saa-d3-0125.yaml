@@ -1,0 +1,32 @@
+id: saa-d3-0125
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.k3"
+services: ["Elastic Load Balancing (ELB)", "AWS Network Firewall"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company must send all traffic entering its VPC through a fleet of third-party firewall appliances that run on Amazon EC2, by using licenses it already owns. The appliances must scale out with traffic, and traffic must keep flowing if one appliance fails. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Place the appliances behind a Network Load Balancer that gives each Availability Zone a static IP address." }
+  - { id: b, text: "Place the appliances behind a Gateway Load Balancer and route VPC traffic through its endpoints." }
+  - { id: c, text: "Replace the appliances with AWS Network Firewall endpoints in each Availability Zone of the VPC." }
+  - { id: d, text: "Place the appliances behind an Application Load Balancer and route requests to them by host and path rules." }
+correct: [b]
+explanation: "A Gateway Load Balancer is built to deploy, scale and manage third-party virtual appliances such as firewalls. Route tables send traffic to Gateway Load Balancer endpoints, the load balancer spreads flows across healthy appliances, and it stops sending traffic to an appliance that fails health checks. The company keeps its own appliance licenses."
+whyWrong:
+  a: "A Network Load Balancer balances layer 4 connections to targets behind static IPs. It is a destination that clients connect to, not a transparent inline hop for traffic entering the VPC."
+  c: "Network Firewall is a managed firewall, so it would replace the third-party appliances and the licenses the company wants to use."
+  d: "An Application Load Balancer is a layer 7 proxy that routes HTTP and HTTPS requests by host and path. It cannot sit inline as a transparent hop for all traffic entering the VPC."
+sources:
+  - "https://aws.amazon.com/elasticloadbalancing/features/"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+tags: ["load-balancing", "networking"]
+compares: [load-balancers]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

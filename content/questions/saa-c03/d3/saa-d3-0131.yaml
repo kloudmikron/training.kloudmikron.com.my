@@ -1,0 +1,32 @@
+id: saa-d3-0131
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.k4"
+services: ["AWS Auto Scaling", "Amazon EC2 Auto Scaling", "Amazon DynamoDB", "Amazon Aurora"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "An application deployed from one AWS CloudFormation stack uses an EC2 Auto Scaling group, Amazon DynamoDB tables in provisioned capacity mode and Aurora Replicas. Different teams set each resource's scaling separately, and the settings often conflict. The company wants to find these scalable resources from the stack and scale all of them with one strategy that balances availability and cost. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Add scheduled actions to the EC2 Auto Scaling group that raise capacity at the busiest hours each day." }
+  - { id: b, text: "Create an AWS Auto Scaling scaling plan for the stack's resources with a balanced scaling strategy." }
+  - { id: c, text: "Add a target tracking policy to the EC2 Auto Scaling group and leave the other resources as they are." }
+  - { id: d, text: "Write a Lambda function that reads CloudWatch metrics and sets each resource's capacity every minute." }
+correct: [b]
+explanation: "AWS Auto Scaling discovers the scalable resources in a CloudFormation stack and builds one scaling plan for them, including Auto Scaling groups, DynamoDB tables and indexes, and Aurora Replicas. A built-in strategy that balances availability and cost sets the target tracking for every resource, so one plan replaces the conflicting settings without custom code."
+whyWrong:
+  a: "Scheduled actions change only the EC2 group at fixed times. They do not follow real load or cover the tables and replicas."
+  c: "Amazon EC2 Auto Scaling policies scale only the group of instances. The DynamoDB tables and Aurora Replicas would keep their separate, conflicting settings."
+  d: "A custom Lambda function could adjust capacity, but the company would have to write, test and maintain the scaling logic itself, which adds overhead."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html"
+tags: ["scaling"]
+compares: [scaling]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,32 @@
+id: saa-d1-0117
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k1"
+services: ["AWS Systems Manager", "AWS Secrets Manager"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company's applications read about 300 configuration values, such as feature flags, endpoint URLs and a few API keys that do not rotate. Values are organized by paths such as /prod/orders/. Each team must be able to read only its own path, and the API keys must be stored encrypted. No value needs automatic rotation. Which solution is the MOST cost-effective?"
+options:
+  - { id: a, text: "Store the values as Systems Manager Parameter Store standard parameters and use SecureString for the API keys." }
+  - { id: b, text: "Store every value as a secret in AWS Secrets Manager with rotation turned off and resource policies for each team." }
+  - { id: c, text: "Store the values in one encrypted JSON object in Amazon S3 that each application downloads at startup." }
+  - { id: d, text: "Store every value as an advanced parameter in Parameter Store so each one can have its own policies." }
+correct: [a]
+explanation: "Parameter Store keeps configuration values in a hierarchy, and IAM policies can limit each team to its own path. SecureString parameters encrypt the API keys with AWS KMS. Standard parameters have no additional charge, and nothing here needs rotation, so this meets every requirement at the lowest cost."
+whyWrong:
+  b: "Secrets Manager charges for each secret every month. Its main advantages, built-in rotation and cross-account sharing, are not needed for these values."
+  c: "One shared object cannot limit each team to its own values with path-based permissions, so teams could read each other's configuration."
+  d: "Advanced parameters are charged per parameter each month. Standard parameters already support paths, IAM access and SecureString, so the extra cost buys nothing here."
+sources:
+  - "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+tags: ["secrets", "cost", "volatile"]
+compares: [secrets-config]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

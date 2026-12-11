@@ -1,0 +1,32 @@
+id: saa-d3-0129
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k6"
+services: ["AWS DMS", "AWS Application Migration Service", "AWS DataSync"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company wants to move an on-premises Oracle database to Amazon Aurora PostgreSQL. The source database must stay online during the move, and changes made on it must keep flowing to Aurora until a short cutover window. Which service should a solutions architect use to move the data?"
+options:
+  - { id: a, text: "AWS Application Migration Service replicating the database server's disks to Amazon EC2" }
+  - { id: b, text: "AWS DataSync copying the Oracle data files into storage that Aurora PostgreSQL reads" }
+  - { id: c, text: "AWS Application Migration Service with a test launch of the database server in Aurora" }
+  - { id: d, text: "AWS DMS with a full load followed by ongoing change data capture into Aurora PostgreSQL" }
+correct: [d]
+explanation: "AWS DMS migrates data between different database engines, such as Oracle to PostgreSQL. A full load followed by change data capture keeps the source online and replicates ongoing changes until cutover. The schema is converted separately, for example with DMS Schema Conversion."
+whyWrong:
+  a: "Application Migration Service lifts whole servers by block-level replication. The result would still be Oracle on an EC2 instance, not data in Aurora PostgreSQL."
+  b: "DataSync copies files between storage systems. Aurora cannot read Oracle data files, so copying them does not move the data into PostgreSQL tables."
+  c: "Application Migration Service launches replicated servers as EC2 instances. It cannot launch a server into Aurora or change the database engine."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+  - "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+tags: ["migration", "database"]
+compares: [migration-services]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

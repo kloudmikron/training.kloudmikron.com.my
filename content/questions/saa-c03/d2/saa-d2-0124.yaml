@@ -1,0 +1,31 @@
+id: saa-d2-0124
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s6"
+services: ["AWS Backup", "Amazon Route 53", "Amazon Aurora"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs an order system on Amazon EC2 and Amazon Aurora MySQL in one AWS Region. During a Regional outage the business accepts up to 1 hour of downtime but no more than a few minutes of lost data. To keep costs low, no application servers should run in the recovery Region until a disaster is declared. Which disaster recovery strategy is the MOST cost-effective?"
+options:
+  - { id: a, text: "Backup and restore: copy AWS Backup snapshots to the recovery Region every 12 hours." }
+  - { id: b, text: "Pilot light: keep a live database replica in the recovery Region and start servers on failover." }
+  - { id: c, text: "Warm standby: run a scaled-down copy of the whole application in the recovery Region." }
+  - { id: d, text: "Multi-site active/active: serve users from both Regions at all times with Route 53." }
+correct: [b]
+explanation: "A pilot light keeps the core data live in the recovery Region, for example with an Aurora global database, so data loss is small. Application servers stay off and are launched from AMIs or templates when a disaster is declared, which fits a recovery time in tens of minutes. It is the cheapest strategy that meets both objectives."
+whyWrong:
+  a: "Snapshots every 12 hours could lose up to 12 hours of data, and restoring everything takes hours, so both the data loss and downtime limits are broken."
+  c: "Warm standby meets the objectives but keeps application servers running in the recovery Region, which breaks the requirement and costs more than a pilot light."
+  d: "Active/active keeps a full production stack running in both Regions, which breaks the requirement and is the most expensive strategy."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+tags: ["disaster-recovery"]
+compares: [dr-strategies]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

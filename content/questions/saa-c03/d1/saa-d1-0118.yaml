@@ -1,0 +1,33 @@
+id: saa-d1-0118
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.k4"
+services: ["AWS KMS", "AWS CloudHSM"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company must encrypt Amazon EBS volumes, Amazon S3 buckets and Amazon RDS databases with keys that it creates and controls through key policies. Every use of a key must be logged, and the keys must rotate automatically each year. The company does not want to operate or scale any HSM clusters. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create AWS KMS keys in a custom key store that is backed by an AWS CloudHSM cluster." }
+  - { id: b, text: "Create AWS KMS customer managed keys with automatic rotation and use them with each service." }
+  - { id: c, text: "Use the AWS managed keys that each service creates in AWS KMS for its own encryption." }
+  - { id: d, text: "Create an AWS CloudHSM cluster and encrypt the data in the applications with its keys." }
+correct: [b]
+explanation: "AWS KMS customer managed keys integrate with EBS, S3 and RDS, are controlled through key policies that the company writes, and log every use in AWS CloudTrail. Automatic rotation can be turned on for them, with a yearly default period. KMS runs and scales the HSMs, so there is no cluster to operate."
+whyWrong:
+  a: "A CloudHSM key store means running the CloudHSM cluster, and KMS keys in a custom key store do not support automatic rotation."
+  c: "AWS managed keys are created and controlled by AWS services. The company cannot edit their key policies, so it does not control the keys."
+  d: "CloudHSM gives single-tenant HSMs that the company manages and scales itself, and application-level encryption adds work that native service integration avoids."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+  - "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+tags: ["encryption", "kms"]
+compares: [key-management]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

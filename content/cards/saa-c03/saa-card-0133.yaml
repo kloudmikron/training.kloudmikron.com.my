@@ -1,0 +1,15 @@
+id: saa-card-0133
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.k4"
+type: basic
+front: "What decides between a gateway VPC endpoint, an interface VPC endpoint and a NAT gateway?"
+back: "Gateway endpoint: free route-table target for S3 and DynamoDB only. Interface endpoint: billed ENIs with private IPs for many services. NAT gateway: outbound internet access for private subnets."
+hint: null
+services: ["Amazon VPC", "AWS PrivateLink", "Amazon S3", "Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"]
+compares: [vpc-endpoints]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

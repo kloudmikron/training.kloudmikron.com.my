@@ -1,0 +1,32 @@
+id: saa-d1-0116
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.s1"
+services: ["Amazon VPC"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company's web servers run in a public subnet. The security team finds that one external IP address range is sending malicious requests, and it must block that range for every instance in the subnet while all other internet users keep access. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Add a route for the IP address range to the subnet's route table that points to no target." }
+  - { id: b, text: "Add a deny rule for the IP address range to the security group used by the web servers." }
+  - { id: c, text: "Add a deny rule for the IP address range to the network ACL associated with the subnet." }
+  - { id: d, text: "Remove the security group inbound rule that allows HTTPS from all addresses on the internet." }
+correct: [c]
+explanation: "Network ACLs work at the subnet level and support both allow and deny rules, evaluated in number order. A deny rule for the range, numbered before the rule that allows HTTPS, blocks that range for every instance in the subnet while other users are still allowed."
+whyWrong:
+  a: "Route tables decide where traffic leaving the subnet goes. They do not filter inbound requests by source address, so the range could still reach the servers."
+  b: "Security groups support allow rules only. There is no way to add a deny rule for a specific range to a security group."
+  d: "Removing the allow rule would block every internet user, not just the malicious range, so legitimate users would lose access."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+tags: ["networking", "security"]
+compares: [sg-vs-nacl]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,15 @@
+id: saa-card-0128
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.k3"
+type: basic
+front: "Which Elastic Load Balancing type fits: routing by HTTP host and path, static IPs with very low latency for TCP or UDP, or inline third-party appliances?"
+back: "Host and path routing: Application Load Balancer (layer 7). Static IPs, TCP or UDP: Network Load Balancer (layer 4). Inline appliances: Gateway Load Balancer."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://aws.amazon.com/elasticloadbalancing/features/"]
+compares: [load-balancers]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

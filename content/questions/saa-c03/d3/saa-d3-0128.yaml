@@ -1,0 +1,33 @@
+id: saa-d3-0128
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k3"
+services: ["AWS Transfer Family", "AWS DataSync", "AWS Storage Gateway", "AWS Snow Family"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A logistics company receives daily shipment files from 150 external partners. The partners' systems can send files only over SFTP, and they cannot install any software from the company. The files must land in an Amazon S3 bucket. Which service should a solutions architect use?"
+options:
+  - { id: a, text: "AWS DataSync with an agent that copies the partners' files into the S3 bucket" }
+  - { id: b, text: "AWS Storage Gateway with an S3 File Gateway that partners mount over NFS" }
+  - { id: c, text: "AWS Transfer Family with an SFTP server endpoint that stores files in S3" }
+  - { id: d, text: "AWS Snow Family devices shipped to each partner to collect files each month" }
+correct: [c]
+explanation: "AWS Transfer Family provides fully managed SFTP, FTPS, FTP and AS2 endpoints that store files directly in Amazon S3 or Amazon EFS. Partners keep using their existing SFTP clients, so they install nothing new, and every file lands in the S3 bucket."
+whyWrong:
+  a: "DataSync copies data from storage that the company can reach, by using an agent or a supported location. It does not give partners an SFTP endpoint to send files to."
+  b: "An S3 File Gateway gives on-premises applications NFS or SMB access with a local cache. Partners would have to mount it, and it does not accept SFTP uploads."
+  d: "Snow Family devices are for offline transfers when the network is too slow, and AWS no longer offers them to new customers. Daily small files suit an online endpoint."
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+  - "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/migration-services.html"
+  - "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+tags: ["data-transfer", "legacy", "volatile"]
+compares: [data-transfer]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

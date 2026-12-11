@@ -1,0 +1,32 @@
+id: saa-d3-0133
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k4"
+services: ["AWS Glue", "Amazon EMR", "AWS Lake Formation"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company receives new CSV files in an Amazon S3 bucket every day. It wants their schema discovered automatically and recorded in a central catalog, and it wants the files converted to Apache Parquet every night. The company does not want to provision or manage any clusters. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Launch an Amazon EMR cluster on EC2 each night and run a Spark job that writes Parquet." }
+  - { id: b, text: "Register the bucket with AWS Lake Formation and grant tag-based permissions to the data." }
+  - { id: c, text: "Load the files into an Amazon Redshift cluster and unload the tables to S3 as Parquet." }
+  - { id: d, text: "Run an AWS Glue crawler on the bucket and a scheduled AWS Glue ETL job that writes Parquet." }
+correct: [d]
+explanation: "AWS Glue is a serverless data integration service. A Glue crawler infers the schema of the CSV files and records tables in the AWS Glue Data Catalog, and a scheduled Glue ETL job converts the files to Parquet. No clusters are provisioned or managed."
+whyWrong:
+  a: "An EMR cluster on EC2 can run the Spark job, but the company would size, launch and manage the cluster, and EMR does not discover the schema for the catalog."
+  b: "Lake Formation manages permissions and governance for a data lake. Registering the bucket and granting access does not discover schemas or convert files."
+  c: "A Redshift cluster is infrastructure to provision, and loading data into a warehouse only to unload it is not a file conversion or cataloging service."
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+  - "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+tags: ["etl", "analytics"]
+compares: [etl]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

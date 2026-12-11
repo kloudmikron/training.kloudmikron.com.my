@@ -1,0 +1,15 @@
+id: saa-card-0142
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.k4"
+type: basic
+front: "What decides between On-Demand Instances, Savings Plans or Reserved Instances, Spot Instances and Dedicated Hosts?"
+back: "On-Demand: no commitment. Savings Plans or RIs: 1-year or 3-year commitment for steady use. Spot: spare capacity that can be interrupted. Dedicated Hosts: a physical server for per-core or per-socket licensing."
+hint: null
+services: ["Amazon EC2", "Savings Plans"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"]
+compares: [ec2-purchase-options]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,15 @@
+id: saa-card-0141
+deck: "SAA-C03/d2/Amazon EKS"
+bullet: "2.1.s4"
+type: basic
+front: "What decides between Amazon ECS, Amazon EKS, AWS Fargate and Amazon ECS Anywhere?"
+back: "ECS: AWS-native container orchestration. EKS: Kubernetes APIs and tooling. Fargate: serverless compute for ECS or EKS, no nodes to manage. ECS Anywhere: ECS tasks on your own on-premises servers."
+hint: null
+services: ["Amazon ECS", "Amazon EKS", "AWS Fargate", "Amazon ECS Anywhere"]
+sources: ["https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html"]
+compares: [containers]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

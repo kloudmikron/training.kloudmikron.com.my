@@ -1,0 +1,35 @@
+id: saa-d1-0120
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k6"
+services: ["AWS Shield", "AWS Firewall Manager", "AWS WAF", "AWS Network Firewall"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company runs public web applications on Amazon CloudFront distributions and Application Load Balancers in 40 accounts in AWS Organizations, and it adds accounts often. After a large DDoS attack, leadership wants 24/7 access to AWS DDoS response experts and protection from scaling charges caused by attacks. The company has an AWS Enterprise Support plan. Protection must apply automatically to new distributions and load balancers in every account. Which combination of actions will meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Rely on AWS Shield Standard, which already protects every account." }
+  - { id: b, text: "Subscribe the organization's accounts to AWS Shield Advanced." }
+  - { id: c, text: "Create AWS Firewall Manager Shield Advanced policies for all accounts." }
+  - { id: d, text: "Add AWS WAF rate-based rules to a web ACL on each resource by hand." }
+  - { id: e, text: "Deploy AWS Network Firewall in each VPC in front of the load balancers." }
+correct: [b, c]
+explanation: "AWS Shield Advanced adds DDoS cost protection for scaling charges and 24/7 access to the Shield Response Team (with a Business or Enterprise Support plan). AWS Firewall Manager, which works across an AWS Organizations organization, applies Shield Advanced protection policies to matching resources in every account, including new distributions, load balancers and accounts, so nothing is left unprotected by hand."
+whyWrong:
+  a: "Shield Standard defends against common network and transport layer attacks at no charge, but it has no response team access and no DDoS cost protection."
+  d: "Rate-based rules limit request floods, but AWS WAF alone gives no response team or cost protection, and adding web ACLs by hand misses new resources and accounts."
+  e: "Network Firewall inspects VPC traffic with stateful rules. It does not protect CloudFront and gives no DDoS response team or cost protection."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html"
+  - "https://aws.amazon.com/shield/features/"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+  - "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+tags: ["security", "ddos", "multi-account"]
+compares: [edge-protection]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

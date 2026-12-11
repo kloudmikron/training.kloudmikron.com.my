@@ -1,0 +1,15 @@
+id: saa-card-0132
+deck: "SAA-C03/d3/AWS Transit Gateway"
+bullet: "3.4.s2"
+type: basic
+front: "What decides between VPC peering, AWS Transit Gateway and AWS PrivateLink for connecting VPCs?"
+back: "Peering: one-to-one links, not transitive. Transit Gateway: a hub for many VPCs and on-premises networks. PrivateLink: exposes one service to other VPCs without joining the networks; overlapping CIDRs are fine."
+hint: null
+services: ["Amazon VPC", "AWS Transit Gateway", "AWS PrivateLink"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html"]
+compares: [vpc-to-vpc]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

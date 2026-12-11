@@ -1,0 +1,32 @@
+id: saa-d2-0121
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k1"
+services: ["Amazon Route 53"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company serves the same web application from three AWS Regions. Users should reach the Region that gives them the fastest response, which does not always match the country they are in. If the application in one Region becomes unhealthy, its users must go to the next best Region automatically. Which Route 53 configuration will meet these requirements?"
+options:
+  - { id: a, text: "Create failover records with one primary Region and the other two Regions as secondary." }
+  - { id: b, text: "Create geolocation records for each Region by continent and attach a health check to each record." }
+  - { id: c, text: "Create weighted records with equal weights for the three Regions and attach health checks." }
+  - { id: d, text: "Create latency records for the three Regions and associate a health check with each record." }
+correct: [d]
+explanation: "Latency-based routing answers each query with the record for the Region that gives the user the lowest network latency, based on AWS measurements rather than the user's country. With a health check on each record, Route 53 stops returning an unhealthy Region and answers with the next lowest-latency healthy Region."
+whyWrong:
+  a: "Failover routing is active-passive: all users go to the primary while it is healthy, so most would not reach their fastest Region."
+  b: "Geolocation routing picks a record by where the user is, not by measured latency, so users would not always reach the fastest Region."
+  c: "Weighted routing splits queries by the weights set, so a third of users would go to each Region whatever their latency."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+tags: ["dns", "multi-region"]
+compares: [route53-routing]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

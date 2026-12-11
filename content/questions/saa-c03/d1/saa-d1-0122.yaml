@@ -1,0 +1,32 @@
+id: saa-d1-0122
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k2"
+services: ["AWS IAM Identity Center", "IAM", "Amazon Cognito", "AWS Directory Service"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company with 30 accounts in AWS Organizations keeps its 2,000 employees in an external SAML 2.0 identity provider. Employees must sign in once with their corporate credentials and reach only the accounts and roles that match their jobs, with access managed in one place. The company must not create IAM users. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create IAM users with MFA in each account and add them to IAM groups that match job roles." }
+  - { id: b, text: "Create an Amazon Cognito user pool federated with the identity provider and an identity pool for access." }
+  - { id: c, text: "Deploy AWS Managed Microsoft AD in AWS Directory Service and copy all employees into it." }
+  - { id: d, text: "Enable IAM Identity Center, connect it to the identity provider, and assign permission sets to accounts." }
+correct: [d]
+explanation: "IAM Identity Center gives the workforce single sign-on across all accounts in an organization. It connects to an external SAML 2.0 identity provider, and permission sets assigned to users or groups per account become IAM roles automatically. Access is managed centrally, and no IAM users are created."
+whyWrong:
+  a: "IAM users break the stated rule and mean separate long-term credentials in each of 30 accounts, which is the most overhead of all the options."
+  b: "Cognito is built for sign-up and sign-in to the company's own applications by customers. It does not give employees single sign-on to AWS accounts with central role assignment."
+  c: "Running a second directory and copying employees into it adds work, and it still needs another service to grant access to the accounts."
+sources:
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+tags: ["identity", "multi-account"]
+compares: [identity]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

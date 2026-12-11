@@ -1,0 +1,32 @@
+id: saa-d3-0123
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.k3"
+services: ["Amazon MQ", "Amazon SQS", "Amazon SNS", "Amazon EventBridge"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company is moving an on-premises order system to AWS. The system's components exchange messages through an Apache ActiveMQ broker by using JMS and the OpenWire protocol. The company wants a managed service and cannot rewrite the messaging code. Which service should a solutions architect use?"
+options:
+  - { id: a, text: "Amazon SQS queues that replace each ActiveMQ queue the components use today" }
+  - { id: b, text: "Amazon SNS topics that replace each ActiveMQ topic the components use today" }
+  - { id: c, text: "Amazon EventBridge event buses with rules that route each type of order message" }
+  - { id: d, text: "Amazon MQ with an ActiveMQ broker that the components connect to as they do now" }
+correct: [d]
+explanation: "Amazon MQ is a managed message broker service for Apache ActiveMQ and RabbitMQ. It supports industry-standard APIs and protocols such as JMS and OpenWire, so existing applications can connect to it without rewriting their messaging code, while AWS manages the broker infrastructure."
+whyWrong:
+  a: "SQS is a managed queue with its own API. The components would need new code to send and receive messages, which the company cannot do."
+  b: "SNS is a push-based publish/subscribe service with its own API. It does not accept JMS or OpenWire connections, so the code would have to change."
+  c: "EventBridge is an event bus that routes events by content rules through its own API. Moving to it means rewriting how the components exchange messages."
+sources:
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+  - "https://docs.aws.amazon.com/decision-guides/latest/sns-or-sqs-or-eventbridge/sns-or-sqs-or-eventbridge.html"
+tags: ["messaging", "migration"]
+compares: [messaging]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

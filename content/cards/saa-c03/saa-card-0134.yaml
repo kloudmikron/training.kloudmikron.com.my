@@ -1,0 +1,15 @@
+id: saa-card-0134
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.s1"
+type: basic
+front: "What decides between a security group and a network ACL?"
+back: "Security group: stateful, allow rules only, applied to network interfaces. Network ACL: stateless, numbered allow and deny rules evaluated in order, applied to a subnet."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"]
+compares: [sg-vs-nacl]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

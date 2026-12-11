@@ -198,3 +198,59 @@ Quill wrote 40 questions and 40 cards (all draft, author quill), one pair per to
 - `npm run content:nearcopy` (questions): reject 0 · review 0 · ok 121.
 - Card text (front + back, cloze markers removed) via `--dir` on a temp folder of 40 cards: reject 0 · review 0 · ok 40. Highest score saa-card-0121 at 0.186. Output was ids and numbers only.
 - No git commits or pushes.
+
+## 2026-12-11 · Batch D drafts (issue #22) · Quill
+- 64 drafts (status: draft, author: quill): one comparison question and one comparison card for each of the 32 groups in content/coverage/saa-c03-confusables.csv. Each item has `compares: [<group_id>]`. Question and card of a pair share one coverage bullet.
+- Sources: the group sources in the CSV plus AWS user guides and FAQs cited in each item. Nothing from aws-cert-trainer/ or any dump was opened.
+- Difficulty: 10 easy / 16 medium / 6 hard (31/50/19%). 6 multi-answer (Select TWO), 26 single.
+
+| group | question | card | bullet |
+| --- | --- | --- | --- |
+| rds-aurora | saa-d4-0119 | saa-card-0122 | 4.3.k9 |
+| rds-multiaz-replicas | saa-d3-0120 | saa-card-0123 | 3.3.s1 |
+| nosql-databases | saa-d3-0121 | saa-card-0124 | 3.3.s2 |
+| caching | saa-d3-0122 | saa-card-0125 | 3.3.k2 |
+| messaging | saa-d3-0123 | saa-card-0126 | 3.2.k3 |
+| streaming | saa-d3-0124 | saa-card-0127 | 3.5.s6 |
+| load-balancers | saa-d3-0125 | saa-card-0128 | 3.4.k3 |
+| edge-acceleration | saa-d2-0120 | saa-card-0129 | 2.1.k7 |
+| route53-routing | saa-d2-0121 | saa-card-0130 | 2.2.k1 |
+| hybrid-connectivity | saa-d4-0120 | saa-card-0131 | 4.4.s2 |
+| vpc-to-vpc | saa-d3-0126 | saa-card-0132 | 3.4.s2 |
+| vpc-endpoints | saa-d4-0121 | saa-card-0133 | 4.4.k4 |
+| sg-vs-nacl | saa-d1-0116 | saa-card-0134 | 1.2.s1 |
+| block-file-object | saa-d2-0122 | saa-card-0135 | 2.1.k13 |
+| fsx-types | saa-d3-0127 | saa-card-0136 | 3.1.k2 |
+| s3-storage-classes | saa-d4-0122 | saa-card-0137 | 4.1.s8 |
+| data-transfer | saa-d3-0128 | saa-card-0138 | 3.5.k3 |
+| migration-services | saa-d3-0129 | saa-card-0139 | 3.3.k6 |
+| serverless-compute | saa-d3-0130 | saa-card-0140 | 3.2.k5 |
+| containers | saa-d2-0123 | saa-card-0141 | 2.1.s4 |
+| ec2-purchase-options | saa-d4-0123 | saa-card-0142 | 4.2.k4 |
+| scaling | saa-d3-0131 | saa-card-0143 | 3.2.k4 |
+| analytics-query | saa-d3-0132 | saa-card-0144 | 3.5.k1 |
+| etl | saa-d3-0133 | saa-card-0145 | 3.5.k4 |
+| secrets-config | saa-d1-0117 | saa-card-0146 | 1.2.k1 |
+| key-management | saa-d1-0118 | saa-card-0147 | 1.3.k4 |
+| threat-detection | saa-d1-0119 | saa-card-0148 | 1.2.k5 |
+| edge-protection | saa-d1-0120 | saa-card-0149 | 1.2.k6 |
+| audit-monitoring | saa-d1-0121 | saa-card-0150 | 1.3.k1 |
+| identity | saa-d1-0122 | saa-card-0151 | 1.1.k2 |
+| cost-tools | saa-d4-0124 | saa-card-0152 | 4.2.k2 |
+| dr-strategies | saa-d2-0124 | saa-card-0153 | 2.2.s6 |
+
+**Checks (2026-12-11):** `content:check -- --no-links`: 0 errors, 5 warnings (baseline: 3 coverage + 2 "no published comparison"), no compares/service-name warnings, confusable groups 0/32 (all drafts). `content:nearcopy`: 153 candidates vs 1581 dump items, reject 0 · review 0 · ok 153 (max saa-d4-0121 0.340). Card text near-copy: 32 candidates, reject 0 · review 0 · ok 32 (max saa-card-0152 0.327). 68 source URLs HTTP 200 via curl.
+
+## 2026-12-11 · Batch D reviewed (issue #22) · Verity
+- **Result:** all 64 drafts published (32 questions, 32 cards; reviewer verity, reviewedAt 2026-12-11, author quill kept). None held. Each item was checked against its cited AWS pages (links return 200), the marked answer, every whyWrong, bullet/task/services fit, giveaways, and that it compares the group's members. Nothing from aws-cert-trainer/ or any dump was opened; near-copy used scores only.
+- **Flags 1-7:**
+  1. Shield Advanced cost protection and Shield Response Team confirmed on aws.amazon.com/shield/features and /faqs. The SRT needs a Business or Enterprise Support plan, so saa-d1-0120 now says the company has Enterprise Support (stem and explanation) and cites the Shield features page; saa-card-0149 cites it too.
+  2. Lambda timeout: quotas page says 1,800 s (30 min), and 5,400 s only for Lambda Managed Instances asynchronous and event-source-mapping invocations. saa-d3-0130 wording ("90 minutes for some invocations on Lambda Managed Instances") is correct and keeps `volatile`. saa-card-0140 said "30 minutes at most", now "30 minutes; longer only for some Lambda Managed Instances invocations".
+  3. Scaling: the scaling-plans page recommends policies on the group only for plans used for predictive scaling alone, and there is no deprecation notice. saa-d3-0131 uses a multi-resource target tracking plan, so the answer does not depend on that path. No change.
+  4. Threat detection: Security Hub is now a unified solution, and the old aggregation product is Security Hub CSPM. saa-d1-0119 stays accurate (Security Hub still collects findings; Macie and Inspector are the answers). saa-card-0148 now says "correlates and prioritizes findings from many services" and cites the Security Hub FAQ.
+  5. saa-card-0153: kept Route 53 in services and added it to the text ("Route 53 shifts traffic") and "(AWS Backup)" after Backup and restore. The back is 32 words.
+  6. Snow Family: AWS docs say Snowball Edge is no longer available to new customers. saa-d3-0128 keeps it only as a wrong option with `legacy`; added `volatile` and the Snowball Edge doc as a source (the migration whitepaper did not support the statement).
+  7. saa-d4-0121 scored 0.340 (below the 0.35 review line, phrase overlap 0.169). Reworded option d for clarity ("Add a NAT gateway in each Availability Zone so that the S3 traffic stays inside its own zone"); rescored 0.306.
+- **Other fixes:** saa-d3-0124 stem now says the records are JSON (Firehose converts only JSON to Parquet). saa-card-0123 says "Multi-AZ DB instance standby" (a Multi-AZ DB cluster's standbys are readable). saa-card-0125 changed from scenario to basic and no longer repeats its paired question's stem.
+- **Commands (2026-12-11):** `content:bundle`: wrote 153 published cards. `content:check` (with links): questions 153 (153 published), cards 153, confusable groups 32/32, 0 errors, 3 warnings (coverage minimums, 9 in-scope services without items). `content:nearcopy` questions: reject 0 · review 0 · ok 153 (max saa-d4-0121 0.306). Card text via `--dir`: reject 0 · review 0 · ok 32 (max saa-card-0152 0.327).
+- No git commits or pushes.

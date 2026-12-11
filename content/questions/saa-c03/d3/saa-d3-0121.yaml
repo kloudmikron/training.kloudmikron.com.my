@@ -1,0 +1,32 @@
+id: saa-d3-0121
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.s2"
+services: ["Amazon Neptune", "Amazon DynamoDB", "Amazon DocumentDB", "Amazon Keyspaces"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A bank wants to detect fraud rings by finding accounts that share devices, addresses and phone numbers across several hops of connections. Queries must follow these relationships quickly as the number of linked records grows. Which database service should a solutions architect choose?"
+options:
+  - { id: a, text: "Amazon Keyspaces with a wide-column table for each type of account relationship" }
+  - { id: b, text: "Amazon Neptune with accounts, devices and addresses stored as vertices and edges" }
+  - { id: c, text: "Amazon DynamoDB with a partition key for each account and sort keys for related items" }
+  - { id: d, text: "Amazon DocumentDB with one JSON document for each account and its linked details" }
+correct: [b]
+explanation: "Amazon Neptune is a graph database. It stores entities as vertices and relationships as edges, and graph queries traverse many hops of connections efficiently. Following shared devices, addresses and phone numbers across accounts is a graph traversal, so Neptune is the purpose-built fit."
+whyWrong:
+  a: "Keyspaces is a Cassandra-compatible wide-column store for high-volume writes and reads by key. It does not traverse relationships between records."
+  c: "DynamoDB is a key-value and document store built for fast lookups by key. Following relationships across several hops needs many separate requests and application-side joins."
+  d: "DocumentDB is a MongoDB-compatible document database. It suits flexible JSON records, but multi-hop relationship traversal is not what it is built for."
+sources:
+  - "https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html"
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+tags: ["database", "purpose-built"]
+compares: [nosql-databases]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

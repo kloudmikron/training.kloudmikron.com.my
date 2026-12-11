@@ -1,0 +1,32 @@
+id: saa-d3-0126
+exam: SAA-C03
+domain: d3
+task: "3.4"
+bullet: "3.4.s2"
+services: ["AWS PrivateLink", "AWS Transit Gateway", "Amazon VPC"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A software company offers an API that runs behind a Network Load Balancer in its own VPC. More than 300 customers, each in their own AWS account, must call the API privately without using the internet. Many customer VPCs use the same CIDR ranges as the company's VPC and as each other. Customers must not be able to reach any other resource in the company's VPC. Which solution will scale to meet these requirements?"
+options:
+  - { id: a, text: "Publish the API as an AWS PrivateLink endpoint service and let customers create interface endpoints." }
+  - { id: b, text: "Share the API subnets with the customer accounts through AWS RAM so their workloads run beside it." }
+  - { id: c, text: "Create a VPC peering connection with each customer VPC and add routes to the API subnets only." }
+  - { id: d, text: "Attach the company VPC and every customer VPC to a shared transit gateway with separate route tables." }
+correct: [a]
+explanation: "With AWS PrivateLink the company exposes only the service behind its Network Load Balancer. Each customer creates an interface endpoint in its own VPC, and traffic stays on the AWS network. Because consumers reach the service through endpoint IP addresses in their own subnets, overlapping CIDR ranges do not matter, and customers get no route to anything else in the company's VPC."
+whyWrong:
+  b: "Sharing subnets places customer resources inside the company's VPC, which exposes the network to them and ignores the customers' own VPCs."
+  c: "VPC peering cannot connect VPCs with overlapping CIDR blocks, and managing more than 300 one-to-one peering connections does not scale well."
+  d: "A transit gateway routes between attached networks by CIDR, so overlapping customer ranges break routing, and it joins networks rather than exposing one service."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+  - "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html"
+tags: ["networking", "multi-account"]
+compares: [vpc-to-vpc]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

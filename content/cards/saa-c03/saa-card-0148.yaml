@@ -1,0 +1,15 @@
+id: saa-card-0148
+deck: "SAA-C03/d1/Amazon GuardDuty"
+bullet: "1.2.k5"
+type: basic
+front: "What decides between Amazon GuardDuty, Amazon Inspector, Amazon Macie, Amazon Detective and AWS Security Hub?"
+back: "GuardDuty: threats in logs and activity. Inspector: software vulnerabilities and network exposure. Macie: sensitive data in S3. Detective: investigating findings. Security Hub: correlates and prioritizes findings from many services."
+hint: null
+services: ["Amazon GuardDuty", "Amazon Inspector", "Amazon Macie", "Amazon Detective", "AWS Security Hub"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html", "https://aws.amazon.com/security-hub/faqs/"]
+compares: [threat-detection]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

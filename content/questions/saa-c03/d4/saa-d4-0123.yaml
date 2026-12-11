@@ -1,0 +1,33 @@
+id: saa-d4-0123
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k4"
+services: ["Savings Plans", "Amazon EC2", "AWS Fargate", "AWS Lambda"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company runs a steady baseline of compute 24 hours a day and expects to keep it for 3 years. During that time it plans to change EC2 instance families twice and move part of the baseline to AWS Fargate and AWS Lambda. It also runs a nightly batch job that checkpoints its progress and can resume if instances are stopped. Which combination of purchase options will be the MOST cost-effective? (Select TWO.)"
+options:
+  - { id: a, text: "Run the nightly batch job on Spot Instances across several instance types." }
+  - { id: b, text: "Run the nightly batch job on On-Demand Instances in an Auto Scaling group." }
+  - { id: c, text: "Move the baseline onto Dedicated Hosts that are reserved for three years." }
+  - { id: d, text: "Buy a 3-year Compute Savings Plan that covers the steady baseline usage." }
+  - { id: e, text: "Buy 3-year Standard Reserved Instances for the current baseline instance family." }
+correct: [a, d]
+explanation: "A Compute Savings Plan gives a discount in exchange for a 1-year or 3-year spend commitment, and it applies across instance families, Regions, Fargate and Lambda, so it keeps applying as the baseline changes. The batch job checkpoints and can resume, so it can use Spot Instances, which offer the deepest discount on spare capacity. Several instance types make Spot capacity easier to get."
+whyWrong:
+  b: "On-Demand Instances need no commitment but cost more than Spot. An interruption-tolerant job does not need On-Demand capacity."
+  c: "Dedicated Hosts are physical servers for licensing or compliance needs. They cost more than shared tenancy, and nothing here requires them."
+  e: "Standard Reserved Instances apply to a specific instance family and cannot cover Fargate or Lambda, so the discount stops applying when the baseline changes."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+  - "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+tags: ["cost", "compute"]
+compares: [ec2-purchase-options]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"
