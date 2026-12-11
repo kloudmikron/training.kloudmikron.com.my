@@ -1,7 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 
 /** A tiny History API router: the app has only a few paths, so no router dependency. */
-export const PATHS = { home: "/", study: "/study", account: "/account", privacy: "/privacy", terms: "/terms" } as const;
+export const PATHS = { home: "/", study: "/study", exams: "/exams", account: "/account", privacy: "/privacy", terms: "/terms" } as const;
 
 let inApp = false;
 /** True once the user has moved between pages inside the app (not on first load). */
