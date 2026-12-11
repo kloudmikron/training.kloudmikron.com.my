@@ -20,6 +20,7 @@ export async function me(): Promise<User | null> {
     return null;
   }
 }
-export const requestCode = (email: string) => post<{ ok: true }>("/api/auth/request-code", { email });
+export const requestCode = (email: string, turnstileToken?: string) =>
+  post<{ ok: true }>("/api/auth/request-code", turnstileToken ? { email, turnstileToken } : { email });
 export const verifyCode = (email: string, code: string) => post<{ user: User }>("/api/auth/verify", { email, code });
 export const logout = () => post<{ ok: true }>("/api/auth/logout", {});
