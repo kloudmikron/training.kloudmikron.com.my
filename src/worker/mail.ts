@@ -32,5 +32,11 @@ export async function sendCode(env: Env, email: string, code: string): Promise<v
       text: `Your sign-in code is ${code}. It expires in 10 minutes. If you didn't ask for it, you can ignore this email.`,
     }),
   });
-  if (!res.ok) throw new EmailUnavailable(`email provider returned ${res.status}`);
+  if (!res.ok) {
+    // Resend error names are fixed codes (e.g. validation_error); the message can hold addresses, so it is not logged.
+    const name = ((await res.json().catch(() => null)) as { name?: unknown } | null)?.name;
+    const reason = typeof name === "string" ? name.replace(/[^a-z_]/gi, "").slice(0, 40) : "unknown";
+    console.error(`[mail] provider rejected sign-in email: status ${res.status}, ${reason}`);
+    throw new EmailUnavailable(`email provider returned ${res.status}`);
+  }
 }

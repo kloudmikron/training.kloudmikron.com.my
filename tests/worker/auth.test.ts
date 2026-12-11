@@ -156,9 +156,27 @@ describe("environment guards", () => {
       routes: { pattern: string; custom_domain: boolean }[];
       env: { dev: { vars: Record<string, string> } };
     };
-    expect(cfg.vars).toMatchObject({ APP_ENV: "production", EMAIL_SENDING: "on", EMAIL_FROM: "updates@kloudmikron.com.my" });
+    expect(cfg.vars).toMatchObject({ APP_ENV: "production", EMAIL_SENDING: "on", EMAIL_FROM: "noreply@updates.kloudmikron.com.my" });
     expect(cfg.routes).toEqual([{ pattern: "training.kloudmikron.com.my", custom_domain: true }]);
     expect(cfg.env.dev.vars).toMatchObject({ APP_ENV: "development", EMAIL_SENDING: "off" });
+  });
+
+  it("a provider rejection logs status and error name, never the address", async () => {
+    const env = { ...h.env, APP_ENV: "production", EMAIL_SENDING: "on", RESEND_API_KEY: "re_test", EMAIL_FROM: "noreply@example.com" };
+    const realFetch = globalThis.fetch;
+    const realError = console.error;
+    const logged: string[] = [];
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ name: "validation_error", message: "secret.person@example.org is not allowed" }), { status: 403 })) as typeof fetch;
+    console.error = (...a: unknown[]) => void logged.push(a.join(" "));
+    try {
+      await expect(sendCode(env, "secret.person@example.org", "123456")).rejects.toBeInstanceOf(EmailUnavailable);
+      expect(logged.join(" | ")).toContain("status 403, validation_error");
+      expect(logged.join(" | ")).not.toContain("secret.person");
+    } finally {
+      globalThis.fetch = realFetch;
+      console.error = realError;
+    }
   });
 
   it("production never sends email while EMAIL_SENDING is off", async () => {
