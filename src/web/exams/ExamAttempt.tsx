@@ -316,7 +316,7 @@ function Navigator({ qs, answers, index, answered, onGo }: { qs: Q[]; answers: R
                 } ${isCurrent ? "ring-2 ring-ring ring-offset-2 ring-offset-background" : ""}`}
               >
                 <span aria-hidden="true">{i + 1}</span>
-                {a.flagged && <span aria-hidden="true">⚑</span>}
+                {a.flagged && <span aria-hidden="true" className={a.selected.length ? "" : "text-highlight"}>⚑</span>}
               </button>
             </li>
           );
@@ -352,7 +352,7 @@ function Question({
         <h2 id={`${name}-h`} ref={headingRef} tabIndex={-1} className="text-lg font-semibold outline-none">
           {t("exams.run.questionOf", { n: q.position, total })}
         </h2>
-        <Button variant="outline" aria-pressed={answer.flagged} onClick={onFlag} disabled={disabled}>
+        <Button variant="outline" aria-pressed={answer.flagged} onClick={onFlag} disabled={disabled} className="aria-pressed:border-highlight aria-pressed:bg-highlight-soft">
           <span aria-hidden="true">⚑</span> {answer.flagged ? t("exams.run.flagged") : t("exams.run.flag")}
         </Button>
       </div>

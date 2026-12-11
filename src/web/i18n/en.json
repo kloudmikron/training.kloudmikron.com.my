@@ -435,5 +435,11 @@
       "m": "{m} min {s} s",
       "s": "{s} s"
     }
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "Match device",
+    "light": "Light",
+    "dark": "Dark"
   }
 }

@@ -6,6 +6,7 @@ import { LegalPage } from "./components/LegalPage.tsx";
 import { Button, buttonVariants } from "./components/ui/button.tsx";
 import { Input } from "./components/ui/input.tsx";
 import { Label } from "./components/ui/label.tsx";
+import { ThemeSwitch } from "./components/ThemeSwitch.tsx";
 import { Turnstile } from "./components/Turnstile.tsx";
 import { ExamAttempt } from "./exams/ExamAttempt.tsx";
 import { ExamsHome } from "./exams/ExamsHome.tsx";
@@ -21,7 +22,7 @@ const errorText = (e: ApiError) => t(`signIn.errors.${e.error}`, { seconds: e.re
 function Footer() {
   return (
     <footer className="mt-auto border-t border-border px-4 py-6 text-sm text-muted-foreground">
-      <div className="mx-auto max-w-2xl space-y-2">
+      <div className="mx-auto max-w-2xl space-y-3">
         <p data-testid="disclaimer">{t("legal.disclaimer")}</p>
         <p>{t("legal.noGuarantee")}</p>
         <nav aria-label={t("legal.links.nav")}>
@@ -38,6 +39,7 @@ function Footer() {
             </li>
           </ul>
         </nav>
+        <ThemeSwitch />
       </div>
     </footer>
   );
@@ -315,7 +317,7 @@ export function App() {
       </a>
       <header className="border-b border-border px-4 py-4">
         <div className="mx-auto max-w-2xl">
-          <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="font-semibold">
+          <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="text-lg font-semibold tracking-tight">
             {t("app.name")}
           </a>
           <p className="text-sm text-muted-foreground">{t("app.tagline")}</p>
