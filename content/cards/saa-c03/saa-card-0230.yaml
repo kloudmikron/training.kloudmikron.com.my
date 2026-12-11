@@ -1,0 +1,15 @@
+id: saa-card-0230
+deck: "SAA-C03/d2/AWS X-Ray"
+bullet: "2.2.k12"
+type: cloze
+front: "The default AWS X-Ray sampling rule records the {{c1::first request each second}} and {{c2::5 percent}} of any additional requests."
+back: "Custom sampling rules can change the rate for specific services or paths."
+hint: null
+services: ["AWS X-Ray"]
+sources: ["https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

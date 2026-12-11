@@ -1,0 +1,32 @@
+id: saa-d1-0132
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k4"
+services: ["IAM"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A platform team wants application developers to create their own IAM roles for AWS Lambda functions without waiting for a central review. The security team worries that a developer could create a role with more permissions than the developer has, such as full administrator access. The developers must still be able to attach their own policies to the roles they create. Which approach limits the permissions that any developer-created role can ever have?"
+options:
+  - { id: a, text: "Allow developers to create roles only if they attach a set managed policy as the role's permissions boundary, and deny removing that boundary" }
+  - { id: b, text: "Give the developers the AWS managed PowerUserAccess policy so that they cannot change IAM at all" }
+  - { id: c, text: "Turn on IAM Access Analyzer and review the external access findings for new roles each week" }
+  - { id: d, text: "Require developers to sign in with MFA before they can call iam:CreateRole or iam:AttachRolePolicy" }
+correct: [a]
+explanation: "A permissions boundary is a managed policy that sets the maximum permissions an identity-based policy can grant to an IAM user or role. An entity can perform only the actions allowed by both its identity-based policies and its boundary. Requiring a boundary on every role a developer creates, and denying changes to it, caps those roles even when developers attach broad policies."
+whyWrong:
+  b: "The PowerUserAccess managed policy allows everything except iam:*, organizations:* and account:* actions, so developers could not create their own Lambda roles, which removes the self-service the team wants."
+  c: "Access Analyzer findings report access shared outside the zone of trust after it exists. They do not stop a developer from creating an over-privileged role."
+  d: "MFA proves who the developer is. It does not limit what permissions the roles they create can be given."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+  - "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html"
+tags: ["iam", "least-privilege"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

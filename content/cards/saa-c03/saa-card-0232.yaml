@@ -1,0 +1,15 @@
+id: saa-card-0232
+deck: "SAA-C03/d3/AWS Glue"
+bullet: "3.5.s7"
+type: basic
+front: "What does AWS Glue DataBrew offer for cleaning and normalizing data without writing code?"
+back: "A visual data preparation tool with over 250 ready-made transformations, such as filtering anomalies and converting data to standard formats."
+hint: null
+services: ["AWS Glue"]
+sources: ["https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

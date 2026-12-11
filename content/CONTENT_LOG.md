@@ -294,3 +294,52 @@ Fixes:
 - saa-card-0170: front reworded to "io2 volumes are designed…".
 - saa-card-0185: back reworded to the sourced compute-optimized description; co.html source added.
 - saa-card-0187 (flagged): "cache churn" is on the Strategies page; no change.
+
+## 2026-12-11 · Batch F drafts (issue #29) · Quill
+- Done. 80 drafts (status: draft, author: quill): one question and one card on the same bullet for 40 bullets. Difficulty 12 easy / 20 medium / 8 hard; 5 multi-answer; single-answer letters a 9, b 9, c 8, d 9.
+- Bullets: the 17 d4 bullets with no items (4.1.k5, 4.1.k10, 4.1.k11, 4.1.s3, 4.1.s6, 4.1.s10, 4.2.k3, 4.2.s1, 4.2.s6, 4.3.k1, 4.3.k6, 4.3.k8, 4.3.s2, 4.4.k1, 4.4.k3, 4.4.s4, 4.4.s5) → saa-d4-0139..0155; then 23 bullets with exactly one question, each on a new angle: d1 1.1.k1, 1.1.k2, 1.1.k3, 1.1.k4, 1.1.k5, 1.1.s3, 1.1.s4, 1.1.s5, 1.2.k2, 1.2.k4, 1.3.k3, 1.3.s2, 1.3.s3, 1.3.s5, 1.3.s6 → saa-d1-0129..0143; d2 2.1.k3, 2.1.k8, 2.1.k11, 2.1.k12, 2.2.k12 → saa-d2-0136..0140; d3 3.2.s4, 3.5.s7, 3.3.s4 → saa-d3-0143..0145. Cards saa-card-0194..0233.
+- Group 1 written: saa-d4-0139..0148 (4.1.k5, 4.1.k10, 4.1.k11, 4.1.s3, 4.1.s6, 4.1.s10, 4.2.k3, 4.2.s1, 4.2.s6, 4.3.k1) and cards saa-card-0194..0203. content:check --no-links: 0 errors.
+- Group 2 written: saa-d4-0149..0155 (4.3.k6, 4.3.k8, 4.3.s2, 4.4.k1, 4.4.k3, 4.4.s4, 4.4.s5) and saa-d1-0129..0131 (1.1.k1, 1.1.k2, 1.1.k3), cards saa-card-0204..0213. content:check --no-links: 0 errors.
+- Group 3 written: saa-d1-0132..0141 (1.1.k4, 1.1.k5, 1.1.s3, 1.1.s4, 1.1.s5, 1.2.k2, 1.2.k4, 1.3.k3, 1.3.s2, 1.3.s3) and cards saa-card-0214..0223. content:check --no-links: 0 errors.
+- Group 4 written: saa-d1-0142..0143 (1.3.s5, 1.3.s6), saa-d2-0136..0140 (2.1.k3, 2.1.k8, 2.1.k11, 2.1.k12, 2.2.k12), saa-d3-0143..0145 (3.2.s4, 3.5.s7, 3.3.s4) and cards saa-card-0224..0233. 2.1.k12 tests Lambda provisioned concurrency (Lambda max timeout is now 30 minutes, so no "too long for Lambda" angle). content:check --no-links: 0 errors.
+- Card near-copy flagged saa-card-0196 (reject, score 0.36, containment 0.29); rewritten as a cloze on EBS volumes persisting independently of the instance.
+- Final checks: content:check --no-links "0 errors, 3 warnings" (standing coverage warnings); content:nearcopy "reject 0 · review 0 · ok 233"; card near-copy (.local/tmp/cardnc, 40 cards) "reject 0 · review 0 · ok 40".
+
+## Batch F review (issue #29) — 2026-12-11, verity
+
+80 items reviewed against their cited AWS pages: 40 questions (saa-d4-0139..0155, saa-d1-0129..0143, saa-d2-0136..0140, saa-d3-0143..0145) and 40 cards (saa-card-0194..0233). 80 published, 0 draft. reviewer verity, reviewedAt 2026-12-11. No card needed a change; no card gives away its paired question's answer.
+
+Fixes:
+- saa-d4-0140: explanation says Glacier classes are the low-cost choice for rarely accessed data.
+- saa-d4-0141: whyWrong b reworded; EFS what-is and S3 Welcome sources added.
+- saa-d4-0143: EBS pricing source added (cross-Region snapshot copy data transfer; archive tier $0.0125 vs $0.05 per GB-month). Option lengths not a giveaway.
+- saa-d4-0144: explanation and whyWrong a/b/c reworded to the FSx for Lustre page.
+- saa-d4-0145 (flagged): $0.01/GB cross-AZ price confirmed on EC2 on-demand pricing; whyWrong a/b/d reworded to drop unsourced latency, hourly and enhanced-networking claims.
+- saa-d4-0146: unsourced "appliances see original packets" removed; ALB/NLB/CLB whyWrong reworded; three ELB sources added.
+- saa-d4-0148: whyWrong d reworded; cost-allocation-tags source added.
+- saa-d4-0152: option c and explanation say "in the Billing and Cost Management console"; whyWrong a/b reworded; SCP source added.
+- saa-d4-0153: whyWrong b/c reworded.
+- saa-d4-0154: whyWrong b/c reworded; Origin Shield and Global Accelerator sources added.
+- saa-d1-0130: whyWrong b/c reworded; permission sets source added.
+- saa-d1-0131: "because it is an opt-in Region" removed from option b (giveaway).
+- saa-d1-0132 (flagged): PowerUserAccess leaves out IAM role management confirmed (NotAction iam:*, organizations:*, account:*); whyWrong b cites it; source added.
+- saa-d1-0134: option lengths rebalanced (giveaway).
+- saa-d1-0135: whyWrong b reworded; Macie source added.
+- saa-d1-0137: whyWrong a/d reworded (gateway endpoints do not allow access from on premises); Transfer Acceleration source added.
+- saa-d1-0138 (flagged): option d shortened; whyWrong a/b/c rewritten from WAF, Cognito identity pool and GuardDuty docs; three sources added.
+- saa-d1-0139 (flagged): GuardDuty S3 Protection, Inspector and server access logs whyWrong rewritten from docs; three sources added.
+- saa-d1-0140: whyWrong c/d reworded; KMS key policy and S3 default encryption sources added.
+- saa-d1-0141: option lengths balanced.
+- saa-d1-0142: whyWrong e replaced (unverifiable claim); whyWrong d reworded; three sources added.
+- saa-d1-0143: whyWrong d corrected (bucket-owner-full-control transfers ownership only under Bucket owner preferred).
+- saa-d2-0136: whyWrong a reworded.
+- saa-d2-0137 (flagged): whyWrong a/b reworded (Elastic Beanstalk docs now mention EKS clusters); explanation says EKS is certified Kubernetes-conformant; two sources added.
+- saa-d2-0138 (flagged): whyWrong a/e reworded; three sources added.
+- saa-d2-0139 (flagged): whyWrong c/d reworded (no unsourced cold-start claim for Fargate; timeout max is 30 minutes per the timeout page); reserved concurrency, timeout and Fargate sources added.
+- saa-d2-0140: whyWrong a/c/d reworded to what the X-Ray, CloudTrail and Container Insights pages state; two sources added.
+- saa-d3-0143: whyWrong a/b/c reworded; Lambda file system source added.
+- saa-d3-0144: whyWrong a/c/d reworded to job bookmarks page.
+- saa-d3-0145 (flagged): "instance-based clusters" is the DocumentDB docs term; whyWrong b/c/d reworded; Neptune, Aurora, DocumentDB sources added.
+- Verified, no change: saa-d4-0139, 0147, 0149, 0150, 0151, 0155; saa-d1-0129, 0133, 0136; all 40 cards.
+
+Checks: content:check --no-links 0 errors, 3 warnings (coverage only); content:bundle wrote 233 cards and 233 questions; content:nearcopy reject 0 · review 0 · ok 233 (questions and cards).

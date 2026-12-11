@@ -1,0 +1,15 @@
+id: saa-card-0213
+deck: "SAA-C03/d1/AWS Regions"
+bullet: "1.1.k3"
+type: basic
+front: "Why does AWS publish the geography of each Region?"
+back: "The geography is the specific physical location of the Region's infrastructure, which helps customers meet regulatory, compliance and operational requirements."
+hint: null
+services: ["AWS Regions"]
+sources: ["https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

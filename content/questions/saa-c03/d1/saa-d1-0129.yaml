@@ -1,0 +1,31 @@
+id: saa-d1-0129
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k1"
+services: ["AWS Organizations", "Amazon S3", "IAM"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company keeps shared reference data in an Amazon S3 bucket in a central account. All accounts in the company's organization in AWS Organizations must be able to read the objects, and new accounts are added every month. Accounts outside the organization must not get access. Which approach gives this access with the LEAST ongoing maintenance?"
+options:
+  - { id: a, text: "List every account ID in the Principal element of the bucket policy and update the list when accounts are added" }
+  - { id: b, text: "Create an IAM user in the central account for each member account and share its access keys" }
+  - { id: c, text: "Add a bucket policy statement that allows s3:GetObject when aws:PrincipalOrgID equals the organization ID" }
+  - { id: d, text: "Create an IAM role in each member account that trusts the central account and grants S3 read access" }
+correct: [c]
+explanation: "The aws:PrincipalOrgID condition key compares the organization ID of the requesting principal with the ID in the policy. It is an alternative to listing every account ID in a resource-based policy. When accounts are added to or removed from the organization, a policy that uses this key covers the correct accounts without manual updates."
+whyWrong:
+  a: "Listing account IDs works, but someone must edit the bucket policy each month as accounts join, which is the maintenance the company wants to avoid."
+  b: "Shared long-term access keys are hard to rotate and audit, and they give no tie to organization membership."
+  d: "A role in each member account must be created for every new account, and a role that trusts the central account does not by itself grant access to the bucket."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+tags: ["multi-account", "iam"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

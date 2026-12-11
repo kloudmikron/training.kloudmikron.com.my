@@ -1,0 +1,15 @@
+id: saa-card-0214
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.k4"
+type: basic
+front: "An identity-based policy allows an action and a resource-based policy explicitly denies it. What happens?"
+back: "The request is denied. An explicit deny in either policy overrides any allow."
+hint: null
+services: ["IAM"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

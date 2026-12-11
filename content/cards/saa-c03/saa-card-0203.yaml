@@ -1,0 +1,15 @@
+id: saa-card-0203
+deck: "SAA-C03/d4/AWS Organizations"
+bullet: "4.3.k1"
+type: basic
+front: "Who must activate the AWS-generated createdBy cost allocation tag, and where?"
+back: "A management account owner, in the Billing and Cost Management console. AWS then applies it to supported resources for cost allocation."
+hint: null
+services: ["AWS Organizations"]
+sources: ["https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

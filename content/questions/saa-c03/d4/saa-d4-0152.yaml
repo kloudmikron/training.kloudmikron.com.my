@@ -1,0 +1,32 @@
+id: saa-d4-0152
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.k1"
+services: ["AWS Organizations", "Savings Plans"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company uses consolidated billing in AWS Organizations. The management account owns Savings Plans that are shared across all member accounts. One member account belongs to a subsidiary that must report its own costs without receiving any Savings Plans or Reserved Instance discounts from the rest of the organization. The subsidiary must stay in the organization. What should a solutions architect do?"
+options:
+  - { id: a, text: "Attach a service control policy to the subsidiary account that denies all Savings Plans actions" }
+  - { id: b, text: "Move the subsidiary account into its own organizational unit with no other accounts" }
+  - { id: c, text: "Deactivate Reserved Instance and Savings Plans discount sharing for that account in the Billing and Cost Management console" }
+  - { id: d, text: "Create an AWS Budgets budget for the account that alerts when discounts are applied" }
+correct: [c]
+explanation: "The management account of an organization controls Reserved Instance and Savings Plans discount sharing for any account in the organization. In the Billing and Cost Management console, it can deactivate discount sharing for individual member accounts, so the subsidiary account stays in the organization but no longer receives shared discounts."
+whyWrong:
+  a: "A service control policy sets permission guardrails on what IAM users and roles in the account can do. It does not change how the management account applies shared billing discounts to the account."
+  b: "Discount sharing can be activated or deactivated for each account, so moving the account into a new organizational unit does not stop the discounts."
+  d: "A budget only tracks spend and sends alerts. It cannot stop discounts from being applied to the account."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+tags: ["billing", "multi-account", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

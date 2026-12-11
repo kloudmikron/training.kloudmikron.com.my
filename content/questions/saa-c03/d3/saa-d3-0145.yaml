@@ -1,0 +1,34 @@
+id: saa-d3-0145
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.s4"
+services: ["Amazon DynamoDB", "Amazon Aurora", "Amazon Neptune", "Amazon DocumentDB"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "An online retailer needs a database for shopping carts. Each cart is read and written by its cart ID, and there are no joins or complex queries. Traffic grows tenfold during sales events, and every request must complete in single-digit milliseconds. The company does not want to manage servers or plan capacity. Which database should a solutions architect choose?"
+options:
+  - { id: a, text: "Amazon DynamoDB with on-demand capacity" }
+  - { id: b, text: "Amazon Aurora MySQL with Aurora Replicas" }
+  - { id: c, text: "Amazon Neptune with a read replica" }
+  - { id: d, text: "Amazon DocumentDB with instance-based clusters" }
+correct: [a]
+explanation: "Amazon DynamoDB is a serverless, fully managed NoSQL database that delivers single-digit millisecond performance at any scale. Shopping carts are a common key-value use case. With on-demand capacity, the table scales with traffic without capacity planning, and there are no servers to manage."
+whyWrong:
+  b: "Aurora is a relational database engine compatible with MySQL and PostgreSQL, built around DB instances. DynamoDB on-demand is serverless and fits simple key lookups with no capacity planning."
+  c: "Neptune is a graph database for applications that work with highly connected datasets, not for simple lookups by cart ID."
+  d: "Instance-based DocumentDB clusters run on instances whose compute and memory the company scales up or down. DynamoDB on-demand needs no servers or capacity planning."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+tags: ["database-selection"]
+compares: [nosql-databases]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

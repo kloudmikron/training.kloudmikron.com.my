@@ -1,0 +1,15 @@
+id: saa-card-0223
+deck: "SAA-C03/d1/Amazon RDS"
+bullet: "1.3.s3"
+type: cloze
+front: "To require SSL/TLS for connections to RDS for PostgreSQL, set the {{c1::rds.force_ssl}} parameter to 1 in a custom DB parameter group."
+back: "It is already 1 by default for RDS for PostgreSQL version 15 and later, and 0 for versions 14 and older."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

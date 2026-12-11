@@ -1,0 +1,36 @@
+id: saa-d2-0138
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k11"
+services: ["Amazon SQS", "Amazon SNS"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "An online bank sends account events, such as deposits and withdrawals, to a fleet of workers for processing. Events for the same customer must be processed in the order they were sent and only once. Events for different customers should be processed in parallel so that the fleet can scale. Which TWO actions should a solutions architect take? (Select TWO.)"
+options:
+  - { id: a, text: "Publish the events to an Amazon SNS standard topic that the workers subscribe to" }
+  - { id: b, text: "Send the events to an Amazon SQS FIFO queue" }
+  - { id: c, text: "Send the events to an Amazon SQS standard queue with a long visibility timeout" }
+  - { id: d, text: "Set the message group ID of each event to the customer's ID" }
+  - { id: e, text: "Set a delivery delay on the queue so that events arrive in order" }
+correct: [b, d]
+explanation: "Amazon SQS FIFO queues keep messages in strict order and provide exactly-once processing. Messages with the same message group ID are processed one at a time in strict order, while different message groups can be processed in parallel. Using the customer ID as the message group ID keeps each customer's events in order and lets the fleet scale across customers."
+whyWrong:
+  a: "Strict ordering and deduplication come from SNS FIFO topics, not from a standard topic, so a customer's events could still arrive out of order or more than once."
+  c: "Standard queues provide at-least-once delivery and best-effort ordering. A longer visibility timeout does not change that."
+  e: "A delivery delay keeps new messages invisible to consumers for a number of seconds. It does not put messages in order or prevent duplicates."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-key-terms.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html"
+tags: ["messaging", "multi-answer"]
+compares: [messaging]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

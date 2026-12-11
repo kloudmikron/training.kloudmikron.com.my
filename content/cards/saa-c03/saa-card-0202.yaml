@@ -1,0 +1,15 @@
+id: saa-card-0202
+deck: "SAA-C03/d4/AWS Compute Optimizer"
+bullet: "4.2.s6"
+type: cloze
+front: "Activating enhanced infrastructure metrics extends the AWS Compute Optimizer lookback period to up to {{c1::93}} days."
+back: "The default lookback period is 14 days. A longer history gives more accurate right-sizing recommendations."
+hint: null
+services: ["AWS Compute Optimizer"]
+sources: ["https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

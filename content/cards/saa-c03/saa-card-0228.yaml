@@ -1,0 +1,15 @@
+id: saa-card-0228
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.1.k11"
+type: cloze
+front: "Amazon SQS keeps a message for {{c1::4 days}} by default. Retention can be set from 60 seconds up to {{c2::14 days}}."
+back: "Messages older than the retention period are deleted automatically."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

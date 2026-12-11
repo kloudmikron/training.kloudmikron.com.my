@@ -1,0 +1,15 @@
+id: saa-card-0219
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.k2"
+type: basic
+front: "What access does the default VPC endpoint policy grant?"
+back: "Full access through the endpoint: Allow, Principal *, Action *, Resource *. Attach a custom endpoint policy to restrict it."
+hint: null
+services: ["Amazon VPC", "AWS PrivateLink"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

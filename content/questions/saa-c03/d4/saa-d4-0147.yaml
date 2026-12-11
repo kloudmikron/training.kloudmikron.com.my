@@ -1,0 +1,32 @@
+id: saa-d4-0147
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.s6"
+services: ["Amazon EC2", "AWS Compute Optimizer"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs 300 Amazon EC2 instances across six accounts in AWS Organizations. Most instances were sized years ago, and the finance team suspects that many are larger than they need to be. The team wants recommendations for smaller or different instance types based on actual utilization, with the LEAST effort. What should a solutions architect do?"
+options:
+  - { id: a, text: "Opt in to AWS Compute Optimizer for the organization and review its EC2 instance recommendations" }
+  - { id: b, text: "Build Amazon CloudWatch dashboards of CPU utilization for each instance and choose new types by hand" }
+  - { id: c, text: "Buy Compute Savings Plans that cover the current hourly spend on all instances" }
+  - { id: d, text: "Put each instance in an EC2 Auto Scaling group with a target tracking policy at 70 percent CPU" }
+correct: [a]
+explanation: "AWS Compute Optimizer analyzes utilization metrics, by default over the last 14 days, and recommends instance types that are better sized for each workload. If the management account of the organization opts in, findings cover all member accounts, so findings for all 300 instances appear in one place without building custom analysis."
+whyWrong:
+  b: "Manual dashboards for 300 instances take much more effort and leave the team to work out the right instance type for each workload."
+  c: "Savings Plans lower the hourly rate for committed usage, but they do not find oversized instances and would lock in spend on them."
+  d: "Target tracking changes the number of instances in a group. It does not change the size of instances that were chosen too large."
+sources:
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html"
+tags: ["rightsizing", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

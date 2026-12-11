@@ -1,0 +1,15 @@
+id: saa-card-0195
+deck: "SAA-C03/d4/Amazon S3 Glacier"
+bullet: "4.1.k10"
+type: basic
+front: "Which S3 Glacier storage class lets you read objects immediately with GET, without a restore request?"
+back: "S3 Glacier Instant Retrieval. Objects in Flexible Retrieval and Deep Archive must be restored before you can read them."
+hint: null
+services: ["Amazon S3 Glacier"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

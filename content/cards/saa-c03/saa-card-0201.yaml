@@ -1,0 +1,15 @@
+id: saa-card-0201
+deck: "SAA-C03/d4/Elastic Load Balancing (ELB)"
+bullet: "4.2.s1"
+type: basic
+front: "For a Network Load Balancer target group, when is client IP preservation disabled by default?"
+back: "When the target type is IP address and the target group protocol is TCP or TLS. Otherwise it is enabled by default."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
