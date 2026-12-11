@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-11 · Privacy policy, terms and your data (decision 0011)
+- New pages `/privacy` and `/terms`, readable without signing in and linked from the footer and the sign-in form (#14).
+- Account page: "Download my data" (JSON export) and "Delete my account" with a confirm step.
+- New API: `GET /api/me/export` and `DELETE /api/me`.
+- The app is now called "KloudMikron Training".
+
 ### 2026-12-11 · Sign-in email sender
 - Sign-in codes come from `noreply@updates.kloudmikron.com.my`, on the domain verified in Resend. `updates@kloudmikron.com.my` was rejected because the root domain isn't set up in Resend (#12).
 - When Resend rejects an email, the Worker logs the HTTP status and error name, never the address.
