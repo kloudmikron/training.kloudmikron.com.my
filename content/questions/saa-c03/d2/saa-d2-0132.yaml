@@ -1,0 +1,31 @@
+id: saa-d2-0132
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k5"
+services: ["Amazon API Gateway", "AWS Lambda"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A checkout service calls a payment API through Amazon API Gateway. During network slowdowns, calls time out on the client side even though the payment was already processed, and the client's retry then charges the customer a second time. The company must keep automatic retries for real failures but must stop duplicate charges. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Retry failed calls with exponential backoff and jitter so that the payment API has time to recover" }
+  - { id: b, text: "Raise the client timeout to 15 minutes so that the client waits for every payment call to finish" }
+  - { id: c, text: "Turn off client retries and ask customers to submit the payment again if a call fails or times out" }
+  - { id: d, text: "Send a unique client request ID with each payment and have the API return the first result for repeats" }
+correct: [d]
+explanation: "Making the payment call idempotent fixes the duplicates. The client sends a unique request identifier, and the service treats later requests with the same identifier as duplicates and returns the original result instead of charging again. Retries stay safe, so the client can keep retrying real failures."
+whyWrong:
+  a: "Backoff with jitter spreads retries out and protects a struggling service, but a retry after a lost response still creates a second charge."
+  b: "A very long timeout makes users wait and ties up resources, and a dropped connection can still lead to a retry and a duplicate charge."
+  c: "Turning off retries removes the protection the company wants to keep, and a customer who resubmits can still be charged twice."
+sources:
+  - "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+tags: ["idempotency", "retries"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,34 @@
+id: saa-d4-0135
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.k5"
+services: ["AWS Direct Connect", "AWS Site-to-Site VPN"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company connects its data center to a VPC with a single 1 Gbps AWS Direct Connect dedicated connection. Normal traffic is about 300 Mbps. The company needs a backup path if the Direct Connect connection fails, and it accepts lower performance over the internet during an outage. Which solution is the MOST cost-effective?"
+options:
+  - { id: a, text: "Order a second 1 Gbps dedicated connection at a different Direct Connect location" }
+  - { id: b, text: "Create an AWS Site-to-Site VPN connection to the same virtual private gateway as a backup" }
+  - { id: c, text: "Upgrade the existing Direct Connect connection from 1 Gbps to 10 Gbps of capacity" }
+  - { id: d, text: "Deploy AWS Global Accelerator in front of the VPC for traffic from the data center" }
+correct: [b]
+explanation: "A Site-to-Site VPN connection over the internet is a low-cost backup for Direct Connect. With both attached to the same virtual private gateway, traffic prefers the Direct Connect path and fails over to the VPN when it is down. A standard VPN tunnel supports up to 1.25 Gbps, enough for 300 Mbps."
+whyWrong:
+  a: "A second dedicated connection at another location gives the highest resiliency, but it costs much more than the internet backup the company accepts."
+  c: "A faster connection is still one connection at one location, so it does not add a backup path."
+  d: "Global Accelerator improves user traffic to applications over the AWS network. It does not provide private network connectivity from a data center to a VPC."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-route-priority.html"
+  - "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_network_topology_ha_conn_private_networks.html"
+tags: ["hybrid-connectivity", "volatile"]
+compares: [hybrid-connectivity]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

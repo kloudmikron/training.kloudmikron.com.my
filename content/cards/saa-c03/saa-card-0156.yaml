@@ -1,0 +1,15 @@
+id: saa-card-0156
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s2"
+type: basic
+front: "Can an IAM user group contain other user groups?"
+back: "No. User groups can't be nested; they contain only users. A user can belong to many groups, and there is no default group that holds every user."
+hint: null
+services: ["IAM"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

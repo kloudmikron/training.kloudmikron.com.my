@@ -1,0 +1,15 @@
+id: saa-card-0175
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.k5"
+type: basic
+front: "What does it mean when a client connection to RDS Proxy is pinned?"
+back: "Each later transaction on that client connection uses the same underlying database connection until the session ends, so the proxy can't share that connection with other clients."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy-pinning.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,33 @@
+id: saa-d4-0127
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s5"
+services: ["Amazon S3"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A versioning-enabled S3 bucket receives large uploads from a mobile app. Storage costs keep rising. An analysis shows two causes: parts from multipart uploads that were never completed, and old object versions that are kept forever after files are overwritten. Which combination of S3 Lifecycle actions will reduce these costs? (Select TWO.)"
+options:
+  - { id: a, text: "Add a transition action that moves current versions to S3 Standard-IA after 30 days" }
+  - { id: b, text: "Add an expiration action for current versions with a filter on the object tag uploaded" }
+  - { id: c, text: "Add an AbortIncompleteMultipartUpload action that runs 7 days after an upload starts" }
+  - { id: d, text: "Add a rule that turns off S3 Versioning on the bucket after 30 days of no new uploads" }
+  - { id: e, text: "Add a NoncurrentVersionExpiration action that removes noncurrent versions after 30 days" }
+correct: [c, e]
+explanation: "AbortIncompleteMultipartUpload stops uploads that are not finished within the set number of days and removes their stored parts, which are billed until removed. NoncurrentVersionExpiration permanently deletes versions after they have been noncurrent for the set time, so overwritten files no longer keep old copies forever. Together they remove both causes."
+whyWrong:
+  a: "Moving current versions lowers their price but does nothing about incomplete upload parts or old versions, which are the causes."
+  b: "In a versioned bucket, expiring a current version only adds a delete marker and makes the data a noncurrent version, so storage is not freed."
+  d: "Lifecycle actions transition or expire objects and parts. They do not turn off versioning, and suspending versioning would not remove the versions that already exist."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+tags: ["lifecycle", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

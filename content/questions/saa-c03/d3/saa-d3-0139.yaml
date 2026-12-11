@@ -1,0 +1,33 @@
+id: saa-d3-0139
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k7"
+services: ["Amazon RDS"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company runs Amazon RDS for MySQL on a single DB instance. Reporting queries slow down the order application. The reports can tolerate data that is a few seconds old. The company also needs automatic failover to another Availability Zone if the primary fails, with no loss of committed transactions. Which combination of changes will meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Send the reporting queries to the standby instance of a Multi-AZ DB instance deployment" }
+  - { id: b, text: "Convert the DB instance to a Multi-AZ DB instance deployment with a synchronous standby" }
+  - { id: c, text: "Rely on promoting a read replica by hand as the failover plan for the primary instance" }
+  - { id: d, text: "Create a read replica and point the reporting queries at the read replica's endpoint" }
+  - { id: e, text: "Create a cross-Region read replica so that the reports run in a Region with spare capacity" }
+correct: [b, d]
+explanation: "A Multi-AZ DB instance deployment keeps a synchronous standby in another Availability Zone and fails over to it automatically, so committed transactions are not lost. A read replica receives changes asynchronously, which fits reports that accept a few seconds of lag, and it takes the reporting load off the primary. Each change meets one requirement."
+whyWrong:
+  a: "The standby in a Multi-AZ DB instance deployment cannot serve read traffic. It exists only for failover."
+  c: "Read replicas are updated asynchronously, so promoting one can lose recent transactions, and a manual promotion is not automatic failover."
+  e: "A replica in another Region adds cross-Region transfer cost and lag for no benefit, because the reporting users only need read capacity, not a second Region."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+tags: ["replication", "high-availability"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

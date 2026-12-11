@@ -1,0 +1,15 @@
+id: saa-card-0176
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.k7"
+type: basic
+front: "What are the three reasons AWS gives for creating an RDS read replica in a different Region?"
+back: "To improve disaster recovery, to scale reads into a Region closer to users, and to make it easier to migrate between Regions."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

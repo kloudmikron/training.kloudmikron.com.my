@@ -1,0 +1,15 @@
+id: saa-card-0164
+deck: "SAA-C03/d2/Amazon EBS"
+bullet: "2.1.s6"
+type: basic
+front: "Which EBS volume types support Multi-Attach, and where must the instances be?"
+back: "Provisioned IOPS SSD volumes (io1, io2, and io2a). All attached instances must be in the same Availability Zone as the volume, and each gets full read and write access."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

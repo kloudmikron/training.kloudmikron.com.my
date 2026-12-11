@@ -1,0 +1,15 @@
+id: saa-card-0162
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
+bullet: "2.1.k10"
+type: basic
+front: "What is the difference between an internet-facing load balancer and an internal load balancer?"
+back: "Internet-facing nodes have public IP addresses and accept internet clients. Internal nodes have only private IPs, so only clients with access to the VPC reach them. Both reach targets by private IP."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

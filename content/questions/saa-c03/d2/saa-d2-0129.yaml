@@ -1,0 +1,33 @@
+id: saa-d2-0129
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s6"
+services: ["Amazon EC2", "Amazon EBS", "Amazon EFS", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A genomics pipeline runs on EC2 instances. Each job writes hundreds of gigabytes of intermediate files with heavy random reads and writes, then deletes them when the job ends. If an instance fails, the job is rerun and the intermediate files are rebuilt. The final results go to Amazon S3. Which storage choice for the intermediate files will give the LEAST latency?"
+options:
+  - { id: a, text: "Mount an Amazon EFS file system with Max I/O performance on every instance in the pipeline" }
+  - { id: b, text: "Use storage optimized instances and write the intermediate files to their local NVMe instance store" }
+  - { id: c, text: "Attach an io2 Block Express EBS volume to each instance with the highest IOPS that the volume allows" }
+  - { id: d, text: "Write the intermediate files directly to an Amazon S3 bucket by using the AWS SDK with multipart upload" }
+correct: [b]
+explanation: "Instance store is temporary block storage on disks physically attached to the host, which suits data that changes often and can be rebuilt. Storage optimized instances deliver tens of thousands of low-latency random IOPS from local NVMe. The data is lost if the instance stops or fails, but the pipeline already reruns failed jobs, so local disks give the lowest latency."
+whyWrong:
+  a: "Amazon EFS is a shared network file system built for persistent files shared across instances. The intermediate files are scratch data, and local disks physically attached to the host give lower latency."
+  c: "An io2 volume gives durable high-IOPS storage, but the intermediate files are rebuilt after a failure and do not need it. Instance store disks are physically attached to the host and give the lowest latency."
+  d: "Amazon S3 is object storage reached with API requests, not block storage on disks physically attached to the host, so it does not give the lowest latency for heavy random reads and writes."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+tags: ["storage-selection", "instance-store"]
+compares: [block-file-object]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

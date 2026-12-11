@@ -1,0 +1,15 @@
+id: saa-card-0191
+deck: "SAA-C03/d4/Amazon Route 53"
+bullet: "4.4.k7"
+type: basic
+front: "Can you set the TTL of a Route 53 alias record that points to an AWS resource?"
+back: "No. Route 53 uses the default TTL for that resource. An alias to another record in the same hosted zone uses the target record's TTL."
+hint: null
+services: ["Amazon Route 53"]
+sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

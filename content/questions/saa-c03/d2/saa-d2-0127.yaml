@@ -1,0 +1,33 @@
+id: saa-d2-0127
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k10"
+services: ["Amazon VPC", "Amazon RDS", "Amazon EC2 Auto Scaling"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A three-tier application has a web tier, an application tier in an Auto Scaling group, and an Amazon RDS for MySQL database. Application tier instances are replaced often, and their private IP addresses change. The database must accept connections on port 3306 only from the application tier. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Add a network ACL rule on the database subnets that allows port 3306 from the application subnet CIDR ranges" }
+  - { id: b, text: "Add an inbound rule on the database security group for port 3306 with the application tier security group as source" }
+  - { id: c, text: "Run a Lambda function on each scaling event that adds the new instance IP addresses to the database security group" }
+  - { id: d, text: "Place the database in the application tier subnets and remove the route between the web and database tiers" }
+correct: [b]
+explanation: "When a security group is the source of a rule, the rule applies to every instance associated with that group, whatever its IP address. New application instances get the application tier security group at launch, so they can reach port 3306 at once. Nothing else in the VPC can, and no updates are needed when instances change."
+whyWrong:
+  a: "A subnet CIDR rule allows anything placed in those subnets, not only the application tier, and network ACLs are stateless, so return traffic needs its own rules."
+  c: "A custom function that edits rules on every scaling event works, but it is code to build and run, and it can lag behind instance changes."
+  d: "Traffic to a destination inside the VPC is covered by the local route, so removing other routes does not isolate the tiers. Mixing tiers in one subnet also removes the separation."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html"
+tags: ["multi-tier", "security-groups"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

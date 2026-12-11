@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-11 · Content batch E
+- 40 questions and 40 flash cards on 40 exam-guide topics that had none (#24).
+- Bank: 193 published questions and 193 published cards.
+
 ### 2026-12-11 · Exam engine API (decision 0014)
 - Server side of the exam simulator (#25): start a full SAA-C03 mock (65 questions, 130 minutes, picked by domain weight, unseen first) or a domain drill (10–30 questions, timed at 2 minutes each or untimed).
 - The server holds the deadline and the answers. Autosave of answers, flags and time per question; resume after reload; late answers rejected; expired attempts auto-submitted on the next request and by a cron every 15 minutes.

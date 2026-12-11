@@ -1,0 +1,15 @@
+id: saa-card-0185
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.k7"
+type: cloze
+front: "{{c1::Memory optimized}} EC2 instances are designed to deliver fast performance for workloads that process large data sets {{c2::in memory}}."
+back: "Compute optimized instances are the family for compute intensive applications that benefit from high performance processors."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html", "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

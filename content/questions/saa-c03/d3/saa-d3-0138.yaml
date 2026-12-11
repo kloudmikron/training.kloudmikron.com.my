@@ -1,0 +1,31 @@
+id: saa-d3-0138
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k5"
+services: ["Amazon RDS", "Amazon Aurora", "AWS Lambda"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "Hundreds of concurrent Lambda functions connect to an Aurora MySQL DB cluster through an RDS Proxy default endpoint. The writer instance runs near its connection and CPU limits, while the cluster's two Aurora Replicas are mostly idle. About 80% of the queries are read-only, and the functions can use a separate connection string for them. Which solution will reduce the load on the writer with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create a read-only endpoint for the proxy and point the functions' read-only queries at that endpoint" }
+  - { id: b, text: "Remove the proxy and connect each function directly to the cluster reader endpoint for every query" }
+  - { id: c, text: "Add a second RDS Proxy for the same cluster and split the functions evenly between the two proxies" }
+  - { id: d, text: "Increase the writer's max_connections parameter and move the writer to a larger DB instance class" }
+correct: [a]
+explanation: "An RDS Proxy read-only endpoint sends queries to the Aurora Replicas, like a cluster reader endpoint, while the proxy still pools and shares connections. Pointing the 80% of read-only queries at it moves that work off the writer, keeps connection pooling for the many Lambda functions, and needs only a new endpoint and a connection string change."
+whyWrong:
+  b: "Without the proxy, hundreds of functions open their own connections and lose pooling, and writes still need a separate path to the writer."
+  c: "A second proxy on the default endpoint still sends every query to the writer, so it adds cost without moving reads to the idle replicas."
+  d: "A bigger writer raises the limits but leaves the replicas idle and costs more. The read queries still compete with writes on one instance."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy-endpoints.html"
+tags: ["database-proxy", "read-scaling"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

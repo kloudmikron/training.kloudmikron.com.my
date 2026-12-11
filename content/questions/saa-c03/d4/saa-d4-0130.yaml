@@ -1,0 +1,31 @@
+id: saa-d4-0130
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k7"
+services: ["Amazon EC2"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs nightly media transcoding jobs on general purpose EC2 instances. Monitoring shows CPU utilization near 100% for the whole run, while memory use stays below 25%. The jobs finish too late, and the company wants to lower the cost of each run. Which change is the MOST cost-effective?"
+options:
+  - { id: a, text: "Move the jobs to memory optimized instances that have the same number of vCPUs" }
+  - { id: b, text: "Move the jobs to storage optimized instances that have large local NVMe volumes" }
+  - { id: c, text: "Keep the instance family and double the instance size so that memory also doubles" }
+  - { id: d, text: "Move the jobs to compute optimized instances with high performance processors" }
+correct: [d]
+explanation: "Compute optimized instances are designed for compute-intensive applications that benefit from high performance processors, such as batch processing and media transcoding. They offer a higher ratio of vCPUs to memory than general purpose instances, so the company stops paying for memory it does not use and the CPU-bound jobs finish faster."
+whyWrong:
+  a: "Memory optimized instances add more memory per vCPU, which this job does not need, so the company pays more for the same CPU."
+  b: "Storage optimized instances target high local disk I/O. The bottleneck here is CPU, not storage."
+  c: "A larger size in the same family adds CPU but also doubles the unused memory, so cost rises more than needed."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+tags: ["instance-selection", "right-sizing"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

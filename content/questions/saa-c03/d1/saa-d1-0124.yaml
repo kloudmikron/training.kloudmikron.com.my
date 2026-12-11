@@ -1,0 +1,31 @@
+id: saa-d1-0124
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s1"
+services: ["IAM", "AWS Organizations"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company has 60 member accounts in AWS Organizations. Each account was created with its own root user password, and a few accounts also have root access keys. The security team wants to remove long-term root credentials from all member accounts, but it still needs to run the occasional task that only a root user can perform. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Enable centralized root access for member accounts, delete their root credentials, and run privileged root tasks centrally" }
+  - { id: b, text: "Turn on MFA for every member account root user and store the 60 hardware devices in a locked safe" }
+  - { id: c, text: "Attach a service control policy that denies all actions by the root user in every member account" }
+  - { id: d, text: "Store each root password in AWS Secrets Manager and rotate the passwords every 30 days with a Lambda function" }
+correct: [a]
+explanation: "Centralized root access for member accounts lets the management account, or a delegated administrator, remove root user credentials from member accounts and prevent long-term root credentials. The few tasks that need root credentials can then be performed on the member accounts from the management account or a delegated administrator. This removes the credentials entirely, with no devices or rotation jobs to manage."
+whyWrong:
+  b: "MFA protects the root users but keeps 60 long-term passwords in place and adds 60 physical devices to track, which is more work and does not remove the credentials."
+  c: "An SCP can block root actions, but the passwords and access keys still exist, and the SCP would also block the root-only tasks the team still needs."
+  d: "Rotating passwords keeps long-term root credentials in every account and adds a custom rotation function to build and run."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+tags: ["root-user", "multi-account"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

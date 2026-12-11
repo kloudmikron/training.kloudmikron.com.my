@@ -1,0 +1,15 @@
+id: saa-card-0165
+deck: "SAA-C03/d2/Amazon ElastiCache"
+bullet: "2.1.s7"
+type: basic
+front: "Besides caching, how can generative AI assistants use Amazon ElastiCache?"
+back: "As conversational memory. ElastiCache for Valkey offers low-latency vector search to surface relevant past interactions, plus storage for short-lived session state."
+hint: null
+services: ["Amazon ElastiCache"]
+sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

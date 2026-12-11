@@ -1,0 +1,32 @@
+id: saa-d1-0123
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k3"
+services: ["AWS Resource Access Manager (AWS RAM)", "Amazon VPC", "Amazon EC2"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A networking account shares VPC subnets with several application accounts by using AWS RAM. A team in one application account launched EC2 instances in us-east-1a so that they would sit in the same Availability Zone as a database in another account that also uses us-east-1a. Both accounts were created before November 2025 in a Region that maps Availability Zone names separately for each account. Latency tests show the two workloads are in different physical locations. How should the solutions architect make sure that workloads in different accounts land in the same Availability Zone?"
+options:
+  - { id: a, text: "Launch every workload in the first Availability Zone name of the Region, because that name points to the same location for all accounts" }
+  - { id: b, text: "Use Amazon Route 53 latency-based routing so that each request goes to the Availability Zone closest to the database" }
+  - { id: c, text: "Choose subnets by their AZ ID, such as use1-az1, because an AZ ID identifies the same physical location in every account" }
+  - { id: d, text: "Create a separate VPC in each account with matching CIDR ranges so that the subnets map to the same Availability Zone" }
+correct: [c]
+explanation: "In accounts created before November 2025, in the oldest Regions, AWS maps Availability Zone names such as us-east-1a to physical locations independently for each account, so the same name can be a different zone in two accounts. An AZ ID such as use1-az1 is a unique, consistent identifier for the same physical location in every account. Choosing shared subnets by AZ ID puts both workloads in one zone."
+whyWrong:
+  a: "In these accounts the zone names are mapped independently for each account, so us-east-1a in one account can be a different physical zone in another account."
+  b: "Latency-based routing chooses between AWS Regions for DNS answers. It does not place instances or tell accounts which zone names match."
+  d: "CIDR ranges have no effect on where a subnet is placed. Matching address ranges also stop the VPCs from being connected later."
+sources:
+  - "https://docs.aws.amazon.com/ram/latest/userguide/working-with-az-ids.html"
+  - "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html"
+tags: ["global-infrastructure", "multi-account"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,15 @@
+id: saa-card-0169
+deck: "SAA-C03/d2/Amazon Aurora"
+bullet: "2.2.s2"
+type: basic
+front: "During an Aurora failover, which Aurora Replica is promoted when several share the same priority tier?"
+back: "The largest replica. If replicas share both the tier and the size, Aurora promotes an arbitrary one of them. Changing a priority does not start a failover."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

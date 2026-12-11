@@ -1,0 +1,15 @@
+id: saa-card-0192
+deck: "SAA-C03/d4/AWS Global Accelerator"
+bullet: "4.4.s3"
+type: basic
+front: "What entry points does AWS Global Accelerator provide for an accelerator by default?"
+back: "Static IP addresses anycast from the AWS edge network: two static IPv4 addresses, or four addresses for dual-stack (two IPv4 and two IPv6)."
+hint: null
+services: ["AWS Global Accelerator"]
+sources: ["https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

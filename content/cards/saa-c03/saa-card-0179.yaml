@@ -1,0 +1,15 @@
+id: saa-card-0179
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.k6"
+type: cloze
+front: "An S3 multipart upload can have at most {{c1::10,000}} parts, and each part is {{c2::5 MiB}} to 5 GiB."
+back: "The last part has no minimum size."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

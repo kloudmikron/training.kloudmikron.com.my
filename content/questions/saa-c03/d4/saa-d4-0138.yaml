@@ -1,0 +1,32 @@
+id: saa-d4-0138
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.s6"
+services: ["Amazon API Gateway"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company sells access to a REST API in Amazon API Gateway to 40 partner companies. One partner's batch jobs send bursts that use most of the account's request capacity, and other partners receive throttling errors. The company wants each partner held to its own request rate and monthly quota by contract tier. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Raise the account-level throttling quota for the Region through a Service Quotas request" }
+  - { id: b, text: "Turn on API Gateway caching for the stage so that repeated partner requests return faster" }
+  - { id: c, text: "Put an AWS WAF rate-based rule on the stage with one shared limit for all partner traffic" }
+  - { id: d, text: "Create usage plans per contract tier and give each partner an API key in its tier's plan" }
+correct: [d]
+explanation: "A usage plan specifies who can access deployed API stages and methods, and it sets a target request rate and quota. API keys identify each partner. With one plan per contract tier, API Gateway throttles each partner at its own limits, so one partner's bursts no longer use up capacity that other partners need."
+whyWrong:
+  a: "A higher account quota gives every client more room but still lets one partner take most of it, and it sets no per-partner limits."
+  b: "Caching helps only repeated identical requests and does not limit how many requests each partner can send."
+  c: "One shared rate limit treats all partners the same and cannot apply separate rates and monthly quotas per contract tier."
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+tags: ["throttling", "usage-plans"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

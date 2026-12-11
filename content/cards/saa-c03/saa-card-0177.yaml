@@ -1,0 +1,15 @@
+id: saa-card-0177
+deck: "SAA-C03/d3/Amazon VPC"
+bullet: "3.4.k2"
+type: cloze
+front: "A VPC's IPv4 CIDR block can be between a {{c1::/16}} netmask (65,536 addresses) and a {{c2::/28}} netmask (16 addresses)."
+back: "You can add secondary IPv4 CIDR blocks to a VPC later if it needs more addresses."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

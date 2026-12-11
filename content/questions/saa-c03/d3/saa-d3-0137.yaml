@@ -1,0 +1,33 @@
+id: saa-d3-0137
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k3"
+services: ["Amazon DynamoDB"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A live polling application writes every vote to an Amazon DynamoDB table that uses the poll date as the partition key. During a televised event, millions of votes arrive for the same date within minutes, and write requests are throttled even though the table has spare capacity overall. Which change will spread the write-intensive traffic MOST effectively?"
+options:
+  - { id: a, text: "Add a global secondary index on the poll date so that writes are shared between the table and the index" }
+  - { id: b, text: "Switch reads to eventually consistent reads so that more write capacity is free for the incoming votes" }
+  - { id: c, text: "Add a random number suffix to the partition key value so that votes for one date spread across partitions" }
+  - { id: d, text: "Put a DynamoDB Accelerator (DAX) cluster in front of the table so that it absorbs the burst of writes" }
+correct: [c]
+explanation: "All votes share one partition key value, so they land on one partition and exceed its write throughput. Write sharding adds a random suffix, for example 1 to 200, to the key value, which spreads writes across many partitions. Reading a full day then means querying each suffix and merging the results, which suits a write-heavy pattern."
+whyWrong:
+  a: "A global secondary index with the same key has the same hot key, and every write to the table also updates the index."
+  b: "Read consistency affects read capacity units only. It does not change how writes for one key value are spread across partitions."
+  d: "DAX is a read cache. Writes pass through it to the table, so it does not relieve a hot partition under heavy writes."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html"
+tags: ["access-patterns", "write-sharding"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

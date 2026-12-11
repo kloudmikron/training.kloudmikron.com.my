@@ -1,0 +1,15 @@
+id: saa-card-0171
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.s2"
+type: cloze
+front: "Amazon S3 supports at least {{c1::3,500}} PUT/COPY/POST/DELETE or {{c2::11,000}} GET/HEAD requests per second per partitioned prefix."
+back: "Rates scale up gradually as traffic grows. Spreading keys across more prefixes lets S3 partition more of them in parallel."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

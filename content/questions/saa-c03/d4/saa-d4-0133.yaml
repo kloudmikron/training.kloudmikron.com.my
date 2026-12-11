@@ -1,0 +1,34 @@
+id: saa-d4-0133
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k4"
+services: ["AWS Backup", "Amazon RDS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs 25 Amazon RDS DB instances. Auditors require a backup of each DB instance taken on the first day of every month and kept for 7 years, after which it must be deleted automatically. The current automated backups are kept for 14 days. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Set the automated backup retention period of each DB instance to 7 years" }
+  - { id: b, text: "Schedule a Lambda function that takes and deletes manual DB snapshots each month" }
+  - { id: c, text: "Copy each automated backup to a second Region and keep the copies for 7 years" }
+  - { id: d, text: "Create an AWS Backup plan with a monthly rule that keeps recovery points for 7 years" }
+correct: [d]
+explanation: "An AWS Backup plan holds backup rules with a schedule and a retention period. A monthly rule assigned to the DB instances creates recovery points on the first day of each month and deletes them automatically when the 7-year retention ends. The plan covers all 25 instances with no custom code."
+whyWrong:
+  a: "The automated backup retention period of an RDS DB instance can be set to at most 35 days, not 7 years."
+  b: "A custom function works, but the company must write, run and monitor the code that creates and deletes snapshots."
+  c: "Copying backups to another Region adds cost and still needs a way to keep monthly copies for 7 years and delete them."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
+tags: ["data-retention", "backup"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,15 @@
+id: saa-card-0173
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.k1"
+type: basic
+front: "How is an RDS Multi-AZ DB cluster laid out?"
+back: "One writer DB instance and two readable reader DB instances, in three separate Availability Zones in the same Region, with semisynchronous replication."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

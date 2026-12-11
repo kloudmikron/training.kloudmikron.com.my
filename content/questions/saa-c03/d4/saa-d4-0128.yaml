@@ -1,0 +1,34 @@
+id: saa-d4-0128
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s7"
+services: ["AWS DataSync", "Amazon EFS", "AWS Storage Gateway", "AWS Transfer Family"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company has 150 TB of files on an on-premises NFS server and an AWS Direct Connect connection to AWS. It must move the files to Amazon EFS, run incremental copies each night until cutover, and confirm that the data arrived intact. Which service will meet these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "AWS Transfer Family with an SFTP server that stores the files in Amazon EFS" }
+  - { id: b, text: "AWS DataSync with an agent on premises and scheduled tasks from NFS to Amazon EFS" }
+  - { id: c, text: "AWS Storage Gateway with an S3 File Gateway that caches the NFS share on premises" }
+  - { id: d, text: "A fleet of EC2 instances that run rsync jobs from the NFS server to Amazon EFS" }
+correct: [b]
+explanation: "AWS DataSync moves data between on-premises NFS storage and AWS storage services such as Amazon EFS. Tasks can run on a schedule and copy only changed data, which suits nightly incremental copies before cutover. DataSync also encrypts data in transit and validates data integrity, so the company can confirm that the files arrived intact."
+whyWrong:
+  a: "Transfer Family gives users and partners SFTP, FTPS and FTP access. Moving 150 TB through file-by-file client uploads needs custom scripts and has no built-in sync or verification."
+  c: "An S3 File Gateway stores files in Amazon S3, not Amazon EFS, and is meant for ongoing hybrid access rather than a one-time migration."
+  d: "Self-managed rsync jobs work, but the company must run the instances, schedule the jobs and build its own checks."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/configure-metadata.html"
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+tags: ["migration", "data-transfer"]
+compares: [data-transfer]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

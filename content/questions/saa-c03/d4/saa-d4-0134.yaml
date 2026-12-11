@@ -1,0 +1,32 @@
+id: saa-d4-0134
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k5"
+services: ["Amazon DynamoDB"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company is moving an order service to an Amazon DynamoDB table in provisioned capacity mode. At peak, the service writes 500 items each second, each 3 KB in size. It also reads 1,000 items each second with strongly consistent reads, and each item is 6 KB. Which provisioned capacity will meet the peak load without throttling at the LOWEST cost?"
+options:
+  - { id: a, text: "1,500 write capacity units and 2,000 read capacity units" }
+  - { id: b, text: "500 write capacity units and 1,000 read capacity units" }
+  - { id: c, text: "1,500 write capacity units and 1,000 read capacity units" }
+  - { id: d, text: "3,000 write capacity units and 1,500 read capacity units" }
+correct: [a]
+explanation: "A write capacity unit covers one write per second of an item up to 1 KB, so a 3 KB item needs 3 units and 500 writes need 1,500. A read capacity unit covers one strongly consistent read per second of up to 4 KB, so a 6 KB item rounds up to 8 KB and needs 2 units, and 1,000 reads need 2,000."
+whyWrong:
+  b: "This counts one unit per request and ignores item size, so writes and reads would both be throttled at peak."
+  c: "1,000 read units would cover eventually consistent reads of 6 KB items, but the service uses strongly consistent reads."
+  d: "3,000 write units is twice the need, and 1,500 read units is below the 2,000 that strongly consistent reads require."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html"
+tags: ["capacity-planning", "capacity-units"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,15 @@
+id: saa-card-0172
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.2.s3"
+type: cloze
+front: "In an EC2 instance type such as c7gn.4xlarge, the first letter is the {{c1::series}}, the number is the {{c2::generation}}, and the letters after it are the options."
+back: "The part after the period is the instance size, such as small or 4xlarge, or metal for bare metal instances."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

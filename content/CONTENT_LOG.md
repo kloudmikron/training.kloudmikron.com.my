@@ -254,3 +254,43 @@ Quill wrote 40 questions and 40 cards (all draft, author quill), one pair per to
 - **Other fixes:** saa-d3-0124 stem now says the records are JSON (Firehose converts only JSON to Parquet). saa-card-0123 says "Multi-AZ DB instance standby" (a Multi-AZ DB cluster's standbys are readable). saa-card-0125 changed from scenario to basic and no longer repeats its paired question's stem.
 - **Commands (2026-12-11):** `content:bundle`: wrote 153 published cards. `content:check` (with links): questions 153 (153 published), cards 153, confusable groups 32/32, 0 errors, 3 warnings (coverage minimums, 9 in-scope services without items). `content:nearcopy` questions: reject 0 · review 0 · ok 153 (max saa-d4-0121 0.306). Card text via `--dir`: reject 0 · review 0 · ok 32 (max saa-card-0152 0.327).
 - No git commits or pushes.
+
+## 2026-12-11 · Batch E drafts (issue #24) · Quill
+- Done: 40 questions + 40 cards, all `status: draft`, author quill, on 40 bullets that had no items (d1 6, d2 11, d3 9, d4 14). Difficulty 12/20/8 (levels 1/2/3); 6 multi-answer; single-answer correct letters a 8, b 8, c 9, d 9.
+- Bullets chosen: all 6 empty d1 bullets, all 11 empty d2, all 9 empty d3, and 14 of 31 empty d4 (the closest the empty bullets allow to the 30/26/24/20 weights).
+- d1: 1.1.k3, 1.1.s1, 1.1.s2, 1.2.s2, 1.3.k2, 1.3.s4 → questions saa-d1-0123..0128
+- d2: 2.1.k4, 2.1.k6, 2.1.k10, 2.1.s1, 2.1.s6, 2.1.s7, 2.2.k3, 2.2.k5, 2.2.k8, 2.2.s2, 2.2.s5 → saa-d2-0125..0135
+- d3: 3.1.s2, 3.2.s3, 3.3.k1, 3.3.k3, 3.3.k5, 3.3.k7, 3.4.k2, 3.5.k5, 3.5.k6 → saa-d3-0134..0142
+- d4: 4.1.k3, 4.1.k9, 4.1.s5, 4.1.s7, 4.2.k5, 4.2.k7, 4.2.s4, 4.3.k3, 4.3.k4, 4.3.k5, 4.4.k5, 4.4.k7, 4.4.s3, 4.4.s6 → saa-d4-0125..0138
+- Cards saa-card-0154..0193, in the same bullet order.
+- Group 1 written (10 questions + 10 cards): saa-d1-0123..0128 with saa-card-0154..0159 (1.1.k3, 1.1.s1, 1.1.s2, 1.2.s2, 1.3.k2, 1.3.s4); saa-d2-0125..0128 with saa-card-0160..0163 (2.1.k4, 2.1.k6, 2.1.k10, 2.1.s1). `content:check -- --no-links`: 0 errors.
+- Group 2 written (10 + 10): saa-d2-0129..0135 with saa-card-0164..0170 (2.1.s6, 2.1.s7, 2.2.k3, 2.2.k5, 2.2.k8, 2.2.s2, 2.2.s5); saa-d3-0134..0136 with saa-card-0171..0173 (3.1.s2, 3.2.s3, 3.3.k1). `content:check -- --no-links`: 0 errors.
+- Group 3 written (10 + 10): saa-d3-0137..0142 with saa-card-0174..0179 (3.3.k3, 3.3.k5, 3.3.k7, 3.4.k2, 3.5.k5, 3.5.k6); saa-d4-0125..0128 with saa-card-0180..0183 (4.1.k3, 4.1.k9, 4.1.s5, 4.1.s7). `content:check -- --no-links`: 0 errors.
+- Group 4 written (10 + 10): saa-d4-0129..0138 with saa-card-0184..0193 (4.2.k5, 4.2.k7, 4.2.s4, 4.3.k3, 4.3.k4, 4.3.k5, 4.4.k5, 4.4.k7, 4.4.s3, 4.4.s6). `content:check -- --no-links`: 0 errors.
+- Final checks: `content:check -- --no-links` 0 errors, 3 warnings (coverage minimums only). `content:nearcopy` reject 0 · review 0 · ok 193. Card text (`--dir .local/tmp/cardnc`, 40 files) reject 0 · review 0 · ok 40.
+
+## Batch E review (issue #24) — 2026-12-11, verity
+
+80 items reviewed against their cited AWS pages: 40 questions (saa-d1-0123..0128, saa-d2-0125..0135, saa-d3-0134..0142, saa-d4-0125..0138) and 40 cards (saa-card-0154..0193). 80 published, 0 draft. reviewer verity, reviewedAt 2026-12-11.
+
+Fixes:
+- saa-d1-0123: stem now states accounts predate Nov 2025 in a Region with per-account AZ-name mapping; explanation and whyWrong a aligned; aws-availability-zones source added.
+- saa-d1-0124: explanation says root tasks run on member accounts from the management account or a delegated administrator.
+- saa-d1-0127: DynamoDB Streams source added.
+- saa-d2-0125, 0129: instance-store-lifetime source added (0129 whyWrong a/c/d reworded to what the page states).
+- saa-d2-0126: "beyond the size limit of any single instance".
+- saa-d2-0127: whyWrong d reworded to the local route; NACL and route-priority sources added.
+- saa-d2-0135: replication-requirements and transfer-acceleration sources added.
+- saa-d3-0135: whyWrong b reworded; burstable-credits source added.
+- saa-d3-0136: RDS Multi-AZ single-standby source added.
+- saa-d3-0137: whyWrong a reworded; GSI and DAX concepts sources added.
+- saa-d3-0141: whyWrong c/d reworded.
+- saa-d4-0127: whyWrong d softened.
+- saa-d4-0128: DataSync scheduling/metadata and file gateway sources added.
+- saa-d4-0129: stem ends with a question; unsourced cost claim removed; whyWrong a cites scale limits.
+- saa-d4-0133: backup plan options and RDS backup retention sources added.
+- saa-d4-0135 (flagged): VPN route priority and Well-Architected private-connectivity sources added; answer confirmed.
+- saa-d4-0137 (flagged): explanation clarified (public/Elastic IPv4 charged each direction; same-AZ private IP free); AWS Cost Explorer data-transfer blog added.
+- saa-card-0170: front reworded to "io2 volumes are designed…".
+- saa-card-0185: back reworded to the sourced compute-optimized description; co.html source added.
+- saa-card-0187 (flagged): "cache churn" is on the Strategies page; no change.

@@ -1,0 +1,15 @@
+id: saa-card-0190
+deck: "SAA-C03/d4/AWS Direct Connect"
+bullet: "4.4.k5"
+type: basic
+front: "What is an AWS Direct Connect hosted connection?"
+back: "A connection that an AWS Direct Connect Partner creates and configures for you. You can't request one through the Direct Connect console."
+hint: null
+services: ["AWS Direct Connect"]
+sources: ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

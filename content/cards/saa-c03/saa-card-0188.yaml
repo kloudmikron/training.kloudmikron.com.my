@@ -1,0 +1,15 @@
+id: saa-card-0188
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.k4"
+type: basic
+front: "When you delete an RDS DB instance and choose to retain automated backups, how long are they kept?"
+back: "For the number of days in the backup retention period that was set on the DB instance when you deleted it."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.Retaining.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,32 @@
+id: saa-d1-0126
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.s2"
+services: ["Amazon VPC", "Elastic Load Balancing (ELB)"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs a web application on EC2 instances behind an Application Load Balancer, with an Amazon RDS database. Users must reach the application from the internet only through the load balancer. The instances and the database must not be reachable from the internet, and they do not need internet access. How should the solutions architect place the resources in subnets?"
+options:
+  - { id: a, text: "Put the load balancer, instances and database in public subnets and restrict access by using security groups" }
+  - { id: b, text: "Put the load balancer in public subnets, and the instances and database in private subnets with no internet route" }
+  - { id: c, text: "Put all of the resources in private subnets and make the load balancer internet-facing inside those subnets" }
+  - { id: d, text: "Put the instances in public subnets without public IP addresses and the database in private subnets" }
+correct: [b]
+explanation: "A public subnet has a route to an internet gateway, and a private subnet does not. An internet-facing load balancer in public subnets receives user traffic and reaches its targets by their private IP addresses. Instances and the database in private subnets with no internet gateway route cannot be reached from the internet, which separates the tiers by subnet."
+whyWrong:
+  a: "Security groups filter traffic, but resources in public subnets still have a route to the internet, so one wrong rule or public IP would expose them."
+  c: "An internet-facing load balancer needs public subnets with a route to an internet gateway. In private subnets, users on the internet could not reach it."
+  d: "Public subnets keep an internet gateway route, so the instances could become reachable if a public IP is added later. Private subnets meet the requirement directly."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+tags: ["network-segmentation", "subnets"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

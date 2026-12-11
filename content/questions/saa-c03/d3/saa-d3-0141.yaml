@@ -1,0 +1,32 @@
+id: saa-d3-0141
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k5"
+services: ["Amazon S3", "Amazon VPC"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "EC2 instances in a VPC upload sensor files to an S3 ingestion bucket through a gateway VPC endpoint. A security review found that the bucket accepts uploads from any principal with the right IAM permissions, from any network. The company requires that objects can be written to the bucket only through that VPC endpoint. Which solution will meet this requirement?"
+options:
+  - { id: a, text: "Add an interface VPC endpoint for Amazon S3 and remove the gateway endpoint from the route tables" }
+  - { id: b, text: "Add a bucket policy that denies s3:PutObject unless the aws:SourceVpce key equals the endpoint ID" }
+  - { id: c, text: "Add a NAT gateway to the VPC and allow uploads only from the NAT gateway's Elastic IP address" }
+  - { id: d, text: "Attach a security group to the gateway endpoint that allows HTTPS only from the instances' subnets" }
+correct: [b]
+explanation: "A bucket policy can restrict access to a specific VPC endpoint with the aws:SourceVpce condition key, which takes the endpoint ID. A Deny statement for s3:PutObject when the request did not arrive through that endpoint blocks uploads from every other network path, even for principals that have IAM permissions."
+whyWrong:
+  a: "Changing the endpoint type does not limit who can write to the bucket. Without a bucket policy, uploads from other networks are still allowed."
+  c: "Allowing the NAT gateway address does not use the VPC endpoint, so it does not meet the requirement that writes go only through that endpoint, and other networks are not blocked by the bucket."
+  d: "A gateway endpoint is a target in the route table. Security groups on the instances only filter their own traffic, so they do not stop other networks from writing to the bucket."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+tags: ["ingestion", "vpc-endpoints"]
+compares: [vpc-endpoints]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

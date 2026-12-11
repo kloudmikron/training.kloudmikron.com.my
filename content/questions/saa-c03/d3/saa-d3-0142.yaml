@@ -1,0 +1,31 @@
+id: saa-d3-0142
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.k6"
+services: ["Amazon S3", "Amazon CloudFront"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "Film crews on several continents upload large video files to a single S3 bucket in one AWS Region. Uploads from crews far from that Region are much slower than uploads from crews nearby. The company wants faster uploads over these long distances without changing the bucket's Region. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Turn on S3 Cross-Region Replication to copy each upload to buckets near the crews" }
+  - { id: b, text: "Move the bucket's objects to the S3 Express One Zone storage class for faster writes" }
+  - { id: c, text: "Turn on S3 Transfer Acceleration for the bucket and upload through its accelerate endpoint" }
+  - { id: d, text: "Create an S3 Lifecycle rule that moves uploaded files to S3 Standard-IA after one day" }
+correct: [c]
+explanation: "S3 Transfer Acceleration speeds up transfers of files over long distances between clients and a bucket. Uploads enter at the nearest Amazon CloudFront edge location and then travel to Amazon S3 over an optimized network path. The bucket stays in its Region, and crews only change the endpoint they upload to."
+whyWrong:
+  a: "Replication copies objects after they reach the bucket. It does not make the first upload from a distant crew any faster."
+  b: "S3 Express One Zone speeds up requests from compute in the same Availability Zone. It does not shorten the long-distance network path."
+  d: "Lifecycle transitions change the storage class after upload to cut cost. They have no effect on upload speed."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+tags: ["ingestion", "transfer-speed"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

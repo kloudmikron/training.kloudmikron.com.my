@@ -1,0 +1,31 @@
+id: saa-d2-0133
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k8"
+services: ["Elastic Load Balancing (ELB)", "Amazon EC2 Auto Scaling"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "An Auto Scaling group runs web servers behind an Application Load Balancer. Sometimes the web server process stops responding while the EC2 instance keeps running. The load balancer marks these targets unhealthy and stops sending them traffic, but the Auto Scaling group never replaces them. Which change will make the group replace these instances automatically?"
+options:
+  - { id: a, text: "Lower the load balancer health check interval and the unhealthy threshold on the target group" }
+  - { id: b, text: "Turn on Elastic Load Balancing health checks for the Auto Scaling group in addition to EC2 checks" }
+  - { id: c, text: "Add a CloudWatch alarm on high CPU use that triggers a scaling policy to add more instances" }
+  - { id: d, text: "Turn on cross-zone load balancing so that traffic is spread evenly across all healthy targets" }
+correct: [b]
+explanation: "By default, EC2 Auto Scaling checks instance health with the built-in EC2 status checks, which pass while the instance is running even if the application has stopped. When Elastic Load Balancing health checks are turned on for the group, an instance that fails the load balancer health check is marked unhealthy and replaced."
+whyWrong:
+  a: "Faster health checks only make the load balancer notice the failure sooner. The group still uses EC2 status checks and keeps the broken instances."
+  c: "Scaling out adds healthy capacity but leaves the broken instances running and costing money, and the process may not use much CPU when it hangs."
+  d: "Cross-zone load balancing changes how traffic spreads across zones. It does not change how the Auto Scaling group decides an instance is unhealthy."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+tags: ["load-balancing", "health-checks"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

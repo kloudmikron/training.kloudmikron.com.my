@@ -2399,6 +2399,607 @@
    "sources": [
     "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
    ]
+  },
+  {
+   "id": "saa-card-0154",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "Each AWS Region has at least {{c1::three}} Availability Zones.",
+   "back": "An Availability Zone code is the Region code followed by a letter, for example us-east-2a.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html"
+   ]
+  },
+  {
+   "id": "saa-card-0155",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "cloze",
+   "front": "The root user and each IAM user can register up to {{c1::eight}} MFA devices of any supported type.",
+   "back": "Only one registered MFA device is needed to sign in, so extra devices reduce the risk of being locked out if one is lost.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+   ]
+  },
+  {
+   "id": "saa-card-0156",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "basic",
+   "front": "Can an IAM user group contain other user groups?",
+   "back": "No. User groups can't be nested; they contain only users. A user can belong to many groups, and there is no default group that holds every user.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+   ]
+  },
+  {
+   "id": "saa-card-0157",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "cloze",
+   "front": "In every subnet, AWS reserves the first {{c1::four}} IP addresses and the {{c2::last}} IP address.",
+   "back": "So a /24 subnet has 251 usable addresses. Subnet sizes range from /28 to /16.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+   ]
+  },
+  {
+   "id": "saa-card-0158",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "What does AWS Backup restore testing do?",
+   "back": "It runs scheduled test restores from your recovery points to check that they can be restored, records how long restore jobs take, and then deletes the test resources.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html"
+   ]
+  },
+  {
+   "id": "saa-card-0159",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "basic",
+   "front": "Why are AWS KMS grants often used for temporary permissions?",
+   "back": "You can create a grant, use its permissions and then retire or revoke it, without changing the key policy or any IAM policy. AWS services often use grants this way.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+   ]
+  },
+  {
+   "id": "saa-card-0160",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "With sticky sessions turned on for an Application Load Balancer target group, how is the target chosen?",
+   "back": "The routing algorithm picks only the first target. Later requests from the same client go to that same target. Weighted random routing can't be used with sticky sessions.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+   ]
+  },
+  {
+   "id": "saa-card-0161",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "cloze",
+   "front": "An Auto Scaling group's desired capacity must be at least its {{c1::minimum}} size and at most its {{c2::maximum}} size.",
+   "back": "The group launches the desired number of instances and keeps that number unless scaling policies or scheduled actions change it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html"
+   ]
+  },
+  {
+   "id": "saa-card-0162",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "What is the difference between an internet-facing load balancer and an internal load balancer?",
+   "back": "Internet-facing nodes have public IP addresses and accept internet clients. Internal nodes have only private IPs, so only clients with access to the VPC reach them. Both reach targets by private IP.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+   ]
+  },
+  {
+   "id": "saa-card-0163",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "cloze",
+   "front": "In an SQS redrive policy, {{c1::maxReceiveCount}} is the number of times a consumer can receive a message before SQS moves it to the dead-letter queue.",
+   "back": "Set it high enough to allow retries. Give the dead-letter queue a longer retention period than the source queue.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+   ]
+  },
+  {
+   "id": "saa-card-0164",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "basic",
+   "front": "Which EBS volume types support Multi-Attach, and where must the instances be?",
+   "back": "Provisioned IOPS SSD volumes (io1, io2, and io2a). All attached instances must be in the same Availability Zone as the volume, and each gets full read and write access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+   ]
+  },
+  {
+   "id": "saa-card-0165",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "Besides caching, how can generative AI assistants use Amazon ElastiCache?",
+   "back": "As conversational memory. ElastiCache for Valkey offers low-latency vector search to surface relevant past interactions, plus storage for short-lived session state.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+   ]
+  },
+  {
+   "id": "saa-card-0166",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "IPv6 instances must reach the internet, but nothing on the internet may start an IPv6 connection to them. Which VPC component?",
+   "back": "An egress-only internet gateway. It is horizontally scaled, redundant and highly available, and it allows only outbound-initiated IPv6 traffic.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"
+   ]
+  },
+  {
+   "id": "saa-card-0167",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "Why add jitter to exponential backoff when clients retry failed calls?",
+   "back": "Jitter adds randomness to the wait time, so many clients do not retry at the same moment and overload a service that is trying to recover.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+   ]
+  },
+  {
+   "id": "saa-card-0168",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "cloze",
+   "front": "A target group's deregistration delay defaults to {{c1::300}} seconds and can be set from 0 to {{c2::3600}} seconds.",
+   "back": "During this time the load balancer lets in-flight requests to a deregistering target finish, but it sends that target no new requests.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"
+   ]
+  },
+  {
+   "id": "saa-card-0169",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "basic",
+   "front": "During an Aurora failover, which Aurora Replica is promoted when several share the same priority tier?",
+   "back": "The largest replica. If replicas share both the tier and the size, Aurora promotes an arbitrary one of them. Changing a priority does not start a failover.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+   ]
+  },
+  {
+   "id": "saa-card-0170",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "cloze",
+   "front": "io2 volumes are designed for {{c1::99.999%}} durability; gp2, gp3 and io1 for {{c2::99.8% to 99.9%}}.",
+   "back": "That is an annual failure rate of 0.001% for io2, compared with 0.1% to 0.2% for the other SSD types.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+   ]
+  },
+  {
+   "id": "saa-card-0171",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "cloze",
+   "front": "Amazon S3 supports at least {{c1::3,500}} PUT/COPY/POST/DELETE or {{c2::11,000}} GET/HEAD requests per second per partitioned prefix.",
+   "back": "Rates scale up gradually as traffic grows. Spreading keys across more prefixes lets S3 partition more of them in parallel.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+   ]
+  },
+  {
+   "id": "saa-card-0172",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "In an EC2 instance type such as c7gn.4xlarge, the first letter is the {{c1::series}}, the number is the {{c2::generation}}, and the letters after it are the options.",
+   "back": "The part after the period is the instance size, such as small or 4xlarge, or metal for bare metal instances.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html"
+   ]
+  },
+  {
+   "id": "saa-card-0173",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "How is an RDS Multi-AZ DB cluster laid out?",
+   "back": "One writer DB instance and two readable reader DB instances, in three separate Availability Zones in the same Region, with semisynchronous replication.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+   ]
+  },
+  {
+   "id": "saa-card-0174",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "cloze",
+   "front": "One DynamoDB write unit covers one write of an item up to {{c1::1 KB}}. One read unit covers one strongly consistent read of an item up to {{c2::4 KB}}.",
+   "back": "An eventually consistent read of up to 4 KB needs half a read unit. Larger items consume more units.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html"
+   ]
+  },
+  {
+   "id": "saa-card-0175",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "What does it mean when a client connection to RDS Proxy is pinned?",
+   "back": "Each later transaction on that client connection uses the same underlying database connection until the session ends, so the proxy can't share that connection with other clients.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy-pinning.html"
+   ]
+  },
+  {
+   "id": "saa-card-0176",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "What are the three reasons AWS gives for creating an RDS read replica in a different Region?",
+   "back": "To improve disaster recovery, to scale reads into a Region closer to users, and to make it easier to migrate between Regions.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+   ]
+  },
+  {
+   "id": "saa-card-0177",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "cloze",
+   "front": "A VPC's IPv4 CIDR block can be between a {{c1::/16}} netmask (65,536 addresses) and a {{c2::/28}} netmask (16 addresses).",
+   "back": "You can add secondary IPv4 CIDR blocks to a VPC later if it needs more addresses.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"
+   ]
+  },
+  {
+   "id": "saa-card-0178",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "From which networks can't you reach an S3 gateway endpoint?",
+   "back": "From on-premises networks, from peered VPCs in other Regions, or through a transit gateway. Use an interface endpoint for those paths.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+   ]
+  },
+  {
+   "id": "saa-card-0179",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "cloze",
+   "front": "An S3 multipart upload can have at most {{c1::10,000}} parts, and each part is {{c2::5 MiB}} to 5 GiB.",
+   "back": "The last part has no minimum size.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html"
+   ]
+  },
+  {
+   "id": "saa-card-0180",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Budgets"
+   ],
+   "type": "basic",
+   "front": "What happens if you create a budget before Cost Explorer is enabled?",
+   "back": "AWS Budgets enables Cost Explorer when you create your first budget. The budget's Cost Explorer graph can take up to 24 hours to appear.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html"
+   ]
+  },
+  {
+   "id": "saa-card-0181",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "Which objects does S3 Intelligent-Tiering not monitor or tier automatically?",
+   "back": "Objects smaller than 128 KB. They stay in the Frequent Access tier and are not charged the monitoring and automation fee.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+   ]
+  },
+  {
+   "id": "saa-card-0182",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "Can an S3 Lifecycle rule with the AbortIncompleteMultipartUpload action use a tag-based filter?",
+   "back": "No. A rule with that action cannot specify a tag-based filter, because incomplete uploads have no object tags. Use a prefix filter or apply it to the whole bucket.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+   ]
+  },
+  {
+   "id": "saa-card-0183",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "basic",
+   "front": "Which AWS storage services can an AWS Transfer Family server store files in?",
+   "back": "Amazon S3 buckets and Amazon EFS file systems (NFS).",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+   ]
+  },
+  {
+   "id": "saa-card-0184",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Wavelength"
+   ],
+   "type": "basic",
+   "front": "How does a Wavelength Zone relate to its parent AWS Region?",
+   "back": "A Wavelength Zone is associated with a Region. It is a logical extension of that Region and is managed by the Region's control plane.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+   ]
+  },
+  {
+   "id": "saa-card-0185",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "{{c1::Memory optimized}} EC2 instances are designed to deliver fast performance for workloads that process large data sets {{c2::in memory}}.",
+   "back": "Compute optimized instances are the family for compute intensive applications that benefit from high performance processors.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+   ]
+  },
+  {
+   "id": "saa-card-0186",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "What happens if you stop an RDS DB instance temporarily and leave it stopped?",
+   "back": "Amazon RDS starts it again automatically after 7 days.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html"
+   ]
+  },
+  {
+   "id": "saa-card-0187",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "What is cache churn, the main drawback of the write-through caching strategy?",
+   "back": "Every write goes to the cache, so most cached data may never be read, which wastes resources. Adding a TTL reduces the wasted space.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+   ]
+  },
+  {
+   "id": "saa-card-0188",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "When you delete an RDS DB instance and choose to retain automated backups, how long are they kept?",
+   "back": "For the number of days in the backup retention period that was set on the DB instance when you deleted it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.Retaining.html"
+   ]
+  },
+  {
+   "id": "saa-card-0189",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "When does the DynamoDB Standard-Infrequent Access (Standard-IA) table class fit a table?",
+   "back": "When storage is the dominant cost, for example tables of old order history or application logs that are rarely read.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.TableClasses.html"
+   ]
+  },
+  {
+   "id": "saa-card-0190",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "basic",
+   "front": "What is an AWS Direct Connect hosted connection?",
+   "back": "A connection that an AWS Direct Connect Partner creates and configures for you. You can't request one through the Direct Connect console.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"
+   ]
+  },
+  {
+   "id": "saa-card-0191",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "Can you set the TTL of a Route 53 alias record that points to an AWS resource?",
+   "back": "No. Route 53 uses the default TTL for that resource. An alias to another record in the same hosted zone uses the target record's TTL.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html"
+   ]
+  },
+  {
+   "id": "saa-card-0192",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Global Accelerator"
+   ],
+   "type": "basic",
+   "front": "What entry points does AWS Global Accelerator provide for an accelerator by default?",
+   "back": "Static IP addresses anycast from the AWS edge network: two static IPv4 addresses, or four addresses for dual-stack (two IPv4 and two IPv6).",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+   ]
+  },
+  {
+   "id": "saa-card-0193",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "cloze",
+   "front": "API Gateway throttles requests with the {{c1::token bucket}} algorithm. Throttled clients can receive {{c2::429 Too Many Requests}} responses.",
+   "back": "Clients should retry throttled requests in a way that stays within the limits.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+   ]
   }
  ]
 }

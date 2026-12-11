@@ -1,0 +1,31 @@
+id: saa-d4-0136
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.k7"
+services: ["Amazon Route 53", "Amazon VPC"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs databases and internal services on EC2 instances in three VPCs. Applications use private IP addresses, which break whenever an instance is replaced. The company wants names such as db.corp.internal that resolve only inside its VPCs, with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Create a Route 53 public hosted zone for corp.internal with records for each private IP" }
+  - { id: b, text: "Run DNS servers on EC2 instances in each VPC and set the VPCs to use them as resolvers" }
+  - { id: c, text: "Create a Route 53 private hosted zone for corp.internal and associate it with the VPCs" }
+  - { id: d, text: "Use EC2 user data to write every service name and IP address into each hosts file" }
+correct: [c]
+explanation: "A Route 53 private hosted zone holds records that answer DNS queries only from the VPCs associated with it. The company creates the corp.internal zone, associates all three VPCs, and updates a record when an instance changes. Route 53 runs the DNS service, so there are no servers to manage."
+whyWrong:
+  a: "A public hosted zone answers queries from the internet, which exposes internal names and addresses that must stay private."
+  b: "Self-managed DNS servers work, but the company must patch, scale and keep them highly available."
+  d: "Hosts files must be rewritten on every instance after each change, which is error-prone and does not scale."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html"
+tags: ["dns", "private-dns"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"
