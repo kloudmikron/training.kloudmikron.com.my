@@ -22,6 +22,15 @@ export const accountRoutes = new Hono<AppEnv>()
     const sessions = await forUser(db, user.id)
       .prepare("SELECT created_at, expires_at FROM sessions WHERE user_id = ?1 ORDER BY created_at")
       .all<{ created_at: number; expires_at: number }>();
+    const scoped = forUser(db, user.id);
+    const settings = await scoped.prepare("SELECT new_per_day, time_zone, updated_at FROM user_settings WHERE user_id = ?1").first<{ new_per_day: number; time_zone: string; updated_at: number }>();
+    const cards = await scoped
+      .prepare("SELECT card_id, due, state, stability, reps, lapses, suspended, first_reviewed_at, updated_at FROM card_states WHERE user_id = ?1 ORDER BY card_id")
+      .all<{ card_id: string; due: number; state: number; stability: number; reps: number; lapses: number; suspended: number; first_reviewed_at: number | null; updated_at: number }>();
+    const reviews = await scoped
+      .prepare("SELECT card_id, rating, state_before, reviewed_at, elapsed_ms FROM reviews WHERE user_id = ?1 ORDER BY reviewed_at")
+      .all<{ card_id: string; rating: number; state_before: number; reviewed_at: number; elapsed_ms: number | null }>();
+    const session = await scoped.prepare("SELECT deck, queue, total, done, created_at, updated_at FROM card_sessions WHERE user_id = ?1").first<{ deck: string; queue: string; total: number; done: number; created_at: number; updated_at: number }>();
     c.header("Content-Disposition", 'attachment; filename="kloudmikron-training-data.json"');
     return c.json({
       exportedAt: new Date().toISOString(),
@@ -33,13 +42,32 @@ export const accountRoutes = new Hono<AppEnv>()
         lastSeenAt: iso(profile?.last_seen_at ?? null),
       },
       sessions: sessions.results.map((s) => ({ createdAt: iso(s.created_at), expiresAt: iso(s.expires_at) })),
+      flashCards: {
+        settings: settings ? { newPerDay: settings.new_per_day, timeZone: settings.time_zone, updatedAt: iso(settings.updated_at) } : null,
+        cards: cards.results.map((r) => ({
+          cardId: r.card_id,
+          due: iso(r.due),
+          state: r.state,
+          stability: r.stability,
+          reps: r.reps,
+          lapses: r.lapses,
+          skipped: r.suspended === 1,
+          firstReviewedAt: iso(r.first_reviewed_at),
+          updatedAt: iso(r.updated_at),
+        })),
+        reviews: reviews.results.map((r) => ({ cardId: r.card_id, rating: r.rating, stateBefore: r.state_before, reviewedAt: iso(r.reviewed_at), elapsedMs: r.elapsed_ms })),
+        activeSession: session
+          ? { deck: session.deck, cardsLeft: (JSON.parse(session.queue) as string[]).length, total: session.total, done: session.done, startedAt: iso(session.created_at), updatedAt: iso(session.updated_at) }
+          : null,
+      },
     });
   })
   .delete("/", async (c) => {
     const user = c.get("user")!;
     const db = c.env.DB;
-    // Sessions first, then any pending code for the address, then the account (one transaction).
+    // Study data and sessions first, then any pending code for the address, then the account (one transaction).
     await db.batch([
+      ...["reviews", "card_states", "card_sessions", "user_settings"].map((table) => db.prepare(`DELETE FROM ${table} WHERE user_id = ?1`).bind(user.id)),
       db.prepare("DELETE FROM sessions WHERE user_id = ?1").bind(user.id),
       db.prepare("DELETE FROM login_codes WHERE email = ?1").bind(user.email),
       db.prepare("DELETE FROM dev_outbox WHERE email = ?1").bind(user.email),

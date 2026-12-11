@@ -200,6 +200,9 @@ describe("user isolation", () => {
   it("forUser refuses SQL without the user_id = ?1 filter", () => {
     expect(() => forUser(h.db, "u1").prepare("SELECT * FROM sessions")).toThrow(/user_id = \?1/);
     expect(() => forUser(h.db, "u1").prepare("SELECT * FROM sessions WHERE user_id = ?2")).toThrow();
+    expect(() => forUser(h.db, "u1").prepare("INSERT INTO reviews (user_id, id) VALUES (?1, ?2)")).not.toThrow();
+    expect(() => forUser(h.db, "u1").prepare("INSERT INTO reviews (id, user_id) VALUES (?1, ?2)")).toThrow();
+    expect(() => forUser(h.db, "u1").prepare("INSERT INTO reviews (user_id, id) VALUES (?2, ?1)")).toThrow();
   });
 
   it("forUser only returns the signed-in user's rows", async () => {
