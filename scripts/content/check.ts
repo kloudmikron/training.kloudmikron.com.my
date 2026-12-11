@@ -11,6 +11,7 @@ import { checkBulletIds, lockPathFor, type IdLock } from "./bullet-ids.ts";
 import { existsSync } from "node:fs";
 import { checkLinks } from "./links.ts";
 import { examSchema } from "./schema.ts";
+import { BUNDLE_PATH, buildBundle, serialize } from "./bundle.ts";
 
 const root = resolve(import.meta.dirname, "../..");
 const args = process.argv.slice(2);
@@ -20,6 +21,15 @@ const json = args.includes("--json");
 const only = args.includes("--exam") ? args[args.indexOf("--exam") + 1] : undefined;
 
 let failed = false;
+
+// The app ships src/shared/cards.generated.json; it must match the published cards exactly.
+if (!only) {
+  const current = existsSync(BUNDLE_PATH) ? readFileSync(BUNDLE_PATH, "utf8").replace(/\r\n/g, "\n") : "";
+  if (current !== serialize(buildBundle())) {
+    console.error("error   src/shared/cards.generated.json is stale: run npm run content:bundle");
+    failed = true;
+  }
+}
 const examFiles = readdirSync(join(root, "content/exams")).filter((f) => f.endsWith(".json") && (!only || f === `${only}.json`));
 if (!examFiles.length) {
   console.error("No exam configs found.");

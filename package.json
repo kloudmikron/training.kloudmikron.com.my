@@ -12,6 +12,7 @@
     "test": "vitest run",
     "content:check": "tsx scripts/content/check.ts",
     "content:check:launch": "tsx scripts/content/check.ts --launch",
+    "content:bundle": "tsx scripts/content/bundle.ts",
     "content:nearcopy": "tsx scripts/content/nearcopy.ts",
     "content:legacy-stats": "tsx scripts/content/legacy-stats.ts",
     "content:ids": "tsx scripts/content/ids.ts",

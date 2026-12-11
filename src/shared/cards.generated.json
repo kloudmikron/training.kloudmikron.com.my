@@ -1,0 +1,1256 @@
+{
+ "exams": [
+  {
+   "code": "SAA-C03",
+   "name": "Solutions Architect – Associate",
+   "domains": [
+    {
+     "id": "d1",
+     "name": "Design Secure Architectures"
+    },
+    {
+     "id": "d2",
+     "name": "Design Resilient Architectures"
+    },
+    {
+     "id": "d3",
+     "name": "Design High-Performing Architectures"
+    },
+    {
+     "id": "d4",
+     "name": "Design Cost-Optimized Architectures"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "saa-card-0001",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "Under the AWS shared responsibility model, which three example controls are 'shared controls' for AWS and the customer?",
+   "back": "Patch management, configuration management, and awareness and training. AWS handles its infrastructure and employees; the customer handles its guest OS, applications and own staff.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+   ]
+  },
+  {
+   "id": "saa-card-0002",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "basic",
+   "front": "Do service control policies (SCPs) restrict users and roles in the organization's management account?",
+   "back": "No. SCPs don't affect users or roles in the management account; they apply to member accounts.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+   ]
+  },
+  {
+   "id": "saa-card-0003",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "cloze",
+   "front": "Network ACLs are {{c1::stateless}}, so return traffic needs its own allow rule; security groups are {{c2::stateful}}.",
+   "back": "Stateful security groups save information about earlier traffic, so responses to allowed traffic are allowed automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+   ]
+  },
+  {
+   "id": "saa-card-0004",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Macie"
+   ],
+   "type": "basic",
+   "front": "What does Amazon Macie do?",
+   "back": "Discovers sensitive data, such as personally identifiable information (PII), in Amazon S3 by using machine learning and pattern matching.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+   ]
+  },
+  {
+   "id": "saa-card-0005",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Firewall Manager",
+    "AWS Organizations"
+   ],
+   "type": "basic",
+   "front": "Which three prerequisites must be in place before AWS Firewall Manager can manage security policies?",
+   "back": "Accounts joined to AWS Organizations, one Firewall Manager administrator account, and AWS Config enabled.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/fms-prereq.html",
+    "https://docs.aws.amazon.com/waf/latest/developerguide/enable-config.html"
+   ]
+  },
+  {
+   "id": "saa-card-0006",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Site-to-Site VPN"
+   ],
+   "type": "cloze",
+   "front": "Each AWS Site-to-Site VPN connection has {{c1::two}} tunnels, each with its own public IP address.",
+   "back": "Configure both tunnels on the customer gateway device for redundancy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"
+   ]
+  },
+  {
+   "id": "saa-card-0007",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "cloze",
+   "front": "AWS KMS automatic key rotation defaults to every {{c1::365 days}}; you can set a rotation period from {{c2::90 to 2,560 days}}.",
+   "back": "If RotationPeriodInDays isn't specified when rotation is enabled, KMS uses 365 days.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.html"
+   ]
+  },
+  {
+   "id": "saa-card-0008",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Config"
+   ],
+   "type": "basic",
+   "front": "What does AWS Config provide that helps with compliance audits?",
+   "back": "A record of resource configurations and how they change over time, plus AWS Config rules that evaluate configuration settings against desired settings.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+   ]
+  },
+  {
+   "id": "saa-card-0009",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "An administrator wants a least-privilege policy built from the permissions a role actually used in the last 90 days. Which feature?",
+   "back": "IAM Access Analyzer policy generation. It reviews AWS CloudTrail logs and generates a policy template with the permissions used.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html"
+   ]
+  },
+  {
+   "id": "saa-card-0010",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS STS",
+    "IAM"
+   ],
+   "type": "cloze",
+   "front": "An AWS STS AssumeRole session lasts {{c1::1 hour}} by default, and a role's maximum session duration can be set up to {{c2::12 hours}}.",
+   "back": "Role chaining (assuming a role from a role session) limits the session to one hour.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+   ]
+  },
+  {
+   "id": "saa-card-0011",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS PrivateLink",
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "What does AWS create in your subnet when you add an interface VPC endpoint?",
+   "back": "An endpoint network interface with a private IP address from the subnet. It is the entry point for traffic to the service.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html",
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
+   ]
+  },
+  {
+   "id": "saa-card-0012",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Systems Manager"
+   ],
+   "type": "cloze",
+   "front": "A Systems Manager Parameter Store standard parameter value can be up to {{c1::4 KB}}; an advanced parameter value up to {{c2::8 KB}}.",
+   "back": "Standard tier allows 10,000 parameters per account and Region; advanced tier allows 100,000.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html"
+   ]
+  },
+  {
+   "id": "saa-card-0013",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Shield"
+   ],
+   "type": "basic",
+   "front": "What does AWS Shield Standard cost, and which attacks does it defend against?",
+   "back": "No additional charge; protection is automatic for all AWS customers. It defends against the most common network and transport layer DDoS attacks.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html"
+   ]
+  },
+  {
+   "id": "saa-card-0014",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Certificate Manager (ACM)",
+    "Amazon CloudFront"
+   ],
+   "type": "basic",
+   "front": "In which Region must you request or import an ACM certificate to use it with Amazon CloudFront?",
+   "back": "US East (N. Virginia), us-east-1.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+   ]
+  },
+  {
+   "id": "saa-card-0015",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "How does an S3 Object Lock legal hold differ from a retention period?",
+   "back": "A legal hold has no expiration date and stays until removed. Any user with the s3:PutObjectLegalHold permission can place or remove it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+   ]
+  },
+  {
+   "id": "saa-card-0016",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Fargate",
+    "Amazon ECS"
+   ],
+   "type": "scenario",
+   "front": "A team moving applications into containers on Amazon ECS doesn't want to provision, configure or scale clusters of EC2 instances. Which compute option?",
+   "back": "AWS Fargate.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+   ]
+  },
+  {
+   "id": "saa-card-0017",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "At which OSI layer does a Network Load Balancer work, and how does it provide static IP addresses?",
+   "back": "Layer 4. Each load balancer node gets a static IP address in its Availability Zone, and you can optionally associate one Elastic IP address per subnet.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+   ]
+  },
+  {
+   "id": "saa-card-0018",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SNS",
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "One order event must reach several independent Amazon SQS queues for asynchronous processing. Which pattern?",
+   "back": "Fanout: publish to an Amazon SNS topic that each SQS queue subscribes to; SNS sends the message to every subscribed queue.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+   ]
+  },
+  {
+   "id": "saa-card-0019",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Textract"
+   ],
+   "type": "basic",
+   "front": "What can Amazon Textract extract from images and scans of documents?",
+   "back": "Printed text, handwriting, forms, tables and layout information.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0020",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "Which disaster recovery strategy serves traffic from every Region it is deployed in, and how does it rank on cost and complexity?",
+   "back": "Multi-site active/active. It is the most complex and costly disaster recovery approach.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ]
+  },
+  {
+   "id": "saa-card-0021",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS CloudFormation"
+   ],
+   "type": "basic",
+   "front": "What does AWS CloudFormation drift detection tell you?",
+   "back": "Whether a stack's actual configuration differs from its expected configuration, for example a resource property that was changed or deleted.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+   ]
+  },
+  {
+   "id": "saa-card-0022",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "scenario",
+   "front": "A team wants configurable scripts that run on a schedule to monitor its endpoints and APIs. Which feature?",
+   "back": "Amazon CloudWatch Synthetics canaries.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html"
+   ]
+  },
+  {
+   "id": "saa-card-0023",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "cloze",
+   "front": "{{c1::RPO}} is the maximum acceptable time since the last data recovery point; {{c2::RTO}} is the maximum acceptable delay between interruption and restoration of service.",
+   "back": "RPO limits acceptable data loss; RTO limits acceptable downtime.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"
+   ]
+  },
+  {
+   "id": "saa-card-0024",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "cloze",
+   "front": "API Gateway caching has a default TTL of {{c1::300 seconds}} and a maximum TTL of {{c2::3,600 seconds}}.",
+   "back": "A TTL of 0 disables caching.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+   ]
+  },
+  {
+   "id": "saa-card-0025",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "scenario",
+   "front": "A Step Functions workflow must pause until an external approval system returns a result. Which service integration pattern?",
+   "back": "The callback pattern (.waitForTaskToken). The task waits until the token is returned with SendTaskSuccess or SendTaskFailure. Standard Workflows only.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html"
+   ]
+  },
+  {
+   "id": "saa-card-0026",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "What does Amazon Route 53 failover routing do?",
+   "back": "Routes traffic to a resource while it is healthy and to a different resource when the first one is unhealthy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html"
+   ]
+  },
+  {
+   "id": "saa-card-0027",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "cloze",
+   "front": "Amazon RDS Proxy can reduce failover times for Aurora and RDS databases by up to {{c1::66%}}.",
+   "back": "AWS states this figure for RDS and Aurora Multi-AZ databases.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/rds/proxy/"
+   ]
+  },
+  {
+   "id": "saa-card-0028",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "How can an Elastic IP address help a legacy application that clients reach at one fixed public IP address?",
+   "back": "If the instance fails, you can quickly remap the Elastic IP address to another instance in your account, masking the failure.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+   ]
+  },
+  {
+   "id": "saa-card-0029",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Wavelength"
+   ],
+   "type": "basic",
+   "front": "In a Wavelength Zone, which gateway carries traffic between the subnet and the telecommunication carrier network?",
+   "back": "A carrier gateway. It allows inbound traffic from the carrier network and outbound traffic to the carrier network and the internet.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html"
+   ]
+  },
+  {
+   "id": "saa-card-0030",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Neptune"
+   ],
+   "type": "basic",
+   "front": "Amazon Neptune is a graph database for highly connected datasets. Which query languages does it support?",
+   "back": "Gremlin and openCypher for property graphs, and SPARQL for RDF.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+   ]
+  },
+  {
+   "id": "saa-card-0031",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon OpenSearch Service"
+   ],
+   "type": "basic",
+   "front": "Which use cases is the OpenSearch engine in Amazon OpenSearch Service built for, and which tool visualizes the data?",
+   "back": "Log analytics, real-time application monitoring and clickstream analysis. OpenSearch Dashboards provides the visualization.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0032",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "cloze",
+   "front": "A Kinesis data stream keeps records for {{c1::24 hours}} by default, and retention can be raised to {{c2::365 days}}.",
+   "back": "The maximum is 8,760 hours (365 days).",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+   ]
+  },
+  {
+   "id": "saa-card-0033",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "cloze",
+   "front": "In provisioned mode, each Kinesis Data Streams shard supports writes of up to {{c1::1 MB per second or 1,000 records per second}}.",
+   "back": "Reads: up to 2 MB per second or 2,000 records per second per shard.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+   ]
+  },
+  {
+   "id": "saa-card-0034",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Glue"
+   ],
+   "type": "basic",
+   "front": "What does an AWS Glue crawler do?",
+   "back": "Connects to a data store, infers the schema of the data, and writes table metadata to the AWS Glue Data Catalog.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+   ]
+  },
+  {
+   "id": "saa-card-0035",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "cloze",
+   "front": "You can configure Lambda function memory from {{c1::128 MB}} to {{c2::10,240 MB}} in 1-MB increments.",
+   "back": "128 MB is the default setting and also the lowest possible value.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+   ]
+  },
+  {
+   "id": "saa-card-0036",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon CloudFront",
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "Which CloudFront feature does AWS recommend for restricting access to an Amazon S3 origin, instead of legacy origin access identity (OAI)?",
+   "back": "Origin access control (OAC), with an S3 bucket policy that allows the CloudFront service principal to access the bucket.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+   ]
+  },
+  {
+   "id": "saa-card-0037",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "VPC A is peered with VPC B, and VPC B is peered with VPC C. Can A reach C through B?",
+   "back": "No. VPC peering does not support transitive peering relationships.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+   ]
+  },
+  {
+   "id": "saa-card-0038",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lake Formation"
+   ],
+   "type": "basic",
+   "front": "Why does Lake Formation tag-based access control (LF-TBAC) scale better than named-resource grants?",
+   "back": "You grant on LF-Tags attached to Data Catalog resources, so grants grow as principals plus resources, not principals times resources.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html"
+   ]
+  },
+  {
+   "id": "saa-card-0039",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "cloze",
+   "front": "An Amazon EBS volume and the EC2 instance it is attached to must be in the {{c1::same Availability Zone}}.",
+   "back": "EBS provides block storage volumes that attach within their own Availability Zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+   ]
+  },
+  {
+   "id": "saa-card-0040",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "cloze",
+   "front": "The default Amazon SQS visibility timeout is {{c1::30 seconds}}, and the maximum is {{c2::12 hours}}.",
+   "back": "The 12-hour limit counts from when the message is first received.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   ]
+  },
+  {
+   "id": "saa-card-0041",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "What is an Amazon S3 access point?",
+   "back": "A named network endpoint attached to a data source such as a bucket. Each access point enforces its own access point policy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
+   ]
+  },
+  {
+   "id": "saa-card-0042",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Budgets"
+   ],
+   "type": "basic",
+   "front": "Which AWS Budgets alerts can warn you before a cost overrun happens?",
+   "back": "Notifications on forecasted spend, sent when you are forecasted to exceed the budgeted amount. Budgets can also alert on actual spend after it accrues.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+   ]
+  },
+  {
+   "id": "saa-card-0043",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Savings Plans"
+   ],
+   "type": "basic",
+   "front": "How do Compute Savings Plans differ from EC2 Instance Savings Plans in what they cover?",
+   "back": "Compute Savings Plans apply to EC2 usage regardless of family, size, Region, OS or tenancy, plus Fargate and Lambda. EC2 Instance Savings Plans cover one instance family in one Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+   ]
+  },
+  {
+   "id": "saa-card-0044",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Outposts"
+   ],
+   "type": "scenario",
+   "front": "A site with limited space and small capacity needs wants AWS infrastructure on premises. Which AWS Outposts form factor?",
+   "back": "Outposts servers (industry-standard 1U or 2U). Outposts racks are industry-standard 42U racks.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+   ]
+  },
+  {
+   "id": "saa-card-0045",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "To hibernate, a Linux EC2 instance must have less than {{c1::150 GiB}} of RAM and an {{c2::encrypted EBS}} root volume.",
+   "back": "You can't enable hibernation on an existing instance; enable it at launch.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html"
+   ]
+  },
+  {
+   "id": "saa-card-0046",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "What must you do before you change the instance type (scale vertically) of an EBS-backed EC2 instance?",
+   "back": "Stop the instance. Its instance type can be changed only while it is stopped.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-type-of-ebs-backed-instance.html"
+   ]
+  },
+  {
+   "id": "saa-card-0047",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Keyspaces"
+   ],
+   "type": "basic",
+   "front": "What are the two Amazon Keyspaces read/write capacity modes, and which is the default?",
+   "back": "On-demand (the default), with pay-per-request pricing, and provisioned.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/keyspaces/latest/devguide/ReadWriteCapacityMode.html",
+    "https://docs.aws.amazon.com/keyspaces/latest/devguide/ReadWriteCapacityMode.OnDemand.html"
+   ]
+  },
+  {
+   "id": "saa-card-0048",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS DMS"
+   ],
+   "type": "scenario",
+   "front": "After an AWS DMS migration, a team must confirm that every row arrived intact on the target. Which DMS feature?",
+   "back": "Data validation. DMS compares each row in the source with its corresponding row on the target.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html"
+   ]
+  },
+  {
+   "id": "saa-card-0049",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3",
+    "Amazon S3 Glacier"
+   ],
+   "type": "cloze",
+   "front": "Objects in the S3 Glacier Deep Archive storage class have a minimum storage duration of {{c1::180 days}}.",
+   "back": "For comparison, Glacier Instant Retrieval and Glacier Flexible Retrieval are 90 days each, and Standard-IA is 30 days.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+   ]
+  },
+  {
+   "id": "saa-card-0050",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS DMS"
+   ],
+   "type": "basic",
+   "front": "How do AWS DMS homogeneous data migrations move data between like engines, such as PostgreSQL to Aurora PostgreSQL?",
+   "back": "They use native database tools for like-to-like migrations.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/data-migrations.html"
+   ]
+  },
+  {
+   "id": "saa-card-0051",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Resource Access Manager (AWS RAM)"
+   ],
+   "type": "basic",
+   "front": "With AWS RAM, who can you share a resource with inside AWS Organizations?",
+   "back": "All accounts in the organization or only accounts in specified OUs. You can also share with individual accounts and with IAM roles and users.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0052",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "cloze",
+   "front": "Since {{c1::January 5, 2023}}, Amazon S3 encrypts every new object upload with {{c2::SSE-S3}} by default, at no extra cost.",
+   "back": "SSE-S3 uses 256-bit Advanced Encryption Standard (AES-256) and needs no change to applications.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"
+   ]
+  },
+  {
+   "id": "saa-card-0053",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Cognito"
+   ],
+   "type": "basic",
+   "front": "What is the difference between an Amazon Cognito user pool and an identity pool?",
+   "back": "A user pool is a user directory that signs users in and issues JSON web tokens. An identity pool exchanges a trusted token for temporary, limited-privilege AWS credentials.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+   ]
+  },
+  {
+   "id": "saa-card-0054",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "cloze",
+   "front": "An inbound security group rule names a {{c1::source}}; an outbound rule names a {{c2::destination}}. Both also set a protocol and port range.",
+   "back": "Every new VPC comes with a default security group, which you can use or replace with your own.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+   ]
+  },
+  {
+   "id": "saa-card-0055",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "cloze",
+   "front": "Network ACL rules are numbered 1 to {{c1::32766}} and are evaluated starting with the {{c2::lowest}} number.",
+   "back": "As soon as traffic matches a rule, that rule applies and no later rules are evaluated, so leave gaps between numbers for new rules.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+   ]
+  },
+  {
+   "id": "saa-card-0056",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "basic",
+   "front": "Does AWS Direct Connect encrypt traffic in transit by default?",
+   "back": "No. Direct Connect traffic is not encrypted by default. Add encryption with an IPsec VPN over Direct Connect, or with MACsec on connections that support it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+   ]
+  },
+  {
+   "id": "saa-card-0057",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "Which bucket setting must be on for both the source and destination buckets before S3 Replication works?",
+   "back": "S3 Versioning must be enabled on both buckets. Amazon S3 also needs permission to replicate objects for you.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html"
+   ]
+  },
+  {
+   "id": "saa-card-0058",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "How do S3 Object Lock compliance mode and governance mode differ?",
+   "back": "Compliance mode: no user, including the root user, can overwrite or delete a protected object version. Governance mode: users with special permissions can change or remove the lock.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+   ]
+  },
+  {
+   "id": "saa-card-0059",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Config"
+   ],
+   "type": "basic",
+   "front": "What is an AWS Config conformance pack?",
+   "back": "A collection of AWS Config rules and remediation actions that you deploy as a single entity in an account and Region, or across an organization.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
+   ]
+  },
+  {
+   "id": "saa-card-0060",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS WAF"
+   ],
+   "type": "basic",
+   "front": "What does an AWS WAF rate-based rule do?",
+   "back": "It counts incoming requests, groups them by the keys you choose, such as IP address, and rate limits a group whose requests arrive too fast within the evaluation window.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"
+   ]
+  },
+  {
+   "id": "saa-card-0061",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "What is a Lambda function URL?",
+   "back": "A dedicated HTTP(S) endpoint for one Lambda function, which you create in the Lambda console or with the Lambda API.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html"
+   ]
+  },
+  {
+   "id": "saa-card-0062",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "scenario",
+   "front": "A team wants to resend last week's events from an EventBridge event bus to a fixed target after a bug fix. Which feature helps?",
+   "back": "Archive and replay. An archive stores events from one event bus; you replay them later. AWS recommends waiting about 10 minutes after archiving before you replay.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html"
+   ]
+  },
+  {
+   "id": "saa-card-0063",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "cloze",
+   "front": "A CloudWatch alarm is always in one of three states: OK, {{c1::ALARM}} or {{c2::INSUFFICIENT_DATA}}.",
+   "back": "INSUFFICIENT_DATA means the alarm just started, the metric is not available, or there is not enough data to decide the state.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+   ]
+  },
+  {
+   "id": "saa-card-0064",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "cloze",
+   "front": "On an Application Load Balancer, cross-zone load balancing is {{c1::always on}} at the load balancer level. On Network and Gateway Load Balancers it is {{c2::off}} by default.",
+   "back": "For an ALB you can turn cross-zone load balancing off at the target group level.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+   ]
+  },
+  {
+   "id": "saa-card-0065",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "Can the standby instance in an RDS Multi-AZ instance deployment serve read traffic?",
+   "back": "No. The standby receives synchronous replication for failover only. It is a high-availability feature, not a read-scaling solution.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+   ]
+  },
+  {
+   "id": "saa-card-0066",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "cloze",
+   "front": "AWS Transfer Family supports file transfers over SFTP, {{c1::AS2}}, FTPS and FTP, plus browser-based transfers.",
+   "back": "It is a fully managed service, so you run no file transfer servers yourself.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+   ]
+  },
+  {
+   "id": "saa-card-0067",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Rekognition"
+   ],
+   "type": "basic",
+   "front": "What can Amazon Rekognition do with images and videos?",
+   "back": "Detect objects, scenes, text and unsafe content, and compare faces, with no machine learning expertise needed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0068",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Lex"
+   ],
+   "type": "basic",
+   "front": "Which AWS service builds conversational interfaces, such as chatbots, that use voice and text?",
+   "back": "Amazon Lex V2. It provides natural language understanding and automatic speech recognition for applications.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0069",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon DocumentDB"
+   ],
+   "type": "basic",
+   "front": "Why can many MongoDB applications move to Amazon DocumentDB with few code changes?",
+   "back": "Amazon DocumentDB is MongoDB compatible, so the same application code, drivers and tools often work as they are.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0070",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A Lambda-backed API must answer first requests without cold-start delay during a known daily peak. Which Lambda feature fits?",
+   "back": "Provisioned concurrency. It keeps pre-initialized execution environments ready to respond immediately.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+   ]
+  },
+  {
+   "id": "saa-card-0071",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "cloze",
+   "front": "Step Functions Standard workflows can run for up to {{c1::one year}}; Express workflows for up to {{c2::five minutes}}.",
+   "back": "Express workflows use an at-least-once execution model; Standard workflows run exactly once.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
+   ]
+  },
+  {
+   "id": "saa-card-0072",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "basic",
+   "front": "What does Amazon Data Firehose do?",
+   "back": "It is a fully managed service that delivers real-time streaming data to destinations such as Amazon S3, Amazon Redshift, Amazon OpenSearch Service, Splunk and HTTP endpoints.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+   ]
+  },
+  {
+   "id": "saa-card-0073",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "cloze",
+   "front": "AWS recommends multipart upload for objects of {{c1::100 MB}} or larger.",
+   "back": "Parts upload independently and in parallel, and a failed part can be retried without restarting the whole upload.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+   ]
+  },
+  {
+   "id": "saa-card-0074",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "A rack-level spread placement group can span Availability Zones and holds at most {{c1::seven}} running instances per Availability Zone.",
+   "back": "For example, 21 instances across three Availability Zones, each on separate racks.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"
+   ]
+  },
+  {
+   "id": "saa-card-0075",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A CloudFront distribution needs edge code that calls a third-party library and runs for several milliseconds. CloudFront Functions or Lambda@Edge?",
+   "back": "Lambda@Edge. CloudFront Functions suit lightweight, short-running work such as cache key normalization.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+   ]
+  },
+  {
+   "id": "saa-card-0076",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "cloze",
+   "front": "With enhanced fan-out, each registered consumer gets its own dedicated read throughput of up to {{c1::2 MB}} per second per shard.",
+   "back": "Consumers no longer share the shard's read throughput with each other.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"
+   ]
+  },
+  {
+   "id": "saa-card-0077",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon ECS"
+   ],
+   "type": "basic",
+   "front": "What is an Amazon ECS task definition?",
+   "back": "A blueprint for your application: a JSON text file that describes the parameters and one or more containers that form the application.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html"
+   ]
+  },
+  {
+   "id": "saa-card-0078",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "What do DynamoDB global tables give you?",
+   "back": "A multi-active table replicated across AWS Regions, and optionally across accounts, with no replication solution to build or run.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+   ]
+  },
+  {
+   "id": "saa-card-0079",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "cloze",
+   "front": "Lambda charges for the number of {{c1::requests}} and for {{c2::duration}}.",
+   "back": "Duration is metered per 1 ms and priced by the memory allocated, in GB-seconds.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/lambda/pricing/"
+   ]
+  },
+  {
+   "id": "saa-card-0080",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "EC2 sends a Spot Instance interruption notice {{c1::two minutes}} before it stops or terminates the instance.",
+   "back": "If the interruption behavior is hibernate, there is no two-minute warning; hibernation starts right away.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html"
+   ]
+  },
+  {
+   "id": "saa-card-0081",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "cloze",
+   "front": "Maximum throughput per volume: st1 up to {{c1::500 MiB/s}}, sc1 up to {{c2::250 MiB/s}}.",
+   "back": "Both HDD types support sizes from 125 GiB to 16 TiB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+   ]
+  }
+ ]
+}
