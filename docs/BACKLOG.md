@@ -14,9 +14,9 @@ Updated 2026-12-11. Launch target (decision 0003): 459 published questions and 4
 - [ ] Content toward 459/459: about 8 more batches of 40 + 40 (306 + 306 to go) (Quill writes → near-copy → Verity publishes)
 
 ## Next (exam simulator)
-- [ ] Seed published questions into the Worker bundle or D1
-- [ ] Attempts + answers tables, server `endsAt`, autosave, resume, flag, navigator, auto-submit
-- [ ] Results: raw score, Estimated scaled score, per-domain breakdown, explanations, sources, report button
+- [x] Exam engine API: Worker question bundle, attempts + answers tables, server `endsAt`, autosave, resume, flag, auto-submit, scoring and results (decision 0014)
+- [ ] Exam screens (beta label): start, question with navigator, flag and countdown, review, submit, results with the Estimated label
+- [ ] Report button on a question
 - [ ] Domain drill, then "add missed questions to cards"
 
 ## Later
