@@ -105,7 +105,7 @@ test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
 
 test("cloze cards hide their blanks until the answer is shown", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-cloze"));
-  await page.getByRole("combobox", { name: "Service" }).selectOption({ label: "Amazon VPC (5)" });
+  await page.getByRole("combobox", { name: "Service" }).selectOption("SAA-C03/s/Amazon VPC");
   await page.getByRole("button", { name: "Study Amazon VPC" }).click();
   for (let i = 0; i < 10; i++) {
     await expect(front(page)).not.toBeEmpty();
