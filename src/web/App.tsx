@@ -7,6 +7,9 @@ import { Button, buttonVariants } from "./components/ui/button.tsx";
 import { Input } from "./components/ui/input.tsx";
 import { Label } from "./components/ui/label.tsx";
 import { Turnstile } from "./components/Turnstile.tsx";
+import { ExamAttempt } from "./exams/ExamAttempt.tsx";
+import { ExamsHome } from "./exams/ExamsHome.tsx";
+import { attemptIdFrom } from "./exams/format.ts";
 import { t } from "./i18n/index.ts";
 import { linkClick, navigate, navigatedInApp, PATHS, usePath } from "./router.ts";
 
@@ -90,7 +93,7 @@ function usePageHeading(afterAction: boolean) {
 }
 
 function NavLink({ to, path, children }: { to: string; path: string; children: string }) {
-  const current = path === to || (to === PATHS.home && path === PATHS.study);
+  const current = path === to || (to === PATHS.home && path === PATHS.study) || (to === PATHS.exams && path.startsWith(`${PATHS.exams}/`));
   return (
     <a href={to} onClick={linkClick(to)} aria-current={current ? "page" : undefined} className={`inline-block py-2 underline-offset-4 hover:underline ${current ? "font-semibold underline" : ""}`}>
       {children}
@@ -102,6 +105,9 @@ function SignedIn({ user, path, afterAction, onSignedOut, onDeleted }: { user: U
   const heading = usePageHeading(afterAction);
   if (path === PATHS.account) return <Account user={user} onSignedOut={onSignedOut} onDeleted={onDeleted} headingRef={heading} />;
   if (path === PATHS.study) return <Study headingRef={heading} />;
+  if (path === PATHS.exams) return <ExamsHome headingRef={heading} />;
+  const attemptId = attemptIdFrom(path);
+  if (attemptId) return <ExamAttempt id={attemptId} headingRef={heading} />;
   return <CardsHome headingRef={heading} />;
 }
 
@@ -296,7 +302,8 @@ export function App() {
   useEffect(() => void me().then(setUser), []);
   const changeUser = (u: User | null, message: string | null = null) => {
     setUserAction(true);
-    if (window.location.pathname === PATHS.account || window.location.pathname === PATHS.study) navigate(PATHS.home);
+    const where = window.location.pathname;
+    if (where === PATHS.account || where === PATHS.study || where === PATHS.exams || where.startsWith(`${PATHS.exams}/`)) navigate(PATHS.home);
     setNotice(message);
     setUser(u);
   };
@@ -318,6 +325,11 @@ export function App() {
                 <li>
                   <NavLink to={PATHS.home} path={path}>
                     {t("nav.cards")}
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink to={PATHS.exams} path={path}>
+                    {t("nav.exams")}
                   </NavLink>
                 </li>
                 <li>

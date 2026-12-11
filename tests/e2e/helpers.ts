@@ -36,3 +36,30 @@ export async function openAccount(page: Page, email: string) {
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
   await expect(page.getByTestId("signed-in-as")).toHaveText(`Signed in as ${email}`);
 }
+
+export const DOMAIN = "Design Secure Architectures";
+
+export async function openExams(page: Page) {
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Exams" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /Exam practice/ })).toBeVisible();
+}
+
+/** Answers the question on screen: the first option, or the first N for "Choose N answers". */
+export async function answerCurrent(page: Page) {
+  const radios = page.getByRole("radio");
+  if (await radios.count()) return radios.first().check();
+  const n = Number((await page.getByText(/Choose \d answers/).textContent())!.match(/Choose (\d)/)![1]);
+  const boxes = page.getByRole("group").getByRole("checkbox");
+  for (let i = 0; i < n; i++) await boxes.nth(i).check();
+}
+
+export async function startDrill(page: Page, { count = "10", timed = false } = {}) {
+  await page.getByLabel("Domain", { exact: true }).selectOption({ label: DOMAIN });
+  await page.getByLabel("Questions", { exact: true }).selectOption(count);
+  await page.getByLabel("Use a timer").setChecked(timed);
+  await page.getByRole("button", { name: "Start drill" }).click();
+  await expect(page).toHaveURL(/\/exams\/[^/]+$/);
+  // A new page: focus goes to its h1, as on every page change.
+  await expect(page.getByRole("heading", { level: 1, name: /SAA-C03 drill/ })).toBeFocused();
+  await expect(page.getByRole("heading", { name: `Question 1 of ${count}` })).toBeVisible();
+}
