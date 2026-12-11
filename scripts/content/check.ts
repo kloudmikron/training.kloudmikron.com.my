@@ -12,7 +12,7 @@ import { checkBulletIds, lockPathFor, type IdLock } from "./bullet-ids.ts";
 import { existsSync } from "node:fs";
 import { checkLinks } from "./links.ts";
 import { examSchema } from "./schema.ts";
-import { BUNDLE_PATH, buildBundle, serialize } from "./bundle.ts";
+import { BUNDLE_PATH, buildBundle, buildQuestionBundle, QUESTION_BUNDLE_PATH, serialize } from "./bundle.ts";
 
 const root = resolve(import.meta.dirname, "../..");
 const args = process.argv.slice(2);
@@ -23,12 +23,18 @@ const only = args.includes("--exam") ? args[args.indexOf("--exam") + 1] : undefi
 
 let failed = false;
 
-// The app ships src/shared/cards.generated.json; it must match the published cards exactly.
+// The app ships the card and question bundles; each must match the published items exactly.
 if (!only) {
-  const current = existsSync(BUNDLE_PATH) ? readFileSync(BUNDLE_PATH, "utf8").replace(/\r\n/g, "\n") : "";
-  if (current !== serialize(buildBundle())) {
-    console.error("error   src/shared/cards.generated.json is stale: run npm run content:bundle");
-    failed = true;
+  const bundles = [
+    ["src/shared/cards.generated.json", BUNDLE_PATH, () => serialize(buildBundle())],
+    ["src/worker/questions.generated.json", QUESTION_BUNDLE_PATH, () => serialize(buildQuestionBundle())],
+  ] as const;
+  for (const [name, path, build] of bundles) {
+    const current = existsSync(path) ? readFileSync(path, "utf8").replace(/\r\n/g, "\n") : "";
+    if (current !== build()) {
+      console.error(`error   ${name} is stale: run npm run content:bundle`);
+      failed = true;
+    }
   }
 }
 const examFiles = readdirSync(join(root, "content/exams")).filter((f) => f.endsWith(".json") && (!only || f === `${only}.json`));
