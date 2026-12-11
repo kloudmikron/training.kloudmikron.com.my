@@ -1,0 +1,15 @@
+id: saa-card-0135
+deck: "SAA-C03/d2/Amazon EFS"
+bullet: "2.1.k13"
+type: basic
+front: "What decides between Amazon EBS, Amazon EFS, Amazon FSx and Amazon S3?"
+back: "EBS: block volume for one instance. EFS: shared NFS file system for Linux. FSx: managed Windows, Lustre, ONTAP or OpenZFS file systems. S3: object storage over HTTP."
+hint: null
+services: ["Amazon EBS", "Amazon EFS", "Amazon FSx (for all types)", "Amazon S3"]
+sources: ["https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html"]
+compares: [block-file-object]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

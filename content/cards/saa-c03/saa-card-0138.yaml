@@ -1,0 +1,15 @@
+id: saa-card-0138
+deck: "SAA-C03/d3/AWS DataSync"
+bullet: "3.5.k3"
+type: basic
+front: "What decides between AWS DataSync, AWS Storage Gateway and AWS Transfer Family?"
+back: "DataSync: online one-off or scheduled copies into AWS storage. Storage Gateway: ongoing on-premises access to cloud storage with a local cache. Transfer Family: SFTP, FTPS or AS2 endpoints for partners."
+hint: null
+services: ["AWS DataSync", "AWS Storage Gateway", "AWS Transfer Family"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/migration-services.html"]
+compares: [data-transfer]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

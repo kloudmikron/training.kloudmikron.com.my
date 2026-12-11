@@ -1,0 +1,33 @@
+id: saa-d3-0120
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.s1"
+services: ["Amazon RDS", "Amazon Aurora"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company runs an Amazon RDS for PostgreSQL DB instance in one Availability Zone. Reporting queries slow down the order-entry workload. The database must fail over automatically if its Availability Zone fails, and the reporting queries must run on a separate copy of the data. The company wants to stay on RDS for PostgreSQL. Which combination of actions will meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Convert the DB instance to a Multi-AZ DB instance deployment with a standby in another Availability Zone." }
+  - { id: b, text: "Create a read replica of the DB instance and point the reporting queries at the replica endpoint." }
+  - { id: c, text: "Point the reporting queries at the Multi-AZ standby instance in the second Availability Zone." }
+  - { id: d, text: "Add Aurora Replicas to the DB instance and use the reader endpoint for the reporting queries." }
+  - { id: e, text: "Create a cross-Region read replica and rely on it as the automatic failover target." }
+correct: [a, b]
+explanation: "A Multi-AZ DB instance deployment keeps a synchronous standby in another Availability Zone and fails over to it automatically, which meets the availability requirement. A read replica is an asynchronous, readable copy, so the reporting queries can move off the primary. Each action covers one requirement, and both keep the company on RDS for PostgreSQL."
+whyWrong:
+  c: "In a Multi-AZ DB instance deployment the standby is not readable. It exists only for failover, so it cannot serve the reporting queries."
+  d: "Aurora Replicas belong to an Aurora DB cluster. Using them would mean migrating to Aurora, which breaks the requirement to stay on RDS for PostgreSQL."
+  e: "RDS does not fail over to a read replica automatically. A replica must be promoted manually, so it does not give automatic failover."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+tags: ["database", "high-availability", "read-replicas"]
+compares: [rds-multiaz-replicas]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

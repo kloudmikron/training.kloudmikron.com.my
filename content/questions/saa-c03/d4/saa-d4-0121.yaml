@@ -1,0 +1,32 @@
+id: saa-d4-0121
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.k4"
+services: ["Amazon VPC", "Amazon S3", "AWS PrivateLink"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "Amazon EC2 instances in private subnets copy about 40 TB each month to and from Amazon S3 buckets in the same Region. All of this traffic goes through a NAT gateway today, and the NAT gateway data processing charges are now the largest item on the networking bill. The instances still need outbound internet access for software updates. Which change is the MOST cost-effective?"
+options:
+  - { id: a, text: "Move the instances to public subnets and give each instance an Elastic IP address for S3." }
+  - { id: b, text: "Add a gateway VPC endpoint for Amazon S3 and add it to the private subnets' route tables." }
+  - { id: c, text: "Add an interface VPC endpoint for Amazon S3 in each private subnet and use its DNS names." }
+  - { id: d, text: "Add a NAT gateway in each Availability Zone so that the S3 traffic stays inside its own zone." }
+correct: [b]
+explanation: "A gateway endpoint for S3 is a route table target with no hourly or data processing charge. S3 traffic from the private subnets follows the endpoint route instead of the NAT gateway, which removes the NAT processing charge for 40 TB a month. The NAT gateway stays in place for software updates."
+whyWrong:
+  a: "Putting the instances in public subnets exposes them to the internet, which is a security step backward and not needed to reach S3 at low cost."
+  c: "An interface endpoint for S3 also avoids the NAT gateway, but it is billed per hour in each Availability Zone and per GB processed, so it costs more than a free gateway endpoint."
+  d: "More NAT gateways reduce cross-AZ traffic but still charge data processing on every gigabyte sent to S3, so the main cost remains."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
+tags: ["networking", "cost"]
+compares: [vpc-endpoints]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

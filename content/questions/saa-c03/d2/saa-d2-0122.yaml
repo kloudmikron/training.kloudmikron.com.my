@@ -1,0 +1,32 @@
+id: saa-d2-0122
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k13"
+services: ["Amazon EFS", "Amazon EBS", "Amazon S3", "Amazon FSx (for all types)"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs a content management application on Linux Amazon EC2 instances in an Auto Scaling group across three Availability Zones. Every instance must read and write the same uploaded files through a standard file system path at the same time. Which storage service should a solutions architect use?"
+options:
+  - { id: a, text: "Amazon S3 bucket that the application reads and writes through the S3 API" }
+  - { id: b, text: "Amazon FSx for Windows File Server shared to the instances over SMB" }
+  - { id: c, text: "Amazon EBS General Purpose SSD volumes attached to each instance in the group" }
+  - { id: d, text: "Amazon EFS file system mounted over NFS on every instance in the group" }
+correct: [d]
+explanation: "Amazon EFS is a shared file system that many Linux instances mount over NFS at the same time, across Availability Zones in a Region. Every instance sees the same files through a normal file system path, which is what the application needs."
+whyWrong:
+  a: "S3 is object storage reached over HTTP through its API, not a mounted file system path, so the application would have to change."
+  b: "FSx for Windows File Server is built for Windows workloads over SMB with Active Directory. For Linux instances using NFS, EFS is the native shared file system."
+  c: "An EBS volume is block storage attached to one instance in one Availability Zone. Separate volumes would hold separate copies, not one shared set of files."
+sources:
+  - "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+tags: ["storage"]
+compares: [block-file-object]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

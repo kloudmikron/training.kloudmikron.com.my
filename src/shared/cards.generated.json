@@ -1852,6 +1852,553 @@
    "sources": [
     "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"
    ]
+  },
+  {
+   "id": "saa-card-0122",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Aurora Serverless",
+    "Amazon Aurora",
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "Database load is spiky or unknown and nobody wants to pick an instance class. Steady load on a known size is the other case. Which option fits each?",
+   "back": "Spiky or unknown load: Aurora Serverless v2, which scales capacity in ACUs. Steady, known load: Amazon RDS or provisioned Aurora on a fixed instance class.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+   ]
+  },
+  {
+   "id": "saa-card-0123",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon RDS",
+    "Amazon Aurora"
+   ],
+   "type": "basic",
+   "front": "What decides between an RDS Multi-AZ DB instance standby, an RDS read replica and an Aurora Replica?",
+   "back": "Multi-AZ DB instance standby: automatic failover, not readable. Read replica: readable, asynchronous, can be cross-Region, promoted manually. Aurora Replica: readable, shares cluster storage, and is a failover target.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+   ]
+  },
+  {
+   "id": "saa-card-0124",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB",
+    "Amazon DocumentDB",
+    "Amazon Keyspaces",
+    "Amazon Neptune"
+   ],
+   "type": "basic",
+   "front": "Key-value at any scale, MongoDB-compatible documents, Cassandra-compatible wide columns, or graph relationships: which AWS database fits each?",
+   "back": "Key-value: DynamoDB. MongoDB-compatible documents: DocumentDB. Cassandra-compatible wide columns: Keyspaces. Highly connected graph data: Neptune.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html"
+   ]
+  },
+  {
+   "id": "saa-card-0125",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB",
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "What decides between DynamoDB Accelerator (DAX) and Amazon ElastiCache for caching?",
+   "back": "DAX: a write-through, API-compatible cache for DynamoDB only, with microsecond reads and no cache logic in the app. ElastiCache: a general cache the app manages itself, for any data source.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+   ]
+  },
+  {
+   "id": "saa-card-0126",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon EventBridge",
+    "Amazon MQ"
+   ],
+   "type": "basic",
+   "front": "What decides between Amazon SQS, Amazon SNS, Amazon EventBridge and Amazon MQ?",
+   "back": "SQS: a pull queue that decouples producer and consumer. SNS: push fan-out to many subscribers. EventBridge: content-based rules and SaaS event sources. Amazon MQ: existing JMS, AMQP or MQTT apps.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/decision-guides/latest/sns-or-sqs-or-eventbridge/sns-or-sqs-or-eventbridge.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+   ]
+  },
+  {
+   "id": "saa-card-0127",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis",
+    "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
+    "Amazon SQS"
+   ],
+   "type": "basic",
+   "front": "What decides between Kinesis Data Streams, Amazon Data Firehose, Amazon MSK and Amazon SQS for incoming records?",
+   "back": "Data Streams: ordered, replayable shards read by many consumers. Firehose: delivery to S3 and other stores with no consumers to run. MSK: Apache Kafka APIs. SQS: each message processed once.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/kinesis/data-streams/faqs/",
+    "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+   ]
+  },
+  {
+   "id": "saa-card-0128",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "Which Elastic Load Balancing type fits: routing by HTTP host and path, static IPs with very low latency for TCP or UDP, or inline third-party appliances?",
+   "back": "Host and path routing: Application Load Balancer (layer 7). Static IPs, TCP or UDP: Network Load Balancer (layer 4). Inline appliances: Gateway Load Balancer.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/elasticloadbalancing/features/"
+   ]
+  },
+  {
+   "id": "saa-card-0129",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Global Accelerator",
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "Static IPs and fast Regional failover for TCP or UDP traffic, versus caching HTTP content near users. Global Accelerator or CloudFront?",
+   "back": "Static anycast IPs and TCP or UDP over the AWS network: Global Accelerator. Cacheable HTTP and HTTPS content at edge locations: CloudFront.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/global-accelerator/faqs/"
+   ]
+  },
+  {
+   "id": "saa-card-0130",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "Which Route 53 routing policy answers by weight, by lowest latency, by health of a primary, by user location, or with several healthy records?",
+   "back": "Weight: weighted. Lowest latency: latency. Primary and secondary by health: failover. User location: geolocation, or geoproximity with a bias. Several healthy answers: multivalue answer.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+   ]
+  },
+  {
+   "id": "saa-card-0131",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Site-to-Site VPN",
+    "AWS Direct Connect",
+    "AWS Client VPN"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS Site-to-Site VPN, AWS Direct Connect and AWS Client VPN?",
+   "back": "Site-to-Site VPN: encrypted network-to-network tunnels over the internet, ready in minutes. Direct Connect: private dedicated link with consistent bandwidth. Client VPN: individual users connecting from their own devices.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/introduction.html"
+   ]
+  },
+  {
+   "id": "saa-card-0132",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon VPC",
+    "AWS Transit Gateway",
+    "AWS PrivateLink"
+   ],
+   "type": "basic",
+   "front": "What decides between VPC peering, AWS Transit Gateway and AWS PrivateLink for connecting VPCs?",
+   "back": "Peering: one-to-one links, not transitive. Transit Gateway: a hub for many VPCs and on-premises networks. PrivateLink: exposes one service to other VPCs without joining the networks; overlapping CIDRs are fine.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html"
+   ]
+  },
+  {
+   "id": "saa-card-0133",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC",
+    "AWS PrivateLink",
+    "Amazon S3",
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "What decides between a gateway VPC endpoint, an interface VPC endpoint and a NAT gateway?",
+   "back": "Gateway endpoint: free route-table target for S3 and DynamoDB only. Interface endpoint: billed ENIs with private IPs for many services. NAT gateway: outbound internet access for private subnets.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
+   ]
+  },
+  {
+   "id": "saa-card-0134",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "What decides between a security group and a network ACL?",
+   "back": "Security group: stateful, allow rules only, applied to network interfaces. Network ACL: stateless, numbered allow and deny rules evaluated in order, applied to a subnet.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+   ]
+  },
+  {
+   "id": "saa-card-0135",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon FSx (for all types)",
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "What decides between Amazon EBS, Amazon EFS, Amazon FSx and Amazon S3?",
+   "back": "EBS: block volume for one instance. EFS: shared NFS file system for Linux. FSx: managed Windows, Lustre, ONTAP or OpenZFS file systems. S3: object storage over HTTP.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html"
+   ]
+  },
+  {
+   "id": "saa-card-0136",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon FSx (for all types)"
+   ],
+   "type": "basic",
+   "front": "Which FSx file system fits: SMB with Active Directory, HPC linked to S3, multiprotocol NetApp features, or ZFS for Linux?",
+   "back": "SMB and Active Directory: FSx for Windows File Server. HPC linked to S3: FSx for Lustre. NetApp multiprotocol: FSx for NetApp ONTAP. ZFS for Linux: FSx for OpenZFS.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/fsx/when-to-choose-fsx/"
+   ]
+  },
+  {
+   "id": "saa-card-0137",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3",
+    "Amazon S3 Glacier"
+   ],
+   "type": "basic",
+   "front": "Which S3 storage class fits data read monthly, read quarterly but needed in milliseconds, restorable in minutes to hours, or restorable within 12 hours?",
+   "back": "Monthly, milliseconds: Standard-IA (One Zone-IA if one AZ is enough). Quarterly, milliseconds: Glacier Instant Retrieval. Minutes to hours: Glacier Flexible Retrieval. Within 12 hours: Glacier Deep Archive.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ]
+  },
+  {
+   "id": "saa-card-0138",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS DataSync",
+    "AWS Storage Gateway",
+    "AWS Transfer Family"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS DataSync, AWS Storage Gateway and AWS Transfer Family?",
+   "back": "DataSync: online one-off or scheduled copies into AWS storage. Storage Gateway: ongoing on-premises access to cloud storage with a local cache. Transfer Family: SFTP, FTPS or AS2 endpoints for partners.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/migration-services.html"
+   ]
+  },
+  {
+   "id": "saa-card-0139",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS DMS",
+    "AWS Application Migration Service"
+   ],
+   "type": "scenario",
+   "front": "Move database data with ongoing replication, possibly to a new engine, or lift whole servers as they are. Which migration service fits each?",
+   "back": "Database data with ongoing replication or an engine change: AWS DMS. Whole servers rehosted by block-level replication: AWS Application Migration Service.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+    "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+   ]
+  },
+  {
+   "id": "saa-card-0140",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda",
+    "AWS Fargate",
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS Lambda, AWS Fargate and Amazon EC2 for running code?",
+   "back": "Lambda: event-driven functions that finish within the timeout (30 minutes; longer only for some Lambda Managed Instances invocations). Fargate: containers of any run time with no servers to manage. EC2: full control of the instance, operating system and software.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/compute-on-aws-how-to-choose.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+   ]
+  },
+  {
+   "id": "saa-card-0141",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS",
+    "Amazon EKS",
+    "AWS Fargate",
+    "Amazon ECS Anywhere"
+   ],
+   "type": "basic",
+   "front": "What decides between Amazon ECS, Amazon EKS, AWS Fargate and Amazon ECS Anywhere?",
+   "back": "ECS: AWS-native container orchestration. EKS: Kubernetes APIs and tooling. Fargate: serverless compute for ECS or EKS, no nodes to manage. ECS Anywhere: ECS tasks on your own on-premises servers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html"
+   ]
+  },
+  {
+   "id": "saa-card-0142",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2",
+    "Savings Plans"
+   ],
+   "type": "basic",
+   "front": "What decides between On-Demand Instances, Savings Plans or Reserved Instances, Spot Instances and Dedicated Hosts?",
+   "back": "On-Demand: no commitment. Savings Plans or RIs: 1-year or 3-year commitment for steady use. Spot: spare capacity that can be interrupted. Dedicated Hosts: a physical server for per-core or per-socket licensing.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+   ]
+  },
+  {
+   "id": "saa-card-0143",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Auto Scaling",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "When does an AWS Auto Scaling scaling plan fit instead of Amazon EC2 Auto Scaling policies?",
+   "back": "When one plan should scale several resource types together, such as Auto Scaling groups, DynamoDB tables and Aurora Replicas. For one instance group, or predictive scaling alone, set policies on the group itself.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html"
+   ]
+  },
+  {
+   "id": "saa-card-0144",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Athena",
+    "Amazon Redshift",
+    "Amazon EMR"
+   ],
+   "type": "basic",
+   "front": "What decides between Amazon Athena, Amazon Redshift and Amazon EMR for analytics?",
+   "back": "Athena: ad hoc SQL directly on S3, paid per data scanned. Redshift: a data warehouse for repeated complex queries and dashboards. EMR: Spark and Hadoop clusters you size and tune.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/decision-guides/latest/analytics-on-aws-how-to-choose/analytics-on-aws-how-to-choose.html"
+   ]
+  },
+  {
+   "id": "saa-card-0145",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Glue",
+    "Amazon EMR",
+    "AWS Lake Formation"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS Glue, Amazon EMR and AWS Lake Formation for a data lake?",
+   "back": "Glue: serverless ETL jobs, crawlers and the Data Catalog. EMR: Spark and Hadoop clusters you size and tune. Lake Formation: fine-grained permissions and governance over data lake tables.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+   ]
+  },
+  {
+   "id": "saa-card-0146",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Secrets Manager",
+    "AWS Systems Manager"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS Secrets Manager and Systems Manager Parameter Store?",
+   "back": "Secrets Manager: secrets that need built-in rotation or cross-account sharing. Parameter Store: hierarchical configuration values and simple SecureString secrets at low or no cost.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+   ]
+  },
+  {
+   "id": "saa-card-0147",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS",
+    "AWS CloudHSM"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS KMS and AWS CloudHSM?",
+   "back": "KMS: managed keys integrated with AWS services, controlled by key policies, with AWS running the HSMs. CloudHSM: single-tenant HSMs where you alone control the keys and manage the cluster.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+    "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+   ]
+  },
+  {
+   "id": "saa-card-0148",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "Amazon Macie",
+    "Amazon Detective",
+    "AWS Security Hub"
+   ],
+   "type": "basic",
+   "front": "What decides between Amazon GuardDuty, Amazon Inspector, Amazon Macie, Amazon Detective and AWS Security Hub?",
+   "back": "GuardDuty: threats in logs and activity. Inspector: software vulnerabilities and network exposure. Macie: sensitive data in S3. Detective: investigating findings. Security Hub: correlates and prioritizes findings from many services.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+    "https://aws.amazon.com/security-hub/faqs/"
+   ]
+  },
+  {
+   "id": "saa-card-0149",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS WAF",
+    "AWS Shield",
+    "AWS Network Firewall",
+    "AWS Firewall Manager"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS WAF, AWS Shield, AWS Network Firewall and AWS Firewall Manager?",
+   "back": "WAF: layer 7 rules for web requests. Shield: DDoS protection, with Advanced adding a response team and cost protection. Network Firewall: stateful inspection of VPC traffic. Firewall Manager: central rules across accounts.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+    "https://aws.amazon.com/shield/features/",
+    "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+   ]
+  },
+  {
+   "id": "saa-card-0150",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS CloudTrail",
+    "AWS Config",
+    "Amazon CloudWatch"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS CloudTrail, AWS Config and Amazon CloudWatch?",
+   "back": "CloudTrail: who made which API call and when. Config: what a resource looked like over time and whether it complies with rules. CloudWatch: metrics, logs and alarms.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+   ]
+  },
+  {
+   "id": "saa-card-0151",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM",
+    "AWS IAM Identity Center",
+    "Amazon Cognito",
+    "AWS Directory Service"
+   ],
+   "type": "basic",
+   "front": "What decides between IAM, IAM Identity Center, Amazon Cognito and AWS Directory Service?",
+   "back": "IAM: permissions for AWS principals. IAM Identity Center: workforce sign-in across accounts and apps. Cognito: customer sign-up and sign-in for your apps. Directory Service: managed Microsoft Active Directory.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+   ]
+  },
+  {
+   "id": "saa-card-0152",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer",
+    "AWS Budgets",
+    "AWS Cost and Usage Report"
+   ],
+   "type": "basic",
+   "front": "What decides between AWS Cost Explorer, AWS Budgets and the AWS Cost and Usage Report?",
+   "back": "Cost Explorer: charts and forecasts of spend. Budgets: alerts and actions when actual or forecasted cost or usage crosses a threshold. Cost and Usage Report: the most detailed line-item data.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html"
+   ]
+  },
+  {
+   "id": "saa-card-0153",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Backup",
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "How do the four DR strategies compare on cost and on recovery time and recovery point objectives?",
+   "back": "Backup and restore (AWS Backup): lowest cost, hours. Pilot light: live data, servers off, tens of minutes. Warm standby: scaled-down copy running, minutes. Active/active: highest cost, near zero; Route 53 shifts traffic.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ]
   }
  ]
 }

@@ -1,0 +1,31 @@
+id: saa-d2-0120
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k7"
+services: ["AWS Global Accelerator", "Amazon CloudFront"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs a multiplayer game backend that uses UDP on Network Load Balancers in two AWS Regions. Players around the world see high latency and jitter. Corporate firewalls at partner venues allow only a short, fixed list of IP addresses. If one Region fails, players must move to the other Region quickly. Which solution will meet these requirements?"
+options:
+  - { id: a, text: "Put an Amazon CloudFront distribution with an origin group for failover between the Regions." }
+  - { id: b, text: "Put an Amazon CloudFront distribution in front of both Network Load Balancers as origins." }
+  - { id: c, text: "Create an AWS Global Accelerator accelerator with both Network Load Balancers as endpoints." }
+  - { id: d, text: "Create Amazon Route 53 latency records for both Network Load Balancers with health checks." }
+correct: [c]
+explanation: "Global Accelerator gives two static anycast IP addresses that the venues can allow, carries TCP and UDP traffic over the AWS global network from the nearest edge location, and shifts traffic to healthy endpoints in another Region when one fails. That meets the latency, fixed-IP and fast failover requirements for a UDP game."
+whyWrong:
+  a: "An origin group fails over HTTP requests between origins, but CloudFront still cannot carry the UDP traffic or give a fixed set of IP addresses."
+  b: "CloudFront caches and delivers HTTP and HTTPS content. It does not proxy UDP game traffic, and its edge IP addresses are not a short fixed list."
+  d: "Latency records return the load balancer addresses directly, so traffic still crosses the public internet and failover waits on DNS caching. There is no fixed IP list either."
+sources:
+  - "https://aws.amazon.com/global-accelerator/faqs/"
+tags: ["edge", "networking"]
+compares: [edge-acceleration]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

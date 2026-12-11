@@ -1,0 +1,15 @@
+id: saa-card-0152
+deck: "SAA-C03/d4/AWS Budgets"
+bullet: "4.2.k2"
+type: basic
+front: "What decides between AWS Cost Explorer, AWS Budgets and the AWS Cost and Usage Report?"
+back: "Cost Explorer: charts and forecasts of spend. Budgets: alerts and actions when actual or forecasted cost or usage crosses a threshold. Cost and Usage Report: the most detailed line-item data."
+hint: null
+services: ["AWS Cost Explorer", "AWS Budgets", "AWS Cost and Usage Report"]
+sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html"]
+compares: [cost-tools]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

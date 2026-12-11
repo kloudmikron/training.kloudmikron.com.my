@@ -1,0 +1,32 @@
+id: saa-d3-0122
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k2"
+services: ["Amazon DynamoDB", "Amazon ElastiCache"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A gaming company stores player profiles in Amazon DynamoDB. During events, the same profiles are read thousands of times each second, and the team needs read latency in microseconds. The developers cannot add cache logic to the application, and they want to keep calling the DynamoDB API as they do today. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Deploy an Amazon ElastiCache cluster and write each profile to it from a DynamoDB stream." }
+  - { id: b, text: "Deploy an Amazon ElastiCache cluster and add lazy-loading cache logic in front of each table read." }
+  - { id: c, text: "Create a DynamoDB Accelerator (DAX) cluster and point the existing DynamoDB client at it." }
+  - { id: d, text: "Raise the provisioned read capacity of the table and add a global secondary index for profiles." }
+correct: [c]
+explanation: "DAX is an in-memory cache built for DynamoDB. It is API-compatible with DynamoDB, so the application keeps its existing calls through a DAX client, and cached reads return in microseconds. DAX fills the cache and writes through to the table itself, so no cache logic is added to the application."
+whyWrong:
+  a: "Filling ElastiCache from a stream needs new consumer code, and the application would still have to read from ElastiCache instead of calling the DynamoDB API."
+  b: "ElastiCache is a general in-memory cache that the application manages. Lazy loading means writing cache logic in the application, which the developers cannot do."
+  d: "More read capacity and an index help throughput, but reads still go to DynamoDB at single-digit millisecond latency, not microseconds."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+tags: ["caching", "database"]
+compares: [caching]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

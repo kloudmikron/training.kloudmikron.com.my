@@ -1,0 +1,15 @@
+id: saa-card-0124
+deck: "SAA-C03/d3/Amazon Neptune"
+bullet: "3.3.s2"
+type: basic
+front: "Key-value at any scale, MongoDB-compatible documents, Cassandra-compatible wide columns, or graph relationships: which AWS database fits each?"
+back: "Key-value: DynamoDB. MongoDB-compatible documents: DocumentDB. Cassandra-compatible wide columns: Keyspaces. Highly connected graph data: Neptune."
+hint: null
+services: ["Amazon DynamoDB", "Amazon DocumentDB", "Amazon Keyspaces", "Amazon Neptune"]
+sources: ["https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html"]
+compares: [nosql-databases]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

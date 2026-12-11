@@ -1,0 +1,15 @@
+id: saa-card-0126
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.k3"
+type: basic
+front: "What decides between Amazon SQS, Amazon SNS, Amazon EventBridge and Amazon MQ?"
+back: "SQS: a pull queue that decouples producer and consumer. SNS: push fan-out to many subscribers. EventBridge: content-based rules and SaaS event sources. Amazon MQ: existing JMS, AMQP or MQTT apps."
+hint: null
+services: ["Amazon SQS", "Amazon SNS", "Amazon EventBridge", "Amazon MQ"]
+sources: ["https://docs.aws.amazon.com/decision-guides/latest/sns-or-sqs-or-eventbridge/sns-or-sqs-or-eventbridge.html", "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"]
+compares: [messaging]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,32 @@
+id: saa-d3-0124
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s6"
+services: ["Amazon Kinesis", "Amazon Managed Streaming for Apache Kafka (Amazon MSK)", "Amazon SQS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A retailer collects clickstream records in JSON format from its website and wants them stored in Amazon S3 in Apache Parquet format for later queries. Data can arrive in S3 a few minutes after it is generated. The team does not want to write, host or scale any consumer application. Which ingestion approach meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Send the records to Amazon Data Firehose with record format conversion to Parquet and an S3 destination." }
+  - { id: b, text: "Send the records to Kinesis Data Streams and run a consumer application that writes Parquet files to S3." }
+  - { id: c, text: "Send the records to an Amazon MSK cluster and run Kafka Connect workers that write Parquet files to S3." }
+  - { id: d, text: "Send the records to an Amazon SQS queue and poll it with a worker fleet that writes Parquet files to S3." }
+correct: [a]
+explanation: "Amazon Data Firehose is a managed delivery service. It buffers incoming records, can convert JSON records to Apache Parquet, and writes them to S3 with no consumer application to run. A buffering delay of minutes is acceptable here, so Firehose meets every requirement with the least work."
+whyWrong:
+  b: "Kinesis Data Streams keeps ordered, replayable shards for consumers, but the team would have to write and scale the consumer that converts and writes the data."
+  c: "Amazon MSK is managed Apache Kafka. The team would still size the cluster and run the connectors that write to S3, which adds operational work."
+  d: "SQS delivers each message to one consumer, and the team would have to build and scale the polling workers that batch and convert the records."
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html"
+  - "https://aws.amazon.com/kinesis/data-streams/faqs/"
+tags: ["streaming", "ingestion"]
+compares: [streaming]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

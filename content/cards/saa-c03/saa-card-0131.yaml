@@ -1,0 +1,15 @@
+id: saa-card-0131
+deck: "SAA-C03/d4/AWS Direct Connect"
+bullet: "4.4.s2"
+type: basic
+front: "What decides between AWS Site-to-Site VPN, AWS Direct Connect and AWS Client VPN?"
+back: "Site-to-Site VPN: encrypted network-to-network tunnels over the internet, ready in minutes. Direct Connect: private dedicated link with consistent bandwidth. Client VPN: individual users connecting from their own devices."
+hint: null
+services: ["AWS Site-to-Site VPN", "AWS Direct Connect", "AWS Client VPN"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/introduction.html"]
+compares: [hybrid-connectivity]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

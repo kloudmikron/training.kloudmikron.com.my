@@ -1,0 +1,15 @@
+id: saa-card-0140
+deck: "SAA-C03/d3/AWS Fargate"
+bullet: "3.2.k5"
+type: basic
+front: "What decides between AWS Lambda, AWS Fargate and Amazon EC2 for running code?"
+back: "Lambda: event-driven functions that finish within the timeout (30 minutes; longer only for some Lambda Managed Instances invocations). Fargate: containers of any run time with no servers to manage. EC2: full control of the instance, operating system and software."
+hint: null
+services: ["AWS Lambda", "AWS Fargate", "Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/compute-on-aws-how-to-choose.html", "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"]
+compares: [serverless-compute]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

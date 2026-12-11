@@ -1,0 +1,15 @@
+id: saa-card-0143
+deck: "SAA-C03/d3/AWS Auto Scaling"
+bullet: "3.2.k4"
+type: basic
+front: "When does an AWS Auto Scaling scaling plan fit instead of Amazon EC2 Auto Scaling policies?"
+back: "When one plan should scale several resource types together, such as Auto Scaling groups, DynamoDB tables and Aurora Replicas. For one instance group, or predictive scaling alone, set policies on the group itself."
+hint: null
+services: ["AWS Auto Scaling", "Amazon EC2 Auto Scaling"]
+sources: ["https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html"]
+compares: [scaling]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

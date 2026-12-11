@@ -1,0 +1,15 @@
+id: saa-card-0136
+deck: "SAA-C03/d3/Amazon FSx (for all types)"
+bullet: "3.1.k2"
+type: basic
+front: "Which FSx file system fits: SMB with Active Directory, HPC linked to S3, multiprotocol NetApp features, or ZFS for Linux?"
+back: "SMB and Active Directory: FSx for Windows File Server. HPC linked to S3: FSx for Lustre. NetApp multiprotocol: FSx for NetApp ONTAP. ZFS for Linux: FSx for OpenZFS."
+hint: null
+services: ["Amazon FSx (for all types)"]
+sources: ["https://aws.amazon.com/fsx/when-to-choose-fsx/"]
+compares: [fsx-types]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

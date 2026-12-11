@@ -1,0 +1,34 @@
+id: saa-d1-0119
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k5"
+services: ["Amazon Macie", "Amazon Inspector", "Amazon GuardDuty", "Amazon Detective", "AWS Security Hub"]
+difficulty: 2
+type: multi
+caseStudyId: null
+stem: "A company stores customer files in hundreds of Amazon S3 buckets and runs container images from Amazon ECR on Amazon ECS. The security team must find which buckets hold personally identifiable information (PII), and it must find known software vulnerabilities in the container images. Which combination of services will meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Enable Amazon Macie to run sensitive data discovery across the S3 buckets." }
+  - { id: b, text: "Enable Amazon Inspector to scan the container images stored in Amazon ECR." }
+  - { id: c, text: "Enable Amazon GuardDuty to analyze activity logs for the account and buckets." }
+  - { id: d, text: "Enable Amazon Detective to build graphs of activity for investigating findings." }
+  - { id: e, text: "Enable AWS Security Hub to collect findings from services into one central view." }
+correct: [a, b]
+explanation: "Amazon Macie uses machine learning and pattern matching to discover sensitive data such as PII in S3 buckets. Amazon Inspector scans container images in Amazon ECR, as well as EC2 instances and Lambda functions, for known software vulnerabilities. Each service meets one of the two requirements."
+whyWrong:
+  c: "GuardDuty detects threats such as unusual API calls or malicious network activity in logs. It does not classify bucket contents or scan images for vulnerabilities."
+  d: "Detective helps analysts investigate existing findings by linking related activity. It does not discover PII or scan images itself."
+  e: "Security Hub brings findings from other services together in one view. Without Macie and Inspector producing findings, it has nothing to show for these needs."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  - "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+tags: ["security", "detection"]
+compares: [threat-detection]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

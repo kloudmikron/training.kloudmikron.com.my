@@ -1,0 +1,32 @@
+id: saa-d4-0124
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k2"
+services: ["AWS Budgets", "AWS Cost Explorer", "AWS Cost and Usage Report"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A finance team wants an email alert when an account's spend for the current month is forecast to go over $20,000, so it can act before the month ends. The team does not want to build any reports or code. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a cost budget in AWS Budgets with an alert on forecasted spend above $20,000." }
+  - { id: b, text: "Review AWS Cost Explorer charts each week and compare the spend with the $20,000 limit." }
+  - { id: c, text: "Deliver the AWS Cost and Usage Report to Amazon S3 and query it daily with Amazon Athena." }
+  - { id: d, text: "Create an Amazon CloudWatch billing alarm on actual estimated charges above $20,000." }
+correct: [a]
+explanation: "AWS Budgets tracks cost against an amount that the team sets and can send email alerts when actual or forecasted spend is expected to cross a threshold. A forecasted-spend alert at $20,000 warns the team before the month ends, with no reports or code to build."
+whyWrong:
+  b: "Cost Explorer shows charts and forecasts, but someone has to look at them. It does not send an alert when the forecast crosses a threshold."
+  c: "The Cost and Usage Report gives the most detailed line-item data, but querying it daily means building and running reports, which the team does not want."
+  d: "A billing alarm fires on charges already accrued, not on a forecast, so the team learns of the overspend later in the month."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html"
+tags: ["cost", "governance"]
+compares: [cost-tools]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

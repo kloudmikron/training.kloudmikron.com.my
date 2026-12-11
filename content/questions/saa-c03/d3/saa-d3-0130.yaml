@@ -1,0 +1,32 @@
+id: saa-d3-0130
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.k5"
+services: ["AWS Fargate", "AWS Lambda", "Amazon EC2", "Amazon ECS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A media company packages a video transcoding job as a container image. Each job runs for 2 to 3 hours and starts when a file is uploaded. The company does not want to provision, patch or scale any servers. Which compute option should a solutions architect use?"
+options:
+  - { id: a, text: "An Amazon ECS task on AWS Fargate that an event starts for each uploaded file" }
+  - { id: b, text: "An Amazon EC2 instance that polls for new files and runs the job on a schedule" }
+  - { id: c, text: "An Amazon EC2 Auto Scaling group of Spot Instances that pulls jobs from a queue" }
+  - { id: d, text: "An AWS Lambda function with the highest memory setting and the maximum timeout" }
+correct: [a]
+explanation: "AWS Fargate runs containers without servers to provision, patch or scale, and a Fargate task can run for as long as the job needs. An event for each uploaded file can start an ECS task, so the 2 to 3 hour container job runs with no infrastructure to manage."
+whyWrong:
+  b: "An EC2 instance is a server that the company must provision, patch and keep running, which breaks the requirement."
+  c: "Spot Instances lower the cost, but the company would still manage the instances, the AMIs and the scaling of the group."
+  d: "A Lambda function times out after at most 30 minutes, or 90 minutes for some invocations on Lambda Managed Instances, so a 2 to 3 hour job would not finish."
+sources:
+  - "https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/compute-on-aws-how-to-choose.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+tags: ["serverless", "compute", "volatile"]
+compares: [serverless-compute]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

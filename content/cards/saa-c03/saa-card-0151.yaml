@@ -1,0 +1,15 @@
+id: saa-card-0151
+deck: "SAA-C03/d1/AWS IAM Identity Center"
+bullet: "1.1.k2"
+type: basic
+front: "What decides between IAM, IAM Identity Center, Amazon Cognito and AWS Directory Service?"
+back: "IAM: permissions for AWS principals. IAM Identity Center: workforce sign-in across accounts and apps. Cognito: customer sign-up and sign-in for your apps. Directory Service: managed Microsoft Active Directory."
+hint: null
+services: ["IAM", "AWS IAM Identity Center", "Amazon Cognito", "AWS Directory Service"]
+sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html", "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"]
+compares: [identity]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

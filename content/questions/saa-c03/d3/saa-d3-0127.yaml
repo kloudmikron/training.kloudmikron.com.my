@@ -1,0 +1,32 @@
+id: saa-d3-0127
+exam: SAA-C03
+domain: d3
+task: "3.1"
+bullet: "3.1.k2"
+services: ["Amazon FSx (for all types)", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A research team keeps a 200 TB genomics dataset in Amazon S3. Each week it runs a large Linux compute cluster that must read the data through a POSIX file system with sub-millisecond latency and hundreds of GB/s of throughput, then write results back to S3. Which FSx file system should a solutions architect choose?"
+options:
+  - { id: a, text: "Amazon FSx for Lustre linked to the S3 bucket as a data repository" }
+  - { id: b, text: "Amazon FSx for NetApp ONTAP with the dataset copied to an NFS volume" }
+  - { id: c, text: "Amazon FSx for OpenZFS with the dataset copied to an NFS file system" }
+  - { id: d, text: "Amazon FSx for Windows File Server with the dataset copied to SMB shares" }
+correct: [a]
+explanation: "FSx for Lustre is built for high performance computing, with sub-millisecond latency and very high throughput. It links to an S3 bucket as a data repository, so it presents S3 objects as files, loads them as the cluster reads them, and can export results back to S3."
+whyWrong:
+  b: "FSx for NetApp ONTAP suits multiprotocol access and NetApp data management features. It does not link to S3 as a data repository, so data must be copied in and out."
+  c: "FSx for OpenZFS suits Linux workloads that need ZFS features such as snapshots and clones. It does not link to S3 as a data repository, so data must be copied in and out."
+  d: "FSx for Windows File Server serves SMB shares with Active Directory for Windows workloads. It has no S3 data repository link and is not built for HPC throughput."
+sources:
+  - "https://aws.amazon.com/fsx/when-to-choose-fsx/"
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+tags: ["storage", "hpc"]
+compares: [fsx-types]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

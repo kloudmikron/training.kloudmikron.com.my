@@ -1,0 +1,32 @@
+id: saa-d4-0119
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k9"
+services: ["Amazon Aurora Serverless", "Amazon Aurora", "Amazon RDS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company is launching a new internal reporting application that uses a MySQL-compatible database. Usage is hard to predict: the database is almost idle at night and on weekends, but sees short, sharp spikes when month-end reports run. The company does not want to choose or resize instance classes as the load changes. Which database option is the MOST cost-effective?"
+options:
+  - { id: a, text: "Run Amazon Aurora MySQL with Aurora Serverless v2 capacity and set minimum and maximum ACUs." }
+  - { id: b, text: "Run Amazon RDS for MySQL on a small instance class and enable storage autoscaling for the peaks." }
+  - { id: c, text: "Run Amazon RDS for MySQL on a memory optimized instance class sized for the month-end peak." }
+  - { id: d, text: "Run a provisioned Amazon Aurora MySQL cluster with one writer instance sized for the peak load." }
+correct: [a]
+explanation: "Aurora Serverless v2 adjusts database capacity in Aurora capacity units (ACUs) as the load changes, within the minimum and maximum that the company sets. The company pays for the capacity in use, so near-idle nights and weekends cost little, and month-end spikes get more capacity without anyone choosing or resizing an instance class."
+whyWrong:
+  b: "Storage autoscaling grows allocated storage, not compute. A small instance class would not have the CPU and memory for the month-end spikes."
+  c: "An RDS DB instance runs on a fixed instance class. Sizing it for the month-end peak means paying for peak capacity during the long idle periods."
+  d: "A provisioned Aurora writer also runs on a fixed instance class. It gains Aurora storage and failover features but still charges for peak-sized compute while the database is idle."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+tags: ["database", "cost"]
+compares: [rds-aurora]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

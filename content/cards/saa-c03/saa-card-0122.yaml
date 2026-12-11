@@ -1,0 +1,15 @@
+id: saa-card-0122
+deck: "SAA-C03/d4/Amazon Aurora Serverless"
+bullet: "4.3.k9"
+type: scenario
+front: "Database load is spiky or unknown and nobody wants to pick an instance class. Steady load on a known size is the other case. Which option fits each?"
+back: "Spiky or unknown load: Aurora Serverless v2, which scales capacity in ACUs. Steady, known load: Amazon RDS or provisioned Aurora on a fixed instance class."
+hint: null
+services: ["Amazon Aurora Serverless", "Amazon Aurora", "Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"]
+compares: [rds-aurora]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

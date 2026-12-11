@@ -1,0 +1,15 @@
+id: saa-card-0147
+deck: "SAA-C03/d1/AWS KMS"
+bullet: "1.3.k4"
+type: basic
+front: "What decides between AWS KMS and AWS CloudHSM?"
+back: "KMS: managed keys integrated with AWS services, controlled by key policies, with AWS running the HSMs. CloudHSM: single-tenant HSMs where you alone control the keys and manage the cluster."
+hint: null
+services: ["AWS KMS", "AWS CloudHSM"]
+sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/overview.html", "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"]
+compares: [key-management]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

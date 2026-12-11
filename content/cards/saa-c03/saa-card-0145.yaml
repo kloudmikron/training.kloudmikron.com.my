@@ -1,0 +1,15 @@
+id: saa-card-0145
+deck: "SAA-C03/d3/AWS Glue"
+bullet: "3.5.k4"
+type: basic
+front: "What decides between AWS Glue, Amazon EMR and AWS Lake Formation for a data lake?"
+back: "Glue: serverless ETL jobs, crawlers and the Data Catalog. EMR: Spark and Hadoop clusters you size and tune. Lake Formation: fine-grained permissions and governance over data lake tables."
+hint: null
+services: ["AWS Glue", "Amazon EMR", "AWS Lake Formation"]
+sources: ["https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html", "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"]
+compares: [etl]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

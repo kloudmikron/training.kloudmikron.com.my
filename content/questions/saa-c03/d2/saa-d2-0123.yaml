@@ -1,0 +1,33 @@
+id: saa-d2-0123
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s4"
+services: ["Amazon EKS", "AWS Fargate", "Amazon ECS", "Amazon ECS Anywhere"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company runs stateless microservices on a self-managed Kubernetes cluster in its data center. The team maintains hundreds of Kubernetes manifests and Helm charts and wants to keep using them without changes after it moves to AWS. The company also wants to stop patching and scaling worker nodes. The services need no GPUs or privileged containers. Which combination of actions will meet these requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Register the data center servers with Amazon ECS Anywhere and run the services there." }
+  - { id: b, text: "Add EKS managed node groups and update the node AMIs on a monthly schedule." }
+  - { id: c, text: "Create an Amazon EKS cluster and deploy the existing manifests and Helm charts to it." }
+  - { id: d, text: "Create AWS Fargate profiles so that the EKS pods run without worker nodes to manage." }
+  - { id: e, text: "Convert the manifests to Amazon ECS task definitions and run them as ECS services." }
+correct: [c, d]
+explanation: "Amazon EKS runs upstream Kubernetes, so the existing manifests and Helm charts deploy without changes. A Fargate profile tells EKS to run matching pods on AWS Fargate, which supplies right-sized compute for each pod, so the team no longer patches or scales worker nodes. Stateless pods without GPUs or privileged containers suit Fargate."
+whyWrong:
+  a: "ECS Anywhere runs ECS tasks on the company's own servers. It keeps the hardware in the data center and still needs the manifests rewritten for ECS."
+  b: "Managed node groups automate parts of the node lifecycle, but the nodes are still EC2 instances whose AMI updates and capacity the team must manage."
+  e: "Amazon ECS uses its own task definitions rather than Kubernetes manifests, so the team would have to rewrite hundreds of manifests and charts."
+sources:
+  - "https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+tags: ["containers", "migration"]
+compares: [containers]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

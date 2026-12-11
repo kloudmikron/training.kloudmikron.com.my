@@ -1,0 +1,15 @@
+id: saa-card-0137
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s8"
+type: basic
+front: "Which S3 storage class fits data read monthly, read quarterly but needed in milliseconds, restorable in minutes to hours, or restorable within 12 hours?"
+back: "Monthly, milliseconds: Standard-IA (One Zone-IA if one AZ is enough). Quarterly, milliseconds: Glacier Instant Retrieval. Minutes to hours: Glacier Flexible Retrieval. Within 12 hours: Glacier Deep Archive."
+hint: null
+services: ["Amazon S3", "Amazon S3 Glacier"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"]
+compares: [s3-storage-classes]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

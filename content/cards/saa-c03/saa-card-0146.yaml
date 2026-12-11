@@ -1,0 +1,15 @@
+id: saa-card-0146
+deck: "SAA-C03/d1/AWS Secrets Manager"
+bullet: "1.2.k1"
+type: basic
+front: "What decides between AWS Secrets Manager and Systems Manager Parameter Store?"
+back: "Secrets Manager: secrets that need built-in rotation or cross-account sharing. Parameter Store: hierarchical configuration values and simple SecureString secrets at low or no cost."
+hint: null
+services: ["AWS Secrets Manager", "AWS Systems Manager"]
+sources: ["https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html", "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"]
+compares: [secrets-config]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
