@@ -31,6 +31,12 @@ export const accountRoutes = new Hono<AppEnv>()
       .prepare("SELECT card_id, rating, state_before, reviewed_at, elapsed_ms FROM reviews WHERE user_id = ?1 ORDER BY reviewed_at")
       .all<{ card_id: string; rating: number; state_before: number; reviewed_at: number; elapsed_ms: number | null }>();
     const session = await scoped.prepare("SELECT deck, queue, total, done, created_at, updated_at FROM card_sessions WHERE user_id = ?1").first<{ deck: string; queue: string; total: number; done: number; created_at: number; updated_at: number }>();
+    const attempts = await scoped
+      .prepare("SELECT id, exam, mode, domain, status, question_ids, started_at, ends_at, submitted_at, auto_submitted, correct, total, scaled FROM exam_attempts WHERE user_id = ?1 ORDER BY started_at")
+      .all<{ id: string; exam: string; mode: string; domain: string | null; status: string; question_ids: string; started_at: number; ends_at: number | null; submitted_at: number | null; auto_submitted: number; correct: number | null; total: number; scaled: number | null }>();
+    const answers = await scoped
+      .prepare("SELECT attempt_id, question_id, selected, flagged, time_ms FROM exam_answers WHERE user_id = ?1 ORDER BY attempt_id, question_id")
+      .all<{ attempt_id: string; question_id: string; selected: string; flagged: number; time_ms: number }>();
     c.header("Content-Disposition", 'attachment; filename="kloudmikron-training-data.json"');
     return c.json({
       exportedAt: new Date().toISOString(),
@@ -60,6 +66,24 @@ export const accountRoutes = new Hono<AppEnv>()
           ? { deck: session.deck, cardsLeft: (JSON.parse(session.queue) as string[]).length, total: session.total, done: session.done, startedAt: iso(session.created_at), updatedAt: iso(session.updated_at) }
           : null,
       },
+      exams: attempts.results.map((a) => ({
+        attemptId: a.id,
+        exam: a.exam,
+        mode: a.mode,
+        domain: a.domain,
+        status: a.status,
+        questionIds: JSON.parse(a.question_ids) as string[],
+        startedAt: iso(a.started_at),
+        endsAt: iso(a.ends_at),
+        submittedAt: iso(a.submitted_at),
+        autoSubmitted: a.auto_submitted === 1,
+        correct: a.correct,
+        total: a.total,
+        estimatedScaledScore: a.scaled,
+        answers: answers.results
+          .filter((r) => r.attempt_id === a.id)
+          .map((r) => ({ questionId: r.question_id, selected: JSON.parse(r.selected) as string[], flagged: r.flagged === 1, timeMs: r.time_ms })),
+      })),
     });
   })
   .delete("/", async (c) => {
@@ -67,7 +91,7 @@ export const accountRoutes = new Hono<AppEnv>()
     const db = c.env.DB;
     // Study data and sessions first, then any pending code for the address, then the account (one transaction).
     await db.batch([
-      ...["reviews", "card_states", "card_sessions", "user_settings"].map((table) => db.prepare(`DELETE FROM ${table} WHERE user_id = ?1`).bind(user.id)),
+      ...["exam_answers", "exam_attempts", "reviews", "card_states", "card_sessions", "user_settings"].map((table) => db.prepare(`DELETE FROM ${table} WHERE user_id = ?1`).bind(user.id)),
       db.prepare("DELETE FROM sessions WHERE user_id = ?1").bind(user.id),
       db.prepare("DELETE FROM login_codes WHERE email = ?1").bind(user.email),
       db.prepare("DELETE FROM dev_outbox WHERE email = ?1").bind(user.email),
