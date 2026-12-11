@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { type FormEvent, type RefObject, useEffect, useRef, useState } from "react";
 import { type ApiError, deleteAccount, EXPORT_URL, isError, logout, me, requestCode, type User, verifyCode } from "./api.ts";
+import { CardsHome } from "./cards/CardsHome.tsx";
+import { Study } from "./cards/Study.tsx";
 import { LegalPage } from "./components/LegalPage.tsx";
 import { Button, buttonVariants } from "./components/ui/button.tsx";
 import { Input } from "./components/ui/input.tsx";
 import { Label } from "./components/ui/label.tsx";
 import { Turnstile } from "./components/Turnstile.tsx";
 import { t } from "./i18n/index.ts";
-import { linkClick, PATHS, usePath } from "./router.ts";
+import { linkClick, navigate, navigatedInApp, PATHS, usePath } from "./router.ts";
 
 /** Empty outside production builds: no widget, and the local Worker has no Turnstile secret. */
 const SITE_KEY = __TURNSTILE_SITE_KEY__;
@@ -75,6 +77,32 @@ function AgreeNote() {
       )}
     </p>
   );
+}
+
+/** Focuses a page's heading when it appears after a user action (not on first page load). */
+function usePageHeading(afterAction: boolean) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const focus = useRef(afterAction || navigatedInApp());
+  useEffect(() => {
+    if (focus.current) heading.current?.focus();
+  }, []);
+  return heading;
+}
+
+function NavLink({ to, path, children }: { to: string; path: string; children: string }) {
+  const current = path === to || (to === PATHS.home && path === PATHS.study);
+  return (
+    <a href={to} onClick={linkClick(to)} aria-current={current ? "page" : undefined} className={`inline-block py-2 underline-offset-4 hover:underline ${current ? "font-semibold underline" : ""}`}>
+      {children}
+    </a>
+  );
+}
+
+function SignedIn({ user, path, afterAction, onSignedOut, onDeleted }: { user: User; path: string; afterAction: boolean; onSignedOut: () => void; onDeleted: () => void }) {
+  const heading = usePageHeading(afterAction);
+  if (path === PATHS.account) return <Account user={user} onSignedOut={onSignedOut} onDeleted={onDeleted} headingRef={heading} />;
+  if (path === PATHS.study) return <Study headingRef={heading} />;
+  return <CardsHome headingRef={heading} />;
 }
 
 function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; focusOnMount: boolean }) {
@@ -182,11 +210,10 @@ function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; f
   );
 }
 
-function Account({ user, onSignedOut, onDeleted, focusOnMount }: { user: User; onSignedOut: () => void; onDeleted: () => void; focusOnMount: boolean }) {
+function Account({ user, onSignedOut, onDeleted, headingRef: heading }: { user: User; onSignedOut: () => void; onDeleted: () => void; headingRef: RefObject<HTMLHeadingElement | null> }) {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const heading = useHeadingFocus(focusOnMount);
   const confirmHeading = useRef<HTMLHeadingElement>(null);
   const deleteButton = useRef<HTMLButtonElement>(null);
   const wasConfirming = useRef(false);
@@ -269,6 +296,7 @@ export function App() {
   useEffect(() => void me().then(setUser), []);
   const changeUser = (u: User | null, message: string | null = null) => {
     setUserAction(true);
+    if (window.location.pathname === PATHS.account || window.location.pathname === PATHS.study) navigate(PATHS.home);
     setNotice(message);
     setUser(u);
   };
@@ -284,6 +312,22 @@ export function App() {
             {t("app.name")}
           </a>
           <p className="text-sm text-muted-foreground">{t("app.tagline")}</p>
+          {user && (
+            <nav aria-label={t("nav.label")} className="mt-2">
+              <ul className="flex gap-6">
+                <li>
+                  <NavLink to={PATHS.home} path={path}>
+                    {t("nav.cards")}
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink to={PATHS.account} path={path}>
+                    {t("nav.account")}
+                  </NavLink>
+                </li>
+              </ul>
+            </nav>
+          )}
         </div>
       </header>
       <main id="main" className="mx-auto w-full max-w-2xl px-4 py-8">
@@ -299,7 +343,14 @@ export function App() {
         ) : user === undefined ? (
           <p role="status">{t("app.loading")}</p>
         ) : user ? (
-          <Account user={user} onSignedOut={() => changeUser(null)} onDeleted={() => changeUser(null, t("account.deleted"))} focusOnMount={userAction} />
+          <SignedIn
+            key={path}
+            user={user}
+            path={path}
+            afterAction={userAction}
+            onSignedOut={() => changeUser(null)}
+            onDeleted={() => changeUser(null, t("account.deleted"))}
+          />
         ) : (
           <SignIn onSignedIn={changeUser} focusOnMount={userAction} />
         )}

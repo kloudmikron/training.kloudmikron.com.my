@@ -28,6 +28,26 @@ for (const scheme of ["light", "dark"] as const) {
 
       await page.getByLabel("6-digit code").fill(real);
       await page.getByRole("button", { name: "Sign in" }).click();
+      await expect(page.getByRole("heading", { level: 1, name: "Flash cards" })).toBeVisible();
+      await expect(page.getByTestId("today")).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+
+      await page.getByRole("button", { name: "Study All SAA-C03 cards" }).click();
+      await expect(page.getByTestId("card-front")).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+      await page.getByRole("button", { name: "Show answer" }).click();
+      await expect(page.getByTestId("card-back")).toBeVisible();
+      // Scan the settled answer, not a frame of its 180 ms fade-in.
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+      expect(await scan(page)).toEqual([]);
+
+      await page.getByRole("link", { name: "Back to decks" }).click();
+      await expect(page.getByRole("heading", { name: "Session in progress" })).toBeVisible();
+      await page.getByRole("button", { name: "Study Design Secure Architectures" }).click();
+      await expect(page.getByRole("heading", { name: "Replace your current session?" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+
+      await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
       await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
       expect(await scan(page)).toEqual([]);
 
