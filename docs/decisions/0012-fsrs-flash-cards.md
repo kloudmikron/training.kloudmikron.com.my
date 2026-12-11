@@ -26,7 +26,7 @@ user, and stay usable by keyboard, screen reader and touch.
   Starting another deck asks before replacing the session.
 - **Skip ("I know this"):** suspends the card; "Bring back N skipped" restores it as new.
 - **Mastered:** stability of 21 days or more. Recall is the share of review-state ratings
-  that were not Again over the last 30 days, shown only after 10 reviews.
+  that were not Again over the last 30 days; "Not enough reviews yet" until there is one.
 - **Interaction:** Space flips, 1–4 rate after the flip; tap flips and swipe right/left
   rates Good/Again on touch. Rating buttons always show the next interval and are the
   accessible path; gestures are extras. Focus moves to the answer, then to the next card.
