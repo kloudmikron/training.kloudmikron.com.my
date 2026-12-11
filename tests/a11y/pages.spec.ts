@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { latestCode, uniqueEmail } from "../e2e/helpers.ts";
+import { answerCurrent, latestCode, openExams, signIn, startDrill, uniqueEmail } from "../e2e/helpers.ts";
 
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const scan = async (page: Page) => (await new AxeBuilder({ page }).withTags(tags).analyze()).violations.map((v) => `${v.id}: ${v.help}`);
@@ -53,6 +53,39 @@ for (const scheme of ["light", "dark"] as const) {
 
       await page.getByRole("button", { name: "Delete my account" }).click();
       await expect(page.getByRole("heading", { name: "Delete your account?" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+    });
+
+    test("exam home, question, navigator, review, confirm and results have no axe violations", async ({ page }) => {
+      await signIn(page, uniqueEmail(`a11y-exam-${scheme}`));
+      await openExams(page);
+      expect(await scan(page)).toEqual([]);
+
+      await startDrill(page, { timed: true });
+      await expect(page.getByRole("timer")).toBeVisible();
+      await answerCurrent(page);
+      await page.getByRole("button", { name: "Flag for review" }).click();
+      await expect(page.getByTestId("saved")).toBeVisible();
+      await page.getByText(/All questions/).click();
+      await expect(page.getByTestId("navigator")).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+
+      await page.getByRole("link", { name: "Back to exams (the timer keeps running)" }).click();
+      await expect(page.getByRole("heading", { name: "In progress" })).toBeVisible();
+      await page.getByRole("button", { name: "Start drill" }).click();
+      await expect(page.getByRole("heading", { name: "Start again?" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+      await page.getByRole("button", { name: "Keep it" }).click();
+      await page.getByRole("link", { name: /^Continue SAA-C03 drill/ }).click();
+
+      await page.getByRole("button", { name: "Review answers" }).first().click();
+      await expect(page.getByRole("heading", { name: "Review your answers" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+      await page.getByRole("button", { name: "Submit exam" }).click();
+      await expect(page.getByRole("heading", { name: "Submit now?" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+      await page.getByRole("button", { name: "Submit", exact: true }).click();
+      await expect(page.getByRole("heading", { level: 1, name: /^Results/ })).toBeVisible();
       expect(await scan(page)).toEqual([]);
     });
 
