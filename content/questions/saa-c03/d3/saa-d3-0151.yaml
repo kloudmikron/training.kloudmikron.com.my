@@ -1,0 +1,33 @@
+id: saa-d3-0151
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s2"
+services: ["Amazon Kinesis", "AWS Glue", "Amazon S3"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company collects JSON events from thousands of sensors. Analysts query the data with Amazon Athena and want it stored in Amazon S3 in Apache Parquet format to reduce query cost. The company wants a streaming solution with the LEAST operational overhead and no servers or clusters to manage. Which TWO actions should a solutions architect take? (Select TWO.)"
+options:
+  - { id: a, text: "Send the events to an Amazon Data Firehose stream with record format conversion to Parquet" }
+  - { id: b, text: "Invoke an AWS Lambda function for each event that writes it to S3 as its own object" }
+  - { id: c, text: "Define the event schema in an AWS Glue Data Catalog table that Firehose references" }
+  - { id: d, text: "Run an Amazon EMR cluster with Spark Streaming that converts events to Parquet" }
+  - { id: e, text: "Increase the retention period of a Kinesis data stream to 365 days" }
+correct: [a, c]
+explanation: "Amazon Data Firehose can convert input data from JSON to Apache Parquet or Apache ORC before storing it in Amazon S3. Parquet is a columnar format that saves space and speeds up queries. Firehose needs a schema to interpret the data, which you create as a table in the AWS Glue Data Catalog. Both pieces are managed, so there are no servers or clusters to run."
+whyWrong:
+  b: "One object per event stores JSON, not Parquet. Parquet is a columnar format that saves space and enables faster queries compared with row-oriented formats like JSON."
+  d: "An EMR cluster can convert the data, but the company would have to run and manage the cluster, which it wants to avoid."
+  e: "Longer retention keeps records in the stream longer. It does not convert them to Parquet or deliver them to S3."
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+tags: ["streaming", "multi-answer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

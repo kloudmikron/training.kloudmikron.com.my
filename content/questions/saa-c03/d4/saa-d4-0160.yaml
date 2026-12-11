@@ -1,0 +1,32 @@
+id: saa-d4-0160
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k5"
+services: ["AWS Wavelength", "Amazon EC2", "Amazon CloudFront"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company is building an augmented reality app for smartphones on 5G networks. Each frame the phone captures is sent to a server for processing, and the result must come back within a few milliseconds. The company's servers currently run on Amazon EC2 in an AWS Region, and testers report too much delay. What should a solutions architect recommend?"
+options:
+  - { id: a, text: "Put an Amazon CloudFront distribution in front of the EC2 instances and cache the responses" }
+  - { id: b, text: "Run the processing servers on EC2 instances in Wavelength Zones at the carriers' network edge" }
+  - { id: c, text: "Use AWS Global Accelerator to route phone traffic to the EC2 instances in the Region" }
+  - { id: d, text: "Move the processing servers to AWS Outposts racks in the company's own data center" }
+correct: [b]
+explanation: "AWS Wavelength deploys standard AWS compute and storage services at the edge of communications service providers' networks. Applications that need very low latency to mobile devices run on EC2 instances in a Wavelength Zone and can still communicate with services in the parent AWS Region. Traffic from 5G phones then reaches the servers without leaving the carrier network."
+whyWrong:
+  a: "Each frame is unique, so cached responses cannot be reused, and processing still happens in the distant Region."
+  c: "Global Accelerator improves the path to Regional endpoints, but the servers stay in the Region, far from the mobile network edge."
+  d: "Outposts brings AWS infrastructure to the company's site, not to the carrier's network, so phone traffic still travels a long way."
+sources:
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+tags: ["edge-compute"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

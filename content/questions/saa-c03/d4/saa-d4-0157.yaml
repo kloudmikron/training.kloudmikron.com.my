@@ -1,0 +1,32 @@
+id: saa-d4-0157
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.k6"
+services: ["Amazon EKS Anywhere", "Amazon EKS", "AWS Outposts"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A defense contractor must run containerized applications on Kubernetes inside a secure facility that has no network connection to the internet or to AWS. The team already uses Amazon EKS in AWS and wants cluster setup and lifecycle tooling from AWS for the facility as well. Which option meets these requirements?"
+options:
+  - { id: a, text: "Amazon EKS Hybrid Nodes that join the facility's servers to an EKS cluster" }
+  - { id: b, text: "Amazon EKS Anywhere clusters running on the facility's own servers and network" }
+  - { id: c, text: "Amazon EKS with self-managed nodes on an AWS Outposts rack in the facility" }
+  - { id: d, text: "Amazon ECS Anywhere with the ECS agent on the facility's servers" }
+correct: [b]
+explanation: "Amazon EKS Anywhere is the EKS option for self-contained, air-gapped environments. It automates undifferentiated work such as infrastructure setup and Kubernetes cluster lifecycle tasks on infrastructure that the customer runs. That fits a facility with no connection to AWS while the team keeps using Kubernetes and EKS tooling."
+whyWrong:
+  a: "EKS Hybrid Nodes use a control plane in an AWS Region, and AWS states that they need a reliable connection from the on-premises environment to AWS."
+  c: "EKS on AWS Outposts also needs a reliable connection from the on-premises environment to the AWS Region, which the facility does not have."
+  d: "ECS Anywhere registers external servers to an Amazon ECS cluster, which is not an Amazon EKS Kubernetes cluster, so it does not give the team the EKS tooling it already uses."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+tags: ["hybrid", "kubernetes"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

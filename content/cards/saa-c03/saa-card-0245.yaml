@@ -1,0 +1,15 @@
+id: saa-card-0245
+deck: "SAA-C03/d2/Availability Zones"
+bullet: "2.2.k1"
+type: basic
+front: "Why use Availability Zone IDs such as use1-az1 instead of names such as us-east-1a when you align resources across AWS accounts?"
+back: "AWS maps physical Availability Zones randomly to the zone names for each account. AZ IDs are the same in every account."
+hint: null
+services: ["Availability Zones", "AWS Resource Access Manager (AWS RAM)"]
+sources: ["https://docs.aws.amazon.com/ram/latest/userguide/working-with-az-ids.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

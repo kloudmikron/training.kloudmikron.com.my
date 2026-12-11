@@ -1,0 +1,35 @@
+id: saa-d4-0158
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.k6"
+services: ["AWS Resource Access Manager (AWS RAM)", "Amazon VPC", "AWS Transit Gateway"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company has 25 AWS accounts in AWS Organizations. Each application account runs its own VPC with its own NAT gateways and a transit gateway attachment, although the applications all need the same network. The company wants to cut networking cost and let a central team manage the network while each account keeps control of its own application resources. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create VPCs in a central networking account and share their subnets with the application accounts by using AWS RAM" }
+  - { id: b, text: "Remove the transit gateway and connect every VPC to every other VPC with VPC peering" }
+  - { id: c, text: "Keep a VPC in each account and add more transit gateway attachments for each subnet" }
+  - { id: d, text: "Connect each application VPC to the networking account with AWS Site-to-Site VPN connections" }
+correct: [a]
+explanation: "With VPC sharing, the account that owns a VPC shares subnets with other accounts in the same organization. Participants create and manage their own application resources in the shared subnets but cannot change other accounts' resources. There is no additional charge for AWS RAM. Sharing reduces the number of VPCs to create and manage, and because NAT gateways and transit gateway VPC attachments are charged per hour, running fewer VPCs removes duplicate charges."
+whyWrong:
+  b: "A full mesh of peering connections between 25 VPCs needs many connections, and it does not reduce the number of VPCs, each of which still runs its own NAT gateways that are charged per hour."
+  c: "The VPC account owner is billed hourly for each VPC attached to a transit gateway, so more attachments add cost, and each account still runs its own VPC and NAT gateways."
+  d: "Site-to-Site VPN links an on-premises network to VPCs. It does not let accounts share a VPC, so every account would still run its own VPC and NAT gateways."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html"
+  - "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+  - "https://aws.amazon.com/transit-gateway/pricing/"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+tags: ["vpc-sharing", "network-cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

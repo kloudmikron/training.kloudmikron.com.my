@@ -1,0 +1,34 @@
+id: saa-d2-0150
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.s3"
+services: ["Amazon API Gateway", "Amazon SQS", "AWS Lambda"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A ticketing site accepts orders through Amazon API Gateway, which calls an AWS Lambda function that writes each order to a relational database. During ticket launches, traffic is 50 times normal, the database runs out of connections, and many orders fail. Customers only need confirmation that the order was received; processing may finish a few minutes later. Which TWO changes will decouple the components so that no orders are lost? (Select TWO.)"
+options:
+  - { id: a, text: "Have API Gateway send each order to an Amazon SQS queue and return a response at once" }
+  - { id: b, text: "Increase the Lambda function's timeout so that each request waits for a free connection" }
+  - { id: c, text: "Put Amazon CloudFront in front of API Gateway to absorb the order requests at the edge" }
+  - { id: d, text: "Process the queue with a Lambda function whose concurrency is limited to what the database can handle" }
+  - { id: e, text: "Move the database to a larger DB instance class before each ticket launch" }
+correct: [a, d]
+explanation: "A queue between the API and the database absorbs the burst. API Gateway can send each order to Amazon SQS and confirm receipt at once, so no order depends on a free database connection. Lambda polls the queue in batches, and setting maximum concurrency on the event source mapping keeps database connections within limits while the backlog drains over the next minutes."
+whyWrong:
+  b: "A longer timeout keeps each request waiting on the database, so requests still fail or time out when connections run out."
+  c: "CloudFront in front of API Gateway does not put a queue between the API and the database, so each order still needs a database connection at the moment it arrives."
+  e: "A larger instance raises capacity but keeps the components tightly coupled, so a bigger spike can still exhaust connections and lose orders."
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services-reference.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html"
+tags: ["loose-coupling", "multi-answer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

@@ -1,0 +1,32 @@
+id: saa-d4-0161
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k5"
+services: ["Amazon DynamoDB"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A startup is launching a new mobile app that stores user profiles in Amazon DynamoDB. The team has no traffic history and expects large, unpredictable spikes when marketing campaigns run, with very little traffic in between. It wants to avoid paying for idle capacity and avoid capacity planning. Which DynamoDB configuration is MOST cost-effective?"
+options:
+  - { id: a, text: "Provisioned capacity sized for the expected peak of the largest campaign" }
+  - { id: b, text: "Provisioned capacity sized for the expected average traffic across a month" }
+  - { id: c, text: "The DynamoDB Standard-Infrequent Access table class with provisioned capacity" }
+  - { id: d, text: "On-demand capacity mode, which bills for each read and write request" }
+correct: [d]
+explanation: "On-demand capacity mode removes capacity planning and scales automatically. With pay-per-request pricing, the startup pays only for the reads and writes it actually makes, so there is no cost for idle capacity between campaigns. This fits a new table with no history and unpredictable traffic."
+whyWrong:
+  a: "Capacity sized for the peak is paid for all the time, so the startup pays for idle capacity between campaigns."
+  b: "Capacity sized for the average is below what the campaign spikes need, and provisioned capacity still has to be planned and adjusted, which the team wants to avoid."
+  c: "Standard-IA lowers storage cost for rarely accessed data. It does not remove the need to plan throughput capacity."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.TableClasses.html"
+tags: ["capacity-planning"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

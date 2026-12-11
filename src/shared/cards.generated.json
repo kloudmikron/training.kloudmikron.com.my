@@ -3606,6 +3606,611 @@
    "sources": [
     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"
    ]
+  },
+  {
+   "id": "saa-card-0234",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway",
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "What does an Amazon API Gateway Lambda authorizer receive, and what does it return?",
+   "back": "It receives the caller's identity, such as a bearer token or request parameters, and returns an IAM policy that allows or denies the call.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+   ]
+  },
+  {
+   "id": "saa-card-0235",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Secrets Manager",
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "What is managed rotation in AWS Secrets Manager?",
+   "back": "The service that owns the secret, such as Amazon RDS for master user credentials, rotates it for you, so you do not write or run a rotation function.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.html"
+   ]
+  },
+  {
+   "id": "saa-card-0236",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "What is the strangler fig pattern?",
+   "back": "A way to migrate a monolith to microservices incrementally, replacing functions one at a time, with reduced transformation risk and business disruption.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html"
+   ]
+  },
+  {
+   "id": "saa-card-0237",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "basic",
+   "front": "When does Amazon EventBridge Pipes fit better than an event bus?",
+   "back": "For point-to-point integration of one source and one target, with optional filtering and enrichment. Event buses suit many-to-many routing.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html"
+   ]
+  },
+  {
+   "id": "saa-card-0238",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "What is an EC2 Auto Scaling warm pool?",
+   "back": "A pool of pre-initialized EC2 instances beside an Auto Scaling group. The group draws on it to scale out faster for applications with long boot times.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+   ]
+  },
+  {
+   "id": "saa-card-0239",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "Subscribers need access to all the files of an HLS video through CloudFront, and the site's URLs must not change. Signed URLs or signed cookies?",
+   "back": "Signed cookies. They give access to multiple restricted files without changing current URLs. Signed URLs suit single files or clients without cookies.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html"
+   ]
+  },
+  {
+   "id": "saa-card-0240",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "cloze",
+   "front": "An Application Load Balancer target group has one of three target types: {{c1::instance}}, {{c2::ip}} or {{c3::lambda}}.",
+   "back": "You cannot change a target group's target type after you create it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"
+   ]
+  },
+  {
+   "id": "saa-card-0241",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "cloze",
+   "front": "Every gp3 volume gets a baseline of {{c1::3,000}} IOPS included in the storage price, whatever its size.",
+   "back": "Extra IOPS can be provisioned for an added cost, up to 80,000 at 500 IOPS per GiB of volume size.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+   ]
+  },
+  {
+   "id": "saa-card-0242",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "How does Amazon RDS create a read replica from a source DB instance?",
+   "back": "It uses the DB engine's built-in replication features. After the replica is created, the source becomes the primary DB instance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+   ]
+  },
+  {
+   "id": "saa-card-0243",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "basic",
+   "front": "In an Amazon SQS redrive policy, what does maxReceiveCount set?",
+   "back": "How many times a consumer can receive a message from the source queue before SQS moves it to the dead-letter queue.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+   ]
+  },
+  {
+   "id": "saa-card-0244",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Comprehend"
+   ],
+   "type": "basic",
+   "front": "Which insights can Amazon Comprehend find in a text document?",
+   "back": "Entities, key phrases, the dominant language, sentiment and personally identifiable information (PII) such as addresses or bank account numbers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-card-0245",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Availability Zones",
+    "AWS Resource Access Manager (AWS RAM)"
+   ],
+   "type": "basic",
+   "front": "Why use Availability Zone IDs such as use1-az1 instead of names such as us-east-1a when you align resources across AWS accounts?",
+   "back": "AWS maps physical Availability Zones randomly to the zone names for each account. AZ IDs are the same in every account.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ram/latest/userguide/working-with-az-ids.html"
+   ]
+  },
+  {
+   "id": "saa-card-0246",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "How can AWS Backup copy backups to other AWS Regions?",
+   "back": "On demand, or automatically as part of a scheduled backup plan.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+   ]
+  },
+  {
+   "id": "saa-card-0247",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "During an Amazon RDS Multi-AZ DB instance failover, what does RDS change so that clients reach the standby?",
+   "back": "The DNS record of the DB instance, which then points to the standby. Clients must re-establish their connections.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html"
+   ]
+  },
+  {
+   "id": "saa-card-0248",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS CloudFormation"
+   ],
+   "type": "basic",
+   "front": "What does an AWS CloudFormation change set let you do before updating a stack?",
+   "back": "Preview how the proposed changes affect running resources, including whether any resources will be deleted or replaced.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+   ]
+  },
+  {
+   "id": "saa-card-0249",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Service Quotas"
+   ],
+   "type": "basic",
+   "front": "What does the Service Quotas console show when you select a service?",
+   "back": "Its quotas and whether each quota is adjustable at the AWS account level. Applied quotas are overrides for a specific account or Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+   ]
+  },
+  {
+   "id": "saa-card-0250",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS CloudFormation"
+   ],
+   "type": "cloze",
+   "front": "CloudFormation stack termination protection is {{c1::disabled}} by default. When it is on, an attempt to delete the stack {{c2::fails and leaves the stack unchanged}}.",
+   "back": "Enable it when you create a stack or later. It also applies to the stack's nested stacks.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-protect-stacks.html"
+   ]
+  },
+  {
+   "id": "saa-card-0251",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "basic",
+   "front": "What does a CloudWatch composite alarm evaluate?",
+   "back": "Only the states of the alarms that its rule expression references, such as metric alarms. It does not evaluate metrics directly.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"
+   ]
+  },
+  {
+   "id": "saa-card-0252",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "basic",
+   "front": "Name a task that needs the root user even when IAM administrators exist.",
+   "back": "Restoring IAM permissions after the only IAM administrator revokes their own, or closing a standalone account that is not in AWS Organizations.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+   ]
+  },
+  {
+   "id": "saa-card-0253",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "basic",
+   "front": "What does SAML 2.0 federation with IAM let users from a corporate identity provider do?",
+   "back": "Sign in to AWS and assume an IAM role without having IAM users created for them. The role's trust policy names the SAML provider.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html"
+   ]
+  },
+  {
+   "id": "saa-card-0254",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "basic",
+   "front": "What does the first statement of the default AWS KMS key policy do?",
+   "back": "It allows access to the AWS account, which enables IAM policies in that account to grant permissions to use and manage the KMS key.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html"
+   ]
+  },
+  {
+   "id": "saa-card-0255",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Certificate Manager (ACM)"
+   ],
+   "type": "basic",
+   "front": "When does ACM automatically renew a DNS-validated public certificate without any action from you?",
+   "back": "When the certificate is in use by an AWS service and all its ACM-provided DNS CNAME records are present and resolvable in public DNS.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html"
+   ]
+  },
+  {
+   "id": "saa-card-0256",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "basic",
+   "front": "What is the trade-off of an Amazon EFS One Zone file system compared with a Regional one?",
+   "back": "It stores data in a single Availability Zone, so data can be lost if all or part of that Availability Zone is lost or damaged.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+   ]
+  },
+  {
+   "id": "saa-card-0257",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EKS",
+    "AWS Outposts"
+   ],
+   "type": "basic",
+   "front": "How do Amazon EKS Hybrid Nodes differ from Amazon EKS on AWS Outposts?",
+   "back": "Hybrid Nodes run on physical or virtual machines that you manage on premises or at the edge. Outposts is AWS-managed infrastructure in your data center.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+   ]
+  },
+  {
+   "id": "saa-card-0258",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Transit Gateway"
+   ],
+   "type": "basic",
+   "front": "Which two main dimensions make up the charges for a transit gateway's VPC attachments?",
+   "back": "An hourly charge for each attachment and a charge for each GB of data processed by the transit gateway.",
+   "hint": null,
+   "sources": [
+    "https://aws.amazon.com/transit-gateway/pricing/"
+   ]
+  },
+  {
+   "id": "saa-card-0259",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon FSx (for all types)"
+   ],
+   "type": "basic",
+   "front": "How can an FSx for Windows File Server file system get more storage automatically before it fills up?",
+   "back": "Use the AWS-developed CloudFormation template that increases storage capacity when free capacity falls below a threshold you set. Capacity can't be decreased.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html"
+   ]
+  },
+  {
+   "id": "saa-card-0260",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Lambda",
+    "Amazon CloudFront"
+   ],
+   "type": "basic",
+   "front": "In which AWS Region do you author a Lambda@Edge function?",
+   "back": "US East (N. Virginia). After you add a CloudFront trigger, the function runs in AWS locations closer to the viewer.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-edge.html"
+   ]
+  },
+  {
+   "id": "saa-card-0261",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "Which service does DynamoDB auto scaling use to change a provisioned table's capacity?",
+   "back": "AWS Application Auto Scaling. It raises capacity when traffic rises and lowers it when traffic falls, so you pay less for unused capacity.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html"
+   ]
+  },
+  {
+   "id": "saa-card-0262",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "How is a NAT gateway charged?",
+   "back": "For each hour that the NAT gateway is available and for each gigabyte of data that it processes.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+   ]
+  },
+  {
+   "id": "saa-card-0263",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "How can Lambda reserved concurrency protect a downstream database?",
+   "back": "It sets both the maximum and minimum concurrent instances for a function, so the function cannot open more database connections than that limit allows.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+   ]
+  },
+  {
+   "id": "saa-card-0264",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "Why can't anonymous users download objects from an S3 Requester Pays bucket?",
+   "back": "Requester Pays buckets don't support anonymous requests. Every request must be authenticated so that Amazon S3 can identify and charge the requester.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+   ]
+  },
+  {
+   "id": "saa-card-0265",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Redshift"
+   ],
+   "type": "basic",
+   "front": "What does Amazon Redshift Spectrum let you do with data in Amazon S3?",
+   "back": "Query structured and semi-structured files in S3 without loading them into Redshift tables. Several clusters can query the same data without copies.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html"
+   ]
+  },
+  {
+   "id": "saa-card-0266",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon FSx (for all types)"
+   ],
+   "type": "basic",
+   "front": "How can you migrate an on-premises NetApp ONTAP file system to Amazon FSx for NetApp ONTAP?",
+   "back": "With NetApp SnapMirror, which uses block-level replication between the two ONTAP file systems.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/migrating-fsx-ontap-snapmirror.html"
+   ]
+  },
+  {
+   "id": "saa-card-0267",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Batch"
+   ],
+   "type": "cloze",
+   "front": "An AWS Batch array job runs as a collection of child jobs. Its array size can be from {{c1::2}} to {{c2::10,000}}.",
+   "back": "Array jobs suit highly parallel work such as Monte Carlo simulations, parameter sweeps or large rendering jobs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html"
+   ]
+  },
+  {
+   "id": "saa-card-0268",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "With the lazy loading caching strategy, when is data written to the cache?",
+   "back": "Only after a cache miss: the application reads from the data store and then writes that data to the cache. Only requested data is cached.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+   ]
+  },
+  {
+   "id": "saa-card-0269",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Aurora Serverless"
+   ],
+   "type": "basic",
+   "front": "What happens to an Aurora Serverless cluster whose minimum capacity is set to 0 ACUs?",
+   "back": "It scales to zero when no workload is running. Aurora Serverless offers a capacity range from 0 to 384 ACUs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+   ]
+  },
+  {
+   "id": "saa-card-0270",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "basic",
+   "front": "What does MACsec add to an AWS Direct Connect connection?",
+   "back": "Layer 2 point-to-point encryption over the cross-connect to AWS, with data confidentiality, data integrity and data origin authenticity.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"
+   ]
+  },
+  {
+   "id": "saa-card-0271",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "basic",
+   "front": "How does the Kinesis Data Streams provisioned mode differ from On-demand Standard mode?",
+   "back": "Provisioned: you set the number of shards, and capacity is their sum. On-demand: no capacity planning, and shards are managed automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html"
+   ]
+  },
+  {
+   "id": "saa-card-0272",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "Which applications benefit from a cluster placement group?",
+   "back": "Applications that need low network latency, high network throughput, or both. Instances are grouped in a single Availability Zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"
+   ]
+  },
+  {
+   "id": "saa-card-0273",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "basic",
+   "front": "When does a CloudFront origin group switch from the primary origin to the secondary origin?",
+   "back": "When the primary origin is unavailable or returns specific HTTP status codes that indicate a failure.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"
+   ]
   }
  ]
 }

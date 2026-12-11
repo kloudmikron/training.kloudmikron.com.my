@@ -1,0 +1,15 @@
+id: saa-card-0267
+deck: "SAA-C03/d3/AWS Batch"
+bullet: "3.2.k1"
+type: cloze
+front: "An AWS Batch array job runs as a collection of child jobs. Its array size can be from {{c1::2}} to {{c2::10,000}}."
+back: "Array jobs suit highly parallel work such as Monte Carlo simulations, parameter sweeps or large rendering jobs."
+hint: null
+services: ["AWS Batch"]
+sources: ["https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

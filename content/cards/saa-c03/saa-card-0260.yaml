@@ -1,0 +1,15 @@
+id: saa-card-0260
+deck: "SAA-C03/d4/AWS Lambda"
+bullet: "4.2.k5"
+type: basic
+front: "In which AWS Region do you author a Lambda@Edge function?"
+back: "US East (N. Virginia). After you add a CloudFront trigger, the function runs in AWS locations closer to the viewer."
+hint: null
+services: ["AWS Lambda", "Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/lambda-edge.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
