@@ -23,7 +23,7 @@
       "migrations_dir": "migrations"
     }
   ],
-  "vars": { "APP_ENV": "production", "EMAIL_SENDING": "on", "EMAIL_FROM": "updates@kloudmikron.com.my" },
+  "vars": { "APP_ENV": "production", "EMAIL_SENDING": "on", "EMAIL_FROM": "noreply@updates.kloudmikron.com.my" },
   "observability": { "enabled": true },
   "env": {
     "dev": {
