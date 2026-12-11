@@ -23,8 +23,10 @@ app.route("/auth", authRoutes);
 app.get("/me", requireUser, (c) => c.json({ user: c.get("user") }));
 
 // Local development only: read the last code "emailed" to an address. 404 everywhere else.
+// Needs both a local APP_ENV and a localhost request, so a mis-set deploy can't expose codes.
+const localHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
 app.get("/dev/outbox", async (c) => {
-  if (!isLocal(c.env)) return c.json({ error: "not_found" }, 404);
+  if (!isLocal(c.env) || !localHosts.has(new URL(c.req.url).hostname)) return c.json({ error: "not_found" }, 404);
   const email = (c.req.query("email") ?? "").trim().toLowerCase();
   const row = await c.env.DB.prepare("SELECT code FROM dev_outbox WHERE email = ?1 ORDER BY id DESC LIMIT 1").bind(email).first<{ code: string }>();
   return row ? c.json({ code: row.code }) : c.json({ error: "not_found" }, 404);

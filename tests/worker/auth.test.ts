@@ -1,5 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { AUTH } from "../../src/worker/auth.ts";
+import { app } from "../../src/worker/index.ts";
 import { forUser } from "../../src/worker/db.ts";
 import { EmailUnavailable, sendCode } from "../../src/worker/mail.ts";
 import { startHarness } from "./harness.ts";
@@ -139,6 +142,24 @@ describe("environment guards", () => {
       await prod.dispose();
     }
   }, 60_000);
+
+  it("the dev outbox answers only on localhost, even in development", async () => {
+    const ctx = { waitUntil() {}, passThroughOnException() {}, props: {} } as unknown as ExecutionContext;
+    const res = await app.fetch(new Request("https://training.example.com/api/dev/outbox?email=a@b.co"), h.env, ctx);
+    expect(res.status).toBe(404);
+  });
+
+  it("wrangler.jsonc ships production settings by default and development only in env dev", () => {
+    const raw = readFileSync(fileURLToPath(new URL("../../wrangler.jsonc", import.meta.url)), "utf8");
+    const cfg = JSON.parse(raw.replace(/^\s*\/\/.*$/gm, "")) as {
+      vars: Record<string, string>;
+      routes: { pattern: string; custom_domain: boolean }[];
+      env: { dev: { vars: Record<string, string> } };
+    };
+    expect(cfg.vars).toMatchObject({ APP_ENV: "production", EMAIL_SENDING: "on", EMAIL_FROM: "updates@kloudmikron.com.my" });
+    expect(cfg.routes).toEqual([{ pattern: "training.kloudmikron.com.my", custom_domain: true }]);
+    expect(cfg.env.dev.vars).toMatchObject({ APP_ENV: "development", EMAIL_SENDING: "off" });
+  });
 
   it("production never sends email while EMAIL_SENDING is off", async () => {
     const env = { ...h.env, APP_ENV: "production", EMAIL_SENDING: "off", RESEND_API_KEY: "re_test", EMAIL_FROM: "login@example.com" };

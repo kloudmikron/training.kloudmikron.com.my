@@ -9,7 +9,7 @@ import type { Env } from "../../src/worker/env.ts";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 
 export async function startHarness(vars: Partial<Env> = {}) {
-  const proxy = await getPlatformProxy<Env>({ configPath: join(root, "wrangler.jsonc"), persist: false });
+  const proxy = await getPlatformProxy<Env>({ configPath: join(root, "wrangler.jsonc"), environment: "dev", persist: false });
   const db = proxy.env.DB;
   for (const f of readdirSync(join(root, "migrations")).filter((n) => n.endsWith(".sql")).sort()) {
     const sql = readFileSync(join(root, "migrations", f), "utf8").replace(/--.*$/gm, "");
@@ -23,7 +23,7 @@ export async function startHarness(vars: Partial<Env> = {}) {
     if (init.body !== undefined) headers["Content-Type"] = "application/json";
     if (init.cookie) headers.Cookie = init.cookie;
     const res = await app.fetch(
-      new Request(`https://app.test${path}`, { method: init.method ?? (init.body !== undefined ? "POST" : "GET"), headers, body: init.body !== undefined ? JSON.stringify(init.body) : undefined }),
+      new Request(`http://localhost${path}`, { method: init.method ?? (init.body !== undefined ? "POST" : "GET"), headers, body: init.body !== undefined ? JSON.stringify(init.body) : undefined }),
       env,
       ctx,
     );

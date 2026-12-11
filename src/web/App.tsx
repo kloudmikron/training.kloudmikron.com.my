@@ -3,7 +3,11 @@ import { type ApiError, isError, logout, me, requestCode, type User, verifyCode 
 import { Button } from "./components/ui/button.tsx";
 import { Input } from "./components/ui/input.tsx";
 import { Label } from "./components/ui/label.tsx";
+import { Turnstile } from "./components/Turnstile.tsx";
 import { t } from "./i18n/index.ts";
+
+/** Empty outside production builds: no widget, and the local Worker has no Turnstile secret. */
+const SITE_KEY = __TURNSTILE_SITE_KEY__;
 
 const errorText = (e: ApiError) => t(`signIn.errors.${e.error}`, { seconds: e.retryAfter ?? 60 });
 
@@ -42,13 +46,21 @@ function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; f
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const heading = useHeadingFocus(focusOnMount, step);
+  // A Turnstile token works once, so each code request remounts the widget for a fresh one.
+  const [token, setToken] = useState<string | null>(null);
+  const [widget, setWidget] = useState(0);
 
   async function send(e?: FormEvent) {
     e?.preventDefault();
+    if (SITE_KEY && !token) return setError(t("signIn.errors.challenge_pending"));
     setBusy(true);
     setError(null);
-    const r = await requestCode(email);
+    const r = await requestCode(email, token ?? undefined);
     setBusy(false);
+    if (SITE_KEY) {
+      setToken(null);
+      setWidget((n) => n + 1);
+    }
     if (isError(r)) return setError(errorText(r));
     setCode("");
     setStep("code");
@@ -63,6 +75,8 @@ function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; f
     if (isError(r)) return setError(errorText(r));
     onSignedIn(r.user);
   }
+
+  const challenge = SITE_KEY && <Turnstile key={widget} siteKey={SITE_KEY} onToken={setToken} />;
 
   const errorBox = error && (
     <p id="form-error" role="alert" className="rounded-md border border-destructive px-3 py-2 text-sm text-destructive">
@@ -81,6 +95,7 @@ function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; f
           <Label htmlFor="email">{t("signIn.emailLabel")}</Label>
           <Input id="email" type="email" name="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} aria-describedby={error ? "form-error" : undefined} />
         </div>
+        {challenge}
         {errorBox}
         <Button type="submit" disabled={busy}>
           {busy ? t("signIn.sending") : t("signIn.sendCode")}
@@ -112,6 +127,7 @@ function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; f
         />
       </div>
       {errorBox}
+      {challenge}
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" disabled={busy || code.length !== 6}>
           {busy ? t("signIn.verifying") : t("signIn.verify")}

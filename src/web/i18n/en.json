@@ -34,6 +34,7 @@
       "invalid_code": "That code is wrong or has expired. Try again or ask for a new one.",
       "rate_limited": "Too many tries. Wait {seconds} seconds and try again.",
       "challenge_failed": "We couldn't confirm you're a person. Reload the page and try again.",
+      "challenge_pending": "Wait for the security check to finish, then try again.",
       "email_unavailable": "We can't send email right now. Try again later.",
       "network": "We couldn't reach the server. Check your connection and try again."
     }

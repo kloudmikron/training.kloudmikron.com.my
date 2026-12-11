@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-11 · Production settings and Turnstile (decision 0010)
+- Builds and deploys use production settings by default: production mode, sign-in email from `updates@kloudmikron.com.my`, and the custom domain `training.kloudmikron.com.my`. Local development uses `env.dev` (#8).
+- The sign-in form shows a Cloudflare Turnstile check in production; each code request uses a fresh token.
+- The dev outbox answers only on localhost.
+
 ### 2026-12-11 · Focus fix
 - First page load no longer moves focus to the page heading, so the skip link is the first Tab stop again (#6). The heading still takes focus after sending a code, signing in and signing out.
 
