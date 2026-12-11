@@ -1,0 +1,32 @@
+id: saa-d2-0145
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k6"
+services: ["Amazon EC2", "Amazon EC2 Auto Scaling"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A licensed engineering application runs on one Amazon EC2 instance with EBS volumes. The vendor supports only a single server, and the application keeps its working state on local disk, so it cannot run behind a load balancer. CPU use now stays above 90 percent during working hours. A short maintenance window each night is acceptable. Which approach adds capacity with the LEAST change to the application?"
+options:
+  - { id: a, text: "Create an Auto Scaling group with a minimum of two instances behind an Application Load Balancer" }
+  - { id: b, text: "Attach an additional EBS volume and move the application's working files onto it" }
+  - { id: c, text: "Launch a second instance from an AMI and split the users between the two instances" }
+  - { id: d, text: "Stop the instance during the window, change it to a larger instance type, and start it" }
+correct: [d]
+explanation: "This is a vertical scaling case. You can resize an instance by changing its instance type when it is too small for its workload. For an EBS-backed instance, you must stop the instance before changing its type, so the nightly window covers the downtime. The application keeps running on one server, as the vendor requires."
+whyWrong:
+  a: "Horizontal scaling needs an application that can run on several instances. This one supports only one server and keeps state locally."
+  b: "More storage does not add CPU. AWS suggests adding an EBS volume when you need storage without changing the instance type."
+  c: "Two copies break the single-server licence and split the local working state, so users would see different data."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-type-of-ebs-backed-instance.html"
+tags: ["scaling", "vertical-scaling"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

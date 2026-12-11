@@ -1,0 +1,15 @@
+id: saa-card-0240
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
+bullet: "2.1.k9"
+type: cloze
+front: "An Application Load Balancer target group has one of three target types: {{c1::instance}}, {{c2::ip}} or {{c3::lambda}}."
+back: "You cannot change a target group's target type after you create it."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

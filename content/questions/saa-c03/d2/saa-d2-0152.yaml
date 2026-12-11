@@ -1,0 +1,31 @@
+id: saa-d2-0152
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k1"
+services: ["Availability Zones", "Amazon EC2 Auto Scaling", "Elastic Load Balancing (ELB)"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs its web application on four Amazon EC2 instances behind an Application Load Balancer. All four instances are in one subnet in one Availability Zone. During a recent power event in that Availability Zone, the whole application went offline. Which change will MOST improve the application's availability?"
+options:
+  - { id: a, text: "Replace the four instances with two larger instances in the same subnet" }
+  - { id: b, text: "Add a second Application Load Balancer in the same Availability Zone" }
+  - { id: c, text: "Run the instances in an Auto Scaling group across subnets in at least two Availability Zones" }
+  - { id: d, text: "Take hourly EBS snapshots so that the instances can be rebuilt after an outage" }
+correct: [c]
+explanation: "An Availability Zone is one or more discrete data centers with independent and redundant power, networking and connectivity, and Availability Zones in a Region are meaningfully distant from each other. Spreading instances across subnets in two or more Availability Zones, with an Auto Scaling group behind the load balancer, keeps the application serving when one Availability Zone has a problem."
+whyWrong:
+  a: "Fewer, larger instances in the same Availability Zone keep the single point of failure, so a power event would still take the application offline."
+  b: "A second load balancer in the same Availability Zone does not help when the instances behind it are all in the failed zone."
+  d: "Snapshots help rebuild after a failure, but the application stays offline while instances are restored, so availability does not improve."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+tags: ["global-infrastructure", "high-availability"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

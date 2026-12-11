@@ -1,0 +1,32 @@
+id: saa-d3-0149
+exam: SAA-C03
+domain: d3
+task: "3.3"
+bullet: "3.3.k8"
+services: ["Amazon DocumentDB", "Amazon Neptune", "Amazon Keyspaces"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs a self-managed MongoDB database on Amazon EC2 for a product catalog stored as JSON documents. The team wants a fully managed AWS database and wants to keep its existing application code, MongoDB drivers and tools. Which service should a solutions architect recommend?"
+options:
+  - { id: a, text: "Amazon Neptune, with the catalog stored as a property graph" }
+  - { id: b, text: "Amazon Keyspaces, with the catalog stored in Cassandra tables" }
+  - { id: c, text: "Amazon DocumentDB (with MongoDB compatibility) as a managed cluster" }
+  - { id: d, text: "Amazon DynamoDB, after rewriting the application for its API" }
+correct: [c]
+explanation: "Amazon DocumentDB (with MongoDB compatibility) is a fully managed database service for MongoDB-compatible workloads. With DocumentDB, the team can run the same application code and use the same drivers and tools that it uses with MongoDB, so the move needs few changes."
+whyWrong:
+  a: "Neptune is a graph database queried with graph languages such as Gremlin and openCypher, so the MongoDB code would not work."
+  b: "Keyspaces is compatible with Apache Cassandra, not MongoDB, so the application and its drivers would have to change."
+  d: "DynamoDB is fully managed, but rewriting the application to a new API is exactly the change the team wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+tags: ["database-choice"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

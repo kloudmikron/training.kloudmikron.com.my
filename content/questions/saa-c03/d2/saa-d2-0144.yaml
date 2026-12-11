@@ -1,0 +1,31 @@
+id: saa-d2-0144
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k5"
+services: ["Amazon SNS", "Amazon SQS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An order service publishes every order event to one Amazon SNS topic. Each event carries an attribute named region with a value such as EU or US. The EU fulfillment team's Amazon SQS queue must receive only EU orders, and the US team's queue must receive only US orders. The order service must not change how it publishes. What should a solutions architect do?"
+options:
+  - { id: a, text: "Create a separate SNS topic for each region and have each queue subscribe to its topic" }
+  - { id: b, text: "Have each queue's consumer read every message and delete the orders for other regions" }
+  - { id: c, text: "Add a filter policy on each queue's subscription that matches its region attribute value" }
+  - { id: d, text: "Replace the topic with one SQS queue that both fulfillment teams poll for their orders" }
+correct: [c]
+explanation: "By default, every subscriber to an SNS topic receives every message. A filter policy on a subscription is a JSON object that SNS compares with the message attributes or body, and it delivers the message only when the conditions match. A policy on each subscription that matches its region value sends each team only its orders, with no change to the publisher."
+whyWrong:
+  a: "Separate topics would work only if the order service published to different topics, which changes how it publishes."
+  b: "Filtering in each consumer wastes processing on unwanted messages and adds code, when SNS can filter before delivery."
+  d: "One shared queue has no per-subscriber filtering, so either team could receive the other region's orders. A subscription filter policy is what limits each subscriber to a subset of messages."
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html"
+tags: ["event-driven", "messaging"]
+compares: [messaging]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

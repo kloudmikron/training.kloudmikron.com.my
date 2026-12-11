@@ -1,0 +1,31 @@
+id: saa-d1-0144
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s1"
+services: ["IAM"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "An auditor asks a company for a list of every IAM user in its AWS account. For each user, the list must show whether a password is enabled, whether an MFA device is active, and when each access key was last rotated and used. The company wants to produce this list without writing scripts. What should a solutions architect use?"
+options:
+  - { id: a, text: "AWS CloudTrail event history filtered for IAM API calls" }
+  - { id: b, text: "IAM Access Analyzer external access findings for the account" }
+  - { id: c, text: "The IAM policy simulator run against every IAM user" }
+  - { id: d, text: "An IAM credential report downloaded from the IAM console" }
+correct: [d]
+explanation: "An IAM credential report lists all users in the account and the status of their credentials, including passwords, access keys and MFA devices. It can be downloaded from the AWS Management Console, so no scripts are needed. The report can be generated as often as once every four hours and handed to the auditor."
+whyWrong:
+  a: "CloudTrail records API activity, such as who called which API. It does not give a list of every user's current credential status."
+  b: "External access findings show resources that are shared outside the account. They do not list users' passwords, MFA or access keys."
+  c: "The policy simulator tests what a policy allows for a request. It does not report on credentials or their age."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+tags: ["iam", "audit"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

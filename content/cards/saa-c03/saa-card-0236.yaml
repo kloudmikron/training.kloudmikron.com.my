@@ -1,0 +1,15 @@
+id: saa-card-0236
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.k4"
+type: basic
+front: "What is the strangler fig pattern?"
+back: "A way to migrate a monolith to microservices incrementally, replacing functions one at a time, with reduced transformation risk and business disruption."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

@@ -1,0 +1,15 @@
+id: saa-card-0258
+deck: "SAA-C03/d4/AWS Transit Gateway"
+bullet: "4.4.k6"
+type: basic
+front: "Which two main dimensions make up the charges for a transit gateway's VPC attachments?"
+back: "An hourly charge for each attachment and a charge for each GB of data processed by the transit gateway."
+hint: null
+services: ["AWS Transit Gateway"]
+sources: ["https://aws.amazon.com/transit-gateway/pricing/"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

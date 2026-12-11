@@ -1,0 +1,32 @@
+id: saa-d4-0163
+exam: SAA-C03
+domain: d4
+task: "4.4"
+bullet: "4.4.s6"
+services: ["Amazon API Gateway"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs a public REST API in Amazon API Gateway. Most methods call light backend services, but GET /reports runs an expensive query that the reporting database can handle only up to 50 requests per second. Other methods must keep their current throttle limits. Which solution protects the reporting database with the LEAST effect on the other methods?"
+options:
+  - { id: a, text: "Set a method-level throttle of 50 requests per second for GET /reports in the stage settings" }
+  - { id: b, text: "Lower the stage-level throttle so that every method is limited to 50 requests per second" }
+  - { id: c, text: "Create a usage plan that limits each API key to 50 requests per second" }
+  - { id: d, text: "Turn on API caching for the stage so that repeated report requests are served from the cache" }
+correct: [a]
+explanation: "API Gateway applies per-API, per-stage throttling at the method level for a stage. You can use the same settings for all methods or configure different throttle settings for each method. Setting a lower limit only on GET /reports protects the reporting database while the other methods keep their current limits."
+whyWrong:
+  b: "A stage-wide limit of 50 requests per second would also throttle the light methods that need higher limits."
+  c: "A per-key limit controls each client separately, so many clients together could still send more than 50 requests per second."
+  d: "Caching helps only when identical requests repeat. Report requests with different parameters still reach the database."
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+tags: ["throttling", "api-gateway"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

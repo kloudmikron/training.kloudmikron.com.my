@@ -1,0 +1,15 @@
+id: saa-card-0271
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s2"
+type: basic
+front: "How does the Kinesis Data Streams provisioned mode differ from On-demand Standard mode?"
+back: "Provisioned: you set the number of shards, and capacity is their sum. On-demand: no capacity planning, and shards are managed automatically."
+hint: null
+services: ["Amazon Kinesis"]
+sources: ["https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

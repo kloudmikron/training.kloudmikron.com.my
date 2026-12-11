@@ -1,0 +1,15 @@
+id: saa-card-0238
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
+bullet: "2.1.k6"
+type: basic
+front: "What is an EC2 Auto Scaling warm pool?"
+back: "A pool of pre-initialized EC2 instances beside an Auto Scaling group. The group draws on it to scale out faster for applications with long boot times."
+hint: null
+services: ["Amazon EC2 Auto Scaling"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

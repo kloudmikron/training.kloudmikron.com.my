@@ -1,0 +1,15 @@
+id: saa-card-0241
+deck: "SAA-C03/d2/Amazon EBS"
+bullet: "2.1.k13"
+type: cloze
+front: "Every gp3 volume gets a baseline of {{c1::3,000}} IOPS included in the storage price, whatever its size."
+back: "Extra IOPS can be provisioned for an added cost, up to 80,000 at 500 IOPS per GiB of volume size."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

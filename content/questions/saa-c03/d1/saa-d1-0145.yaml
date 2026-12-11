@@ -1,0 +1,33 @@
+id: saa-d1-0145
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s6"
+services: ["AWS Directory Service", "IAM"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company is moving Active Directory-aware applications, including SQL Server Always On availability groups, to Amazon EC2. The applications need a Microsoft Active Directory domain that runs in AWS and keeps working if the connection to the data center fails. Employees must keep signing in with their existing on-premises AD accounts, which stay the source of truth. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Deploy AD Connector in the VPC and point it at the on-premises domain controllers" }
+  - { id: b, text: "Use IAM Identity Center with its own identity store and recreate the employees' users" }
+  - { id: c, text: "Deploy AWS Managed Microsoft AD and create a trust relationship with the on-premises AD" }
+  - { id: d, text: "Create IAM users for every employee and join the EC2 instances to an IAM group" }
+correct: [c]
+explanation: "AWS Managed Microsoft AD is an actual Microsoft Windows Server Active Directory managed by AWS, and it works with SQL Server Always On availability groups and many AD-aware applications. It runs in AWS, so it keeps working if the link fails. A trust relationship with the self-managed on-premises AD lets employees keep using their existing accounts."
+whyWrong:
+  a: "AD Connector redirects directory requests to the on-premises AD without caching anything in the cloud, so it depends on the link to the data center."
+  b: "Recreating the employees in an IAM Identity Center identity store would not keep the on-premises AD as the source of truth, and it is not the Microsoft Active Directory that SQL Server Always On and other AD-aware applications need."
+  d: "IAM users and groups are AWS identities, not a Microsoft Active Directory domain, so they do not give the AD-aware applications the domain that they need."
+sources:
+  - "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+  - "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_setup_trust.html"
+  - "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html"
+tags: ["federation", "directory"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"
