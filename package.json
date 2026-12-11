@@ -12,6 +12,7 @@
     "test": "vitest run",
     "content:check": "tsx scripts/content/check.ts",
     "content:check:launch": "tsx scripts/content/check.ts --launch",
+    "content:bundle": "tsx scripts/content/bundle.ts",
     "content:nearcopy": "tsx scripts/content/nearcopy.ts",
     "content:legacy-stats": "tsx scripts/content/legacy-stats.ts",
     "content:ids": "tsx scripts/content/ids.ts",
@@ -50,6 +51,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3",
+    "ts-fsrs": "^6.0.1",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   }

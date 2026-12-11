@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { latestCode, signIn, uniqueEmail } from "./helpers.ts";
+import { latestCode, openAccount, signIn, uniqueEmail } from "./helpers.ts";
 
 test("signs in with an email code, stays signed in after reload, signs out", async ({ page }) => {
   const email = uniqueEmail("e2e");
   await signIn(page, email);
   await page.reload();
-  await expect(page.getByTestId("signed-in-as")).toHaveText(`Signed in as ${email}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Flash cards" })).toBeVisible();
+  await openAccount(page, email);
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
   await page.reload();
@@ -38,11 +39,14 @@ test("the whole flow works with the keyboard only", async ({ page }) => {
   await expect(page.getByLabel("6-digit code")).toBeFocused();
   await page.keyboard.type(await latestCode(page, email));
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { name: "Your account" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1, name: "Flash cards" })).toBeFocused();
   await page.reload();
-  await expect(page.getByTestId("signed-in-as")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Flash cards" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "Your account" })).toBeFocused();
   await page.getByRole("button", { name: "Sign out" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeFocused();

@@ -12,7 +12,9 @@
 - [ ] Domain drill
 
 ## Later
-- [ ] Phase 3 flash cards (ts-fsrs), Phase 4 offline sync, Phase 5 dashboard + export/delete
+- [x] Phase 3 flash cards (ts-fsrs), decision 0012 · [x] export/delete (0011)
+- [ ] Phase 4 offline sync, Phase 5 dashboard
+- [ ] Exam simulator next iteration, then "add missed questions to cards"
 - [ ] Content to launch target (decision 0003), then raise cap to 5
 - [ ] Owner's live review list → items back to draft → Verity re-check
 - [ ] Phase 6b launch: privacy/terms, Turnstile keys, domain, Resend live (owner go-ahead), production deploy (owner approval)

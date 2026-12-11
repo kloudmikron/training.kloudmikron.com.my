@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### 2026-12-11 · Flash cards (decision 0012)
+- Signed-in home is now **Flash cards**: today's due and new counts, streak and recall, and decks for all SAA-C03 cards, each domain and each service (#16).
+- Study screen: show the answer, rate Again / Hard / Good / Easy with the next interval on each button, or "I know this" to skip. Space and 1–4 on the keyboard; tap and swipe on touch.
+- Spaced repetition by FSRS (`ts-fsrs`). One session per account that resumes on reload or another device; starting another deck asks first.
+- New cards per day setting (default 20). Account moved to its own page in the main menu.
+- Data export and account deletion include flash card progress. D1 migration `0002_flash_cards`.
+
 ### 2026-12-11 · Privacy policy, terms and your data (decision 0011)
 - New pages `/privacy` and `/terms`, readable without signing in and linked from the footer and the sign-in form (#14).
 - Account page: "Download my data" (JSON export) and "Delete my account" with a confirm step.

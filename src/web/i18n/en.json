@@ -168,7 +168,8 @@
     "name": "KloudMikron Training",
     "tagline": "Exam practice and flash cards for AWS certification study",
     "skipToContent": "Skip to main content",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "retry": "Try again"
   },
   "signIn": {
     "title": "Sign in",
@@ -196,7 +197,7 @@
   "account": {
     "title": "Your account",
     "signedInAs": "Signed in as {email}",
-    "comingSoon": "The exam simulator and flash cards are coming next.",
+    "comingSoon": "Practice exams are coming in a later update.",
     "signOut": "Sign out",
     "yourData": "Your data",
     "exportHelp": "Download a copy of everything we keep about your account, as a JSON file.",
@@ -210,5 +211,92 @@
     "deleting": "Deleting…",
     "deleteFailed": "We couldn't delete your account. Try again.",
     "deleted": "Your account has been deleted."
+  },
+  "nav": {
+    "label": "Main",
+    "cards": "Flash cards",
+    "account": "Account"
+  },
+  "cards": {
+    "title": "Flash cards",
+    "intro": "Cards come back just before you're likely to forget them. Study what's due each day, plus a few new cards.",
+    "today": {
+      "heading": "Today",
+      "due": "Due today",
+      "newLeft": "New cards left today",
+      "reviewed": "Reviewed today",
+      "streak": "Streak",
+      "streakDays": "{n} days",
+      "streakDay": "1 day",
+      "retention": "Recall, last 30 days",
+      "retentionNone": "Not enough reviews yet"
+    },
+    "session": {
+      "heading": "Session in progress",
+      "summary": "{deck}: {remaining} cards left",
+      "continue": "Continue",
+      "end": "End session"
+    },
+    "decks": {
+      "heading": "Decks",
+      "all": "All {exam} cards",
+      "stats": "{due} due · {new} new · {mastered}% mastered",
+      "study": "Study",
+      "studyDeck": "Study {deck}",
+      "restore": "Bring back {n} skipped",
+      "restored": "{n} skipped cards are back in the deck.",
+      "byService": "By service",
+      "service": "Service",
+      "nothingDue": "Nothing to study in {deck} today. Come back tomorrow or pick another deck."
+    },
+    "replace": {
+      "title": "Replace your current session?",
+      "body": "You have {remaining} cards left in {deck}. Starting {next} ends that session. Your ratings so far are kept.",
+      "yes": "Start new session",
+      "no": "Keep current session"
+    },
+    "settings": {
+      "heading": "Settings",
+      "newPerDay": "New cards per day",
+      "newPerDayHelp": "0 to 200. Fewer new cards means fewer reviews later.",
+      "save": "Save",
+      "saved": "Saved."
+    },
+    "study": {
+      "progress": "{done} of {total} done",
+      "newCard": "New card",
+      "reviewCard": "Review",
+      "front": "Question",
+      "answer": "Answer",
+      "show": "Show answer",
+      "showHint": "Press Space to show the answer.",
+      "hint": "Hint",
+      "source": "Source",
+      "sourceN": "Source {n}",
+      "rateHeading": "How well did you know it?",
+      "rateHint": "Keys 1 to 4 rate the card. On a touch screen, swipe right for Good or left for Again.",
+      "again": "Again",
+      "hard": "Hard",
+      "good": "Good",
+      "easy": "Easy",
+      "inTime": "next in {time}",
+      "skip": "I know this",
+      "skipHelp": "Skip this card until you bring it back.",
+      "leave": "Back to decks",
+      "blank": "blank",
+      "doneTitle": "Session complete",
+      "doneBody": "You reviewed {done} cards. Nice work.",
+      "moved": "This session moved on in another tab or device. Showing the latest card.",
+      "error": "We couldn't save that. Check your connection and try again."
+    },
+    "time": {
+      "min": "{n} min",
+      "hour": "{n} h",
+      "day": "{n} d",
+      "month": "{n} mo",
+      "year": "{n} y"
+    },
+    "loading": "Loading your cards…",
+    "loadFailed": "We couldn't load your cards. Try again."
   }
 }

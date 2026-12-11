@@ -50,3 +50,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Flash card answer reveal; switched off by the reduced-motion rule above. */
+@keyframes card-reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.card-reveal { animation: card-reveal 180ms ease-out; }

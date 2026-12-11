@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { signIn, uniqueEmail } from "./helpers.ts";
+import { openAccount, signIn, uniqueEmail } from "./helpers.ts";
 
 test("privacy policy and terms open without signing in, from the footer and by URL", async ({ page }) => {
   await page.goto("/");
@@ -35,6 +35,7 @@ test("the sign-in form links to the terms and privacy policy", async ({ page }) 
 test("a signed-in user can download their data", async ({ page }) => {
   const email = uniqueEmail("export");
   await signIn(page, email);
+  await openAccount(page, email);
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download my data" }).click()]);
   expect(download.suggestedFilename()).toBe("kloudmikron-training-data.json");
   const data = JSON.parse(await (await download.createReadStream()).toArray().then((c) => Buffer.concat(c).toString("utf8")));
@@ -44,6 +45,7 @@ test("a signed-in user can download their data", async ({ page }) => {
 test("deleting the account asks first, then signs out and removes it", async ({ page }) => {
   const email = uniqueEmail("delete");
   await signIn(page, email);
+  await openAccount(page, email);
   await page.getByRole("button", { name: "Delete my account" }).click();
   await expect(page.getByRole("heading", { name: "Delete your account?" })).toBeFocused();
   await page.getByRole("button", { name: "Cancel" }).click();
