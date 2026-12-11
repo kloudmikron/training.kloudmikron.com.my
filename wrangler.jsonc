@@ -25,6 +25,8 @@
   ],
   "vars": { "APP_ENV": "production", "EMAIL_SENDING": "on", "EMAIL_FROM": "noreply@updates.kloudmikron.com.my" },
   "observability": { "enabled": true },
+  // Every 15 minutes: auto-submit exam attempts whose time ran out (src/worker/exams.ts sweepExpired).
+  "triggers": { "crons": ["*/15 * * * *"] },
   "env": {
     "dev": {
       "d1_databases": [

@@ -3,7 +3,8 @@ import { secureHeaders } from "hono/secure-headers";
 import { accountRoutes } from "./account.ts";
 import { authRoutes, loadUser, requireUser } from "./auth.ts";
 import { cardRoutes } from "./cards.ts";
-import { type AppEnv, isLocal } from "./env.ts";
+import { type AppEnv, type Env, isLocal } from "./env.ts";
+import { examRoutes, sweepExpired } from "./exams.ts";
 
 export const app = new Hono<AppEnv>().basePath("/api");
 
@@ -25,6 +26,7 @@ app.route("/auth", authRoutes);
 app.get("/me", requireUser, (c) => c.json({ user: c.get("user") }));
 app.route("/me", accountRoutes);
 app.route("/cards", cardRoutes);
+app.route("/exams", examRoutes);
 
 // Local development only: read the last code "emailed" to an address. 404 everywhere else.
 // Needs both a local APP_ENV and a localhost request, so a mis-set deploy can't expose codes.
@@ -42,4 +44,10 @@ app.onError((err, c) => {
   return c.json({ error: "server_error" }, 500);
 });
 
-export default app;
+export default {
+  fetch: app.fetch,
+  // Cron (wrangler.jsonc triggers): auto-submit exam attempts whose time ran out (plan D17).
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(sweepExpired(env.DB, Date.now()).then((n) => n && console.log(`auto-submitted ${n} exam attempts`)));
+  },
+} satisfies ExportedHandler<Env>;
