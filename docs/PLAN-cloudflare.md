@@ -225,6 +225,7 @@ Notes:
 - [ ] Workers Builds for previews only. Production is a manual "promote" in the Cloudflare dashboard.
 
 Notes:
+- 2026-12-11 (owner): Owner approved automated issues, branches and PR merges, so Bryan's merges to `main` deploy to production. Production settings are the default in `wrangler.jsonc` (decision 0010).
 
 ### D9. GitHub repo
 Visibility:
