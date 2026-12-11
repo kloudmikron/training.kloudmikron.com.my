@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-11 · Sign-in email sender
+- Sign-in codes come from `noreply@updates.kloudmikron.com.my`, on the domain verified in Resend. `updates@kloudmikron.com.my` was rejected because the root domain isn't set up in Resend (#12).
+- When Resend rejects an email, the Worker logs the HTTP status and error name, never the address.
+
 ### 2026-12-11 · Production settings and Turnstile (decision 0010)
 - Builds and deploys use production settings by default: production mode, sign-in email from `updates@kloudmikron.com.my`, and the custom domain `training.kloudmikron.com.my`. Local development uses `env.dev` (#8).
 - The sign-in form shows a Cloudflare Turnstile check in production; each code request uses a fresh token.
