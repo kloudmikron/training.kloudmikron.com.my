@@ -15,9 +15,9 @@ Updated 2026-12-11. Launch target (decision 0003): 459 published questions and 4
 
 ## Next (exam simulator)
 - [x] Exam engine API: Worker question bundle, attempts + answers tables, server `endsAt`, autosave, resume, flag, auto-submit, scoring and results (decision 0014)
-- [ ] Exam screens (beta label): start, question with navigator, flag and countdown, review, submit, results with the Estimated label
+- [x] Exam screens (beta label): start, question with navigator, flag and countdown, review, submit, results with the Estimated label
 - [ ] Report button on a question
-- [ ] Domain drill, then "add missed questions to cards"
+- [ ] "Add missed questions to cards" from results (domain drills shipped with the exam screens)
 
 ## Later
 - [ ] Phase 4 offline sync with force sync; Phase 5 dashboard

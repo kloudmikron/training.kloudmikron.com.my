@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-11 · Exam screens (beta)
+- New **Exams** page in the main menu, labelled Beta while the bank grows (#28): start a full SAA-C03 mock exam or a domain drill, continue an attempt in progress, and open past results. Starting a second attempt of the same kind asks before ending the first.
+- Question screen: one question at a time, radio buttons or checkboxes (stops at the number to choose), flag for review, a question navigator that states each question's state in text, Previous / Next, and a countdown against server time with spoken warnings at 10, 5 and 1 minutes. Answers save as you go, in order, with a retry if a save fails. When time runs out the exam submits itself.
+- Review screen with unanswered and flagged questions, then a confirm step before submit.
+- Results: raw score, Estimated scaled score and Estimated passing mark, above or below (mock exams only, with a note that it is not a prediction), time taken, score by domain, weakest domains with a drill button, and a review of every question with your answer, the correct answer, explanations, why the others are wrong and AWS sources. Filter to wrong or skipped questions.
+
 ### 2026-12-11 · Content batch E
 - 40 questions and 40 flash cards on 40 exam-guide topics that had none (#24).
 - Bank: 193 published questions and 193 published cards.
