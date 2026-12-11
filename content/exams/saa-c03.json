@@ -20,6 +20,7 @@
   "examGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html",
   "verifiedOn": "2026-12-10",
   "coverageFile": "content/coverage/saa-c03-coverage.csv",
+  "confusablesFile": "content/coverage/saa-c03-confusables.csv",
   "questionDir": "content/questions/saa-c03",
   "cardDir": "content/cards/saa-c03",
   "idPrefix": "saa",
