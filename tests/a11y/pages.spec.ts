@@ -30,6 +30,18 @@ for (const scheme of ["light", "dark"] as const) {
       await page.getByRole("button", { name: "Sign in" }).click();
       await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
       expect(await scan(page)).toEqual([]);
+
+      await page.getByRole("button", { name: "Delete my account" }).click();
+      await expect(page.getByRole("heading", { name: "Delete your account?" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+    });
+
+    test("privacy policy and terms have no axe violations", async ({ page }) => {
+      for (const [path, title] of [["/privacy", "Privacy policy"], ["/terms", "Terms of use"]]) {
+        await page.goto(path!);
+        await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+        expect(await scan(page)).toEqual([]);
+      }
     });
   });
 }

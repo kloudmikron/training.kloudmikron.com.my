@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { type ApiError, isError, logout, me, requestCode, type User, verifyCode } from "./api.ts";
-import { Button } from "./components/ui/button.tsx";
+import { type ApiError, deleteAccount, EXPORT_URL, isError, logout, me, requestCode, type User, verifyCode } from "./api.ts";
+import { LegalPage } from "./components/LegalPage.tsx";
+import { Button, buttonVariants } from "./components/ui/button.tsx";
 import { Input } from "./components/ui/input.tsx";
 import { Label } from "./components/ui/label.tsx";
 import { Turnstile } from "./components/Turnstile.tsx";
 import { t } from "./i18n/index.ts";
+import { linkClick, PATHS, usePath } from "./router.ts";
 
 /** Empty outside production builds: no widget, and the local Worker has no Turnstile secret. */
 const SITE_KEY = __TURNSTILE_SITE_KEY__;
@@ -17,6 +19,20 @@ function Footer() {
       <div className="mx-auto max-w-2xl space-y-2">
         <p data-testid="disclaimer">{t("legal.disclaimer")}</p>
         <p>{t("legal.noGuarantee")}</p>
+        <nav aria-label={t("legal.links.nav")}>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <a href={PATHS.privacy} onClick={linkClick(PATHS.privacy)} className="inline-block py-1 underline underline-offset-4">
+                {t("legal.links.privacy")}
+              </a>
+            </li>
+            <li>
+              <a href={PATHS.terms} onClick={linkClick(PATHS.terms)} className="inline-block py-1 underline underline-offset-4">
+                {t("legal.links.terms")}
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
   );
@@ -37,6 +53,28 @@ function useHeadingFocus(focusOnMount: boolean, key?: unknown) {
     last.current = key;
   }, [key]);
   return heading;
+}
+
+/** "By signing in you agree to the {terms} and the {privacy}." with both as links. */
+function AgreeNote() {
+  const links: Record<string, { href: string; label: string }> = {
+    terms: { href: PATHS.terms, label: t("legal.links.terms") },
+    privacy: { href: PATHS.privacy, label: t("legal.links.privacy") },
+  };
+  const parts = t("legal.agree", { terms: "\u0000terms\u0000", privacy: "\u0000privacy\u0000" }).split("\u0000");
+  return (
+    <p className="text-sm text-muted-foreground" data-testid="agree">
+      {parts.map((p, i) =>
+        links[p] && i % 2 === 1 ? (
+          <a key={p} href={links[p].href} onClick={linkClick(links[p].href)} className="underline underline-offset-4">
+            {links[p].label}
+          </a>
+        ) : (
+          p
+        ),
+      )}
+    </p>
+  );
 }
 
 function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; focusOnMount: boolean }) {
@@ -100,6 +138,7 @@ function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; f
         <Button type="submit" disabled={busy}>
           {busy ? t("signIn.sending") : t("signIn.sendCode")}
         </Button>
+        <AgreeNote />
       </form>
     );
 
@@ -143,18 +182,80 @@ function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; f
   );
 }
 
-function Account({ user, onSignedOut, focusOnMount }: { user: User; onSignedOut: () => void; focusOnMount: boolean }) {
+function Account({ user, onSignedOut, onDeleted, focusOnMount }: { user: User; onSignedOut: () => void; onDeleted: () => void; focusOnMount: boolean }) {
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const heading = useHeadingFocus(focusOnMount);
+  const confirmHeading = useRef<HTMLHeadingElement>(null);
+  const deleteButton = useRef<HTMLButtonElement>(null);
+  const wasConfirming = useRef(false);
+  useEffect(() => {
+    if (confirming) confirmHeading.current?.focus();
+    else if (wasConfirming.current) deleteButton.current?.focus();
+    wasConfirming.current = confirming;
+  }, [confirming]);
+
+  async function remove() {
+    setBusy(true);
+    setError(null);
+    const r = await deleteAccount();
+    setBusy(false);
+    if (isError(r)) return setError(t("account.deleteFailed"));
+    onDeleted();
+  }
+
   return (
-    <section className="space-y-4">
-      <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
-        {t("account.title")}
-      </h1>
-      <p data-testid="signed-in-as">{t("account.signedInAs", { email: user.email })}</p>
-      <p className="text-muted-foreground">{t("account.comingSoon")}</p>
-      <Button variant="outline" onClick={async () => { await logout(); onSignedOut(); }}>
-        {t("account.signOut")}
-      </Button>
+    <section className="space-y-6">
+      <div className="space-y-4">
+        <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
+          {t("account.title")}
+        </h1>
+        <p data-testid="signed-in-as">{t("account.signedInAs", { email: user.email })}</p>
+        <p className="text-muted-foreground">{t("account.comingSoon")}</p>
+        <Button variant="outline" onClick={async () => { await logout(); onSignedOut(); }}>
+          {t("account.signOut")}
+        </Button>
+      </div>
+      <section aria-labelledby="your-data" className="space-y-4 border-t border-border pt-6">
+        <h2 id="your-data" className="text-lg font-semibold">
+          {t("account.yourData")}
+        </h2>
+        <div className="space-y-2">
+          <p className="text-sm text-muted-foreground">{t("account.exportHelp")}</p>
+          <a href={EXPORT_URL} download className={buttonVariants({ variant: "outline" })}>
+            {t("account.export")}
+          </a>
+        </div>
+        {confirming ? (
+          <div role="group" aria-labelledby="confirm-delete" className="space-y-3 rounded-md border border-destructive p-4">
+            <h3 id="confirm-delete" ref={confirmHeading} tabIndex={-1} className="font-semibold outline-none">
+              {t("account.deleteConfirmTitle")}
+            </h3>
+            <p className="text-sm">{t("account.deleteConfirm")}</p>
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-3">
+              <Button variant="destructive" onClick={remove} disabled={busy}>
+                {busy ? t("account.deleting") : t("account.deleteYes")}
+              </Button>
+              <Button variant="outline" onClick={() => setConfirming(false)} disabled={busy}>
+                {t("account.deleteNo")}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <p className="text-sm text-muted-foreground">{t("account.deleteHelp")}</p>
+            <Button ref={deleteButton} variant="outline" className="border-destructive text-destructive" onClick={() => setConfirming(true)}>
+              {t("account.delete")}
+            </Button>
+          </div>
+        )}
+      </section>
     </section>
   );
 }
@@ -163,9 +264,12 @@ export function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
   // false until the user signs in or out, so the first load keeps focus
   const [userAction, setUserAction] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const path = usePath();
   useEffect(() => void me().then(setUser), []);
-  const changeUser = (u: User | null) => {
+  const changeUser = (u: User | null, message: string | null = null) => {
     setUserAction(true);
+    setNotice(message);
     setUser(u);
   };
 
@@ -176,15 +280,26 @@ export function App() {
       </a>
       <header className="border-b border-border px-4 py-4">
         <div className="mx-auto max-w-2xl">
-          <p className="font-semibold">{t("app.name")}</p>
+          <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="font-semibold">
+            {t("app.name")}
+          </a>
           <p className="text-sm text-muted-foreground">{t("app.tagline")}</p>
         </div>
       </header>
       <main id="main" className="mx-auto w-full max-w-2xl px-4 py-8">
-        {user === undefined ? (
+        {notice && (
+          <p role="status" className="mb-6 rounded-md border border-border px-3 py-2 text-sm">
+            {notice}
+          </p>
+        )}
+        {path === PATHS.privacy ? (
+          <LegalPage doc="privacy" />
+        ) : path === PATHS.terms ? (
+          <LegalPage doc="terms" />
+        ) : user === undefined ? (
           <p role="status">{t("app.loading")}</p>
         ) : user ? (
-          <Account user={user} onSignedOut={() => changeUser(null)} focusOnMount={userAction} />
+          <Account user={user} onSignedOut={() => changeUser(null)} onDeleted={() => changeUser(null, t("account.deleted"))} focusOnMount={userAction} />
         ) : (
           <SignIn onSignedIn={changeUser} focusOnMount={userAction} />
         )}
