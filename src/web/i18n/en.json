@@ -4,7 +4,13 @@
     "noGuarantee": "This app helps you practise. It does not guarantee a pass and cannot predict your official exam score.",
     "originalContent": "All questions and cards are original, written from public AWS documentation. They are not real exam questions.",
     "updated": "Last updated: {date}",
+    "short": "Independent study tool, not affiliated with AWS.",
+    "about": {
+      "title": "About",
+      "heading": "About KM Training Center"
+    },
     "links": {
+      "about": "About",
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "nav": "Legal"
