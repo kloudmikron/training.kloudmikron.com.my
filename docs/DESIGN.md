@@ -56,13 +56,13 @@ The mood board's sage `#6B7F6E` gives white text only 4.30:1, so the primary is 
 | Screen | Actions in view |
 |---|---|
 | Flash cards home | **Start studying** (or **Continue** / End session). Folded: Study one topic, Settings |
-| Flash card, question side | **Show answer**, Skip |
-| Flash card, answer side | **Not yet**, **Got it**, **Skip, I know this** (keys 1, 2, 3; swipe left/right) |
+| Flash card, question side | None: tap the card (or press Space); a quiet "Tap to reveal" line sits below |
+| Flash card, answer side | **Not yet**, **Got it** (keys 1, 2; swipe left/right) |
 | Exams home | **Start mock exam**; domain drill form. Folded: How it works |
 | Exam question | Answer tiles, Flag, **Previous**, **Next** (Review on the last question and in the question list) |
 
 ## Mobile
-- The study screen is one screen tall with no page scrolling; card text shrinks to fit (decision 0017).
+- The study screen is one screen tall with no page scrolling; card text has one fixed size for question and answer, and a long card scrolls inside itself (decision 0021).
 - Rows with a button: text takes `min-w-0 flex-1`, the button `shrink-0`; pickers are `w-full min-w-0`.
 - Under 640 px the main menu is a bottom tab bar with icons (Flash cards, Exams, Account).
 - Installed app (decision 0020): icon is the "KM" monogram on sage with an amber bar. The header, study screen and tab bar pad for the notch and home bar (`env(safe-area-inset-*)`). "Install app" lives only on Account.

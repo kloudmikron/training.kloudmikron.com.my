@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-12 · Tap to reveal (decision 0021)
+- Tap the flash card to see the answer; the Show answer button is gone.
+- Question and answer are the same text size; long cards scroll inside the card.
+- The Skip button is removed. Cards skipped before can still be brought back from the deck list.
+
 ### 2026-12-12 · Theme switch in Account
 - The theme switch moved from the footer to Account settings and is now three icons: Match device, Light and Dark. Before signing in, the app follows the device theme.
 
