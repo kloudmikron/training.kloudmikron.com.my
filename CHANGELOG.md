@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-12 · Study screen fits one screen (decision 0017)
+- On phones the flash-card screen is now exactly one screen: no scrolling. Card text shrinks to fit, never below 14 px for the question.
+- The footer is hidden while studying; it stays on every other screen.
+- Fixed on phones: topic rows and the service picker on the flash-card home, and the drill pickers on Exams, no longer wrap unevenly or run past the edge.
+
 ### 2026-12-12 · Renamed to KM Training Center
 - The app is now called "KM Training Center" (page titles, header, privacy policy, terms). The operator name is written "kloudmikron": always lowercase, and set in the monospace font wherever the app shows it (privacy policy, terms). Email addresses are unchanged.
 - Sign-in emails come from "KM Training Center"; the data export file is `km-training-center-data.json`.
