@@ -13,7 +13,7 @@ const topics = (page: Page) => page.getByText("Study one topic").click();
 
 test("three choices only: Not yet, Got it, Skip; keys 1 to 3, Space flips", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-kbd"));
-  await expect(page.getByTestId("today")).toContainText("New cards left today20");
+  await expect(page.getByTestId("today")).toContainText("New20");
   await startAll(page);
   await expect(page.getByText("0 of 20 done")).toBeVisible();
 
@@ -37,7 +37,7 @@ test("three choices only: Not yet, Got it, Skip; keys 1 to 3, Space flips", asyn
   await expect(page.getByText("1 of 20 done")).toBeVisible(); // a skipped card leaves the session
 
   await page.getByRole("link", { name: "Back to decks" }).click();
-  await expect(page.getByTestId("today")).toContainText("Reviewed today2");
+  await expect(page.getByTestId("today")).toContainText("Done2");
   await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
 });
 
