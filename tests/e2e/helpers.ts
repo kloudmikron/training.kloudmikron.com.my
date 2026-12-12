@@ -46,10 +46,10 @@ export async function openExams(page: Page) {
 
 /** Answers the question on screen: the first option, or the first N for "Choose N answers". */
 export async function answerCurrent(page: Page) {
-  const radios = page.getByRole("radio");
+  const radios = page.getByRole("main").getByRole("radio");
   if (await radios.count()) return radios.first().check();
   const n = Number((await page.getByText(/Choose \d answers/).textContent())!.match(/Choose (\d)/)![1]);
-  const boxes = page.getByRole("group").getByRole("checkbox");
+  const boxes = page.getByRole("main").getByRole("group").getByRole("checkbox");
   for (let i = 0; i < n; i++) await boxes.nth(i).check();
 }
 

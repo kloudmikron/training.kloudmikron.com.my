@@ -37,7 +37,7 @@ export const accountRoutes = new Hono<AppEnv>()
     const answers = await scoped
       .prepare("SELECT attempt_id, question_id, selected, flagged, time_ms FROM exam_answers WHERE user_id = ?1 ORDER BY attempt_id, question_id")
       .all<{ attempt_id: string; question_id: string; selected: string; flagged: number; time_ms: number }>();
-    c.header("Content-Disposition", 'attachment; filename="kloudmikron-training-data.json"');
+    c.header("Content-Disposition", 'attachment; filename="km-training-center-data.json"');
     return c.json({
       exportedAt: new Date().toISOString(),
       account: {

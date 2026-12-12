@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### 2026-12-12 · Renamed to KM Training Center
+- The app is now called "KM Training Center" (page titles, header, privacy policy, terms). The operator name is written "kloudmikron": always lowercase, and set in the monospace font wherever the app shows it (privacy policy, terms). Email addresses are unchanged.
+- Sign-in emails come from "KM Training Center"; the data export file is `km-training-center-data.json`.
+
+### 2026-12-12 · Focused screens and three-button flash cards (decision 0016)
+- Flash cards: after the answer, just **Not yet**, **Got it** and **Skip, I know this** (keys 1, 2, 3). Hard, Easy and the "next in" times are gone.
+- Flash-card home: one **Start studying** button with today's numbers; topics and settings fold away.
+- Exams: rules fold under "How it works"; the question screen keeps only Previous and Next, with Review in the question list.
+- Phones: bottom tab bar with icons, bigger buttons and answer tiles, actions fixed within thumb reach. The menu hides during a study session or exam.
+
+### 2026-12-12 · Design system: Sage + Amber (decision 0015)
+- New look: ivory and sage with amber for flagged questions, Inter font (self-hosted), pill buttons and soft cards. See `docs/DESIGN.md`.
+- Dark mode follows the device, with a Theme switch in the footer (Match device / Light / Dark). The choice stays on the device.
+- Every colour pair is checked for WCAG 2.2 AA contrast in both themes (`tests/contrast.test.ts`); axe runs in both themes and with a forced theme.
+
 ### 2026-12-12 · Content batch G
 - 40 questions and 40 flash cards on new angles for topics that had one item, weighted to Design High-Performing Architectures (#32); first items on Amazon FSx, Amazon Polly, AWS RAM and Availability Zones.
 - Bank: 273 published questions and 273 published cards.

@@ -78,3 +78,11 @@ describe("legal copy", () => {
 
   it("shows the disclaimer in the README", () => expect(readFileSync(join(root, "README.md"), "utf8")).toContain(DISCLAIMER));
 });
+
+describe("brand word", () => {
+  it("UI text writes kloudmikron in lowercase only", () => {
+    const text = readFileSync(join(root, "src/web/i18n/en.json"), "utf8") + readFileSync(join(root, "index.html"), "utf8");
+    const wrong = text.match(/kloud\s*mikron/gi)?.filter((w) => w !== "kloudmikron") ?? [];
+    expect(wrong).toEqual([]);
+  });
+});

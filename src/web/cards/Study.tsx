@@ -4,13 +4,12 @@ import { type BundleCard, cardsOverview, currentSession, isError, type Overview,
 import { Button } from "../components/ui/button.tsx";
 import { t } from "../i18n/index.ts";
 import { linkClick, navigate, PATHS } from "../router.ts";
-import { deckName, interval } from "./format.ts";
+import { deckName } from "./format.ts";
 
+/** Two grades keep the choice simple (decision 0016): Not yet = FSRS Again, Got it = FSRS Good. Key 3 skips. */
 const RATINGS = [
-  { value: 1, key: "again" },
-  { value: 2, key: "hard" },
-  { value: 3, key: "good" },
-  { value: 4, key: "easy" },
+  { key: "1", rating: 1, label: "again" },
+  { key: "2", rating: 3, label: "good" },
 ] as const;
 const SWIPE_PX = 80;
 
@@ -88,6 +87,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
     [session, busy, apply],
   );
 
+  const skipRef = useRef(async () => {});
   async function skip() {
     if (!session?.current || busy) return;
     setBusy(true);
@@ -96,15 +96,19 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
     apply(r);
   }
 
+  skipRef.current = skip;
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (!session?.current || e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
       if (e.key === " " && !revealed && !control(e.target)) {
         e.preventDefault();
         setRevealed(true);
-      } else if (revealed && ["1", "2", "3", "4"].includes(e.key)) {
+      } else if (revealed && (e.key === "1" || e.key === "2")) {
         e.preventDefault();
-        void rate(Number(e.key));
+        void rate(e.key === "1" ? 1 : 3);
+      } else if (e.key === "3" && !control(e.target)) {
+        e.preventDefault();
+        void skipRef.current();
       }
     }
     window.addEventListener("keydown", onKey);
@@ -157,21 +161,22 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
       </div>
     );
 
-  const { card, isNew, previews } = session.current;
+  const { card, isNew } = session.current;
   const done = Math.min(session.done, session.total);
+  const big = "min-h-14 w-full px-3 text-center text-base leading-tight";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-4">
       {header}
       <div className="space-y-1">
         <label htmlFor="study-progress" className="text-sm text-muted-foreground">
           {t("cards.study.progress", { done, total: session.total })}
         </label>
-        <progress id="study-progress" max={session.total} value={done} className="block h-2 w-full accent-foreground" />
+        <progress id="study-progress" max={session.total} value={done} className="block h-2 w-full appearance-none overflow-hidden rounded-full bg-muted [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-primary" />
       </div>
       <div aria-live="polite">
         {message && (
-          <p role="status" className="rounded-md border border-border px-3 py-2 text-sm">
+          <p role="status" className="rounded-xl border border-border bg-card px-3 py-2 text-sm">
             {message}
           </p>
         )}
@@ -179,6 +184,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
 
       <section
         aria-label={isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}
+        aria-describedby="show-hint"
         data-testid="flash-card"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -188,69 +194,57 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
           setDragX(0);
         }}
         style={dragX ? { transform: `translateX(${dragX}px) rotate(${dragX / 40}deg)` } : undefined}
-        className="touch-pan-y space-y-4 rounded-lg border border-border p-5 shadow-sm transition-transform select-none"
+        className="min-h-64 touch-pan-y space-y-4 rounded-3xl border border-border bg-card p-6 transition-transform select-none sm:p-8"
       >
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}</p>
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}</p>
         <h2 className="sr-only">{t("cards.study.front")}</h2>
-        <p ref={frontRef} tabIndex={-1} className="text-lg outline-none" data-testid="card-front">
+        <p ref={frontRef} tabIndex={-1} className="text-xl leading-relaxed outline-none" data-testid="card-front">
           <Front card={card} revealed={revealed} />
         </p>
+        <p id="show-hint" className="sr-only">{t("cards.study.showHint")}</p>
 
-        {revealed ? (
+        {revealed && (
           <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-3 border-t border-border pt-4 outline-none" data-testid="card-back">
-            <h2 className="text-sm font-semibold text-muted-foreground">{t("cards.study.answer")}</h2>
-            <p>{card.back}</p>
-            {card.hint && (
-              <p className="text-sm">
-                <span className="font-semibold">{t("cards.study.hint")}: </span>
-                {card.hint}
-              </p>
-            )}
-            <ul className="space-y-1 text-sm">
+            <h2 className="sr-only">{t("cards.study.answer")}</h2>
+            <p className="text-lg leading-relaxed">{card.back}</p>
+            {card.hint && <p className="text-sm text-muted-foreground">{card.hint}</p>}
+            <p className="flex flex-wrap gap-x-4 text-sm">
               {card.sources.map((url, i) => (
-                <li key={url}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="break-all underline underline-offset-4">
-                    {card.sources.length > 1 ? t("cards.study.sourceN", { n: i + 1 }) : t("cards.study.source")}: {new URL(url).hostname}
-                  </a>
-                </li>
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-muted-foreground underline underline-offset-4">
+                  {card.sources.length > 1 ? t("cards.study.sourceN", { n: i + 1 }) : t("cards.study.source")}
+                </a>
               ))}
-            </ul>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            <Button onClick={() => setRevealed(true)}>{t("cards.study.show")}</Button>
-            <p className="text-sm text-muted-foreground">{t("cards.study.showHint")}</p>
+            </p>
           </div>
         )}
       </section>
 
-      {revealed && (
-        <div role="group" aria-labelledby="rate-heading" className="space-y-3">
-          <h2 id="rate-heading" className="font-semibold">
-            {t("cards.study.rateHeading")}
-          </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="sticky bottom-0 -mx-4 bg-background/95 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mx-0 sm:bg-transparent sm:p-0">
+        {revealed ? (
+          <div role="group" aria-labelledby="rate-heading" className="grid grid-cols-3 gap-2 sm:gap-3">
+            <h2 id="rate-heading" className="sr-only">
+              {t("cards.study.rateHeading")}
+            </h2>
             {RATINGS.map((r) => (
-              <Button key={r.value} variant={r.value === 3 ? "default" : "outline"} onClick={() => rate(r.value)} disabled={busy} className="flex-col py-2" aria-keyshortcuts={String(r.value)}>
-                <span>
-                  <kbd className="mr-1 font-mono text-xs" aria-hidden="true">
-                    {r.value}
-                  </kbd>
-                  {t(`cards.study.${r.key}`)}
-                </span>
-                <span className="text-xs font-normal">{t("cards.study.inTime", { time: interval(previews[String(r.value) as "1"]) })}</span>
+              <Button key={r.key} variant={r.rating === 3 ? "default" : "outline"} onClick={() => rate(r.rating)} disabled={busy} className={big} aria-keyshortcuts={r.key}>
+                {t(`cards.study.${r.label}`)}
               </Button>
             ))}
+            <Button variant="ghost" onClick={skip} disabled={busy} className={big} aria-keyshortcuts="3" aria-describedby="skip-help">
+              {t("cards.study.skip")}
+            </Button>
           </div>
-          <p className="text-sm text-muted-foreground">{t("cards.study.rateHint")}</p>
-        </div>
-      )}
-
-      <div className="space-y-1 border-t border-border pt-4">
-        <Button variant="outline" onClick={skip} disabled={busy} aria-describedby="skip-help">
-          {t("cards.study.skip")}
-        </Button>
-        <p id="skip-help" className="text-sm text-muted-foreground">
+        ) : (
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <Button onClick={() => setRevealed(true)} className={`${big} col-span-2`} aria-keyshortcuts="Space">
+              {t("cards.study.show")}
+            </Button>
+            <Button variant="ghost" onClick={skip} disabled={busy} className={big} aria-keyshortcuts="3" aria-describedby="skip-help">
+              {t("cards.study.skip")}
+            </Button>
+          </div>
+        )}
+        <p id="skip-help" className="sr-only">
           {t("cards.study.skipHelp")}
         </p>
       </div>

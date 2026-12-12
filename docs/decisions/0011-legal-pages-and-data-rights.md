@@ -17,7 +17,7 @@ gives users rights to access and correct their data and to stop processing it.
   `DELETE /api/me` deletes the account, its sessions and any pending code, and clears the
   cookie. Card states and reviews join both when flash cards ship.
 - Contact address: `privacy@kloudmikron.com.my`. Operator named as "KloudMikron (Malaysia)".
-- App display name: "KloudMikron Training".
+- App display name: "KloudMikron Training" (renamed "KM Training Center" on 2026-12-12 at the owner's request). The operator name is always written "kloudmikron" in lowercase and shown in the monospace font (`WithBrand` in `src/web/components/Brand.tsx`).
 
 ## Consequences
 - The owner must create the `privacy@` mailbox or alias and confirm the operator name and

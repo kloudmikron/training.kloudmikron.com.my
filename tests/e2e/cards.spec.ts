@@ -4,12 +4,14 @@ import { signIn, uniqueEmail } from "./helpers.ts";
 const front = (page: Page) => page.getByTestId("card-front");
 
 async function startAll(page: Page) {
-  await page.getByRole("button", { name: "Study All SAA-C03 cards" }).click();
+  await page.getByRole("button", { name: /^Start studying.*All SAA-C03 cards/ }).click();
   await expect(page).toHaveURL(/\/study$/);
   await expect(front(page)).toBeVisible();
 }
 
-test("study with the keyboard: Space flips, 1 to 4 rate, progress moves on", async ({ page }) => {
+const topics = (page: Page) => page.getByText("Study one topic").click();
+
+test("three choices only: Not yet, Got it, Skip; keys 1 to 3, Space flips", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-kbd"));
   await expect(page.getByTestId("today")).toContainText("New cards left today20");
   await startAll(page);
@@ -18,26 +20,31 @@ test("study with the keyboard: Space flips, 1 to 4 rate, progress moves on", asy
   const first = await front(page).textContent();
   await page.locator("body").press("Space");
   await expect(page.getByTestId("card-back")).toBeFocused();
-  await expect(page.getByRole("button", { name: /Good/ })).toContainText("next in");
-  await page.keyboard.press("3");
+  const choices = page.getByRole("group", { name: "Did you know it?" }).getByRole("button");
+  await expect(choices).toHaveText(["Not yet", "Got it", "Skip, I know this"]);
+  await page.keyboard.press("2");
   await expect(front(page)).toBeFocused();
   await expect(front(page)).not.toHaveText(first!);
   await expect(page.getByTestId("card-back")).toHaveCount(0);
 
+  const second = await front(page).textContent();
   await page.keyboard.press("Space");
-  await page.keyboard.press("4");
-  await expect(page.getByText("1 of 20 done")).toBeVisible(); // Good on a new card is a learning step; Easy finishes it
+  await page.keyboard.press("1");
+  await expect(front(page)).not.toHaveText(second!);
+  await expect(page.getByText("0 of 20 done")).toBeVisible(); // new cards rated Got it come back as a learning step
+  await expect(front(page)).toBeFocused();
+  await page.keyboard.press("3");
+  await expect(page.getByText("1 of 20 done")).toBeVisible(); // a skipped card leaves the session
 
   await page.getByRole("link", { name: "Back to decks" }).click();
   await expect(page.getByTestId("today")).toContainText("Reviewed today2");
-  await expect(page.getByRole("heading", { name: "Session in progress" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
 });
 
 test("the session resumes after reload and in a second tab", async ({ page, context }) => {
   await signIn(page, uniqueEmail("cards-resume"));
   await startAll(page);
-  await page.getByRole("button", { name: "Show answer" }).click();
-  await page.getByRole("button", { name: /Easy/ }).click();
+  await page.getByRole("button", { name: "Skip, I know this" }).click();
   await expect(page.getByText("1 of 20 done")).toBeVisible();
   const current = await front(page).textContent();
 
@@ -48,13 +55,12 @@ test("the session resumes after reload and in a second tab", async ({ page, cont
   const other = await context.newPage();
   await other.goto("/study");
   await expect(front(other)).toHaveText(current!);
-  await other.getByRole("button", { name: "Show answer" }).click();
-  await other.getByRole("button", { name: /Easy/ }).click();
+  await other.getByRole("button", { name: "Skip, I know this" }).click();
   await expect(other.getByText("2 of 20 done")).toBeVisible();
 
   // The first tab still shows the old card: rating it shows the latest card instead.
   await page.getByRole("button", { name: "Show answer" }).click();
-  await page.getByRole("button", { name: /Good/ }).click();
+  await page.getByRole("button", { name: "Got it" }).click();
   await expect(page.getByRole("status").filter({ hasText: "moved on" })).toBeVisible();
   await expect(page.getByText("2 of 20 done")).toBeVisible();
 });
@@ -63,6 +69,7 @@ test("starting another deck asks before replacing the session", async ({ page })
   await signIn(page, uniqueEmail("cards-replace"));
   await startAll(page);
   await page.getByRole("link", { name: "Back to decks" }).click();
+  await topics(page);
   await page.getByRole("button", { name: "Study Design Resilient Architectures" }).click();
   await expect(page.getByRole("heading", { name: "Replace your current session?" })).toBeFocused();
   await page.getByRole("button", { name: "Keep current session" }).click();
@@ -105,6 +112,7 @@ test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
 
 test("cloze cards hide their blanks until the answer is shown", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-cloze"));
+  await topics(page);
   await page.getByRole("combobox", { name: "Service" }).selectOption("SAA-C03/s/Amazon VPC");
   await page.getByRole("button", { name: "Study Amazon VPC" }).click();
   for (let i = 0; i < 10; i++) {

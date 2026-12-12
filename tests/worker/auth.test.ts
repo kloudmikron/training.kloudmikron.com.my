@@ -156,7 +156,7 @@ describe("environment guards", () => {
       routes: { pattern: string; custom_domain: boolean }[];
       env: { dev: { vars: Record<string, string> } };
     };
-    expect(cfg.vars).toMatchObject({ APP_ENV: "production", EMAIL_SENDING: "on", EMAIL_FROM: "noreply@updates.kloudmikron.com.my" });
+    expect(cfg.vars).toMatchObject({ APP_ENV: "production", EMAIL_SENDING: "on", EMAIL_FROM: "KM Training Center <noreply@updates.kloudmikron.com.my>" });
     expect(cfg.routes).toEqual([{ pattern: "training.kloudmikron.com.my", custom_domain: true }]);
     expect(cfg.env.dev.vars).toMatchObject({ APP_ENV: "development", EMAIL_SENDING: "off" });
   });
