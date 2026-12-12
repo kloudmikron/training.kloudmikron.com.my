@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { raw, t } from "../i18n/index.ts";
 import { linkClick, navigatedInApp, PATHS } from "../router.ts";
+import { WithBrand } from "./Brand.tsx";
 
 type Section = { heading: string; body: string[] };
 type Doc = { title: string; intro: string; sections: Section[] };
@@ -28,12 +29,16 @@ export function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
         </h1>
         <p className="text-sm text-muted-foreground">{t("legal.updated", { date: LEGAL_UPDATED })}</p>
       </header>
-      <p>{content.intro}</p>
+      <p>
+        <WithBrand text={content.intro} />
+      </p>
       {content.sections.map((s) => (
         <section key={s.heading} className="space-y-2">
           <h2 className="text-lg font-semibold">{s.heading}</h2>
           {s.body.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p}>
+              <WithBrand text={p} />
+            </p>
           ))}
         </section>
       ))}

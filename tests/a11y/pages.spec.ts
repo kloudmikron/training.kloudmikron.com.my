@@ -32,7 +32,7 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(page.getByTestId("today")).toBeVisible();
       expect(await scan(page)).toEqual([]);
 
-      await page.getByRole("button", { name: "Study All SAA-C03 cards" }).click();
+      await page.getByRole("button", { name: /^Start studying.*All SAA-C03 cards/ }).click();
       await expect(page.getByTestId("card-front")).toBeVisible();
       expect(await scan(page)).toEqual([]);
       await page.getByRole("button", { name: "Show answer" }).click();
@@ -42,7 +42,8 @@ for (const scheme of ["light", "dark"] as const) {
       expect(await scan(page)).toEqual([]);
 
       await page.getByRole("link", { name: "Back to decks" }).click();
-      await expect(page.getByRole("heading", { name: "Session in progress" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
+      await page.getByText("Study one topic").click();
       await page.getByRole("button", { name: "Study Design Secure Architectures" }).click();
       await expect(page.getByRole("heading", { name: "Replace your current session?" })).toBeVisible();
       expect(await scan(page)).toEqual([]);
@@ -78,6 +79,8 @@ for (const scheme of ["light", "dark"] as const) {
       await page.getByRole("button", { name: "Keep it" }).click();
       await page.getByRole("link", { name: /^Continue SAA-C03 drill/ }).click();
 
+      await page.getByText(/All questions/).click();
+      expect(await scan(page)).toEqual([]);
       await page.getByRole("button", { name: "Review answers" }).first().click();
       await expect(page.getByRole("heading", { name: "Review your answers" })).toBeVisible();
       expect(await scan(page)).toEqual([]);
@@ -109,3 +112,14 @@ test("buttons and inputs meet the 24px target size and show a focus ring", async
     expect(outline).not.toBe("nonenone");
   }
 });
+
+for (const forced of ["light", "dark"] as const)
+  test(`sign-in screen has no axe violations with the ${forced} theme chosen on an opposite device`, async ({ browser }) => {
+    const ctx = await browser.newContext({ colorScheme: forced === "dark" ? "light" : "dark" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await page.getByRole("group", { name: "Theme" }).getByText(forced === "dark" ? "Dark" : "Light", { exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", forced);
+    expect(await scan(page)).toEqual([]);
+    await ctx.close();
+  });

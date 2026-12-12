@@ -1,47 +1,103 @@
 @import "tailwindcss";
 
-/* shadcn/ui theme tokens (zinc). Contrast checked for WCAG 2.2 AA in light and dark. */
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens: "Sage + Amber" (docs/DESIGN.md, decision 0015).
+ * Every text pair is checked for WCAG 2.2 AA in both themes by tests/contrast.test.ts.
+ * Theme: follows the device unless <html data-theme="light|dark"> is set by the theme switch.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.006 285.9);
-  --muted-foreground: oklch(0.44 0.016 285.9);
-  --primary: oklch(0.21 0.006 285.9);
-  --primary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.967 0.001 286.4);
-  --accent-foreground: oklch(0.21 0.006 285.9);
-  --border: oklch(0.85 0.006 286);
-  --input: oklch(0.55 0.014 286);
-  --ring: oklch(0.45 0.1 260);
-  --destructive: oklch(0.5 0.2 27);
+  color-scheme: light;
+  --radius: 0.875rem;
+  --background: #f7f3ed;          /* ivory */
+  --foreground: #1f2420;          /* ink */
+  --card: #fffdf9;
+  --card-foreground: #1f2420;
+  --muted: #efe9e0;
+  --muted-foreground: #5c6660;
+  --primary: #4f6654;             /* sage 600 */
+  --primary-foreground: #ffffff;
+  --accent: #e4eae3;              /* mist: hover and selected fills */
+  --accent-foreground: #1f2420;
+  --highlight: #b4481a;           /* amber: flags and one call to action per screen */
+  --highlight-foreground: #ffffff;
+  --highlight-soft: #fbe6d6;
+  --destructive: #a8322d;         /* brick: wrong answers, delete */
+  --destructive-soft: #f6deda;
+  --border: #e4ded4;              /* decorative dividers */
+  --input: #7a827b;               /* controls: 3:1 against background */
+  --ring: #2f5a8a;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.16 0.005 285.8);
-    --foreground: oklch(0.985 0 0);
-    --muted-foreground: oklch(0.78 0.015 286);
-    --primary: oklch(0.92 0.004 286.3);
-    --primary-foreground: oklch(0.21 0.006 285.9);
-    --accent: oklch(0.27 0.006 286);
-    --accent-foreground: oklch(0.985 0 0);
-    --border: oklch(0.37 0.01 286);
-    --input: oklch(0.6 0.01 286);
-    --ring: oklch(0.75 0.12 260);
-    --destructive: oklch(0.72 0.17 22);
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #161816;
+    --foreground: #ece8e1;
+    --card: #1f2220;
+    --card-foreground: #ece8e1;
+    --muted: #262a27;
+    --muted-foreground: #a9b0a9;
+    --primary: #9db5a0;
+    --primary-foreground: #161816;
+    --accent: #26302a;
+    --accent-foreground: #ece8e1;
+    --highlight: #f0a06a;
+    --highlight-foreground: #161816;
+    --highlight-soft: #3a2619;
+    --destructive: #f08a7e;
+    --destructive-soft: #3a1f1c;
+    --border: #2e322f;
+    --input: #7d857e;
+    --ring: #8ab4e8;
   }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #161816;
+  --foreground: #ece8e1;
+  --card: #1f2220;
+  --card-foreground: #ece8e1;
+  --muted: #262a27;
+  --muted-foreground: #a9b0a9;
+  --primary: #9db5a0;
+  --primary-foreground: #161816;
+  --accent: #26302a;
+  --accent-foreground: #ece8e1;
+  --highlight: #f0a06a;
+  --highlight-foreground: #161816;
+  --highlight-soft: #3a2619;
+  --destructive: #f08a7e;
+  --destructive-soft: #3a1f1c;
+  --border: #2e322f;
+  --input: #7d857e;
+  --ring: #8ab4e8;
 }
 
 @theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-destructive: var(--destructive);
 }
 
 body {
