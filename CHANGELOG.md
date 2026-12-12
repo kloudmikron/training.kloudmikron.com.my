@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 2026-12-12 · Flip the card both ways
+- The card shows only the question or only the answer. Tap it (or press Space) to flip back and forth.
+
 ### 2026-12-12 · Tap to reveal (decision 0021)
 - Tap the flash card to see the answer; the Show answer button is gone.
 - Question and answer are the same text size; long cards scroll inside the card.

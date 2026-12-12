@@ -7,6 +7,7 @@ Auto-fitting text (decision 0017) shrank the question and the answer to differen
 
 ## Decision
 - Tap or click anywhere on the card to reveal the answer; Space still works. Below the card, a quiet "Tap to reveal" line (a real button, so keyboard and screen-reader users have a control) keeps the layout steady.
+- The card flips both ways: one side shows only the question, the other only the answer, and tapping (or Space) switches between them. Once the answer has been seen, Not yet and Got it stay available on either side. Tapping a source link opens it and does not flip.
 - Question and answer use one fixed size (`text-lg`). No auto-fitting; a long card scrolls inside itself, and the page still never scrolls.
 - Skip ("I know this") and key 3 are removed. The answer side has two buttons: Not yet and Got it. Cards skipped earlier can still be brought back from the deck list, and the server keeps its skip endpoint for that.
 

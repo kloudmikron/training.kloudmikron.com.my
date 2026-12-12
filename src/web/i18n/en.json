@@ -283,7 +283,7 @@
       "front": "Question",
       "answer": "Answer",
       "show": "Tap to reveal",
-      "showHint": "Tap the card or press Space to show the answer. Keys: 1 Not yet, 2 Got it.",
+      "showHint": "Tap the card or press Space to switch between the question and the answer. Keys: 1 Not yet, 2 Got it.",
       "hint": "Hint",
       "source": "Source",
       "sourceN": "Source {n}",

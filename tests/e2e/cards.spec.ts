@@ -20,6 +20,11 @@ test("two choices only: Not yet and Got it; keys 1 and 2, Space flips", async ({
   const first = await front(page).textContent();
   await page.locator("body").press("Space");
   await expect(page.getByTestId("card-back")).toBeFocused();
+  await page.keyboard.press("Space"); // flips back to only the question
+  await expect(front(page)).toBeFocused();
+  await expect(page.getByTestId("card-back")).toHaveCount(0);
+  await page.keyboard.press("Space");
+  await expect(page.getByTestId("card-back")).toBeFocused();
   const choices = page.getByRole("group", { name: "Did you know it?" }).getByRole("button");
   await expect(choices).toHaveText(["Not yet", "Got it"]);
   await page.keyboard.press("2");
@@ -92,9 +97,14 @@ test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
     await card.dispatchEvent("pointermove", { pointerType: "touch", clientX: to, clientY: y, isPrimary: true });
     await card.dispatchEvent("pointerup", { pointerType: "touch", clientX: to, clientY: y, isPrimary: true });
   };
-  await card.tap(); // a tap flips
-  await expect(page.getByTestId("card-back")).toBeVisible();
   const before = await front(page).textContent();
+  await card.tap({ position: { x: 40, y: 30 } }); // a tap shows only the answer
+  await expect(page.getByTestId("card-back")).toBeVisible();
+  await expect(front(page)).toHaveCount(0);
+  await card.tap({ position: { x: 40, y: 30 } }); // and back to only the question
+  await expect(front(page)).toHaveText(before!);
+  await expect(page.getByTestId("card-back")).toHaveCount(0);
+  await card.tap({ position: { x: 40, y: 30 } });
   await swipe(box.x + 20, box.x + 20 + 150);
   await expect(front(page)).not.toHaveText(before!);
 });
