@@ -223,9 +223,9 @@
     "intro": "Cards come back just before you're likely to forget them. Study what's due each day, plus a few new cards.",
     "today": {
       "heading": "Today",
-      "due": "Due today",
-      "newLeft": "New cards left today",
-      "reviewed": "Reviewed today",
+      "due": "Due",
+      "newLeft": "New",
+      "reviewed": "Done",
       "streak": "Streak",
       "streakDays": "{n} days",
       "streakDay": "1 day",

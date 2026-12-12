@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 2026-12-12 · Shorter Today labels
+- Flash card home: the Today counters now read Due · New · Done, so the three numbers line up on phones.
+
 ### 2026-12-12 · Scenario-first cards (decision 0019)
 - Content guide: cards now start from a client's situation and ask for the fitting solution; no number-recall cards. The existing deck is being rewritten in verified batches.
 
