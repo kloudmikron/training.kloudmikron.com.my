@@ -18,11 +18,22 @@ export function applyTheme(theme: Theme) {
   const root = document.documentElement;
   if (theme === "system") delete root.dataset.theme;
   else root.dataset.theme = theme;
+  syncThemeColor(theme);
   try {
     if (theme === "system") localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, theme);
   } catch {
     // Storage blocked: the choice lasts for this page only.
+  }
+}
+
+const BAR = { light: "#f7f3ed", dark: "#161816" } as const;
+
+/** Keeps the phone's status bar (installed app and browser) the same colour as the chosen theme. */
+export function syncThemeColor(theme: Theme) {
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+    const scheme = meta.media.includes("dark") ? "dark" : "light";
+    meta.content = BAR[theme === "system" ? scheme : theme];
   }
 }
 

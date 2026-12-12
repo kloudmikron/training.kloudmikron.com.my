@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-12 · Installable app (decision 0020)
+- KM Training Center can be added to the home screen and opens in its own window. Account has an "Install app" button on Android and desktop Chrome, Edge and Brave, and the Add to Home Screen steps on iPhone and iPad.
+- New app icon: a "KM" monogram on sage. The phone's status bar matches the chosen theme, and the layout clears the notch and home bar.
+- No offline use yet: that comes with sync.
+- Removed the out-of-date "Practice exams are coming" line from Account.
+
 ### 2026-12-12 · Shorter Today labels
 - Flash card home: the Today counters now read Due · New · Done, so the three numbers line up on phones.
 

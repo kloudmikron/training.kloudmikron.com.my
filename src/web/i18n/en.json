@@ -197,7 +197,6 @@
   "account": {
     "title": "Your account",
     "signedInAs": "Signed in as {email}",
-    "comingSoon": "Practice exams are coming in a later update.",
     "signOut": "Sign out",
     "yourData": "Your data",
     "exportHelp": "Download a copy of everything we keep about your account, as a JSON file.",
@@ -211,6 +210,13 @@
     "deleting": "Deleting…",
     "deleteFailed": "We couldn't delete your account. Try again.",
     "deleted": "Your account has been deleted."
+  },
+  "install": {
+    "heading": "Install the app",
+    "help": "Add KM Training Center to your home screen. It opens in its own window, without the browser bar.",
+    "button": "Install app",
+    "ios": "On iPhone or iPad: in Safari, tap Share, then Add to Home Screen.",
+    "installed": "You're using the installed app."
   },
   "nav": {
     "label": "Main",
