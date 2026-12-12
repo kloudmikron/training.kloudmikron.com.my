@@ -42,7 +42,8 @@ function Front({ card, revealed }: { card: BundleCard; revealed: boolean }) {
 export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
   const [session, setSession] = useState<StudySession | null | undefined>(undefined);
   const [overview, setOverview] = useState<Overview | null>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(false); // the answer has been seen: rating is allowed
+  const [showBack, setShowBack] = useState(false); // which side is showing; tapping flips it
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const shownAt = useRef(Date.now());
@@ -61,13 +62,21 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   const cardId = session?.current?.card.id;
   useEffect(() => {
     setRevealed(false);
+    setShowBack(false);
     shownAt.current = Date.now();
     if (moved.current) frontRef.current?.focus();
   }, [cardId, session?.updatedAt]);
 
+  const flip = useCallback(() => {
+    setRevealed(true);
+    setShowBack((b) => !b);
+  }, []);
+  const flipped = useRef(false);
   useEffect(() => {
-    if (revealed) answerRef.current?.focus();
-  }, [revealed]);
+    if (showBack) answerRef.current?.focus();
+    else if (flipped.current) frontRef.current?.focus();
+    flipped.current = showBack;
+  }, [showBack]);
 
   const apply = useCallback((r: Awaited<ReturnType<typeof rateCard>>) => {
     moved.current = true;
@@ -91,9 +100,9 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (!session?.current || e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
-      if (e.key === " " && !revealed && !control(e.target)) {
+      if (e.key === " " && !control(e.target)) {
         e.preventDefault();
-        setRevealed(true);
+        flip();
       } else if (revealed && (e.key === "1" || e.key === "2")) {
         e.preventDefault();
         void rate(e.key === "1" ? 1 : 3);
@@ -101,9 +110,9 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [session, revealed, rate]);
+  }, [session, revealed, rate, flip]);
 
-  // Tap or click the card to flip (handled by onClick); once flipped, swipe right for Good, left for Again.
+  // Tap or click the card to flip between question and answer (onClick); once flipped, swipe right for Good, left for Again.
   const onPointerDown = (e: PointerEvent) => {
     if (e.pointerType === "mouse") return;
     swipeStart.current = { x: e.clientX, y: e.clientY };
@@ -179,20 +188,24 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
           swipeStart.current = null;
           setDragX(0);
         }}
-        onClick={() => !revealed && setRevealed(true)}
+        onClick={(e) => !(e.target as HTMLElement).closest("a") && flip()}
         ref={cardRef}
         style={dragX ? { transform: `translateX(${dragX}px) rotate(${dragX / 40}deg)` } : undefined}
-        className={`${revealed ? "" : "cursor-pointer "}min-h-0 flex-1 touch-pan-y space-y-4 overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card p-5 transition-transform select-none sm:p-8`}
+        className={`cursor-pointer min-h-0 flex-1 touch-pan-y space-y-4 overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card p-5 transition-transform select-none sm:p-8`}
       >
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}</p>
-        <h2 className="sr-only">{t("cards.study.front")}</h2>
-        <p ref={frontRef} tabIndex={-1} className="text-lg leading-snug outline-none" data-testid="card-front">
-          <Front card={card} revealed={revealed} />
-        </p>
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{showBack ? t("cards.study.answer") : isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}</p>
+        {!showBack && (
+          <div className="card-reveal">
+            <h2 className="sr-only">{t("cards.study.front")}</h2>
+            <p ref={frontRef} tabIndex={-1} className="text-lg leading-snug outline-none" data-testid="card-front">
+              <Front card={card} revealed={revealed} />
+            </p>
+          </div>
+        )}
         <p id="show-hint" className="sr-only">{t("cards.study.showHint")}</p>
 
-        {revealed && (
-          <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-3 border-t border-border pt-4 outline-none" data-testid="card-back">
+        {showBack && (
+          <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-3 outline-none" data-testid="card-back">
             <h2 className="sr-only">{t("cards.study.answer")}</h2>
             <p className="text-lg leading-snug">{card.back}</p>
             {card.hint && <p className="text-sm text-muted-foreground">{card.hint}</p>}
@@ -236,7 +249,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
             ))}
           </div>
         ) : (
-          <Button variant="ghost" onClick={() => setRevealed(true)} className={`${big} text-muted-foreground`} aria-keyshortcuts="Space">
+          <Button variant="ghost" onClick={flip} className={`${big} text-muted-foreground`} aria-keyshortcuts="Space">
             {t("cards.study.show")}
           </Button>
         )}
