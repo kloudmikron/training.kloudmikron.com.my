@@ -1,14 +1,21 @@
 id: saa-card-0012
 deck: "SAA-C03/d1/AWS Systems Manager"
 bullet: "1.2.k1"
-type: cloze
-front: "A Systems Manager Parameter Store standard parameter value can be up to {{c1::4 KB}}; an advanced parameter value up to {{c2::8 KB}}."
-back: "Standard tier allows 10,000 parameters per account and Region; advanced tier allows 100,000."
+type: scenario
+front: "A client keeps app settings in AWS Systems Manager Parameter Store. One JSON config is too large for a standard parameter, and it must expire on a set date. What should they implement?"
+back: "An advanced parameter. The advanced tier holds larger values (up to 8 KB) and supports parameter policies such as expiration. It is charged, unlike the standard tier."
 hint: null
 services: ["AWS Systems Manager"]
 sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html"]
-status: published
+alternatives:
+  - answer: "Split the config into several standard parameters"
+    note: "Free and simple, but the app reads more parameters and there is no expiration policy."
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html"
+  - answer: "AWS AppConfig"
+    note: "Built for app configuration with validation and gradual deployment, but more to set up."
+    source: "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

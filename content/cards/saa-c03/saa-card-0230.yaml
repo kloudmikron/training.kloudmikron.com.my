@@ -1,15 +1,22 @@
 id: saa-card-0230
 deck: "SAA-C03/d2/AWS X-Ray"
 bullet: "2.2.k12"
-type: cloze
-front: "The default AWS X-Ray sampling rule records the {{c1::first request each second}} and {{c2::5 percent}} of any additional requests."
-back: "Custom sampling rules can change the rate for specific services or paths."
+type: scenario
+front: "Tracing every request with AWS X-Ray costs too much on a high-traffic API, but the team still wants traces from every kind of request. What should they implement?"
+back: "AWS X-Ray sampling rules. The default rule records only part of the traffic; custom rules set higher rates for critical paths and lower ones for noisy paths."
 hint: null
 services: ["AWS X-Ray"]
 sources: ["https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon CloudWatch metrics and logs without tracing"
+    note: "Cheaper, but loses the per-request view across services."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+  - answer: "AWS Distro for OpenTelemetry (ADOT) with sampling in a collector"
+    note: "More control over what is kept, but a collector to run."
+    source: "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-adot.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

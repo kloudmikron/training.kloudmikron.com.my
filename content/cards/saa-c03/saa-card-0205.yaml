@@ -1,15 +1,22 @@
 id: saa-card-0205
 deck: "SAA-C03/d4/Amazon Aurora"
 bullet: "4.3.k8"
-type: cloze
-front: "An Aurora DB cluster can contain up to {{c1::15}} Aurora Replicas."
-back: "If the writer instance becomes unavailable, Aurora automatically promotes one of the readers to be the new writer."
+type: scenario
+front: "Reporting queries overload the writer of an Amazon Aurora MySQL cluster, and the client also wants fast automatic failover. What should they implement?"
+back: "Add Aurora Replicas and send reads to the reader endpoint. Replicas share the cluster storage, serve reads, and one is promoted automatically if the writer fails."
 hint: null
 services: ["Amazon Aurora"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon ElastiCache for repeated query results"
+    note: "Takes repeated reads off the database, but gives no failover and needs code changes."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+  - answer: "Aurora Global Database"
+    note: "Readers in other AWS Regions too, but more cost and setup than one Region needs."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

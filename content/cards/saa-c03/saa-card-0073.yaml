@@ -1,14 +1,21 @@
 id: saa-card-0073
 deck: "SAA-C03/d3/Amazon S3"
 bullet: "3.5.k2"
-type: cloze
-front: "AWS recommends multipart upload for objects of {{c1::100 MB}} or larger."
-back: "Parts upload independently and in parallel, and a failed part can be retried without restarting the whole upload."
+type: scenario
+front: "A media team uploads multi-gigabyte video files to Amazon S3 over unreliable links, and a dropped connection restarts the whole upload. What should they implement?"
+back: "Amazon Simple Storage Service (Amazon S3) multipart upload. Parts upload in parallel, and a failed part is retried alone instead of restarting the whole file."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"]
-status: published
+alternatives:
+  - answer: "Amazon S3 Transfer Acceleration, used together with multipart upload"
+    note: "Faster over long distances, at an extra per-GB charge."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+  - answer: "AWS DataSync with an agent near the source"
+    note: "Managed transfer with retries and integrity checks, but an agent to deploy."
+    source: "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

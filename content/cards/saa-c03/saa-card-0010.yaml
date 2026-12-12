@@ -1,14 +1,21 @@
 id: saa-card-0010
 deck: "SAA-C03/d1/AWS STS"
 bullet: "1.1.s3"
-type: cloze
-front: "An AWS STS AssumeRole session lasts {{c1::1 hour}} by default, and a role's maximum session duration can be set up to {{c2::12 hours}}."
-back: "Role chaining (assuming a role from a role session) limits the session to one hour."
+type: scenario
+front: "A long-running batch job assumes an AWS Identity and Access Management (IAM) role, and its credentials expire after one hour, partway through the run. What should the team change?"
+back: "Raise the role's maximum session duration (up to 12 hours) and request a longer DurationSeconds in AWS Security Token Service (AWS STS) AssumeRole. Assume the role directly: role chaining stays capped at one hour."
 hint: null
 services: ["AWS STS","IAM"]
 sources: ["https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"]
-status: published
+alternatives:
+  - answer: "Let the AWS SDK refresh credentials by assuming the role again before they expire"
+    note: "No role change, but the job must use an SDK credential provider that refreshes."
+    source: "https://docs.aws.amazon.com/sdkref/latest/guide/feature-assume-role-credentials.html"
+  - answer: "Run the job on Amazon Elastic Compute Cloud (Amazon EC2) with an instance profile"
+    note: "Credentials rotate automatically, but the job must move onto EC2."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -2,13 +2,20 @@ id: saa-card-0009
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.k4"
 type: scenario
-front: "An administrator wants a least-privilege policy built from the permissions a role actually used in the last 90 days. Which feature?"
-back: "IAM Access Analyzer policy generation. It reviews AWS CloudTrail logs and generates a policy template with the permissions used."
+front: "An administrator wants a least-privilege policy built from the permissions an AWS Identity and Access Management (IAM) role actually used in the last 90 days. Which feature?"
+back: "AWS Identity and Access Management (IAM) Access Analyzer policy generation. It reviews AWS CloudTrail logs and generates a policy template with the permissions used."
 hint: null
 services: ["IAM"]
 sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html"]
-status: published
+alternatives:
+  - answer: "IAM last accessed information"
+    note: "Shows which services and actions were used so you trim the policy by hand."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html"
+  - answer: "Query CloudTrail logs with Amazon Athena and write the policy yourself"
+    note: "Full control over the analysis, but the most manual work."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

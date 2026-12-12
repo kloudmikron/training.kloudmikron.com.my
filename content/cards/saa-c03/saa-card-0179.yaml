@@ -1,15 +1,22 @@
 id: saa-card-0179
 deck: "SAA-C03/d3/Amazon S3"
 bullet: "3.5.k6"
-type: cloze
-front: "An S3 multipart upload can have at most {{c1::10,000}} parts, and each part is {{c2::5 MiB}} to 5 GiB."
-back: "The last part has no minimum size."
+type: scenario
+front: "An uploader using 100 MiB parts fails on a 2 TiB file sent to Amazon Simple Storage Service (Amazon S3). What should the team change?"
+back: "Raise the part size so the file fits in 10,000 parts, here about 210 MiB or more. Amazon Simple Storage Service (Amazon S3) multipart upload allows at most 10,000 parts."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Upload with the AWS Command Line Interface (AWS CLI), tuning multipart_chunksize"
+    note: "Little code, but you still set a large enough part size."
+    source: "https://docs.aws.amazon.com/cli/latest/topic/s3-config.html"
+  - answer: "Split the data into several smaller objects"
+    note: "Smaller uploads, but readers must know how to join the pieces."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,14 +1,21 @@
 id: saa-card-0033
 deck: "SAA-C03/d3/Amazon Kinesis"
 bullet: "3.5.k7"
-type: cloze
-front: "In provisioned mode, each Kinesis Data Streams shard supports writes of up to {{c1::1 MB per second or 1,000 records per second}}."
-back: "Reads: up to 2 MB per second or 2,000 records per second per shard."
+type: scenario
+front: "Producers writing to an Amazon Kinesis data stream get throughput-exceeded errors as traffic grows unpredictably. The team doesn't want to plan shards. What should they implement?"
+back: "Switch the stream to on-demand capacity mode. Amazon Kinesis Data Streams then scales capacity with traffic, so there is no shard count to manage."
 hint: null
 services: ["Amazon Kinesis"]
-sources: ["https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"]
-status: published
+sources: ["https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html"]
+alternatives:
+  - answer: "Use more varied partition keys"
+    note: "Fixes a single hot shard, but not total traffic above the stream's capacity."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+  - answer: "Stay in provisioned mode and add shards as traffic grows"
+    note: "Can cost less for steady traffic, but you monitor and reshard yourself."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,14 +1,21 @@
 id: saa-card-0035
 deck: "SAA-C03/d3/AWS Lambda"
 bullet: "3.2.s4"
-type: cloze
-front: "You can configure Lambda function memory from {{c1::128 MB}} to {{c2::10,240 MB}} in 1-MB increments."
-back: "128 MB is the default setting and also the lowest possible value."
+type: scenario
+front: "A CPU-heavy AWS Lambda function runs too slowly, and the team wants it faster without changing code. What should they change?"
+back: "Increase the function's memory setting. Lambda allocates CPU in proportion to memory, so more memory also gives more CPU, and the shorter run can cost the same or less."
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"]
-status: published
+alternatives:
+  - answer: "Follow AWS Compute Optimizer memory recommendations for the function"
+    note: "Data-driven sizing, but it needs enough invocation history first."
+    source: "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-lambda-recommendations.html"
+  - answer: "Switch the function to the arm64 (AWS Graviton) architecture"
+    note: "Can improve price performance, but dependencies must support arm64."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

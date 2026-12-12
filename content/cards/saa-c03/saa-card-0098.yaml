@@ -1,14 +1,21 @@
 id: saa-card-0098
 deck: "SAA-C03/d3/Amazon CloudWatch"
 bullet: "3.2.s2"
-type: cloze
-front: "EC2 basic monitoring sends instance metrics in {{c1::5-minute}} periods; detailed monitoring uses {{c2::1-minute}} periods."
-back: "Detailed monitoring is turned on per instance."
+type: scenario
+front: "An Auto Scaling group reacts too slowly to sudden CPU spikes because instance metrics arrive only every five minutes. What should the team change?"
+back: "Turn on Amazon Elastic Compute Cloud (Amazon EC2) detailed monitoring, so metrics arrive every minute and Amazon CloudWatch alarms and scaling policies react sooner. It has an extra charge."
 hint: null
 services: ["Amazon CloudWatch", "Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html"]
-status: published
+alternatives:
+  - answer: "Predictive scaling"
+    note: "Adds capacity ahead of recurring daily or weekly peaks, but not for one-off spikes."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+  - answer: "High-resolution custom metrics published from the application"
+    note: "Reacts to the metric that matters most, but you publish and pay for the metrics."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

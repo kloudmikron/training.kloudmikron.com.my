@@ -1,14 +1,21 @@
 id: saa-card-0081
 deck: "SAA-C03/d4/Amazon EBS"
 bullet: "4.1.k6"
-type: cloze
-front: "Maximum throughput per volume: st1 up to {{c1::500 MiB/s}}, sc1 up to {{c2::250 MiB/s}}."
-back: "Both HDD types support sizes from 125 GiB to 16 TiB."
+type: scenario
+front: "A big-data job reads multi-terabyte files sequentially all day and needs high throughput at the lowest block storage cost. Which volume should the client use?"
+back: "Amazon Elastic Block Store (Amazon EBS) Throughput Optimized hard disk drive (HDD), st1. It suits frequently accessed sequential workloads; Cold HDD (sc1) is cheaper but meant for rarely accessed data."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"]
-status: published
+alternatives:
+  - answer: "General Purpose solid state drive (SSD) gp3 with extra provisioned throughput"
+    note: "Handles random I/O too, but costs more per GB."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+  - answer: "Amazon FSx for Lustre"
+    note: "High-throughput shared file system for many nodes, but a bigger change than one volume."
+    source: "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

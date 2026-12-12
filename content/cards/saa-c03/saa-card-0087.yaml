@@ -1,14 +1,21 @@
 id: saa-card-0087
 deck: "SAA-C03/d2/Amazon API Gateway"
 bullet: "2.1.k1"
-type: cloze
-front: "API Gateway account-level throttling: {{c1::10,000}} requests per second per Region, with a burst of {{c2::5,000}} requests."
-back: "Customers cannot change the burst quota. Quotas change over time, so check the current page."
+type: scenario
+front: "One partner's traffic bursts on a shared Amazon API Gateway API starve every other client of capacity. What should the team implement?"
+back: "Usage plans with API keys, giving each client its own throttling rate and burst limits, so one client can't use up the Region-wide throttling quota that all APIs in the account share."
 hint: null
 services: ["Amazon API Gateway"]
-sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html"]
-status: published
+sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html","https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html"]
+alternatives:
+  - answer: "Stage or method throttling"
+    note: "Simplest, but the limit applies to all clients together."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+  - answer: "An AWS WAF rate-based rule on the API"
+    note: "Limits each source IP address, but needs AWS WAF set up and paid for."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

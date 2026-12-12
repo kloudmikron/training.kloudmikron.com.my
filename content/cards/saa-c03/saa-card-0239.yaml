@@ -2,14 +2,21 @@ id: saa-card-0239
 deck: "SAA-C03/d2/Amazon CloudFront"
 bullet: "2.1.k7"
 type: scenario
-front: "Subscribers need access to all the files of an HLS video through CloudFront, and the site's URLs must not change. Signed URLs or signed cookies?"
-back: "Signed cookies. They give access to multiple restricted files without changing current URLs. Signed URLs suit single files or clients without cookies."
+front: "Subscribers need access to all the files of an HTTP Live Streaming (HLS) video through Amazon CloudFront, and the site's URLs must not change. Signed URLs or signed cookies?"
+back: "Signed cookies. They give access to multiple restricted files without changing current URLs. Signed URLs suit single files or clients that don't support cookies."
 hint: null
 services: ["Amazon CloudFront"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Signed URLs for each file"
+    note: "Fine-grained per file, but every URL changes and playlists must list signed URLs."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
+  - answer: "Token checks in Lambda@Edge"
+    note: "Any custom auth logic, but you write and run the code."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

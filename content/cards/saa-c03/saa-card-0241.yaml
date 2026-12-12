@@ -1,15 +1,22 @@
 id: saa-card-0241
 deck: "SAA-C03/d2/Amazon EBS"
 bullet: "2.1.k13"
-type: cloze
-front: "Every gp3 volume gets a baseline of {{c1::3,000}} IOPS included in the storage price, whatever its size."
-back: "Extra IOPS can be provisioned for an added cost, up to 80,000 at 500 IOPS per GiB of volume size."
+type: scenario
+front: "Small 100 GiB volumes need about 3,000 input/output operations per second (IOPS) all the time. On gp2 they would have to be oversized to get that. Which volume type should the client use?"
+back: "Amazon Elastic Block Store (Amazon EBS) gp3. Every gp3 volume includes 3,000 input/output operations per second (IOPS) at any size, and IOPS and throughput are set apart from storage size."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Oversized gp2 volumes"
+    note: "Baseline IOPS grow with size, so you pay for storage you don't need."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+  - answer: "Provisioned IOPS solid state drive (SSD) io2"
+    note: "Higher IOPS and durability, at a higher price."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

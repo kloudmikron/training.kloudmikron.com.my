@@ -1,14 +1,21 @@
 id: saa-card-0111
 deck: "SAA-C03/d4/AWS Compute Optimizer"
 bullet: "4.1.s2"
-type: cloze
-front: "Compute Optimizer needs at least {{c1::30 hours}} of metric data from the past {{c2::14 days}} to recommend changes for an EC2 instance."
-back: "Other resource types have their own data requirements."
+type: scenario
+front: "A client wants Amazon Elastic Block Store (Amazon EBS) volume and instance size recommendations based on actual use, without building its own analysis. What should they use?"
+back: "AWS Compute Optimizer. It analyzes Amazon CloudWatch utilization metrics and recommends Amazon Elastic Block Store (Amazon EBS) volume settings and instance types once it has enough metric history."
 hint: null
-services: ["AWS Compute Optimizer"]
+services: ["AWS Compute Optimizer","Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"]
-status: published
+alternatives:
+  - answer: "Review Amazon CloudWatch volume metrics yourself"
+    note: "No extra service, but manual and slow across many volumes."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/using_cloudwatch_ebs.html"
+  - answer: "AWS Cost Explorer rightsizing recommendations"
+    note: "Savings estimates for instances in the billing console, but not EBS volume settings."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

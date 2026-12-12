@@ -1,14 +1,21 @@
 id: saa-card-0049
 deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.s9"
-type: cloze
-front: "Objects in the S3 Glacier Deep Archive storage class have a minimum storage duration of {{c1::180 days}}."
-back: "For comparison, Glacier Instant Retrieval and Glacier Flexible Retrieval are 90 days each, and Standard-IA is 30 days."
+type: scenario
+front: "A client must keep compliance records for seven years. They are almost never read, a restore can take hours, and storage cost must be the lowest possible. What should they implement?"
+back: "An Amazon Simple Storage Service (Amazon S3) Lifecycle rule that moves the objects to S3 Glacier Deep Archive, the lowest-cost storage class. Its 180-day minimum storage duration is no issue here."
 hint: null
 services: ["Amazon S3","Amazon S3 Glacier"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html","https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"]
-status: published
+alternatives:
+  - answer: "A Lifecycle rule to S3 Glacier Flexible Retrieval"
+    note: "Faster restores, but a higher storage price."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+  - answer: "S3 Intelligent-Tiering with the Deep Archive Access tier turned on"
+    note: "Moves data automatically when access is unknown, but adds a per-object monitoring fee."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null
