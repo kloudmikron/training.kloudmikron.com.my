@@ -11,6 +11,8 @@ export interface BundleCard {
   back: string;
   hint: string | null;
   sources: string[];
+  /** Other ways besides `back`, simplest first (scenario cards). */
+  alternatives?: { answer: string; note: string; source: string }[];
 }
 
 export interface BundleExam {

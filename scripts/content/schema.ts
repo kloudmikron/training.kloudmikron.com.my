@@ -144,6 +144,8 @@ export const cardSchema = z
     hint: z.string().nullable().default(null),
     services: z.array(z.string().min(1)).min(1),
     sources: z.array(sourceUrl).min(1),
+    /** Scenario cards: other workable ways besides `back`, ordered simplest to most complex (owner rule, decision 0018). */
+    alternatives: z.array(z.object({ answer: z.string().min(1), note: z.string().min(1), source: sourceUrl }).strict()).default([]),
     /** Confusable group ids (content/coverage/<exam>-confusables.csv) this item tells apart. */
     compares: z.array(z.string().min(1)).default([]),
     status: statusSchema,
@@ -155,6 +157,7 @@ export const cardSchema = z
   .strict()
   .superRefine((c, ctx) => {
     const issue = (message: string) => ctx.addIssue({ code: "custom", message });
+    if (c.alternatives.length && c.type !== "scenario") issue("only scenario cards have alternatives");
     if (c.type === "cloze" && !/\{\{c\d+::[^}]+\}\}/.test(c.front)) issue("cloze cards need {{c1::...}} in front");
     if (c.status === "reviewed" || c.status === "published") {
       if (!c.reviewer) issue(`${c.status} cards need a reviewer`);

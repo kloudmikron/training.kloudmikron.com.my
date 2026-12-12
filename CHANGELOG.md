@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 2026-12-12 · Scenario-first cards (decision 0019)
+- Content guide: cards now start from a client's situation and ask for the fitting solution; no number-recall cards. The existing deck is being rewritten in verified batches.
+
+### 2026-12-12 · Scenario alternatives and spelled-out acronyms (decision 0018)
+- Scenario flash cards can list other ways to meet the need, simplest first, each with a trade-off and source. The first one: scheduled endpoint checks now also shows Route 53 health checks and EventBridge + Lambda.
+- The RPO/RTO card now reads "Recovery Point Objective (RPO)" and "Recovery Time Objective (RTO)".
+- content:check flags scenario cards without alternatives.
+
 ### 2026-12-12 · Study screen fits one screen (decision 0017)
 - On phones the flash-card screen is now exactly one screen: no scrolling. Card text shrinks to fit, never below 14 px for the question.
 - The footer is hidden while studying; it stays on every other screen.

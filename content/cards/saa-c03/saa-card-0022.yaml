@@ -3,10 +3,17 @@ deck: "SAA-C03/d2/Amazon CloudWatch"
 bullet: "2.2.k12"
 type: scenario
 front: "A team wants configurable scripts that run on a schedule to monitor its endpoints and APIs. Which feature?"
-back: "Amazon CloudWatch Synthetics canaries."
+back: "Amazon CloudWatch Synthetics canaries: managed, configurable scripts that run on a schedule and report to CloudWatch."
 hint: null
 services: ["Amazon CloudWatch"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html"]
+alternatives:
+  - answer: "Amazon Route 53 health checks"
+    note: "No code; checks that an HTTP, HTTPS or TCP endpoint answers, but no custom steps."
+    source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-types.html"
+  - answer: "Amazon EventBridge schedule + AWS Lambda"
+    note: "Full control, but you write and maintain the check code, metrics and alarms yourself."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html"
 status: published
 author: quill
 reviewer: verity

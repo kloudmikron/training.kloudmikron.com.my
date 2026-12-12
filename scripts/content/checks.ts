@@ -215,6 +215,10 @@ export function runChecks(input: CheckInput, opts: CheckOptions = {}): CheckResu
   if (unmatched.length) gate(exam.coverageFile, `${unmatched.length} bullets have different numbers of published questions and cards`);
   if (opts.launch) for (const b of unmatched) err(b.id, `has ${b.published} published questions but ${pubCards.filter((c) => c.bullet === b.id).length} published cards`);
 
+  // Owner rule 2026-12-12: scenario cards list the other ways too, simplest first (decision 0018).
+  const noAlts = pubCards.filter((c) => c.type === "scenario" && !c.alternatives.length);
+  if (noAlts.length) gate("cards", `${noAlts.length} published scenario cards have no alternatives: ${noAlts.map((c) => c.id).join(", ")}`);
+
   const usedServices = new Set([...published.flatMap((q) => q.services), ...pubCards.flatMap((c) => c.services)]);
   const unusedServices = [...coverage.inScope.keys()].filter((s) => !usedServices.has(s));
   if (unusedServices.length) gate(exam.coverageFile, `${unusedServices.length} in-scope services have no published question or card`);

@@ -383,3 +383,7 @@ Fixes:
 - VMware Cloud on AWS skip confirmed: AWS FAQ says AWS and partners stopped reselling it on 2024-04-30; d4-0157 uses EKS Anywhere.
 
 Checks: content:check --no-links 0 errors, 3 warnings (coverage only); content:bundle wrote 273 cards and 273 questions; content:nearcopy reject 0 · review 0 · ok 273 (questions and cards).
+
+## 2026-12-12 · Owner rules: scenario alternatives, acronyms (decision 0018)
+- saa-card-0022: back expanded; alternatives added (Route 53 health checks; EventBridge schedule + Lambda), sources checked (HTTP 200, page titles match). Edited by Bryan.
+- saa-card-0023: RPO and RTO written as Recovery Point Objective (RPO) and Recovery Time Objective (RTO); expansions confirmed on the cited AWS whitepaper page.

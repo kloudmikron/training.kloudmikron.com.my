@@ -71,14 +71,14 @@ for (const file of examFiles) {
   if (links) {
     const live = [...result.questions, ...result.cards].filter((i) => i.status !== "retired");
     const groups = exam.confusablesFile ? loadConfusables(join(root, exam.confusablesFile)) : [];
-    const status = await checkLinks([...live.flatMap((i) => i.sources), ...groups.flatMap((g) => g.sources)]);
+    const status = await checkLinks([...live.flatMap((i) => i.sources), ...result.cards.flatMap((c) => c.alternatives.map((a) => a.source)), ...groups.flatMap((g) => g.sources)]);
     for (const g of groups)
       for (const url of g.sources) {
         const problem = status.get(url);
         if (problem) result.findings.push({ level: "error", where: `${exam.confusablesFile}: ${g.id}`, message: `source ${url} → ${problem}` });
       }
     for (const item of live)
-      for (const url of item.sources) {
+      for (const url of [...item.sources, ...("alternatives" in item ? item.alternatives.map((a) => a.source) : [])]) {
         const problem = status.get(url);
         if (problem) result.findings.push({ level: "error", where: item.id, message: `source ${url} → ${problem}` });
       }

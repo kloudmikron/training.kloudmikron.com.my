@@ -136,15 +136,17 @@ Calibration: the 10 official samples sit mostly at levels 1 and 2. Level 3 is ou
 
 ## 7. Flash cards
 
-Cards hold facts and limits; questions hold scenarios. Each card covers one fact.
+SAA-C03 is a solutions architect exam: it tests whether you can read a client's situation and pick the solution that fits. Cards train the same skill, so they are scenario-first (owner rule 2026-12-12, decision 0019). The front gives a client's need, constraint or pain point and asks what to implement. The back gives the solution that fits and the deciding reason. No figure-recall cards: a percentage, limit or duration is never the thing to remember. It may appear on the back only when it decides the fit. Each card covers one decision.
 
 | Type | Use | Made-up example |
 | --- | --- | --- |
-| `basic` | definition, purpose, a key limit | Front: "What does AWS Secrets Manager add over storing a parameter in plain configuration?" Back: "Encrypted storage with KMS, fine-grained IAM access, and scheduled automatic rotation." |
-| `cloze` | numbers and names to recall | "Amazon S3 Standard is designed for {{c1::99.999999999% (11 nines)}} durability of objects." |
-| `scenario` | need → service, in one line | Front: "Private subnets must reach Amazon S3 without a NAT device or internet path. Which VPC feature?" Back: "A gateway VPC endpoint for S3." |
+| `scenario` | default: client need → fitting solution | Front: "Private subnets must reach Amazon S3 without a NAT device or internet path. Which VPC feature?" Back: "A gateway VPC endpoint for S3." |
+| `basic` | a deciding difference between confusable choices, asked as a choice | Front: "A client needs secrets rotated on a schedule without custom code. Secrets Manager or Parameter Store?" Back: "Secrets Manager: built-in scheduled rotation." |
+| `cloze` | the name of the fitting service or feature inside a scenario sentence, never a number | "To cut database failover time for many short-lived Lambda connections, put {{c1::Amazon RDS Proxy}} in front of the database." |
 
 - `back` is under 40 words. `hint` is optional and doesn't give the answer away.
+- Scenario cards list the other workable ways in `alternatives`, ordered from simplest to most complex. `back` stays the best fit for the stated need. Each alternative has `answer`, a one-line `note` on the trade-off and its own AWS `source`, and is verified like the answer (owner rule 2026-12-12, decision 0018). Made-up example for "run a check on a schedule": Route 53 health checks (no code, up/down only) → EventBridge schedule + Lambda (you write the check).
+- Acronyms: write the full meaning with the acronym, full form first, on the first mention on each side of a card and in each question's stem, options and explanation: "Recovery Point Objective (RPO)". In a cloze card the blank hides both together: `{{c1::Recovery Point Objective (RPO)}}` (owner rule 2026-12-12).
 - `deck` is `SAA-C03/<domain>/<Service short name>`, for example `SAA-C03/d1/AWS KMS`.
 
 ### 7.1 Comparison items (confusable groups, decision 0013)
@@ -196,6 +198,10 @@ whyWrong: { a: "...", c: "...", d: "..." }
 sources: ["https://docs.aws.amazon.com/..."]
 tags: [secrets, rotation]
 compares: []             # confusable group ids (section 7.1), optional
+alternatives:            # scenario cards only, simplest first
+  - answer: "..."
+    note: "trade-off in one line"
+    source: "https://docs.aws.amazon.com/..."
 status: draft            # draft | reviewed | published | retired
 author: agent
 reviewer: null
