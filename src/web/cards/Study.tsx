@@ -5,6 +5,7 @@ import { Button } from "../components/ui/button.tsx";
 import { t } from "../i18n/index.ts";
 import { linkClick, navigate, PATHS } from "../router.ts";
 import { deckName } from "./format.ts";
+import { useFitText } from "./useFitText.ts";
 
 /** Two grades keep the choice simple (decision 0016): Not yet = FSRS Again, Got it = FSRS Good. Key 3 skips. */
 const RATINGS = [
@@ -50,6 +51,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   const frontRef = useRef<HTMLParagraphElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [dragX, setDragX] = useState(0);
+  const cardRef = useRef<HTMLElement>(null);
   const moved = useRef(false); // a new card replaced the previous one after a user action
 
   useEffect(() => {
@@ -58,6 +60,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   }, []);
 
   const cardId = session?.current?.card.id;
+  const fit = useFitText(cardRef, [cardId, revealed, message]);
   useEffect(() => {
     setRevealed(false);
     shownAt.current = Date.now();
@@ -141,11 +144,11 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   if (session === undefined) return <p role="status">{t("cards.loading")}</p>;
 
   const header = (
-    <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
+    <div className="flex items-baseline justify-between gap-3">
+      <h1 ref={headingRef} tabIndex={-1} className="min-w-0 truncate text-xl font-semibold tracking-tight outline-none sm:text-2xl">
         {session ? deckName(session.deck, overview) : t("cards.title")}
       </h1>
-      <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="text-sm underline underline-offset-4">
+      <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="shrink-0 text-sm underline underline-offset-4">
         {t("cards.study.leave")}
       </a>
     </div>
@@ -165,8 +168,9 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   const done = Math.min(session.done, session.total);
   const big = "min-h-14 w-full px-3 text-center text-base leading-tight";
 
+  // One screen, no page scrolling (decision 0017): the card takes the space left and its text shrinks to fit.
   return (
-    <div className="space-y-6 pb-4">
+    <div className="flex h-full min-h-0 flex-col gap-3 sm:gap-4">
       {header}
       <div className="space-y-1">
         <label htmlFor="study-progress" className="text-sm text-muted-foreground">
@@ -174,7 +178,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
         </label>
         <progress id="study-progress" max={session.total} value={done} className="block h-2 w-full appearance-none overflow-hidden rounded-full bg-muted [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-primary" />
       </div>
-      <div aria-live="polite">
+      <div aria-live="polite" className="empty:hidden">
         {message && (
           <p role="status" className="rounded-xl border border-border bg-card px-3 py-2 text-sm">
             {message}
@@ -193,20 +197,22 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
           swipeStart.current = null;
           setDragX(0);
         }}
-        style={dragX ? { transform: `translateX(${dragX}px) rotate(${dragX / 40}deg)` } : undefined}
-        className="min-h-64 touch-pan-y space-y-4 rounded-3xl border border-border bg-card p-6 transition-transform select-none sm:p-8"
+        ref={cardRef}
+        data-fit={fit}
+        style={{ fontSize: `${fit}rem`, ...(dragX ? { transform: `translateX(${dragX}px) rotate(${dragX / 40}deg)` } : {}) }}
+        className="min-h-0 flex-1 touch-pan-y space-y-[1em] overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card p-5 transition-transform select-none sm:p-8"
       >
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}</p>
         <h2 className="sr-only">{t("cards.study.front")}</h2>
-        <p ref={frontRef} tabIndex={-1} className="text-xl leading-relaxed outline-none" data-testid="card-front">
+        <p ref={frontRef} tabIndex={-1} className="text-[1.25em] leading-snug outline-none" data-testid="card-front">
           <Front card={card} revealed={revealed} />
         </p>
         <p id="show-hint" className="sr-only">{t("cards.study.showHint")}</p>
 
         {revealed && (
-          <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-3 border-t border-border pt-4 outline-none" data-testid="card-back">
+          <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-[0.75em] border-t border-border pt-[1em] outline-none" data-testid="card-back">
             <h2 className="sr-only">{t("cards.study.answer")}</h2>
-            <p className="text-lg leading-relaxed">{card.back}</p>
+            <p className="text-[1.125em] leading-snug">{card.back}</p>
             {card.hint && <p className="text-sm text-muted-foreground">{card.hint}</p>}
             <p className="flex flex-wrap gap-x-4 text-sm">
               {card.sources.map((url, i) => (
@@ -219,7 +225,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
         )}
       </section>
 
-      <div className="sticky bottom-0 -mx-4 bg-background/95 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mx-0 sm:bg-transparent sm:p-0">
+      <div className="shrink-0 pb-[env(safe-area-inset-bottom)]">
         {revealed ? (
           <div role="group" aria-labelledby="rate-heading" className="grid grid-cols-3 gap-2 sm:gap-3">
             <h2 id="rate-heading" className="sr-only">

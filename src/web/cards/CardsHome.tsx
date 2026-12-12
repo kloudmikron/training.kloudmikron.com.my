@@ -192,8 +192,8 @@ function Today({ data }: { data: Overview }) {
 
 function DeckRow({ stats: d, label, busy, onStudy, onRestore }: { stats: DeckStats; label: string; busy: boolean; onStudy: (deck: string) => void; onRestore: (deck: string) => void }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 py-3">
-      <div>
+    <li className="flex items-center justify-between gap-3 py-3">
+      <div className="min-w-0 flex-1">
         <p className="font-medium">{label}</p>
         <p className="text-sm text-muted-foreground">{stats(d)}</p>
         {d.skipped > 0 && (
@@ -202,7 +202,7 @@ function DeckRow({ stats: d, label, busy, onStudy, onRestore }: { stats: DeckSta
           </Button>
         )}
       </div>
-      <Button variant="outline" onClick={() => onStudy(d.deck)} disabled={busy} aria-label={t("cards.decks.studyDeck", { deck: label })}>
+      <Button variant="outline" className="shrink-0" onClick={() => onStudy(d.deck)} disabled={busy} aria-label={t("cards.decks.studyDeck", { deck: label })}>
         {t("cards.decks.study")}
       </Button>
     </li>
@@ -217,27 +217,27 @@ function ServicePicker({ exam, busy, onStudy }: { exam: Overview["exams"][number
   return (
     <div className="space-y-2">
       <h3 className="pt-2 font-semibold">{t("cards.decks.byService")}</h3>
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="grid gap-2">
-          <Label htmlFor={id}>{t("cards.decks.service")}</Label>
-          <select
-            id={id}
-            value={deck}
-            onChange={(e) => setDeck(e.target.value)}
-            className="min-h-11 rounded-md border border-input bg-background px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {exam.services.map((s) => (
-              <option key={s.deck} value={s.deck}>
-                {s.name} ({s.total})
-              </option>
-            ))}
-          </select>
-        </div>
-        <Button variant="outline" onClick={() => onStudy(deck)} disabled={busy || !deck} aria-label={t("cards.decks.studyDeck", { deck: chosen?.name ?? "" })}>
+      <div className="grid min-w-0 gap-2">
+        <Label htmlFor={id}>{t("cards.decks.service")}</Label>
+        <select
+          id={id}
+          value={deck}
+          onChange={(e) => setDeck(e.target.value)}
+          className="min-h-11 w-full min-w-0 truncate rounded-xl border border-input bg-background px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          {exam.services.map((s) => (
+            <option key={s.deck} value={s.deck}>
+              {s.name} ({s.total})
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <p className="min-w-0 flex-1 text-sm text-muted-foreground">{chosen && stats(chosen)}</p>
+        <Button variant="outline" className="shrink-0" onClick={() => onStudy(deck)} disabled={busy || !deck} aria-label={t("cards.decks.studyDeck", { deck: chosen?.name ?? "" })}>
           {t("cards.decks.study")}
         </Button>
       </div>
-      {chosen && <p className="text-sm text-muted-foreground">{stats(chosen)}</p>}
     </div>
   );
 }
