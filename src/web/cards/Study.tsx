@@ -1,13 +1,12 @@
 import { type PointerEvent, type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import { clozeParts } from "../../shared/cards.ts";
-import { type BundleCard, cardsOverview, currentSession, isError, type Overview, rateCard, skipCard, type StudySession } from "../api.ts";
+import { type BundleCard, cardsOverview, currentSession, isError, type Overview, rateCard, type StudySession } from "../api.ts";
 import { Button } from "../components/ui/button.tsx";
 import { t } from "../i18n/index.ts";
 import { linkClick, navigate, PATHS } from "../router.ts";
 import { deckName } from "./format.ts";
-import { useFitText } from "./useFitText.ts";
 
-/** Two grades keep the choice simple (decision 0016): Not yet = FSRS Again, Got it = FSRS Good. Key 3 skips. */
+/** Two grades keep the choice simple (decision 0016): Not yet = FSRS Again, Got it = FSRS Good. */
 const RATINGS = [
   { key: "1", rating: 1, label: "again" },
   { key: "2", rating: 3, label: "good" },
@@ -60,7 +59,6 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   }, []);
 
   const cardId = session?.current?.card.id;
-  const fit = useFitText(cardRef, [cardId, revealed, message]);
   useEffect(() => {
     setRevealed(false);
     shownAt.current = Date.now();
@@ -90,16 +88,6 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
     [session, busy, apply],
   );
 
-  const skipRef = useRef(async () => {});
-  async function skip() {
-    if (!session?.current || busy) return;
-    setBusy(true);
-    const r = await skipCard(session.id, session.current.card.id);
-    setBusy(false);
-    apply(r);
-  }
-
-  skipRef.current = skip;
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (!session?.current || e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
@@ -109,16 +97,13 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
       } else if (revealed && (e.key === "1" || e.key === "2")) {
         e.preventDefault();
         void rate(e.key === "1" ? 1 : 3);
-      } else if (e.key === "3" && !control(e.target)) {
-        e.preventDefault();
-        void skipRef.current();
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [session, revealed, rate]);
 
-  // Touch: tap the card to flip; once flipped, swipe right for Good, left for Again.
+  // Tap or click the card to flip (handled by onClick); once flipped, swipe right for Good, left for Again.
   const onPointerDown = (e: PointerEvent) => {
     if (e.pointerType === "mouse") return;
     swipeStart.current = { x: e.clientX, y: e.clientY };
@@ -134,11 +119,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
     if (!start) return;
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
-    if (!revealed) {
-      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) setRevealed(true);
-      return;
-    }
-    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) void rate(dx > 0 ? 3 : 1);
+    if (revealed && Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) void rate(dx > 0 ? 3 : 1);
   };
 
   if (session === undefined) return <p role="status">{t("cards.loading")}</p>;
@@ -168,7 +149,8 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   const done = Math.min(session.done, session.total);
   const big = "min-h-14 w-full px-3 text-center text-base leading-tight";
 
-  // One screen, no page scrolling (decision 0017): the card takes the space left and its text shrinks to fit.
+  // One screen, no page scrolling (decision 0017): the card takes the space left. Text has one fixed size
+  // (decision 0021); a long card scrolls inside itself.
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 sm:gap-4">
       {header}
@@ -197,27 +179,27 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
           swipeStart.current = null;
           setDragX(0);
         }}
+        onClick={() => !revealed && setRevealed(true)}
         ref={cardRef}
-        data-fit={fit}
-        style={{ fontSize: `${fit}rem`, ...(dragX ? { transform: `translateX(${dragX}px) rotate(${dragX / 40}deg)` } : {}) }}
-        className="min-h-0 flex-1 touch-pan-y space-y-[1em] overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card p-5 transition-transform select-none sm:p-8"
+        style={dragX ? { transform: `translateX(${dragX}px) rotate(${dragX / 40}deg)` } : undefined}
+        className={`${revealed ? "" : "cursor-pointer "}min-h-0 flex-1 touch-pan-y space-y-4 overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card p-5 transition-transform select-none sm:p-8`}
       >
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}</p>
         <h2 className="sr-only">{t("cards.study.front")}</h2>
-        <p ref={frontRef} tabIndex={-1} className="text-[1.25em] leading-snug outline-none" data-testid="card-front">
+        <p ref={frontRef} tabIndex={-1} className="text-lg leading-snug outline-none" data-testid="card-front">
           <Front card={card} revealed={revealed} />
         </p>
         <p id="show-hint" className="sr-only">{t("cards.study.showHint")}</p>
 
         {revealed && (
-          <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-[0.75em] border-t border-border pt-[1em] outline-none" data-testid="card-back">
+          <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-3 border-t border-border pt-4 outline-none" data-testid="card-back">
             <h2 className="sr-only">{t("cards.study.answer")}</h2>
-            <p className="text-[1.125em] leading-snug">{card.back}</p>
-            {card.hint && <p className="text-[0.875em] text-muted-foreground">{card.hint}</p>}
+            <p className="text-lg leading-snug">{card.back}</p>
+            {card.hint && <p className="text-sm text-muted-foreground">{card.hint}</p>}
             {!!card.alternatives?.length && (
               <div data-testid="card-alternatives">
-                <h3 className="text-[0.75em] font-medium uppercase tracking-[0.15em] text-muted-foreground">{t("cards.study.alternatives")}</h3>
-                <ol className="mt-[0.25em] space-y-[0.25em] text-[0.9375em] leading-snug">
+                <h3 className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">{t("cards.study.alternatives")}</h3>
+                <ol className="mt-1 space-y-1 text-[0.9375rem] leading-snug">
                   {card.alternatives.map((a) => (
                     <li key={a.answer}>
                       <span className="font-medium">{a.answer}</span> <span className="text-muted-foreground">· {a.note}</span>{" "}
@@ -243,7 +225,7 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
 
       <div className="shrink-0 pb-[env(safe-area-inset-bottom)]">
         {revealed ? (
-          <div role="group" aria-labelledby="rate-heading" className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div role="group" aria-labelledby="rate-heading" className="grid grid-cols-2 gap-2 sm:gap-3">
             <h2 id="rate-heading" className="sr-only">
               {t("cards.study.rateHeading")}
             </h2>
@@ -252,23 +234,12 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
                 {t(`cards.study.${r.label}`)}
               </Button>
             ))}
-            <Button variant="ghost" onClick={skip} disabled={busy} className={big} aria-keyshortcuts="3" aria-describedby="skip-help">
-              {t("cards.study.skip")}
-            </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
-            <Button onClick={() => setRevealed(true)} className={`${big} col-span-2`} aria-keyshortcuts="Space">
-              {t("cards.study.show")}
-            </Button>
-            <Button variant="ghost" onClick={skip} disabled={busy} className={big} aria-keyshortcuts="3" aria-describedby="skip-help">
-              {t("cards.study.skip")}
-            </Button>
-          </div>
+          <Button variant="ghost" onClick={() => setRevealed(true)} className={`${big} text-muted-foreground`} aria-keyshortcuts="Space">
+            {t("cards.study.show")}
+          </Button>
         )}
-        <p id="skip-help" className="sr-only">
-          {t("cards.study.skipHelp")}
-        </p>
       </div>
     </div>
   );

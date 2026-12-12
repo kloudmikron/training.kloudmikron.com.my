@@ -11,7 +11,7 @@ async function startAll(page: Page) {
 
 const topics = (page: Page) => page.getByText("Study one topic").click();
 
-test("three choices only: Not yet, Got it, Skip; keys 1 to 3, Space flips", async ({ page }) => {
+test("two choices only: Not yet and Got it; keys 1 and 2, Space flips", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-kbd"));
   await expect(page.getByTestId("today")).toContainText("New20");
   await startAll(page);
@@ -21,7 +21,7 @@ test("three choices only: Not yet, Got it, Skip; keys 1 to 3, Space flips", asyn
   await page.locator("body").press("Space");
   await expect(page.getByTestId("card-back")).toBeFocused();
   const choices = page.getByRole("group", { name: "Did you know it?" }).getByRole("button");
-  await expect(choices).toHaveText(["Not yet", "Got it", "Skip, I know this"]);
+  await expect(choices).toHaveText(["Not yet", "Got it"]);
   await page.keyboard.press("2");
   await expect(front(page)).toBeFocused();
   await expect(front(page)).not.toHaveText(first!);
@@ -33,8 +33,7 @@ test("three choices only: Not yet, Got it, Skip; keys 1 to 3, Space flips", asyn
   await expect(front(page)).not.toHaveText(second!);
   await expect(page.getByText("0 of 20 done")).toBeVisible(); // new cards rated Got it come back as a learning step
   await expect(front(page)).toBeFocused();
-  await page.keyboard.press("3");
-  await expect(page.getByText("1 of 20 done")).toBeVisible(); // a skipped card leaves the session
+  await expect(page.getByRole("button", { name: /skip/i })).toHaveCount(0);
 
   await page.getByRole("link", { name: "Back to decks" }).click();
   await expect(page.getByTestId("today")).toContainText("Done2");
@@ -44,25 +43,26 @@ test("three choices only: Not yet, Got it, Skip; keys 1 to 3, Space flips", asyn
 test("the session resumes after reload and in a second tab", async ({ page, context }) => {
   await signIn(page, uniqueEmail("cards-resume"));
   await startAll(page);
-  await page.getByRole("button", { name: "Skip, I know this" }).click();
-  await expect(page.getByText("1 of 20 done")).toBeVisible();
+  const first = await front(page).textContent();
+  await page.getByTestId("flash-card").click();
+  await page.getByRole("button", { name: "Got it" }).click();
+  await expect(front(page)).not.toHaveText(first!);
   const current = await front(page).textContent();
 
   await page.reload();
   await expect(front(page)).toHaveText(current!);
-  await expect(page.getByText("1 of 20 done")).toBeVisible();
 
   const other = await context.newPage();
   await other.goto("/study");
   await expect(front(other)).toHaveText(current!);
-  await other.getByRole("button", { name: "Skip, I know this" }).click();
-  await expect(other.getByText("2 of 20 done")).toBeVisible();
+  await other.getByTestId("flash-card").click();
+  await other.getByRole("button", { name: "Got it" }).click();
+  await expect(front(other)).not.toHaveText(current!);
 
   // The first tab still shows the old card: rating it shows the latest card instead.
-  await page.getByRole("button", { name: "Show answer" }).click();
+  await page.getByRole("button", { name: "Tap to reveal" }).click();
   await page.getByRole("button", { name: "Got it" }).click();
   await expect(page.getByRole("status").filter({ hasText: "moved on" })).toBeVisible();
-  await expect(page.getByText("2 of 20 done")).toBeVisible();
 });
 
 test("starting another deck asks before replacing the session", async ({ page }) => {
@@ -80,17 +80,6 @@ test("starting another deck asks before replacing the session", async ({ page })
   await expect(page.getByRole("heading", { level: 1, name: "SAA-C03 · Design Resilient Architectures" })).toBeVisible();
 });
 
-test("'I know this' skips a card, and it can be brought back", async ({ page }) => {
-  await signIn(page, uniqueEmail("cards-skip"));
-  await startAll(page);
-  const skipped = await front(page).textContent();
-  await page.getByRole("button", { name: "I know this" }).click();
-  await expect(front(page)).not.toHaveText(skipped!);
-  await page.getByRole("link", { name: "Back to decks" }).click();
-  await page.getByRole("button", { name: "Bring back 1 skipped" }).first().click();
-  await expect(page.getByRole("status").filter({ hasText: "1 skipped cards are back" })).toBeVisible();
-});
-
 test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
   test.skip(!isMobile, "touch only");
   await signIn(page, uniqueEmail("cards-swipe"));
@@ -103,7 +92,7 @@ test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
     await card.dispatchEvent("pointermove", { pointerType: "touch", clientX: to, clientY: y, isPrimary: true });
     await card.dispatchEvent("pointerup", { pointerType: "touch", clientX: to, clientY: y, isPrimary: true });
   };
-  await swipe(box.x + 40, box.x + 41); // a tap flips
+  await card.tap(); // a tap flips
   await expect(page.getByTestId("card-back")).toBeVisible();
   const before = await front(page).textContent();
   await swipe(box.x + 20, box.x + 20 + 150);
@@ -119,11 +108,12 @@ test("scenario cards list other ways, simplest first, on the back", async ({ pag
     await expect(front(page)).not.toBeEmpty();
     if ((await front(page).textContent())!.includes("configurable scripts")) break;
     const text = await front(page).textContent();
-    await page.getByRole("button", { name: "I know this" }).click();
+    await page.getByRole("button", { name: "Tap to reveal" }).click();
+    await page.getByRole("button", { name: "Got it" }).click();
     await expect(front(page)).not.toHaveText(text!);
   }
   await expect(front(page)).toContainText("configurable scripts");
-  await page.getByRole("button", { name: "Show answer" }).click();
+  await page.getByRole("button", { name: "Tap to reveal" }).click();
   const alts = page.getByTestId("card-alternatives");
   await expect(alts.getByText("Other ways, simplest first")).toBeVisible();
   await expect(alts.getByRole("listitem")).toHaveCount(2);
