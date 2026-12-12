@@ -1,15 +1,22 @@
 id: saa-card-0186
 deck: "SAA-C03/d4/Amazon RDS"
 bullet: "4.2.s4"
-type: basic
-front: "What happens if you stop an RDS DB instance temporarily and leave it stopped?"
-back: "Amazon RDS starts it again automatically after 7 days."
+type: scenario
+front: "A development database on Amazon Relational Database Service (Amazon RDS) is used only a few days a month, and the team wants to stop paying for idle instance hours. What should they know?"
+back: "Stopping helps, but only for a while: Amazon Relational Database Service (Amazon RDS) starts a stopped instance again after 7 days. For long idle periods, snapshot it and delete it."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Stop it on a schedule with an AWS Systems Manager Automation runbook"
+    note: "Keeps it stopped automatically, with a schedule to maintain."
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html"
+  - answer: "Amazon Aurora Serverless v2 with automatic pause"
+    note: "Pauses when idle, but an engine migration."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

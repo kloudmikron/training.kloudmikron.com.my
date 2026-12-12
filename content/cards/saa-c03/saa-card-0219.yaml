@@ -1,15 +1,22 @@
 id: saa-card-0219
 deck: "SAA-C03/d1/Amazon VPC"
 bullet: "1.2.k2"
-type: basic
-front: "What access does the default VPC endpoint policy grant?"
-back: "Full access through the endpoint: Allow, Principal *, Action *, Resource *. Attach a custom endpoint policy to restrict it."
+type: scenario
+front: "An Amazon Simple Storage Service (Amazon S3) gateway endpoint must allow access only to the company's own buckets. What should the team change?"
+back: "Attach a custom endpoint policy. The default virtual private cloud (VPC) endpoint policy allows full access: any principal, action and resource."
 hint: null
 services: ["Amazon VPC", "AWS PrivateLink"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Bucket policies that require the endpoint"
+    note: "Locks buckets to the endpoint, but doesn't stop access to other buckets."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html"
+  - answer: "A resource control policy (RCP) in AWS Organizations"
+    note: "Organization-wide guardrails, with more to plan."
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,15 +1,22 @@
 id: saa-card-0272
 deck: "SAA-C03/d3/Amazon EC2"
 bullet: "3.2.s3"
-type: basic
-front: "Which applications benefit from a cluster placement group?"
-back: "Applications that need low network latency, high network throughput, or both. Instances are grouped in a single Availability Zone."
+type: scenario
+front: "A tightly coupled high performance computing (HPC) job needs the lowest network latency and highest throughput between its instances. What should the client use?"
+back: "A cluster placement group, which packs instances close together in a single Availability Zone (AZ) for low latency and high throughput."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Instances with enhanced networking but no placement group"
+    note: "Simpler, but latency between instances varies more."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/enhanced-networking.html"
+  - answer: "Elastic Fabric Adapter (EFA) in a cluster placement group"
+    note: "Lowest latency for MPI jobs, on supported instances only."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

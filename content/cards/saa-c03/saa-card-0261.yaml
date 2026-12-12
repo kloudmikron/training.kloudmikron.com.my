@@ -1,15 +1,22 @@
 id: saa-card-0261
 deck: "SAA-C03/d4/Amazon DynamoDB"
 bullet: "4.3.k5"
-type: basic
-front: "Which service does DynamoDB auto scaling use to change a provisioned table's capacity?"
-back: "AWS Application Auto Scaling. It raises capacity when traffic rises and lowers it when traffic falls, so you pay less for unused capacity."
+type: scenario
+front: "A provisioned Amazon DynamoDB table sees large daily traffic swings, and the client pays for idle capacity at night. What should it implement?"
+back: "DynamoDB auto scaling, which uses AWS Application Auto Scaling to raise capacity as traffic rises and lower it as traffic falls."
 hint: null
 services: ["Amazon DynamoDB"]
 sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "On-demand capacity mode"
+    note: "No capacity to manage, but can cost more for steady load."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+  - answer: "Scheduled capacity changes with your own scripts"
+    note: "Fits fixed patterns, but code to maintain."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

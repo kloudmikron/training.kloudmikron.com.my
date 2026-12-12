@@ -1,15 +1,19 @@
 id: saa-card-0207
 deck: "SAA-C03/d4/AWS Organizations"
 bullet: "4.4.k1"
-type: basic
-front: "With consolidated billing in AWS Organizations, which account pays the charges of all member accounts?"
-back: "The management account. Consolidated billing has no extra fee."
+type: scenario
+front: "A company with many AWS accounts wants one bill and shared volume pricing tiers, at no extra cost. What should it implement?"
+back: "Consolidated billing in AWS Organizations. The management account pays all member accounts' charges, and there's no extra fee."
 hint: null
 services: ["AWS Organizations"]
 sources: ["https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Separate bills reconciled by finance"
+    note: "No setup, but no shared pricing tiers."
+    source: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

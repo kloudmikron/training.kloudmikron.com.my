@@ -1,15 +1,22 @@
 id: saa-card-0232
 deck: "SAA-C03/d3/AWS Glue"
 bullet: "3.5.s7"
-type: basic
-front: "What does AWS Glue DataBrew offer for cleaning and normalizing data without writing code?"
-back: "A visual data preparation tool with over 250 ready-made transformations, such as filtering anomalies and converting data to standard formats."
+type: scenario
+front: "Business analysts who don't write code must clean and normalize messy data sets before analysis. What should the client provide?"
+back: "AWS Glue DataBrew. It is a visual data preparation tool with over 250 ready-made transformations."
 hint: null
 services: ["AWS Glue"]
 sources: ["https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "AWS Glue Studio visual ETL jobs"
+    note: "Visual too, but built for engineers designing pipelines."
+    source: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue-studio.html"
+  - answer: "Spreadsheets and manual fixes"
+    note: "Familiar, but doesn't scale or repeat."
+    source: "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

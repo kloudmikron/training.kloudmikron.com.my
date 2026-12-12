@@ -1,15 +1,22 @@
 id: saa-card-0187
 deck: "SAA-C03/d4/Amazon ElastiCache"
 bullet: "4.3.k3"
-type: basic
-front: "What is cache churn, the main drawback of the write-through caching strategy?"
-back: "Every write goes to the cache, so most cached data may never be read, which wastes resources. Adding a TTL reduces the wasted space."
+type: scenario
+front: "A write-through cache is full of data that is written often but rarely read, wasting memory. What should the team change?"
+back: "Add a time to live (TTL) to cached keys. With write-through, every write goes to the cache, so much of it may never be read; this is cache churn."
 hint: null
 services: ["Amazon ElastiCache"]
 sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Switch to lazy loading"
+    note: "Caches only data that is read, but first reads are slow and data can go stale."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+  - answer: "Larger cache nodes"
+    note: "No logic change, but you pay for unused data."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

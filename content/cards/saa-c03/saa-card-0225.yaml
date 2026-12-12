@@ -1,15 +1,22 @@
 id: saa-card-0225
 deck: "SAA-C03/d1/Amazon S3"
 bullet: "1.3.s6"
-type: cloze
-front: "S3 Block Public Access has {{c1::four}} independent settings that can be applied to an access point, a bucket or an account."
-back: "Account-level settings apply to all buckets and access points in the account."
+type: scenario
+front: "No Amazon Simple Storage Service (Amazon S3) bucket in an account may ever be public, including buckets created later. What should the security team implement?"
+back: "Account-level Amazon Simple Storage Service (Amazon S3) Block Public Access. Its four settings apply to every bucket and access point in the account."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Bucket-level Block Public Access"
+    note: "Fine for one bucket, but new buckets need it too."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-bucket.html"
+  - answer: "Organization-wide policy that blocks public access settings changes"
+    note: "Covers every account, with more to plan."
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

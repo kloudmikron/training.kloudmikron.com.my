@@ -1,15 +1,22 @@
 id: saa-card-0155
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.s1"
-type: cloze
-front: "The root user and each IAM user can register up to {{c1::eight}} MFA devices of any supported type."
-back: "Only one registered MFA device is needed to sign in, so extra devices reduce the risk of being locked out if one is lost."
+type: scenario
+front: "Administrators fear being locked out of the root user if their only multi-factor authentication (MFA) security key is lost. What should they do?"
+back: "Register a second multi-factor authentication (MFA) device. The root user and each AWS Identity and Access Management (IAM) user can register up to eight, and any one of them is enough to sign in."
 hint: null
 services: ["IAM"]
 sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Keep the one device and rely on account recovery"
+    note: "No extra device, but recovery is slow and manual."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
+  - answer: "Use the root user less and admin roles through IAM Identity Center"
+    note: "Reduces root use overall, but the root user still needs MFA."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

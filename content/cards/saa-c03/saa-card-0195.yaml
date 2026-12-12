@@ -1,15 +1,22 @@
 id: saa-card-0195
 deck: "SAA-C03/d4/Amazon S3 Glacier"
 bullet: "4.1.k10"
-type: basic
-front: "Which S3 Glacier storage class lets you read objects immediately with GET, without a restore request?"
-back: "S3 Glacier Instant Retrieval. Objects in Flexible Retrieval and Deep Archive must be restored before you can read them."
+type: scenario
+front: "An existing app reads archived files with a normal GET request and can't run a restore step first. Which archive storage class fits?"
+back: "Amazon Simple Storage Service (Amazon S3) Glacier Instant Retrieval. Objects are read immediately; Flexible Retrieval and Deep Archive need a restore before reading."
 hint: null
 services: ["Amazon S3 Glacier"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "S3 Standard-Infrequent Access (S3 Standard-IA)"
+    note: "Also read immediately, at higher storage cost."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  - answer: "S3 Glacier Flexible Retrieval with an app change to restore first"
+    note: "Cheaper storage, but the app must handle restores."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

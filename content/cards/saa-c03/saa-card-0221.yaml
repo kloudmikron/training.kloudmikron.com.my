@@ -1,15 +1,19 @@
 id: saa-card-0221
 deck: "SAA-C03/d1/Amazon S3"
 bullet: "1.3.k3"
-type: basic
-front: "What bucket setting must be enabled before S3 Object Lock can protect objects?"
-back: "S3 Versioning. Object Lock protects individual object versions and stores the lock information in each version's metadata."
+type: scenario
+front: "A client wants write-once-read-many protection on an existing Amazon Simple Storage Service (Amazon S3) bucket that has never used versioning. What must be on first?"
+back: "Amazon Simple Storage Service (Amazon S3) Versioning. Object Lock protects individual object versions and stores lock information in each version's metadata."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "A new bucket with Object Lock and versioning on from the start"
+    note: "Clean setup, but objects must be copied over."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

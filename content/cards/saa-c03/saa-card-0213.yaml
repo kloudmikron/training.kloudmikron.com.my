@@ -1,15 +1,19 @@
 id: saa-card-0213
 deck: "SAA-C03/d1/AWS Regions"
 bullet: "1.1.k3"
-type: basic
-front: "Why does AWS publish the geography of each Region?"
-back: "The geography is the specific physical location of the Region's infrastructure, which helps customers meet regulatory, compliance and operational requirements."
+type: scenario
+front: "A regulator requires customer data to be stored in one specific country. How should the architect choose the AWS Region?"
+back: "Check each Region's published geography, the physical location of its infrastructure, and pick one inside that country."
 hint: null
 services: ["AWS Regions"]
 sources: ["https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Add an SCP that denies other Regions"
+    note: "Enforces the choice across accounts, after you pick the Region."
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

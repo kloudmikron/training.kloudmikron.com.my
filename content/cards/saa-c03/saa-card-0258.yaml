@@ -1,15 +1,19 @@
 id: saa-card-0258
 deck: "SAA-C03/d4/AWS Transit Gateway"
 bullet: "4.4.k6"
-type: basic
-front: "Which two main dimensions make up the charges for a transit gateway's VPC attachments?"
-back: "An hourly charge for each attachment and a charge for each GB of data processed by the transit gateway."
+type: scenario
+front: "Two virtual private clouds (VPCs) attached to a transit gateway exchange large volumes of data, and the transit gateway bill is high. What would cut the cost?"
+back: "Virtual private cloud (VPC) peering between those two VPCs. Transit gateway attachments are charged per hour plus per GB of data processed."
 hint: null
 services: ["AWS Transit Gateway"]
 sources: ["https://aws.amazon.com/transit-gateway/pricing/"]
 compares: []
-status: published
+alternatives:
+  - answer: "Keep the transit gateway"
+    note: "One hub for everything, at the current cost."
+    source: "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

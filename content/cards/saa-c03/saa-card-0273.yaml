@@ -1,15 +1,19 @@
 id: saa-card-0273
 deck: "SAA-C03/d3/Amazon CloudFront"
 bullet: "3.4.k1"
-type: basic
-front: "When does a CloudFront origin group switch from the primary origin to the secondary origin?"
-back: "When the primary origin is unavailable or returns specific HTTP status codes that indicate a failure."
+type: scenario
+front: "A static website on Amazon CloudFront must keep serving if its primary Amazon Simple Storage Service (Amazon S3) origin fails. What should the team configure?"
+back: "An origin group with a secondary origin. Amazon CloudFront switches when the primary is unavailable or returns specific HTTP failure status codes."
 hint: null
 services: ["Amazon CloudFront"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon Route 53 failover between two distributions"
+    note: "Works at the DNS level, but more to set up and slower to switch."
+    source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

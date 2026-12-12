@@ -1,15 +1,19 @@
 id: saa-card-0218
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.s5"
-type: basic
-front: "Can a resource-based policy be a managed policy that you reuse across resources?"
-back: "No. Resource-based policies are inline only: each is attached directly to its resource."
+type: scenario
+front: "A team wants one reusable bucket policy that it attaches to dozens of Amazon Simple Storage Service (Amazon S3) buckets. What should it do?"
+back: "Generate each bucket policy from a template, such as AWS CloudFormation. Resource-based policies are inline only, so they can't be shared managed policies."
 hint: null
-services: ["IAM"]
+services: ["IAM","AWS CloudFormation"]
 sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "A managed identity-based policy on the users and roles"
+    note: "Reusable, but controls the callers, not the buckets."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

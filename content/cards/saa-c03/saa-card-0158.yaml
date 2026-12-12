@@ -1,15 +1,22 @@
 id: saa-card-0158
 deck: "SAA-C03/d1/AWS Backup"
 bullet: "1.3.k2"
-type: basic
-front: "What does AWS Backup restore testing do?"
-back: "It runs scheduled test restores from your recovery points to check that they can be restored, records how long restore jobs take, and then deletes the test resources."
+type: scenario
+front: "Auditors want regular proof that the company's backups can actually be restored, without staff running manual tests. What should it implement?"
+back: "AWS Backup restore testing. It runs scheduled test restores from recovery points, records how long each restore takes, and then deletes the test resources."
 hint: null
 services: ["AWS Backup"]
 sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Manual test restores each quarter"
+    note: "No setup, but slow and easy to skip."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-a-backup.html"
+  - answer: "Your own restore scripts on a schedule"
+    note: "Any custom checks, but you build and maintain them."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/API_StartRestoreJob.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

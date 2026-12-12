@@ -1,15 +1,22 @@
 id: saa-card-0209
 deck: "SAA-C03/d4/Amazon CloudFront"
 bullet: "4.4.s4"
-type: basic
-front: "Which origin setting helps raise a CloudFront distribution's cache hit ratio?"
-back: "Add a Cache-Control max-age directive to objects and use the longest practical value. Shorter durations make CloudFront check the origin more often."
+type: scenario
+front: "An Amazon CloudFront distribution has a low cache hit ratio for static assets, and the origin is overloaded. What should the team change at the origin?"
+back: "Add a Cache-Control max-age directive with the longest practical value. Shorter durations make Amazon CloudFront check the origin more often."
 hint: null
 services: ["Amazon CloudFront"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-hit-ratio.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Remove unneeded headers and cookies from the cache key"
+    note: "Fewer cache variants, with a cache policy to set."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html"
+  - answer: "Turn on CloudFront Origin Shield"
+    note: "Another caching layer that cuts origin load, at extra cost."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

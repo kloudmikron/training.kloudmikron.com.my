@@ -1,15 +1,19 @@
 id: saa-card-0214
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.k4"
-type: basic
-front: "An identity-based policy allows an action and a resource-based policy explicitly denies it. What happens?"
-back: "The request is denied. An explicit deny in either policy overrides any allow."
+type: scenario
+front: "A role's identity-based policy allows s3:GetObject, but reads from one bucket still fail; its bucket policy explicitly denies that role. What must change?"
+back: "Remove or narrow the deny in the bucket policy. An explicit deny in any policy overrides every allow, so adding more allows can't help."
 hint: null
-services: ["IAM"]
+services: ["IAM","Amazon S3"]
 sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Use IAM Access Analyzer to find the blocking statement"
+    note: "Helps locate the deny, but doesn't change it."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

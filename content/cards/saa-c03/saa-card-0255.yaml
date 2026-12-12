@@ -1,15 +1,22 @@
 id: saa-card-0255
 deck: "SAA-C03/d1/AWS Certificate Manager (ACM)"
 bullet: "1.3.s7"
-type: basic
-front: "When does ACM automatically renew a DNS-validated public certificate without any action from you?"
-back: "When the certificate is in use by an AWS service and all its ACM-provided DNS CNAME records are present and resolvable in public DNS."
+type: scenario
+front: "A team wants public Transport Layer Security (TLS) certificates on its load balancers renewed automatically, with no expiry outages. What should it use?"
+back: "AWS Certificate Manager (ACM) DNS-validated public certificates. ACM renews them while they're in use by an AWS service and their canonical name (CNAME) records still resolve."
 hint: null
 services: ["AWS Certificate Manager (ACM)"]
 sources: ["https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Email-validated ACM certificates"
+    note: "Also managed, but renewals need someone to approve emails."
+    source: "https://docs.aws.amazon.com/acm/latest/userguide/email-validation.html"
+  - answer: "Imported third-party certificates"
+    note: "Any certificate authority, but you renew and re-import them."
+    source: "https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

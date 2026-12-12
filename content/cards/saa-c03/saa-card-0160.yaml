@@ -1,15 +1,19 @@
 id: saa-card-0160
 deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.1.k4"
-type: basic
-front: "With sticky sessions turned on for an Application Load Balancer target group, how is the target chosen?"
-back: "The routing algorithm picks only the first target. Later requests from the same client go to that same target. Weighted random routing can't be used with sticky sessions."
+type: scenario
+front: "A legacy app keeps each user's shopping cart in server memory, and users lose carts when an Application Load Balancer sends them to another target. What is the quickest fix?"
+back: "Turn on sticky sessions for the target group. Later requests from a client go to the same target; weighted random routing can't be used with them."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Store session data in Amazon ElastiCache or Amazon DynamoDB"
+    note: "Targets become stateless and scale freely, but the app must change."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null
