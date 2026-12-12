@@ -45,7 +45,6 @@ function Footer() {
             </ul>
           </nav>
         </div>
-        <ThemeSwitch />
       </div>
     </footer>
   );
@@ -296,6 +295,12 @@ function Account({ user, onSignedOut, onDeleted, headingRef: heading }: { user: 
           {t("account.signOut")}
         </Button>
       </div>
+      <section className="flex items-center justify-between gap-4 border-t border-border pt-6">
+        <p className="text-lg font-semibold" aria-hidden="true">
+          {t("theme.label")}
+        </p>
+        <ThemeSwitch />
+      </section>
       <InstallApp />
       <section aria-labelledby="your-data" className="space-y-4 border-t border-border pt-6">
         <h2 id="your-data" className="text-lg font-semibold">
