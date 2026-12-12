@@ -1,15 +1,22 @@
 id: saa-card-0128
 deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
 bullet: "3.4.k3"
-type: basic
-front: "Which Elastic Load Balancing type fits: routing by HTTP host and path, static IPs with very low latency for TCP or UDP, or inline third-party appliances?"
-back: "Host and path routing: Application Load Balancer (layer 7). Static IPs, TCP or UDP: Network Load Balancer (layer 4). Inline appliances: Gateway Load Balancer."
+type: scenario
+front: "All traffic entering a virtual private cloud (VPC) must pass through a fleet of third-party firewall appliances that scales and fails over. Which load balancer fits?"
+back: "A Gateway Load Balancer. It places third-party virtual appliances inline and spreads traffic across them."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://aws.amazon.com/elasticloadbalancing/features/"]
 compares: [load-balancers]
-status: published
+alternatives:
+  - answer: "AWS Network Firewall"
+    note: "Managed firewall with no appliances, but not the third-party product."
+    source: "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+  - answer: "A Network Load Balancer in front of the appliances"
+    note: "Handles Transmission Control Protocol (TCP) and User Datagram Protocol (UDP), but isn't built for transparent inline inspection."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

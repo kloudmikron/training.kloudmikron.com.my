@@ -1,15 +1,22 @@
 id: saa-card-0140
 deck: "SAA-C03/d3/AWS Fargate"
 bullet: "3.2.k5"
-type: basic
-front: "What decides between AWS Lambda, AWS Fargate and Amazon EC2 for running code?"
-back: "Lambda: event-driven functions that finish within the timeout (30 minutes; longer only for some Lambda Managed Instances invocations). Fargate: containers of any run time with no servers to manage. EC2: full control of the instance, operating system and software."
+type: scenario
+front: "A container job transcodes video for about two hours per run, longer than an AWS Lambda function's maximum timeout. The team wants no servers. What fits?"
+back: "AWS Fargate. It runs containers of any run time with no servers to manage; AWS Lambda functions must finish within their timeout."
 hint: null
 services: ["AWS Lambda", "AWS Fargate", "Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/compute-on-aws-how-to-choose.html", "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"]
 compares: [serverless-compute]
-status: published
+alternatives:
+  - answer: "AWS Batch jobs on Fargate"
+    note: "Adds job queues and retries, with a little more setup."
+    source: "https://docs.aws.amazon.com/batch/latest/userguide/fargate.html"
+  - answer: "Amazon Elastic Compute Cloud (Amazon EC2) instances"
+    note: "Full control of the instance and software, but you manage servers."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

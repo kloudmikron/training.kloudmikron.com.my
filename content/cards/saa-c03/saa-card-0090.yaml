@@ -1,14 +1,21 @@
 id: saa-card-0090
 deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
 bullet: "2.1.s2"
-type: basic
-front: "With a target tracking scaling policy, who creates the CloudWatch alarms that trigger scaling?"
-back: "Amazon EC2 Auto Scaling creates and manages them for you."
+type: scenario
+front: "A client wants an Amazon EC2 Auto Scaling group to hold average CPU near 50% with the least setup. What should they implement?"
+back: "A target tracking scaling policy on CPU. Amazon EC2 Auto Scaling creates and manages the Amazon CloudWatch alarms for you."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
 sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"]
-status: published
+alternatives:
+  - answer: "Scheduled scaling"
+    note: "Simple for known daily patterns, but doesn't react to surprises."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+  - answer: "Step scaling with your own CloudWatch alarms"
+    note: "Fine control of each step, but you create and tune the alarms."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,14 +1,21 @@
 id: saa-card-0069
 deck: "SAA-C03/d2/Amazon DocumentDB"
 bullet: "2.2.s8"
-type: basic
-front: "Why can many MongoDB applications move to Amazon DocumentDB with few code changes?"
-back: "Amazon DocumentDB is MongoDB compatible, so the same application code, drivers and tools often work as they are."
+type: scenario
+front: "A team runs self-managed MongoDB on Amazon Elastic Compute Cloud (Amazon EC2) and wants a managed database with as few code changes as possible. What should they implement?"
+back: "Amazon DocumentDB (with MongoDB compatibility). The same application code, drivers and tools often work as they are, and AWS manages the cluster."
 hint: null
 services: ["Amazon DocumentDB"]
 sources: ["https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"]
-status: published
+alternatives:
+  - answer: "Keep MongoDB on Amazon Elastic Compute Cloud (Amazon EC2)"
+    note: "No migration, but you keep patching, backups and scaling."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+  - answer: "Amazon DynamoDB"
+    note: "Serverless at any scale, but the data access code must be rewritten."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

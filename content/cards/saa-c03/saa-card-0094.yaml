@@ -1,14 +1,21 @@
 id: saa-card-0094
 deck: "SAA-C03/d2/AWS Systems Manager"
 bullet: "2.2.s1"
-type: basic
-front: "Which Systems Manager tool keeps managed nodes and other AWS resources in a state that you define?"
-back: "State Manager."
+type: scenario
+front: "Every instance must keep the Amazon CloudWatch agent installed and configured, and drift must be fixed automatically. What should the team implement?"
+back: "An AWS Systems Manager State Manager association. It keeps managed nodes and other AWS resources in the state you define, reapplying it on a schedule."
 hint: null
 services: ["AWS Systems Manager"]
 sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html"]
-status: published
+alternatives:
+  - answer: "A one-time AWS Systems Manager Run Command"
+    note: "Quick to run, but drift after that isn't fixed."
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html"
+  - answer: "AWS Config rules with automatic remediation"
+    note: "Records compliance history too, but more pieces to set up."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/remediation.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

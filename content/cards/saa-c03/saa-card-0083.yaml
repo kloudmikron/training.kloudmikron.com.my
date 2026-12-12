@@ -1,14 +1,21 @@
 id: saa-card-0083
 deck: "SAA-C03/d1/AWS IAM Identity Center"
 bullet: "1.1.s6"
-type: basic
-front: "How many identity sources can an organization's IAM Identity Center use at one time?"
-back: "One: the Identity Center directory, Active Directory, or an external identity provider."
+type: scenario
+front: "A company already runs Okta for its workforce and wants single sign-on to all its AWS accounts. What should it implement?"
+back: "AWS IAM Identity Center with Okta as the external identity provider. Identity Center uses one identity source at a time, so all users come from that provider."
 hint: null
 services: ["AWS IAM Identity Center"]
 sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html"]
-status: published
+alternatives:
+  - answer: "The Identity Center directory"
+    note: "Simplest with no existing provider, but a second set of users to manage."
+    source: "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-sso.html"
+  - answer: "SAML federation to IAM in each account"
+    note: "No Identity Center needed, but set up again in every account."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

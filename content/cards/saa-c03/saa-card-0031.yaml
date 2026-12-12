@@ -1,14 +1,21 @@
 id: saa-card-0031
 deck: "SAA-C03/d3/Amazon OpenSearch Service"
 bullet: "3.5.k1"
-type: basic
-front: "Which use cases is the OpenSearch engine in Amazon OpenSearch Service built for, and which tool visualizes the data?"
-back: "Log analytics, real-time application monitoring and clickstream analysis. OpenSearch Dashboards provides the visualization."
+type: scenario
+front: "An operations team needs near real-time search and dashboards over large volumes of application logs. What should they implement?"
+back: "Amazon OpenSearch Service. It is built for log analytics and real-time application monitoring, with OpenSearch Dashboards for visualization."
 hint: null
 services: ["Amazon OpenSearch Service"]
 sources: ["https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"]
-status: published
+alternatives:
+  - answer: "Amazon CloudWatch Logs Insights"
+    note: "No cluster to run, but fewer dashboard and search features."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+  - answer: "Amazon Athena on logs stored in Amazon S3"
+    note: "Low-cost ad hoc queries, but not real time."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

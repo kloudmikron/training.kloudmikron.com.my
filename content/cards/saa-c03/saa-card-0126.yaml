@@ -1,15 +1,22 @@
 id: saa-card-0126
 deck: "SAA-C03/d3/Amazon SQS"
 bullet: "3.2.k3"
-type: basic
-front: "What decides between Amazon SQS, Amazon SNS, Amazon EventBridge and Amazon MQ?"
-back: "SQS: a pull queue that decouples producer and consumer. SNS: push fan-out to many subscribers. EventBridge: content-based rules and SaaS event sources. Amazon MQ: existing JMS, AMQP or MQTT apps."
+type: scenario
+front: "An on-premises app uses Java Message Service (JMS) with Apache ActiveMQ and must move to AWS without rewriting its messaging code. What fits?"
+back: "Amazon MQ. It is a managed message broker for apps that already use Java Message Service (JMS), Advanced Message Queuing Protocol (AMQP) or MQ Telemetry Transport (MQTT)."
 hint: null
 services: ["Amazon SQS", "Amazon SNS", "Amazon EventBridge", "Amazon MQ"]
 sources: ["https://docs.aws.amazon.com/decision-guides/latest/sns-or-sqs-or-eventbridge/sns-or-sqs-or-eventbridge.html", "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"]
 compares: [messaging]
-status: published
+alternatives:
+  - answer: "Amazon Simple Queue Service (Amazon SQS)"
+    note: "Simpler and serverless, but the messaging code must change."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+  - answer: "Amazon EventBridge"
+    note: "Content-based routing of events, but also a rewrite."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,15 +1,22 @@
 id: saa-card-0138
 deck: "SAA-C03/d3/AWS DataSync"
 bullet: "3.5.k3"
-type: basic
-front: "What decides between AWS DataSync, AWS Storage Gateway and AWS Transfer Family?"
-back: "DataSync: online one-off or scheduled copies into AWS storage. Storage Gateway: ongoing on-premises access to cloud storage with a local cache. Transfer Family: SFTP, FTPS or AS2 endpoints for partners."
+type: scenario
+front: "Trading partners must upload files to Amazon Simple Storage Service (Amazon S3) using Secure File Transfer Protocol (SFTP), and the client wants no servers to run. What fits?"
+back: "AWS Transfer Family. It gives managed Secure File Transfer Protocol (SFTP), File Transfer Protocol Secure (FTPS) or Applicability Statement 2 (AS2) endpoints that store files in Amazon Simple Storage Service (Amazon S3)."
 hint: null
 services: ["AWS DataSync", "AWS Storage Gateway", "AWS Transfer Family"]
 sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/migration-services.html"]
 compares: [data-transfer]
-status: published
+alternatives:
+  - answer: "Amazon S3 presigned URLs"
+    note: "Simplest if partners can upload over HTTPS instead of SFTP."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+  - answer: "An SFTP server on Amazon EC2"
+    note: "Full control, but you run, patch and scale it."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

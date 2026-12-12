@@ -1,14 +1,18 @@
 id: saa-card-0077
 deck: "SAA-C03/d3/Amazon ECS"
 bullet: "3.2.k6"
-type: basic
-front: "What is an Amazon ECS task definition?"
-back: "A blueprint for your application: a JSON text file that describes the parameters and one or more containers that form the application."
+type: scenario
+front: "An app is a web container plus a log sidecar that must run together on Amazon Elastic Container Service (Amazon ECS) with set CPU and memory. What should the team create?"
+back: "An Amazon Elastic Container Service (Amazon ECS) task definition listing both containers with their images, CPU, memory and networking. It is the JSON blueprint ECS uses to run tasks."
 hint: null
 services: ["Amazon ECS"]
 sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html"]
-status: published
+alternatives:
+  - answer: "An Amazon Elastic Kubernetes Service (Amazon EKS) pod specification"
+    note: "The same idea in Kubernetes, but a cluster platform to learn and run."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

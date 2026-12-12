@@ -1,14 +1,21 @@
 id: saa-card-0106
 deck: "SAA-C03/d3/AWS Glue"
 bullet: "3.5.s5"
-type: basic
-front: "What kind of engine runs AWS Glue ETL jobs?"
-back: "A serverless Apache Spark-based engine. AWS Glue Studio lets you build those jobs visually."
+type: scenario
+front: "Each night, CSV files in Amazon Simple Storage Service (Amazon S3) must be cleaned, joined and written as Parquet, with no clusters to manage. What should the team implement?"
+back: "An AWS Glue extract, transform and load (ETL) job. It runs on a serverless Apache Spark-based engine, and AWS Glue Studio can build it visually."
 hint: null
 services: ["AWS Glue"]
 sources: ["https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"]
-status: published
+alternatives:
+  - answer: "Amazon Athena CREATE TABLE AS SELECT (CTAS)"
+    note: "Pure SQL with no job to build, but for simpler transforms."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/ctas.html"
+  - answer: "Apache Spark on Amazon EMR"
+    note: "Most control over Spark, but you size and run clusters."
+    source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

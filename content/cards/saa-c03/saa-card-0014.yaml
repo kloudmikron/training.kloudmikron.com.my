@@ -1,14 +1,21 @@
 id: saa-card-0014
 deck: "SAA-C03/d1/AWS Certificate Manager (ACM)"
 bullet: "1.3.s3"
-type: basic
-front: "In which Region must you request or import an ACM certificate to use it with Amazon CloudFront?"
-back: "US East (N. Virginia), us-east-1."
+type: scenario
+front: "A team requested an AWS Certificate Manager (ACM) certificate in eu-west-1 but can't select it on their Amazon CloudFront distribution. What should they do?"
+back: "Request or import the certificate in AWS Certificate Manager (ACM) in US East (N. Virginia), us-east-1. Amazon CloudFront uses ACM certificates only from that Region."
 hint: null
 services: ["AWS Certificate Manager (ACM)","Amazon CloudFront"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"]
-status: published
+alternatives:
+  - answer: "Import a third-party certificate into ACM in us-east-1"
+    note: "Use a certificate from another authority, but you renew it yourself."
+    source: "https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html"
+  - answer: "Upload the certificate to the IAM certificate store"
+    note: "Also usable by CloudFront, but no managed renewal and AWS recommends ACM."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

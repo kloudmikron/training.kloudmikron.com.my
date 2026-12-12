@@ -1,14 +1,21 @@
 id: saa-card-0109
 deck: "SAA-C03/d4/AWS Storage Gateway"
 bullet: "4.1.k8"
-type: basic
-front: "Volume Gateway: how do cached volumes differ from stored volumes?"
-back: "Cached volumes keep primary data in Amazon S3 with frequently used data cached locally; stored volumes keep all data locally and back it up to AWS asynchronously."
+type: scenario
+front: "An on-premises app needs Internet Small Computer Systems Interface (iSCSI) block storage, but local disk is small; only frequently used data needs low latency. Which AWS Storage Gateway option fits?"
+back: "Volume Gateway cached volumes. Primary data lives in Amazon Simple Storage Service (Amazon S3), with frequently used data cached locally."
 hint: null
 services: ["AWS Storage Gateway"]
 sources: ["https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html"]
-status: published
+alternatives:
+  - answer: "Volume Gateway stored volumes"
+    note: "All data stays local for low latency, but needs local disk for everything."
+    source: "https://docs.aws.amazon.com/storagegateway/latest/vgw/StorageGatewayConcepts.html"
+  - answer: "Amazon S3 File Gateway"
+    note: "File shares instead of block storage, if the app can use files."
+    source: "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

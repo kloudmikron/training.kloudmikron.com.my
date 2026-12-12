@@ -1,15 +1,22 @@
 id: saa-card-0135
 deck: "SAA-C03/d2/Amazon EFS"
 bullet: "2.1.k13"
-type: basic
-front: "What decides between Amazon EBS, Amazon EFS, Amazon FSx and Amazon S3?"
-back: "EBS: block volume for one instance. EFS: shared NFS file system for Linux. FSx: managed Windows, Lustre, ONTAP or OpenZFS file systems. S3: object storage over HTTP."
+type: scenario
+front: "Dozens of Linux instances across Availability Zones need one shared file system that grows and shrinks automatically. What fits?"
+back: "Amazon Elastic File System (Amazon EFS). It is a shared Network File System (NFS) file system for Linux that grows and shrinks as files are added and removed."
 hint: null
 services: ["Amazon EBS", "Amazon EFS", "Amazon FSx (for all types)", "Amazon S3"]
 sources: ["https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html"]
 compares: [block-file-object]
-status: published
+alternatives:
+  - answer: "Amazon EBS Multi-Attach"
+    note: "Shares a block volume, but only within one Availability Zone and for clustered apps."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+  - answer: "Mountpoint for Amazon S3"
+    note: "Cheap object storage mounted as files, but not full file system behaviour."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

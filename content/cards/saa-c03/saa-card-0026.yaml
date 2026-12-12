@@ -1,14 +1,21 @@
 id: saa-card-0026
 deck: "SAA-C03/d2/Amazon Route 53"
 bullet: "2.2.k6"
-type: basic
-front: "What does Amazon Route 53 failover routing do?"
-back: "Routes traffic to a resource while it is healthy and to a different resource when the first one is unhealthy."
+type: scenario
+front: "Users must see a static maintenance page automatically whenever the primary website is unhealthy. What should the client implement?"
+back: "Amazon Route 53 failover routing with a health check on the primary record. While the primary is unhealthy, Route 53 answers with the secondary record, such as a static site in Amazon Simple Storage Service (Amazon S3)."
 hint: null
 services: ["Amazon Route 53"]
 sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html"]
-status: published
+alternatives:
+  - answer: "Amazon CloudFront origin failover"
+    note: "Switches origins at the edge on errors, but only for content served through CloudFront."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"
+  - answer: "AWS Global Accelerator with health-checked endpoints"
+    note: "Fast failover with static addresses, at extra cost."
+    source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

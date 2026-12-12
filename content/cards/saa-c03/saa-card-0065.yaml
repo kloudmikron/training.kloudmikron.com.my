@@ -1,14 +1,21 @@
 id: saa-card-0065
 deck: "SAA-C03/d2/Amazon RDS"
 bullet: "2.2.s4"
-type: basic
-front: "Can the standby instance in an RDS Multi-AZ instance deployment serve read traffic?"
-back: "No. The standby receives synchronous replication for failover only. It is a high-availability feature, not a read-scaling solution."
+type: scenario
+front: "Reporting queries slow down an Amazon Relational Database Service (Amazon RDS) for MySQL Multi-AZ instance, and the client wants to offload reads. What should they implement?"
+back: "A read replica for the reports. In an Amazon Relational Database Service (Amazon RDS) Multi-AZ instance deployment, the standby only receives synchronous replication for failover and serves no reads."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"]
-status: published
+alternatives:
+  - answer: "A Multi-AZ DB cluster deployment"
+    note: "Two readable standbys plus failover, but a different deployment to migrate to."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+  - answer: "Amazon Aurora with Aurora Replicas"
+    note: "Up to many readers on shared storage, but an engine migration."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

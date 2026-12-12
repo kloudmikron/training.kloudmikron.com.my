@@ -1,14 +1,21 @@
 id: saa-card-0028
 deck: "SAA-C03/d2/Amazon EC2"
 bullet: "2.2.s7"
-type: basic
-front: "How can an Elastic IP address help a legacy application that clients reach at one fixed public IP address?"
-back: "If the instance fails, you can quickly remap the Elastic IP address to another instance in your account, masking the failure."
+type: scenario
+front: "A legacy app runs on one instance, its clients connect to one fixed public Internet Protocol (IP) address, and it must recover quickly if the instance fails. What should the client implement?"
+back: "An Elastic IP address. If the instance fails, remap the Elastic IP address to a replacement instance, so clients keep the same address."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"]
-status: published
+alternatives:
+  - answer: "A Network Load Balancer with Elastic IP addresses in front of an Auto Scaling group"
+    note: "Automatic replacement, but more parts to set up."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  - answer: "AWS Global Accelerator static addresses"
+    note: "Fixed addresses with health-based failover, at extra cost."
+    source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

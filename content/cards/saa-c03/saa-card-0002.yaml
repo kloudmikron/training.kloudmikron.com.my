@@ -1,14 +1,21 @@
 id: saa-card-0002
 deck: "SAA-C03/d1/AWS Organizations"
 bullet: "1.1.s4"
-type: basic
-front: "Do service control policies (SCPs) restrict users and roles in the organization's management account?"
-back: "No. SCPs don't affect users or roles in the management account; they apply to member accounts."
+type: scenario
+front: "A client plans a service control policy (SCP) so that no one can turn off AWS CloudTrail. Where must their workloads and users live for it to apply?"
+back: "In member accounts. Service control policies (SCPs) don't restrict users or roles in the management account, so keep workloads out of it and use it only to manage the organization."
 hint: null
 services: ["AWS Organizations"]
 sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"]
-status: published
+alternatives:
+  - answer: "IAM permissions boundaries in the management account"
+    note: "Limits those users too, but you set them on each user or role."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+  - answer: "An organization trail created from the management account"
+    note: "Member accounts can't change or delete it, but it guards only CloudTrail."
+    source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null
