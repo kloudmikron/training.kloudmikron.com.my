@@ -8,8 +8,15 @@ hint: null
 services: ["Amazon ElastiCache"]
 sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Write-through plus a time to live (TTL) on keys"
+    note: "Same freshness and less unused data in the cache, at the cost of some reloads."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+  - answer: "Amazon DynamoDB Accelerator (DAX) when the database is DynamoDB"
+    note: "Built-in write-through cache, but only for DynamoDB."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

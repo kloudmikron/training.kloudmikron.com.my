@@ -1,14 +1,21 @@
 id: saa-card-0091
 deck: "SAA-C03/d2/Amazon SQS"
 bullet: "2.1.s3"
-type: cloze
-front: "SQS visibility timeout: default {{c1::30 seconds}}, maximum {{c2::12 hours}}."
-back: "Calling ChangeMessageVisibility does not reset the 12-hour maximum."
+type: scenario
+front: "A web front end calls an order service directly. When the order service slows down, the front end times out and orders are lost. What should the team implement?"
+back: "An Amazon Simple Queue Service (Amazon SQS) queue between them. The front end sends the order and returns; the order service consumes at its own pace, and messages wait until processed."
 hint: null
 services: ["Amazon SQS"]
-sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"]
-status: published
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"]
+alternatives:
+  - answer: "An Amazon Simple Notification Service (Amazon SNS) topic with an SQS queue subscribed"
+    note: "Lets more services receive each order later, with one more component."
+    source: "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+  - answer: "An Amazon EventBridge event bus with a rule to the order service"
+    note: "Content-based routing to many targets, but more rules to manage."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

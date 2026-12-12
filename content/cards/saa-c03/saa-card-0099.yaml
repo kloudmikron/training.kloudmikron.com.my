@@ -1,14 +1,18 @@
 id: saa-card-0099
 deck: "SAA-C03/d3/Amazon DynamoDB"
 bullet: "3.3.k4"
-type: cloze
-front: "One RCU gives one {{c1::strongly consistent}} read per second, or two eventually consistent reads, for an item up to {{c2::4 KB}}."
-back: "One WCU gives one write per second for an item up to 1 KB."
+type: scenario
+front: "A new Amazon DynamoDB table will have unknown, spiky traffic, and the team doesn't want to forecast read and write capacity. What should they choose?"
+back: "On-demand capacity mode. DynamoDB scales with traffic and bills per request, so there are no read capacity units (RCUs) or write capacity units (WCUs) to plan."
 hint: null
 services: ["Amazon DynamoDB"]
-sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"]
-status: published
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"]
+alternatives:
+  - answer: "Provisioned capacity with DynamoDB auto scaling"
+    note: "Can cost less for predictable traffic, but scaling lags sudden spikes."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

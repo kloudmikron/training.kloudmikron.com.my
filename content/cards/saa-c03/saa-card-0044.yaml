@@ -3,12 +3,19 @@ deck: "SAA-C03/d4/AWS Outposts"
 bullet: "4.2.k6"
 type: scenario
 front: "A site with limited space and small capacity needs wants AWS infrastructure on premises. Which AWS Outposts form factor?"
-back: "Outposts servers (industry-standard 1U or 2U). Outposts racks are industry-standard 42U racks."
+back: "Outposts servers (industry-standard 1U or 2U units). Outposts racks are full industry-standard 42U racks for larger capacity."
 hint: null
 services: ["AWS Outposts"]
 sources: ["https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"]
-status: published
+alternatives:
+  - answer: "Amazon ECS Anywhere on the site's own servers"
+    note: "Uses existing hardware for containers, but you supply and maintain the servers."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+  - answer: "An Outposts rack"
+    note: "More capacity and services, but needs space, power and network for a full rack."
+    source: "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,15 +1,22 @@
 id: saa-card-0174
 deck: "SAA-C03/d3/Amazon DynamoDB"
 bullet: "3.3.k3"
-type: cloze
-front: "One DynamoDB write unit covers one write of an item up to {{c1::1 KB}}. One read unit covers one strongly consistent read of an item up to {{c2::4 KB}}."
-back: "An eventually consistent read of up to 4 KB needs half a read unit. Larger items consume more units."
+type: scenario
+front: "A read-heavy Amazon DynamoDB app can accept slightly stale data and wants to cut its read cost. What should the team change?"
+back: "Use eventually consistent reads. They use half the read capacity of strongly consistent reads, but may not reflect a very recent write."
 hint: null
 services: ["Amazon DynamoDB"]
 sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon DynamoDB Accelerator (DAX)"
+    note: "Microsecond cached reads and fewer table reads, but a cluster to pay for."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+  - answer: "Amazon ElastiCache with a cache-aside strategy"
+    note: "Caches any data source, but needs code for loading and invalidation."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

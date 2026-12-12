@@ -1,14 +1,21 @@
 id: saa-card-0032
 deck: "SAA-C03/d3/Amazon Kinesis"
 bullet: "3.5.k2"
-type: cloze
-front: "A Kinesis data stream keeps records for {{c1::24 hours}} by default, and retention can be raised to {{c2::365 days}}."
-back: "The maximum is 8,760 hours (365 days)."
+type: scenario
+front: "Consumers of an Amazon Kinesis data stream sometimes stay down for several days and must then reprocess records from where they stopped. What should the team implement?"
+back: "Raise the Amazon Kinesis Data Streams retention period (up to 365 days) so records are still in the stream after an outage. Longer retention costs more."
 hint: null
 services: ["Amazon Kinesis"]
 sources: ["https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"]
-status: published
+alternatives:
+  - answer: "Amazon Data Firehose delivering a copy of the stream to Amazon Simple Storage Service (Amazon S3)"
+    note: "Low-cost long-term copy, but replay needs a process you build."
+    source: "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+  - answer: "Amazon Managed Streaming for Apache Kafka (Amazon MSK) with long topic retention"
+    note: "Flexible retention, but you run Kafka clusters and clients."
+    source: "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

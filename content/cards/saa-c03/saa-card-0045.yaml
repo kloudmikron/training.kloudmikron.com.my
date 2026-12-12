@@ -1,14 +1,21 @@
 id: saa-card-0045
 deck: "SAA-C03/d4/Amazon EC2"
 bullet: "4.2.k9"
-type: cloze
-front: "To hibernate, a Linux EC2 instance must have less than {{c1::150 GiB}} of RAM and an {{c2::encrypted EBS}} root volume."
-back: "You can't enable hibernation on an existing instance; enable it at launch."
+type: scenario
+front: "Application servers take a long time to rebuild in-memory caches after start, and the client stops them every night to save cost. What should they implement?"
+back: "Amazon Elastic Compute Cloud (Amazon EC2) hibernation, turned on at launch with an encrypted Amazon Elastic Block Store (Amazon EBS) root volume. Resume restores memory, so caches come back without the long warm-up."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html"]
-status: published
+alternatives:
+  - answer: "An Amazon EC2 Auto Scaling warm pool with instances kept in the Hibernated state"
+    note: "Pre-warmed capacity for scale-out, but adds warm pool settings to manage."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+  - answer: "Move the cache to Amazon ElastiCache so new servers start with a warm cache"
+    note: "Cache survives server stops, but adds a cache cluster and code changes."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

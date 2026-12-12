@@ -1,15 +1,22 @@
 id: saa-card-0171
 deck: "SAA-C03/d3/Amazon S3"
 bullet: "3.1.s2"
-type: cloze
-front: "Amazon S3 supports at least {{c1::3,500}} PUT/COPY/POST/DELETE or {{c2::11,000}} GET/HEAD requests per second per partitioned prefix."
-back: "Rates scale up gradually as traffic grows. Spreading keys across more prefixes lets S3 partition more of them in parallel."
+type: scenario
+front: "An app writes tens of thousands of objects per second under one Amazon Simple Storage Service (Amazon S3) prefix and gets 503 Slow Down errors. What should the team change?"
+back: "Spread the object keys across many prefixes. Amazon Simple Storage Service (Amazon S3) scales request rates per partitioned prefix (3,500 writes per second each), so more prefixes give more parallel capacity."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Retry 503 responses with exponential backoff"
+    note: "Enough for short bursts, but not for sustained load above the prefix rate."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-design-patterns.html"
+  - answer: "Batch small records into fewer, larger objects with Amazon Data Firehose"
+    note: "Far fewer requests, but data lands after a buffering delay."
+    source: "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

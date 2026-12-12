@@ -2,13 +2,20 @@ id: saa-card-0016
 deck: "SAA-C03/d2/AWS Fargate"
 bullet: "2.1.k8"
 type: scenario
-front: "A team moving applications into containers on Amazon ECS doesn't want to provision, configure or scale clusters of EC2 instances. Which compute option?"
-back: "AWS Fargate."
+front: "A team moving applications into containers on Amazon Elastic Container Service (Amazon ECS) doesn't want to provision, configure or scale clusters of Amazon Elastic Compute Cloud (Amazon EC2) instances. Which compute option?"
+back: "AWS Fargate. It runs Amazon Elastic Container Service (Amazon ECS) tasks without servers or clusters of instances to manage."
 hint: null
 services: ["AWS Fargate","Amazon ECS"]
 sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"]
-status: published
+alternatives:
+  - answer: "Amazon ECS on EC2 instances with an Auto Scaling group capacity provider"
+    note: "More control over instance types and pricing, but you manage the instances."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/asg-capacity-providers.html"
+  - answer: "Amazon Elastic Kubernetes Service (Amazon EKS) with AWS Fargate"
+    note: "Serverless pods for teams that want Kubernetes, but more to learn and run."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

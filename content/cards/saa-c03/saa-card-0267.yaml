@@ -1,15 +1,22 @@
 id: saa-card-0267
 deck: "SAA-C03/d3/AWS Batch"
 bullet: "3.2.k1"
-type: cloze
-front: "An AWS Batch array job runs as a collection of child jobs. Its array size can be from {{c1::2}} to {{c2::10,000}}."
-back: "Array jobs suit highly parallel work such as Monte Carlo simulations, parameter sweeps or large rendering jobs."
+type: scenario
+front: "A research team must run the same simulation 5,000 times with different parameters, without managing a cluster or a job scheduler. What should they implement?"
+back: "An AWS Batch array job. One submission creates up to 10,000 child jobs from the same job definition, and each child uses its array index to pick its parameters."
 hint: null
 services: ["AWS Batch"]
 sources: ["https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "AWS Step Functions Distributed Map with AWS Lambda"
+    note: "Massive parallel runs for short tasks, but each Lambda run is time-limited."
+    source: "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html"
+  - answer: "AWS ParallelCluster"
+    note: "A full high performance computing (HPC) cluster with a scheduler, but you run it."
+    source: "https://docs.aws.amazon.com/parallelcluster/latest/ug/what-is-aws-parallelcluster.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

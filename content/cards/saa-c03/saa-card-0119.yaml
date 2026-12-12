@@ -7,8 +7,15 @@ back: "Through AWS Resource Access Manager (AWS RAM)."
 hint: null
 services: ["AWS Transit Gateway"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html"]
-status: published
+alternatives:
+  - answer: "VPC peering between accounts"
+    note: "No transit gateway needed, but peering isn't transitive and grows hard to manage."
+    source: "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+  - answer: "VPC sharing: share subnets of one central VPC through AWS RAM"
+    note: "Fewer VPCs to run, but workloads share one VPC."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

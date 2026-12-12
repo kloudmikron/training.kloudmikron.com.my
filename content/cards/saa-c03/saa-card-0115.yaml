@@ -1,14 +1,21 @@
 id: saa-card-0115
 deck: "SAA-C03/d4/AWS Cost Explorer"
 bullet: "4.3.k2"
-type: cloze
-front: "Cost Explorer shows up to {{c1::13 months}} of cost history and forecasts up to {{c2::18 months}} ahead."
-back: "It is a console tool for viewing and analyzing costs and usage."
+type: scenario
+front: "Finance wants to see last year's spend by service and a forecast for next quarter, without building reports. What should they use?"
+back: "AWS Cost Explorer. It shows up to 13 months of cost and usage history and forecasts future spend in the console, with no setup beyond turning it on."
 hint: null
 services: ["AWS Cost Explorer"]
 sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"]
-status: published
+alternatives:
+  - answer: "AWS Budgets"
+    note: "Alerts when actual or forecast spend crosses a threshold, but little history analysis."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - answer: "AWS Cost and Usage Report data in Amazon S3, queried with Amazon Athena"
+    note: "Most detail and any time range, but you build the queries."
+    source: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null
