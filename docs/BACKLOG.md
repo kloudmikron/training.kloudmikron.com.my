@@ -26,4 +26,4 @@ Updated 2026-12-11. Launch target (decision 0003): 459 published questions and 4
 
 ## Needs the owner
 - [ ] Create the `privacy@kloudmikron.com.my` mailbox
-- [ ] Approve the privacy and terms wording and the operator name "KloudMikron"
+- [ ] Approve the privacy and terms wording and the operator name "kloudmikron"

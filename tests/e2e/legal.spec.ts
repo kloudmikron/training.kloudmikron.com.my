@@ -3,13 +3,17 @@ import { openAccount, signIn, uniqueEmail } from "./helpers.ts";
 
 test("privacy policy and terms open without signing in, from the footer and by URL", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("KloudMikron Training");
+  await expect(page).toHaveTitle("KM Training Center");
   const legal = page.getByRole("navigation", { name: "Legal" });
   await legal.getByRole("link", { name: "Privacy policy" }).click();
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeFocused();
   await expect(page.getByRole("heading", { name: "Your rights" })).toBeVisible();
-  await expect(page).toHaveTitle("Privacy policy · KloudMikron Training");
+  await expect(page).toHaveTitle("Privacy policy · KM Training Center");
+  // The brand word is always lowercase and set in the monospace font.
+  const brand = page.locator("[data-brand]").first();
+  await expect(brand).toHaveText("kloudmikron");
+  expect(await brand.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/mono/i);
 
   await legal.getByRole("link", { name: "Terms of use" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Terms of use" })).toBeVisible();
@@ -37,7 +41,7 @@ test("a signed-in user can download their data", async ({ page }) => {
   await signIn(page, email);
   await openAccount(page, email);
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download my data" }).click()]);
-  expect(download.suggestedFilename()).toBe("kloudmikron-training-data.json");
+  expect(download.suggestedFilename()).toBe("km-training-center-data.json");
   const data = JSON.parse(await (await download.createReadStream()).toArray().then((c) => Buffer.concat(c).toString("utf8")));
   expect(data.account.email).toBe(email);
 });

@@ -13,7 +13,7 @@
     "back": "Back to the app",
     "privacy": {
       "title": "Privacy policy",
-      "intro": "KloudMikron Training is a free study tool for AWS certification exams, run by KloudMikron in Malaysia (\"we\"). This policy explains what personal data we keep, why, and the choices you have. We follow Malaysia's Personal Data Protection Act 2010 (PDPA).",
+      "intro": "KM Training Center is a free study tool for AWS certification exams, run by kloudmikron in Malaysia (\"we\"). This policy explains what personal data we keep, why, and the choices you have. We follow Malaysia's Personal Data Protection Act 2010 (PDPA).",
       "sections": [
         {
           "heading": "What we collect",
@@ -86,7 +86,7 @@
     },
     "terms": {
       "title": "Terms of use",
-      "intro": "These terms apply when you use KloudMikron Training, a free study tool run by KloudMikron in Malaysia. By signing in, you agree to them.",
+      "intro": "These terms apply when you use KM Training Center, a free study tool run by kloudmikron in Malaysia. By signing in, you agree to them.",
       "sections": [
         {
           "heading": "An independent study tool",
@@ -122,7 +122,7 @@
         {
           "heading": "Content and licence",
           "body": [
-            "The questions, cards, explanations and software belong to KloudMikron. We give you a personal, non-commercial, non-transferable licence to use them for your own study while you have an account."
+            "The questions, cards, explanations and software belong to kloudmikron. We give you a personal, non-commercial, non-transferable licence to use them for your own study while you have an account."
           ]
         },
         {
@@ -165,7 +165,7 @@
     "estimatedPassMark": "Estimated passing mark"
   },
   "app": {
-    "name": "KloudMikron Training",
+    "name": "KM Training Center",
     "tagline": "Exam practice and flash cards for AWS certification study",
     "skipToContent": "Skip to main content",
     "loading": "Loading…",

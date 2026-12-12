@@ -22,6 +22,7 @@ and control pair below in both themes, so a value that drops under AA fails `npm
 - Body 16 px (`text-base`), small 14 px; headings 600; never below 14 px for content.
 - Section labels: small uppercase with wide letter spacing (`text-xs uppercase tracking-[0.2em]`).
 - Numbers that change (timer, navigator): `tabular-nums`.
+- Brand word: always "kloudmikron", lowercase, in the monospace font (`font-mono`). Render it through `WithBrand` (`src/web/components/Brand.tsx`); email addresses and domains stay as they are.
 
 ## Colour roles
 | Token | Light | Dark | Use |

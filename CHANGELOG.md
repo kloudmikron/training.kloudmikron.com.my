@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-12 · Renamed to KM Training Center
+- The app is now called "KM Training Center" (page titles, header, privacy policy, terms). The operator name is written "kloudmikron": always lowercase, and set in the monospace font wherever the app shows it (privacy policy, terms). Email addresses are unchanged.
+- Sign-in emails come from "KM Training Center"; the data export file is `km-training-center-data.json`.
+
 ### 2026-12-12 · Focused screens and three-button flash cards (decision 0016)
 - Flash cards: after the answer, just **Not yet**, **Got it** and **Skip, I know this** (keys 1, 2, 3). Hard, Easy and the "next in" times are gone.
 - Flash-card home: one **Start studying** button with today's numbers; topics and settings fold away.
