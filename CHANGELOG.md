@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-13 · Simpler study screen
+- "Tap to flip" is on the card; Not yet and Got it are always visible below it.
+- The study header is a back arrow; the deck title is gone.
+
 ### 2026-12-12 · Flip the card both ways
 - The card shows only the question or only the answer. Tap it (or press Space) to flip back and forth.
 
