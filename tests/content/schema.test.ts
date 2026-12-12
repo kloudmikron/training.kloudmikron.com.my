@@ -86,3 +86,11 @@ describe("SAA-C03 exam config", () => {
     expect(raw.examGuideVersion).toBe("1.1");
   });
 });
+
+describe("scenario card alternatives (decision 0018)", () => {
+  const base = { id: "saa-card-0002", deck: "SAA-C03/d2/Amazon CloudWatch", type: "scenario", front: "Need → which feature?", back: "Feature.", services: ["Amazon CloudWatch"], sources: ["https://docs.aws.amazon.com/x.html"], status: "draft" };
+  const alt = { answer: "Other way", note: "Simpler, fewer features.", source: "https://docs.aws.amazon.com/y.html" };
+  it("accepts alternatives on a scenario card", () => expect(cardSchema.safeParse({ ...base, alternatives: [alt] }).success).toBe(true));
+  it("rejects alternatives on other card types", () => expect(cardSchema.safeParse({ ...base, type: "basic", alternatives: [alt] }).success).toBe(false));
+  it("needs an AWS source on each alternative", () => expect(cardSchema.safeParse({ ...base, alternatives: [{ ...alt, source: "https://example.com" }] }).success).toBe(false));
+});

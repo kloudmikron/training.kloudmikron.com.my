@@ -213,7 +213,23 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
           <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-[0.75em] border-t border-border pt-[1em] outline-none" data-testid="card-back">
             <h2 className="sr-only">{t("cards.study.answer")}</h2>
             <p className="text-[1.125em] leading-snug">{card.back}</p>
-            {card.hint && <p className="text-sm text-muted-foreground">{card.hint}</p>}
+            {card.hint && <p className="text-[0.875em] text-muted-foreground">{card.hint}</p>}
+            {!!card.alternatives?.length && (
+              <div data-testid="card-alternatives">
+                <h3 className="text-[0.75em] font-medium uppercase tracking-[0.15em] text-muted-foreground">{t("cards.study.alternatives")}</h3>
+                <ol className="mt-[0.25em] space-y-[0.25em] text-[0.9375em] leading-snug">
+                  {card.alternatives.map((a) => (
+                    <li key={a.answer}>
+                      <span className="font-medium">{a.answer}</span> <span className="text-muted-foreground">· {a.note}</span>{" "}
+                      <a href={a.source} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline underline-offset-4">
+                        {t("cards.study.source")}
+                        <span className="sr-only">: {a.answer}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
             <p className="flex flex-wrap gap-x-4 text-sm">
               {card.sources.map((url, i) => (
                 <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-muted-foreground underline underline-offset-4">

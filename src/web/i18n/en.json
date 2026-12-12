@@ -276,6 +276,7 @@
       "source": "Source",
       "sourceN": "Source {n}",
       "rateHeading": "Did you know it?",
+      "alternatives": "Other ways, simplest first",
       "again": "Not yet",
       "good": "Got it",
       "skip": "Skip, I know this",
