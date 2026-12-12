@@ -1,14 +1,21 @@
 id: saa-card-0084
 deck: "SAA-C03/d1/Amazon Cognito"
 bullet: "1.2.k4"
-type: cloze
-front: "Amazon Cognito user pools support MFA through {{c1::SMS}} messages, {{c2::email}} messages, and {{c3::TOTP}} authenticator apps."
-back: "MFA adds a second sign-in factor after the user's password."
+type: scenario
+front: "An app's users must add a second sign-in factor, and the client wants to avoid per-message costs. What should they implement?"
+back: "Amazon Cognito user pool multi-factor authentication (MFA) with time-based one-time password (TOTP) authenticator apps. No messages are sent, so there is no per-message cost."
 hint: null
 services: ["Amazon Cognito"]
 sources: ["https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html"]
-status: published
+alternatives:
+  - answer: "SMS text message MFA"
+    note: "Easy for users, but every message costs money and needs an SMS setup."
+    source: "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa-sms-email-message.html"
+  - answer: "Email message MFA"
+    note: "Uses the user's email, but needs extra email setup and is a weaker factor."
+    source: "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,14 +1,21 @@
 id: saa-card-0112
 deck: "SAA-C03/d4/Amazon FSx (for all types)"
 bullet: "4.1.s4"
-type: basic
-front: "Can you reduce the storage capacity of an FSx for Windows File Server file system?"
-back: "No. Storage capacity can only be increased after the file system is created."
+type: scenario
+front: "A team is unsure how much storage a new Amazon FSx for Windows File Server file system will need and doesn't want to pay for unused space. What should they do?"
+back: "Start with the capacity needed now and increase it later. Storage capacity can only be increased after creation, never reduced."
 hint: null
 services: ["Amazon FSx (for all types)"]
 sources: ["https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html"]
-status: published
+alternatives:
+  - answer: "Copy to a new, smaller file system with AWS DataSync"
+    note: "The only way to shrink, but a migration and cutover."
+    source: "https://docs.aws.amazon.com/datasync/latest/userguide/create-fsx-location.html"
+  - answer: "Amazon FSx for NetApp ONTAP with capacity pool tiering"
+    note: "Cold data moves to cheaper storage automatically, but a different file system to run."
+    source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-storage-capacity.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,14 +1,21 @@
 id: saa-card-0072
 deck: "SAA-C03/d3/Amazon Kinesis"
 bullet: "3.5.k7"
-type: basic
-front: "What does Amazon Data Firehose do?"
-back: "It is a fully managed service that delivers real-time streaming data to destinations such as Amazon S3, Amazon Redshift, Amazon OpenSearch Service, Splunk and HTTP endpoints."
+type: scenario
+front: "Clickstream events must land in Amazon Simple Storage Service (Amazon S3) and Amazon Redshift in near real time, with no consumer code to run. What should the client implement?"
+back: "Amazon Data Firehose. It is fully managed and delivers streaming data to destinations such as Amazon Simple Storage Service (Amazon S3) and Amazon Redshift, buffering and batching for you."
 hint: null
 services: ["Amazon Kinesis"]
 sources: ["https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"]
-status: published
+alternatives:
+  - answer: "Amazon Kinesis Data Streams with an AWS Lambda consumer"
+    note: "Custom processing per record, but you write the consumer."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html"
+  - answer: "Amazon MSK Connect with sink connectors"
+    note: "Fits Kafka-based pipelines, but you run Kafka."
+    source: "https://docs.aws.amazon.com/msk/latest/developerguide/msk-connect.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

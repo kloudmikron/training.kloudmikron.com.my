@@ -1,14 +1,21 @@
 id: saa-card-0039
 deck: "SAA-C03/d3/Amazon EBS"
 bullet: "3.1.k3"
-type: cloze
-front: "An Amazon EBS volume and the EC2 instance it is attached to must be in the {{c1::same Availability Zone}}."
-back: "EBS provides block storage volumes that attach within their own Availability Zone."
+type: scenario
+front: "An instance in another Availability Zone needs the data on an existing Amazon Elastic Block Store (Amazon EBS) volume. What should the team do?"
+back: "Take an Amazon Elastic Block Store (Amazon EBS) snapshot and create a new volume from it in the target Availability Zone (AZ). A volume attaches only to instances in its own AZ."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"]
-status: published
+alternatives:
+  - answer: "Launch the instance in the volume's Availability Zone instead"
+    note: "No copy needed, but ties the instance to that zone."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-attaching-volume.html"
+  - answer: "Amazon Elastic File System (Amazon EFS) for data shared across zones"
+    note: "Reachable from every zone, but a different storage type and price."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

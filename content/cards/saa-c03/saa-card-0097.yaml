@@ -1,14 +1,21 @@
 id: saa-card-0097
 deck: "SAA-C03/d3/Amazon EMR"
 bullet: "3.2.k1"
-type: basic
-front: "In an Amazon EMR cluster, which node type runs tasks but does not store data in HDFS?"
-back: "Task nodes. Core nodes run tasks and also store HDFS data."
+type: scenario
+front: "An Amazon EMR cluster needs extra compute for a few hours, using cheap Spot capacity without risking Hadoop Distributed File System (HDFS) data. What should the team add?"
+back: "Task nodes on Spot Instances. They run tasks but store no Hadoop Distributed File System (HDFS) data; core nodes do both, so losing them can lose data."
 hint: null
 services: ["Amazon EMR"]
 sources: ["https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-overview.html"]
-status: published
+alternatives:
+  - answer: "More core nodes"
+    note: "More HDFS storage too, but losing Spot core nodes can lose data."
+    source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html"
+  - answer: "Amazon EMR Serverless"
+    note: "No cluster to size, but jobs move to a different way of running."
+    source: "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,15 +1,22 @@
 id: saa-card-0136
 deck: "SAA-C03/d3/Amazon FSx (for all types)"
 bullet: "3.1.k2"
-type: basic
-front: "Which FSx file system fits: SMB with Active Directory, HPC linked to S3, multiprotocol NetApp features, or ZFS for Linux?"
-back: "SMB and Active Directory: FSx for Windows File Server. HPC linked to S3: FSx for Lustre. NetApp multiprotocol: FSx for NetApp ONTAP. ZFS for Linux: FSx for OpenZFS."
+type: scenario
+front: "Windows applications need Server Message Block (SMB) shares joined to Active Directory, with no file servers to manage. What fits?"
+back: "Amazon FSx for Windows File Server. It gives fully managed Server Message Block (SMB) shares that integrate with Microsoft Active Directory."
 hint: null
 services: ["Amazon FSx (for all types)"]
 sources: ["https://aws.amazon.com/fsx/when-to-choose-fsx/"]
 compares: [fsx-types]
-status: published
+alternatives:
+  - answer: "Windows file servers on Amazon Elastic Compute Cloud (Amazon EC2)"
+    note: "Full control, but you patch, back up and scale them."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+  - answer: "Amazon FSx for NetApp ONTAP"
+    note: "Adds NFS and iSCSI access, but more to learn if you need only SMB."
+    source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

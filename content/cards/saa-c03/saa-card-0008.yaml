@@ -1,14 +1,21 @@
 id: saa-card-0008
 deck: "SAA-C03/d1/AWS Config"
 bullet: "1.3.s1"
-type: basic
-front: "What does AWS Config provide that helps with compliance audits?"
-back: "A record of resource configurations and how they change over time, plus AWS Config rules that evaluate configuration settings against desired settings."
+type: scenario
+front: "Auditors want proof of how each resource was configured over the past year, and continuous checks against the client's rules. What should the client implement?"
+back: "AWS Config. It records resource configurations and their changes over time, and AWS Config rules evaluate settings against the desired ones."
 hint: null
 services: ["AWS Config"]
 sources: ["https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"]
-status: published
+alternatives:
+  - answer: "AWS Security Hub security standards"
+    note: "Ready-made checks and a findings dashboard, but less detail on each change."
+    source: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+  - answer: "AWS Audit Manager"
+    note: "Collects evidence mapped to compliance frameworks, but more setup."
+    source: "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

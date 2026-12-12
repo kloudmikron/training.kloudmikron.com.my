@@ -1,15 +1,22 @@
 id: saa-card-0134
 deck: "SAA-C03/d1/Amazon VPC"
 bullet: "1.2.s1"
-type: basic
-front: "What decides between a security group and a network ACL?"
-back: "Security group: stateful, allow rules only, applied to network interfaces. Network ACL: stateless, numbered allow and deny rules evaluated in order, applied to a subnet."
+type: scenario
+front: "A security team must block one malicious Internet Protocol (IP) range from reaching anything in a subnet. What should they implement?"
+back: "A network access control list (network ACL) deny rule on the subnet. Security groups have allow rules only, so they can't deny a range."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"]
 compares: [sg-vs-nacl]
-status: published
+alternatives:
+  - answer: "An AWS WAF IP set rule"
+    note: "Blocks web requests at the load balancer or Amazon CloudFront, but not other traffic."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/waf-ip-set-managing.html"
+  - answer: "AWS Network Firewall"
+    note: "Stateful inspection and domain filtering, with more to deploy and pay for."
+    source: "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

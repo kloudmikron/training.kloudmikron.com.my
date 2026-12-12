@@ -1,14 +1,21 @@
 id: saa-card-0020
 deck: "SAA-C03/d2/Amazon Route 53"
 bullet: "2.2.k4"
-type: basic
-front: "Which disaster recovery strategy serves traffic from every Region it is deployed in, and how does it rank on cost and complexity?"
-back: "Multi-site active/active. It is the most complex and costly disaster recovery approach."
+type: scenario
+front: "A client needs a near-zero Recovery Time Objective (RTO) and Recovery Point Objective (RPO) and wants users served from two AWS Regions at all times. Which disaster recovery strategy fits?"
+back: "Multi-site active/active: the full workload runs in each Region and serves traffic from all of them. It is the most complex and costly disaster recovery (DR) strategy."
 hint: null
 services: ["Amazon Route 53"]
 sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
-status: published
+alternatives:
+  - answer: "Pilot light"
+    note: "Far cheaper, with core data replicated, but recovery takes time to start services."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  - answer: "Warm standby"
+    note: "A scaled-down copy always running, so recovery is faster, but it must scale up first."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,14 +1,21 @@
 id: saa-card-0114
 deck: "SAA-C03/d4/Amazon EC2"
 bullet: "4.2.s5"
-type: basic
-front: "How do burstable performance (T) instances deliver CPU?"
-back: "They provide a baseline level of CPU and can burst above it when the workload needs more."
+type: scenario
+front: "A small web server averages low CPU use with short occasional spikes, and the client wants the lowest cost. Which instance family fits?"
+back: "A burstable performance (T) instance, such as T4g. It gives a baseline level of CPU and bursts above it when the workload needs more."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html"]
-status: published
+alternatives:
+  - answer: "AWS Lambda behind an Amazon API Gateway"
+    note: "No idle server cost, but the app must fit functions."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+  - answer: "A fixed-performance general purpose (M) instance"
+    note: "Steady full CPU, but you pay for it even when idle."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

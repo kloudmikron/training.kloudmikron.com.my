@@ -1,14 +1,21 @@
 id: saa-card-0060
 deck: "SAA-C03/d1/AWS WAF"
 bullet: "1.2.s3"
-type: basic
-front: "What does an AWS WAF rate-based rule do?"
-back: "It counts incoming requests, groups them by the keys you choose, such as IP address, and rate limits a group whose requests arrive too fast within the evaluation window."
+type: scenario
+front: "A login page gets bursts of thousands of requests from a few Internet Protocol (IP) addresses trying stolen passwords. What should the client implement?"
+back: "An AWS WAF rate-based rule on the login path, keyed on Internet Protocol (IP) address. It counts requests per key and rate limits any source that sends too many in the window."
 hint: null
 services: ["AWS WAF"]
 sources: ["https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"]
-status: published
+alternatives:
+  - answer: "A network access control list (network ACL) deny rule for the known addresses"
+    note: "Simple, but only for fixed addresses you already know."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  - answer: "AWS WAF Fraud Control account takeover prevention"
+    note: "Managed protection for login pages, at an extra fee."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/waf-atp.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

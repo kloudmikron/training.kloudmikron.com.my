@@ -1,14 +1,21 @@
 id: saa-card-0116
 deck: "SAA-C03/d4/AWS Backup"
 bullet: "4.3.s1"
-type: basic
-front: "AWS Backup Vault Lock: how does governance mode differ from compliance mode?"
-back: "Governance mode can be removed by users with the right IAM permissions; compliance mode cannot be changed or deleted after its grace time ends."
+type: scenario
+front: "To defend against ransomware, backups must be impossible to delete before retention ends, even by administrators. What should the client implement?"
+back: "AWS Backup Vault Lock in compliance mode. After its grace time ends, nobody can change or delete it."
 hint: null
 services: ["AWS Backup"]
 sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"]
-status: published
+alternatives:
+  - answer: "Vault Lock in governance mode"
+    note: "Easier to test and adjust, but users with the right IAM permissions can remove it."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+  - answer: "A logically air-gapped vault"
+    note: "Locked and isolated for sharing to a recovery account, with extra setup."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

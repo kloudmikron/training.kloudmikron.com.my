@@ -1,14 +1,18 @@
 id: saa-card-0019
 deck: "SAA-C03/d2/Amazon Textract"
 bullet: "2.2.k2"
-type: basic
-front: "What can Amazon Textract extract from images and scans of documents?"
-back: "Printed text, handwriting, forms, tables and layout information."
+type: scenario
+front: "An insurer receives scanned claim forms and must pull out the field values and tables automatically. What should it implement?"
+back: "Amazon Textract. It extracts printed text, handwriting, forms and tables from scanned documents, keeping the field and table structure."
 hint: null
 services: ["Amazon Textract"]
 sources: ["https://docs.aws.amazon.com/textract/latest/dg/what-is.html"]
-status: published
+alternatives:
+  - answer: "Amazon Rekognition text detection"
+    note: "Finds words in images, but not form fields or tables."
+    source: "https://docs.aws.amazon.com/rekognition/latest/dg/text-detection.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,14 +1,18 @@
 id: saa-card-0034
 deck: "SAA-C03/d3/AWS Glue"
 bullet: "3.5.s7"
-type: basic
-front: "What does an AWS Glue crawler do?"
-back: "Connects to a data store, infers the schema of the data, and writes table metadata to the AWS Glue Data Catalog."
+type: scenario
+front: "Analysts want to query new CSV files landing in Amazon Simple Storage Service (Amazon S3) with Amazon Athena, but nobody wants to define table schemas by hand. What should the team implement?"
+back: "An AWS Glue crawler. It reads the data, infers its schema and writes table definitions to the AWS Glue Data Catalog, which Amazon Athena queries."
 hint: null
 services: ["AWS Glue"]
 sources: ["https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"]
-status: published
+alternatives:
+  - answer: "Define the table yourself with CREATE TABLE in Athena"
+    note: "Simple for one fixed schema, but you update it by hand when it changes."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/creating-tables.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

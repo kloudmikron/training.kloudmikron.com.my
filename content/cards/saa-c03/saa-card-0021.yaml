@@ -1,14 +1,21 @@
 id: saa-card-0021
 deck: "SAA-C03/d2/AWS CloudFormation"
 bullet: "2.2.k7"
-type: basic
-front: "What does AWS CloudFormation drift detection tell you?"
-back: "Whether a stack's actual configuration differs from its expected configuration, for example a resource property that was changed or deleted."
+type: scenario
+front: "Engineers sometimes change resources by hand in the console, and the team must find which AWS CloudFormation stacks no longer match their templates. What should they use?"
+back: "AWS CloudFormation drift detection. It reports whether each stack resource's actual configuration differs from the configuration the template expects."
 hint: null
 services: ["AWS CloudFormation"]
 sources: ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"]
-status: published
+alternatives:
+  - answer: "AWS Config with its change history"
+    note: "Shows every change on each resource, but not tied to the stack template."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+  - answer: "Allow changes only through a CloudFormation service role"
+    note: "Prevents drift instead of finding it, but needs IAM changes for every team."
+    source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,15 +1,22 @@
 id: saa-card-0124
 deck: "SAA-C03/d3/Amazon Neptune"
 bullet: "3.3.s2"
-type: basic
-front: "Key-value at any scale, MongoDB-compatible documents, Cassandra-compatible wide columns, or graph relationships: which AWS database fits each?"
-back: "Key-value: DynamoDB. MongoDB-compatible documents: DocumentDB. Cassandra-compatible wide columns: Keyspaces. Highly connected graph data: Neptune."
+type: scenario
+front: "A social app must recommend friends of friends by walking many relationships between users in milliseconds. Which database fits?"
+back: "Amazon Neptune, a managed graph database built for highly connected data and queries that traverse relationships."
 hint: null
 services: ["Amazon DynamoDB", "Amazon DocumentDB", "Amazon Keyspaces", "Amazon Neptune"]
 sources: ["https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html"]
 compares: [nosql-databases]
-status: published
+alternatives:
+  - answer: "Amazon DynamoDB with an adjacency list design"
+    note: "Serverless at any scale, but deep traversals take many queries."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-adjacency-graphs.html"
+  - answer: "A relational database with join tables"
+    note: "Familiar SQL, but deep joins get slow as the network grows."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

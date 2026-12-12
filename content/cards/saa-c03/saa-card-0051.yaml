@@ -1,14 +1,21 @@
 id: saa-card-0051
 deck: "SAA-C03/d1/AWS Resource Access Manager (AWS RAM)"
 bullet: "1.1.k1"
-type: basic
-front: "With AWS RAM, who can you share a resource with inside AWS Organizations?"
-back: "All accounts in the organization or only accounts in specified OUs. You can also share with individual accounts and with IAM roles and users."
+type: scenario
+front: "A network team must share subnets only with the accounts in the organization's Production organizational unit, including accounts added later. What should they implement?"
+back: "AWS Resource Access Manager (AWS RAM), sharing with that organizational unit (OU). AWS RAM can share with the whole organization, chosen OUs, single accounts, or AWS Identity and Access Management (IAM) roles and users."
 hint: null
 services: ["AWS Resource Access Manager (AWS RAM)"]
 sources: ["https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"]
-status: published
+alternatives:
+  - answer: "Share with each account one by one"
+    note: "Precise, but new accounts must be added by hand."
+    source: "https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html"
+  - answer: "A separate VPC per account, connected with VPC peering"
+    note: "Each account owns its network, but more VPCs and peering to manage."
+    source: "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

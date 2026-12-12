@@ -1,15 +1,22 @@
 id: saa-card-0131
 deck: "SAA-C03/d4/AWS Direct Connect"
 bullet: "4.4.s2"
-type: basic
-front: "What decides between AWS Site-to-Site VPN, AWS Direct Connect and AWS Client VPN?"
-back: "Site-to-Site VPN: encrypted network-to-network tunnels over the internet, ready in minutes. Direct Connect: private dedicated link with consistent bandwidth. Client VPN: individual users connecting from their own devices."
+type: scenario
+front: "Remote employees must securely reach private resources in a virtual private cloud (VPC) from their own laptops. What should the client implement?"
+back: "AWS Client Virtual Private Network (VPN). It connects individual users from their own devices to the virtual private cloud (VPC) over an encrypted tunnel."
 hint: null
 services: ["AWS Site-to-Site VPN", "AWS Direct Connect", "AWS Client VPN"]
 sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/introduction.html"]
 compares: [hybrid-connectivity]
-status: published
+alternatives:
+  - answer: "AWS Systems Manager Session Manager"
+    note: "Shell access to instances with no VPN, but not general network access."
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+  - answer: "AWS Site-to-Site VPN from the office"
+    note: "Connects whole networks, but not users working from home."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

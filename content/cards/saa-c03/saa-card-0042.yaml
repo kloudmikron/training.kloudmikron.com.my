@@ -1,14 +1,21 @@
 id: saa-card-0042
 deck: "SAA-C03/d4/AWS Budgets"
 bullet: "4.1.k2"
-type: basic
-front: "Which AWS Budgets alerts can warn you before a cost overrun happens?"
-back: "Notifications on forecasted spend, sent when you are forecasted to exceed the budgeted amount. Budgets can also alert on actual spend after it accrues."
+type: scenario
+front: "Finance wants an email before this month's AWS spend goes over budget, not after. What should the client implement?"
+back: "An AWS Budgets cost budget with a forecasted-spend alert. It notifies you when spend is forecast to exceed the budgeted amount, before the overrun happens."
 hint: null
 services: ["AWS Budgets"]
 sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"]
-status: published
+alternatives:
+  - answer: "An Amazon CloudWatch billing alarm on estimated charges"
+    note: "Simple, but it fires on actual charges, not a forecast."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html"
+  - answer: "AWS Cost Anomaly Detection"
+    note: "Catches unusual spend patterns, but not a fixed budget line."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null

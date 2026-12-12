@@ -1,14 +1,18 @@
 id: saa-card-0003
 deck: "SAA-C03/d1/Amazon VPC"
 bullet: "1.2.k3"
-type: cloze
-front: "Network ACLs are {{c1::stateless}}, so return traffic needs its own allow rule; security groups are {{c2::stateful}}."
-back: "Stateful security groups save information about earlier traffic, so responses to allowed traffic are allowed automatically."
+type: scenario
+front: "A client added an inbound network access control list (network ACL) rule allowing HTTPS to a subnet, but responses never reach the users. What should they change?"
+back: "Add an outbound network access control list (network ACL) rule allowing the ephemeral ports. Network ACLs are stateless; security groups are stateful and allow responses automatically."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"]
-status: published
+alternatives:
+  - answer: "Rely on security groups and keep the default network ACL that allows all traffic"
+    note: "Simplest, since responses are allowed automatically, but no subnet-level rules."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: null
