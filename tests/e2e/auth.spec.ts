@@ -59,8 +59,12 @@ test("session cookie is host-only, HttpOnly and SameSite=Lax", async ({ page, co
   expect(await page.evaluate(() => document.cookie)).not.toContain("__Host-session");
 });
 
-test("footer shows the independence disclaimer", async ({ page }) => {
+test("footer links to About, which shows the independence disclaimer", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByRole("contentinfo")).toContainText("Independent study tool, not affiliated with AWS.");
+  await page.getByRole("contentinfo").getByRole("link", { name: "About" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "About KM Training Center" })).toBeFocused();
+  await expect(page.getByText("It does not guarantee a pass")).toBeVisible();
   await expect(page.getByTestId("disclaimer")).toHaveText(
     "Independent study tool. Not affiliated with, endorsed by or sponsored by Amazon Web Services. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.",
   );

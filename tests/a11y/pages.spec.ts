@@ -103,7 +103,7 @@ for (const scheme of ["light", "dark"] as const) {
     });
 
     test("privacy policy and terms have no axe violations", async ({ page }) => {
-      for (const [path, title] of [["/privacy", "Privacy policy"], ["/terms", "Terms of use"]]) {
+      for (const [path, title] of [["/about", "About KM Training Center"], ["/privacy", "Privacy policy"], ["/terms", "Terms of use"]]) {
         await page.goto(path!);
         await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
         expect(await scan(page)).toEqual([]);

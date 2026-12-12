@@ -2,7 +2,7 @@ import { type FormEvent, type RefObject, useEffect, useRef, useState } from "rea
 import { type ApiError, deleteAccount, EXPORT_URL, isError, logout, me, requestCode, type User, verifyCode } from "./api.ts";
 import { CardsHome } from "./cards/CardsHome.tsx";
 import { Study } from "./cards/Study.tsx";
-import { LegalPage } from "./components/LegalPage.tsx";
+import { AboutPage, LegalPage } from "./components/LegalPage.tsx";
 import { Button, buttonVariants } from "./components/ui/button.tsx";
 import { Input } from "./components/ui/input.tsx";
 import { Label } from "./components/ui/label.tsx";
@@ -20,26 +20,31 @@ const SITE_KEY = __TURNSTILE_SITE_KEY__;
 
 const errorText = (e: ApiError) => t(`signIn.errors.${e.error}`, { seconds: e.retryAfter ?? 60 });
 
+const footerLinks = [
+  [PATHS.about, "legal.links.about"],
+  [PATHS.privacy, "legal.links.privacy"],
+  [PATHS.terms, "legal.links.terms"],
+] as const;
+
+/** One quiet line: the short notice links to About, which holds the full disclaimer. */
 function Footer() {
   return (
-    <footer className="mt-auto border-t border-border px-4 py-6 text-sm text-muted-foreground">
-      <div className="mx-auto max-w-2xl space-y-3">
-        <p data-testid="disclaimer">{t("legal.disclaimer")}</p>
-        <p>{t("legal.noGuarantee")}</p>
-        <nav aria-label={t("legal.links.nav")}>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            <li>
-              <a href={PATHS.privacy} onClick={linkClick(PATHS.privacy)} className="inline-block py-1 underline underline-offset-4">
-                {t("legal.links.privacy")}
-              </a>
-            </li>
-            <li>
-              <a href={PATHS.terms} onClick={linkClick(PATHS.terms)} className="inline-block py-1 underline underline-offset-4">
-                {t("legal.links.terms")}
-              </a>
-            </li>
-          </ul>
-        </nav>
+    <footer className="mt-auto border-t border-border px-4 py-4 text-sm text-muted-foreground">
+      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="space-y-1">
+          <p>{t("legal.short")}</p>
+          <nav aria-label={t("legal.links.nav")}>
+            <ul className="flex flex-wrap gap-x-5">
+              {footerLinks.map(([to, key]) => (
+                <li key={to}>
+                  <a href={to} onClick={linkClick(to)} className="inline-block py-1 underline underline-offset-4">
+                    {t(key)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
         <ThemeSwitch />
       </div>
     </footer>
@@ -403,6 +408,8 @@ export function App() {
           <LegalPage doc="privacy" />
         ) : path === PATHS.terms ? (
           <LegalPage doc="terms" />
+        ) : path === PATHS.about ? (
+          <AboutPage />
         ) : user === undefined ? (
           <p role="status">{t("app.loading")}</p>
         ) : user ? (
