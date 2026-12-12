@@ -11,8 +11,8 @@ alternatives:
   - answer: "Keep the same number of targets in each zone"
     note: "No cross-zone charges, but you keep the counts even yourself."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

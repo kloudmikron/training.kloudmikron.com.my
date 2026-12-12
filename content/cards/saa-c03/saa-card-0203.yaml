@@ -15,8 +15,8 @@ alternatives:
   - answer: "Query AWS CloudTrail events and match them to bills"
     note: "Full detail, but a lot of manual work."
     source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

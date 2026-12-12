@@ -14,8 +14,8 @@ alternatives:
   - answer: "Warm standby"
     note: "Recovery in minutes, but a scaled-down copy runs and costs all the time."
     source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

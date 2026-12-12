@@ -12,8 +12,8 @@ alternatives:
   - answer: "Keep the transit gateway"
     note: "One hub for everything, at the current cost."
     source: "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

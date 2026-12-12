@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon Athena on logs stored in Amazon S3"
     note: "Low-cost ad hoc queries, but not real time."
     source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

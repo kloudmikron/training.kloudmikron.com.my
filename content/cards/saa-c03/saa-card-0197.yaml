@@ -12,8 +12,8 @@ alternatives:
   - answer: "A lower-capacity hosted connection as the backup"
     note: "Keeps a private link at lower port cost, through a Partner."
     source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

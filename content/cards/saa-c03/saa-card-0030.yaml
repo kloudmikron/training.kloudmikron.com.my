@@ -11,8 +11,8 @@ alternatives:
   - answer: "Amazon DynamoDB with an adjacency list design"
     note: "Serverless and fast for known access patterns, but deep traversals take many queries."
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-adjacency-graphs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon ElastiCache in front of the table"
     note: "Caches any data source, but the app manages the cache itself."
     source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

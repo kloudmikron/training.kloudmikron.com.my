@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon DynamoDB in on-demand mode"
     note: "No idle compute cost, but the data model and code must change."
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

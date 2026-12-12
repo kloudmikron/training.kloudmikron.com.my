@@ -15,8 +15,8 @@ alternatives:
   - answer: "A metric math alarm combining both metrics"
     note: "One alarm, but a formula to maintain."
     source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create-alarm-on-metric-math-expression.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -12,8 +12,8 @@ alternatives:
   - answer: "Export old items to Amazon S3 and expire them with time to live (TTL)"
     note: "Cheapest storage, but the data leaves the table."
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

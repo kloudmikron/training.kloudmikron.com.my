@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon S3 Glacier Vault Lock"
     note: "Locks a policy on a Glacier vault, but works only for vaults, not S3 buckets."
     source: "https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon Aurora PostgreSQL"
     note: "Up to 15 replicas on shared storage, but an engine migration."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraPostgreSQL.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

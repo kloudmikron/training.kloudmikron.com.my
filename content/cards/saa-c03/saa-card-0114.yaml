@@ -14,8 +14,8 @@ alternatives:
   - answer: "A fixed-performance general purpose (M) instance"
     note: "Steady full CPU, but you pay for it even when idle."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

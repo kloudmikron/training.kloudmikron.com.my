@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon Elastic File System (Amazon EFS) for data shared across zones"
     note: "Reachable from every zone, but a different storage type and price."
     source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

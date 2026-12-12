@@ -15,8 +15,8 @@ alternatives:
   - answer: "Geoproximity routing with a bias"
     note: "Shifts traffic by distance and bias, but borders aren't exact."
     source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

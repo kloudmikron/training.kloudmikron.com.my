@@ -15,8 +15,8 @@ alternatives:
   - answer: "Larger cache nodes"
     note: "No logic change, but you pay for unused data."
     source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -3,7 +3,7 @@ deck: "SAA-C03/d3/Amazon Quick"
 bullet: "3.5.s4"
 type: scenario
 front: "Business users need interactive dashboards over data in Amazon Athena and Amazon Redshift, with no business intelligence (BI) servers to run. What should the client use?"
-back: "Amazon Quick Sight, the evolution of Amazon QuickSight within Amazon Quick. It is a managed business intelligence (BI) service, and existing QuickSight APIs keep working."
+back: "AWS Quick Sight, the feature in AWS Quick that QuickSight continues as. It is a managed business intelligence (BI) service, and existing QuickSight APIs keep working."
 hint: null
 services: ["Amazon Quick"]
 sources: ["https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"]
@@ -14,8 +14,8 @@ alternatives:
   - answer: "A self-hosted BI tool on Amazon Elastic Compute Cloud (Amazon EC2)"
     note: "Any tool you like, but you run, patch and scale it."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

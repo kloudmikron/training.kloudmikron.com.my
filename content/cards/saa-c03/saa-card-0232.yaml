@@ -11,12 +11,12 @@ compares: []
 alternatives:
   - answer: "AWS Glue Studio visual ETL jobs"
     note: "Visual too, but built for engineers designing pipelines."
-    source: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue-studio.html"
+    source: "https://docs.aws.amazon.com/glue/latest/dg/author-job-glue.html"
   - answer: "Spreadsheets and manual fixes"
     note: "Familiar, but doesn't scale or repeat."
     source: "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

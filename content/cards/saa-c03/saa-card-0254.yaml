@@ -15,8 +15,8 @@ alternatives:
   - answer: "Grants for each use"
     note: "Temporary and narrow, but created through the API."
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

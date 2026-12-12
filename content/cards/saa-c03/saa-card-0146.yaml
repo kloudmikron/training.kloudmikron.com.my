@@ -15,8 +15,8 @@ alternatives:
   - answer: "IAM database authentication"
     note: "No password at all, but only for supported engines and with connection limits."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

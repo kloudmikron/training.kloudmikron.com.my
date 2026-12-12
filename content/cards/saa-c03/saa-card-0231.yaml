@@ -12,8 +12,8 @@ alternatives:
   - answer: "Test memory settings yourself with AWS Lambda Power Tuning"
     note: "Works for any function, but you run the tests."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

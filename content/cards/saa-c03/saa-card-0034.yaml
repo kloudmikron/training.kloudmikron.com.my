@@ -11,8 +11,8 @@ alternatives:
   - answer: "Define the table yourself with CREATE TABLE in Athena"
     note: "Simple for one fixed schema, but you update it by hand when it changes."
     source: "https://docs.aws.amazon.com/athena/latest/ug/creating-tables.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

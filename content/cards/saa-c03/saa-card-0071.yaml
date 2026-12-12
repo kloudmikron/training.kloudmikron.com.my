@@ -11,8 +11,8 @@ alternatives:
   - answer: "AWS Lambda functions chained with Amazon Simple Queue Service (Amazon SQS) queues and a state table"
     note: "No workflow service, but you build state tracking and retries."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

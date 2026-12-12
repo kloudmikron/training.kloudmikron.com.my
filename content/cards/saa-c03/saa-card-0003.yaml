@@ -11,8 +11,8 @@ alternatives:
   - answer: "Rely on security groups and keep the default network ACL that allows all traffic"
     note: "Simplest, since responses are allowed automatically, but no subnet-level rules."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

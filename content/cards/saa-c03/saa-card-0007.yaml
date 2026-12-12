@@ -10,12 +10,12 @@ sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.htm
 alternatives:
   - answer: "AWS KMS on-demand rotation, started by an Amazon EventBridge schedule and an AWS Lambda function"
     note: "Works, but you build and maintain the schedule and the code yourself."
-    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys-on-demand.html"
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.html"
   - answer: "Manual rotation: create a new KMS key and repoint the alias"
     note: "Full control of timing, but every app must use the alias and you manage old keys."
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys-manually.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -15,8 +15,8 @@ alternatives:
   - answer: "Token checks in Lambda@Edge"
     note: "Any custom auth logic, but you write and run the code."
     source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

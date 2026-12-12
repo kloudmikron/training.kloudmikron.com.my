@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon Data Firehose copying events to Amazon S3, with your own replay script"
     note: "Long-term copy in your bucket, but you build the replay."
     source: "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

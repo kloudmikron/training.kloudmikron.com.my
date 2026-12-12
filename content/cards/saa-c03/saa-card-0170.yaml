@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon Relational Database Service (Amazon RDS) Multi-AZ"
     note: "Managed standby in another Availability Zone, but the database moves to RDS."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

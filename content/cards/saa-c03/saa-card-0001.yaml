@@ -14,8 +14,8 @@ alternatives:
   - answer: "Golden images rebuilt with EC2 Image Builder, replacing instances"
     note: "Patched, tested images every time, but a pipeline and instance replacement to run."
     source: "https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

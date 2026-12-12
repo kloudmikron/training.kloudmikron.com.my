@@ -14,8 +14,8 @@ alternatives:
   - answer: "SAML federation to IAM in each account"
     note: "No Identity Center needed, but set up again in every account."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

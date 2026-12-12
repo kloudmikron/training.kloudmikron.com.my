@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS AppConfig"
     note: "Built for app configuration with validation and gradual deployment, but more to set up."
     source: "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

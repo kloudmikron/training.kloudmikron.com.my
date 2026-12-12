@@ -14,8 +14,8 @@ alternatives:
   - answer: "Switch the function to the arm64 (AWS Graviton) architecture"
     note: "Can improve price performance, but dependencies must support arm64."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

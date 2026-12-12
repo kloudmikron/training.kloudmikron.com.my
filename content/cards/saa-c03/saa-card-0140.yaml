@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon Elastic Compute Cloud (Amazon EC2) instances"
     note: "Full control of the instance and software, but you manage servers."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -14,8 +14,8 @@ alternatives:
   - answer: "An AWS DMS task with full load and change data capture (CDC)"
     note: "Works across engines with ongoing replication, but more to configure."
     source: "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Security Hub security standards"
     note: "Ready-made checks, but you can't bundle your own remediations the same way."
     source: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

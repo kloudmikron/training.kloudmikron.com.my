@@ -11,8 +11,8 @@ alternatives:
   - answer: "Scale out behind a load balancer with an Amazon EC2 Auto Scaling group"
     note: "No downtime and more capacity, but the app must run on several instances."
     source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

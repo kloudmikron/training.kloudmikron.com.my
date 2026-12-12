@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Glue sensitive data detection in extract, transform and load (ETL) jobs"
     note: "Finds and can mask data as it is processed, but only in Glue jobs you run."
     source: "https://docs.aws.amazon.com/glue/latest/dg/detect-PII.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

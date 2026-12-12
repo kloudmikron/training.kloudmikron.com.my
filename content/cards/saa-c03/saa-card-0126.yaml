@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon EventBridge"
     note: "Content-based routing of events, but also a rewrite."
     source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -15,8 +15,8 @@ alternatives:
   - answer: "AWS PrivateLink endpoint service"
     note: "Exposes the tier to other VPCs too, with more to set up."
     source: "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-share-your-services.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

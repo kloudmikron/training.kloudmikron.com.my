@@ -11,12 +11,12 @@ compares: []
 alternatives:
   - answer: "EFS Infrequent Access"
     note: "Cheaper than Standard and faster to read, but more than Archive."
-    source: "https://docs.aws.amazon.com/efs/latest/ug/storage-classes.html"
+    source: "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
   - answer: "Copy them to Amazon S3 Glacier storage"
     note: "Cheaper still, but the files leave the file system."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

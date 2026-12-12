@@ -14,8 +14,8 @@ alternatives:
   - answer: "Allow changes only through a CloudFormation service role"
     note: "Prevents drift instead of finding it, but needs IAM changes for every team."
     source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -12,8 +12,8 @@ alternatives:
   - answer: "Require SSL in every client's connection string"
     note: "No server change, but one client can forget."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

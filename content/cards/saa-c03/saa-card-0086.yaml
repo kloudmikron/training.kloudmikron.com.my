@@ -10,12 +10,12 @@ sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.htm
 alternatives:
   - answer: "A customer managed key with on-demand rotation"
     note: "Rotate right away, for example after a suspected exposure, but you start each rotation."
-    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys-on-demand.html"
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.html"
   - answer: "Manual rotation: a new key each time, then repoint the alias"
     note: "Works for keys without automatic rotation, but you manage old keys and aliases."
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys-manually.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

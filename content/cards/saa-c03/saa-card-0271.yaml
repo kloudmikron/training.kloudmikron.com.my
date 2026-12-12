@@ -12,8 +12,8 @@ alternatives:
   - answer: "Provisioned mode"
     note: "Cheaper for steady, known traffic, but you size shards."
     source: "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

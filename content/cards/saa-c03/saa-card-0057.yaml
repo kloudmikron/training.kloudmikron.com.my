@@ -14,8 +14,8 @@ alternatives:
   - answer: "S3 Batch Replication"
     note: "Also copies objects that existed before replication was set up, but runs as jobs."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

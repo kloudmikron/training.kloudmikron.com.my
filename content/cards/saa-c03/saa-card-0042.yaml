@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Cost Anomaly Detection"
     note: "Catches unusual spend patterns, but not a fixed budget line."
     source: "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -14,8 +14,8 @@ alternatives:
   - answer: "MACsec on a supported dedicated connection"
     note: "Layer 2 encryption at line rate, but only on certain connections and devices."
     source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12
