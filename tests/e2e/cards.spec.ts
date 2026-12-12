@@ -65,7 +65,7 @@ test("the session resumes after reload and in a second tab", async ({ page, cont
   await expect(front(other)).not.toHaveText(current!);
 
   // The first tab still shows the old card: rating it shows the latest card instead.
-  await page.getByRole("button", { name: "Tap to reveal" }).click();
+  await page.getByRole("button", { name: "Tap to flip" }).click();
   await page.getByRole("button", { name: "Got it" }).click();
   await expect(page.getByRole("status").filter({ hasText: "moved on" })).toBeVisible();
 });
@@ -118,12 +118,12 @@ test("scenario cards list other ways, simplest first, on the back", async ({ pag
     await expect(front(page)).not.toBeEmpty();
     if ((await front(page).textContent())!.includes("configurable scripts")) break;
     const text = await front(page).textContent();
-    await page.getByRole("button", { name: "Tap to reveal" }).click();
+    await page.getByRole("button", { name: "Tap to flip" }).click();
     await page.getByRole("button", { name: "Got it" }).click();
     await expect(front(page)).not.toHaveText(text!);
   }
   await expect(front(page)).toContainText("configurable scripts");
-  await page.getByRole("button", { name: "Tap to reveal" }).click();
+  await page.getByRole("button", { name: "Tap to flip" }).click();
   const alts = page.getByTestId("card-alternatives");
   await expect(alts.getByText("Other ways, simplest first")).toBeVisible();
   await expect(alts.getByRole("listitem")).toHaveCount(2);
