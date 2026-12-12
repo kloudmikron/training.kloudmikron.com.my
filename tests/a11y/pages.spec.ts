@@ -35,7 +35,7 @@ for (const scheme of ["light", "dark"] as const) {
       await page.getByRole("button", { name: /^Start studying.*All SAA-C03 cards/ }).click();
       await expect(page.getByTestId("card-front")).toBeVisible();
       expect(await scan(page)).toEqual([]);
-      await page.getByRole("button", { name: "Show answer" }).click();
+      await page.getByRole("button", { name: "Tap to reveal" }).click();
       await expect(page.getByTestId("card-back")).toBeVisible();
       // Scan the settled answer, not a frame of its 180 ms fade-in.
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));

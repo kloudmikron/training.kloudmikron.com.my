@@ -1,6 +1,6 @@
 # 0017 · The study screen fits one screen, with no scrolling
 
-Date: 2026-12-12 · Status: accepted (owner request)
+Date: 2026-12-12 · Status: accepted (owner request); text fitting replaced by decision 0021
 
 ## Context
 On a phone the flash-card screen scrolled: the card, the buttons and the footer were taller than the screen. The owner wants the study screen to be one full screen with no scrolling, with text that scales to keep everything in view.
