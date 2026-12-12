@@ -1,0 +1,15 @@
+id: saa-card-0265
+deck: "SAA-C03/d4/Amazon Redshift"
+bullet: "4.3.s4"
+type: basic
+front: "What does Amazon Redshift Spectrum let you do with data in Amazon S3?"
+back: "Query structured and semi-structured files in S3 without loading them into Redshift tables. Several clusters can query the same data without copies."
+hint: null
+services: ["Amazon Redshift"]
+sources: ["https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

@@ -1,0 +1,32 @@
+id: saa-d4-0150
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k8"
+services: ["Amazon Aurora", "Amazon RDS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company is choosing a relational database for a new MySQL-compatible application. The dataset will grow to 20 TB. Five reporting services need read-only copies of the data with low replication lag, and the company wants to avoid paying to store a full separate copy of the data for every reader. Which solution meets these requirements MOST cost-effectively?"
+options:
+  - { id: a, text: "Use an Amazon Aurora MySQL DB cluster and add five Aurora Replicas that read from the shared cluster volume" }
+  - { id: b, text: "Use Amazon RDS for MySQL and create five read replicas from the source DB instance" }
+  - { id: c, text: "Use an Amazon RDS for MySQL Multi-AZ DB instance deployment and send reports to the standby" }
+  - { id: d, text: "Use Amazon RDS for MySQL and restore a fresh snapshot to five new DB instances every night" }
+correct: [a]
+explanation: "In an Aurora DB cluster, the cluster volume is shared among all DB instances, so Aurora Replicas need minimal extra work to serve a copy of the data and do not each store their own full copy. A cluster can contain up to 15 Aurora Replicas for read scaling. RDS read replicas are separate DB instances created from a snapshot of the source."
+whyWrong:
+  b: "Each RDS read replica is a separate read-only DB instance built from a snapshot of the source, so every reader stores its own copy of the 20 TB dataset."
+  c: "In a Multi-AZ DB instance deployment the standby is not available for reads, so it cannot serve the reporting services."
+  d: "Nightly restores create five full copies of the data and leave reports up to a day out of date, which fails the low-lag requirement."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+tags: ["database", "replication", "cost"]
+compares: [rds-multiaz-replicas]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

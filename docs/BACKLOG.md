@@ -7,11 +7,11 @@ Updated 2026-12-11. Launch target (decision 0003): 459 published questions and 4
 - [x] Live on `training.kloudmikron.com.my`: Turnstile, Resend email, custom domain, Workers Builds deploys each merge to main (decision 0010)
 - [x] Privacy policy, terms, data export and account deletion (decision 0011)
 - [x] Phase 3 flash cards (ts-fsrs), decision 0012
-- [x] Content batches A to E: 193 questions and 193 cards published; all 32 confusable groups covered
+- [x] Content batches A to G: 273 questions and 273 cards published; all 32 confusable groups covered
 - [x] Confusable service groups and their coverage check (decision 0013)
 
 ## Now
-- [ ] Content toward 459/459: about 8 more batches of 40 + 40 (266 + 266 to go) (Quill writes → near-copy → Verity publishes)
+- [ ] Content toward 459/459: about 5 more batches of 40 + 40 (186 + 186 to go) (Quill writes → near-copy → Verity publishes)
 
 ## Next (exam simulator)
 - [x] Exam engine API: Worker question bundle, attempts + answers tables, server `endsAt`, autosave, resume, flag, auto-submit, scoring and results (decision 0014)

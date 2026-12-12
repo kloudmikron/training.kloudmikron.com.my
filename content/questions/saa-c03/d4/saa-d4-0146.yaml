@@ -1,0 +1,34 @@
+id: saa-d4-0146
+exam: SAA-C03
+domain: d4
+task: "4.2"
+bullet: "4.2.s1"
+services: ["Elastic Load Balancing (ELB)", "Amazon VPC"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company must send all inbound internet traffic for a VPC through a fleet of third-party firewall virtual appliances from AWS Marketplace. The fleet must scale out as traffic grows, and unhealthy appliances must be removed from service automatically. Which load balancer type should the solutions architect deploy in front of the appliances?"
+options:
+  - { id: a, text: "An Application Load Balancer with listener rules that forward traffic to the appliances by path" }
+  - { id: b, text: "A Gateway Load Balancer that distributes traffic across the appliance fleet" }
+  - { id: c, text: "A Network Load Balancer with TLS listeners that forward traffic to the appliances" }
+  - { id: d, text: "A Classic Load Balancer with TCP listeners that forward traffic to the appliances" }
+correct: [b]
+explanation: "A Gateway Load Balancer is built to deploy, scale and manage third-party virtual appliances such as firewalls and intrusion detection and prevention systems. It acts as a single entry and exit point for traffic, sends flows to healthy appliances and scales the appliances with demand."
+whyWrong:
+  a: "An Application Load Balancer works at the application layer and routes requests by HTTP content, such as paths and headers. It is not a transparent gateway for all IP packets."
+  c: "A Network Load Balancer works at the fourth layer and balances TCP, UDP and TLS connections to targets. It is not the transparent gateway for all IP packets that firewall appliances need."
+  d: "A Classic Load Balancer is a previous-generation load balancer, and AWS recommends migrating to a current-generation one. It is not the gateway type built for virtual appliances."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+tags: ["load-balancing", "networking"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

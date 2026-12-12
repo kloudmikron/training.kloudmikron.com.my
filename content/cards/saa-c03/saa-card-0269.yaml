@@ -1,0 +1,15 @@
+id: saa-card-0269
+deck: "SAA-C03/d3/Amazon Aurora Serverless"
+bullet: "3.3.k8"
+type: basic
+front: "What happens to an Aurora Serverless cluster whose minimum capacity is set to 0 ACUs?"
+back: "It scales to zero when no workload is running. Aurora Serverless offers a capacity range from 0 to 384 ACUs."
+hint: null
+services: ["Amazon Aurora Serverless"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

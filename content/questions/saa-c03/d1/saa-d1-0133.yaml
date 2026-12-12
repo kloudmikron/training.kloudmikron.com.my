@@ -1,0 +1,32 @@
+id: saa-d1-0133
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k5"
+services: ["Amazon S3", "Amazon EC2", "IAM"]
+difficulty: 1
+type: multi
+caseStudyId: null
+stem: "A company stores documents on a file server that runs on Amazon EC2 and plans to move them to Amazon S3. The security team is updating its list of duties under the AWS shared responsibility model. Which TWO duties will stay with the company after the move to Amazon S3? (Select TWO.)"
+options:
+  - { id: a, text: "Managing the documents, including choosing encryption options" }
+  - { id: b, text: "Applying operating system patches to the servers that store the objects" }
+  - { id: c, text: "Securing the physical facilities that host the storage hardware" }
+  - { id: d, text: "Using IAM tools to apply the right permissions to users and buckets" }
+  - { id: e, text: "Replacing failed disks in the storage layer of the service" }
+correct: [a, d]
+explanation: "Amazon S3 is an abstracted service: AWS operates the infrastructure layer, the operating system and the platforms, and customers use the endpoints to store and retrieve data. Customers stay responsible for managing their data, including encryption options, classifying their assets and using IAM tools to apply the appropriate permissions."
+whyWrong:
+  b: "For abstracted services such as Amazon S3, AWS operates the operating system and platforms, so the company no longer patches any storage servers."
+  c: "Physical and environmental controls are inherited controls that customers fully inherit from AWS for every service."
+  e: "The hardware that runs AWS services is part of security of the cloud, which AWS is responsible for."
+sources:
+  - "https://aws.amazon.com/compliance/shared-responsibility-model/"
+tags: ["shared-responsibility", "multi-answer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

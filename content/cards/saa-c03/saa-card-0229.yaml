@@ -1,0 +1,15 @@
+id: saa-card-0229
+deck: "SAA-C03/d2/AWS Fargate"
+bullet: "2.1.k12"
+type: basic
+front: "On AWS Fargate, what does one Amazon ECS task share with other tasks?"
+back: "Nothing at the host level. Each task runs in its own isolated virtual environment with its own network interface, ephemeral storage, CPU and memory."
+hint: null
+services: ["AWS Fargate"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-security-considerations.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

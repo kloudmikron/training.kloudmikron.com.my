@@ -1,0 +1,31 @@
+id: saa-d4-0144
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s10"
+services: ["Amazon FSx (for all types)", "Amazon EFS", "Amazon EBS", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "Each month, a research team copies a 50 TB input dataset from Amazon S3 to a shared file system, processes it on hundreds of Linux instances for 3 days, writes the results back to Amazon S3 and then deletes the file system. If storage fails during a run, the team can rerun the job from the data in Amazon S3. Which storage choice provides high throughput MOST cost-effectively?"
+options:
+  - { id: a, text: "Amazon EFS Standard storage with Elastic throughput mode" }
+  - { id: b, text: "Amazon FSx for Lustre with a persistent deployment type" }
+  - { id: c, text: "Amazon EBS io2 volumes attached to every instance in the cluster" }
+  - { id: d, text: "Amazon FSx for Lustre with a scratch deployment type" }
+correct: [d]
+explanation: "Scratch FSx for Lustre file systems provide high burst throughput as a shared file system. They are designed for temporary storage and shorter-term processing, and AWS recommends them when you need cost-optimized storage for short-term, processing-heavy workloads. Data on scratch is not replicated, which is acceptable here because the job can be rerun from Amazon S3."
+whyWrong:
+  a: "AWS recommends FSx for Lustre scratch file systems for cost-optimized, short-term, processing-heavy workloads such as this 3-day parallel job, not EFS Standard storage."
+  b: "Persistent file systems are designed for longer-term storage and workloads. Scratch is the option AWS recommends for cost-optimized, short-term, processing-heavy workloads like this one."
+  c: "Separate io2 volumes attached to individual instances do not form one shared file system for the whole cluster."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html"
+tags: ["storage-types", "cost", "hpc"]
+compares: [block-file-object]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

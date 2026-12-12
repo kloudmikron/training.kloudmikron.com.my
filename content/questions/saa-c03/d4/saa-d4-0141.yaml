@@ -1,0 +1,34 @@
+id: saa-d4-0141
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k11"
+services: ["Amazon EFS", "Amazon EBS", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "Twelve Linux Amazon EC2 instances in three Availability Zones must read and write the same project files through a shared POSIX mount path. After about a month, most files are opened only a few times each quarter, but users must still reach them through the same path. Which storage solution is MOST cost-effective?"
+options:
+  - { id: a, text: "Attach one Provisioned IOPS EBS volume to all twelve instances by using EBS Multi-Attach" }
+  - { id: b, text: "Store the files in S3 Standard-IA and change the application to download files through the AWS SDK" }
+  - { id: c, text: "Give each instance its own gp3 EBS volume and copy changed files between instances every night" }
+  - { id: d, text: "Use Amazon EFS with a lifecycle policy that moves files not accessed for 30 days to EFS Infrequent Access" }
+correct: [d]
+explanation: "Amazon EFS is a shared NFS file system that instances in several Availability Zones can mount at the same path. Lifecycle management moves files that are not accessed for a set time into the EFS Infrequent Access storage class, which is cost-optimized for data that is accessed only a few times each quarter, while the files stay in the same file system."
+whyWrong:
+  a: "An EBS volume lives in one Availability Zone and can attach only to instances in that zone, so it cannot serve instances spread across three zones."
+  b: "Amazon S3 is an object storage service, not a shared POSIX file system, so the application would need to change to use it."
+  c: "Separate volumes with nightly copies give no shared file system, leave files out of date during the day and add copy jobs to maintain."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+tags: ["storage-types", "cost"]
+compares: [block-file-object]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

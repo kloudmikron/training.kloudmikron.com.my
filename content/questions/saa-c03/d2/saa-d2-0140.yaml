@@ -1,0 +1,34 @@
+id: saa-d2-0140
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k12"
+services: ["Amazon CloudWatch", "Amazon ECS"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs several services on Amazon ECS with AWS Fargate. During incidents, the operations team cannot tell which service or task is using too much CPU or memory, because the team only sees cluster-wide figures. The team wants CPU, memory, disk and network metrics at the cluster, service and task level with little setup. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Install the AWS X-Ray daemon as a sidecar in every task definition" }
+  - { id: b, text: "Turn on CloudWatch Container Insights for the ECS cluster" }
+  - { id: c, text: "Publish custom metrics from each container with the PutMetricData API" }
+  - { id: d, text: "Create an AWS CloudTrail trail that records all Amazon ECS API calls" }
+correct: [b]
+explanation: "CloudWatch Container Insights collects, aggregates and summarizes metrics and logs from containerized applications. It collects metrics such as CPU, memory, disk and network, and for Amazon ECS it creates aggregated metrics at the cluster, service, task and container level, including clusters on Fargate. It is a built-in feature, so it needs no code changes."
+whyWrong:
+  a: "X-Ray collects data about the requests an application serves, for tracing and analysis. It is not the feature that gives CPU and memory metrics at the service and task level."
+  c: "Publishing custom metrics means writing and maintaining code in every container. Container Insights already creates aggregated metrics at the cluster, service and task level."
+  d: "CloudTrail records actions taken by a user, role or AWS service as events, for auditing. It is not a source of CPU and memory metrics."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html"
+  - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS.html"
+  - "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+tags: ["monitoring", "containers"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

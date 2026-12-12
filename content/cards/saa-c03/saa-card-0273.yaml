@@ -1,0 +1,15 @@
+id: saa-card-0273
+deck: "SAA-C03/d3/Amazon CloudFront"
+bullet: "3.4.k1"
+type: basic
+front: "When does a CloudFront origin group switch from the primary origin to the secondary origin?"
+back: "When the primary origin is unavailable or returns specific HTTP status codes that indicate a failure."
+hint: null
+services: ["Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

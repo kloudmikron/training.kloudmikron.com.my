@@ -1,0 +1,15 @@
+id: saa-card-0234
+deck: "SAA-C03/d2/Amazon API Gateway"
+bullet: "2.1.k1"
+type: basic
+front: "What does an Amazon API Gateway Lambda authorizer receive, and what does it return?"
+back: "It receives the caller's identity, such as a bearer token or request parameters, and returns an IAM policy that allows or denies the call."
+hint: null
+services: ["Amazon API Gateway", "AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

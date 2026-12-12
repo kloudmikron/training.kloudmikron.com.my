@@ -1,0 +1,31 @@
+id: saa-d2-0136
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k3"
+services: ["Amazon CloudFront"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A media company serves video segments through an Amazon CloudFront distribution in front of a custom origin that runs in one AWS Region. Viewers are spread across many continents. Cache hit ratios are good at each edge location, but the origin still receives many requests for the same popular segments from different parts of the CloudFront network, and it struggles during live events. Which change will MOST reduce the load on the origin?"
+options:
+  - { id: a, text: "Add an Amazon ElastiCache cluster in front of the origin and cache segments in it" }
+  - { id: b, text: "Turn on CloudFront Origin Shield in the Region closest to the origin" }
+  - { id: c, text: "Lower the minimum TTL on the cache behavior so that segments refresh more often" }
+  - { id: d, text: "Create a second distribution and split viewers between the two with Amazon Route 53" }
+correct: [b]
+explanation: "Origin Shield is an additional caching layer in the CloudFront network. When it is on, all requests from the CloudFront caching layers to the origin go through Origin Shield, so the same object requested from many locations is fetched from the origin once. This raises the cache hit ratio and reduces load on the origin. AWS recommends choosing the Region with the lowest latency to the origin."
+whyWrong:
+  a: "An ElastiCache cluster is not one of CloudFront's caching layers. CloudFront would still send its requests straight to the origin, so the duplicate requests from different parts of the CloudFront network would not be consolidated."
+  c: "A lower TTL makes edge caches expire objects sooner, which sends more requests to the origin, not fewer."
+  d: "A second distribution adds another set of caches that each fetch from the origin, so the origin would receive more duplicate requests."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html"
+tags: ["caching", "cloudfront"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,33 @@
+id: saa-d1-0130
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.k2"
+services: ["IAM", "AWS STS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company deploys to AWS from a hosted CI/CD service that supports OpenID Connect (OIDC). Today the pipeline uses an IAM user's access keys stored as a secret in the CI service. The security team wants to stop storing long-term AWS credentials outside AWS while letting the pipeline keep its deployment permissions. What should a solutions architect do?"
+options:
+  - { id: a, text: "Keep the IAM user and rotate its access keys every 30 days with an automated job" }
+  - { id: b, text: "Create a permission set in AWS IAM Identity Center and assign it to the pipeline's service account" }
+  - { id: c, text: "Create an Amazon Cognito user pool and give the pipeline a user name and password to sign in" }
+  - { id: d, text: "Create an IAM OIDC identity provider for the CI service and an IAM role that trusts it for the pipeline to assume" }
+correct: [d]
+explanation: "With OIDC federation, the pipeline receives a JSON Web Token from its OIDC-compatible identity provider and exchanges it for temporary AWS security credentials that map to an IAM role. An IAM OIDC identity provider sets up trust between the provider and the account, and the role grants only the permissions needed, so no long-term credentials are embedded in the CI service."
+whyWrong:
+  a: "Rotating keys shortens their life, but the pipeline still stores long-term access keys outside AWS, which the security team wants to end."
+  b: "IAM Identity Center permission sets assign access to AWS accounts for users and groups in your organization. They are not how an OIDC token from a CI service is exchanged for temporary credentials."
+  c: "A user name and password stored in the pipeline is still a long-lived credential kept outside AWS, so it does not meet the security team's goal."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html"
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html"
+tags: ["federation", "iam"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

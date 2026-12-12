@@ -1,0 +1,15 @@
+id: saa-card-0215
+deck: "SAA-C03/d1/Amazon EC2"
+bullet: "1.1.k5"
+type: cloze
+front: "Under the shared responsibility model, {{c1::physical and environmental}} controls are inherited controls that the customer fully inherits from AWS."
+back: "Shared controls, such as patch management, apply to both AWS and the customer in separate contexts."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://aws.amazon.com/compliance/shared-responsibility-model/"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

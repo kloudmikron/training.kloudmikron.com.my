@@ -1,0 +1,32 @@
+id: saa-d4-0143
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s6"
+services: ["Amazon EBS", "Amazon EC2"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A project has ended, and a company must keep the final Amazon EBS snapshot of each of its 40 volumes for 3 years for audits. The snapshots will probably never be restored, and if an auditor asks for one, the restore is not time-sensitive. Which solution is MOST cost-effective?"
+options:
+  - { id: a, text: "Keep the snapshots in the standard snapshot tier and add a tag that marks them for audit" }
+  - { id: b, text: "Move the snapshots to the Amazon EBS Snapshots Archive tier" }
+  - { id: c, text: "Copy the snapshots to a second AWS Region and delete the copies in the first Region" }
+  - { id: d, text: "Keep the volumes but change each one to the Cold HDD (sc1) volume type" }
+correct: [b]
+explanation: "Amazon EBS Snapshots Archive offers up to 75 percent lower snapshot storage costs for snapshots that are kept for 90 days or longer and rarely accessed, such as end-of-project snapshots. An archived snapshot must be restored to the standard tier before use, which is acceptable because audit restores are not time-sensitive."
+whyWrong:
+  a: "A tag only labels the snapshot. It stays in the standard tier, which costs more than the archive tier for snapshots kept for years and rarely used."
+  c: "Copying snapshots to another Region adds data transfer charges and keeps them in the standard tier, so it does not lower long-term storage cost."
+  d: "Keeping volumes means paying for provisioned volume storage for 3 years, which costs more than storing archived snapshots of the data."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+  - "https://aws.amazon.com/ebs/pricing/"
+tags: ["backup", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,32 @@
+id: saa-d2-0153
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.k4"
+services: ["AWS Backup", "Amazon RDS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs an internal HR application on Amazon EC2 with an Amazon RDS database in one AWS Region. For disaster recovery to a second Region, the business accepts an RPO of 24 hours and an RTO of 12 hours. It wants the LOWEST ongoing cost and no resources running in the second Region. Which strategy meets these requirements?"
+options:
+  - { id: a, text: "Warm standby, with a scaled-down copy of the application running in the second Region" }
+  - { id: b, text: "Backup and restore, with AWS Backup copying daily backups to the second Region" }
+  - { id: c, text: "Pilot light, with a cross-Region read replica and stopped application servers" }
+  - { id: d, text: "Multi-site active/active, with traffic served from both Regions at all times" }
+correct: [b]
+explanation: "Backup and restore is the low-cost, low-complexity end of the four disaster recovery strategies. AWS Backup can copy backups to other AWS Regions automatically as part of a scheduled backup plan. Daily copies meet the 24-hour RPO, and the application can be restored from them within the 12-hour RTO, with nothing running in the second Region until then."
+whyWrong:
+  a: "Warm standby keeps a scaled-down but fully functional copy of the environment running in the other Region all the time, which the company does not want."
+  c: "With pilot light, resources for data replication such as databases are always on in the second Region. The company wants no resources running there."
+  d: "Multi-site active/active serves traffic from all Regions and is described as the most complex and costly approach."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+tags: ["disaster-recovery"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

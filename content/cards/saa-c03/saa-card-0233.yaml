@@ -1,0 +1,15 @@
+id: saa-card-0233
+deck: "SAA-C03/d3/Amazon Aurora"
+bullet: "3.3.s4"
+type: basic
+front: "Where does Amazon Aurora keep the data in its cluster volume?"
+back: "In copies spread across three Availability Zones in one AWS Region, so data is highly durable."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

@@ -1,0 +1,15 @@
+id: saa-card-0247
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.k6"
+type: basic
+front: "During an Amazon RDS Multi-AZ DB instance failover, what does RDS change so that clients reach the standby?"
+back: "The DNS record of the DB instance, which then points to the standby. Clients must re-establish their connections."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

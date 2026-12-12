@@ -1,0 +1,15 @@
+id: saa-card-0210
+deck: "SAA-C03/d4/Amazon CloudWatch"
+bullet: "4.4.s5"
+type: basic
+front: "Which NAT gateway CloudWatch metric shows traffic going to the internet from clients behind the gateway?"
+back: "BytesOutToDestination. A value greater than zero means clients behind the NAT gateway are sending traffic to the internet."
+hint: null
+services: ["Amazon CloudWatch", "Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/metrics-dimensions-nat-gateway.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11

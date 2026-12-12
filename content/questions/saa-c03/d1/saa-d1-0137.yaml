@@ -1,0 +1,33 @@
+id: saa-d1-0137
+exam: SAA-C03
+domain: d1
+task: "1.2"
+bullet: "1.2.k2"
+services: ["Amazon VPC", "AWS PrivateLink", "Amazon S3", "AWS Direct Connect"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "On-premises servers connect to a VPC in us-east-1 through AWS Direct Connect with a private virtual interface. The servers must upload files to Amazon S3 in us-east-1 without using the public internet or public S3 endpoints. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Create a gateway VPC endpoint for Amazon S3 and add the on-premises network to its route table" }
+  - { id: b, text: "Create a NAT gateway in the VPC and route the on-premises S3 traffic through it" }
+  - { id: c, text: "Create an interface VPC endpoint for Amazon S3 and have the servers send requests to it over Direct Connect" }
+  - { id: d, text: "Turn on S3 Transfer Acceleration and use the accelerate endpoint from the data center" }
+correct: [c]
+explanation: "AWS PrivateLink for Amazon S3 provides interface endpoints with private IP addresses from subnets in the VPC, and requests through them stay on the Amazon network. Interface endpoints in the VPC can also be reached from on-premises applications through AWS Direct Connect or Site-to-Site VPN, so the servers can use the endpoint without the public internet."
+whyWrong:
+  a: "A gateway endpoint is a target in the VPC's route tables for traffic from the VPC. The S3 documentation lists it as not allowing access from on premises, unlike an interface endpoint."
+  b: "A NAT gateway sends traffic out to the public internet and public S3 endpoints, which the requirement forbids."
+  d: "Transfer Acceleration speeds up transfers over long distances by using CloudFront edge locations. It does not give the on-premises servers a private path to S3 over Direct Connect."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+tags: ["networking", "private-access"]
+compares: [vpc-endpoints]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

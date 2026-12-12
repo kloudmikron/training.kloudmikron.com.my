@@ -1,0 +1,31 @@
+id: saa-d1-0146
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s4"
+services: ["AWS KMS", "Amazon EBS"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company encrypts Amazon EBS volumes with a customer managed AWS KMS key. Developers' IAM roles need permission to use the key so that they can attach encrypted volumes to their EC2 instances. The security team wants that permission to work only when Amazon EC2 uses the key on the developers' behalf, not when a developer calls AWS KMS directly to decrypt data. What should a solutions architect add to the key policy statement?"
+options:
+  - { id: a, text: "A kms:ViaService condition that allows requests only through Amazon EC2 in the Region" }
+  - { id: b, text: "A kms:CallerAccount condition that allows requests only from the company's account" }
+  - { id: c, text: "An aws:SourceIp condition that allows requests only from the corporate IP range" }
+  - { id: d, text: "Automatic key rotation, so that the key material changes every year" }
+correct: [a]
+explanation: "The kms:ViaService condition key limits use of a KMS key to requests from the AWS services that you specify. AWS documents this pattern for Amazon EBS: a key policy statement allows key use only for requests that come through Amazon EC2 in a Region. Developers can still attach encrypted volumes, but direct calls to AWS KMS from their roles are not allowed by that statement."
+whyWrong:
+  b: "kms:CallerAccount limits which AWS account the caller belongs to. Developers are in that account, so they could still call AWS KMS directly."
+  c: "An IP condition limits where a request comes from, not which service makes it, so developers on the corporate network could still call AWS KMS directly."
+  d: "Key rotation changes the cryptographic material of the key. It does not change who can use the key or how."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html"
+tags: ["kms", "key-policy"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

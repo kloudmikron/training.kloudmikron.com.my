@@ -1,0 +1,31 @@
+id: saa-d3-0144
+exam: SAA-C03
+domain: d3
+task: "3.5"
+bullet: "3.5.s7"
+services: ["AWS Glue", "Amazon S3"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company runs an AWS Glue ETL job each night that reads new .csv files from an Amazon S3 prefix and writes them as Parquet to a data lake. The .csv files stay in the prefix after processing because an audit team needs them. As the prefix grows, each run takes longer and costs more, and the data lake now contains duplicate rows from files processed on earlier nights. Which solution will fix both problems with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Add an S3 Lifecycle rule that moves processed .csv files to S3 Glacier Deep Archive" }
+  - { id: b, text: "Turn on job bookmarks for the Glue job so that each run processes only new files" }
+  - { id: c, text: "Add a step to the job that deletes duplicate rows from the Parquet output after each run" }
+  - { id: d, text: "Use an AWS Lambda function to copy each new file to a separate prefix for the job" }
+correct: [b]
+explanation: "AWS Glue job bookmarks persist state information from each job run and prevent the reprocessing of old data, so a scheduled job processes only the new data when it runs again. The job reads only files added since the last run, which shortens the runs and stops duplicate rows, and the .csv files can stay in place for the audit team."
+whyWrong:
+  a: "A Lifecycle rule changes the storage class of objects but does not tell the Glue job which files it has already processed. Job bookmarks track that."
+  c: "Removing duplicate rows afterwards cleans the output, but the job still reprocesses old files, so runs stay long and costly. Bookmarks prevent the reprocessing."
+  d: "A copy function and a second prefix add code and storage to manage, when job bookmarks already track what Glue has processed."
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html"
+tags: ["etl", "glue"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

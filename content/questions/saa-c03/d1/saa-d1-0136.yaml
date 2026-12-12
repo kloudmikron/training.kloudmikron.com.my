@@ -1,0 +1,31 @@
+id: saa-d1-0136
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s5"
+services: ["IAM", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An application role in Account A must read objects from an Amazon S3 bucket in Account B. The bucket policy in Account B grants s3:GetObject to the role's ARN, but requests from the role are still denied. The role's permissions policy in Account A allows only Amazon DynamoDB actions. No SCPs or explicit deny statements apply. What should a solutions architect do?"
+options:
+  - { id: a, text: "Make the bucket in Account B public for GetObject requests and remove the bucket policy" }
+  - { id: b, text: "Add an identity-based policy to the role in Account A that allows s3:GetObject on the bucket's objects" }
+  - { id: c, text: "Replace the bucket policy with an S3 access control list that grants the role's account read access" }
+  - { id: d, text: "Create an IAM user in Account B and give its access keys to the application in Account A" }
+correct: [b]
+explanation: "For cross-account access, the identity-based policy of the requester in Account A must allow the request, and the resource-based policy in Account B must allow the requester. There must be policies in both accounts that allow the operation, otherwise the request fails. The bucket policy already allows the role, so the role's own permissions are what is missing."
+whyWrong:
+  a: "Making the bucket public exposes the data to everyone, which is far beyond what one role needs."
+  c: "Granting through an ACL instead of the bucket policy still leaves the role's own policy without S3 permissions, so cross-account access still fails."
+  d: "Long-term access keys shared across accounts are harder to rotate and audit than a role with temporary credentials."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
+tags: ["cross-account", "iam"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"
