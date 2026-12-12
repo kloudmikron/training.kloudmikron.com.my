@@ -415,3 +415,9 @@ Branch content/scenario-first-batch-1. 63 cards edited in place (id, deck, bulle
 - 0153 (dr-strategies comparison) now picks warm standby; 0020 and 0023 already test active/active and backup and restore.
 - Acronyms spelled out, full form first, on the first mention on each side (same policy as batches 1 and 2).
 - Checks: content:check link check passed for every source and alternative source (0236 alternative link fixed after a 404); 0 errors in the SAA-C03 section, 5 warnings (coverage and comparison-card counts drop while the cards are draft; all 32 confusable groups now wait on review). content:check exits 1 only because src/shared/cards.generated.json is stale; content:bundle not run, as briefed. npm test 195 passed.
+
+## 2026-12-12 · Scenario-first review — verity
+- 270 rewritten cards checked against their cited AWS pages and alternative sources: 269 published (reviewer verity, reviewedAt 2026-12-12), 1 left as draft.
+- Fixes: 0105 product name (Amazon Quick Sight, per the Quick user guide); 0252 alternative note; 9 broken alternative source links replaced (0007, 0038, 0086, 0118, 0142, 0199, 0208, 0232, 0270).
+- Stays draft: 0154. Its back says every AWS Region has at least three Availability Zones, which the cited page does not support for every Region; it needs a new deciding fact before it ships.
+- Deck after review: 272 published cards, 1 draft.
