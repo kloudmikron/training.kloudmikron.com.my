@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-12 · Focused screens and three-button flash cards (decision 0016)
+- Flash cards: after the answer, just **Not yet**, **Got it** and **Skip, I know this** (keys 1, 2, 3). Hard, Easy and the "next in" times are gone.
+- Flash-card home: one **Start studying** button with today's numbers; topics and settings fold away.
+- Exams: rules fold under "How it works"; the question screen keeps only Previous and Next, with Review in the question list.
+- Phones: bottom tab bar with icons, bigger buttons and answer tiles, actions fixed within thumb reach. The menu hides during a study session or exam.
+
 ### 2026-12-12 · Design system: Sage + Amber (decision 0015)
 - New look: ivory and sage with amber for flagged questions, Inter font (self-hosted), pill buttons and soft cards. See `docs/DESIGN.md`.
 - Dark mode follows the device, with a Theme switch in the footer (Match device / Light / Dark). The choice stays on the device.

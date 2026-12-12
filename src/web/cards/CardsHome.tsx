@@ -56,7 +56,7 @@ export function CardsHome({ headingRef }: { headingRef: RefObject<HTMLHeadingEle
         <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
           {t("cards.title")}
         </h1>
-        <p className="text-muted-foreground">{t("cards.intro")}</p>
+        <p className="hidden text-muted-foreground sm:block">{t("cards.intro")}</p>
       </div>
 
       <div aria-live="polite">
@@ -79,31 +79,47 @@ export function CardsHome({ headingRef }: { headingRef: RefObject<HTMLHeadingEle
 
       {data && (
         <>
-          <Today data={data} />
-
-          {active && (
-            <section aria-labelledby="active-session" className="space-y-3 rounded-md border border-border p-4">
-              <h2 id="active-session" className="text-lg font-semibold">
-                {t("cards.session.heading")}
-              </h2>
-              <p>{t("cards.session.summary", { deck: deckName(active.deck, data), remaining: active.remaining })}</p>
-              <div className="flex flex-wrap gap-3">
-                <Button onClick={() => navigate(PATHS.study)}>{t("cards.session.continue")}</Button>
-                <Button
-                  variant="outline"
-                  onClick={async () => {
-                    await endSession();
-                    await load();
-                  }}
-                >
-                  {t("cards.session.end")}
-                </Button>
-              </div>
+          {data.exams.map((exam) => (
+            <section key={exam.code} aria-labelledby="today" className="space-y-5 rounded-3xl border border-border bg-card p-5 sm:p-6">
+              <Today data={data} />
+              {active ? (
+                <div className="space-y-3">
+                  <p>{t("cards.session.summary", { deck: deckName(active.deck, data), remaining: active.remaining })}</p>
+                  <Button onClick={() => navigate(PATHS.study)} className="min-h-14 w-full text-base">
+                    {t("cards.session.continue")}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="w-full"
+                    onClick={async () => {
+                      await endSession();
+                      await load();
+                    }}
+                  >
+                    {t("cards.session.end")}
+                  </Button>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <Button onClick={() => begin(exam.all.deck)} disabled={busy} className="min-h-14 w-full text-base">
+                    {t("cards.start")}
+                    <span className="sr-only">: {t("cards.decks.all", { exam: exam.code })}</span>
+                  </Button>
+                  <p className="text-center text-sm text-muted-foreground">{stats(exam.all)}</p>
+                </div>
+              )}
+              {exam.all.skipped > 0 && (
+                <p className="text-center">
+                  <Button variant="link" className="text-sm" onClick={() => restore(exam.all.deck)}>
+                    {t("cards.decks.restore", { n: exam.all.skipped })}
+                  </Button>
+                </p>
+              )}
             </section>
-          )}
+          ))}
 
           {pending && active && (
-            <div role="group" aria-labelledby="replace-title" className="space-y-3 rounded-md border border-destructive p-4">
+            <div role="group" aria-labelledby="replace-title" className="space-y-3 rounded-3xl border border-destructive p-5">
               <h2 id="replace-title" ref={confirmHeading} tabIndex={-1} className="font-semibold outline-none">
                 {t("cards.replace.title")}
               </h2>
@@ -120,20 +136,25 @@ export function CardsHome({ headingRef }: { headingRef: RefObject<HTMLHeadingEle
           )}
 
           {data.exams.map((exam) => (
-            <section key={exam.code} aria-labelledby={`decks-${exam.code}`} className="space-y-4">
-              <h2 id={`decks-${exam.code}`} className="text-lg font-semibold">
-                {t("cards.decks.heading")}: {exam.code} {exam.name}
-              </h2>
-              <ul className="divide-y divide-border rounded-md border border-border">
-                {[{ ...exam.all, label: t("cards.decks.all", { exam: exam.code }) }, ...exam.domains.map((d) => ({ ...d, label: d.name }))].map((d) => (
-                  <DeckRow key={d.deck} stats={d} label={d.label} busy={busy} onStudy={begin} onRestore={restore} />
-                ))}
-              </ul>
-              <ServicePicker exam={exam} busy={busy} onStudy={begin} />
-            </section>
+            <details key={exam.code} className="group rounded-3xl border border-border bg-card">
+              <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.decks.byTopic")}</summary>
+              <div className="space-y-5 px-5 pb-5">
+                <ul className="divide-y divide-border">
+                  {exam.domains.map((d) => (
+                    <DeckRow key={d.deck} stats={d} label={d.name} busy={busy} onStudy={begin} onRestore={restore} />
+                  ))}
+                </ul>
+                <ServicePicker exam={exam} busy={busy} onStudy={begin} />
+              </div>
+            </details>
           ))}
 
-          <NewPerDay value={data.settings.newPerDay} onSaved={load} />
+          <details className="rounded-3xl border border-border bg-card">
+            <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.settings.heading")}</summary>
+            <div className="px-5 pb-5">
+              <NewPerDay value={data.settings.newPerDay} onSaved={load} />
+            </div>
+          </details>
         </>
       )}
     </div>
@@ -146,29 +167,32 @@ function Today({ data }: { data: Overview }) {
     [t("cards.today.due"), String(today.due)],
     [t("cards.today.newLeft"), String(today.newLeft)],
     [t("cards.today.reviewed"), String(today.reviewed)],
-    [t("cards.today.streak"), today.streak === 1 ? t("cards.today.streakDay") : t("cards.today.streakDays", { n: today.streak })],
-    [t("cards.today.retention"), today.retention === null ? t("cards.today.retentionNone") : `${Math.round(today.retention * 100)}%`],
   ];
+  const streak = today.streak === 1 ? t("cards.today.streakDay") : t("cards.today.streakDays", { n: today.streak });
+  const recall = today.retention === null ? t("cards.today.retentionNone") : `${Math.round(today.retention * 100)}%`;
   return (
-    <section aria-labelledby="today" className="space-y-3">
-      <h2 id="today" className="text-lg font-semibold">
+    <div className="space-y-3">
+      <h2 id="today" className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
         {t("cards.today.heading")}
       </h2>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="today">
+      <dl className="grid grid-cols-3 gap-2 text-center" data-testid="today">
         {items.map(([k, v]) => (
-          <div key={k} className="rounded-md border border-border p-3">
-            <dt className="text-sm text-muted-foreground">{k}</dt>
-            <dd className="text-lg font-semibold">{v}</dd>
+          <div key={k} className="flex flex-col-reverse gap-1 rounded-2xl bg-muted px-2 py-3">
+            <dt className="text-xs leading-tight text-muted-foreground">{k}</dt>
+            <dd className="text-2xl font-semibold tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>
-    </section>
+      <p className="text-center text-sm text-muted-foreground">
+        {t("cards.today.streak")}: {streak} · {t("cards.today.retention")}: {recall}
+      </p>
+    </div>
   );
 }
 
 function DeckRow({ stats: d, label, busy, onStudy, onRestore }: { stats: DeckStats; label: string; busy: boolean; onStudy: (deck: string) => void; onRestore: (deck: string) => void }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 p-3">
+    <li className="flex flex-wrap items-center justify-between gap-3 py-3">
       <div>
         <p className="font-medium">{label}</p>
         <p className="text-sm text-muted-foreground">{stats(d)}</p>
@@ -192,7 +216,7 @@ function ServicePicker({ exam, busy, onStudy }: { exam: Overview["exams"][number
   if (!exam.services.length) return null;
   return (
     <div className="space-y-2">
-      <h3 className="font-semibold">{t("cards.decks.byService")}</h3>
+      <h3 className="pt-2 font-semibold">{t("cards.decks.byService")}</h3>
       <div className="flex flex-wrap items-end gap-3">
         <div className="grid gap-2">
           <Label htmlFor={id}>{t("cards.decks.service")}</Label>
@@ -228,10 +252,7 @@ function NewPerDay({ value, onSaved }: { value: number; onSaved: () => void }) {
     if (!isError(r)) onSaved();
   }
   return (
-    <section aria-labelledby="card-settings" className="space-y-3 border-t border-border pt-6">
-      <h2 id="card-settings" className="text-lg font-semibold">
-        {t("cards.settings.heading")}
-      </h2>
+    <section aria-label={t("cards.settings.heading")} className="space-y-3">
       <form onSubmit={save} className="flex flex-wrap items-end gap-3">
         <div className="grid gap-2">
           <Label htmlFor="new-per-day">{t("cards.settings.newPerDay")}</Label>

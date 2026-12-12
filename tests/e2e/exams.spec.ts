@@ -39,6 +39,7 @@ test("mock exam: answer, flag, navigate, resume after reload, review, submit, re
   await page.getByRole("link", { name: "Continue SAA-C03 mock exam" }).click();
   await expect(page.getByRole("heading", { name: "Question 2 of 65" })).toBeVisible();
 
+  await page.getByText(/All questions/).click(); // Review lives in the question list, keeping the bottom bar to Previous / Next
   await page.getByRole("button", { name: "Review answers" }).click();
   await expect(page.getByRole("heading", { name: "Review your answers" })).toBeFocused();
   await expect(page.getByTestId("review-counts")).toHaveText("1 answered · 64 not answered · 1 flagged");

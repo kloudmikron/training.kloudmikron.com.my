@@ -148,17 +148,21 @@ function InProgress({ items, now }: { items: AttemptSummary[]; now: number }) {
 function FullExam({ exam, busy, onStart }: { exam: ExamInfo; busy: boolean; onStart: (b: StartAttempt) => void }) {
   const rules = raw<string[]>("exams.full.rules").map((r) => r.replace("{count}", String(exam.questionCount)).replace("{minutes}", String(exam.durationMinutes)));
   return (
-    <section aria-labelledby={`full-${exam.code}`} className="space-y-4">
+    <section aria-labelledby={`full-${exam.code}`} className="space-y-4 rounded-3xl border border-border bg-card p-5 sm:p-6">
       <h2 id={`full-${exam.code}`} className="text-lg font-semibold">
         {t("exams.full.heading", { exam: exam.code, name: exam.name })}
       </h2>
-      <ul className="list-disc space-y-1 pl-5" data-testid="exam-rules">
-        {rules.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
-      <p className="text-sm text-muted-foreground">{t("legal.disclaimer")}</p>
-      <Button onClick={() => onStart({ exam: exam.code, mode: "full" })} disabled={busy || exam.available < exam.questionCount}>
+      <p className="text-muted-foreground">{t("exams.full.summary", { count: exam.questionCount, minutes: exam.durationMinutes })}</p>
+      <details className="text-sm">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">{t("exams.full.howItWorks")}</summary>
+        <ul className="list-disc space-y-1 pt-2 pl-5" data-testid="exam-rules">
+          {rules.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      </details>
+      <p className="text-xs text-muted-foreground">{t("legal.disclaimer")}</p>
+      <Button onClick={() => onStart({ exam: exam.code, mode: "full" })} disabled={busy || exam.available < exam.questionCount} className="min-h-14 w-full text-base sm:min-h-11 sm:w-auto sm:text-sm">
         {t("exams.full.start")}
       </Button>
     </section>
@@ -182,7 +186,7 @@ function Drill({ exam, busy, onStart }: { exam: ExamInfo; busy: boolean; onStart
   }
 
   return (
-    <section aria-labelledby={`drill-${exam.code}`} className="space-y-4 border-t border-border pt-6">
+    <section aria-labelledby={`drill-${exam.code}`} className="space-y-4 rounded-3xl border border-border bg-card p-5 sm:p-6">
       <h2 id={`drill-${exam.code}`} className="text-lg font-semibold">
         {t("exams.drill.heading")}
       </h2>
@@ -217,7 +221,7 @@ function Drill({ exam, busy, onStart }: { exam: ExamInfo; busy: boolean; onStart
           <input id={ids.timed} type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} className="size-6 accent-primary" />
           <Label htmlFor={ids.timed}>{t("exams.drill.timed")}</Label>
         </div>
-        <Button type="submit" variant="outline" disabled={busy || !counts.length}>
+        <Button type="submit" variant="outline" disabled={busy || !counts.length} className="min-h-14 w-full text-base sm:min-h-11 sm:w-auto sm:text-sm">
           {t("exams.drill.start")}
         </Button>
       </form>
