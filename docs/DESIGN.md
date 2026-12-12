@@ -65,6 +65,7 @@ The mood board's sage `#6B7F6E` gives white text only 4.30:1, so the primary is 
 - The study screen is one screen tall with no page scrolling; card text shrinks to fit (decision 0017).
 - Rows with a button: text takes `min-w-0 flex-1`, the button `shrink-0`; pickers are `w-full min-w-0`.
 - Under 640 px the main menu is a bottom tab bar with icons (Flash cards, Exams, Account).
+- Installed app (decision 0020): icon is the "KM" monogram on sage with an amber bar. The header, study screen and tab bar pad for the notch and home bar (`env(safe-area-inset-*)`). "Install app" lives only on Account.
 - Primary actions are 56 px tall and full width; the card and exam actions stick to the bottom
   of the screen, within thumb reach, above the phone's home bar (`safe-area-inset-bottom`).
 - Answer options are 56 px+ tiles with a 24 px radius; cards use a 24 px radius.

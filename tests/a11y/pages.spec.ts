@@ -52,6 +52,16 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
       expect(await scan(page)).toEqual([]);
 
+      // With the browser offering install, the Install app section shows (decision 0020).
+      await page.evaluate(() => {
+        const e = new Event("beforeinstallprompt", { cancelable: true }) as Event & Record<string, unknown>;
+        e.prompt = async () => {};
+        e.userChoice = Promise.resolve({ outcome: "dismissed" });
+        window.dispatchEvent(e);
+      });
+      await expect(page.getByRole("button", { name: "Install app" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+
       await page.getByRole("button", { name: "Delete my account" }).click();
       await expect(page.getByRole("heading", { name: "Delete your account?" })).toBeVisible();
       expect(await scan(page)).toEqual([]);

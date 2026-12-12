@@ -12,6 +12,7 @@ import { ExamAttempt } from "./exams/ExamAttempt.tsx";
 import { ExamsHome } from "./exams/ExamsHome.tsx";
 import { attemptIdFrom } from "./exams/format.ts";
 import { t } from "./i18n/index.ts";
+import { promptInstall, useInstallState } from "./pwa.ts";
 import { linkClick, navigate, navigatedInApp, PATHS, usePath } from "./router.ts";
 
 /** Empty outside production builds: no widget, and the local Worker has no Turnstile secret. */
@@ -232,6 +233,31 @@ function SignIn({ onSignedIn, focusOnMount }: { onSignedIn: (u: User) => void; f
   );
 }
 
+/** "Install app" on the Account screen (decision 0020). Hidden where the browser can't install. */
+function InstallApp() {
+  const state = useInstallState();
+  if (state === "unavailable") return null;
+  return (
+    <section aria-labelledby="install-app" className="space-y-2 border-t border-border pt-6" data-testid="install-app">
+      <h2 id="install-app" className="text-lg font-semibold">
+        {t("install.heading")}
+      </h2>
+      {state === "installed" ? (
+        <p className="text-sm text-muted-foreground">{t("install.installed")}</p>
+      ) : state === "ios" ? (
+        <p className="text-sm text-muted-foreground">{t("install.ios")}</p>
+      ) : (
+        <>
+          <p className="text-sm text-muted-foreground">{t("install.help")}</p>
+          <Button variant="outline" onClick={() => void promptInstall()}>
+            {t("install.button")}
+          </Button>
+        </>
+      )}
+    </section>
+  );
+}
+
 function Account({ user, onSignedOut, onDeleted, headingRef: heading }: { user: User; onSignedOut: () => void; onDeleted: () => void; headingRef: RefObject<HTMLHeadingElement | null> }) {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -261,11 +287,11 @@ function Account({ user, onSignedOut, onDeleted, headingRef: heading }: { user: 
           {t("account.title")}
         </h1>
         <p data-testid="signed-in-as">{t("account.signedInAs", { email: user.email })}</p>
-        <p className="text-muted-foreground">{t("account.comingSoon")}</p>
         <Button variant="outline" onClick={async () => { await logout(); onSignedOut(); }}>
           {t("account.signOut")}
         </Button>
       </div>
+      <InstallApp />
       <section aria-labelledby="your-data" className="space-y-4 border-t border-border pt-6">
         <h2 id="your-data" className="text-lg font-semibold">
           {t("account.yourData")}
@@ -333,7 +359,7 @@ export function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-background focus:px-3 focus:py-2">
         {t("app.skipToContent")}
       </a>
-      <header className={`shrink-0 border-b border-border px-4 ${fullScreen ? "py-2 sm:py-3" : "py-3 sm:py-4"}`}>
+      <header className={`shrink-0 border-b border-border px-4 ${fullScreen ? "pb-2 [padding-top:max(0.5rem,env(safe-area-inset-top))] sm:py-3" : "pb-3 [padding-top:max(0.75rem,env(safe-area-inset-top))] sm:py-4"}`}>
         <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-6">
           <div>
             <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="text-lg font-semibold tracking-tight">
@@ -366,7 +392,7 @@ export function App() {
       </header>
       <main
         id="main"
-        className={`mx-auto w-full max-w-2xl px-4 ${fullScreen ? "flex min-h-0 flex-1 flex-col py-3 sm:py-6 [&>*:last-child]:min-h-0 [&>*:last-child]:flex-1" : focus ? "min-h-[calc(100dvh-3.5rem)] py-6 sm:min-h-0 sm:py-8" : "py-6 sm:py-8"}`}
+        className={`mx-auto w-full max-w-2xl px-4 ${fullScreen ? "flex min-h-0 flex-1 flex-col pt-3 [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))] sm:py-6 [&>*:last-child]:min-h-0 [&>*:last-child]:flex-1" : focus ? "min-h-[calc(100dvh-3.5rem)] py-6 sm:min-h-0 sm:py-8" : "py-6 sm:py-8"}`}
       >
         {notice && (
           <p role="status" className="mb-6 rounded-md border border-border px-3 py-2 text-sm">
@@ -393,7 +419,7 @@ export function App() {
         )}
       </main>
       {!fullScreen && <Footer />}
-      {user && !focus && <div aria-hidden="true" className="h-16 sm:hidden" />}
+      {user && !focus && <div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-bottom))] sm:hidden" />}
     </div>
   );
 }
