@@ -1,14 +1,21 @@
 id: saa-card-0004
 deck: "SAA-C03/d1/Amazon Macie"
 bullet: "1.2.k5"
-type: basic
-front: "What does Amazon Macie do?"
-back: "Discovers sensitive data, such as personally identifiable information (PII), in Amazon S3 by using machine learning and pattern matching."
+type: scenario
+front: "A client must find which of its Amazon Simple Storage Service (Amazon S3) buckets hold personal data such as names and card numbers. What should they implement?"
+back: "Amazon Macie. It discovers sensitive data, such as personally identifiable information (PII), in Amazon Simple Storage Service (Amazon S3) using machine learning and pattern matching."
 hint: null
 services: ["Amazon Macie"]
 sources: ["https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"]
+alternatives:
+  - answer: "Amazon Comprehend personally identifiable information (PII) detection on text you send it"
+    note: "Works on any text, but you build the pipeline that reads the objects."
+    source: "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
+  - answer: "AWS Glue sensitive data detection in extract, transform and load (ETL) jobs"
+    note: "Finds and can mask data as it is processed, but only in Glue jobs you run."
+    source: "https://docs.aws.amazon.com/glue/latest/dg/detect-PII.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

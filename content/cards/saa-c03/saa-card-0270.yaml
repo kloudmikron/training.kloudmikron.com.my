@@ -1,13 +1,17 @@
 id: saa-card-0270
 deck: "SAA-C03/d3/AWS Direct Connect"
 bullet: "3.4.k4"
-type: basic
-front: "What does MACsec add to an AWS Direct Connect connection?"
-back: "Layer 2 point-to-point encryption over the cross-connect to AWS, with data confidentiality, data integrity and data origin authenticity."
+type: scenario
+front: "A client needs line-rate encryption on its dedicated AWS Direct Connect connection, without the throughput limits of VPN tunnels. What fits?"
+back: "MACsec on a supported dedicated connection. It adds Layer 2 point-to-point encryption over the cross-connect, with confidentiality, integrity and origin authenticity."
 hint: null
 services: ["AWS Direct Connect"]
 sources: ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"]
 compares: []
+alternatives:
+  - answer: "An AWS Site-to-Site Virtual Private Network (VPN) over Direct Connect"
+    note: "Works on any connection, but each tunnel has a bandwidth limit."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html"
 status: published
 author: quill
 reviewer: verity

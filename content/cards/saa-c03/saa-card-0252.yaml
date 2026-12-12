@@ -1,13 +1,17 @@
 id: saa-card-0252
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.s1"
-type: basic
-front: "Name a task that needs the root user even when IAM administrators exist."
-back: "Restoring IAM permissions after the only IAM administrator revokes their own, or closing a standalone account that is not in AWS Organizations."
+type: scenario
+front: "A standalone account's only AWS Identity and Access Management (IAM) administrator removed their own permissions by mistake. How can the client restore access?"
+back: "Sign in as the root user and restore the AWS Identity and Access Management (IAM) permissions. This is one of the tasks that needs the root user."
 hint: null
 services: ["IAM"]
 sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"]
 compares: []
+alternatives:
+  - answer: "Centralized root access from the organization's management account"
+    note: "Lets the management account recover root access for a member account, but only in AWS Organizations."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
 status: published
 author: quill
 reviewer: verity

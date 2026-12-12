@@ -1,14 +1,21 @@
 id: saa-card-0007
 deck: "SAA-C03/d1/AWS KMS"
 bullet: "1.3.k4"
-type: cloze
-front: "AWS KMS automatic key rotation defaults to every {{c1::365 days}}; you can set a rotation period from {{c2::90 to 2,560 days}}."
-back: "If RotationPeriodInDays isn't specified when rotation is enabled, KMS uses 365 days."
+type: scenario
+front: "A compliance rule says the key protecting a client's data must rotate automatically every 90 days, with no custom code. What should they implement?"
+back: "A customer managed key in AWS Key Management Service (AWS KMS) with automatic rotation set to a 90-day period. KMS rotates the key material on schedule, and older material still decrypts existing data."
 hint: null
 services: ["AWS KMS"]
 sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html","https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.html"]
+alternatives:
+  - answer: "AWS KMS on-demand rotation, started by an Amazon EventBridge schedule and an AWS Lambda function"
+    note: "Works, but you build and maintain the schedule and the code yourself."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.html"
+  - answer: "Manual rotation: create a new KMS key and repoint the alias"
+    note: "Full control of timing, but every app must use the alias and you manage old keys."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys-manually.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,15 +1,25 @@
 id: saa-card-0153
 deck: "SAA-C03/d2/AWS Backup"
 bullet: "2.2.s6"
-type: basic
-front: "How do the four DR strategies compare on cost and on recovery time and recovery point objectives?"
-back: "Backup and restore (AWS Backup): lowest cost, hours. Pilot light: live data, servers off, tens of minutes. Warm standby: scaled-down copy running, minutes. Active/active: highest cost, near zero; Route 53 shifts traffic."
+type: scenario
+front: "A client must recover from a Region outage within minutes, but can't pay for a full-size second production site. Which disaster recovery (DR) strategy fits?"
+back: "Warm standby: a scaled-down but fully working copy runs in the second Region and scales up at failover. It costs more than pilot light, less than active/active."
 hint: null
 services: ["AWS Backup", "Amazon Route 53"]
 sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
 compares: [dr-strategies]
+alternatives:
+  - answer: "Backup and restore with AWS Backup"
+    note: "Lowest cost, but recovery takes hours."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  - answer: "Pilot light"
+    note: "Data is live but servers are off, so recovery takes tens of minutes."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  - answer: "Multi-site active/active with Amazon Route 53"
+    note: "Near-zero recovery time, at the highest cost."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

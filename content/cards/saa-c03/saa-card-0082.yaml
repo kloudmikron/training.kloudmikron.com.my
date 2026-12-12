@@ -1,14 +1,21 @@
 id: saa-card-0082
 deck: "SAA-C03/d1/AWS KMS"
 bullet: "1.1.s5"
-type: basic
-front: "What is the primary way to control access to an AWS KMS key?"
-back: "Its key policy. IAM policies and grants can also control access, but every KMS key must have a key policy."
+type: scenario
+front: "A role in a partner account must decrypt data with your AWS Key Management Service (AWS KMS) customer managed key. What must you change first?"
+back: "The key policy: add the partner account. Every AWS Key Management Service (AWS KMS) key must have a key policy, and it is the primary access control; the partner also needs an AWS Identity and Access Management (IAM) policy."
 hint: null
 services: ["AWS KMS"]
 sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"]
+alternatives:
+  - answer: "A grant for the partner role"
+    note: "Temporary, narrow access made through the API, but harder to audit at scale."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+  - answer: "Re-encrypt the data with a key in the partner's account"
+    note: "The partner owns the key, but you copy and re-encrypt the data."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

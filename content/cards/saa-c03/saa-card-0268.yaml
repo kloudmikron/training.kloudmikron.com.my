@@ -1,13 +1,20 @@
 id: saa-card-0268
 deck: "SAA-C03/d3/Amazon ElastiCache"
 bullet: "3.3.k2"
-type: basic
-front: "With the lazy loading caching strategy, when is data written to the cache?"
-back: "Only after a cache miss: the application reads from the data store and then writes that data to the cache. Only requested data is cached."
+type: scenario
+front: "An app reads a small share of a large catalog often, and the team wants the cache to hold only data that is actually requested. Which strategy fits?"
+back: "Lazy loading. Data is written to the cache only after a miss, when the app reads it from the data store, so only requested data is cached."
 hint: null
 services: ["Amazon ElastiCache"]
 sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"]
 compares: []
+alternatives:
+  - answer: "Write-through"
+    note: "Cached data stays fresh, but much of it may never be read."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+  - answer: "Lazy loading plus a time to live (TTL)"
+    note: "Limits stale data too, at the cost of extra misses."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
 status: published
 author: quill
 reviewer: verity

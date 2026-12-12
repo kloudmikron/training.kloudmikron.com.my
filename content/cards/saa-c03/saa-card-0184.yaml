@@ -1,15 +1,22 @@
 id: saa-card-0184
 deck: "SAA-C03/d4/AWS Wavelength"
 bullet: "4.2.k5"
-type: basic
-front: "How does a Wavelength Zone relate to its parent AWS Region?"
-back: "A Wavelength Zone is associated with a Region. It is a logical extension of that Region and is managed by the Region's control plane."
+type: scenario
+front: "A mobile game needs single-digit millisecond latency to players on a carrier's 5G network. What should the client implement?"
+back: "AWS Wavelength Zones in that carrier's network. A Wavelength Zone is a logical extension of its parent Region, managed by the Region's control plane."
 hint: null
 services: ["AWS Wavelength"]
 sources: ["https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"]
 compares: []
+alternatives:
+  - answer: "AWS Local Zones near players"
+    note: "Low latency in big metro areas, but traffic still leaves the 5G network."
+    source: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+  - answer: "A nearby AWS Region with AWS Global Accelerator"
+    note: "Simpler and global, but higher latency than at the 5G edge."
+    source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,14 +1,21 @@
 id: saa-card-0117
 deck: "SAA-C03/d4/Amazon Aurora Serverless"
 bullet: "4.3.s3"
-type: cloze
-front: "Each Aurora Serverless v2 ACU is about {{c1::2 GiB}} of memory with matching CPU and networking."
-back: "You set a capacity range for each Serverless v2 DB instance."
+type: scenario
+front: "A dev and test database sits idle most nights and weekends. The client wants idle hours to cost almost nothing and capacity to scale up quickly during work hours. What should they implement?"
+back: "Amazon Aurora Serverless v2 with a minimum of 0 Aurora capacity units (ACUs). It auto-pauses when idle, so you pay only for storage, then scales within its range when used."
 hint: null
 services: ["Amazon Aurora Serverless"]
-sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html","https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"]
+alternatives:
+  - answer: "Stop a provisioned Aurora cluster on a schedule"
+    note: "Low cost, but you run the schedule and start-up takes minutes."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-cluster-stop-start.html"
+  - answer: "Amazon DynamoDB in on-demand mode"
+    note: "No idle compute cost, but the data model and code must change."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

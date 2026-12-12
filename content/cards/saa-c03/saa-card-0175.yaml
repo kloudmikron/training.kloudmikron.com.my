@@ -1,15 +1,22 @@
 id: saa-card-0175
 deck: "SAA-C03/d3/Amazon RDS"
 bullet: "3.3.k5"
-type: basic
-front: "What does it mean when a client connection to RDS Proxy is pinned?"
-back: "Each later transaction on that client connection uses the same underlying database connection until the session ends, so the proxy can't share that connection with other clients."
+type: scenario
+front: "Amazon Relational Database Service (Amazon RDS) Proxy isn't reducing database connections, and metrics show many pinned client connections. What should the team change?"
+back: "Remove the session-state changes that cause pinning. A pinned connection keeps one database connection until the session ends, so the proxy can't share it."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy-pinning.html"]
 compares: []
+alternatives:
+  - answer: "Session pinning filters on the proxy"
+    note: "Skips pinning for some known-safe statements, for certain engines only."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html"
+  - answer: "A larger DB instance with more connections"
+    note: "No app change, but costs more and hides the problem."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -3,13 +3,20 @@ deck: "SAA-C03/d4/Amazon Aurora Serverless"
 bullet: "4.3.k9"
 type: scenario
 front: "Database load is spiky or unknown and nobody wants to pick an instance class. Steady load on a known size is the other case. Which option fits each?"
-back: "Spiky or unknown load: Aurora Serverless v2, which scales capacity in ACUs. Steady, known load: Amazon RDS or provisioned Aurora on a fixed instance class."
+back: "Spiky or unknown load: Aurora Serverless v2, which scales in Aurora capacity units (ACUs). Steady, known load: Amazon Relational Database Service (Amazon RDS) or provisioned Aurora on a fixed instance class."
 hint: null
 services: ["Amazon Aurora Serverless", "Amazon Aurora", "Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"]
 compares: [rds-aurora]
+alternatives:
+  - answer: "Provisioned Aurora with Aurora Auto Scaling of replicas"
+    note: "Adds readers for read spikes, but the writer size stays fixed."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html"
+  - answer: "Amazon DynamoDB on-demand"
+    note: "Scales per request with no instances, but needs a key-value data model."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

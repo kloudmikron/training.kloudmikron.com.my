@@ -1,13 +1,17 @@
 id: saa-card-0245
 deck: "SAA-C03/d2/Availability Zones"
 bullet: "2.2.k1"
-type: basic
-front: "Why use Availability Zone IDs such as use1-az1 instead of names such as us-east-1a when you align resources across AWS accounts?"
-back: "AWS maps physical Availability Zones randomly to the zone names for each account. AZ IDs are the same in every account."
+type: scenario
+front: "Two accounts must place resources in the same physical Availability Zone to keep latency low and avoid cross-zone charges. How should they choose the zone?"
+back: "By Availability Zone (AZ) ID, such as use1-az1. AWS maps physical zones to names like us-east-1a differently per account; AZ IDs are the same everywhere."
 hint: null
 services: ["Availability Zones", "AWS Resource Access Manager (AWS RAM)"]
 sources: ["https://docs.aws.amazon.com/ram/latest/userguide/working-with-az-ids.html"]
 compares: []
+alternatives:
+  - answer: "Share subnets with AWS Resource Access Manager (AWS RAM)"
+    note: "Both accounts use the same subnets, so zones match automatically."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html"
 status: published
 author: quill
 reviewer: verity

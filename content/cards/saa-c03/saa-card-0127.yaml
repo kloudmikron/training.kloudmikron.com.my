@@ -1,15 +1,22 @@
 id: saa-card-0127
 deck: "SAA-C03/d3/Amazon Kinesis"
 bullet: "3.5.s6"
-type: basic
-front: "What decides between Kinesis Data Streams, Amazon Data Firehose, Amazon MSK and Amazon SQS for incoming records?"
-back: "Data Streams: ordered, replayable shards read by many consumers. Firehose: delivery to S3 and other stores with no consumers to run. MSK: Apache Kafka APIs. SQS: each message processed once."
+type: scenario
+front: "Several independent applications must read the same ordered stream of records and replay the last day's data after a bug. What fits?"
+back: "Amazon Kinesis Data Streams. Records are kept in order in shards and can be read and replayed by many consumers."
 hint: null
 services: ["Amazon Kinesis", "Amazon Managed Streaming for Apache Kafka (Amazon MSK)", "Amazon SQS"]
 sources: ["https://aws.amazon.com/kinesis/data-streams/faqs/", "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"]
 compares: [streaming]
+alternatives:
+  - answer: "Amazon Simple Queue Service (Amazon SQS)"
+    note: "Simplest, but each message is processed once with no replay for others."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+  - answer: "Amazon Managed Streaming for Apache Kafka (Amazon MSK)"
+    note: "Kafka APIs and tools, with more to configure."
+    source: "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

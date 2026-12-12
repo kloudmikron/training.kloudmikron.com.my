@@ -1,13 +1,17 @@
 id: saa-card-0269
 deck: "SAA-C03/d3/Amazon Aurora Serverless"
 bullet: "3.3.k8"
-type: basic
-front: "What happens to an Aurora Serverless cluster whose minimum capacity is set to 0 ACUs?"
-back: "It scales to zero when no workload is running. Aurora Serverless offers a capacity range from 0 to 384 ACUs."
+type: scenario
+front: "A development Aurora database sits idle nights and weekends, and the client wants no compute charges while idle, without stopping it by hand. What fits?"
+back: "Amazon Aurora Serverless v2 with minimum capacity set to 0 Aurora capacity units (ACUs). It scales to zero when no workload is running."
 hint: null
 services: ["Amazon Aurora Serverless"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"]
 compares: []
+alternatives:
+  - answer: "Stop the cluster on a schedule"
+    note: "Works on provisioned Aurora, but needs a schedule and restarts after seven days."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-cluster-stop-start.html"
 status: published
 author: quill
 reviewer: verity

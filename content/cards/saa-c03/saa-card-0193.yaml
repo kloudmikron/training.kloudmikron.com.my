@@ -1,15 +1,22 @@
 id: saa-card-0193
 deck: "SAA-C03/d4/Amazon API Gateway"
 bullet: "4.4.s6"
-type: cloze
-front: "API Gateway throttles requests with the {{c1::token bucket}} algorithm. Throttled clients can receive {{c2::429 Too Many Requests}} responses."
-back: "Clients should retry throttled requests in a way that stays within the limits."
+type: scenario
+front: "A backend can safely handle only 500 requests per second. Clients reach it through Amazon API Gateway and must be held back and told to retry. What should the team implement?"
+back: "API Gateway stage or method throttling at that rate. Extra requests get a 429 Too Many Requests response, and clients retry with exponential backoff and jitter."
 hint: null
 services: ["Amazon API Gateway"]
 sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"]
 compares: []
+alternatives:
+  - answer: "Usage plans with per-client throttling"
+    note: "Fair shares per client, but you issue and manage API keys."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+  - answer: "Queue requests in Amazon Simple Queue Service (Amazon SQS) and process at the backend's pace"
+    note: "Absorbs spikes with no rejects, but clients get an asynchronous result."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,15 +1,22 @@
 id: saa-card-0123
 deck: "SAA-C03/d3/Amazon RDS"
 bullet: "3.3.s1"
-type: basic
-front: "What decides between an RDS Multi-AZ DB instance standby, an RDS read replica and an Aurora Replica?"
-back: "Multi-AZ DB instance standby: automatic failover, not readable. Read replica: readable, asynchronous, can be cross-Region, promoted manually. Aurora Replica: readable, shares cluster storage, and is a failover target."
+type: scenario
+front: "A client on Amazon Relational Database Service (Amazon RDS) for PostgreSQL needs a readable copy in another AWS Region that it can promote during a regional disaster. What fits?"
+back: "A cross-Region read replica. Amazon Relational Database Service (Amazon RDS) read replicas are readable, replicate asynchronously and are promoted manually."
 hint: null
 services: ["Amazon RDS", "Amazon Aurora"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html", "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"]
 compares: [rds-multiaz-replicas]
+alternatives:
+  - answer: "A Multi-AZ DB instance deployment"
+    note: "Automatic failover, but only within one Region and the standby isn't readable."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+  - answer: "Amazon Aurora Global Database"
+    note: "Faster cross-Region replication and failover, but an engine migration."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

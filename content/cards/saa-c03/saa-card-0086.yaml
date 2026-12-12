@@ -1,14 +1,21 @@
 id: saa-card-0086
 deck: "SAA-C03/d1/AWS KMS"
 bullet: "1.3.s7"
-type: cloze
-front: "The default automatic rotation period for a customer managed KMS key is {{c1::365 days}}."
-back: "Automatic and on-demand rotation are supported only for customer managed keys."
+type: scenario
+front: "A client encrypts data with an AWS managed key and now must control when the key rotates and who can use it. What should they implement?"
+back: "A customer managed key in AWS Key Management Service (AWS KMS) with automatic rotation turned on. Only customer managed keys let you set rotation and edit the key policy."
 hint: null
 services: ["AWS KMS"]
 sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"]
+alternatives:
+  - answer: "A customer managed key with on-demand rotation"
+    note: "Rotate right away, for example after a suspected exposure, but you start each rotation."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.html"
+  - answer: "Manual rotation: a new key each time, then repoint the alias"
+    note: "Works for keys without automatic rotation, but you manage old keys and aliases."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys-manually.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

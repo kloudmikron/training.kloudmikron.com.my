@@ -1,14 +1,18 @@
 id: saa-card-0046
 deck: "SAA-C03/d4/Amazon EC2"
 bullet: "4.2.s2"
-type: basic
-front: "What must you do before you change the instance type (scale vertically) of an EBS-backed EC2 instance?"
-back: "Stop the instance. Its instance type can be changed only while it is stopped."
+type: scenario
+front: "A single Amazon Elastic Block Store (Amazon EBS)-backed instance needs more memory, and the client can accept a few minutes of downtime. What should they do?"
+back: "Stop the instance, change its instance type to a larger one, then start it. An Amazon Elastic Block Store (Amazon EBS)-backed instance's type can change only while it is stopped."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-type-of-ebs-backed-instance.html"]
+alternatives:
+  - answer: "Scale out behind a load balancer with an Amazon EC2 Auto Scaling group"
+    note: "No downtime and more capacity, but the app must run on several instances."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

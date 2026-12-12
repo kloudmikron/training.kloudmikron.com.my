@@ -1,14 +1,18 @@
 id: saa-card-0103
 deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
 bullet: "3.4.s4"
-type: cloze
-front: "Gateway Load Balancer exchanges traffic with appliances by using the {{c1::GENEVE}} protocol on port {{c2::6081}}."
-back: "GWLB operates at Layer 3, the network layer."
+type: scenario
+front: "A security team must send all Amazon Virtual Private Cloud (Amazon VPC) traffic through a fleet of third-party firewall appliances that scale and fail over transparently. What should they implement?"
+back: "A Gateway Load Balancer with Gateway Load Balancer endpoints. It spreads traffic across the appliances at layer 3 using Generic Network Virtualization Encapsulation (GENEVE) and keeps flows on healthy appliances."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"]
+alternatives:
+  - answer: "AWS Network Firewall"
+    note: "Managed by AWS with no appliances to run, but not the third-party product the team chose."
+    source: "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

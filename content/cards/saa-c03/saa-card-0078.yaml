@@ -1,14 +1,21 @@
 id: saa-card-0078
 deck: "SAA-C03/d3/Amazon DynamoDB"
 bullet: "3.3.s4"
-type: basic
-front: "What do DynamoDB global tables give you?"
-back: "A multi-active table replicated across AWS Regions, and optionally across accounts, with no replication solution to build or run."
+type: scenario
+front: "Users on three continents need low-latency reads and writes to the same table, and the app must survive a Region outage. What should the client implement?"
+back: "Amazon DynamoDB global tables. They give a multi-active table replicated across AWS Regions, with no replication solution to build or run."
 hint: null
 services: ["Amazon DynamoDB"]
 sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"]
+alternatives:
+  - answer: "Amazon Aurora Global Database"
+    note: "Relational, with fast cross-Region reads, but writes go to one primary Region."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+  - answer: "Your own replication with DynamoDB Streams and AWS Lambda"
+    note: "Full control, but you build and run conflict handling."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

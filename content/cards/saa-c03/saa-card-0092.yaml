@@ -7,8 +7,15 @@ back: "A quota request template, which automatically requests your chosen increa
 hint: null
 services: ["Service Quotas"]
 sources: ["https://docs.aws.amazon.com/servicequotas/latest/userguide/organization-templates.html"]
+alternatives:
+  - answer: "Request increases in each new account by hand"
+    note: "No setup, but slow and easy to forget."
+    source: "https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html"
+  - answer: "AWS Control Tower Account Factory customization that requests quotas"
+    note: "Fits a wider account baseline, but more to build."
+    source: "https://docs.aws.amazon.com/controltower/latest/userguide/af-customization-page.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,14 +1,21 @@
 id: saa-card-0052
 deck: "SAA-C03/d1/Amazon S3"
 bullet: "1.3.s2"
-type: cloze
-front: "Since {{c1::January 5, 2023}}, Amazon S3 encrypts every new object upload with {{c2::SSE-S3}} by default, at no extra cost."
-back: "SSE-S3 uses 256-bit Advanced Encryption Standard (AES-256) and needs no change to applications."
+type: scenario
+front: "Auditors say the client must control the keys for its Amazon S3 objects and see every key use in its audit logs. Default encryption alone doesn't meet this. What should they implement?"
+back: "Default bucket encryption with server-side encryption with AWS Key Management Service keys (SSE-KMS), using a customer managed key. The key policy controls access, and AWS CloudTrail logs each key use."
 hint: null
-services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"]
+services: ["Amazon S3","AWS KMS"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html","https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"]
+alternatives:
+  - answer: "Dual-layer server-side encryption with AWS KMS keys (DSSE-KMS)"
+    note: "Two layers of encryption for stricter compliance rules, at a higher cost."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html"
+  - answer: "Client-side encryption before upload"
+    note: "The client fully controls keys and encryption, but every app must encrypt and decrypt."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

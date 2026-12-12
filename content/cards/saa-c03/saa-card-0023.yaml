@@ -1,14 +1,21 @@
 id: saa-card-0023
 deck: "SAA-C03/d2/AWS Backup"
 bullet: "2.2.s6"
-type: cloze
-front: "{{c1::Recovery Point Objective (RPO)}} is the maximum acceptable time since the last data recovery point; {{c2::Recovery Time Objective (RTO)}} is the maximum acceptable delay between interruption and restoration of service."
-back: "Recovery Point Objective (RPO) limits acceptable data loss; Recovery Time Objective (RTO) limits acceptable downtime."
+type: scenario
+front: "A client can lose a few hours of data and be down for several hours after a disaster, and wants the lowest-cost disaster recovery. What fits?"
+back: "Backup and restore. A Recovery Point Objective (RPO) and Recovery Time Objective (RTO) of hours allow the cheapest strategy, for example AWS Backup copies in another Region."
 hint: null
 services: ["AWS Backup"]
-sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
+alternatives:
+  - answer: "Pilot light"
+    note: "Shorter recovery, but core resources run all the time."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  - answer: "Warm standby"
+    note: "Recovery in minutes, but a scaled-down copy runs and costs all the time."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

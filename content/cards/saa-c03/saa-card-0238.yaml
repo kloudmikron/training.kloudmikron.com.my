@@ -1,13 +1,20 @@
 id: saa-card-0238
 deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
 bullet: "2.1.k6"
-type: basic
-front: "What is an EC2 Auto Scaling warm pool?"
-back: "A pool of pre-initialized EC2 instances beside an Auto Scaling group. The group draws on it to scale out faster for applications with long boot times."
+type: scenario
+front: "An application takes many minutes to boot, so its Auto Scaling group scales out too slowly for traffic spikes. What should the team add?"
+back: "An Amazon EC2 Auto Scaling warm pool: pre-initialized Amazon Elastic Compute Cloud (Amazon EC2) instances the group draws on to scale out faster."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
 sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"]
 compares: []
+alternatives:
+  - answer: "A golden Amazon Machine Image (AMI) with software preinstalled"
+    note: "Shorter boot for little cost, but still a full start."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html"
+  - answer: "Predictive scaling"
+    note: "Launches capacity ahead of forecast demand, but not for surprises."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
 status: published
 author: quill
 reviewer: verity

@@ -1,15 +1,22 @@
 id: saa-card-0192
 deck: "SAA-C03/d4/AWS Global Accelerator"
 bullet: "4.4.s3"
-type: basic
-front: "What entry points does AWS Global Accelerator provide for an accelerator by default?"
-back: "Static IP addresses anycast from the AWS edge network: two static IPv4 addresses, or four addresses for dual-stack (two IPv4 and two IPv6)."
+type: scenario
+front: "Users worldwide must reach an app in two Regions through a few fixed Internet Protocol (IP) addresses that never change, even when traffic fails over. What fits?"
+back: "AWS Global Accelerator. Its default entry points are static anycast Internet Protocol (IP) addresses from the AWS edge network: two Internet Protocol version 4 (IPv4) addresses, or four for dual stack."
 hint: null
 services: ["AWS Global Accelerator"]
 sources: ["https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"]
 compares: []
+alternatives:
+  - answer: "A Network Load Balancer with Elastic IP addresses in each Region"
+    note: "Static addresses, but per Region, so clients need failover logic."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
+  - answer: "Amazon Route 53 failover routing"
+    note: "Low cost, but answers are DNS names, not fixed addresses."
+    source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

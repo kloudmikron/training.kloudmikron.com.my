@@ -1,15 +1,22 @@
 id: saa-card-0125
 deck: "SAA-C03/d3/Amazon DynamoDB"
 bullet: "3.3.k2"
-type: basic
-front: "What decides between DynamoDB Accelerator (DAX) and Amazon ElastiCache for caching?"
-back: "DAX: a write-through, API-compatible cache for DynamoDB only, with microsecond reads and no cache logic in the app. ElastiCache: a general cache the app manages itself, for any data source."
+type: scenario
+front: "A read-heavy Amazon DynamoDB table needs microsecond reads, and the team doesn't want to write cache logic. What should they implement?"
+back: "Amazon DynamoDB Accelerator (DAX). It is an API-compatible, write-through cache for DynamoDB only, so the app needs no cache logic."
 hint: null
 services: ["Amazon DynamoDB", "Amazon ElastiCache"]
 sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"]
 compares: [caching]
+alternatives:
+  - answer: "Add more read capacity to the table"
+    note: "No new service, but reads stay in milliseconds."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+  - answer: "Amazon ElastiCache in front of the table"
+    note: "Caches any data source, but the app manages the cache itself."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

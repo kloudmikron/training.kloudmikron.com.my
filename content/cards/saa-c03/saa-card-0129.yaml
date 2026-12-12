@@ -2,14 +2,18 @@ id: saa-card-0129
 deck: "SAA-C03/d2/AWS Global Accelerator"
 bullet: "2.1.k7"
 type: scenario
-front: "Static IPs and fast Regional failover for TCP or UDP traffic, versus caching HTTP content near users. Global Accelerator or CloudFront?"
-back: "Static anycast IPs and TCP or UDP over the AWS network: Global Accelerator. Cacheable HTTP and HTTPS content at edge locations: CloudFront."
+front: "Static Internet Protocol (IP) addresses and fast Regional failover for Transmission Control Protocol (TCP) or User Datagram Protocol (UDP) traffic, versus caching HTTP content near users. AWS Global Accelerator or Amazon CloudFront?"
+back: "Static anycast IP addresses and Transmission Control Protocol (TCP) or User Datagram Protocol (UDP) over the AWS network: Global Accelerator. Cacheable HTTP and HTTPS content at edge locations: CloudFront."
 hint: null
 services: ["AWS Global Accelerator", "Amazon CloudFront"]
 sources: ["https://aws.amazon.com/global-accelerator/faqs/"]
 compares: [edge-acceleration]
+alternatives:
+  - answer: "Amazon Route 53 latency or failover routing"
+    note: "DNS only and low cost, but clients may cache old answers during failover."
+    source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

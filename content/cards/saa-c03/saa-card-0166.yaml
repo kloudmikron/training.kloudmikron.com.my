@@ -2,14 +2,18 @@ id: saa-card-0166
 deck: "SAA-C03/d2/Amazon VPC"
 bullet: "2.2.k3"
 type: scenario
-front: "IPv6 instances must reach the internet, but nothing on the internet may start an IPv6 connection to them. Which VPC component?"
-back: "An egress-only internet gateway. It is horizontally scaled, redundant and highly available, and it allows only outbound-initiated IPv6 traffic."
+front: "Internet Protocol version 6 (IPv6) instances must reach the internet, but nothing on the internet may start an IPv6 connection to them. Which VPC component?"
+back: "An egress-only internet gateway. It allows only outbound-initiated Internet Protocol version 6 (IPv6) traffic and is horizontally scaled, redundant and highly available."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"]
 compares: []
+alternatives:
+  - answer: "An internet gateway with security groups that allow no inbound IPv6"
+    note: "Works, but depends on every security group staying correct."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,15 +1,22 @@
 id: saa-card-0190
 deck: "SAA-C03/d4/AWS Direct Connect"
 bullet: "4.4.k5"
-type: basic
-front: "What is an AWS Direct Connect hosted connection?"
-back: "A connection that an AWS Direct Connect Partner creates and configures for you. You can't request one through the Direct Connect console."
+type: scenario
+front: "A small office needs AWS Direct Connect but uses only a fraction of a dedicated port and has no equipment in a Direct Connect location. What fits?"
+back: "A hosted connection from an AWS Direct Connect Partner, who creates and configures it for you. It can't be requested through the Direct Connect console."
 hint: null
 services: ["AWS Direct Connect"]
 sources: ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"]
 compares: []
+alternatives:
+  - answer: "AWS Site-to-Site Virtual Private Network (VPN)"
+    note: "Ready in minutes over the internet, but bandwidth isn't consistent."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - answer: "A dedicated connection"
+    note: "A whole port for you, but needs equipment in a Direct Connect location."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

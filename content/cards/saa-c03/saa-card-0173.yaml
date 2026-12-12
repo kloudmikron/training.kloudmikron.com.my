@@ -1,15 +1,22 @@
 id: saa-card-0173
 deck: "SAA-C03/d3/Amazon RDS"
 bullet: "3.3.k1"
-type: basic
-front: "How is an RDS Multi-AZ DB cluster laid out?"
-back: "One writer DB instance and two readable reader DB instances, in three separate Availability Zones in the same Region, with semisynchronous replication."
+type: scenario
+front: "A client on Amazon Relational Database Service (Amazon RDS) for PostgreSQL wants readable standbys and faster failover, without moving to Aurora. What should they implement?"
+back: "An Amazon Relational Database Service (Amazon RDS) Multi-AZ DB cluster: one writer and two readable readers in three Availability Zones (AZs), with semisynchronous replication."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"]
 compares: []
+alternatives:
+  - answer: "A Multi-AZ DB instance plus read replicas"
+    note: "Familiar setup, but the standby isn't readable and failover is slower."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+  - answer: "Amazon Aurora PostgreSQL"
+    note: "Up to 15 replicas on shared storage, but an engine migration."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraPostgreSQL.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

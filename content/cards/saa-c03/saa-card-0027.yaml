@@ -1,14 +1,21 @@
 id: saa-card-0027
 deck: "SAA-C03/d2/Amazon RDS"
 bullet: "2.2.k9"
-type: cloze
-front: "Amazon RDS Proxy can reduce failover times for Aurora and RDS databases by up to {{c1::66%}}."
-back: "AWS states this figure for RDS and Aurora Multi-AZ databases."
+type: scenario
+front: "Many AWS Lambda functions open short-lived connections to an Amazon Aurora database. Connections run out, and failovers cause long outages for the app. What should the team implement?"
+back: "Amazon Relational Database Service (Amazon RDS) Proxy. It pools and shares connections, and on failover it connects to the new writer without waiting for DNS changes, which shortens failover time."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://aws.amazon.com/rds/proxy/"]
+alternatives:
+  - answer: "Open the database connection outside the Lambda handler so warm invocations reuse it"
+    note: "No new service, but it doesn't pool across functions or speed up failover."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+  - answer: "Amazon RDS Data API for Aurora"
+    note: "Apps run SQL over HTTPS with no connections to manage, but code must change to the API."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,15 +1,22 @@
 id: saa-card-0194
 deck: "SAA-C03/d4/AWS Backup"
 bullet: "4.1.k5"
-type: cloze
-front: "AWS Backup continuous backups support point-in-time restore going back a maximum of {{c1::35}} days."
-back: "Continuous backups cannot transition to cold storage, because cold storage needs a minimum transition period of 90 days."
+type: scenario
+front: "A client must restore an Amazon Relational Database Service (Amazon RDS) database to any second in the past two weeks, managed centrally with its other backups. What should they implement?"
+back: "AWS Backup continuous backup for the database, which allows point-in-time restore (PITR) for up to 35 days. Snapshot backups only restore to the moment each snapshot ran."
 hint: null
-services: ["AWS Backup"]
+services: ["AWS Backup","Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html"]
 compares: []
+alternatives:
+  - answer: "Amazon Relational Database Service (Amazon RDS) automated backups"
+    note: "Native point-in-time restore, but set per database, not in a central backup plan."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html"
+  - answer: "Hourly snapshot backups in an AWS Backup plan"
+    note: "Central and simple, but restores only to snapshot times."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

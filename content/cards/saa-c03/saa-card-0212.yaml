@@ -1,15 +1,19 @@
 id: saa-card-0212
 deck: "SAA-C03/d1/AWS IAM Identity Center"
 bullet: "1.1.k2"
-type: basic
-front: "What is a permission set in AWS IAM Identity Center?"
-back: "A template that defines a collection of one or more IAM policies, used to assign AWS account access to users and groups."
+type: scenario
+front: "A support group needs the same read-only access in every account of an organization, managed in one place. What should the admin create?"
+back: "An AWS IAM Identity Center permission set with a read-only policy, assigned to the group for each account. A permission set is a template of one or more AWS Identity and Access Management (IAM) policies."
 hint: null
 services: ["AWS IAM Identity Center"]
 sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html"]
 compares: []
+alternatives:
+  - answer: "An IAM role in each account plus federation"
+    note: "Works without Identity Center, but built account by account."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

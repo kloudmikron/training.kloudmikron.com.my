@@ -1,14 +1,21 @@
 id: saa-card-0063
 deck: "SAA-C03/d2/Amazon CloudWatch"
 bullet: "2.2.s3"
-type: cloze
-front: "A CloudWatch alarm is always in one of three states: OK, {{c1::ALARM}} or {{c2::INSUFFICIENT_DATA}}."
-back: "INSUFFICIENT_DATA means the alarm just started, the metric is not available, or there is not enough data to decide the state."
+type: scenario
+front: "An Amazon CloudWatch alarm watches an error metric that is published only when errors happen, so it sits in INSUFFICIENT_DATA. What should the team change?"
+back: "Set the alarm to treat missing data as notBreaching. INSUFFICIENT_DATA means there isn't enough data to decide; the missing-data setting decides how such periods count."
 hint: null
 services: ["Amazon CloudWatch"]
-sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html"]
+alternatives:
+  - answer: "Publish a zero value when there are no errors"
+    note: "The alarm always has data, but your code must send it."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html"
+  - answer: "Metric math with FILL() to replace missing points"
+    note: "No code change, but a math expression to maintain."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,13 +1,20 @@
 id: saa-card-0263
 deck: "SAA-C03/d4/AWS Lambda"
 bullet: "4.4.s6"
-type: basic
-front: "How can Lambda reserved concurrency protect a downstream database?"
-back: "It sets both the maximum and minimum concurrent instances for a function, so the function cannot open more database connections than that limit allows."
+type: scenario
+front: "During bursts, an AWS Lambda function opens so many connections that its Amazon Relational Database Service (Amazon RDS) database runs out. What is the quickest fix in Lambda?"
+back: "Reserved concurrency. It sets the maximum and minimum concurrent instances for the function, so it can't open more database connections than that limit allows."
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"]
 compares: []
+alternatives:
+  - answer: "Amazon RDS Proxy"
+    note: "Pools and shares connections, at extra cost."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-database.html"
+  - answer: "An Amazon Simple Queue Service (Amazon SQS) queue to buffer work"
+    note: "Smooths bursts, but the flow becomes asynchronous."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
 status: published
 author: quill
 reviewer: verity

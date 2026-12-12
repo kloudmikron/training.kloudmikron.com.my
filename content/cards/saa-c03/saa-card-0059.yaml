@@ -1,14 +1,21 @@
 id: saa-card-0059
 deck: "SAA-C03/d1/AWS Config"
 bullet: "1.3.s1"
-type: basic
-front: "What is an AWS Config conformance pack?"
-back: "A collection of AWS Config rules and remediation actions that you deploy as a single entity in an account and Region, or across an organization."
+type: scenario
+front: "A security team must deploy the same set of compliance rules and fixes to every account as one unit. What should they implement?"
+back: "An AWS Config conformance pack, deployed across the organization. It bundles AWS Config rules and remediation actions as one entity."
 hint: null
 services: ["AWS Config"]
 sources: ["https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"]
+alternatives:
+  - answer: "Individual AWS Config rules in each account"
+    note: "Fine for a few rules, but harder to keep the same everywhere."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html"
+  - answer: "AWS Security Hub security standards"
+    note: "Ready-made checks, but you can't bundle your own remediations the same way."
+    source: "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

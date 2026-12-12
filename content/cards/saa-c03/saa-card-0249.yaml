@@ -1,13 +1,17 @@
 id: saa-card-0249
 deck: "SAA-C03/d2/Service Quotas"
 bullet: "2.2.k10"
-type: basic
-front: "What does the Service Quotas console show when you select a service?"
-back: "Its quotas and whether each quota is adjustable at the AWS account level. Applied quotas are overrides for a specific account or Region."
+type: scenario
+front: "Before a launch, a team must find which quotas for a service can be raised in its account and what values apply now. Where should it look?"
+back: "The Service Quotas console. For each service it lists quotas, whether each is adjustable, and applied quotas that override defaults for an account or Region."
 hint: null
 services: ["Service Quotas"]
 sources: ["https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"]
 compares: []
+alternatives:
+  - answer: "AWS Trusted Advisor service limit checks"
+    note: "Flags quotas near their limits, but covers fewer quotas."
+    source: "https://docs.aws.amazon.com/awssupport/latest/user/service-limits.html"
 status: published
 author: quill
 reviewer: verity

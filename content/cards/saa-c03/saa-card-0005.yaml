@@ -1,14 +1,18 @@
 id: saa-card-0005
 deck: "SAA-C03/d1/AWS Firewall Manager"
 bullet: "1.2.s3"
-type: basic
-front: "Which three prerequisites must be in place before AWS Firewall Manager can manage security policies?"
-back: "Accounts joined to AWS Organizations, one Firewall Manager administrator account, and AWS Config enabled."
+type: scenario
+front: "A security team wants the same AWS WAF rules and security group policies applied to every account, including accounts created later. What should they implement?"
+back: "AWS Firewall Manager. With AWS Organizations, a Firewall Manager administrator account and AWS Config turned on, it applies security policies to new accounts and resources automatically."
 hint: null
 services: ["AWS Firewall Manager","AWS Organizations"]
 sources: ["https://docs.aws.amazon.com/waf/latest/developerguide/fms-prereq.html","https://docs.aws.amazon.com/waf/latest/developerguide/enable-config.html"]
+alternatives:
+  - answer: "AWS CloudFormation StackSets deploying the rules to each account"
+    note: "Works across accounts, but you maintain templates and nothing re-applies a removed rule."
+    source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,14 +1,21 @@
 id: saa-card-0056
 deck: "SAA-C03/d1/AWS Direct Connect"
 bullet: "1.2.s4"
-type: basic
-front: "Does AWS Direct Connect encrypt traffic in transit by default?"
-back: "No. Direct Connect traffic is not encrypted by default. Add encryption with an IPsec VPN over Direct Connect, or with MACsec on connections that support it."
+type: scenario
+front: "Compliance requires encryption in transit over the client's AWS Direct Connect link. What should they implement?"
+back: "An AWS Site-to-Site Virtual Private Network (VPN) with Internet Protocol Security (IPsec) over the AWS Direct Connect connection. Direct Connect traffic is not encrypted by default."
 hint: null
 services: ["AWS Direct Connect"]
 sources: ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"]
+alternatives:
+  - answer: "Transport Layer Security (TLS) in every application"
+    note: "No network change, but every app and protocol must support it."
+    source: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_protect_data_transit_encrypt.html"
+  - answer: "MACsec on a supported dedicated connection"
+    note: "Layer 2 encryption at line rate, but only on certain connections and devices."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

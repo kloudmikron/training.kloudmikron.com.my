@@ -1,14 +1,21 @@
 id: saa-card-0085
 deck: "SAA-C03/d1/AWS CloudTrail"
 bullet: "1.3.k1"
-type: cloze
-front: "CloudTrail event history shows the past {{c1::90 days}} of {{c2::management}} events in an AWS Region."
-back: "Event history is on by default and does not require creating a trail."
+type: scenario
+front: "Auditors must search who changed security groups over the past two years. The account has no trail set up. What should the client implement?"
+back: "An AWS CloudTrail trail delivering events to Amazon Simple Storage Service (Amazon S3), queried with Amazon Athena. Event history keeps only the last 90 days, so keep events from now on in a trail."
 hint: null
-services: ["AWS CloudTrail"]
-sources: ["https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"]
+services: ["AWS CloudTrail","Amazon Athena"]
+sources: ["https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html","https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html"]
+alternatives:
+  - answer: "AWS Config recording security group changes"
+    note: "Shows each configuration change over time, but not every API call."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+  - answer: "A trail sending events to Amazon CloudWatch Logs"
+    note: "Search and alarm on events in near real time, but log storage costs more."
+    source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

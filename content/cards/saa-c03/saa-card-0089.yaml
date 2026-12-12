@@ -1,14 +1,21 @@
 id: saa-card-0089
 deck: "SAA-C03/d2/Amazon RDS"
 bullet: "2.1.k15"
-type: basic
-front: "Is replication from an RDS DB instance to its read replicas synchronous or asynchronous?"
-back: "Asynchronous, so a read replica can lag behind its source instance."
+type: scenario
+front: "Users sometimes see old data right after saving, because the app reads from an Amazon Relational Database Service (Amazon RDS) read replica. What should the team change?"
+back: "Send reads that must follow a write to the primary instance. Replication from an Amazon Relational Database Service (Amazon RDS) instance to read replicas is asynchronous, so replicas can lag."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"]
+alternatives:
+  - answer: "Amazon Aurora with Aurora Replicas"
+    note: "Replicas share storage and usually lag less, but it's an engine migration."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+  - answer: "Cache recent writes in Amazon ElastiCache"
+    note: "Fast reads of fresh data, but cache logic to write and keep correct."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

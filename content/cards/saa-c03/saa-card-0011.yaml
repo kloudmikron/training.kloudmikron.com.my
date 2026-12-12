@@ -1,14 +1,18 @@
 id: saa-card-0011
 deck: "SAA-C03/d1/AWS PrivateLink"
 bullet: "1.2.k2"
-type: basic
-front: "What does AWS create in your subnet when you add an interface VPC endpoint?"
-back: "An endpoint network interface with a private IP address from the subnet. It is the entry point for traffic to the service."
+type: scenario
+front: "Instances in private subnets must call the Amazon Simple Queue Service (Amazon SQS) API without any internet path or Network Address Translation (NAT) device. What should the team implement?"
+back: "An interface Virtual Private Cloud (VPC) endpoint, powered by AWS PrivateLink. It places an endpoint network interface with a private Internet Protocol (IP) address in the subnet, so calls stay on the AWS network."
 hint: null
 services: ["AWS PrivateLink","Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html","https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"]
+alternatives:
+  - answer: "A Network Address Translation (NAT) gateway to the public service endpoint"
+    note: "Works for any service, but traffic needs an internet path and NAT charges."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

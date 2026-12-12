@@ -1,15 +1,22 @@
 id: saa-card-0200
 deck: "SAA-C03/d4/Amazon EC2"
 bullet: "4.2.k3"
-type: basic
-front: "What do AWS Local Zones provide?"
-back: "Compute, storage, database and other select AWS resources placed close to large population and industry centers, for low-latency access by nearby users."
+type: scenario
+front: "A video studio in a large city needs single-digit millisecond latency from its editors' desks to Amazon Elastic Compute Cloud (Amazon EC2) instances. What should the client implement?"
+back: "AWS Local Zones. They place compute, storage, database and other select services close to large population and industry centers for low latency."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"]
 compares: []
+alternatives:
+  - answer: "The nearest AWS Region"
+    note: "Full service range, but higher latency from the city."
+    source: "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+  - answer: "AWS Outposts in the studio"
+    note: "Lowest latency on site, but you host the hardware."
+    source: "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

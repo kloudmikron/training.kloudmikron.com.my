@@ -1,14 +1,21 @@
 id: saa-card-0074
 deck: "SAA-C03/d3/Amazon EC2"
 bullet: "3.4.s3"
-type: cloze
-front: "A rack-level spread placement group can span Availability Zones and holds at most {{c1::seven}} running instances per Availability Zone."
-back: "For example, 21 instances across three Availability Zones, each on separate racks."
+type: scenario
+front: "A few critical instances must never share hardware, so one rack failure can't take out more than one of them. What should the client implement?"
+back: "A spread placement group. Each instance goes on a distinct rack; a rack-level spread group holds up to seven running instances per Availability Zone (AZ)."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"]
+alternatives:
+  - answer: "An Amazon EC2 Auto Scaling group spread across Availability Zones"
+    note: "Also guards against a zone failure, but instances in one zone may share racks."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+  - answer: "A partition placement group"
+    note: "Built for large distributed systems with many instances per partition, but more planning."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

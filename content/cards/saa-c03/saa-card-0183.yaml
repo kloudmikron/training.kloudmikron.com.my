@@ -1,15 +1,22 @@
 id: saa-card-0183
 deck: "SAA-C03/d4/AWS Transfer Family"
 bullet: "4.1.s7"
-type: basic
-front: "Which AWS storage services can an AWS Transfer Family server store files in?"
-back: "Amazon S3 buckets and Amazon EFS file systems (NFS)."
+type: scenario
+front: "Partners send files by Secure File Transfer Protocol (SFTP), and the files must land in a shared Linux file system that apps already mount. What should the client implement?"
+back: "AWS Transfer Family storing files in Amazon Elastic File System (Amazon EFS). Transfer Family servers store files in Amazon Simple Storage Service (Amazon S3) buckets or Amazon EFS file systems."
 hint: null
 services: ["AWS Transfer Family"]
 sources: ["https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"]
 compares: []
+alternatives:
+  - answer: "Transfer Family to Amazon S3, then copy to Amazon EFS"
+    note: "Works, but adds a copy step and delay."
+    source: "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+  - answer: "An SFTP server on Amazon EC2 that mounts the file system"
+    note: "Full control, but you run and patch the server."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

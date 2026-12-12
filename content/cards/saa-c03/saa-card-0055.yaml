@@ -1,14 +1,21 @@
 id: saa-card-0055
 deck: "SAA-C03/d1/Amazon VPC"
 bullet: "1.2.k3"
-type: cloze
-front: "Network ACL rules are numbered 1 to {{c1::32766}} and are evaluated starting with the {{c2::lowest}} number."
-back: "As soon as traffic matches a rule, that rule applies and no later rules are evaluated, so leave gaps between numbers for new rules."
+type: scenario
+front: "A client must block one malicious Internet Protocol (IP) address range from a subnet while all other HTTPS traffic stays allowed. What should they implement?"
+back: "A network access control list (network ACL) deny rule for that range, numbered lower than the allow rule. Rules are evaluated from the lowest number, and the first match applies. Security groups can't deny."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"]
+alternatives:
+  - answer: "An AWS WAF IP set in a block rule on the load balancer or Amazon CloudFront"
+    note: "Blocks web requests at the application layer, but only for resources AWS WAF protects."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/waf-ip-set-managing.html"
+  - answer: "AWS Network Firewall with a rule that drops the range"
+    note: "Stateful inspection for the whole VPC, but more to deploy and pay for."
+    source: "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

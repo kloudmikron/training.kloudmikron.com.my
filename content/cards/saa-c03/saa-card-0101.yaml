@@ -1,14 +1,21 @@
 id: saa-card-0101
 deck: "SAA-C03/d3/Amazon ElastiCache"
 bullet: "3.3.s5"
-type: basic
-front: "When is Memcached a good ElastiCache engine choice?"
-back: "When you need the simplest model, large nodes with multiple cores or threads, and the ability to scale out and in."
+type: scenario
+front: "An app needs a simple object cache on large multithreaded nodes that scales out and in, with no persistence or replication. Which Amazon ElastiCache engine fits?"
+back: "Memcached. Amazon ElastiCache for Memcached suits the simplest model, large multi-core nodes, and scaling out and in."
 hint: null
 services: ["Amazon ElastiCache"]
 sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"]
+alternatives:
+  - answer: "ElastiCache Serverless"
+    note: "No nodes to size at all, with pricing based on usage."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+  - answer: "Valkey or Redis OSS"
+    note: "Adds replication, persistence and rich data types, with more to configure."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

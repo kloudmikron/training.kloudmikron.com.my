@@ -1,14 +1,21 @@
 id: saa-card-0108
 deck: "SAA-C03/d4/Amazon EBS"
 bullet: "4.1.k7"
-type: basic
-front: "Are EBS snapshots full copies or incremental?"
-back: "Incremental: after the first snapshot, only blocks that changed since the last snapshot are saved."
+type: scenario
+front: "A client needs daily backups of Amazon Elastic Block Store (Amazon EBS) volumes kept for 30 days, at the lowest storage cost and with no scripts. What should they implement?"
+back: "Amazon Elastic Block Store (Amazon EBS) snapshots scheduled by Amazon Data Lifecycle Manager. Snapshots are incremental, so each daily one saves only the changed blocks."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"]
+alternatives:
+  - answer: "AWS Backup plans"
+    note: "Central policies across many services, with a bit more setup."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+  - answer: "Amazon EBS Snapshots Archive"
+    note: "Cheaper for snapshots kept 90 days or more, but slow to restore."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

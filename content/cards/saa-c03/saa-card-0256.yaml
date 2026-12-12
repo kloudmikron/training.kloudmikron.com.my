@@ -1,13 +1,20 @@
 id: saa-card-0256
 deck: "SAA-C03/d4/Amazon EFS"
 bullet: "4.1.k4"
-type: basic
-front: "What is the trade-off of an Amazon EFS One Zone file system compared with a Regional one?"
-back: "It stores data in a single Availability Zone, so data can be lost if all or part of that Availability Zone is lost or damaged."
+type: scenario
+front: "A development team needs a shared Linux file system for test data that can be re-created, at the lowest cost. What fits?"
+back: "An Amazon Elastic File System (Amazon EFS) One Zone file system. It stores data in one Availability Zone (AZ), so data can be lost if that AZ is damaged."
 hint: null
 services: ["Amazon EFS"]
 sources: ["https://docs.aws.amazon.com/efs/latest/ug/features.html"]
 compares: []
+alternatives:
+  - answer: "A Regional Amazon EFS file system"
+    note: "Survives the loss of a zone, at higher price."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+  - answer: "Amazon EBS volumes on each instance"
+    note: "Cheap per GB, but not shared across instances."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
 status: published
 author: quill
 reviewer: verity

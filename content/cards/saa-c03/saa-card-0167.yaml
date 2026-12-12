@@ -1,15 +1,22 @@
 id: saa-card-0167
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.2.k5"
-type: basic
-front: "Why add jitter to exponential backoff when clients retry failed calls?"
-back: "Jitter adds randomness to the wait time, so many clients do not retry at the same moment and overload a service that is trying to recover."
+type: scenario
+front: "After a short outage, thousands of clients retry at the same moment and overload the service as it recovers. What should the clients implement?"
+back: "Exponential backoff with jitter. Jitter adds randomness to each wait, so clients don't retry together."
 hint: null
 services: ["AWS Lambda"]
-sources: ["https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"]
+sources: ["https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_limit_retries.html"]
 compares: []
+alternatives:
+  - answer: "Throttling in Amazon API Gateway"
+    note: "Protects the backend, but clients still retry together."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+  - answer: "An Amazon Simple Queue Service (Amazon SQS) queue in front of the service"
+    note: "Absorbs bursts, but the calls become asynchronous."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

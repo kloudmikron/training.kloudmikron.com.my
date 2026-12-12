@@ -1,15 +1,22 @@
 id: saa-card-0133
 deck: "SAA-C03/d4/Amazon VPC"
 bullet: "4.4.k4"
-type: basic
-front: "What decides between a gateway VPC endpoint, an interface VPC endpoint and a NAT gateway?"
-back: "Gateway endpoint: free route-table target for S3 and DynamoDB only. Interface endpoint: billed ENIs with private IPs for many services. NAT gateway: outbound internet access for private subnets."
+type: scenario
+front: "Private subnet instances move large amounts of data to Amazon Simple Storage Service (Amazon S3), and network address translation (NAT) gateway charges are high. What should the team implement?"
+back: "A gateway virtual private cloud (VPC) endpoint for Amazon Simple Storage Service (Amazon S3). It is a free route table target, available only for Amazon S3 and Amazon DynamoDB."
 hint: null
 services: ["Amazon VPC", "AWS PrivateLink", "Amazon S3", "Amazon DynamoDB"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"]
 compares: [vpc-endpoints]
+alternatives:
+  - answer: "An interface VPC endpoint for Amazon S3"
+    note: "Also reachable from on premises, but billed per hour and per GB."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html"
+  - answer: "Keep the NAT gateway"
+    note: "No change, but data processing charges continue."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,13 +1,17 @@
 id: saa-card-0264
 deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.k1"
-type: basic
-front: "Why can't anonymous users download objects from an S3 Requester Pays bucket?"
-back: "Requester Pays buckets don't support anonymous requests. Every request must be authenticated so that Amazon S3 can identify and charge the requester."
+type: scenario
+front: "A research group shares large data sets in Amazon Simple Storage Service (Amazon S3) and wants downloaders, not itself, to pay for the requests and transfer. What should it implement?"
+back: "Requester Pays on the bucket. Every request must be authenticated so Amazon Simple Storage Service (Amazon S3) can charge the requester; anonymous access isn't supported."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"]
 compares: []
+alternatives:
+  - answer: "The Open Data Sponsorship Program"
+    note: "AWS may cover storage and transfer costs for qualifying public data sets."
+    source: "https://aws.amazon.com/opendata/"
 status: published
 author: quill
 reviewer: verity

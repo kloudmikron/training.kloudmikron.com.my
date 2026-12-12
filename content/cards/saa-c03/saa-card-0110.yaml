@@ -1,14 +1,21 @@
 id: saa-card-0110
 deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.s1"
-type: cloze
-front: "Largest object in a single S3 PUT: {{c1::5 GB}}. Largest file through the S3 console: {{c2::160 GB}}."
-back: "For larger files, use the AWS CLI, AWS SDKs, or the S3 REST API."
+type: scenario
+front: "An analyst tries to upload a 400 GB file through the Amazon Simple Storage Service (Amazon S3) console and it fails. What should they use instead?"
+back: "The AWS Command Line Interface (AWS CLI) or an AWS SDK, which upload large files as a multipart upload. The Amazon Simple Storage Service (Amazon S3) console caps file size at 160 GB."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"]
+alternatives:
+  - answer: "Call the multipart upload API directly"
+    note: "Full control of parts and retries, but you write the code."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+  - answer: "AWS DataSync"
+    note: "Managed, repeatable transfers with integrity checks, but an agent and task to set up."
+    source: "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

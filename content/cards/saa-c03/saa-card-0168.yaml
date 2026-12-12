@@ -1,15 +1,22 @@
 id: saa-card-0168
 deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.2.k8"
-type: cloze
-front: "A target group's deregistration delay defaults to {{c1::300}} seconds and can be set from 0 to {{c2::3600}} seconds."
-back: "During this time the load balancer lets in-flight requests to a deregistering target finish, but it sends that target no new requests."
+type: scenario
+front: "During deployments, users see errors because instances behind an Application Load Balancer are removed while long uploads are still running. What should the team change?"
+back: "Set the target group's deregistration delay longer than the longest request. The Application Load Balancer (ALB) sends no new requests to a deregistering target but lets in-flight requests finish."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"]
 compares: []
+alternatives:
+  - answer: "An Amazon EC2 Auto Scaling lifecycle hook that delays termination"
+    note: "Also lets work finish, but you manage the hook and its completion."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html"
+  - answer: "Blue/green deployments with AWS CodeDeploy"
+    note: "Traffic moves to new instances before old ones stop, but more pipeline to run."
+    source: "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

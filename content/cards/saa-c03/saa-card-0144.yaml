@@ -1,15 +1,22 @@
 id: saa-card-0144
 deck: "SAA-C03/d3/Amazon Athena"
 bullet: "3.5.k1"
-type: basic
-front: "What decides between Amazon Athena, Amazon Redshift and Amazon EMR for analytics?"
-back: "Athena: ad hoc SQL directly on S3, paid per data scanned. Redshift: a data warehouse for repeated complex queries and dashboards. EMR: Spark and Hadoop clusters you size and tune."
+type: scenario
+front: "Analysts run occasional ad hoc SQL queries on logs already in Amazon Simple Storage Service (Amazon S3) and want to pay only when they query. What fits?"
+back: "Amazon Athena. It runs ad hoc SQL directly on Amazon Simple Storage Service (Amazon S3) data, priced per data scanned, with no infrastructure."
 hint: null
 services: ["Amazon Athena", "Amazon Redshift", "Amazon EMR"]
 sources: ["https://docs.aws.amazon.com/decision-guides/latest/analytics-on-aws-how-to-choose/analytics-on-aws-how-to-choose.html"]
 compares: [analytics-query]
+alternatives:
+  - answer: "Amazon Redshift Serverless"
+    note: "Better for repeated complex queries and dashboards, but data is loaded or modelled first."
+    source: "https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-serverless.html"
+  - answer: "Spark SQL on Amazon EMR"
+    note: "Most control, but you size and tune clusters."
+    source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

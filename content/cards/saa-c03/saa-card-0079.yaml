@@ -1,14 +1,21 @@
 id: saa-card-0079
 deck: "SAA-C03/d4/AWS Lambda"
 bullet: "4.2.s3"
-type: cloze
-front: "Lambda charges for the number of {{c1::requests}} and for {{c2::duration}}."
-back: "Duration is metered per 1 ms and priced by the memory allocated, in GB-seconds."
+type: scenario
+front: "An AWS Lambda function's bill is mostly duration, and the function is set with far more memory than it uses. What should the team change first?"
+back: "Right-size the function's memory. AWS Lambda bills requests plus duration, metered per millisecond and priced by allocated memory in GB-seconds."
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://aws.amazon.com/lambda/pricing/"]
+alternatives:
+  - answer: "A Compute Savings Plan for steady Lambda spend"
+    note: "A lower rate with no code change, but a one- or three-year commitment."
+    source: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+  - answer: "Move steady high-volume work to containers on AWS Fargate"
+    note: "Can be cheaper at constant load, but more to build and run."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,15 +1,19 @@
 id: saa-card-0231
 deck: "SAA-C03/d3/AWS Compute Optimizer"
 bullet: "3.2.s4"
-type: basic
-front: "Which Lambda functions get memory recommendations from AWS Compute Optimizer?"
-back: "Functions with configured memory of 1,792 MB or less that were invoked at least 50 times in the last 14 days."
+type: scenario
+front: "A team wants memory recommendations for its AWS Lambda functions without running its own tests. What should it use, and which functions qualify?"
+back: "AWS Compute Optimizer. It recommends memory for functions configured with 1,792 MB or less that were invoked at least 50 times in the last 14 days."
 hint: null
 services: ["AWS Compute Optimizer", "AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"]
 compares: []
+alternatives:
+  - answer: "Test memory settings yourself with AWS Lambda Power Tuning"
+    note: "Works for any function, but you run the tests."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

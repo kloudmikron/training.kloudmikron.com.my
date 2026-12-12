@@ -1,15 +1,22 @@
 id: saa-card-0148
 deck: "SAA-C03/d1/Amazon GuardDuty"
 bullet: "1.2.k5"
-type: basic
-front: "What decides between Amazon GuardDuty, Amazon Inspector, Amazon Macie, Amazon Detective and AWS Security Hub?"
-back: "GuardDuty: threats in logs and activity. Inspector: software vulnerabilities and network exposure. Macie: sensitive data in S3. Detective: investigating findings. Security Hub: correlates and prioritizes findings from many services."
+type: scenario
+front: "A security team runs Amazon GuardDuty, Amazon Inspector and Amazon Macie in many accounts and wants one place to see and prioritize all their findings. What should it implement?"
+back: "AWS Security Hub. It collects, correlates and prioritizes findings from many security services in one view; it doesn't scan for threats or data itself."
 hint: null
 services: ["Amazon GuardDuty", "Amazon Inspector", "Amazon Macie", "Amazon Detective", "AWS Security Hub"]
 sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html", "https://aws.amazon.com/security-hub/faqs/"]
 compares: [threat-detection]
+alternatives:
+  - answer: "Check each service's console in each account"
+    note: "No setup, but slow and easy to miss findings."
+    source: "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings.html"
+  - answer: "Amazon Detective"
+    note: "Investigates the root cause of a finding, but isn't a central findings view."
+    source: "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

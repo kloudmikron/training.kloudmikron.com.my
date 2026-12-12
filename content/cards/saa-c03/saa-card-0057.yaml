@@ -1,14 +1,21 @@
 id: saa-card-0057
 deck: "SAA-C03/d1/Amazon S3"
 bullet: "1.3.s5"
-type: basic
-front: "Which bucket setting must be on for both the source and destination buckets before S3 Replication works?"
-back: "S3 Versioning must be enabled on both buckets. Amazon S3 also needs permission to replicate objects for you."
+type: scenario
+front: "A client must keep a copy of every new object in a second AWS Region for compliance. What should they implement?"
+back: "Amazon Simple Storage Service (Amazon S3) Cross-Region Replication. Turn on S3 Versioning on both buckets and give Amazon S3 a role with permission to replicate."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html"]
+alternatives:
+  - answer: "AWS Backup for Amazon S3 with cross-Region copies"
+    note: "Point-in-time copies with central policies, but not continuous replication."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html"
+  - answer: "S3 Batch Replication"
+    note: "Also copies objects that existed before replication was set up, but runs as jobs."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

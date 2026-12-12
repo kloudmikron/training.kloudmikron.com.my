@@ -1,15 +1,22 @@
 id: saa-card-0211
 deck: "SAA-C03/d1/AWS Organizations"
 bullet: "1.1.k1"
-type: basic
-front: "Which AWS Organizations feature set is required to use service control policies (SCPs)?"
-back: "All features. An organization with only consolidated billing features can generate a single bill but cannot use SCPs."
+type: scenario
+front: "An organization was set up with consolidated billing only and now wants to stop member accounts from using unapproved Regions. What must it do first?"
+back: "Turn on all features in AWS Organizations. Service control policies (SCPs) can't be used with consolidated billing features only."
 hint: null
 services: ["AWS Organizations"]
 sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html", "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html"]
 compares: []
+alternatives:
+  - answer: "IAM policies in each account that deny those Regions"
+    note: "No organization change, but easy to bypass or miss."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html"
+  - answer: "The AWS Control Tower Region deny control"
+    note: "Managed Region blocking, with a landing zone to set up."
+    source: "https://docs.aws.amazon.com/controltower/latest/userguide/region-deny.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

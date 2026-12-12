@@ -1,15 +1,22 @@
 id: saa-card-0163
 deck: "SAA-C03/d2/Amazon SQS"
 bullet: "2.1.s1"
-type: cloze
-front: "In an SQS redrive policy, {{c1::maxReceiveCount}} is the number of times a consumer can receive a message before SQS moves it to the dead-letter queue."
-back: "Set it high enough to allow retries. Give the dead-letter queue a longer retention period than the source queue."
+type: scenario
+front: "A few malformed messages in an Amazon Simple Queue Service (Amazon SQS) queue fail again and again and slow the consumers. What should the team implement?"
+back: "A dead-letter queue with a redrive policy. maxReceiveCount sets how many receives are allowed before Amazon Simple Queue Service (Amazon SQS) moves the message; give the dead-letter queue longer retention."
 hint: null
 services: ["Amazon SQS"]
 sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"]
 compares: []
+alternatives:
+  - answer: "Delete failing messages in consumer code"
+    note: "No new queue, but the bad messages are lost."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+  - answer: "An AWS Lambda on-failure destination"
+    note: "Captures failures with context, but only for Lambda consumers."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

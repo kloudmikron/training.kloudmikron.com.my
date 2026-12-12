@@ -1,15 +1,22 @@
 id: saa-card-0233
 deck: "SAA-C03/d3/Amazon Aurora"
 bullet: "3.3.s4"
-type: basic
-front: "Where does Amazon Aurora keep the data in its cluster volume?"
-back: "In copies spread across three Availability Zones in one AWS Region, so data is highly durable."
+type: scenario
+front: "A team plans to add Aurora Replicas only to protect data durability, not to scale reads or speed up failover. What should they know?"
+back: "They aren't needed for durability: the Amazon Aurora cluster volume already keeps copies across three Availability Zones (AZs). Add replicas for reads or faster failover."
 hint: null
 services: ["Amazon Aurora"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"]
 compares: []
+alternatives:
+  - answer: "Add one Aurora Replica in another zone"
+    note: "Faster failover, at the cost of another instance."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+  - answer: "Aurora Global Database"
+    note: "Protects against a Region outage, at higher cost."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

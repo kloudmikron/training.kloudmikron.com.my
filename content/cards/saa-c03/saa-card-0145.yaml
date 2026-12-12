@@ -1,15 +1,22 @@
 id: saa-card-0145
 deck: "SAA-C03/d3/AWS Glue"
 bullet: "3.5.k4"
-type: basic
-front: "What decides between AWS Glue, Amazon EMR and AWS Lake Formation for a data lake?"
-back: "Glue: serverless ETL jobs, crawlers and the Data Catalog. EMR: Spark and Hadoop clusters you size and tune. Lake Formation: fine-grained permissions and governance over data lake tables."
+type: scenario
+front: "In a data lake, different analyst teams may see only certain columns and rows of the same Data Catalog tables. What should the client implement?"
+back: "AWS Lake Formation. It adds fine-grained permissions, down to columns and rows, and governance over data lake tables."
 hint: null
 services: ["AWS Glue", "Amazon EMR", "AWS Lake Formation"]
 sources: ["https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html", "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"]
 compares: [etl]
+alternatives:
+  - answer: "IAM policies and Amazon S3 bucket policies"
+    note: "Simple for whole objects or prefixes, but can't limit columns or rows."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
+  - answer: "Separate filtered copies of the data per team"
+    note: "Works with any tool, but copies must be built and kept in sync."
+    source: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

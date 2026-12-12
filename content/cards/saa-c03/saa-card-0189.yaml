@@ -1,15 +1,19 @@
 id: saa-card-0189
 deck: "SAA-C03/d4/Amazon DynamoDB"
 bullet: "4.3.k5"
-type: basic
-front: "When does the DynamoDB Standard-Infrequent Access (Standard-IA) table class fit a table?"
-back: "When storage is the dominant cost, for example tables of old order history or application logs that are rarely read."
+type: scenario
+front: "An Amazon DynamoDB table of old order history is rarely read, and storage is now most of its cost. What should the client change?"
+back: "Switch the table to the Amazon DynamoDB Standard-Infrequent Access (Standard-IA) table class, which suits tables where storage is the dominant cost."
 hint: null
 services: ["Amazon DynamoDB"]
 sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.TableClasses.html"]
 compares: []
+alternatives:
+  - answer: "Export old items to Amazon S3 and expire them with time to live (TTL)"
+    note: "Cheapest storage, but the data leaves the table."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

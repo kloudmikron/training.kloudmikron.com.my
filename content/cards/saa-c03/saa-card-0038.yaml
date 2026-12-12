@@ -1,14 +1,21 @@
 id: saa-card-0038
 deck: "SAA-C03/d3/AWS Lake Formation"
 bullet: "3.5.s1"
-type: basic
-front: "Why does Lake Formation tag-based access control (LF-TBAC) scale better than named-resource grants?"
-back: "You grant on LF-Tags attached to Data Catalog resources, so grants grow as principals plus resources, not principals times resources."
+type: scenario
+front: "A data lake has thousands of tables and many teams, and per-table grants have become unmanageable. What should the client implement?"
+back: "AWS Lake Formation tag-based access control (LF-TBAC). Grant on LF-Tags attached to Data Catalog resources, so grants grow as principals plus resources, not principals times resources."
 hint: null
 services: ["AWS Lake Formation"]
 sources: ["https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html"]
+alternatives:
+  - answer: "Named-resource grants in Lake Formation"
+    note: "Clear for a few tables, but grants multiply as tables and teams grow."
+    source: "https://docs.aws.amazon.com/lake-formation/latest/dg/granting-catalog-permissions.html"
+  - answer: "Amazon S3 bucket policies per team"
+    note: "Familiar, but coarse: no table or column level control."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

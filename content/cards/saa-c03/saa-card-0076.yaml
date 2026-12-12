@@ -1,14 +1,21 @@
 id: saa-card-0076
 deck: "SAA-C03/d3/Amazon Kinesis"
 bullet: "3.5.s2"
-type: cloze
-front: "With enhanced fan-out, each registered consumer gets its own dedicated read throughput of up to {{c1::2 MB}} per second per shard."
-back: "Consumers no longer share the shard's read throughput with each other."
+type: scenario
+front: "Several applications read the same Amazon Kinesis data stream. Each new consumer makes the others lag because they share read throughput. What should the team implement?"
+back: "Register the applications as enhanced fan-out consumers. Each gets its own dedicated read throughput per shard, pushed to it, instead of sharing the shard's read limit."
 hint: null
 services: ["Amazon Kinesis"]
 sources: ["https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"]
+alternatives:
+  - answer: "Add shards to the stream"
+    note: "Raises shared read capacity, but consumers still compete and you pay per shard."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding.html"
+  - answer: "Amazon Managed Streaming for Apache Kafka (Amazon MSK) with separate consumer groups"
+    note: "Flexible consumers, but you run Kafka clusters and clients."
+    source: "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,15 +1,22 @@
 id: saa-card-0198
 deck: "SAA-C03/d4/Amazon EBS"
 bullet: "4.1.s6"
-type: basic
-front: "Why does a second Amazon EBS snapshot of the same volume usually cost less to store than the first?"
-back: "Snapshots are incremental: only the blocks changed since the most recent snapshot are saved."
+type: scenario
+front: "A team wants hourly backups of an Amazon Elastic Block Store (Amazon EBS) volume and worries that each one stores a full copy. What should they use?"
+back: "Amazon Elastic Block Store (Amazon EBS) snapshots. They are incremental: each one saves only blocks changed since the last, so frequent snapshots stay cheap."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"]
 compares: []
+alternatives:
+  - answer: "Nightly full copies of the volume to Amazon S3 with a script"
+    note: "Simple restore, but every copy is full size."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"
+  - answer: "AWS Backup plans"
+    note: "Central schedules across services, with a little more setup."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

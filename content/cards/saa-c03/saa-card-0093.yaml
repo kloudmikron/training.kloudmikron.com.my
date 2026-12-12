@@ -2,13 +2,20 @@ id: saa-card-0093
 deck: "SAA-C03/d2/Amazon S3"
 bullet: "2.2.k11"
 type: scenario
-front: "A team keeps re-creatable thumbnails in S3 One Zone-IA. What happens to them if that Availability Zone is destroyed?"
-back: "They can be lost. One Zone-IA stores data in a single AZ and is not resilient to the loss of that AZ."
+front: "A team keeps re-creatable thumbnails in S3 One Zone-Infrequent Access (S3 One Zone-IA). What happens to them if that Availability Zone is destroyed?"
+back: "They can be lost. S3 One Zone-Infrequent Access (S3 One Zone-IA) stores data in a single Availability Zone (AZ) and is not resilient to the loss of that AZ."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"]
+alternatives:
+  - answer: "S3 Standard-Infrequent Access (S3 Standard-IA)"
+    note: "Survives the loss of an Availability Zone, at a higher storage price."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  - answer: "S3 Replication to a bucket in another AWS Region"
+    note: "A second copy elsewhere, but extra storage and transfer costs."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

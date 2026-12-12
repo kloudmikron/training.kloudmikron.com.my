@@ -1,15 +1,22 @@
 id: saa-card-0150
 deck: "SAA-C03/d1/AWS Config"
 bullet: "1.3.k1"
-type: basic
-front: "What decides between AWS CloudTrail, AWS Config and Amazon CloudWatch?"
-back: "CloudTrail: who made which API call and when. Config: what a resource looked like over time and whether it complies with rules. CloudWatch: metrics, logs and alarms."
+type: scenario
+front: "Auditors ask who deleted a security group last Tuesday and from which Internet Protocol (IP) address. Which service answers?"
+back: "AWS CloudTrail. It records who made which API call, when, and from where."
 hint: null
 services: ["AWS CloudTrail", "AWS Config", "Amazon CloudWatch"]
 sources: ["https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"]
 compares: [audit-monitoring]
+alternatives:
+  - answer: "AWS Config"
+    note: "Shows what the resource looked like before and after, and links to the CloudTrail event."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+  - answer: "AWS CloudTrail Lake"
+    note: "SQL queries over long event history, at extra cost."
+    source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

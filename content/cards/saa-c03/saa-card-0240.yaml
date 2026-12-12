@@ -1,13 +1,20 @@
 id: saa-card-0240
 deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.1.k9"
-type: cloze
-front: "An Application Load Balancer target group has one of three target types: {{c1::instance}}, {{c2::ip}} or {{c3::lambda}}."
-back: "You cannot change a target group's target type after you create it."
+type: scenario
+front: "Behind one Application Load Balancer, the /api path must invoke an AWS Lambda function while other paths go to containers. What should the team create?"
+back: "A target group with target type lambda for the /api rule, beside an ip or instance target group for the containers. A target type can't change after creation."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"]
 compares: []
+alternatives:
+  - answer: "Amazon API Gateway in front of the function"
+    note: "Adds API features, with one more service in the path."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  - answer: "A Lambda function URL for that path"
+    note: "Simplest endpoint, but outside the load balancer."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html"
 status: published
 author: quill
 reviewer: verity

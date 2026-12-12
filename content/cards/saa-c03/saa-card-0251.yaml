@@ -1,13 +1,20 @@
 id: saa-card-0251
 deck: "SAA-C03/d2/Amazon CloudWatch"
 bullet: "2.2.s3"
-type: basic
-front: "What does a CloudWatch composite alarm evaluate?"
-back: "Only the states of the alarms that its rule expression references, such as metric alarms. It does not evaluate metrics directly."
+type: scenario
+front: "On-call staff get paged for every brief CPU spike. They want a page only when high CPU and a high error rate happen together. What fits?"
+back: "An Amazon CloudWatch composite alarm whose rule needs both alarms in ALARM. It evaluates only the states of the alarms it references, not metrics."
 hint: null
 services: ["Amazon CloudWatch"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"]
 compares: []
+alternatives:
+  - answer: "Longer evaluation periods on the CPU alarm"
+    note: "Fewer pages, but still ignores errors."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+  - answer: "A metric math alarm combining both metrics"
+    note: "One alarm, but a formula to maintain."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create-alarm-on-metric-math-expression.html"
 status: published
 author: quill
 reviewer: verity

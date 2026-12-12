@@ -1,14 +1,21 @@
 id: saa-card-0047
 deck: "SAA-C03/d4/Amazon Keyspaces"
 bullet: "4.3.s4"
-type: basic
-front: "What are the two Amazon Keyspaces read/write capacity modes, and which is the default?"
-back: "On-demand (the default), with pay-per-request pricing, and provisioned."
+type: scenario
+front: "A Cassandra workload moving to AWS has unpredictable traffic, and the client wants to pay only per request. What should they implement?"
+back: "Amazon Keyspaces (for Apache Cassandra) in on-demand capacity mode, the default. It bills per request and serves traffic without capacity planning."
 hint: null
 services: ["Amazon Keyspaces"]
 sources: ["https://docs.aws.amazon.com/keyspaces/latest/devguide/ReadWriteCapacityMode.html","https://docs.aws.amazon.com/keyspaces/latest/devguide/ReadWriteCapacityMode.OnDemand.html"]
+alternatives:
+  - answer: "Amazon Keyspaces provisioned capacity with auto scaling"
+    note: "Cheaper for predictable traffic, but you set capacity limits."
+    source: "https://docs.aws.amazon.com/keyspaces/latest/devguide/ReadWriteCapacityMode.html"
+  - answer: "Self-managed Apache Cassandra on Amazon EC2"
+    note: "Full control, but you run, patch and scale the cluster."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,14 +1,18 @@
 id: saa-card-0118
 deck: "SAA-C03/d4/AWS Budgets"
 bullet: "4.4.k2"
-type: basic
-front: "Besides cost and usage, what can AWS Budgets track for Reserved Instances and Savings Plans?"
-back: "Their utilization and coverage."
+type: scenario
+front: "Finance wants an alert when the company uses less than 90% of its Savings Plans commitment. What should they implement?"
+back: "An AWS Budgets Savings Plans utilization budget. Besides cost and usage, AWS Budgets tracks utilization and coverage of Reserved Instances and Savings Plans."
 hint: null
 services: ["AWS Budgets"]
 sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html"]
+alternatives:
+  - answer: "Check AWS Cost Explorer utilization reports by hand"
+    note: "No setup, but no alert."
+    source: "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-monitoring.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

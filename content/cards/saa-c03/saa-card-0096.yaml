@@ -1,14 +1,21 @@
 id: saa-card-0096
 deck: "SAA-C03/d3/Amazon FSx (for all types)"
 bullet: "3.1.s1"
-type: basic
-front: "Is data on an FSx for Lustre scratch file system replicated?"
-back: "No. Scratch file systems are for temporary storage and shorter-term processing, and their data is not replicated."
+type: scenario
+front: "A high performance computing (HPC) job processes data from Amazon Simple Storage Service (Amazon S3) for a few hours and needs a fast file system at the lowest cost. What fits?"
+back: "An Amazon FSx for Lustre scratch file system, for temporary storage and short-term processing. Its data is not replicated, which is fine because the source stays in Amazon Simple Storage Service (Amazon S3)."
 hint: null
 services: ["Amazon FSx (for all types)"]
 sources: ["https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"]
+alternatives:
+  - answer: "An FSx for Lustre persistent file system"
+    note: "Data is replicated for longer-term use, at a higher price."
+    source: "https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html"
+  - answer: "Amazon Elastic Block Store (Amazon EBS) volumes on each instance"
+    note: "Simple, but no shared file system across nodes."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

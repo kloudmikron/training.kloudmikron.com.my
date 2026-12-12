@@ -2,13 +2,17 @@ id: saa-card-0107
 deck: "SAA-C03/d4/Amazon FSx (for all types)"
 bullet: "4.1.k4"
 type: scenario
-front: "A team wants one managed file system that Linux hosts mount over NFS, Windows hosts map over SMB, and database servers reach as iSCSI block storage. Which FSx type fits?"
-back: "FSx for NetApp ONTAP, which offers multi-protocol access over NFS, SMB, iSCSI, and NVMe."
+front: "A team wants one managed file system that Linux hosts mount over Network File System (NFS), Windows hosts map over Server Message Block (SMB), and database servers reach as Internet Small Computer Systems Interface (iSCSI) block storage. Which Amazon FSx type fits?"
+back: "Amazon FSx for NetApp ONTAP, which gives multi-protocol access over Network File System (NFS), Server Message Block (SMB) and Internet Small Computer Systems Interface (iSCSI)."
 hint: null
 services: ["Amazon FSx (for all types)"]
 sources: ["https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"]
+alternatives:
+  - answer: "Separate services: Amazon EFS for NFS and Amazon FSx for Windows File Server for SMB"
+    note: "Each is simple alone, but no shared data and block storage still needs another service."
+    source: "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

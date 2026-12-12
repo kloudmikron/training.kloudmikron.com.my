@@ -1,14 +1,21 @@
 id: saa-card-0068
 deck: "SAA-C03/d2/Amazon Lex"
 bullet: "2.2.k2"
-type: basic
-front: "Which AWS service builds conversational interfaces, such as chatbots, that use voice and text?"
-back: "Amazon Lex V2. It provides natural language understanding and automatic speech recognition for applications."
+type: scenario
+front: "A bank wants a contact center bot that understands customers by both voice and text. What should it implement?"
+back: "Amazon Lex V2. It provides automatic speech recognition and natural language understanding to build conversational bots for voice and text."
 hint: null
 services: ["Amazon Lex"]
 sources: ["https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"]
+alternatives:
+  - answer: "Amazon Transcribe and Amazon Comprehend with your own dialog logic"
+    note: "Flexible, but you build the conversation handling."
+    source: "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+  - answer: "Amazon Bedrock Agents with a foundation model"
+    note: "Open-ended answers and actions, but more to test and govern."
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

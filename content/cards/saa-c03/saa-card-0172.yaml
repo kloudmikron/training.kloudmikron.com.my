@@ -1,15 +1,22 @@
 id: saa-card-0172
 deck: "SAA-C03/d3/Amazon EC2"
 bullet: "3.2.s3"
-type: cloze
-front: "In an EC2 instance type such as c7gn.4xlarge, the first letter is the {{c1::series}}, the number is the {{c2::generation}}, and the letters after it are the options."
-back: "The part after the period is the instance size, such as small or 4xlarge, or metal for bare metal instances."
+type: scenario
+front: "A compute-heavy, network-heavy workload should run on AWS Graviton processors. How should the team read instance type names to pick one?"
+back: "Choose a C (compute optimized) series with g (Graviton) and n (network) options, such as c7gn. The number is the generation; after the period is the size."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html"]
 compares: []
+alternatives:
+  - answer: "A c7g instance"
+    note: "Same compute and processor, without the extra network bandwidth."
+    source: "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+  - answer: "An m7g general purpose instance"
+    note: "Balanced compute and memory, for less CPU-heavy work."
+    source: "https://docs.aws.amazon.com/ec2/latest/instancetypes/gp.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

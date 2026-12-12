@@ -1,15 +1,22 @@
 id: saa-card-0228
 deck: "SAA-C03/d2/Amazon SQS"
 bullet: "2.1.k11"
-type: cloze
-front: "Amazon SQS keeps a message for {{c1::4 days}} by default. Retention can be set from 60 seconds up to {{c2::14 days}}."
-back: "Messages older than the retention period are deleted automatically."
+type: scenario
+front: "A consumer of an Amazon Simple Queue Service (Amazon SQS) queue may be offline for up to 10 days for maintenance, and no queued message may be lost. What should the team change?"
+back: "Set the Amazon Simple Queue Service (Amazon SQS) queue's message retention period to 14 days, the maximum. The default of 4 days would delete messages during the outage."
 hint: null
 services: ["Amazon SQS"]
 sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"]
 compares: []
+alternatives:
+  - answer: "Amazon EventBridge archive and replay for the events"
+    note: "Replay after the outage, but the producer must publish to EventBridge."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html"
+  - answer: "Amazon Kinesis Data Streams with extended retention"
+    note: "Keeps records far longer and lets many consumers replay, but you manage stream capacity."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

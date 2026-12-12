@@ -1,15 +1,22 @@
 id: saa-card-0169
 deck: "SAA-C03/d2/Amazon Aurora"
 bullet: "2.2.s2"
-type: basic
-front: "During an Aurora failover, which Aurora Replica is promoted when several share the same priority tier?"
-back: "The largest replica. If replicas share both the tier and the size, Aurora promotes an arbitrary one of them. Changing a priority does not start a failover."
+type: scenario
+front: "An Aurora cluster has a large replica for failover and a small one for reports, and failover must always go to the large one. What should the team set?"
+back: "Give the large Aurora Replica the highest promotion priority tier (tier 0). If replicas share a tier, Aurora promotes the largest."
 hint: null
 services: ["Amazon Aurora"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"]
 compares: []
+alternatives:
+  - answer: "Make all replicas the same size"
+    note: "Any replica can take over safely, but reporting costs more."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html"
+  - answer: "Move reports to an Aurora clone"
+    note: "Isolates reporting entirely, as a separate copy to manage."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

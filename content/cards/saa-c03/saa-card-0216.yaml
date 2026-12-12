@@ -1,15 +1,19 @@
 id: saa-card-0216
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.s3"
-type: basic
-front: "In a cross-account IAM role, which policy specifies who is allowed to assume the role?"
-back: "The trust policy. The permissions policy grants what the role can do. A trust policy cannot use a wildcard (*) in an ARN in the principal element."
+type: scenario
+front: "Auditors in account B must assume a role in account A. Which part of the role should name account B?"
+back: "The trust policy, which says who may assume the role; the permissions policy says what the role can do. No wildcard (*) in an Amazon Resource Name (ARN) in the principal element."
 hint: null
 services: ["IAM"]
 sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html"]
 compares: []
+alternatives:
+  - answer: "A resource-based policy on each resource instead"
+    note: "No role needed for some services, but set up resource by resource."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

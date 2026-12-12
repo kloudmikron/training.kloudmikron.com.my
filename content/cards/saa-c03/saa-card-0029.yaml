@@ -1,14 +1,21 @@
 id: saa-card-0029
 deck: "SAA-C03/d3/AWS Wavelength"
 bullet: "3.2.k2"
-type: basic
-front: "In a Wavelength Zone, which gateway carries traffic between the subnet and the telecommunication carrier network?"
-back: "A carrier gateway. It allows inbound traffic from the carrier network and outbound traffic to the carrier network and the internet."
+type: scenario
+front: "A mobile game must reach 5G users with single-digit millisecond latency inside the carrier's network. What should the client implement?"
+back: "Subnets in an AWS Wavelength Zone with a carrier gateway in the route table. The carrier gateway carries traffic between the subnet and the carrier network, and out to the internet."
 hint: null
 services: ["AWS Wavelength"]
 sources: ["https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html"]
+alternatives:
+  - answer: "AWS Local Zones"
+    note: "Close to a metro area, but outside the carrier's network."
+    source: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+  - answer: "Amazon CloudFront for cacheable content"
+    note: "Simple and global, but only for content that can be cached."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

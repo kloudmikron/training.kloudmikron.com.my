@@ -1,13 +1,20 @@
 id: saa-card-0237
 deck: "SAA-C03/d2/Amazon EventBridge"
 bullet: "2.1.k5"
-type: basic
-front: "When does Amazon EventBridge Pipes fit better than an event bus?"
-back: "For point-to-point integration of one source and one target, with optional filtering and enrichment. Event buses suit many-to-many routing."
+type: scenario
+front: "Messages from one Amazon Simple Queue Service (Amazon SQS) queue must be filtered, enriched and sent to one AWS Step Functions workflow, with no glue code. What fits?"
+back: "Amazon EventBridge Pipes, built for point-to-point integration of one source and one target with optional filtering and enrichment. Event buses suit many-to-many routing."
 hint: null
 services: ["Amazon EventBridge"]
 sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html"]
 compares: []
+alternatives:
+  - answer: "An AWS Lambda function that reads the queue and starts the workflow"
+    note: "Any logic you like, but code to write and run."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+  - answer: "An EventBridge event bus with rules"
+    note: "Many sources and targets, but more than one-to-one needs."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html"
 status: published
 author: quill
 reviewer: verity

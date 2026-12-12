@@ -1,14 +1,21 @@
 id: saa-card-0013
 deck: "SAA-C03/d1/AWS Shield"
 bullet: "1.2.k6"
-type: basic
-front: "What does AWS Shield Standard cost, and which attacks does it defend against?"
-back: "No additional charge; protection is automatic for all AWS customers. It defends against the most common network and transport layer DDoS attacks."
+type: scenario
+front: "A small business wants protection from common distributed denial of service (DDoS) attacks on its website without paying extra. What should it rely on?"
+back: "AWS Shield Standard. It is automatic for every AWS customer at no additional charge and defends against the most common network and transport layer distributed denial of service (DDoS) attacks."
 hint: null
 services: ["AWS Shield"]
 sources: ["https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html"]
+alternatives:
+  - answer: "AWS WAF rate-based rules"
+    note: "Also limits application-layer request floods, at a small charge."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"
+  - answer: "AWS Shield Advanced"
+    note: "Adds response team support and cost protection, at a high monthly fee."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

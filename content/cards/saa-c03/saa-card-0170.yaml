@@ -1,15 +1,22 @@
 id: saa-card-0170
 deck: "SAA-C03/d2/Amazon EBS"
 bullet: "2.2.s5"
-type: cloze
-front: "io2 volumes are designed for {{c1::99.999%}} durability; gp2, gp3 and io1 for {{c2::99.8% to 99.9%}}."
-back: "That is an annual failure rate of 0.001% for io2, compared with 0.1% to 0.2% for the other SSD types."
+type: scenario
+front: "A critical database on Amazon Elastic Block Store (Amazon EBS) needs the most durable volume type, and a failed volume would be very costly. Which volume type should the client use?"
+back: "Provisioned IOPS solid state drive (SSD) io2. It is designed for 99.999% durability, versus 99.8% to 99.9% for gp2, gp3 and io1 Amazon Elastic Block Store (Amazon EBS) volumes."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"]
 compares: []
+alternatives:
+  - answer: "gp3 volumes with frequent snapshots from Amazon Data Lifecycle Manager"
+    note: "Lower cost with recovery from snapshots, but a restore loses recent writes."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+  - answer: "Amazon Relational Database Service (Amazon RDS) Multi-AZ"
+    note: "Managed standby in another Availability Zone, but the database moves to RDS."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,15 +1,22 @@
 id: saa-card-0203
 deck: "SAA-C03/d4/AWS Organizations"
 bullet: "4.3.k1"
-type: basic
-front: "Who must activate the AWS-generated createdBy cost allocation tag, and where?"
-back: "A management account owner, in the Billing and Cost Management console. AWS then applies it to supported resources for cost allocation."
+type: scenario
+front: "Finance wants to see AWS costs by the AWS Identity and Access Management (IAM) user or role that created each resource. What must be done?"
+back: "The management account owner activates the AWS-generated createdBy cost allocation tag in the Billing and Cost Management console. AWS then applies it to supported resources."
 hint: null
 services: ["AWS Organizations"]
 sources: ["https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tags.html"]
 compares: []
+alternatives:
+  - answer: "Your own user-defined tags on every resource"
+    note: "Any grouping you choose, but someone must apply them."
+    source: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/custom-tags.html"
+  - answer: "Query AWS CloudTrail events and match them to bills"
+    note: "Full detail, but a lot of manual work."
+    source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

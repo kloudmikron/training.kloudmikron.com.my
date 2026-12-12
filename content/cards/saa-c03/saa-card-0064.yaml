@@ -1,14 +1,18 @@
 id: saa-card-0064
 deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.2.s4"
-type: cloze
-front: "On an Application Load Balancer, cross-zone load balancing is {{c1::always on}} at the load balancer level. On Network and Gateway Load Balancers it is {{c2::off}} by default."
-back: "For an ALB you can turn cross-zone load balancing off at the target group level."
+type: scenario
+front: "Behind a Network Load Balancer, one Availability Zone has 2 targets and another has 8, and the 2 are overloaded. What should the team change?"
+back: "Turn on cross-zone load balancing. It is off by default on Network Load Balancers, so each node sends only to targets in its own Availability Zone (AZ)."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
-sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"]
+alternatives:
+  - answer: "Keep the same number of targets in each zone"
+    note: "No cross-zone charges, but you keep the counts even yourself."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

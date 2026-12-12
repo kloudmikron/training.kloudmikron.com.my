@@ -3,13 +3,17 @@ deck: "SAA-C03/d3/AWS DMS"
 bullet: "3.3.k6"
 type: scenario
 front: "Move database data with ongoing replication, possibly to a new engine, or lift whole servers as they are. Which migration service fits each?"
-back: "Database data with ongoing replication or an engine change: AWS DMS. Whole servers rehosted by block-level replication: AWS Application Migration Service."
+back: "Database data with ongoing replication or an engine change: AWS Database Migration Service (AWS DMS). Whole servers rehosted by block-level replication: AWS Application Migration Service."
 hint: null
 services: ["AWS DMS", "AWS Application Migration Service"]
 sources: ["https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html", "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"]
 compares: [migration-services]
+alternatives:
+  - answer: "Native database backup and restore"
+    note: "Simple for a one-time move to the same engine, but no ongoing replication."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

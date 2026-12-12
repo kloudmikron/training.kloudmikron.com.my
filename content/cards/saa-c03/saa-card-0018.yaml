@@ -2,13 +2,20 @@ id: saa-card-0018
 deck: "SAA-C03/d2/Amazon SNS"
 bullet: "2.1.k11"
 type: scenario
-front: "One order event must reach several independent Amazon SQS queues for asynchronous processing. Which pattern?"
-back: "Fanout: publish to an Amazon SNS topic that each SQS queue subscribes to; SNS sends the message to every subscribed queue."
+front: "One order event must reach several independent Amazon Simple Queue Service (Amazon SQS) queues for asynchronous processing. Which pattern?"
+back: "Fanout: publish to an Amazon Simple Notification Service (Amazon SNS) topic that each Amazon SQS queue subscribes to; SNS sends the message to every subscribed queue."
 hint: null
 services: ["Amazon SNS","Amazon SQS"]
 sources: ["https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"]
+alternatives:
+  - answer: "An Amazon EventBridge rule with each queue as a target"
+    note: "Adds content-based filtering, but each rule has a limit on targets."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html"
+  - answer: "Amazon Kinesis Data Streams with one consumer per processor"
+    note: "Ordered records and replay, but you manage stream capacity and consumers."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

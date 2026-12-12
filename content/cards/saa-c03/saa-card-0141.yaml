@@ -1,15 +1,22 @@
 id: saa-card-0141
 deck: "SAA-C03/d2/Amazon EKS"
 bullet: "2.1.s4"
-type: basic
-front: "What decides between Amazon ECS, Amazon EKS, AWS Fargate and Amazon ECS Anywhere?"
-back: "ECS: AWS-native container orchestration. EKS: Kubernetes APIs and tooling. Fargate: serverless compute for ECS or EKS, no nodes to manage. ECS Anywhere: ECS tasks on your own on-premises servers."
+type: scenario
+front: "A team already deploys with Kubernetes manifests and Helm charts and wants AWS to run the control plane. What fits?"
+back: "Amazon Elastic Kubernetes Service (Amazon EKS). It provides Kubernetes APIs and tooling with a managed control plane."
 hint: null
 services: ["Amazon ECS", "Amazon EKS", "AWS Fargate", "Amazon ECS Anywhere"]
 sources: ["https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html"]
 compares: [containers]
+alternatives:
+  - answer: "Amazon Elastic Container Service (Amazon ECS)"
+    note: "Simpler AWS-native orchestration, but the manifests must be rewritten."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+  - answer: "Self-managed Kubernetes on Amazon EC2"
+    note: "Full control, but you run the control plane yourself."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

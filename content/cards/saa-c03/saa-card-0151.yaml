@@ -1,15 +1,22 @@
 id: saa-card-0151
 deck: "SAA-C03/d1/AWS IAM Identity Center"
 bullet: "1.1.k2"
-type: basic
-front: "What decides between IAM, IAM Identity Center, Amazon Cognito and AWS Directory Service?"
-back: "IAM: permissions for AWS principals. IAM Identity Center: workforce sign-in across accounts and apps. Cognito: customer sign-up and sign-in for your apps. Directory Service: managed Microsoft Active Directory."
+type: scenario
+front: "A retail app's customers must sign up and sign in with email or their social accounts. What should the client implement?"
+back: "An Amazon Cognito user pool. It provides sign-up and sign-in for your app's customers, including social identity providers."
 hint: null
 services: ["IAM", "AWS IAM Identity Center", "Amazon Cognito", "AWS Directory Service"]
 sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html", "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"]
 compares: [identity]
+alternatives:
+  - answer: "AWS IAM Identity Center"
+    note: "Single sign-on for the workforce, not for customers."
+    source: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+  - answer: "Your own sign-in service on Amazon EC2"
+    note: "Full control, but you build and secure it."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

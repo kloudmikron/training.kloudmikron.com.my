@@ -1,14 +1,18 @@
 id: saa-card-0030
 deck: "SAA-C03/d3/Amazon Neptune"
 bullet: "3.3.k8"
-type: basic
-front: "Amazon Neptune is a graph database for highly connected datasets. Which query languages does it support?"
-back: "Gremlin and openCypher for property graphs, and SPARQL for RDF."
+type: scenario
+front: "A fraud team must query links between accounts, devices and payments many hops deep. What should the client implement?"
+back: "Amazon Neptune, a graph database for highly connected data, queried with Gremlin or openCypher, or SPARQL for Resource Description Framework (RDF) data."
 hint: null
 services: ["Amazon Neptune"]
 sources: ["https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"]
+alternatives:
+  - answer: "Amazon DynamoDB with an adjacency list design"
+    note: "Serverless and fast for known access patterns, but deep traversals take many queries."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-adjacency-graphs.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

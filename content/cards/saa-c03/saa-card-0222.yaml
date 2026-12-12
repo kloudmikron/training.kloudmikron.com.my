@@ -1,15 +1,19 @@
 id: saa-card-0222
 deck: "SAA-C03/d1/Amazon EBS"
 bullet: "1.3.s2"
-type: basic
-front: "What happens to storage cost when you copy an EBS snapshot and encrypt it to a new KMS key?"
-back: "The copy is a complete, non-incremental copy of the snapshot, which adds storage costs."
+type: scenario
+front: "A client must re-encrypt its Amazon Elastic Block Store (Amazon EBS) snapshots under a new AWS Key Management Service (AWS KMS) key and wants to plan the cost. What should it expect?"
+back: "Each copy encrypted to a new key is a complete, non-incremental copy, adding storage cost. Delete the old snapshots once the copies are checked."
 hint: null
 services: ["Amazon EBS", "AWS KMS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html"]
 compares: []
+alternatives:
+  - answer: "Keep the old key and rotate its key material"
+    note: "No copies needed, if the old key can stay."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

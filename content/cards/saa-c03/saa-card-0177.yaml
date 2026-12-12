@@ -1,15 +1,22 @@
 id: saa-card-0177
 deck: "SAA-C03/d3/Amazon VPC"
 bullet: "3.4.k2"
-type: cloze
-front: "A VPC's IPv4 CIDR block can be between a {{c1::/16}} netmask (65,536 addresses) and a {{c2::/28}} netmask (16 addresses)."
-back: "You can add secondary IPv4 CIDR blocks to a VPC later if it needs more addresses."
+type: scenario
+front: "An Amazon Virtual Private Cloud (Amazon VPC) address range is nearly used up, and the team needs room for new subnets. What should they implement?"
+back: "Add a secondary IPv4 Classless Inter-Domain Routing (CIDR) block to the Amazon Virtual Private Cloud (Amazon VPC) and create the new subnets in it."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"]
 compares: []
+alternatives:
+  - answer: "Add an IPv6 CIDR block and run subnets dual-stack"
+    note: "Very large address space, but apps and rules must support IPv6."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html"
+  - answer: "Build a new, larger VPC and connect or migrate workloads"
+    note: "Clean address plan, but the most migration work."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

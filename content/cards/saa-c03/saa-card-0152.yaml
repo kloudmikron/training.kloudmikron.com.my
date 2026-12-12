@@ -1,15 +1,22 @@
 id: saa-card-0152
 deck: "SAA-C03/d4/AWS Budgets"
 bullet: "4.2.k2"
-type: basic
-front: "What decides between AWS Cost Explorer, AWS Budgets and the AWS Cost and Usage Report?"
-back: "Cost Explorer: charts and forecasts of spend. Budgets: alerts and actions when actual or forecasted cost or usage crosses a threshold. Cost and Usage Report: the most detailed line-item data."
+type: scenario
+front: "Finance needs the most detailed line-item billing data, including resource IDs, to query in Amazon Athena. What should they set up?"
+back: "The AWS Cost and Usage Report (AWS CUR), delivered to Amazon Simple Storage Service (Amazon S3). It is the most detailed line-item cost and usage data."
 hint: null
 services: ["AWS Cost Explorer", "AWS Budgets", "AWS Cost and Usage Report"]
 sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html"]
 compares: [cost-tools]
+alternatives:
+  - answer: "AWS Cost Explorer"
+    note: "Charts and forecasts with no setup, but less detail."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+  - answer: "AWS Budgets reports"
+    note: "Scheduled summaries against budgets, not line items."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/reporting-cost-budget.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

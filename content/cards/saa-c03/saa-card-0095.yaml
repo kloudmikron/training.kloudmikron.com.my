@@ -1,14 +1,21 @@
 id: saa-card-0095
 deck: "SAA-C03/d3/AWS Storage Gateway"
 bullet: "3.1.k1"
-type: basic
-front: "Where can you deploy an Amazon S3 File Gateway?"
-back: "As a VM on VMware ESXi, Microsoft Hyper-V, Linux KVM, or Nutanix AHV, as a hardware appliance, or on Amazon EC2."
+type: scenario
+front: "On-premises apps on VMware need a Network File System (NFS) share whose files are stored as Amazon S3 objects. What should the client deploy?"
+back: "Amazon S3 File Gateway as a virtual machine on their VMware ESXi hosts. It can also run on Microsoft Hyper-V, Linux KVM, Nutanix AHV or Amazon Elastic Compute Cloud (Amazon EC2)."
 hint: null
 services: ["AWS Storage Gateway"]
 sources: ["https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"]
+alternatives:
+  - answer: "A one-time copy with AWS DataSync"
+    note: "Moves files to Amazon S3 quickly, but gives apps no ongoing share."
+    source: "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - answer: "Amazon FSx for NetApp ONTAP reached over AWS Direct Connect"
+    note: "A full managed file system in AWS, but higher latency from on premises."
+    source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

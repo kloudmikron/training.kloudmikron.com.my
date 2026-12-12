@@ -1,14 +1,21 @@
 id: saa-card-0121
 deck: "SAA-C03/d4/AWS Site-to-Site VPN"
 bullet: "4.4.s7"
-type: basic
-front: "How many tunnels does each Site-to-Site VPN connection have?"
-back: "Two, each with its own public IP address. Configure both for redundancy."
+type: scenario
+front: "A branch office's AWS Site-to-Site Virtual Private Network (VPN) must stay up while AWS does maintenance on one tunnel endpoint. What should the network team do?"
+back: "Configure both tunnels on the customer gateway device. Each AWS Site-to-Site Virtual Private Network (VPN) connection has two tunnels, each with its own public Internet Protocol (IP) address."
 hint: null
 services: ["AWS Site-to-Site VPN"]
 sources: ["https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"]
+alternatives:
+  - answer: "A second VPN connection from a second customer gateway device"
+    note: "Also survives a failed on-premises device, with more to run."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html"
+  - answer: "AWS Direct Connect with the VPN as backup"
+    note: "Consistent bandwidth plus a backup path, at the highest cost."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

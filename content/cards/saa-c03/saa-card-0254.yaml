@@ -1,13 +1,20 @@
 id: saa-card-0254
 deck: "SAA-C03/d1/AWS KMS"
 bullet: "1.3.s4"
-type: basic
-front: "What does the first statement of the default AWS KMS key policy do?"
-back: "It allows access to the AWS account, which enables IAM policies in that account to grant permissions to use and manage the KMS key."
+type: scenario
+front: "A team wants to control use of a new AWS Key Management Service (AWS KMS) key with AWS Identity and Access Management (IAM) policies, the same way as its other resources. What must the key policy include?"
+back: "The default key policy statement that allows the AWS account. It enables AWS Identity and Access Management (IAM) policies in that account to grant use and management of the key."
 hint: null
 services: ["AWS KMS"]
 sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html"]
 compares: []
+alternatives:
+  - answer: "Name every user and role in the key policy"
+    note: "Precise, but the key policy must change for each person."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html"
+  - answer: "Grants for each use"
+    note: "Temporary and narrow, but created through the API."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
 status: published
 author: quill
 reviewer: verity

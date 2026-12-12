@@ -1,14 +1,21 @@
 id: saa-card-0017
 deck: "SAA-C03/d2/ELB"
 bullet: "2.1.k9"
-type: basic
-front: "At which OSI layer does a Network Load Balancer work, and how does it provide static IP addresses?"
-back: "Layer 4. Each load balancer node gets a static IP address in its Availability Zone, and you can optionally associate one Elastic IP address per subnet."
+type: scenario
+front: "Partners allow traffic only to fixed Internet Protocol (IP) addresses, and the client's Transmission Control Protocol (TCP) service runs behind a load balancer. What should the client implement?"
+back: "A Network Load Balancer with one Elastic IP address per subnet. It works at layer 4 and keeps a static Internet Protocol (IP) address in each Availability Zone (AZ)."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"]
+alternatives:
+  - answer: "A Network Load Balancer with an Application Load Balancer as its target"
+    note: "Static addresses plus layer 7 routing, but two load balancers to pay for."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/application-load-balancer-target.html"
+  - answer: "AWS Global Accelerator in front of the load balancer"
+    note: "Two static anycast addresses and faster global routing, at extra cost."
+    source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

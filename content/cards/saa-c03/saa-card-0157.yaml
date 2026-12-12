@@ -1,15 +1,22 @@
 id: saa-card-0157
 deck: "SAA-C03/d1/Amazon VPC"
 bullet: "1.2.s2"
-type: cloze
-front: "In every subnet, AWS reserves the first {{c1::four}} IP addresses and the {{c2::last}} IP address."
-back: "So a /24 subnet has 251 usable addresses. Subnet sizes range from /28 to /16."
+type: scenario
+front: "A team is sizing subnets for an instance fleet and must leave room for addresses AWS keeps in every subnet. How should they size them?"
+back: "Add five addresses per subnet: AWS reserves the first four and the last Internet Protocol (IP) address, so a /24 has 251 usable addresses."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"]
 compares: []
+alternatives:
+  - answer: "Add a secondary IPv4 CIDR block later if space runs out"
+    note: "Fixes shortfalls after the fact, but needs new subnets."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"
+  - answer: "Amazon VPC IP Address Manager (IPAM)"
+    note: "Plans and tracks addresses across accounts, with more setup and cost."
+    source: "https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

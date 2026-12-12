@@ -2,13 +2,20 @@ id: saa-card-0070
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.s5"
 type: scenario
-front: "A Lambda-backed API must answer first requests without cold-start delay during a known daily peak. Which Lambda feature fits?"
+front: "An AWS Lambda-backed API must answer first requests without cold-start delay during a known daily peak. Which Lambda feature fits?"
 back: "Provisioned concurrency. It keeps pre-initialized execution environments ready to respond immediately."
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"]
+alternatives:
+  - answer: "Trim initialization code and package size"
+    note: "No extra cost, but only shortens cold starts."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+  - answer: "Lambda SnapStart"
+    note: "Starts from a cached snapshot to cut start-up time, but only for supported runtimes."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

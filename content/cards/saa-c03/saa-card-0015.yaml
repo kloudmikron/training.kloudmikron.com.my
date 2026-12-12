@@ -1,14 +1,21 @@
 id: saa-card-0015
 deck: "SAA-C03/d1/Amazon S3"
 bullet: "1.3.s6"
-type: basic
-front: "How does an S3 Object Lock legal hold differ from a retention period?"
-back: "A legal hold has no expiration date and stays until removed. Any user with the s3:PutObjectLegalHold permission can place or remove it."
+type: scenario
+front: "During a lawsuit, certain objects must be kept until the lawyers release them, and nobody knows when that will be. What should the client implement?"
+back: "An Amazon Simple Storage Service (Amazon S3) Object Lock legal hold. It has no expiration date and stays until someone with s3:PutObjectLegalHold removes it; a retention period needs a fixed date."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"]
+alternatives:
+  - answer: "Object Lock retention in governance mode with a long period"
+    note: "Protects until a date, but users with special permission can bypass it."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+  - answer: "S3 Versioning with a bucket policy that denies deletes"
+    note: "Easy, but administrators can change the policy."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

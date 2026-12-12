@@ -1,14 +1,21 @@
 id: saa-card-0067
 deck: "SAA-C03/d2/Amazon Rekognition"
 bullet: "2.2.k2"
-type: basic
-front: "What can Amazon Rekognition do with images and videos?"
-back: "Detect objects, scenes, text and unsafe content, and compare faces, with no machine learning expertise needed."
+type: scenario
+front: "A social app must flag unsafe images that users upload, and the team has no machine learning experience. What should they implement?"
+back: "Amazon Rekognition content moderation. It detects unsafe or inappropriate content in images and videos, with no machine learning (ML) expertise needed."
 hint: null
 services: ["Amazon Rekognition"]
 sources: ["https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"]
+alternatives:
+  - answer: "Rekognition plus human review with Amazon Augmented AI (Amazon A2I)"
+    note: "People check uncertain cases, but reviewers cost time and money."
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+  - answer: "A custom model trained in Amazon SageMaker AI"
+    note: "Fits unusual content rules, but needs ML skills and training data."
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

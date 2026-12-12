@@ -1,15 +1,22 @@
 id: saa-card-0149
 deck: "SAA-C03/d1/AWS WAF"
 bullet: "1.2.k6"
-type: basic
-front: "What decides between AWS WAF, AWS Shield, AWS Network Firewall and AWS Firewall Manager?"
-back: "WAF: layer 7 rules for web requests. Shield: DDoS protection, with Advanced adding a response team and cost protection. Network Firewall: stateful inspection of VPC traffic. Firewall Manager: central rules across accounts."
+type: scenario
+front: "The same AWS WAF rules must apply to every account in an organization, including accounts created later. What should the security team implement?"
+back: "AWS Firewall Manager. It centrally applies AWS WAF, AWS Shield and other firewall rules across accounts, including new ones."
 hint: null
 services: ["AWS WAF", "AWS Shield", "AWS Network Firewall", "AWS Firewall Manager"]
 sources: ["https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html", "https://aws.amazon.com/shield/features/", "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"]
 compares: [edge-protection]
+alternatives:
+  - answer: "AWS CloudFormation StackSets that deploy web access control lists (web ACLs)"
+    note: "Works without Firewall Manager, but you maintain the templates."
+    source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html"
+  - answer: "AWS WAF set up in each account by hand"
+    note: "No central setup, but rules drift and new accounts are missed."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

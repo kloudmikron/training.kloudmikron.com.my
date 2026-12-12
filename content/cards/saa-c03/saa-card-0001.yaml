@@ -1,14 +1,21 @@
 id: saa-card-0001
 deck: "SAA-C03/d1/Amazon EC2"
 bullet: "1.1.k5"
-type: basic
-front: "Under the AWS shared responsibility model, which three example controls are 'shared controls' for AWS and the customer?"
-back: "Patch management, configuration management, and awareness and training. AWS handles its infrastructure and employees; the customer handles its guest OS, applications and own staff."
+type: scenario
+front: "A client must keep its Amazon Elastic Compute Cloud (Amazon EC2) instances patched and asks what AWS patches for them. What should they implement?"
+back: "AWS Systems Manager Patch Manager for the guest operating system and applications. Patching is a shared control: AWS patches its own infrastructure, and the customer patches what runs on the instance."
 hint: null
-services: ["Amazon EC2"]
-sources: ["https://aws.amazon.com/compliance/shared-responsibility-model/"]
+services: ["AWS Systems Manager","Amazon EC2"]
+sources: ["https://aws.amazon.com/compliance/shared-responsibility-model/","https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"]
+alternatives:
+  - answer: "A managed service such as Amazon RDS, where AWS patches the database engine"
+    note: "Less to patch, but you move the workload onto the managed service."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html"
+  - answer: "Golden images rebuilt with EC2 Image Builder, replacing instances"
+    note: "Patched, tested images every time, but a pipeline and instance replacement to run."
+    source: "https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

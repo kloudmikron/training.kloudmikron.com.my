@@ -1,14 +1,21 @@
 id: saa-card-0100
 deck: "SAA-C03/d3/Amazon Aurora"
 bullet: "3.3.s3"
-type: basic
-front: "How many Availability Zones does an Aurora cluster volume keep copies of data in?"
-back: "Three AZs in the cluster's AWS Region."
+type: scenario
+front: "A relational database must survive losing an Availability Zone without data loss, and the team doesn't want to manage storage replication. What fits?"
+back: "Amazon Aurora. Its cluster volume keeps copies of the data in three Availability Zones (AZs) in the Region automatically."
 hint: null
 services: ["Amazon Aurora"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"]
+alternatives:
+  - answer: "Amazon RDS Multi-AZ DB instance deployment"
+    note: "Synchronous standby in a second AZ, but two copies, not three AZs."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+  - answer: "Aurora Global Database"
+    note: "Also survives a Region outage, at higher cost."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

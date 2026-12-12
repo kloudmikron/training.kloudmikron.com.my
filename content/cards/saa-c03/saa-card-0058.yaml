@@ -1,14 +1,21 @@
 id: saa-card-0058
 deck: "SAA-C03/d1/Amazon S3"
 bullet: "1.3.k3"
-type: basic
-front: "How do S3 Object Lock compliance mode and governance mode differ?"
-back: "Compliance mode: no user, including the root user, can overwrite or delete a protected object version. Governance mode: users with special permissions can change or remove the lock."
+type: scenario
+front: "A regulator requires trade records that no one, not even the root user, can delete or overwrite for seven years. What should the client implement?"
+back: "Amazon Simple Storage Service (Amazon S3) Object Lock in compliance mode. No user, including the root user, can overwrite or delete a protected version until its retention period ends."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"]
+alternatives:
+  - answer: "Object Lock in governance mode"
+    note: "Easier to test, but users with special permission can remove the lock."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+  - answer: "Amazon S3 Glacier Vault Lock"
+    note: "Locks a policy on a Glacier vault, but works only for vaults, not S3 buckets."
+    source: "https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

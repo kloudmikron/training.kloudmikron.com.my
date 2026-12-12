@@ -1,14 +1,21 @@
 id: saa-card-0061
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.k12"
-type: basic
-front: "What is a Lambda function URL?"
-back: "A dedicated HTTP(S) endpoint for one Lambda function, which you create in the Lambda console or with the Lambda API."
+type: scenario
+front: "A single AWS Lambda function needs an HTTPS endpoint for a webhook today, with no API management features. What should the team implement?"
+back: "An AWS Lambda function URL. It gives one function a dedicated HTTPS endpoint, with no Amazon API Gateway to set up."
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html"]
+alternatives:
+  - answer: "An Amazon API Gateway HTTP API"
+    note: "Adds routes, authorizers and throttling, with one more service to run."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html"
+  - answer: "An Application Load Balancer with the function as a target"
+    note: "Fits apps already behind a load balancer, but costs more for one webhook."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

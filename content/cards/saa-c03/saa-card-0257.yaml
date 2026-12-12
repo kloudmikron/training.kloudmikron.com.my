@@ -1,13 +1,20 @@
 id: saa-card-0257
 deck: "SAA-C03/d4/Amazon EKS"
 bullet: "4.2.k6"
-type: basic
-front: "How do Amazon EKS Hybrid Nodes differ from Amazon EKS on AWS Outposts?"
-back: "Hybrid Nodes run on physical or virtual machines that you manage on premises or at the edge. Outposts is AWS-managed infrastructure in your data center."
+type: scenario
+front: "A client wants Amazon Elastic Kubernetes Service (Amazon EKS) to run pods on its existing on-premises servers, with AWS running the Kubernetes control plane. What fits?"
+back: "Amazon Elastic Kubernetes Service (Amazon EKS) Hybrid Nodes, on physical or virtual machines you manage. AWS Outposts is AWS-managed hardware in your data center."
 hint: null
 services: ["Amazon EKS", "AWS Outposts"]
 sources: ["https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"]
 compares: []
+alternatives:
+  - answer: "Amazon EKS on AWS Outposts"
+    note: "AWS supplies and manages the hardware, but you order and host it."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/eks-outposts.html"
+  - answer: "Amazon EKS Anywhere"
+    note: "Runs the whole cluster on premises, but you manage the control plane."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
 status: published
 author: quill
 reviewer: verity

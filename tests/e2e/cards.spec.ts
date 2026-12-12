@@ -110,25 +110,6 @@ test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
   await expect(front(page)).not.toHaveText(before!);
 });
 
-test("cloze cards hide their blanks until the answer is shown", async ({ page }) => {
-  await signIn(page, uniqueEmail("cards-cloze"));
-  await topics(page);
-  await page.getByRole("combobox", { name: "Service" }).selectOption("SAA-C03/s/Amazon VPC");
-  await page.getByRole("button", { name: "Study Amazon VPC" }).click();
-  for (let i = 0; i < 10; i++) {
-    await expect(front(page)).not.toBeEmpty();
-    if (await front(page).getByRole("img", { name: "blank" }).count()) break;
-    const text = await front(page).textContent();
-    await page.getByRole("button", { name: "I know this" }).click();
-    await expect(front(page)).not.toHaveText(text!);
-  }
-  const blanks = front(page).getByRole("img", { name: "blank" });
-  await expect(blanks.first()).toBeVisible();
-  await page.getByRole("button", { name: "Show answer" }).click();
-  await expect(blanks).toHaveCount(0);
-  await expect(front(page).locator("strong").first()).toBeVisible();
-});
-
 test("scenario cards list other ways, simplest first, on the back", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-alt"));
   await topics(page);

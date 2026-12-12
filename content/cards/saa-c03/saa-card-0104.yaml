@@ -1,14 +1,21 @@
 id: saa-card-0104
 deck: "SAA-C03/d3/AWS DataSync"
 bullet: "3.5.s3"
-type: basic
-front: "How do DataSync Basic mode and Enhanced mode differ when they process files?"
-back: "Basic mode works through the transfer steps sequentially; Enhanced mode runs them in parallel."
+type: scenario
+front: "An AWS DataSync task copying tens of millions of small files is slow because it works through each transfer step in turn. What should the team change?"
+back: "Use AWS DataSync Enhanced mode, where supported for the locations. Basic mode runs the transfer steps one after another; Enhanced mode runs them in parallel."
 hint: null
 services: ["AWS DataSync"]
 sources: ["https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-transfer-works.html"]
+alternatives:
+  - answer: "Split the transfer into several tasks with filters"
+    note: "Works in Basic mode, but more tasks to manage."
+    source: "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html"
+  - answer: "Amazon S3 Batch Operations copy for bucket-to-bucket moves"
+    note: "No agent or task, but only for objects already in Amazon S3."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,14 +1,21 @@
 id: saa-card-0006
 deck: "SAA-C03/d1/AWS Site-to-Site VPN"
 bullet: "1.2.s4"
-type: cloze
-front: "Each AWS Site-to-Site VPN connection has {{c1::two}} tunnels, each with its own public IP address."
-back: "Configure both tunnels on the customer gateway device for redundancy."
+type: scenario
+front: "A client's AWS Site-to-Site Virtual Private Network (VPN) drops whenever AWS performs tunnel maintenance. What should they change?"
+back: "Configure both tunnels of the AWS Site-to-Site Virtual Private Network (VPN) connection on the customer gateway device. Each connection has two tunnels, so traffic moves to the other when one is down."
 hint: null
 services: ["AWS Site-to-Site VPN"]
 sources: ["https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"]
+alternatives:
+  - answer: "A second customer gateway device and VPN connection"
+    note: "Also survives a failed on-premises device, at the cost of more equipment."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html"
+  - answer: "AWS Direct Connect as the main link with the VPN as backup"
+    note: "Private, consistent bandwidth, but circuits to order and pay for."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

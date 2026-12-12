@@ -1,14 +1,21 @@
 id: saa-card-0050
 deck: "SAA-C03/d4/AWS DMS"
 bullet: "4.3.k7"
-type: basic
-front: "How do AWS DMS homogeneous data migrations move data between like engines, such as PostgreSQL to Aurora PostgreSQL?"
-back: "They use native database tools for like-to-like migrations."
+type: scenario
+front: "A client is moving an on-premises PostgreSQL database to Amazon Aurora PostgreSQL and wants the least migration effort. What should they use?"
+back: "AWS Database Migration Service (AWS DMS) homogeneous data migrations. For like-to-like engines they use the database's native tools, run and managed by AWS DMS."
 hint: null
 services: ["AWS DMS"]
 sources: ["https://docs.aws.amazon.com/dms/latest/userguide/data-migrations.html"]
+alternatives:
+  - answer: "Native dump and restore yourself"
+    note: "Simple, but you run the tools and the database is offline during the copy."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Procedural.Importing.html"
+  - answer: "An AWS DMS task with full load and change data capture (CDC)"
+    note: "Works across engines with ongoing replication, but more to configure."
+    source: "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,13 +1,20 @@
 id: saa-card-0236
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.k4"
-type: basic
-front: "What is the strangler fig pattern?"
-back: "A way to migrate a monolith to microservices incrementally, replacing functions one at a time, with reduced transformation risk and business disruption."
+type: scenario
+front: "A client wants to move a large monolith to microservices without a risky big-bang rewrite. Which approach fits?"
+back: "The strangler fig pattern: replace functions one at a time behind a routing layer, such as Amazon API Gateway, reducing transformation risk and business disruption."
 hint: null
-services: ["AWS Lambda"]
+services: ["AWS Lambda","Amazon API Gateway"]
 sources: ["https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html"]
 compares: []
+alternatives:
+  - answer: "Rehost the monolith first, then refactor"
+    note: "Fast move to AWS, but the monolith stays as it is for now."
+    source: "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  - answer: "Rewrite everything at once"
+    note: "Clean design, but the highest risk and longest wait for value."
+    source: "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html"
 status: published
 author: quill
 reviewer: verity

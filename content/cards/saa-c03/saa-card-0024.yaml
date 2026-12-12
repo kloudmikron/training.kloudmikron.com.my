@@ -1,14 +1,21 @@
 id: saa-card-0024
 deck: "SAA-C03/d2/Amazon API Gateway"
 bullet: "2.1.k3"
-type: cloze
-front: "API Gateway caching has a default TTL of {{c1::300 seconds}} and a maximum TTL of {{c2::3,600 seconds}}."
-back: "A TTL of 0 disables caching."
+type: scenario
+front: "A REST API on Amazon API Gateway serves a product catalog that changes about once an hour. Repeated identical requests overload the backend. What should the team implement?"
+back: "Turn on API Gateway stage caching with a time-to-live (TTL) of up to one hour. Repeated requests are answered from the cache instead of reaching the backend."
 hint: null
 services: ["Amazon API Gateway"]
 sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"]
+alternatives:
+  - answer: "Amazon CloudFront in front of the API, caching responses"
+    note: "Caches at edge locations near users too, but adds a distribution to configure."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html"
+  - answer: "Amazon ElastiCache in the backend with a cache-aside (lazy loading) strategy"
+    note: "Most control over what is cached, but needs application code changes."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

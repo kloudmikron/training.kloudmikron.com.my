@@ -1,14 +1,21 @@
 id: saa-card-0102
 deck: "SAA-C03/d3/AWS Direct Connect"
 bullet: "3.4.k4"
-type: cloze
-front: "Direct Connect dedicated connection port speeds: {{c1::1}}, {{c2::10}}, {{c3::100}}, or {{c4::400}} Gbps."
-back: "You cannot change the port speed after you create the connection request."
+type: scenario
+front: "A data center needs a private, consistent 10 Gbps link to AWS, and the network team can reach an AWS Direct Connect location. What should they order?"
+back: "An AWS Direct Connect dedicated connection at 10 Gbps. It gives consistent private bandwidth outside the internet. Port speed can't change after the request, so size it up front."
 hint: null
 services: ["AWS Direct Connect"]
 sources: ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html"]
+alternatives:
+  - answer: "AWS Site-to-Site VPN over the internet"
+    note: "Quick and encrypted, but throughput and latency vary with the internet."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - answer: "A hosted connection from an AWS Direct Connect Partner"
+    note: "For when you can't reach a location yourself; the partner provisions capacity."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,13 +1,20 @@
 id: saa-card-0246
 deck: "SAA-C03/d2/AWS Backup"
 bullet: "2.2.k4"
-type: basic
-front: "How can AWS Backup copy backups to other AWS Regions?"
-back: "On demand, or automatically as part of a scheduled backup plan."
+type: scenario
+front: "Every backup must also be copied to a second AWS Region for disaster recovery, with no manual steps. What should the client set up?"
+back: "A copy rule in the AWS Backup plan that copies each scheduled backup to the other Region. Copies can also be made on demand."
 hint: null
 services: ["AWS Backup"]
 sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"]
 compares: []
+alternatives:
+  - answer: "Copy backups on demand"
+    note: "No plan change, but someone must remember."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/recov-point-create-a-copy.html"
+  - answer: "Service-native replication, such as Amazon S3 Cross-Region Replication"
+    note: "Continuous copies per service, but not central backup policy."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
 status: published
 author: quill
 reviewer: verity

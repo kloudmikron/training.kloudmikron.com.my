@@ -1,14 +1,21 @@
 id: saa-card-0043
 deck: "SAA-C03/d4/Savings Plans"
 bullet: "4.2.k1"
-type: basic
-front: "How do Compute Savings Plans differ from EC2 Instance Savings Plans in what they cover?"
-back: "Compute Savings Plans apply to EC2 usage regardless of family, size, Region, OS or tenancy, plus Fargate and Lambda. EC2 Instance Savings Plans cover one instance family in one Region."
+type: scenario
+front: "A client has steady compute spend but keeps changing instance families and Regions, and is moving some work to AWS Fargate and AWS Lambda. Which discount fits?"
+back: "Compute Savings Plans. They apply to Amazon Elastic Compute Cloud (Amazon EC2) usage in any family, size, Region, operating system or tenancy, plus Fargate and Lambda."
 hint: null
 services: ["Savings Plans"]
 sources: ["https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"]
+alternatives:
+  - answer: "EC2 Instance Savings Plans"
+    note: "A bigger discount, but locked to one instance family in one Region."
+    source: "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+  - answer: "Convertible Reserved Instances"
+    note: "Can be exchanged for other instance types, but you manage the exchanges."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

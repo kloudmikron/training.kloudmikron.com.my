@@ -1,14 +1,21 @@
 id: saa-card-0088
 deck: "SAA-C03/d2/Amazon ECS"
 bullet: "2.1.k14"
-type: basic
-front: "What does the Amazon ECS service scheduler do when a task in a service fails or stops?"
-back: "It launches a replacement task to keep the service at its desired task count."
+type: scenario
+front: "A web container must always have four copies running, and failed copies must be replaced automatically. What should the team create?"
+back: "An Amazon Elastic Container Service (Amazon ECS) service with a desired count of four. Its service scheduler launches a replacement task whenever one fails or stops."
 hint: null
 services: ["Amazon ECS"]
 sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html"]
+alternatives:
+  - answer: "Standalone tasks started with RunTask plus your own monitoring"
+    note: "No service to define, but you build the replacement logic."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/standalone-tasks.html"
+  - answer: "A Kubernetes Deployment on Amazon Elastic Kubernetes Service (Amazon EKS)"
+    note: "Same self-healing on Kubernetes, but a cluster platform to run."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

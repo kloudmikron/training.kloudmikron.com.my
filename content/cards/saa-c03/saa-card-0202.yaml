@@ -1,15 +1,22 @@
 id: saa-card-0202
 deck: "SAA-C03/d4/AWS Compute Optimizer"
 bullet: "4.2.s6"
-type: cloze
-front: "Activating enhanced infrastructure metrics extends the AWS Compute Optimizer lookback period to up to {{c1::93}} days."
-back: "The default lookback period is 14 days. A longer history gives more accurate right-sizing recommendations."
+type: scenario
+front: "A workload peaks during month-end batch runs, and AWS Compute Optimizer's right-sizing recommendations miss those peaks. What should the team turn on?"
+back: "Enhanced infrastructure metrics. It extends the AWS Compute Optimizer lookback from the default 14 days to up to 93 days, so monthly peaks shape the recommendation. It is a paid feature."
 hint: null
 services: ["AWS Compute Optimizer"]
 sources: ["https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html"]
 compares: []
+alternatives:
+  - answer: "Review Amazon CloudWatch metrics over a longer period yourself"
+    note: "No extra charge, but manual across many instances."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_metrics.html"
+  - answer: "AWS Cost Explorer rightsizing recommendations"
+    note: "Savings estimates in the billing console, but based on recent use only."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

@@ -1,14 +1,18 @@
 id: saa-card-0071
 deck: "SAA-C03/d2/AWS Step Functions"
 bullet: "2.1.k16"
-type: cloze
-front: "Step Functions Standard workflows can run for up to {{c1::one year}}; Express workflows for up to {{c2::five minutes}}."
-back: "Express workflows use an at-least-once execution model; Standard workflows run exactly once."
+type: scenario
+front: "An order workflow waits up to several days for shipping events, and each step must run exactly once. What should the team implement?"
+back: "An AWS Step Functions Standard workflow. It can run for up to one year with exactly-once execution; Express workflows last at most five minutes."
 hint: null
 services: ["AWS Step Functions"]
 sources: ["https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"]
+alternatives:
+  - answer: "AWS Lambda functions chained with Amazon Simple Queue Service (Amazon SQS) queues and a state table"
+    note: "No workflow service, but you build state tracking and retries."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

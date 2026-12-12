@@ -1,14 +1,18 @@
 id: saa-card-0066
 deck: "SAA-C03/d2/AWS Transfer Family"
 bullet: "2.1.k2"
-type: cloze
-front: "AWS Transfer Family supports file transfers over SFTP, {{c1::AS2}}, FTPS and FTP, plus browser-based transfers."
-back: "It is a fully managed service, so you run no file transfer servers yourself."
+type: scenario
+front: "A retailer's trading partners send business documents over Applicability Statement 2 (AS2) and SSH File Transfer Protocol (SFTP). The client wants the files in Amazon S3 without running any file transfer servers. What should they implement?"
+back: "AWS Transfer Family. It is fully managed, supports Applicability Statement 2 (AS2) and SSH File Transfer Protocol (SFTP), and stores the files in Amazon Simple Storage Service (Amazon S3)."
 hint: null
 services: ["AWS Transfer Family"]
 sources: ["https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"]
+alternatives:
+  - answer: "Self-managed AS2 and SFTP servers on Amazon Elastic Compute Cloud (Amazon EC2)"
+    note: "Full control of the software, but you patch, scale and secure the servers."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

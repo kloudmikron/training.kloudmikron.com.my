@@ -1,15 +1,22 @@
 id: saa-card-0224
 deck: "SAA-C03/d1/AWS Backup"
 bullet: "1.3.s5"
-type: basic
-front: "What must be true of two AWS accounts before AWS Backup can copy backups from one to the other?"
-back: "Both accounts must belong to the same organization in AWS Organizations."
+type: scenario
+front: "For ransomware protection, a client wants copies of its backups in a separate recovery account. What must be true before AWS Backup can copy them?"
+back: "Both accounts must be in the same organization in AWS Organizations. Then AWS Backup can copy backups across accounts."
 hint: null
 services: ["AWS Backup"]
 sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"]
 compares: []
+alternatives:
+  - answer: "A logically air-gapped vault shared to the recovery account"
+    note: "Locked and isolated, with extra setup."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html"
+  - answer: "Cross-Region copy in the same account"
+    note: "Survives a Region outage, but not a compromised account."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12

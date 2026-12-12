@@ -1,15 +1,22 @@
 id: saa-card-0156
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.s2"
-type: basic
-front: "Can an IAM user group contain other user groups?"
-back: "No. User groups can't be nested; they contain only users. A user can belong to many groups, and there is no default group that holds every user."
+type: scenario
+front: "An admin wants a Developers group that contains the Frontend and Backend groups, so both inherit its permissions. What should they do?"
+back: "Attach a shared managed policy to both groups, or add users to several groups. AWS Identity and Access Management (IAM) user groups can't be nested; they contain only users."
 hint: null
 services: ["IAM"]
 sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"]
 compares: []
+alternatives:
+  - answer: "Add each user to a common Developers group as well"
+    note: "Simple, but users must be added to two groups."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_manage_add-remove-users.html"
+  - answer: "Move to IAM Identity Center permission sets"
+    note: "Central workforce access across accounts, with more to set up."
+    source: "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html"
 status: published
 author: quill
 reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: 2026-12-12
