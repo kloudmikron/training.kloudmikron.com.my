@@ -128,3 +128,29 @@ test("cloze cards hide their blanks until the answer is shown", async ({ page })
   await expect(blanks).toHaveCount(0);
   await expect(front(page).locator("strong").first()).toBeVisible();
 });
+
+test("scenario cards list other ways, simplest first, on the back", async ({ page }) => {
+  await signIn(page, uniqueEmail("cards-alt"));
+  await topics(page);
+  await page.getByRole("combobox", { name: "Service" }).selectOption("SAA-C03/s/Amazon CloudWatch");
+  await page.getByRole("button", { name: "Study Amazon CloudWatch" }).click();
+  for (let i = 0; i < 15; i++) {
+    await expect(front(page)).not.toBeEmpty();
+    if ((await front(page).textContent())!.includes("configurable scripts")) break;
+    const text = await front(page).textContent();
+    await page.getByRole("button", { name: "I know this" }).click();
+    await expect(front(page)).not.toHaveText(text!);
+  }
+  await expect(front(page)).toContainText("configurable scripts");
+  await page.getByRole("button", { name: "Show answer" }).click();
+  const alts = page.getByTestId("card-alternatives");
+  await expect(alts.getByText("Other ways, simplest first")).toBeVisible();
+  await expect(alts.getByRole("listitem")).toHaveCount(2);
+  await expect(alts.getByRole("listitem").first()).toContainText("Amazon Route 53 health checks");
+  await expect(alts.getByRole("listitem").nth(1)).toContainText("Amazon EventBridge schedule + AWS Lambda");
+  const viewport = page.viewportSize()!;
+  if (viewport.width < 500) {
+    const scrolls = await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 1);
+    expect(scrolls).toBe(false);
+  }
+});

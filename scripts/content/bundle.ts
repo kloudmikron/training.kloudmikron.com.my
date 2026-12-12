@@ -26,7 +26,7 @@ export function buildBundle(): CardBundle {
       if (!parsed.success || parsed.data.status !== "published") continue;
       const c = parsed.data;
       const domain = c.deck.split("/")[1] ?? "";
-      bundle.cards.push({ id: c.id, exam: exam.code, domain, services: c.services, type: c.type, front: c.front, back: c.back, hint: c.hint ?? null, sources: c.sources });
+      bundle.cards.push({ id: c.id, exam: exam.code, domain, services: c.services, type: c.type, front: c.front, back: c.back, hint: c.hint ?? null, sources: c.sources, alternatives: c.alternatives });
     }
   }
   bundle.cards.sort((a, b) => a.id.localeCompare(b.id));

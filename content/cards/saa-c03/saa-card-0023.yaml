@@ -2,8 +2,8 @@ id: saa-card-0023
 deck: "SAA-C03/d2/AWS Backup"
 bullet: "2.2.s6"
 type: cloze
-front: "{{c1::RPO}} is the maximum acceptable time since the last data recovery point; {{c2::RTO}} is the maximum acceptable delay between interruption and restoration of service."
-back: "RPO limits acceptable data loss; RTO limits acceptable downtime."
+front: "{{c1::Recovery Point Objective (RPO)}} is the maximum acceptable time since the last data recovery point; {{c2::Recovery Time Objective (RTO)}} is the maximum acceptable delay between interruption and restoration of service."
+back: "Recovery Point Objective (RPO) limits acceptable data loss; Recovery Time Objective (RTO) limits acceptable downtime."
 hint: null
 services: ["AWS Backup"]
 sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"]
