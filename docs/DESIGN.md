@@ -8,6 +8,10 @@ Source of truth for values: `src/web/styles.css`. `tests/contrast.test.ts` check
 and control pair below in both themes, so a value that drops under AA fails `npm test`.
 
 ## Principles
+- **Few buttons per screen.** Each screen has one job and at most three actions in view.
+  Everything else (topics, settings, rules, the question list) folds away behind a toggle.
+- **Focus screens hide the menu.** A study session and an exam attempt show only the task and
+  their own way out ("Back to decks", "Back to exams").
 - **One colour does the work.** Sage marks the main action, selection and correct answers.
 - **Amber is rare.** Only flagged questions and, at most, one call to action per screen.
 - **Colour never carries meaning alone.** Correct, wrong and flagged always also have text or an icon.
@@ -46,6 +50,22 @@ The mood board's sage `#6B7F6E` gives white text only 4.30:1, so the primary is 
   screen at most), `destructive`, `link`. Minimum height 44 px.
 - Focus: 2 px `ring` outline with 2 px offset on every interactive element.
 - Selected answer: `border-primary bg-accent`. Flagged: amber border and soft amber fill.
+
+## Screens
+| Screen | Actions in view |
+|---|---|
+| Flash cards home | **Start studying** (or **Continue** / End session). Folded: Study one topic, Settings |
+| Flash card, question side | **Show answer**, Skip |
+| Flash card, answer side | **Not yet**, **Got it**, **Skip, I know this** (keys 1, 2, 3; swipe left/right) |
+| Exams home | **Start mock exam**; domain drill form. Folded: How it works |
+| Exam question | Answer tiles, Flag, **Previous**, **Next** (Review on the last question and in the question list) |
+
+## Mobile
+- Under 640 px the main menu is a bottom tab bar with icons (Flash cards, Exams, Account).
+- Primary actions are 56 px tall and full width; the card and exam actions stick to the bottom
+  of the screen, within thumb reach, above the phone's home bar (`safe-area-inset-bottom`).
+- Answer options are 56 px+ tiles with a 24 px radius; cards use a 24 px radius.
+- The tagline and long intros are hidden on phones.
 
 ## Dark mode
 - Follows the device (`prefers-color-scheme`) by default.

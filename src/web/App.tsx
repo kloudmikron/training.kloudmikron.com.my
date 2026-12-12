@@ -94,10 +94,24 @@ function usePageHeading(afterAction: boolean) {
   return heading;
 }
 
-function NavLink({ to, path, children }: { to: string; path: string; children: string }) {
+const ICONS: Record<string, string> = {
+  cards: "M4 7h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm4-3h12a2 2 0 0 1 2 2v9",
+  exams: "M9 4h6m-6 0a2 2 0 0 0-2 2v0h10v0a2 2 0 0 0-2-2M9 4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M7 6H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1M8 13l3 3 5-6",
+  account: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0",
+};
+
+function NavLink({ to, path, icon, children }: { to: string; path: string; icon: string; children: string }) {
   const current = path === to || (to === PATHS.home && path === PATHS.study) || (to === PATHS.exams && path.startsWith(`${PATHS.exams}/`));
   return (
-    <a href={to} onClick={linkClick(to)} aria-current={current ? "page" : undefined} className={`inline-block py-2 underline-offset-4 hover:underline ${current ? "font-semibold underline" : ""}`}>
+    <a
+      href={to}
+      onClick={linkClick(to)}
+      aria-current={current ? "page" : undefined}
+      className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl px-3 text-xs sm:min-h-0 sm:flex-row sm:py-2 sm:text-base ${current ? "font-semibold text-primary sm:underline sm:underline-offset-4" : "text-muted-foreground sm:text-foreground sm:hover:underline sm:underline-offset-4"}`}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-none stroke-current stroke-[1.75] sm:hidden" strokeLinecap="round" strokeLinejoin="round">
+        <path d={ICONS[icon]} />
+      </svg>
       {children}
     </a>
   );
@@ -301,6 +315,8 @@ export function App() {
   const [userAction, setUserAction] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const path = usePath();
+  // Focus screens (a study session, an exam attempt) hide the main menu; each has its own way out.
+  const focus = !!user && (path === PATHS.study || !!attemptIdFrom(path));
   useEffect(() => void me().then(setUser), []);
   const changeUser = (u: User | null, message: string | null = null) => {
     setUserAction(true);
@@ -315,27 +331,29 @@ export function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-background focus:px-3 focus:py-2">
         {t("app.skipToContent")}
       </a>
-      <header className="border-b border-border px-4 py-4">
-        <div className="mx-auto max-w-2xl">
-          <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="text-lg font-semibold tracking-tight">
-            {t("app.name")}
-          </a>
-          <p className="text-sm text-muted-foreground">{t("app.tagline")}</p>
-          {user && (
-            <nav aria-label={t("nav.label")} className="mt-2">
-              <ul className="flex gap-6">
+      <header className="border-b border-border px-4 py-3 sm:py-4">
+        <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-6">
+          <div>
+            <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="text-lg font-semibold tracking-tight">
+              {t("app.name")}
+            </a>
+            <p className="hidden text-sm text-muted-foreground sm:block">{t("app.tagline")}</p>
+          </div>
+          {user && !focus && (
+            <nav aria-label={t("nav.label")} className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0">
+              <ul className="mx-auto grid max-w-md grid-cols-3 sm:flex sm:max-w-none sm:gap-4">
                 <li>
-                  <NavLink to={PATHS.home} path={path}>
+                  <NavLink to={PATHS.home} path={path} icon="cards">
                     {t("nav.cards")}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to={PATHS.exams} path={path}>
+                  <NavLink to={PATHS.exams} path={path} icon="exams">
                     {t("nav.exams")}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to={PATHS.account} path={path}>
+                  <NavLink to={PATHS.account} path={path} icon="account">
                     {t("nav.account")}
                   </NavLink>
                 </li>
@@ -344,7 +362,7 @@ export function App() {
           )}
         </div>
       </header>
-      <main id="main" className="mx-auto w-full max-w-2xl px-4 py-8">
+      <main id="main" className={`mx-auto w-full max-w-2xl px-4 py-6 sm:py-8 ${focus ? "min-h-[calc(100dvh-3.5rem)] sm:min-h-0" : ""}`}>
         {notice && (
           <p role="status" className="mb-6 rounded-md border border-border px-3 py-2 text-sm">
             {notice}
@@ -370,6 +388,7 @@ export function App() {
         )}
       </main>
       <Footer />
+      {user && !focus && <div aria-hidden="true" className="h-16 sm:hidden" />}
     </div>
   );
 }

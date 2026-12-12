@@ -170,10 +170,13 @@ function Runner({ initial, onFinished }: { initial: ActiveAttempt; onFinished: (
 
   return (
     <div className="space-y-6">
-      <Timer endsAt={initial.endsAt} offset={offset} onExpire={() => {
-        setTimeUp(true);
-        void finish();
-      }} />
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <Timer endsAt={initial.endsAt} offset={offset} onExpire={() => {
+          setTimeUp(true);
+          void finish();
+        }} />
+        <SaveStatus state={save} onRetry={retry} />
+      </div>
       {timeUp && (
         <p role="alert" className="rounded-md border border-border px-3 py-2">
           {t("exams.run.timeUp")}
@@ -190,8 +193,7 @@ function Runner({ initial, onFinished }: { initial: ActiveAttempt; onFinished: (
           </Button>
         </div>
       )}
-      <SaveStatus state={save} onRetry={retry} />
-      <Navigator qs={qs} answers={answers} index={reviewing ? -1 : index} answered={answered} onGo={go} />
+      <Navigator qs={qs} answers={answers} index={reviewing ? -1 : index} answered={answered} onGo={go} onReview={reviewing ? undefined : () => go("review")} />
 
       {reviewing ? (
         <ReviewScreen headingRef={reviewHeading} qs={qs} answers={answers} answered={answered} submitting={submitting || timeUp} onGo={go} onBack={() => go(qs.length - 1)} onSubmit={finish} />
@@ -200,19 +202,14 @@ function Runner({ initial, onFinished }: { initial: ActiveAttempt; onFinished: (
       )}
 
       {!reviewing && (
-        <div className="flex flex-wrap gap-3 border-t border-border pt-4">
-          <Button variant="outline" onClick={() => go(index - 1)} disabled={index === 0}>
+        <div className="sticky bottom-0 -mx-4 grid grid-cols-3 gap-3 bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mx-0 sm:flex sm:bg-transparent sm:p-0 sm:pt-4">
+          <Button variant="outline" onClick={() => go(index - 1)} disabled={index === 0} className="min-h-14 sm:min-h-11">
             {t("exams.run.previous")}
           </Button>
           {index < qs.length - 1 ? (
-            <Button onClick={() => go(index + 1)}>{t("exams.run.next")}</Button>
+            <Button onClick={() => go(index + 1)} className="col-span-2 min-h-14 sm:min-h-11">{t("exams.run.next")}</Button>
           ) : (
-            <Button onClick={() => go("review")}>{t("exams.run.review")}</Button>
-          )}
-          {index < qs.length - 1 && (
-            <Button variant="outline" onClick={() => go("review")}>
-              {t("exams.run.review")}
-            </Button>
+            <Button onClick={() => go("review")} className="col-span-2 min-h-14 sm:min-h-11">{t("exams.run.review")}</Button>
           )}
         </div>
       )}
@@ -258,7 +255,7 @@ function Timer({ endsAt, offset, onExpire }: { endsAt: number | null; offset: nu
   const left = endsAt - now;
   return (
     <div className="flex flex-wrap items-baseline gap-2">
-      <span className="text-sm text-muted-foreground" id="timer-label">
+      <span className="sr-only" id="timer-label">
         {t("exams.run.timer")}
       </span>
       <span role="timer" aria-labelledby="timer-label" className={`font-mono text-lg tabular-nums ${left <= 5 * 60_000 ? "font-semibold" : ""}`} data-testid="timer">
@@ -273,7 +270,7 @@ function Timer({ endsAt, offset, onExpire }: { endsAt: number | null; offset: nu
 
 function SaveStatus({ state, onRetry }: { state: SaveState; onRetry: () => void }) {
   return (
-    <div aria-live="polite" className="min-h-6 text-sm text-muted-foreground">
+    <div aria-live="polite" className="text-sm text-muted-foreground">
       {state === "saving" && <span>{t("exams.run.saving")}</span>}
       {state === "saved" && <span data-testid="saved">{t("exams.run.saved")}</span>}
       {state === "failed" && (
@@ -295,9 +292,9 @@ function stateWord(a: Answer) {
   return a.selected.length ? t("exams.run.stateAnswered") : t("exams.run.stateUnanswered");
 }
 
-function Navigator({ qs, answers, index, answered, onGo }: { qs: Q[]; answers: Record<string, Answer>; index: number; answered: number; onGo: (i: number) => void }) {
+function Navigator({ qs, answers, index, answered, onGo, onReview }: { qs: Q[]; answers: Record<string, Answer>; index: number; answered: number; onGo: (i: number) => void; onReview?: () => void }) {
   return (
-    <details className="rounded-md border border-border">
+    <details className="rounded-2xl border border-border bg-card">
       <summary className="flex min-h-11 cursor-pointer items-center px-3 font-medium">{t("exams.run.navigator", { answered, total: qs.length })}</summary>
       <ol className="grid grid-cols-5 gap-2 p-3 sm:grid-cols-10" data-testid="navigator">
         {qs.map((x, i) => {
@@ -322,6 +319,13 @@ function Navigator({ qs, answers, index, answered, onGo }: { qs: Q[]; answers: R
           );
         })}
       </ol>
+      {onReview && (
+        <div className="px-3 pb-3">
+          <Button variant="outline" onClick={onReview}>
+            {t("exams.run.review")}
+          </Button>
+        </div>
+      )}
     </details>
   );
 }
@@ -372,7 +376,7 @@ function Question({
               <li key={o.id}>
                 <label
                   htmlFor={id}
-                  className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-md border px-3 py-2 ${checked ? "border-primary bg-accent" : "border-input"} has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60`}
+                  className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 ${checked ? "border-primary bg-accent" : "border-input"} has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60`}
                 >
                   <input
                     id={id}

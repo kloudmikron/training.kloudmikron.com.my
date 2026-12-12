@@ -248,7 +248,8 @@
       "restored": "{n} skipped cards are back in the deck.",
       "byService": "By service",
       "service": "Service",
-      "nothingDue": "Nothing to study in {deck} today. Come back tomorrow or pick another deck."
+      "nothingDue": "Nothing to study in {deck} today. Come back tomorrow or pick another deck.",
+      "byTopic": "Study one topic"
     },
     "replace": {
       "title": "Replace your current session?",
@@ -270,19 +271,15 @@
       "front": "Question",
       "answer": "Answer",
       "show": "Show answer",
-      "showHint": "Press Space to show the answer.",
+      "showHint": "Tap the card or press Space to show the answer. Keys: 1 Not yet, 2 Got it, 3 Skip.",
       "hint": "Hint",
       "source": "Source",
       "sourceN": "Source {n}",
-      "rateHeading": "How well did you know it?",
-      "rateHint": "Keys 1 to 4 rate the card. On a touch screen, swipe right for Good or left for Again.",
-      "again": "Again",
-      "hard": "Hard",
-      "good": "Good",
-      "easy": "Easy",
-      "inTime": "next in {time}",
-      "skip": "I know this",
-      "skipHelp": "Skip this card until you bring it back.",
+      "rateHeading": "Did you know it?",
+      "again": "Not yet",
+      "good": "Got it",
+      "skip": "Skip, I know this",
+      "skipHelp": "Hides this card until you bring skipped cards back from the deck list.",
       "leave": "Back to decks",
       "blank": "blank",
       "doneTitle": "Session complete",
@@ -298,7 +295,8 @@
       "year": "{n} y"
     },
     "loading": "Loading your cards…",
-    "loadFailed": "We couldn't load your cards. Try again."
+    "loadFailed": "We couldn't load your cards. Try again.",
+    "start": "Start studying"
   },
   "exams": {
     "title": "Exam practice",
@@ -318,7 +316,9 @@
         "Answers and explanations are shown after you submit. When time runs out, the exam submits itself.",
         "Every question counts. The scaled score is an estimate, not your official result."
       ],
-      "start": "Start mock exam"
+      "start": "Start mock exam",
+      "summary": "{count} questions · {minutes} minutes",
+      "howItWorks": "How it works"
     },
     "drill": {
       "heading": "Domain drill",
