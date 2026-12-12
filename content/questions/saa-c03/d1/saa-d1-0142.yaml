@@ -1,0 +1,35 @@
+id: saa-d1-0142
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s5"
+services: ["Amazon S3"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company keeps 400 TB of compliance records in an Amazon S3 bucket in us-east-1. New records arrive every day. A new regulation requires a copy of every record, both the records that already exist and every record added from now on, in a bucket in eu-west-1. Versioning is already turned on for both buckets. The team wants to avoid writing and running custom copy scripts. Which TWO actions should a solutions architect take? (Select TWO.)"
+options:
+  - { id: a, text: "Create an S3 Replication rule on the source bucket that replicates to the eu-west-1 bucket" }
+  - { id: b, text: "Turn on S3 Transfer Acceleration on the destination bucket to copy objects between Regions" }
+  - { id: c, text: "Run an S3 Batch Replication job to replicate the objects that already exist in the bucket" }
+  - { id: d, text: "Add an S3 Lifecycle rule that transitions the records to the eu-west-1 bucket" }
+  - { id: e, text: "Configure an S3 Event Notification that invokes AWS Backup for each new object" }
+correct: [a, c]
+explanation: "Live replication with an S3 Replication rule copies only objects that are written after the rule is in place. S3 Batch Replication is an on-demand operation that replicates existing objects, including objects that were in the bucket before the replication configuration existed. Using both covers the existing 400 TB and every new record without custom scripts."
+whyWrong:
+  b: "Transfer Acceleration speeds up uploads from clients over long distances to a bucket. It does not copy objects from one bucket to another."
+  d: "S3 Lifecycle rules transition objects to other storage classes or delete expired objects. They are not a way to copy objects to a bucket in another Region."
+  e: "S3 Event Notifications publish events to destinations such as Amazon SQS, Amazon SNS and AWS Lambda. They do not copy objects to a bucket in another Region, so this would still need custom code."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+tags: ["replication", "multi-answer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

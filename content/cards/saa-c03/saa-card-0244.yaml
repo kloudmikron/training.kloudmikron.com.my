@@ -1,0 +1,15 @@
+id: saa-card-0244
+deck: "SAA-C03/d2/Amazon Comprehend"
+bullet: "2.1.s7"
+type: basic
+front: "Which insights can Amazon Comprehend find in a text document?"
+back: "Entities, key phrases, the dominant language, sentiment and personally identifiable information (PII) such as addresses or bank account numbers."
+hint: null
+services: ["Amazon Comprehend"]
+sources: ["https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

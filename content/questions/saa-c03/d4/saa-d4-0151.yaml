@@ -1,0 +1,31 @@
+id: saa-d4-0151
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.s2"
+services: ["Amazon Aurora", "Amazon RDS"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company runs a line-of-business application on Microsoft SQL Server. The application uses T-SQL statements and connects through standard SQL Server drivers. To lower database licensing costs, the company wants to move to an open-source-compatible engine on AWS. The development team is small and wants to make as few application code changes as possible and keep the existing drivers. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Migrate to Amazon RDS for MySQL and rewrite the T-SQL statements for the MySQL dialect" }
+  - { id: b, text: "Migrate to Amazon Aurora PostgreSQL and turn on Babelfish so the application connects through its TDS endpoint" }
+  - { id: c, text: "Migrate to Amazon RDS for SQL Server with the License Included model on a smaller instance class" }
+  - { id: d, text: "Migrate to Amazon Aurora MySQL and use an Aurora Replica to translate SQL Server queries" }
+correct: [b]
+explanation: "Babelfish for Aurora PostgreSQL lets an Aurora PostgreSQL DB cluster accept connections from SQL Server clients. It provides an endpoint that understands the SQL Server wire protocol (TDS) and commonly used SQL Server statements, so applications built for SQL Server can work with few code changes and without changing database drivers."
+whyWrong:
+  a: "Moving to MySQL means rewriting the T-SQL code and changing drivers, which is the large code change the team wants to avoid."
+  c: "RDS for SQL Server keeps the application on SQL Server, so a SQL Server license is still part of the cost, which does not meet the goal of moving to an open-source-compatible engine."
+  d: "Aurora Replicas serve read traffic for the same engine. They do not translate SQL Server statements or accept SQL Server connections."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html"
+tags: ["database", "migration", "cost"]
+compares: [rds-aurora]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

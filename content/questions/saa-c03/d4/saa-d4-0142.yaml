@@ -1,0 +1,35 @@
+id: saa-d4-0142
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.s3"
+services: ["AWS DataSync", "AWS Direct Connect", "AWS Transfer Family", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company must copy 8 TB of files from an on-premises NFS server to Amazon S3 one time, within two weeks. The data center has a 1 Gbps internet connection that is mostly idle at night. The company will not need any connection to AWS after the move. Which approach has the LOWEST cost?"
+options:
+  - { id: a, text: "Deploy an AWS DataSync agent on premises and run a task that copies the files to Amazon S3 over the existing internet connection" }
+  - { id: b, text: "Order a dedicated AWS Direct Connect connection and copy the files to Amazon S3 over the new private link" }
+  - { id: c, text: "Create an AWS Transfer Family SFTP server endpoint and upload the files to Amazon S3 through it with a script" }
+  - { id: d, text: "Upload the files with the AWS CLI by using S3 Transfer Acceleration to send the data through edge locations" }
+correct: [a]
+explanation: "DataSync copies data between on-premises storage and Amazon S3 for a flat per-gigabyte fee for the data transferred. At 1 Gbps, 8 TB fits easily within two weeks over the link the company already pays for. The other options add charges, such as port hours, hourly endpoint protocols or acceleration fees, that bring no benefit for a single online copy."
+whyWrong:
+  b: "Direct Connect charges for port hours even when no data passes through the port, and a new dedicated connection adds cost and setup that a one-time 8 TB copy does not need."
+  c: "Transfer Family charges for each protocol enabled on the server endpoint as well as for data uploaded, and a custom upload script adds work for the copy."
+  d: "S3 Transfer Acceleration is priced in addition to normal transfer, based on the edge location used, so it raises the cost when the existing link is already fast enough."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://aws.amazon.com/datasync/pricing/"
+  - "https://aws.amazon.com/directconnect/pricing/"
+  - "https://aws.amazon.com/aws-transfer-family/pricing/"
+  - "https://aws.amazon.com/s3/pricing/"
+tags: ["data-transfer", "cost", "migration"]
+compares: [data-transfer]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

@@ -1,0 +1,31 @@
+id: saa-d2-0146
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k7"
+services: ["Amazon S3", "Amazon CloudFront"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A video production company has editors on several continents who upload raw footage files of 5 to 50 GB to one Amazon S3 bucket in us-east-1. Uploads from Asia and South America are slow over the public internet. The company wants faster uploads to the same bucket with minimal changes to the upload tool, which already uses the S3 API. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Put an Amazon CloudFront distribution in front of the bucket with caching turned on" }
+  - { id: b, text: "Turn on S3 Transfer Acceleration for the bucket and use its accelerate endpoint" }
+  - { id: c, text: "Create buckets in each continent and use S3 Replication to copy footage to us-east-1" }
+  - { id: d, text: "Create an S3 interface endpoint and route the editors' uploads through it" }
+correct: [b]
+explanation: "S3 Transfer Acceleration is a bucket-level feature for fast, secure transfers over long distances between clients and an S3 bucket. It uses globally distributed CloudFront edge locations, and data travels to the bucket over an optimized network path. The upload tool only needs to use the accelerate endpoint, and files still land in the same bucket."
+whyWrong:
+  a: "Caching helps repeated downloads, not uploads of new files. Transfer Acceleration is the S3 feature built for long-distance uploads, and it already uses CloudFront edge locations."
+  c: "Regional buckets add more buckets and replication to manage, and footage reaches us-east-1 later, which is more change than one bucket setting."
+  d: "An interface endpoint provides private connectivity from a VPC. It is not the S3 feature for speeding up long-distance uploads from editors around the world."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+tags: ["edge", "s3"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

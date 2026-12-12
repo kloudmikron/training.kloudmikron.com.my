@@ -17,6 +17,14 @@
 - Dark mode follows the device, with a Theme switch in the footer (Match device / Light / Dark). The choice stays on the device.
 - Every colour pair is checked for WCAG 2.2 AA contrast in both themes (`tests/contrast.test.ts`); axe runs in both themes and with a forced theme.
 
+### 2026-12-12 · Content batch G
+- 40 questions and 40 flash cards on new angles for topics that had one item, weighted to Design High-Performing Architectures (#32); first items on Amazon FSx, Amazon Polly, AWS RAM and Availability Zones.
+- Bank: 273 published questions and 273 published cards.
+
+### 2026-12-12 · Content batch F
+- 40 questions and 40 flash cards across all four SAA-C03 domains (#29).
+- Bank: 233 published questions and 233 published cards.
+
 ### 2026-12-11 · Exam screens (beta)
 - New **Exams** page in the main menu, labelled Beta while the bank grows (#28): start a full SAA-C03 mock exam or a domain drill, continue an attempt in progress, and open past results. Starting a second attempt of the same kind asks before ending the first.
 - Question screen: one question at a time, radio buttons or checkboxes (stops at the number to choose), flag for review, a question navigator that states each question's state in text, Previous / Next, and a countdown against server time with spoken warnings at 10, 5 and 1 minutes. Answers save as you go, in order, with a retry if a save fails. When time runs out the exam submits itself.

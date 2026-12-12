@@ -1,0 +1,32 @@
+id: saa-d1-0135
+exam: SAA-C03
+domain: d1
+task: "1.1"
+bullet: "1.1.s4"
+services: ["AWS Organizations", "Amazon S3"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company has 80 accounts in AWS Organizations. Developers sometimes add bucket policies that grant access to accounts outside the company. The security team wants a central control that stops principals outside the organization from accessing Amazon S3 buckets in any member account, even when a bucket policy grants that access. Which solution should a solutions architect recommend?"
+options:
+  - { id: a, text: "Attach a service control policy that denies all S3 actions unless aws:PrincipalOrgID equals the organization ID" }
+  - { id: b, text: "Enable Amazon Macie in every account to report buckets that are shared outside the organization" }
+  - { id: c, text: "Require all developers to use permission sets in AWS IAM Identity Center that deny s3:PutBucketPolicy" }
+  - { id: d, text: "Attach a resource control policy that denies S3 access when the requesting principal is not in the organization" }
+correct: [d]
+explanation: "Resource control policies (RCPs) are organization policies that manage permissions on resources in member accounts. AWS says to use an SCP to limit IAM principals inside the organization's accounts and an RCP to restrict principals external to the organization that access resources in member accounts. An RCP that denies S3 access to principals outside the organization overrides any bucket policy that grants it."
+whyWrong:
+  a: "SCPs limit the permissions of IAM principals in member accounts. They do not apply to principals in outside accounts, which are the ones to stop here."
+  b: "Macie generates findings for you to review and remediate, such as for a publicly accessible bucket, but it does not block outside principals from accessing the buckets."
+  c: "Blocking new bucket policies for some users does not remove existing grants and does not cover other ways that policies are changed."
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html"
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+tags: ["multi-account", "data-perimeter"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

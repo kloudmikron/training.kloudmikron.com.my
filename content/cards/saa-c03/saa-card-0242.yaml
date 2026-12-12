@@ -1,0 +1,15 @@
+id: saa-card-0242
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.1.k15"
+type: basic
+front: "How does Amazon RDS create a read replica from a source DB instance?"
+back: "It uses the DB engine's built-in replication features. After the replica is created, the source becomes the primary DB instance."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

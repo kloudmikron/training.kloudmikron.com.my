@@ -1,0 +1,34 @@
+id: saa-d4-0156
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k4"
+services: ["Amazon FSx (for all types)"]
+difficulty: 3
+type: multi
+caseStudyId: null
+stem: "A company is moving a 200 TB NetApp ONTAP file share to Amazon FSx for NetApp ONTAP. About 80 percent of the files are older project data that is read only a few times each year, and many files are near-identical copies. Users need the same file paths for all data. Which TWO actions will MOST reduce the storage cost of the new file system? (Select TWO.)"
+options:
+  - { id: a, text: "Provision SSD IOPS above the default level so that cold files are read faster" }
+  - { id: b, text: "Turn on data compression, deduplication and compaction for the volumes" }
+  - { id: c, text: "Move the older project data to Amazon FSx for Lustre linked to an S3 bucket" }
+  - { id: d, text: "Set a volume tiering policy that moves cold data to capacity pool storage" }
+  - { id: e, text: "Choose a Multi-AZ deployment so that the data is stored in two Availability Zones" }
+correct: [b, d]
+explanation: "FSx for ONTAP offers data compression, deduplication and compaction to reduce storage consumption, which suits many near-identical files. It also has two tiers: SSD primary storage for active data and capacity pool storage, a fully elastic tier that is cost-optimized for infrequently accessed data. A tiering policy moves cold data to the capacity pool automatically while users keep the same paths."
+whyWrong:
+  a: "SSD IOPS provisioned above the default of three IOPS per GB are billed per IOPS-month, so provisioning more adds cost rather than reducing it."
+  c: "FSx for Lustre is designed for workloads where speed matters, such as HPC and machine learning, not as a lower-cost tier for an ONTAP file share, and the data would leave the ONTAP file system that users rely on."
+  e: "A Multi-AZ deployment is an availability option, and it is not one of the features that reduce storage consumption or tier cold data to lower-cost storage."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+  - "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/volume-storage-capacity.html"
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+tags: ["fsx", "storage-cost", "multi-answer"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

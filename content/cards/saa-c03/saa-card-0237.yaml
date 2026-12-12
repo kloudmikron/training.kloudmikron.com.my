@@ -1,0 +1,15 @@
+id: saa-card-0237
+deck: "SAA-C03/d2/Amazon EventBridge"
+bullet: "2.1.k5"
+type: basic
+front: "When does Amazon EventBridge Pipes fit better than an event bus?"
+back: "For point-to-point integration of one source and one target, with optional filtering and enrichment. Event buses suit many-to-many routing."
+hint: null
+services: ["Amazon EventBridge"]
+sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

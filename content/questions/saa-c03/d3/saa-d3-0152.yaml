@@ -1,0 +1,32 @@
+id: saa-d3-0152
+exam: SAA-C03
+domain: d3
+task: "3.2"
+bullet: "3.2.s3"
+services: ["Amazon EC2"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company runs an internal wiki on a general purpose Amazon EC2 instance. Monitoring shows average CPU use of about 8 percent, with short spikes when employees log in each morning. The wiki must stay available during working hours. The company wants to lower the cost of the instance without slowing down the morning spikes. Which instance choice meets these requirements?"
+options:
+  - { id: a, text: "A burstable T instance that provides a baseline CPU and can burst above it" }
+  - { id: b, text: "A compute optimized C instance with more vCPUs than the current instance" }
+  - { id: c, text: "A memory optimized R instance of the same size as the current instance" }
+  - { id: d, text: "A Spot Instance of the current type that runs only during working hours" }
+correct: [a]
+explanation: "Burstable performance instances, the T family, are low-cost general purpose instances for workloads that are not busy on average. They provide a baseline CPU level and can burst above the baseline when needed. A wiki that idles most of the day with short morning spikes fits this pattern, so the company pays less without slowing the spikes."
+whyWrong:
+  b: "The wiki averages about 8 percent CPU, so more vCPUs add capacity it rarely uses, while T instances are the low-cost choice for low-to-moderate CPU workloads."
+  c: "Nothing in the scenario points to a memory-heavy workload, and the T family is the low-cost option for the low average CPU use described."
+  d: "Spot Instances can be interrupted with a two-minute notice, which risks the wiki being unavailable during working hours."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html"
+tags: ["instance-types", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

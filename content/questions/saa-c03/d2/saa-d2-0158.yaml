@@ -1,0 +1,31 @@
+id: saa-d2-0158
+exam: SAA-C03
+domain: d2
+task: "2.2"
+bullet: "2.2.s3"
+services: ["Amazon CloudWatch"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An online travel agency must report on the availability of its booking flow: search, select a flight, and reach the payment page. At night there is almost no traffic, so server metrics show nothing useful, yet the business wants problems found before the morning rush. Which solution should a solutions architect recommend?"
+options:
+  - { id: a, text: "Create CloudWatch alarms on the CPU use of the web servers" }
+  - { id: b, text: "Run CloudWatch Synthetics canaries that follow the booking steps on a schedule" }
+  - { id: c, text: "Turn on detailed monitoring for the EC2 instances that run the website" }
+  - { id: d, text: "Create a CloudWatch Logs metric filter that counts HTTP 500 errors from visitors" }
+correct: [b]
+explanation: "CloudWatch Synthetics canaries are configurable scripts that run on a schedule and perform the same actions as a customer. AWS notes this lets you verify the customer experience even when there is no customer traffic, so you can find issues before customers do. A canary that walks through the booking steps measures the flow's availability all night."
+whyWrong:
+  a: "CPU alarms show server load, not whether customers can complete the booking steps. A canary performs the same actions as a customer."
+  c: "Detailed monitoring is about instance metrics. A canary follows the same routes and performs the same actions as a customer, which is what shows whether the booking steps work."
+  d: "A metric filter only counts what real visitors generate. A canary keeps verifying the customer experience even when there is no customer traffic."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html"
+tags: ["monitoring", "availability"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

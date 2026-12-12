@@ -1,0 +1,15 @@
+id: saa-card-0251
+deck: "SAA-C03/d2/Amazon CloudWatch"
+bullet: "2.2.s3"
+type: basic
+front: "What does a CloudWatch composite alarm evaluate?"
+back: "Only the states of the alarms that its rule expression references, such as metric alarms. It does not evaluate metrics directly."
+hint: null
+services: ["Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

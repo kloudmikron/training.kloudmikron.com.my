@@ -1,0 +1,32 @@
+id: saa-d4-0164
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k1"
+services: ["Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An online training company sells course workbooks as PDF files stored in a private Amazon S3 bucket. Buyers do not have AWS accounts. After a purchase, the buyer must be able to download that one file for a short time, and the bucket must stay private. Which access option should the company's web application use?"
+options:
+  - { id: a, text: "Add a bucket policy that allows public read access to the workbooks prefix" }
+  - { id: b, text: "Turn on Requester Pays so that buyers pay for their own downloads" }
+  - { id: c, text: "Create an IAM user for each buyer with read access to the purchased file" }
+  - { id: d, text: "Generate a presigned URL for the purchased object with a short expiration time" }
+correct: [d]
+explanation: "A presigned URL uses the security credentials of the creator to grant time-limited permission to download a specific object. The bucket and object stay private, and the buyer can open the URL in a browser without AWS credentials. When the URL expires, it no longer works, so access ends after the short download window."
+whyWrong:
+  a: "Public read access lets anyone download every workbook without paying, and the bucket would no longer be private."
+  b: "Requester Pays buckets do not allow anonymous requests, and buyers have no AWS credentials to authenticate with."
+  c: "An IAM user per buyer would mean creating and managing AWS credentials for every buyer, when a presigned URL gives time-limited download access without any buyer account."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+tags: ["s3-access"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

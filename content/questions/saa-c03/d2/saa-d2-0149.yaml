@@ -1,0 +1,32 @@
+id: saa-d2-0149
+exam: SAA-C03
+domain: d2
+task: "2.1"
+bullet: "2.1.k15"
+services: ["Amazon RDS", "Amazon Aurora"]
+difficulty: 3
+type: single
+caseStudyId: null
+stem: "A company runs Amazon RDS for PostgreSQL in us-east-1 with a Multi-AZ DB instance deployment. A new analytics team in Frankfurt runs heavy read-only queries against the data all day and complains about latency. The company also wants a copy of the database in Europe that it could promote if us-east-1 had a long outage. The company must stay on RDS for PostgreSQL and wants the LEAST operational effort. What should a solutions architect do?"
+options:
+  - { id: a, text: "Point the analytics team at the Multi-AZ standby instance, which is already kept in sync" }
+  - { id: b, text: "Migrate the database to Aurora PostgreSQL and add an Aurora global database secondary in Europe" }
+  - { id: c, text: "Use AWS DMS with ongoing replication to load a separate RDS instance in eu-central-1" }
+  - { id: d, text: "Create a cross-Region read replica in eu-central-1 and send the analytics queries to it" }
+correct: [d]
+explanation: "Amazon RDS can create a read replica in a different AWS Region. AWS lists improving disaster recovery and scaling read operations into a Region closer to users as reasons to do this. The replica serves the Frankfurt queries locally and can be promoted if us-east-1 fails, and it uses the engine's built-in replication with no extra tools to run."
+whyWrong:
+  a: "In a Multi-AZ DB instance deployment, the standby cannot serve read traffic, and it is in the same Region as the primary."
+  b: "Migrating to Aurora PostgreSQL moves the company off RDS for PostgreSQL, which it must stay on, and adds a migration."
+  c: "AWS DMS is a separate service that needs its own replication setup. A cross-Region read replica is a built-in RDS feature for disaster recovery and for reads closer to users."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+tags: ["read-replicas", "cross-region"]
+compares: [rds-multiaz-replicas]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12
+examGuideVersion: "1.1"

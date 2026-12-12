@@ -1,0 +1,15 @@
+id: saa-card-0257
+deck: "SAA-C03/d4/Amazon EKS"
+bullet: "4.2.k6"
+type: basic
+front: "How do Amazon EKS Hybrid Nodes differ from Amazon EKS on AWS Outposts?"
+back: "Hybrid Nodes run on physical or virtual machines that you manage on premises or at the edge. Outposts is AWS-managed infrastructure in your data center."
+hint: null
+services: ["Amazon EKS", "AWS Outposts"]
+sources: ["https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

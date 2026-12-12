@@ -1,0 +1,34 @@
+id: saa-d1-0139
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.k3"
+services: ["Amazon Macie", "Amazon GuardDuty", "Amazon Inspector", "Amazon S3"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company has more than 3,000 Amazon S3 buckets across many accounts in AWS Organizations. The data protection team does not know which buckets hold personal data and wants ongoing, broad visibility without writing jobs for each bucket. Analysis should focus on a representative sample of objects to control cost. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Enable automated sensitive data discovery in Amazon Macie for the organization" }
+  - { id: b, text: "Enable Amazon GuardDuty S3 Protection in every account and review its findings" }
+  - { id: c, text: "Run Amazon Inspector scans against every bucket on a weekly schedule" }
+  - { id: d, text: "Turn on S3 server access logging for every bucket and query the logs with Amazon Athena" }
+correct: [a]
+explanation: "With automated sensitive data discovery, Amazon Macie continually evaluates the S3 bucket inventory of an account or organization and uses sampling to select representative objects. It then retrieves and inspects those objects for sensitive data, giving broad visibility into where sensitive data might reside without creating a job for each bucket."
+whyWrong:
+  b: "GuardDuty S3 Protection monitors CloudTrail data events for S3 to detect risks such as data exfiltration and destruction. It does not inspect object contents for personal data."
+  c: "Amazon Inspector scans EC2 instances, container images in Amazon ECR and Lambda functions for software vulnerabilities and unintended network exposure. It does not classify data stored in S3."
+  d: "Server access logs provide detailed records of the requests made to a bucket. They do not show whether the objects contain personal data."
+sources:
+  - "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html"
+  - "https://docs.aws.amazon.com/guardduty/latest/ug/s3-protection.html"
+  - "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html"
+tags: ["data-classification", "s3"]
+compares: [threat-detection]
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

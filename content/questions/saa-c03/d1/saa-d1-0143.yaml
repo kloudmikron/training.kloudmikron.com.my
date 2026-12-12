@@ -1,0 +1,31 @@
+id: saa-d1-0143
+exam: SAA-C03
+domain: d1
+task: "1.3"
+bullet: "1.3.s6"
+services: ["Amazon S3"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company runs a central data lake bucket in Amazon S3. Partner teams in other AWS accounts upload files to it. The data lake account cannot manage some uploaded objects because each uploading account owns the objects it writes. The company wants the data lake account to own every object, with access controlled only by policies. Which setting should a solutions architect use?"
+options:
+  - { id: a, text: "Set S3 Object Ownership on the bucket to Bucket owner enforced" }
+  - { id: b, text: "Turn on S3 Object Lock in compliance mode for the bucket" }
+  - { id: c, text: "Turn on all four S3 Block Public Access settings for the account" }
+  - { id: d, text: "Require the bucket-owner-full-control ACL in every upload request" }
+correct: [a]
+explanation: "S3 Object Ownership is a bucket-level setting. With Bucket owner enforced, which is the default for new buckets, ACLs are disabled and the bucket owner automatically owns and has full control over every object in the bucket. Access is then managed only through policies, so the data lake account can manage files that other accounts upload."
+whyWrong:
+  b: "Object Lock prevents objects from being deleted or overwritten for a retention period. It does not change which account owns the objects."
+  c: "Block Public Access stops public access through ACLs and policies. It does not give the bucket owner ownership of objects from other accounts."
+  d: "The bucket-owner-full-control ACL only gives the bucket owner ownership under the Bucket owner preferred setting, which keeps ACLs in use. The company wants every object owned by the data lake account with access controlled only by policies."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html"
+tags: ["s3", "access-control"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

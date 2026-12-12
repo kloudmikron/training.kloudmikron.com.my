@@ -1,0 +1,15 @@
+id: saa-card-0254
+deck: "SAA-C03/d1/AWS KMS"
+bullet: "1.3.s4"
+type: basic
+front: "What does the first statement of the default AWS KMS key policy do?"
+back: "It allows access to the AWS account, which enables IAM policies in that account to grant permissions to use and manage the KMS key."
+hint: null
+services: ["AWS KMS"]
+sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-12
+reviewedAt: 2026-12-12

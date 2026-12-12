@@ -1,0 +1,31 @@
+id: saa-d4-0149
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k6"
+services: ["Amazon RDS", "Amazon EC2"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "An application runs on 50 Amazon EC2 instances and connects to an Amazon RDS for MySQL DB instance. Each instance keeps a large number of mostly idle connections open. The DB instance is close to its connection limit and shows high memory use from connection overhead, but CPU utilization is under 20 percent. Which solution is MOST cost-effective?"
+options:
+  - { id: a, text: "Move the DB instance to a larger instance class that allows more connections" }
+  - { id: b, text: "Add two read replicas and send half of the application instances to each replica" }
+  - { id: c, text: "Put an Amazon ElastiCache cluster in front of the database to cache query results" }
+  - { id: d, text: "Create an RDS Proxy and point the application instances at the proxy endpoint" }
+correct: [d]
+explanation: "RDS Proxy lets applications pool and share database connections. It keeps a connection pool and reuses connections, which avoids the memory and CPU overhead of opening a new database connection each time, and it can queue or throttle connections that the pool cannot serve at once. The many idle connections are served by far fewer database connections, so the existing instance size can stay."
+whyWrong:
+  a: "A larger instance class raises cost to fix a connection problem while CPU is mostly idle, and the idle connections would still use memory."
+  b: "Read replicas serve reads only, so instances that also write would still need the primary, and two more DB instances add cost without pooling connections."
+  c: "A cache reduces repeated reads but does not reduce the number of open connections that each application instance holds to the database."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+tags: ["database", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

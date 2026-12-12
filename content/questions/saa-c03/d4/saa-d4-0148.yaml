@@ -1,0 +1,32 @@
+id: saa-d4-0148
+exam: SAA-C03
+domain: d4
+task: "4.3"
+bullet: "4.3.k1"
+services: ["AWS Organizations"]
+difficulty: 1
+type: single
+caseStudyId: null
+stem: "A company has 50 accounts in AWS Organizations. Cost reports cannot be grouped by team because resources are tagged with CostCenter, costcenter and cost-center, and the values use several formats. The company wants to define one standard tag key, its capitalization and its allowed values for all accounts. Which feature should a solutions architect use?"
+options:
+  - { id: a, text: "AWS Cost Explorer reports that group spending by each of the three tag key variants" }
+  - { id: b, text: "An AWS Budgets budget in each account that filters on the preferred tag key" }
+  - { id: c, text: "Tag policies in AWS Organizations that define the standard tag key and allowed values" }
+  - { id: d, text: "Activating all three tag key variants as cost allocation tags in the Billing console" }
+correct: [c]
+explanation: "Tag policies in AWS Organizations standardize the tags attached to resources across the organization's accounts. A tag policy can define the tag key, the preferred case treatment for keys and values, and the allowed values. Tag keys and values are case sensitive, so CostCenter and costcenter are different keys until a policy sets one standard."
+whyWrong:
+  a: "Cost Explorer can group by a tag key, but it only reports the inconsistent tags. It does not define a standard for future tagging."
+  b: "A budget filters and alerts on spend. It does not set which tag key or values teams must use."
+  d: "Activating cost allocation tags only makes those tags appear in Cost Explorer and cost allocation reports. Spend stays split across the three variants and no standard is defined."
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+tags: ["tagging", "multi-account", "cost"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"

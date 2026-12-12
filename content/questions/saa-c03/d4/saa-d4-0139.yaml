@@ -1,0 +1,31 @@
+id: saa-d4-0139
+exam: SAA-C03
+domain: d4
+task: "4.1"
+bullet: "4.1.k5"
+services: ["AWS Backup", "AWS Organizations"]
+difficulty: 2
+type: single
+caseStudyId: null
+stem: "A company has 120 AWS accounts in AWS Organizations. Each team creates its own AWS Backup plans, and an audit found some production accounts with no backups and others with very different retention periods. The company wants every current and future account in two production organizational units (OUs) to receive the same daily backup plan. Which solution meets this requirement with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Deploy a backup plan into each production account with an AWS CloudFormation template that a scheduled script runs every night" }
+  - { id: b, text: "Enable backup policies in AWS Organizations and attach a policy that defines the backup plan to the two production OUs" }
+  - { id: c, text: "Write an AWS Lambda function in each account that calls the snapshot APIs every day and deletes snapshots past retention" }
+  - { id: d, text: "Turn on AWS Config in every account and use a managed rule to report resources that have no recent backup" }
+correct: [b]
+explanation: "Backup policies in AWS Organizations hold the backup plan, schedule, retention and IAM role as JSON. A backup policy can be attached to the root, to OUs or to individual accounts, and inheritance rules produce an effective backup policy for each account. AWS Backup then backs up resources automatically, so accounts that join the OUs later get the same plan without extra work."
+whyWrong:
+  a: "A nightly script that redeploys templates is extra code to run and monitor, and accounts added between runs have no plan. Organizations backup policies apply through inheritance instead."
+  c: "Custom snapshot code must be written, deployed and maintained in every account and does not give one central backup plan with consistent retention for the OUs."
+  d: "An AWS Config rule only reports resources that are missing backups. It does not create a backup plan or take any backups."
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html"
+tags: ["backup", "multi-account"]
+compares: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-11
+reviewedAt: 2026-12-11
+examGuideVersion: "1.1"
