@@ -36,10 +36,10 @@ for (const [width, height] of [
     await page.getByRole("button", { name: /^Start studying.*All SAA-C03 cards/ }).click();
     await expect(page.getByTestId("card-front")).toBeVisible();
     for (const step of ["front", "back"]) {
-      if (step === "back") await page.getByRole("button", { name: "Tap to reveal" }).click();
+      if (step === "back") await page.getByRole("button", { name: "Tap to flip" }).click();
       const pageScrolls = await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 1);
       expect(pageScrolls, `${step}: the page scrolls`).toBe(false);
-      for (const name of step === "front" ? ["Tap to reveal"] : ["Not yet", "Got it"]) await expect(page.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
+      for (const name of ["Not yet", "Got it", "Tap to flip"]) await expect(page.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
       await expect(page.getByTestId("flash-card")).toBeInViewport({ ratio: 1 });
       expect(await overflowing(page)).toEqual([]);
     }

@@ -1,6 +1,21 @@
-import { type PointerEvent, type RefObject, useCallback, useEffect, useRef, useState } from "react";
+import {
+  type PointerEvent,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { clozeParts } from "../../shared/cards.ts";
-import { type BundleCard, cardsOverview, currentSession, isError, type Overview, rateCard, type StudySession } from "../api.ts";
+import {
+  type BundleCard,
+  cardsOverview,
+  currentSession,
+  isError,
+  type Overview,
+  rateCard,
+  type StudySession,
+} from "../api.ts";
 import { Button } from "../components/ui/button.tsx";
 import { t } from "../i18n/index.ts";
 import { linkClick, navigate, PATHS } from "../router.ts";
@@ -14,9 +29,13 @@ const RATINGS = [
 const SWIPE_PX = 80;
 
 /** Keys typed into these never trigger study shortcuts. */
-const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
+const typing = (el: EventTarget | null) =>
+  el instanceof HTMLElement &&
+  (el.isContentEditable ||
+    ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
 /** Space on a focused control presses that control; don't also flip. */
-const control = (el: EventTarget | null) => el instanceof HTMLElement && ["BUTTON", "A", "SUMMARY"].includes(el.tagName);
+const control = (el: EventTarget | null) =>
+  el instanceof HTMLElement && ["BUTTON", "A", "SUMMARY"].includes(el.tagName);
 
 function Front({ card, revealed }: { card: BundleCard; revealed: boolean }) {
   if (card.type !== "cloze") return <>{card.front}</>;
@@ -30,7 +49,12 @@ function Front({ card, revealed }: { card: BundleCard; revealed: boolean }) {
             {p.text}
           </strong>
         ) : (
-          <span key={i} className="inline-block min-w-16 border-b-2 border-foreground text-center" aria-label={t("cards.study.blank")} role="img">
+          <span
+            key={i}
+            className="inline-block min-w-16 border-b-2 border-foreground text-center"
+            aria-label={t("cards.study.blank")}
+            role="img"
+          >
             {" "}
           </span>
         ),
@@ -39,15 +63,22 @@ function Front({ card, revealed }: { card: BundleCard; revealed: boolean }) {
   );
 }
 
-export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
-  const [session, setSession] = useState<StudySession | null | undefined>(undefined);
+export function Study({
+  headingRef,
+}: {
+  headingRef: RefObject<HTMLHeadingElement | null>;
+}) {
+  const [session, setSession] = useState<StudySession | null | undefined>(
+    undefined,
+  );
   const [overview, setOverview] = useState<Overview | null>(null);
-  const [revealed, setRevealed] = useState(false); // the answer has been seen: rating is allowed
+  const [revealed, setRevealed] = useState(false); // the answer has been seen (fills cloze blanks)
   const [showBack, setShowBack] = useState(false); // which side is showing; tapping flips it
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const shownAt = useRef(Date.now());
   const answerRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLParagraphElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [dragX, setDragX] = useState(0);
@@ -55,7 +86,9 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   const moved = useRef(false); // a new card replaced the previous one after a user action
 
   useEffect(() => {
-    void currentSession().then((r) => setSession(isError(r) ? null : r.session));
+    void currentSession().then((r) =>
+      setSession(isError(r) ? null : r.session),
+    );
     void cardsOverview().then((r) => !isError(r) && setOverview(r));
   }, []);
 
@@ -73,16 +106,20 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
   }, []);
   const flipped = useRef(false);
   useEffect(() => {
-    if (showBack) answerRef.current?.focus();
-    else if (flipped.current) frontRef.current?.focus();
+    scrollRef.current?.scrollTo({ top: 0 });
+    if (showBack) answerRef.current?.focus({ preventScroll: true });
+    else if (flipped.current) frontRef.current?.focus({ preventScroll: true });
     flipped.current = showBack;
   }, [showBack]);
 
   const apply = useCallback((r: Awaited<ReturnType<typeof rateCard>>) => {
     moved.current = true;
-    if (isError(r) && r.error !== "session_changed") return setMessage(t("cards.study.error"));
+    if (isError(r) && r.error !== "session_changed")
+      return setMessage(t("cards.study.error"));
     const reply = r as { session: StudySession | null; error?: string };
-    setMessage(reply.error === "session_changed" ? t("cards.study.moved") : null);
+    setMessage(
+      reply.error === "session_changed" ? t("cards.study.moved") : null,
+    );
     setSession(reply.session);
   }, []);
 
@@ -90,7 +127,12 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
     async (rating: number) => {
       if (!session?.current || busy) return;
       setBusy(true);
-      const r = await rateCard(session.id, session.current.card.id, rating, Date.now() - shownAt.current);
+      const r = await rateCard(
+        session.id,
+        session.current.card.id,
+        rating,
+        Date.now() - shownAt.current,
+      );
       setBusy(false);
       apply(r);
     },
@@ -99,26 +141,33 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (!session?.current || e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
+      if (
+        !session?.current ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        typing(e.target)
+      )
+        return;
       if (e.key === " " && !control(e.target)) {
         e.preventDefault();
         flip();
-      } else if (revealed && (e.key === "1" || e.key === "2")) {
+      } else if (e.key === "1" || e.key === "2") {
         e.preventDefault();
         void rate(e.key === "1" ? 1 : 3);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [session, revealed, rate, flip]);
+  }, [session, rate, flip]);
 
-  // Tap or click the card to flip between question and answer (onClick); once flipped, swipe right for Good, left for Again.
+  // Tap or click the card to flip between question and answer (onClick); swipe right for Good, left for Again.
   const onPointerDown = (e: PointerEvent) => {
     if (e.pointerType === "mouse") return;
     swipeStart.current = { x: e.clientX, y: e.clientY };
   };
   const onPointerMove = (e: PointerEvent) => {
-    if (!swipeStart.current || !revealed) return;
+    if (!swipeStart.current) return;
     setDragX(e.clientX - swipeStart.current.x);
   };
   const onPointerUp = (e: PointerEvent) => {
@@ -128,18 +177,34 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
     if (!start) return;
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
-    if (revealed && Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) void rate(dx > 0 ? 3 : 1);
+    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy))
+      void rate(dx > 0 ? 3 : 1);
   };
 
   if (session === undefined) return <p role="status">{t("cards.loading")}</p>;
 
+  // Study screen header: an icon-only back button; the deck name stays for screen readers only.
   const header = (
-    <div className="flex items-baseline justify-between gap-3">
-      <h1 ref={headingRef} tabIndex={-1} className="min-w-0 truncate text-xl font-semibold tracking-tight outline-none sm:text-2xl">
+    <div className="flex items-center">
+      <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         {session ? deckName(session.deck, overview) : t("cards.title")}
       </h1>
-      <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="shrink-0 text-sm underline underline-offset-4">
-        {t("cards.study.leave")}
+      <a
+        href={PATHS.home}
+        onClick={linkClick(PATHS.home)}
+        aria-label={t("cards.study.leave")}
+        title={t("cards.study.leave")}
+        className="-ml-2 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="size-6 fill-none stroke-current stroke-2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
       </a>
     </div>
   );
@@ -149,8 +214,12 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
       <div className="space-y-4">
         {header}
         <h2 className="text-lg font-semibold">{t("cards.study.doneTitle")}</h2>
-        <p role="status">{t("cards.study.doneBody", { done: session?.done ?? 0 })}</p>
-        <Button onClick={() => navigate(PATHS.home)}>{t("cards.study.leave")}</Button>
+        <p role="status">
+          {t("cards.study.doneBody", { done: session?.done ?? 0 })}
+        </p>
+        <Button onClick={() => navigate(PATHS.home)}>
+          {t("cards.study.leave")}
+        </Button>
       </div>
     );
 
@@ -164,21 +233,34 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
     <div className="flex h-full min-h-0 flex-col gap-3 sm:gap-4">
       {header}
       <div className="space-y-1">
-        <label htmlFor="study-progress" className="text-sm text-muted-foreground">
+        <label
+          htmlFor="study-progress"
+          className="text-sm text-muted-foreground"
+        >
           {t("cards.study.progress", { done, total: session.total })}
         </label>
-        <progress id="study-progress" max={session.total} value={done} className="block h-2 w-full appearance-none overflow-hidden rounded-full bg-muted [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-primary" />
+        <progress
+          id="study-progress"
+          max={session.total}
+          value={done}
+          className="block h-2 w-full appearance-none overflow-hidden rounded-full bg-muted [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-primary"
+        />
       </div>
       <div aria-live="polite" className="empty:hidden">
         {message && (
-          <p role="status" className="rounded-xl border border-border bg-card px-3 py-2 text-sm">
+          <p
+            role="status"
+            className="rounded-xl border border-border bg-card px-3 py-2 text-sm"
+          >
             {message}
           </p>
         )}
       </div>
 
       <section
-        aria-label={isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}
+        aria-label={
+          isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")
+        }
         aria-describedby="show-hint"
         data-testid="flash-card"
         onPointerDown={onPointerDown}
@@ -188,71 +270,133 @@ export function Study({ headingRef }: { headingRef: RefObject<HTMLHeadingElement
           swipeStart.current = null;
           setDragX(0);
         }}
-        onClick={(e) => !(e.target as HTMLElement).closest("a") && flip()}
+        onClick={(e) =>
+          !(e.target as HTMLElement).closest("a, button") && flip()
+        }
         ref={cardRef}
-        style={dragX ? { transform: `translateX(${dragX}px) rotate(${dragX / 40}deg)` } : undefined}
-        className={`cursor-pointer min-h-0 flex-1 touch-pan-y space-y-4 overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card p-5 transition-transform select-none sm:p-8`}
+        style={
+          dragX
+            ? { transform: `translateX(${dragX}px) rotate(${dragX / 40}deg)` }
+            : undefined
+        }
+        className={`cursor-pointer flex min-h-0 flex-1 flex-col gap-2 touch-pan-y overflow-hidden rounded-3xl border border-border bg-card p-5 transition-transform select-none sm:p-8`}
       >
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{showBack ? t("cards.study.answer") : isNew ? t("cards.study.newCard") : t("cards.study.reviewCard")}</p>
-        {!showBack && (
-          <div className="card-reveal">
-            <h2 className="sr-only">{t("cards.study.front")}</h2>
-            <p ref={frontRef} tabIndex={-1} className="text-lg leading-snug outline-none" data-testid="card-front">
-              <Front card={card} revealed={revealed} />
-            </p>
-          </div>
-        )}
-        <p id="show-hint" className="sr-only">{t("cards.study.showHint")}</p>
+        <div
+          ref={scrollRef}
+          className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain"
+        >
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            {showBack
+              ? t("cards.study.answer")
+              : isNew
+                ? t("cards.study.newCard")
+                : t("cards.study.reviewCard")}
+          </p>
+          {!showBack && (
+            <div className="card-reveal">
+              <h2 className="sr-only">{t("cards.study.front")}</h2>
+              <p
+                ref={frontRef}
+                tabIndex={-1}
+                className="text-lg leading-snug outline-none"
+                data-testid="card-front"
+              >
+                <Front card={card} revealed={revealed} />
+              </p>
+            </div>
+          )}
+          <p id="show-hint" className="sr-only">
+            {t("cards.study.showHint")}
+          </p>
 
-        {showBack && (
-          <div ref={answerRef} tabIndex={-1} className="card-reveal space-y-3 outline-none" data-testid="card-back">
-            <h2 className="sr-only">{t("cards.study.answer")}</h2>
-            <p className="text-lg leading-snug">{card.back}</p>
-            {card.hint && <p className="text-sm text-muted-foreground">{card.hint}</p>}
-            {!!card.alternatives?.length && (
-              <div data-testid="card-alternatives">
-                <h3 className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">{t("cards.study.alternatives")}</h3>
-                <ol className="mt-1 space-y-1 text-[0.9375rem] leading-snug">
-                  {card.alternatives.map((a) => (
-                    <li key={a.answer}>
-                      <span className="font-medium">{a.answer}</span> <span className="text-muted-foreground">· {a.note}</span>{" "}
-                      <a href={a.source} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline underline-offset-4">
-                        {t("cards.study.source")}
-                        <span className="sr-only">: {a.answer}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            <p className="flex flex-wrap gap-x-4 text-sm">
-              {card.sources.map((url, i) => (
-                <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-muted-foreground underline underline-offset-4">
-                  {card.sources.length > 1 ? t("cards.study.sourceN", { n: i + 1 }) : t("cards.study.source")}
-                </a>
-              ))}
-            </p>
-          </div>
-        )}
+          {showBack && (
+            <div
+              ref={answerRef}
+              tabIndex={-1}
+              className="card-reveal space-y-3 outline-none"
+              data-testid="card-back"
+            >
+              <h2 className="sr-only">{t("cards.study.answer")}</h2>
+              <p className="text-lg leading-snug">{card.back}</p>
+              {card.hint && (
+                <p className="text-sm text-muted-foreground">{card.hint}</p>
+              )}
+              {!!card.alternatives?.length && (
+                <div data-testid="card-alternatives">
+                  <h3 className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
+                    {t("cards.study.alternatives")}
+                  </h3>
+                  <ol className="mt-1 space-y-1 text-[0.9375rem] leading-snug">
+                    {card.alternatives.map((a) => (
+                      <li key={a.answer}>
+                        <span className="font-medium">{a.answer}</span>{" "}
+                        <span className="text-muted-foreground">
+                          · {a.note}
+                        </span>{" "}
+                        <a
+                          href={a.source}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-muted-foreground underline underline-offset-4"
+                        >
+                          {t("cards.study.source")}
+                          <span className="sr-only">: {a.answer}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+              <p className="flex flex-wrap gap-x-4 text-sm">
+                {card.sources.map((url, i) => (
+                  <a
+                    key={url}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block py-1 text-muted-foreground underline underline-offset-4"
+                  >
+                    {card.sources.length > 1
+                      ? t("cards.study.sourceN", { n: i + 1 })
+                      : t("cards.study.source")}
+                  </a>
+                ))}
+              </p>
+            </div>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={flip}
+          aria-keyshortcuts="Space"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center self-center rounded-full px-4 text-sm text-muted-foreground underline-offset-4 hover:underline"
+        >
+          {t("cards.study.show")}
+        </button>
       </section>
 
       <div className="shrink-0 pb-[env(safe-area-inset-bottom)]">
-        {revealed ? (
-          <div role="group" aria-labelledby="rate-heading" className="grid grid-cols-2 gap-2 sm:gap-3">
-            <h2 id="rate-heading" className="sr-only">
-              {t("cards.study.rateHeading")}
-            </h2>
-            {RATINGS.map((r) => (
-              <Button key={r.key} variant={r.rating === 3 ? "default" : "outline"} onClick={() => rate(r.rating)} disabled={busy} className={big} aria-keyshortcuts={r.key}>
-                {t(`cards.study.${r.label}`)}
-              </Button>
-            ))}
-          </div>
-        ) : (
-          <Button variant="ghost" onClick={flip} className={`${big} text-muted-foreground`} aria-keyshortcuts="Space">
-            {t("cards.study.show")}
-          </Button>
-        )}
+        <div
+          role="group"
+          aria-labelledby="rate-heading"
+          className="grid grid-cols-2 gap-2 sm:gap-3"
+        >
+          <h2 id="rate-heading" className="sr-only">
+            {t("cards.study.rateHeading")}
+          </h2>
+          {RATINGS.map((r) => (
+            <Button
+              key={r.key}
+              variant={r.rating === 3 ? "default" : "outline"}
+              onClick={() => rate(r.rating)}
+              disabled={busy}
+              className={big}
+              aria-keyshortcuts={r.key}
+            >
+              {t(`cards.study.${r.label}`)}
+            </Button>
+          ))}
+        </div>
       </div>
     </div>
   );
