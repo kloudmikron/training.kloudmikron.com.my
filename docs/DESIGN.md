@@ -73,7 +73,8 @@ The mood board's sage `#6B7F6E` gives white text only 4.30:1, so the primary is 
 
 ## Dark mode
 - Follows the device (`prefers-color-scheme`) by default.
-- Footer switch: Match device / Light / Dark. Choice stored in `localStorage` on this device
+- Theme switch in Account settings: icon-only Match device / Light / Dark (44 px targets,
+  text names for screen readers and as tooltips). Signed-out visitors follow the device. Choice stored in `localStorage` on this device
   only, never sent to the server, applied before first paint by a small script in `index.html`.
 - `<html data-theme="light|dark">` overrides the device; no attribute means follow the device.
 

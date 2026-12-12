@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 2026-12-12 · Theme switch in Account
+- The theme switch moved from the footer to Account settings and is now three icons: Match device, Light and Dark. Before signing in, the app follows the device theme.
+
 ### 2026-12-12 · Quieter footer
 - The footer is now one short line, "Independent study tool, not affiliated with AWS.", with About, Privacy policy and Terms of use links.
 - New About page with the full disclaimer, the no-guarantee notice and the original-content note. The exam start screen still shows the full disclaimer.
