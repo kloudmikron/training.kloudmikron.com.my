@@ -7,7 +7,7 @@ import { linkClick, navigate } from "../router.ts";
 import { attemptName, attemptPath, clock, day } from "./format.ts";
 
 const selectClass =
-  "min-h-11 rounded-md border border-input bg-background px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "min-h-11 w-full min-w-0 truncate rounded-xl border border-input bg-background px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function BetaBadge() {
   return <span className="ml-2 inline-block rounded-full border border-border px-2 py-0.5 align-middle text-xs font-medium uppercase tracking-wide">{t("exams.beta")}</span>;
@@ -125,8 +125,8 @@ function InProgress({ items, now }: { items: AttemptSummary[]; now: number }) {
       </h2>
       <ul className="space-y-3">
         {items.map((a) => (
-          <li key={a.id} className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+          <li key={a.id} className="flex items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
               <p className="font-medium">{t("exams.active.summary", { name: attemptName(a), answered: a.answered ?? 0, total: a.total })}</p>
               <p className="text-sm text-muted-foreground">{a.endsAt ? t("exams.active.timeLeft", { time: clock(a.endsAt - now) }) : t("exams.active.untimed")}</p>
             </div>
@@ -134,7 +134,7 @@ function InProgress({ items, now }: { items: AttemptSummary[]; now: number }) {
               href={attemptPath(a.id)}
               onClick={linkClick(attemptPath(a.id))}
               aria-label={t("exams.active.continueName", { name: attemptName(a) })}
-              className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {t("exams.active.continue")}
             </a>
@@ -193,7 +193,7 @@ function Drill({ exam, busy, onStart }: { exam: ExamInfo; busy: boolean; onStart
       <p className="text-muted-foreground">{t("exams.drill.intro")}</p>
       <form onSubmit={submit} className="space-y-4">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="grid gap-2">
+          <div className="grid w-full min-w-0 gap-2 sm:w-auto sm:flex-1">
             <Label htmlFor={ids.domain}>{t("exams.drill.domain")}</Label>
             <select id={ids.domain} value={domain} onChange={(e) => setDomain(e.target.value)} className={selectClass} aria-describedby={`${ids.domain}-help`}>
               {exam.domains.map((d) => (
@@ -242,12 +242,12 @@ function History({ items }: { items: AttemptSummary[] }) {
           {items.map((a) => {
             const date = day(a.submittedAt ?? a.startedAt);
             return (
-              <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
-                <div>
+              <li key={a.id} className="flex items-center justify-between gap-3 p-3">
+                <div className="min-w-0 flex-1">
                   <p className="font-medium">{t("exams.history.row", { date, name: attemptName(a), correct: a.correct ?? 0, total: a.total })}</p>
                   {a.scaled != null && <p className="text-sm text-muted-foreground">{t("exams.history.scaled", { scaled: a.scaled })}</p>}
                 </div>
-                <a href={attemptPath(a.id)} onClick={linkClick(attemptPath(a.id))} aria-label={t("exams.history.viewName", { name: attemptName(a), date })} className="inline-block py-2 underline underline-offset-4">
+                <a href={attemptPath(a.id)} onClick={linkClick(attemptPath(a.id))} aria-label={t("exams.history.viewName", { name: attemptName(a), date })} className="inline-block shrink-0 py-2 underline underline-offset-4">
                   {t("exams.history.view")}
                 </a>
               </li>

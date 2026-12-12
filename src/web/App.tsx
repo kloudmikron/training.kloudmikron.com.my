@@ -317,6 +317,8 @@ export function App() {
   const path = usePath();
   // Focus screens (a study session, an exam attempt) hide the main menu; each has its own way out.
   const focus = !!user && (path === PATHS.study || !!attemptIdFrom(path));
+  // The study screen is exactly one screen tall, with no page scrolling (decision 0017).
+  const fullScreen = !!user && path === PATHS.study;
   useEffect(() => void me().then(setUser), []);
   const changeUser = (u: User | null, message: string | null = null) => {
     setUserAction(true);
@@ -327,11 +329,11 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`flex flex-col ${fullScreen ? "h-dvh overflow-hidden" : "min-h-dvh"}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-background focus:px-3 focus:py-2">
         {t("app.skipToContent")}
       </a>
-      <header className="border-b border-border px-4 py-3 sm:py-4">
+      <header className={`shrink-0 border-b border-border px-4 ${fullScreen ? "py-2 sm:py-3" : "py-3 sm:py-4"}`}>
         <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-6">
           <div>
             <a href={PATHS.home} onClick={linkClick(PATHS.home)} className="text-lg font-semibold tracking-tight">
@@ -362,7 +364,10 @@ export function App() {
           )}
         </div>
       </header>
-      <main id="main" className={`mx-auto w-full max-w-2xl px-4 py-6 sm:py-8 ${focus ? "min-h-[calc(100dvh-3.5rem)] sm:min-h-0" : ""}`}>
+      <main
+        id="main"
+        className={`mx-auto w-full max-w-2xl px-4 ${fullScreen ? "flex min-h-0 flex-1 flex-col py-3 sm:py-6 [&>*:last-child]:min-h-0 [&>*:last-child]:flex-1" : focus ? "min-h-[calc(100dvh-3.5rem)] py-6 sm:min-h-0 sm:py-8" : "py-6 sm:py-8"}`}
+      >
         {notice && (
           <p role="status" className="mb-6 rounded-md border border-border px-3 py-2 text-sm">
             {notice}
@@ -387,7 +392,7 @@ export function App() {
           <SignIn onSignedIn={changeUser} focusOnMount={userAction} />
         )}
       </main>
-      <Footer />
+      {!fullScreen && <Footer />}
       {user && !focus && <div aria-hidden="true" className="h-16 sm:hidden" />}
     </div>
   );

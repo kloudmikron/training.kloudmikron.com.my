@@ -62,6 +62,8 @@ The mood board's sage `#6B7F6E` gives white text only 4.30:1, so the primary is 
 | Exam question | Answer tiles, Flag, **Previous**, **Next** (Review on the last question and in the question list) |
 
 ## Mobile
+- The study screen is one screen tall with no page scrolling; card text shrinks to fit (decision 0017).
+- Rows with a button: text takes `min-w-0 flex-1`, the button `shrink-0`; pickers are `w-full min-w-0`.
 - Under 640 px the main menu is a bottom tab bar with icons (Flash cards, Exams, Account).
 - Primary actions are 56 px tall and full width; the card and exam actions stick to the bottom
   of the screen, within thumb reach, above the phone's home bar (`safe-area-inset-bottom`).
