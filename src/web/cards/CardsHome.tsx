@@ -178,7 +178,7 @@ function Today({ data }: { data: Overview }) {
       <dl className="grid grid-cols-3 gap-2 text-center" data-testid="today">
         {items.map(([k, v]) => (
           <div key={k} className="flex flex-col-reverse gap-1 rounded-2xl bg-muted px-2 py-3">
-            <dt className="text-xs leading-tight text-muted-foreground">{k}</dt>
+            <dt className="text-sm text-muted-foreground">{k}</dt>
             <dd className="text-2xl font-semibold tabular-nums">{v}</dd>
           </div>
         ))}
