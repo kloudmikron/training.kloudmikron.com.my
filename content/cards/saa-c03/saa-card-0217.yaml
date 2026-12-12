@@ -1,15 +1,22 @@
 id: saa-card-0217
 deck: "SAA-C03/d1/AWS Control Tower"
 bullet: "1.1.s4"
-type: basic
-front: "Which three kinds of controls does AWS Control Tower implement, and what does a control apply to?"
-back: "Preventive, detective and proactive controls. A control applies to an entire organizational unit, affecting every account in it."
+type: scenario
+front: "Every account in an organizational unit must be stopped from deploying noncompliant resources before they are created. What should the client implement?"
+back: "AWS Control Tower proactive controls on that organizational unit (OU). Controls are preventive, detective or proactive and apply to every account in the OU."
 hint: null
 services: ["AWS Control Tower"]
 sources: ["https://docs.aws.amazon.com/controltower/latest/controlreference/controls.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Detective controls"
+    note: "Simpler, but they find problems after resources exist."
+    source: "https://docs.aws.amazon.com/controltower/latest/controlreference/controls.html"
+  - answer: "AWS CloudFormation Hooks you write yourself"
+    note: "Any custom rule, but code to build and run."
+    source: "https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/what-is-cloudformation-hooks.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,15 +1,22 @@
 id: saa-card-0235
 deck: "SAA-C03/d2/AWS Secrets Manager"
 bullet: "2.1.k2"
-type: basic
-front: "What is managed rotation in AWS Secrets Manager?"
-back: "The service that owns the secret, such as Amazon RDS for master user credentials, rotates it for you, so you do not write or run a rotation function."
+type: scenario
+front: "An Amazon Relational Database Service (Amazon RDS) master password must rotate automatically, and the team doesn't want to write or run a rotation function. What should they implement?"
+back: "Amazon Relational Database Service (Amazon RDS) managing the master user password in AWS Secrets Manager, called managed rotation: the owning service rotates it for you."
 hint: null
 services: ["AWS Secrets Manager", "Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "A Secrets Manager rotation function"
+    note: "Works for any secret, but you deploy and maintain the function."
+    source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+  - answer: "IAM database authentication"
+    note: "No password at all, but only for supported engines and with connection limits."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

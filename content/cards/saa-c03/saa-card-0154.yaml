@@ -1,15 +1,22 @@
 id: saa-card-0154
 deck: "SAA-C03/d1/Amazon EC2"
 bullet: "1.1.k3"
-type: cloze
-front: "Each AWS Region has at least {{c1::three}} Availability Zones."
-back: "An Availability Zone code is the Region code followed by a letter, for example us-east-2a."
+type: scenario
+front: "A client wants its web tier to survive the loss of two Availability Zones in any Region it expands to. What should the architects plan?"
+back: "Spread the Auto Scaling group across three Availability Zones (AZs). Every AWS Region has at least three AZs, so the design works in any Region."
 hint: null
-services: ["Amazon EC2"]
+services: ["Amazon EC2","Amazon EC2 Auto Scaling"]
 sources: ["https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Two Availability Zones per Region"
+    note: "Cheaper and simpler, but survives the loss of only one zone."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/real-time-communication-on-aws/high-availability-and-scalability-on-aws.html"
+  - answer: "A second Region with failover"
+    note: "Survives a whole Region outage, at much higher cost."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

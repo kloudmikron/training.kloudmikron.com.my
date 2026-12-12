@@ -1,15 +1,22 @@
 id: saa-card-0248
 deck: "SAA-C03/d2/AWS CloudFormation"
 bullet: "2.2.k7"
-type: basic
-front: "What does an AWS CloudFormation change set let you do before updating a stack?"
-back: "Preview how the proposed changes affect running resources, including whether any resources will be deleted or replaced."
+type: scenario
+front: "Before updating a production stack, the team must know whether the update would replace or delete its database. What should they use?"
+back: "An AWS CloudFormation change set. It previews how proposed changes affect running resources, including deletions and replacements."
 hint: null
 services: ["AWS CloudFormation"]
 sources: ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "A stack policy that protects the database"
+    note: "Blocks updates to it, but doesn't preview other changes."
+    source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html"
+  - answer: "Drift detection"
+    note: "Shows changes made outside CloudFormation, not the update's effect."
+    source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

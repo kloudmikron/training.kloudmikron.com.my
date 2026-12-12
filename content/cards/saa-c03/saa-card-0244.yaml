@@ -1,15 +1,22 @@
 id: saa-card-0244
 deck: "SAA-C03/d2/Amazon Comprehend"
 bullet: "2.1.s7"
-type: basic
-front: "Which insights can Amazon Comprehend find in a text document?"
-back: "Entities, key phrases, the dominant language, sentiment and personally identifiable information (PII) such as addresses or bank account numbers."
+type: scenario
+front: "A retailer wants the sentiment and key phrases of thousands of product reviews, with no machine learning experience. What should it use?"
+back: "Amazon Comprehend. It finds entities, key phrases, the dominant language, sentiment and personally identifiable information (PII) in text."
 hint: null
 services: ["Amazon Comprehend"]
 sources: ["https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon Bedrock with a foundation model prompt"
+    note: "Flexible summaries, but output needs more checking and cost control."
+    source: "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+  - answer: "A custom model in Amazon SageMaker AI"
+    note: "Fits special needs, but requires ML skills and training data."
+    source: "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

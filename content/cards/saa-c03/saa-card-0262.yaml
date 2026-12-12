@@ -1,15 +1,22 @@
 id: saa-card-0262
 deck: "SAA-C03/d4/Amazon VPC"
 bullet: "4.4.k4"
-type: basic
-front: "How is a NAT gateway charged?"
-back: "For each hour that the NAT gateway is available and for each gigabyte of data that it processes."
+type: scenario
+front: "A test virtual private cloud (VPC) uses its network address translation (NAT) gateway only during a weekly patch run, yet it costs money all week. What is MOST cost-effective?"
+back: "Create the network address translation (NAT) gateway for each run and delete it afterwards. It is charged per hour available plus per GB processed."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Keep the NAT gateway running"
+    note: "Always ready, but billed every hour."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+  - answer: "Interface VPC endpoints for the needed AWS services"
+    note: "No internet path at all, but each endpoint is billed hourly too."
+    source: "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

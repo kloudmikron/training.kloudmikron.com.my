@@ -1,15 +1,22 @@
 id: saa-card-0196
 deck: "SAA-C03/d4/Amazon EBS"
 bullet: "4.1.k11"
-type: cloze
-front: "Amazon EBS volumes persist {{c1::independently from the running life}} of an EC2 instance."
-back: "One instance can have several EBS volumes attached, and a volume can outlive the instance that used it."
+type: scenario
+front: "An app's data must survive when its Amazon Elastic Compute Cloud (Amazon EC2) instance is terminated and replaced. Where should the data live?"
+back: "On an Amazon Elastic Block Store (Amazon EBS) volume kept on termination. EBS volumes persist independently of the instance's life; instance store data is lost."
 hint: null
 services: ["Amazon EBS", "Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon Elastic File System (Amazon EFS)"
+    note: "Shared and survives instances too, but a file system with different pricing."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - answer: "Amazon Simple Storage Service (Amazon S3)"
+    note: "Most durable and cheapest, but the app must use object storage."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

@@ -1,15 +1,22 @@
 id: saa-card-0234
 deck: "SAA-C03/d2/Amazon API Gateway"
 bullet: "2.1.k1"
-type: basic
-front: "What does an Amazon API Gateway Lambda authorizer receive, and what does it return?"
-back: "It receives the caller's identity, such as a bearer token or request parameters, and returns an IAM policy that allows or denies the call."
+type: scenario
+front: "An API must accept bearer tokens from a third-party custom authentication system. Which Amazon API Gateway option fits?"
+back: "A Lambda authorizer. It receives the caller's identity, such as a bearer token or request parameters, and returns an AWS Identity and Access Management (IAM) policy that allows or denies the call."
 hint: null
 services: ["Amazon API Gateway", "AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "An Amazon Cognito user pool authorizer"
+    note: "No code, but only for Cognito tokens."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html"
+  - answer: "IAM authorization with Signature Version 4"
+    note: "Strong for AWS callers, but clients need AWS credentials."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/permissions.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

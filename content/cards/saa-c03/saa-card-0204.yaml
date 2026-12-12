@@ -1,15 +1,22 @@
 id: saa-card-0204
 deck: "SAA-C03/d4/Amazon RDS"
 bullet: "4.3.k6"
-type: basic
-front: "How does RDS Proxy make applications more resilient to database failures?"
-back: "It automatically connects to a standby DB instance while preserving application connections."
+type: scenario
+front: "Application connections break each time an Amazon Relational Database Service (Amazon RDS) Multi-AZ database fails over. What should the team add to reduce the disruption?"
+back: "Amazon RDS Proxy for the Amazon Relational Database Service (Amazon RDS) database. It connects to the standby automatically during failover while keeping application connections open."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Retry logic with backoff in the app"
+    note: "No new service, but every client handles reconnects."
+    source: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_limit_retries.html"
+  - answer: "A Multi-AZ DB cluster"
+    note: "Faster failover itself, but a different deployment."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

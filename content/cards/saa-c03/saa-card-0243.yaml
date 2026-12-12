@@ -1,15 +1,22 @@
 id: saa-card-0243
 deck: "SAA-C03/d2/Amazon SQS"
 bullet: "2.1.s3"
-type: basic
-front: "In an Amazon SQS redrive policy, what does maxReceiveCount set?"
-back: "How many times a consumer can receive a message from the source queue before SQS moves it to the dead-letter queue."
+type: scenario
+front: "During a short downstream outage, good messages land in the dead-letter queue after only one failed try. What should the team change?"
+back: "Raise maxReceiveCount in the redrive policy. It sets how many receives are allowed before Amazon Simple Queue Service (Amazon SQS) moves a message to the dead-letter queue."
 hint: null
 services: ["Amazon SQS"]
 sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Redrive messages back from the dead-letter queue"
+    note: "Recovers them after the outage, but by hand each time."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html"
+  - answer: "Longer visibility timeout"
+    note: "Spaces out retries, but doesn't change when messages move."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

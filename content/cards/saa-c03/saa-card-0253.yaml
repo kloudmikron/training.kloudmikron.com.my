@@ -1,15 +1,22 @@
 id: saa-card-0253
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.s6"
-type: basic
-front: "What does SAML 2.0 federation with IAM let users from a corporate identity provider do?"
-back: "Sign in to AWS and assume an IAM role without having IAM users created for them. The role's trust policy names the SAML provider."
+type: scenario
+front: "A company with one AWS account wants staff from its corporate Security Assertion Markup Language (SAML) identity provider to use AWS without AWS Identity and Access Management (IAM) users. What should it implement?"
+back: "Security Assertion Markup Language (SAML) 2.0 federation with AWS Identity and Access Management (IAM). Users assume an IAM role whose trust policy names the SAML provider."
 hint: null
 services: ["IAM"]
 sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "AWS IAM Identity Center with the same provider"
+    note: "Easier across many accounts, with one more service."
+    source: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+  - answer: "IAM users for each person"
+    note: "Simple, but long-term credentials to manage."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

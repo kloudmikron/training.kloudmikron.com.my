@@ -1,15 +1,22 @@
 id: saa-card-0206
 deck: "SAA-C03/d4/Amazon RDS"
 bullet: "4.3.s2"
-type: basic
-front: "What are the two licensing options for Amazon RDS for Oracle?"
-back: "License Included (LI) and Bring Your Own License (BYOL). You can change the model later by modifying the DB instance."
+type: scenario
+front: "A company owns Oracle Database licenses and wants a managed database on AWS that uses them. What should it choose?"
+back: "Amazon Relational Database Service (Amazon RDS) for Oracle with Bring Your Own License (BYOL). You can change the license model later by modifying the instance."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "RDS for Oracle License Included (LI)"
+    note: "No license to manage, but you pay for a new one."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"
+  - answer: "Oracle on Amazon EC2"
+    note: "Full control of the database, but you manage it yourself."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

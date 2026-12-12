@@ -1,15 +1,19 @@
 id: saa-card-0215
 deck: "SAA-C03/d1/Amazon EC2"
 bullet: "1.1.k5"
-type: cloze
-front: "Under the shared responsibility model, {{c1::physical and environmental}} controls are inherited controls that the customer fully inherits from AWS."
-back: "Shared controls, such as patch management, apply to both AWS and the customer in separate contexts."
+type: scenario
+front: "An auditor asks the client for evidence of physical data center security controls for their AWS workloads. What should the client provide?"
+back: "AWS compliance reports from AWS Artifact. Physical and environmental controls are inherited controls under the shared responsibility model, fully inherited from AWS."
 hint: null
-services: ["Amazon EC2"]
-sources: ["https://aws.amazon.com/compliance/shared-responsibility-model/"]
+services: ["Amazon EC2","AWS Artifact"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "AWS Audit Manager assessments"
+    note: "Maps evidence for controls the client owns, with setup."
+    source: "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

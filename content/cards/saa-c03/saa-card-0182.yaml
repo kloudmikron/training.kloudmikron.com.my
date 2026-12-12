@@ -1,15 +1,22 @@
 id: saa-card-0182
 deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.s5"
-type: basic
-front: "Can an S3 Lifecycle rule with the AbortIncompleteMultipartUpload action use a tag-based filter?"
-back: "No. A rule with that action cannot specify a tag-based filter, because incomplete uploads have no object tags. Use a prefix filter or apply it to the whole bucket."
+type: scenario
+front: "A bucket's bill includes storage for multipart uploads that never finished, and the team wants them cleaned up automatically. What should they implement?"
+back: "An Amazon Simple Storage Service (Amazon S3) Lifecycle rule with AbortIncompleteMultipartUpload, scoped by prefix or the whole bucket; tag filters aren't allowed because incomplete uploads have no tags."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Find them first with Amazon S3 Storage Lens"
+    note: "Shows how much space they use, but doesn't delete them."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"
+  - answer: "A scheduled script that lists and aborts uploads"
+    note: "Any custom logic, but code to run and maintain."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-mpu.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

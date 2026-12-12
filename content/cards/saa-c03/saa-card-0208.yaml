@@ -1,15 +1,22 @@
 id: saa-card-0208
 deck: "SAA-C03/d4/Elastic Load Balancing (ELB)"
 bullet: "4.4.k3"
-type: basic
-front: "Which four dimensions make up an Application Load Balancer capacity unit (LCU)?"
-back: "New connections, active connections, processed bytes and rule evaluations. You are charged only on the dimension with the highest usage."
+type: scenario
+front: "An Application Load Balancer's bill is driven mostly by rule evaluations from hundreds of listener rules. How can the team cut the cost?"
+back: "Reduce or simplify the rules. A load balancer capacity unit (LCU) measures new connections, active connections, processed bytes and rule evaluations; you pay only for the highest."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://aws.amazon.com/elasticloadbalancing/pricing/"]
 compares: []
-status: published
+alternatives:
+  - answer: "Split routing across several load balancers"
+    note: "Fewer rules each, but more load balancers to pay for."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  - answer: "Route by host or path in Amazon CloudFront"
+    note: "Moves some routing to the edge, with more to configure."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

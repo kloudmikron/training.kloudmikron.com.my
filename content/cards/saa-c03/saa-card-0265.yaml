@@ -1,15 +1,22 @@
 id: saa-card-0265
 deck: "SAA-C03/d4/Amazon Redshift"
 bullet: "4.3.s4"
-type: basic
-front: "What does Amazon Redshift Spectrum let you do with data in Amazon S3?"
-back: "Query structured and semi-structured files in S3 without loading them into Redshift tables. Several clusters can query the same data without copies."
+type: scenario
+front: "Amazon Redshift users must join warehouse tables with years of history kept in Amazon Simple Storage Service (Amazon S3), without loading it. What fits?"
+back: "Amazon Redshift Spectrum. It queries files in Amazon Simple Storage Service (Amazon S3) without loading them, and several clusters can share the same data."
 hint: null
 services: ["Amazon Redshift"]
 sources: ["https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon Athena for the history alone"
+    note: "Serverless SQL on Amazon S3, but no join with warehouse tables in one query."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+  - answer: "Load the history into Redshift tables"
+    note: "Fastest queries, but more storage and load jobs."
+    source: "https://docs.aws.amazon.com/redshift/latest/dg/t_Loading_data.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

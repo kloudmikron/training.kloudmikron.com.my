@@ -1,15 +1,19 @@
 id: saa-card-0247
 deck: "SAA-C03/d2/Amazon RDS"
 bullet: "2.2.k6"
-type: basic
-front: "During an Amazon RDS Multi-AZ DB instance failover, what does RDS change so that clients reach the standby?"
-back: "The DNS record of the DB instance, which then points to the standby. Clients must re-establish their connections."
+type: scenario
+front: "An app connects to an Amazon Relational Database Service (Amazon RDS) Multi-AZ database by its Internet Protocol (IP) address and fails after every failover. What should the team change?"
+back: "Connect by the DB instance's endpoint name. At failover, Amazon Relational Database Service (Amazon RDS) points that DNS record to the standby; clients then reconnect."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon RDS Proxy"
+    note: "Keeps app connections open during failover, at extra cost."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null

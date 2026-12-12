@@ -1,15 +1,22 @@
 id: saa-card-0164
 deck: "SAA-C03/d2/Amazon EBS"
 bullet: "2.1.s6"
-type: basic
-front: "Which EBS volume types support Multi-Attach, and where must the instances be?"
-back: "Provisioned IOPS SSD volumes (io1, io2, and io2a). All attached instances must be in the same Availability Zone as the volume, and each gets full read and write access."
+type: scenario
+front: "A clustered application on several instances in one Availability Zone needs one shared block volume with full read and write access. What fits?"
+back: "Amazon Elastic Block Store (Amazon EBS) Multi-Attach on an io1 or io2 Provisioned input/output operations per second (IOPS) volume. All instances must be in the volume's Availability Zone (AZ)."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Amazon Elastic File System (Amazon EFS)"
+    note: "Shared across zones, but a file system, not a block volume."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - answer: "Amazon FSx for NetApp ONTAP iSCSI volumes"
+    note: "Shared block storage that works across zones, with more to manage."
+    source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/supported-fsx-clients.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

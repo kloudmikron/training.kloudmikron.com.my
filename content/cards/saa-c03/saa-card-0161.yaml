@@ -1,15 +1,19 @@
 id: saa-card-0161
 deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
 bullet: "2.1.k6"
-type: cloze
-front: "An Auto Scaling group's desired capacity must be at least its {{c1::minimum}} size and at most its {{c2::maximum}} size."
-back: "The group launches the desired number of instances and keeps that number unless scaling policies or scheduled actions change it."
+type: scenario
+front: "An Auto Scaling group must never drop below a safe floor, never exceed a cost ceiling, and normally run a set number of instances. How should the team configure it?"
+back: "Set minimum and maximum sizes, and a desired capacity between them. The group keeps the desired number unless scaling policies or scheduled actions change it."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
 sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Add a target tracking policy that moves desired capacity"
+    note: "Follows demand automatically, within the same limits."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

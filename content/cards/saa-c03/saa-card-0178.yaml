@@ -1,15 +1,22 @@
 id: saa-card-0178
 deck: "SAA-C03/d3/Amazon VPC"
 bullet: "3.5.k5"
-type: basic
-front: "From which networks can't you reach an S3 gateway endpoint?"
-back: "From on-premises networks, from peered VPCs in other Regions, or through a transit gateway. Use an interface endpoint for those paths."
+type: scenario
+front: "On-premises servers connected through AWS Direct Connect must reach Amazon Simple Storage Service (Amazon S3) privately, without the internet. What should the team implement?"
+back: "An interface virtual private cloud (VPC) endpoint for Amazon Simple Storage Service (Amazon S3). A gateway endpoint can't be reached from on premises, peered virtual private clouds (VPCs) in other Regions, or a transit gateway."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "A public virtual interface on Direct Connect"
+    note: "Reaches public Amazon S3 endpoints without the internet, but not private addresses."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html"
+  - answer: "A proxy fleet in the VPC that uses a gateway endpoint"
+    note: "Keeps the free endpoint, but you run the proxies."
+    source: "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

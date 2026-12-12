@@ -1,15 +1,19 @@
 id: saa-card-0197
 deck: "SAA-C03/d4/AWS Direct Connect"
 bullet: "4.1.s3"
-type: cloze
-front: "AWS Direct Connect charges for {{c1::port hours}} even when no data is passing through the port."
-back: "Pricing also depends on connection capacity and data transfer out through the Direct Connect location."
+type: scenario
+front: "A client keeps a second AWS Direct Connect link only as a rarely used backup and wants to cut its cost. What should they consider?"
+back: "Replace it with an AWS Site-to-Site Virtual Private Network (VPN) backup. Direct Connect charges port hours even when no data passes through the port."
 hint: null
-services: ["AWS Direct Connect"]
+services: ["AWS Direct Connect","AWS Site-to-Site VPN"]
 sources: ["https://aws.amazon.com/directconnect/pricing/"]
 compares: []
-status: published
+alternatives:
+  - answer: "A lower-capacity hosted connection as the backup"
+    note: "Keeps a private link at lower port cost, through a Partner."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

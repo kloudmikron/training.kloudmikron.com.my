@@ -1,15 +1,22 @@
 id: saa-card-0201
 deck: "SAA-C03/d4/Elastic Load Balancing (ELB)"
 bullet: "4.2.s1"
-type: basic
-front: "For a Network Load Balancer target group, when is client IP preservation disabled by default?"
-back: "When the target type is IP address and the target group protocol is TCP or TLS. Otherwise it is enabled by default."
+type: scenario
+front: "An app behind a Network Load Balancer uses IP-address targets over Transmission Control Protocol (TCP) and must see each client's real Internet Protocol (IP) address. What should the team do?"
+back: "Turn on client Internet Protocol (IP) preservation for the target group. It is off by default when the target type is IP address and the protocol is Transmission Control Protocol (TCP) or Transport Layer Security (TLS)."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "Proxy protocol version 2"
+    note: "Passes client details in a header, but the app must parse it."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html"
+  - answer: "Instance targets instead of IP targets"
+    note: "Preserves client IP by default, but targets must be instances."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null

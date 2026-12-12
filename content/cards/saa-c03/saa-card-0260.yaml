@@ -1,15 +1,19 @@
 id: saa-card-0260
 deck: "SAA-C03/d4/AWS Lambda"
 bullet: "4.2.k5"
-type: basic
-front: "In which AWS Region do you author a Lambda@Edge function?"
-back: "US East (N. Virginia). After you add a CloudFront trigger, the function runs in AWS locations closer to the viewer."
+type: scenario
+front: "A team builds a Lambda@Edge function in the Europe (Ireland) Region and can't attach it to its Amazon CloudFront distribution. What should it change?"
+back: "Create the function in US East (N. Virginia). After a CloudFront trigger is added, it runs in AWS locations closer to the viewer."
 hint: null
 services: ["AWS Lambda", "Amazon CloudFront"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/lambda-edge.html"]
 compares: []
-status: published
+alternatives:
+  - answer: "CloudFront Functions"
+    note: "Created in CloudFront itself, but only for lightweight code."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-functions.html"
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-12
-reviewedAt: 2026-12-12
+reviewedAt: null
