@@ -14,8 +14,8 @@ alternatives:
   - answer: "Move the cache to Amazon ElastiCache so new servers start with a warm cache"
     note: "Cache survives server stops, but adds a cache cluster and code changes."
     source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

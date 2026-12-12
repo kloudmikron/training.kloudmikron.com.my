@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon EBS volumes on each instance"
     note: "Cheap per GB, but not shared across instances."
     source: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

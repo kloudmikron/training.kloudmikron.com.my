@@ -12,8 +12,8 @@ alternatives:
   - answer: "Separate scaling policies on each resource"
     note: "Fine control, but set up and tuned one by one."
     source: "https://docs.aws.amazon.com/autoscaling/application/userguide/what-is-application-auto-scaling.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

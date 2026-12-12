@@ -15,8 +15,8 @@ alternatives:
   - answer: "An Amazon Simple Queue Service (Amazon SQS) queue to buffer work"
     note: "Smooths bursts, but the flow becomes asynchronous."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

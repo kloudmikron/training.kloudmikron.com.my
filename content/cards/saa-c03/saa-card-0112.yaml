@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon FSx for NetApp ONTAP with capacity pool tiering"
     note: "Cold data moves to cheaper storage automatically, but a different file system to run."
     source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-storage-capacity.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

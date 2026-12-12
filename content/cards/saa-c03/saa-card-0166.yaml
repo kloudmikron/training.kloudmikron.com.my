@@ -12,8 +12,8 @@ alternatives:
   - answer: "An internet gateway with security groups that allow no inbound IPv6"
     note: "Works, but depends on every security group staying correct."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

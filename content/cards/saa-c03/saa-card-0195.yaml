@@ -15,8 +15,8 @@ alternatives:
   - answer: "S3 Glacier Flexible Retrieval with an app change to restore first"
     note: "Cheaper storage, but the app must handle restores."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

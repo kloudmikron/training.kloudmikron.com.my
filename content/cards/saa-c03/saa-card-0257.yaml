@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon EKS Anywhere"
     note: "Runs the whole cluster on premises, but you manage the control plane."
     source: "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

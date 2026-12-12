@@ -14,8 +14,8 @@ alternatives:
   - answer: "VPC sharing: share subnets of one central VPC through AWS RAM"
     note: "Fewer VPCs to run, but workloads share one VPC."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

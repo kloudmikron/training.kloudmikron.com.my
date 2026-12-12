@@ -14,8 +14,8 @@ alternatives:
   - answer: "Run the job on Amazon Elastic Compute Cloud (Amazon EC2) with an instance profile"
     note: "Credentials rotate automatically, but the job must move onto EC2."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

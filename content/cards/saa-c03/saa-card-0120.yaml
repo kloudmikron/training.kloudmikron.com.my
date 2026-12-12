@@ -14,8 +14,8 @@ alternatives:
   - answer: "Centralized egress through an inspection VPC attached to AWS Transit Gateway"
     note: "One place to control egress for many VPCs, but the most to build and run."
     source: "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/centralized-egress-to-internet.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -14,8 +14,8 @@ alternatives:
   - answer: "An organization trail created from the management account"
     note: "Member accounts can't change or delete it, but it guards only CloudTrail."
     source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

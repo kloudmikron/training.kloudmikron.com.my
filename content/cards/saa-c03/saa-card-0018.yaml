@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon Kinesis Data Streams with one consumer per processor"
     note: "Ordered records and replay, but you manage stream capacity and consumers."
     source: "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

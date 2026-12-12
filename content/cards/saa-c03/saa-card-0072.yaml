@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon MSK Connect with sink connectors"
     note: "Fits Kafka-based pipelines, but you run Kafka."
     source: "https://docs.aws.amazon.com/msk/latest/developerguide/msk-connect.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Convertible Reserved Instances"
     note: "Can be exchanged for other instance types, but you manage the exchanges."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

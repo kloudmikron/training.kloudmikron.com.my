@@ -15,8 +15,8 @@ alternatives:
   - answer: "Split the data into several smaller objects"
     note: "Smaller uploads, but readers must know how to join the pieces."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

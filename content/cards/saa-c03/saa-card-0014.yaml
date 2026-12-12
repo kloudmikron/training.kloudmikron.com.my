@@ -14,8 +14,8 @@ alternatives:
   - answer: "Upload the certificate to the IAM certificate store"
     note: "Also usable by CloudFront, but no managed renewal and AWS recommends ACM."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

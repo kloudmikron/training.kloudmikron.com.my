@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon FSx for NetApp ONTAP"
     note: "Adds NFS and iSCSI access, but more to learn if you need only SMB."
     source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

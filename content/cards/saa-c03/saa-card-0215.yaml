@@ -12,8 +12,8 @@ alternatives:
   - answer: "AWS Audit Manager assessments"
     note: "Maps evidence for controls the client owns, with setup."
     source: "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

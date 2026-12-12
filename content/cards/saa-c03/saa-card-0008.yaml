@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Audit Manager"
     note: "Collects evidence mapped to compliance frameworks, but more setup."
     source: "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

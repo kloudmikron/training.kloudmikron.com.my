@@ -15,8 +15,8 @@ alternatives:
   - answer: "A Network Load Balancer in front of the appliances"
     note: "Handles Transmission Control Protocol (TCP) and User Datagram Protocol (UDP), but isn't built for transparent inline inspection."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

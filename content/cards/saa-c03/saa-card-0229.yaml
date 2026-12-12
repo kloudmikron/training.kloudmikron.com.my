@@ -15,8 +15,8 @@ alternatives:
   - answer: "A separate AWS account per tenant"
     note: "Strongest isolation, with the most accounts to manage."
     source: "https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/tenant-isolation.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

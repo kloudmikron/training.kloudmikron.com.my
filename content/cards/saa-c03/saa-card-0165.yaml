@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon OpenSearch Service vector search"
     note: "Larger-scale semantic search, with more to run."
     source: "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

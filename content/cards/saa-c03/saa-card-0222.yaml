@@ -12,8 +12,8 @@ alternatives:
   - answer: "Keep the old key and rotate its key material"
     note: "No copies needed, if the old key can stay."
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

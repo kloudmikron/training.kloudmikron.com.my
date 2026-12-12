@@ -11,9 +11,9 @@ compares: []
 alternatives:
   - answer: "An AWS Site-to-Site Virtual Private Network (VPN) over Direct Connect"
     note: "Works on any connection, but each tunnel has a bandwidth limit."
-    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-site-to-site-vpn.html"
-status: draft
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

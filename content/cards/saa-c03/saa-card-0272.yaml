@@ -15,8 +15,8 @@ alternatives:
   - answer: "Elastic Fabric Adapter (EFA) in a cluster placement group"
     note: "Lowest latency for MPI jobs, on supported instances only."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

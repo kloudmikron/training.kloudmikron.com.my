@@ -15,8 +15,8 @@ alternatives:
   - answer: "A dedicated connection"
     note: "A whole port for you, but needs equipment in a Direct Connect location."
     source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

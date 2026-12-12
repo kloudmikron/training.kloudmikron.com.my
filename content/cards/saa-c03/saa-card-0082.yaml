@@ -14,8 +14,8 @@ alternatives:
   - answer: "Re-encrypt the data with a key in the partner's account"
     note: "The partner owns the key, but you copy and re-encrypt the data."
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

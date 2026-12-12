@@ -15,8 +15,8 @@ alternatives:
   - answer: "AWS CloudFormation Hooks you write yourself"
     note: "Any custom rule, but code to build and run."
     source: "https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/what-is-cloudformation-hooks.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

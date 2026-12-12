@@ -15,8 +15,8 @@ alternatives:
   - answer: "AWS Distro for OpenTelemetry (ADOT) with sampling in a collector"
     note: "More control over what is kept, but a collector to run."
     source: "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-adot.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

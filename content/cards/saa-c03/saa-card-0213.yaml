@@ -12,8 +12,8 @@ alternatives:
   - answer: "Add an SCP that denies other Regions"
     note: "Enforces the choice across accounts, after you pick the Region."
     source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

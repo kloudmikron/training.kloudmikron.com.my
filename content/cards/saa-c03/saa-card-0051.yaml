@@ -14,8 +14,8 @@ alternatives:
   - answer: "A separate VPC per account, connected with VPC peering"
     note: "Each account owns its network, but more VPCs and peering to manage."
     source: "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

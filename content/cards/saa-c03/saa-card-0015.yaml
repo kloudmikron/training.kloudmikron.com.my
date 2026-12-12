@@ -14,8 +14,8 @@ alternatives:
   - answer: "S3 Versioning with a bucket policy that denies deletes"
     note: "Easy, but administrators can change the policy."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

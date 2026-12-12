@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Direct Connect as the main link with the VPN as backup"
     note: "Private, consistent bandwidth, but circuits to order and pay for."
     source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

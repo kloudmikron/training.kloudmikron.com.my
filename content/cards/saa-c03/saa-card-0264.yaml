@@ -12,8 +12,8 @@ alternatives:
   - answer: "The Open Data Sponsorship Program"
     note: "AWS may cover storage and transfer costs for qualifying public data sets."
     source: "https://aws.amazon.com/opendata/"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

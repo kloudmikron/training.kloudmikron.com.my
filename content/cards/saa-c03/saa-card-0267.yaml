@@ -15,8 +15,8 @@ alternatives:
   - answer: "AWS ParallelCluster"
     note: "A full high performance computing (HPC) cluster with a scheduler, but you run it."
     source: "https://docs.aws.amazon.com/parallelcluster/latest/ug/what-is-aws-parallelcluster.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

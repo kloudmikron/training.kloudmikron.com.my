@@ -15,8 +15,8 @@ alternatives:
   - answer: "Longer visibility timeout"
     note: "Spaces out retries, but doesn't change when messages move."
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

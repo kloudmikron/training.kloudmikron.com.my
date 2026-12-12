@@ -12,8 +12,8 @@ alternatives:
   - answer: "Amazon Route 53 failover between two distributions"
     note: "Works at the DNS level, but more to set up and slower to switch."
     source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

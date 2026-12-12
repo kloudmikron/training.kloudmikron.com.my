@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon Bedrock Agents with a foundation model"
     note: "Open-ended answers and actions, but more to test and govern."
     source: "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

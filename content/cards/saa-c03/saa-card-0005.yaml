@@ -11,8 +11,8 @@ alternatives:
   - answer: "AWS CloudFormation StackSets deploying the rules to each account"
     note: "Works across accounts, but you maintain templates and nothing re-applies a removed rule."
     source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

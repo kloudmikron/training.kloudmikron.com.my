@@ -10,9 +10,9 @@ sources: ["https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-
 alternatives:
   - answer: "Check AWS Cost Explorer utilization reports by hand"
     note: "No setup, but no alert."
-    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-sp-usage.html"
-status: draft
+    source: "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-monitoring.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -11,8 +11,8 @@ alternatives:
   - answer: "A Network Address Translation (NAT) gateway to the public service endpoint"
     note: "Works for any service, but traffic needs an internet path and NAT charges."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

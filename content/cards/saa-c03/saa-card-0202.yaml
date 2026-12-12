@@ -15,8 +15,8 @@ alternatives:
   - answer: "AWS Cost Explorer rightsizing recommendations"
     note: "Savings estimates in the billing console, but based on recent use only."
     source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

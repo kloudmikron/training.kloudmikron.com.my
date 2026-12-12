@@ -10,10 +10,10 @@ sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"]
 compares: []
 alternatives:
   - answer: "Centralized root access from the organization's management account"
-    note: "Fixes member accounts without root passwords, but only in AWS Organizations."
+    note: "Lets the management account recover root access for a member account, but only in AWS Organizations."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-12
-reviewedAt: null
+reviewedAt: 2026-12-12

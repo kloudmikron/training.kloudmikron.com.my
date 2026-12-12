@@ -11,8 +11,8 @@ alternatives:
   - answer: "Provisioned capacity with DynamoDB auto scaling"
     note: "Can cost less for predictable traffic, but scaling lags sudden spikes."
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

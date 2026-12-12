@@ -15,8 +15,8 @@ alternatives:
   - answer: "Blue/green deployments with AWS CodeDeploy"
     note: "Traffic moves to new instances before old ones stop, but more pipeline to run."
     source: "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

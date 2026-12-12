@@ -12,8 +12,8 @@ alternatives:
   - answer: "A scheduled script that deletes old images"
     note: "Any custom rule, but code to run and maintain."
     source: "https://docs.aws.amazon.com/AmazonECR/latest/userguide/delete_image.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

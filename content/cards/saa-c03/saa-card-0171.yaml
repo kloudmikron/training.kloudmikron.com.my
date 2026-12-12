@@ -15,8 +15,8 @@ alternatives:
   - answer: "Batch small records into fewer, larger objects with Amazon Data Firehose"
     note: "Far fewer requests, but data lands after a buffering delay."
     source: "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

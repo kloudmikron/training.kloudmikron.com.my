@@ -15,8 +15,8 @@ alternatives:
   - answer: "Build a new, larger VPC and connect or migrate workloads"
     note: "Clean address plan, but the most migration work."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

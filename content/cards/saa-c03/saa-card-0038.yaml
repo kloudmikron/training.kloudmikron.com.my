@@ -10,12 +10,12 @@ sources: ["https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access
 alternatives:
   - answer: "Named-resource grants in Lake Formation"
     note: "Clear for a few tables, but grants multiply as tables and teams grow."
-    source: "https://docs.aws.amazon.com/lake-formation/latest/dg/lake-formation-permissions.html"
+    source: "https://docs.aws.amazon.com/lake-formation/latest/dg/granting-catalog-permissions.html"
   - answer: "Amazon S3 bucket policies per team"
     note: "Familiar, but coarse: no table or column level control."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12

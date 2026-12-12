@@ -12,8 +12,8 @@ alternatives:
   - answer: "Native database backup and restore"
     note: "Simple for a one-time move to the same engine, but no ongoing replication."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

@@ -15,8 +15,8 @@ alternatives:
   - answer: "Aurora Global Database"
     note: "Readers in other AWS Regions too, but more cost and setup than one Region needs."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

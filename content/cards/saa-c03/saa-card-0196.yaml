@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon Simple Storage Service (Amazon S3)"
     note: "Most durable and cheapest, but the app must use object storage."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

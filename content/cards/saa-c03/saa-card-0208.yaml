@@ -14,9 +14,9 @@ alternatives:
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
   - answer: "Route by host or path in Amazon CloudFront"
     note: "Moves some routing to the edge, with more to configure."
-    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html"
-status: draft
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

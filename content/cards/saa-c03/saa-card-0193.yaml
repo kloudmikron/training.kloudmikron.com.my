@@ -15,8 +15,8 @@ alternatives:
   - answer: "Queue requests in Amazon Simple Queue Service (Amazon SQS) and process at the backend's pace"
     note: "Absorbs spikes with no rejects, but clients get an asynchronous result."
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

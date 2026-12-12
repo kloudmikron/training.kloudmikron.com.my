@@ -12,8 +12,8 @@ alternatives:
   - answer: "A managed identity-based policy on the users and roles"
     note: "Reusable, but controls the callers, not the buckets."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

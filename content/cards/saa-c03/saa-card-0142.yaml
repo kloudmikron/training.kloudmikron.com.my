@@ -11,12 +11,12 @@ compares: [ec2-purchase-options]
 alternatives:
   - answer: "License-included instances"
     note: "No license tracking, but you pay for new licenses."
-    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-purchasing-options.html"
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
   - answer: "Dedicated Instances"
     note: "Single-tenant hardware, but no visibility of sockets and cores."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-12

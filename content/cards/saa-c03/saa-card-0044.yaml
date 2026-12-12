@@ -14,8 +14,8 @@ alternatives:
   - answer: "An Outposts rack"
     note: "More capacity and services, but needs space, power and network for a full rack."
     source: "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: 2026-12-12
