@@ -15,8 +15,8 @@ alternatives:
   - answer: "A multi-site active/active deployment across multiple Regions"
     note: "Also handles Regional loss without failover, but adds the greatest cost and data-design complexity."
     source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html#multi-site-activeactive"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: 2026-12-13

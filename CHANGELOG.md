@@ -22,8 +22,8 @@
 - New About page with the full disclaimer, the no-guarantee notice and the original-content note. The exam start screen still shows the full disclaimer.
 
 ### 2026-12-12 · Scenario-first flash cards (decisions 0018, 0019)
-- 269 flash cards rewritten as client scenarios: the front describes a situation and asks what to build; the back gives the best fit and why, then other workable ways, simplest first, each with an AWS source.
-- One card (0154) is out of the deck until it is rewritten, so the deck has 272 cards.
+- 270 flash cards rewritten as client scenarios: the front describes a situation and asks what to build; the back gives the best fit and why, then other workable ways, simplest first, each with an AWS source.
+- The deck has 273 cards, including card 0154 after its follow-up review on 2026-12-13.
 
 ### 2026-12-12 · Installable app (decision 0020)
 - KM Training Center can be added to the home screen and opens in its own window. Account has an "Install app" button on Android and desktop Chrome, Edge and Brave, and the Add to Home Screen steps on iPhone and iPad.
