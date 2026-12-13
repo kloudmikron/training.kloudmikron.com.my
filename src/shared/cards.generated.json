@@ -4138,6 +4138,36 @@
    ]
   },
   {
+   "id": "saa-card-0154",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon EC2",
+    "Amazon EC2 Auto Scaling",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A stateless web application runs on Amazon Elastic Compute Cloud (Amazon EC2) instances in a single Availability Zone of a Region that has multiple zones. It must continue serving if that zone becomes unavailable; Regional disaster recovery is not required. What should the team implement with the LEAST operational overhead?",
+   "back": "An Application Load Balancer and an Auto Scaling group spanning multiple Availability Zones in one Region. Traffic shifts to healthy instances in another zone, and Auto Scaling replaces unhealthy instances without multi-Region operations.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A warm-standby copy in a second Region with health-checked failover",
+     "note": "Also handles Regional loss, but duplicates infrastructure and requires failover.",
+     "source": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html#warm-standby"
+    },
+    {
+     "answer": "A multi-site active/active deployment across multiple Regions",
+     "note": "Also handles Regional loss without failover, but adds the greatest cost and data-design complexity.",
+     "source": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html#multi-site-activeactive"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0155",
    "exam": "SAA-C03",
    "domain": "d1",
