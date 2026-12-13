@@ -2,19 +2,19 @@ id: saa-card-0154
 deck: "SAA-C03/d1/Amazon EC2"
 bullet: "1.1.k3"
 type: scenario
-front: "A client wants its web tier to survive the loss of two Availability Zones in any Region it expands to. What should the architects plan?"
-back: "Spread the Auto Scaling group across three Availability Zones (AZs). Every AWS Region has at least three AZs, so the design works in any Region."
+front: "A stateless web application runs on Amazon Elastic Compute Cloud (Amazon EC2) instances in a single Availability Zone of a Region that has multiple zones. It must continue serving if that zone becomes unavailable; Regional disaster recovery is not required. What should the team implement with the LEAST operational overhead?"
+back: "An Application Load Balancer and an Auto Scaling group spanning multiple Availability Zones in one Region. Traffic shifts to healthy instances in another zone, and Auto Scaling replaces unhealthy instances without multi-Region operations."
 hint: null
-services: ["Amazon EC2","Amazon EC2 Auto Scaling"]
-sources: ["https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html"]
+services: ["Amazon EC2","Amazon EC2 Auto Scaling","Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html","https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html"]
 compares: []
 alternatives:
-  - answer: "Two Availability Zones per Region"
-    note: "Cheaper and simpler, but survives the loss of only one zone."
-    source: "https://docs.aws.amazon.com/whitepapers/latest/real-time-communication-on-aws/high-availability-and-scalability-on-aws.html"
-  - answer: "A second Region with failover"
-    note: "Survives a whole Region outage, at much higher cost."
-    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  - answer: "A warm-standby copy in a second Region with health-checked failover"
+    note: "Also handles Regional loss, but duplicates infrastructure and requires failover."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html#warm-standby"
+  - answer: "A multi-site active/active deployment across multiple Regions"
+    note: "Also handles Regional loss without failover, but adds the greatest cost and data-design complexity."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html#multi-site-activeactive"
 status: draft
 author: quill
 reviewer: null
