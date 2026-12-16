@@ -1,0 +1,21 @@
+id: "saa-card-0304"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s5"
+type: "scenario"
+front: "A client's Amazon S3 data is read often for 30 days and rarely afterward. The client wants lower storage cost after that point without writing code. What should it implement?"
+back: "A lifecycle rule with a transition action to an infrequent-access storage class after 30 days. S3 moves the objects on schedule, and no custom automation is needed."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+compares: []
+alternatives:
+  - answer: "S3 Intelligent-Tiering from the start"
+    note: "Moves objects between access tiers on its own, but adds a monitoring charge per object."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

@@ -1,0 +1,22 @@
+id: "saa-card-0287"
+deck: "SAA-C03/d2/Amazon EFS"
+bullet: "2.1.s6"
+type: "scenario"
+front: "A client has Linux application servers in several Availability Zones that all need the same shared files. It wants storage that grows on its own with no capacity planning. What should it implement?"
+back: "An Amazon Elastic File System (Amazon EFS) Regional file system mounted over the Network File System (NFS) protocol. It grows and shrinks automatically and is reachable from every zone."
+hint: null
+services:
+  - "Amazon EFS"
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+compares: []
+alternatives:
+  - answer: "Amazon FSx for OpenZFS or NetApp ONTAP"
+    note: "Fully managed and reachable over NFS, but a heavier choice than Amazon EFS when only shared Linux files are needed."
+    source: "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

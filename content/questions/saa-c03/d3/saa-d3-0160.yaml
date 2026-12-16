@@ -1,0 +1,41 @@
+id: "saa-d3-0160"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s4"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a multiplayer game whose servers use a custom protocol over TCP. The game must handle a very large number of connection requests per second with high throughput at the transport layer. The servers run on Amazon EC2 instances in several Availability Zones. Which load balancer meets these requirements?"
+options:
+  - id: "a"
+    text: "A Network Load Balancer with a TCP listener and a target group of the game servers"
+  - id: "b"
+    text: "An Application Load Balancer with an HTTPS listener and a target group of the game servers"
+  - id: "c"
+    text: "A Gateway Load Balancer with a target group of the game servers"
+  - id: "d"
+    text: "An Amazon Route 53 simple routing record that lists the public IP address of every game server"
+correct:
+  - "a"
+explanation: "A Network Load Balancer functions at the fourth layer of the OSI model and can handle millions of requests per second. Its target groups support the TCP, UDP, TLS and QUIC protocols. It selects a target for each connection, which suits a custom TCP protocol. Application Load Balancers operate on HTTP and HTTPS, and Gateway Load Balancers front appliances."
+whyWrong:
+  b: "An Application Load Balancer routes HTTP and HTTPS requests at the application layer. The game uses a custom protocol over TCP, so it would not fit."
+  c: "A Gateway Load Balancer distributes traffic to virtual appliances such as firewalls. It is not meant to balance connections to application servers."
+  d: "DNS returns the addresses without checking connection load or server health, and clients cache the answers. It does not balance TCP connections."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+tags:
+  - "nlb"
+  - "layer-4"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

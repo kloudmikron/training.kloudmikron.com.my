@@ -1,0 +1,24 @@
+id: "saa-card-0296"
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k4"
+type: "scenario"
+front: "A client's Amazon DynamoDB table has steady, well-understood traffic every day. It wants the throughput set to match that known load. What should it implement?"
+back: "Provisioned capacity mode. The client specifies the reads and writes per second the application needs and is charged for that provisioned capacity."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+compares: []
+alternatives:
+  - answer: "Provisioned mode with auto scaling to follow small daily changes"
+    note: "Adjusts capacity within a range, but needs scaling targets and limits to be defined."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+  - answer: "On-demand capacity mode"
+    note: "Needs no capacity values at all, but charges per request instead of for set capacity."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

@@ -1,0 +1,21 @@
+id: "saa-card-0295"
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.k3"
+type: "scenario"
+front: "A client processes account transactions and needs the messages for each account handled strictly in the order they were sent, without duplicates. What should it implement?"
+back: "An Amazon Simple Queue Service (Amazon SQS) FIFO queue using the account number as the message group ID. Order is preserved within each group, and deduplication IDs prevent repeats."
+hint: null
+services:
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html"
+compares: []
+alternatives:
+  - answer: "An Amazon Kinesis data stream with the account number as the partition key"
+    note: "Keeps related records together for consumers, but needs shard planning and consumer code."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

@@ -1,0 +1,42 @@
+id: "saa-d4-0167"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s5"
+services:
+  - "Amazon S3"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company stores application logs in one Amazon S3 bucket. The logs are read often for the first month. They are rarely needed after that, and they must be kept for seven years for compliance and then removed. The company wants to reduce storage cost and avoid building any custom automation. Which TWO lifecycle rule actions meet these requirements? (Choose TWO.)"
+options:
+  - id: "a"
+    text: "An expiration action that removes objects after the seven-year retention period"
+  - id: "b"
+    text: "An Amazon S3 Replication rule that copies every new log object to a second bucket in the same Region"
+  - id: "c"
+    text: "A transition action that moves objects to a lower-cost storage class after the first month"
+  - id: "d"
+    text: "A transition action that moves every object to a colder storage class on the day it is created"
+  - id: "e"
+    text: "A scheduled AWS Lambda function that lists the bucket every month and copies old objects to another bucket"
+correct:
+  - "a"
+  - "c"
+explanation: "An S3 Lifecycle configuration is a set of rules that define actions Amazon S3 applies to a group of objects. Transition actions define when objects move to another storage class, such as after 30 days. Expiration actions define when objects expire, and Amazon S3 deletes expired objects on the company's behalf, for example after a compliance period."
+whyWrong:
+  b: "Replication adds a second copy of every object, which increases cost. It does not change storage classes or remove objects when the retention period ends."
+  d: "Logs are read often during the first month, so moving them immediately would make early reads slower or costlier. The access pattern calls for a delay before the transition."
+  e: "This requires custom code that the company wants to avoid, and copies would add storage cost. A lifecycle configuration performs the same step on its own."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+tags:
+  - "s3-lifecycle"
+  - "retention"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,39 @@
+id: "saa-d4-0166"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k6"
+services:
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a nightly log-processing job on Amazon EC2 that reads very large files from an Amazon EBS volume in long sequential passes. The job is limited by throughput, not by the number of I/O operations per second. Boot and random-access performance do not matter for this data volume. The company wants the lowest-cost EBS volume type that suits this access pattern. Which volume type should the company choose?"
+options:
+  - id: "a"
+    text: "Provisioned IOPS SSD (io2)"
+  - id: "b"
+    text: "General Purpose SSD (gp3)"
+  - id: "c"
+    text: "Cold HDD (sc1)"
+  - id: "d"
+    text: "Throughput Optimized HDD (st1)"
+correct:
+  - "d"
+explanation: "Throughput Optimized HDD (st1) volumes are HDD-backed types for throughput-oriented workloads such as big data, data warehouses and log processing. They cost less than SSD types for large sequential access. Cold HDD (sc1) is meant for infrequently accessed data, and Provisioned IOPS SSD is meant for sustained, I/O-intensive databases."
+whyWrong:
+  a: "This type is built for sustained, high IOPS and latency-sensitive databases. The job needs sequential throughput, so it would pay for performance it does not use."
+  b: "SSD volumes suit a wide range of workloads, but for large sequential throughput on a tight budget they cost more per gigabyte than a hard disk drive volume type."
+  c: "This type targets throughput-oriented data that is infrequently accessed where the lowest storage cost matters most. The job reads its data every night, so st1 is the closer fit."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+tags:
+  - "ebs"
+  - "hdd"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

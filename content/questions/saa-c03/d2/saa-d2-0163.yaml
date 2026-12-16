@@ -1,0 +1,42 @@
+id: "saa-d2-0163"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s4"
+services:
+  - "Amazon ECS"
+  - "AWS Fargate"
+  - "Amazon EventBridge"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company packages a nightly report generator as a container image. The job runs for about an hour each night and then has no work until the next night. The company does not want to manage servers or leave capacity running between runs. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Run the container as a task on an Amazon ECS cluster of EC2 instances that stays running so the job can start each night"
+  - id: "b"
+    text: "Run the container as an Amazon ECS task on AWS Fargate and start it with an Amazon EventBridge Scheduler schedule"
+  - id: "c"
+    text: "Install Docker on one Amazon EC2 instance and start the container from a cron entry on that instance"
+  - id: "d"
+    text: "Deploy the container as a long-running Amazon ECS service on Fargate with a desired count of one and let the job wait for the clock"
+correct:
+  - "b"
+explanation: "AWS Fargate runs containers without provisioning or managing clusters of EC2 instances. EventBridge Scheduler is a serverless scheduler that can run Amazon ECS tasks on a recurring schedule. Together they start the task each night and stop paying for compute when it finishes, with no servers to manage."
+whyWrong:
+  a: "The cluster instances run and incur cost between jobs, and the team must patch and scale them. The company wants no servers and no idle capacity."
+  c: "The company would manage and patch the instance, which also keeps running between jobs. A cron job on one server adds the operational work that serverless containers avoid."
+  d: "The task would run all day for a job that needs one hour, so capacity is billed between runs. A scheduled task starts only when needed."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/scheduled_tasks.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+tags:
+  - "fargate"
+  - "scheduled-tasks"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

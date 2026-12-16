@@ -432,3 +432,15 @@ Branch content/scenario-first-batch-1. 63 cards edited in place (id, deck, bulle
 - The single-Region Application Load Balancer plus multi-AZ Auto Scaling answer is the best fit for continuing a stateless web application through one zone loss with the least operational overhead; neither multi-Region alternative is better for the stated constraints. Current service names, acronym expansion, bullet mapping, source suitability and the 33-word back all pass. No wording or source changes were needed.
 - Published `saa-card-0154` with reviewer `verity` and reviewedAt 2026-12-13. Deck: 273 published cards, 0 draft.
 - Checks after publishing: `npm run content:bundle` wrote 273 published cards and 273 published questions. `npm run content:nearcopy` returned reject 0, review 0, ok 273 for questions; a separate front+back adapter run for this card returned reject 0, review 0, ok 1. `npm run content:check` checked links and returned 0 errors and 3 coverage warnings. `npm test` passed 16 files and 195 tests.
+
+## 2026-12-16 · Batch H drafts (issue #52) · Quill
+- Done. 80 drafts (status: draft, author: quill, reviewer null): 40 questions and 40 scenario cards, one pair per bullet, with the card on the same bullet and a different decision. Difficulty 12 easy / 20 medium / 8 hard. 4 multi-answer (saa-d2-0169, saa-d3-0157, saa-d4-0167, saa-d4-0175). Split d2 13 / d4 11 / d3 9 / d1 7.
+- Questions saa-d1-0148..0154, saa-d2-0159..0171, saa-d3-0154..0162, saa-d4-0166..0176. Cards saa-card-0274..0313.
+- Bullets: d1 1.1.s2, 1.2.s2, 1.3.k2, 1.1.k2, 1.2.k3, 1.3.s1, 1.3.s3 · d2 2.1.k10, 2.1.k14, 2.1.s1, 2.1.s2, 2.1.s4, 2.1.s5, 2.1.s6, 2.2.k3, 2.2.k8, 2.2.k9, 2.2.k11, 2.2.s2, 2.2.s5 · d3 3.1.k3, 3.2.k3, 3.3.k4, 3.3.k6, 3.3.s1, 3.3.s5, 3.4.s4, 3.5.s6, 3.5.k3 · d4 4.1.k6, 4.1.s5, 4.1.s8, 4.2.s5, 4.2.k9, 4.3.s3, 4.4.s1, 4.4.s2, 4.4.s4, 4.1.k2, 4.1.k7.
+- Deviation: only 3 d1 bullets had exactly one published question, so 4 d1 bullets that already had two were used (1.1.k2, 1.2.k3, 1.3.s1, 1.3.s3).
+- In-scope services newly covered: AWS CLI (saa-d1-0151) and Amazon EKS Distro (saa-d2-0160).
+- Not covered: VMware Cloud on AWS and AWS Proton (retired or closed; not used, doc status for VMware not re-verified this batch), AWS Service Catalog and AWS Application Discovery Service (no bullet fit).
+- Sources: every question and card source and alternative source was opened and read before use; all returned 200 in content:check. Lambda limits were not used (maximum timeout is now 30 minutes).
+- Items for Verity to check first: saa-d3-0162 (Storage Gateway and Transfer Family statements in wrong options), saa-d4-0168 (archive-class and restore claims), saa-d3-0159 and saa-d3-0299-area card saa-card-0299 (DAX vs ElastiCache notes), and cards with a single alternative (saa-card-0303..0313 and several earlier ones).
+- Near-copy flagged saa-d2-0165 (review, score 0.35); stem rewritten with a new scenario and rerun.
+- Final checks: content:check "0 errors, 3 warnings" (standing coverage warnings); content:nearcopy "reject 0 · review 0 · ok 313"; npm test 16 files, 195 tests passed. content:bundle not run; generated files untouched.

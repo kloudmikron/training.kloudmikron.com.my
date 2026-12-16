@@ -1,0 +1,21 @@
+id: "saa-card-0288"
+deck: "SAA-C03/d2/Amazon VPC"
+bullet: "2.2.k3"
+type: "scenario"
+front: "A client needs instances in one subnet to be reachable from the internet. Which subnet routing and addressing should it implement?"
+back: "A route table with a route to an internet gateway, and public IPv4 or IPv6 addresses on the instances. A subnet with that route is a public subnet."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+compares: []
+alternatives:
+  - answer: "Keep the instances private and place an Application Load Balancer in public subnets in front of them"
+    note: "Keeps instances off the internet, but adds a load balancer to run and pay for."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

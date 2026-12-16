@@ -1,0 +1,24 @@
+id: "saa-card-0285"
+deck: "SAA-C03/d2/Amazon ECS"
+bullet: "2.1.s4"
+type: "scenario"
+front: "A client runs ten Amazon ECS services that call each other by name. It wants consistent service discovery and request metrics without changing application code. What should it implement?"
+back: "Amazon ECS Service Connect. It adds service discovery and a service mesh to the ECS configuration, so services reach each other by short names and emit standard metrics."
+hint: null
+services:
+  - "Amazon ECS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html"
+compares: []
+alternatives:
+  - answer: "AWS Cloud Map service discovery configured on each ECS service"
+    note: "Gives services DNS names for lookup, but not the mesh features and standard metrics of Service Connect."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html"
+  - answer: "An internal Application Load Balancer in front of every service"
+    note: "Gives each service a stable endpoint, but adds load balancers to run and pay for per service."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

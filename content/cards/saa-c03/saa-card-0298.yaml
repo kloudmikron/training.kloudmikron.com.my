@@ -1,0 +1,21 @@
+id: "saa-card-0298"
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.s1"
+type: "scenario"
+front: "A client runs Amazon RDS for MySQL in one AWS Region and wants users in another Region to get low-latency read access to the same data. What should it implement?"
+back: "A cross-Region read replica in the Region near those users. Amazon RDS copies updates asynchronously, and the users read locally while writes go to the source."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+compares: []
+alternatives:
+  - answer: "A cache in the nearer Region that holds frequently read data"
+    note: "Serves repeated reads quickly, but the application must fill and invalidate the cache."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

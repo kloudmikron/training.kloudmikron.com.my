@@ -1,0 +1,40 @@
+id: "saa-d2-0168"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k9"
+services:
+  - "Amazon RDS"
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An application on Amazon EC2 uses an Amazon Aurora MySQL cluster. During database failovers the application loses its connections and returns errors until the instances reconnect. The company also wants database credentials kept in AWS Secrets Manager rather than in application configuration. The company wants to make these changes with minimal application code changes. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Increase the size of the DB instances so that failovers complete more quickly"
+  - id: "b"
+    text: "Create an Amazon RDS Proxy for the cluster that uses the Secrets Manager secret, and point the application at the proxy endpoint"
+  - id: "c"
+    text: "Add an Amazon ElastiCache cluster in front of the database so that the application reads from the cache during failovers"
+  - id: "d"
+    text: "Add connection retry and pooling logic to the application and store the credentials in a secret that the code reads at startup"
+correct:
+  - "b"
+explanation: "Amazon RDS Proxy pools and shares connections and makes applications more resilient to database failures by automatically connecting to a standby DB instance while preserving application connections. The proxy can connect to the database by using credentials stored in AWS Secrets Manager. The application only changes its endpoint to the proxy."
+whyWrong:
+  a: "A larger instance does not keep application connections open during a failover. It does not move credentials into Secrets Manager either."
+  c: "A cache can serve repeated reads, but writes and cache misses still fail while the database fails over. The cache also does not manage credentials."
+  d: "This can help, but it requires code changes in every application, and the company asked for minimal changes. A proxy provides pooling and failover handling outside the code."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+tags:
+  - "rds-proxy"
+  - "failover"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

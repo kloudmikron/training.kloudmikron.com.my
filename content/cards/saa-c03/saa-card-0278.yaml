@@ -1,0 +1,21 @@
+id: "saa-card-0278"
+deck: "SAA-C03/d1/AWS Network Firewall"
+bullet: "1.2.k3"
+type: "scenario"
+front: "A client must inspect traffic entering and leaving its virtual private cloud (VPC) with intrusion prevention rules, without running its own inspection appliances. What should it implement?"
+back: "AWS Network Firewall. It is a managed, stateful firewall and intrusion detection and prevention service that filters VPC traffic with rule groups, including Suricata-compatible rules."
+hint: null
+services:
+  - "AWS Network Firewall"
+sources:
+  - "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+compares: []
+alternatives:
+  - answer: "Gateway Load Balancer with third-party inspection appliances"
+    note: "Lets you keep a preferred vendor's features, but you run, scale and license the appliances."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

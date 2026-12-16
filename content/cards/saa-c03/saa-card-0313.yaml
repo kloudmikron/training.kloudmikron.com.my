@@ -1,0 +1,21 @@
+id: "saa-card-0313"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k7"
+type: "scenario"
+front: "A client must delete Amazon S3 objects automatically once a regulatory retention period ends, without writing code. What should it implement?"
+back: "A lifecycle rule with an expiration action. S3 deletes expired objects on the client's behalf once the retention period passes."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+compares: []
+alternatives:
+  - answer: "A scheduled job that lists the bucket and deletes old objects"
+    note: "Gives full control, but the team writes and maintains the code and the permissions it needs."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

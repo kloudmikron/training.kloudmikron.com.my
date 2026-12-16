@@ -1,0 +1,40 @@
+id: "saa-d2-0159"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k10"
+services:
+  - "Amazon VPC"
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a three-tier application. An Application Load Balancer sends traffic to application servers in an Amazon EC2 Auto Scaling group, and the application servers use an Amazon RDS for PostgreSQL database. The group adds and removes instances during the day, so private IP addresses keep changing. The database must accept PostgreSQL connections only from the application tier. Which configuration meets this requirement with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Add an inbound rule to the database security group for each application server private IP address and update the list whenever the group scales"
+  - id: "b"
+    text: "Add an inbound rule to the database security group that allows the PostgreSQL port with the application tier security group as the source"
+  - id: "c"
+    text: "Add an inbound rule to the database security group that allows the PostgreSQL port from the CIDR block of the application subnets"
+  - id: "d"
+    text: "Attach an Elastic IP address to every application server and allow only those addresses in the database security group"
+correct:
+  - "b"
+explanation: "A security group rule can name another security group as its source. Traffic is then allowed from any resource that has the referenced group associated, and the rule needs no change when instances are added or removed. Placing the application servers in one group and referencing it from the database group keeps the database reachable only from that tier without any address lists."
+whyWrong:
+  a: "Every scaling event would need a rule change, which is the manual work the company wants to avoid. Rules that name addresses also go stale as instances are replaced."
+  c: "This also admits any other resource that happens to run in those subnets, so the database is not limited to the application tier. A security group source is more precise."
+  d: "Each new instance would need an address allocated and a rule added. This adds per-instance manual steps and public addresses that the private tiers do not need."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+tags:
+  - "security-groups"
+  - "multi-tier"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

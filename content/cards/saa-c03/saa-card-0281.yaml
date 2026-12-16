@@ -1,0 +1,24 @@
+id: "saa-card-0281"
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.1.k10"
+type: "scenario"
+front: "A client runs a web tier and an application tier. Short traffic spikes make the application tier fall behind, and orders get dropped. What should the client implement between the tiers?"
+back: "An Amazon Simple Queue Service (Amazon SQS) queue between the tiers. It buffers requests so the application tier processes them at its own pace and no order is lost."
+hint: null
+services:
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+compares: []
+alternatives:
+  - answer: "Scale the application tier with a target tracking policy"
+    note: "Simplest change, but new capacity takes time to start, so short spikes can still outrun it."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+  - answer: "An Amazon Simple Notification Service (Amazon SNS) topic with the application tier subscribed over HTTPS"
+    note: "Pushes messages without holding them for slow consumers, so retry and buffering logic must be built."
+    source: "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

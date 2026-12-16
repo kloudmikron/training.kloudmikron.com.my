@@ -1,0 +1,40 @@
+id: "saa-d2-0164"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s5"
+services:
+  - "AWS Step Functions"
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company is building an expense approval process. After an employee submits a claim, a function validates it and then the process must wait for a manager to approve or reject it, which can take several days. After approval, a payment service is called. The company needs a record of each execution and does not want to run servers. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Run one AWS Lambda function that validates the claim and then polls for the approval result until it is received"
+  - id: "b"
+    text: "Run a workflow engine on an Amazon EC2 instance and keep each claim state in the engine until a manager acts"
+  - id: "c"
+    text: "Store each claim in Amazon DynamoDB and use an EventBridge Scheduler schedule that invokes a function every minute to check for approvals"
+  - id: "d"
+    text: "Create an AWS Step Functions Standard workflow that pauses at the approval step by using a task token and continues when the manager response returns the token"
+correct:
+  - "d"
+explanation: "Step Functions Standard workflows are designed for long-running, auditable workflows, show execution history and can run for up to one year. A task can wait for a callback with a task token, so the workflow stays paused at no cost of its own until the manager decision arrives. Lambda functions can implement the validation and payment steps without servers."
+whyWrong:
+  a: "A function invocation has a maximum run time and is billed while it waits, so a wait of several days cannot fit. The company would also have to build its own execution records."
+  b: "This works, but the company must patch, scale and recover the instance. The requirement is to run no servers, and a workflow service already provides execution history."
+  c: "The company would build the state tracking, timers and audit trail itself, and a function would run every minute for days. A workflow service gives these features without custom code."
+sources:
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+tags:
+  - "step-functions"
+  - "callback"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

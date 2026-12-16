@@ -1,0 +1,21 @@
+id: "saa-card-0302"
+deck: "SAA-C03/d3/AWS Transfer Family"
+bullet: "3.5.k3"
+type: "scenario"
+front: "A client's partners send files by Secure File Transfer Protocol (SFTP) and will not change their tools. The client wants the files to land in Amazon S3. What should it implement?"
+back: "An AWS Transfer Family SFTP server with Amazon S3 as storage. Partners keep using SFTP clients while the files are stored directly in the S3 bucket."
+hint: null
+services:
+  - "AWS Transfer Family"
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+compares: []
+alternatives:
+  - answer: "An AWS Storage Gateway file gateway that the partners write to over a file share"
+    note: "Also lands files in S3, but partners would need to use file shares instead of SFTP."
+    source: "https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

@@ -1,0 +1,24 @@
+id: "saa-card-0274"
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s2"
+type: "scenario"
+front: "An administrator must make sure that no member of a Developers group can delete Amazon Simple Storage Service (Amazon S3) buckets, even if another policy allows it. What should they implement?"
+back: "An explicit Deny for s3:DeleteBucket in a policy attached to the group. In AWS Identity and Access Management (IAM) policy evaluation, an explicit deny overrides every allow."
+hint: null
+services:
+  - "IAM"
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+compares: []
+alternatives:
+  - answer: "A permissions boundary on each developer user that leaves out s3:DeleteBucket"
+    note: "Caps what any policy can grant, but must be set on every user or role."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+  - answer: "A service control policy (SCP) that denies s3:DeleteBucket"
+    note: "Covers every principal in an account or organizational unit, not only developers, and needs AWS Organizations."
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

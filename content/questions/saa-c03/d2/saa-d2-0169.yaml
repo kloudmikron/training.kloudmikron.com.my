@@ -1,0 +1,46 @@
+id: "saa-d2-0169"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k11"
+services:
+  - "Amazon S3"
+  - "Amazon EFS"
+  - "Amazon EBS"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company must store shared data so that it stays available and durable if one Availability Zone in a Region is lost, using default configurations and with no additional replication setup. Which TWO storage options meet this requirement? (Choose TWO.)"
+options:
+  - id: "a"
+    text: "An Amazon EBS General Purpose SSD volume with its default configuration"
+  - id: "b"
+    text: "Amazon S3 Standard storage class"
+  - id: "c"
+    text: "An Amazon EFS One Zone file system"
+  - id: "d"
+    text: "An Amazon EBS Provisioned IOPS SSD volume with its default configuration"
+  - id: "e"
+    text: "An Amazon EFS Regional file system"
+correct:
+  - "b"
+  - "e"
+explanation: "Amazon S3 Standard redundantly stores objects on multiple devices across a minimum of three Availability Zones. Amazon EFS Regional file systems store data redundantly across multiple geographically separated Availability Zones. Default EBS volumes and EFS One Zone file systems keep data in one zone, so a zone-level event can make the data unavailable or cause loss."
+whyWrong:
+  a: "By default an EBS volume stores its data in a single Availability Zone, so the loss of that zone makes the volume unavailable. Replication would need to be set up."
+  c: "A One Zone file system stores data within a single Availability Zone, so the data can be lost if that zone is damaged. A Regional file system stores data across zones."
+  d: "The volume type changes performance, not placement. By default the data is stored in a single Availability Zone, so a zone loss affects it."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+tags:
+  - "durability"
+  - "multi-az"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

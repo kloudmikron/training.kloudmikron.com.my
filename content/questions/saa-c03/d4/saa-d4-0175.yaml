@@ -1,0 +1,44 @@
+id: "saa-d4-0175"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k2"
+services:
+  - "AWS Cost Explorer"
+  - "AWS Organizations"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs resources for four product teams in one AWS account. Finance wants a monthly view of cost for each team, with the LEAST operational overhead and no changes to the architecture. Which TWO actions meet these requirements? (Choose TWO.)"
+options:
+  - id: "a"
+    text: "Create a separate VPC for each team and compare the traffic that each VPC sends"
+  - id: "b"
+    text: "Tag each team's resources with a team key and activate that key as a cost allocation tag"
+  - id: "c"
+    text: "Review AWS CloudTrail logs each month and add up the API calls made by each team"
+  - id: "d"
+    text: "Use AWS Cost Explorer to group costs by the activated team tag"
+  - id: "e"
+    text: "Create a separate AWS Budgets budget for each team before any tags are applied to the resources"
+correct:
+  - "b"
+  - "d"
+explanation: "Cost allocation tags let a company track AWS costs at a detailed level. After a tag is applied to resources and activated, AWS uses it to organize resource costs on the cost allocation report and it can appear in Cost Explorer. Cost Explorer then lets the finance team group and filter costs, so each team's monthly cost can be viewed without changing the architecture."
+whyWrong:
+  a: "Traffic in a VPC does not give cost per team, and it requires an architecture change. Costs are tracked through tags or accounts."
+  c: "CloudTrail records API activity, not the cost of the resources used. Totalling API calls by hand does not produce an accurate cost view."
+  e: "A budget can alert on spend, but without tags or other filters it cannot isolate one team's costs in a shared account."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+tags:
+  - "cost-allocation-tags"
+  - "cost-explorer"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

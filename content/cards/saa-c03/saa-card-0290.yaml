@@ -1,0 +1,21 @@
+id: "saa-card-0290"
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.k9"
+type: "scenario"
+front: "A client's serverless functions each open a new database connection, and traffic bursts use up the connections on its Amazon Relational Database Service (Amazon RDS) instance. What should it implement?"
+back: "Amazon RDS Proxy. It pools and shares connections, so bursts of short-lived clients reuse a limited set of database connections instead of exhausting them."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+compares: []
+alternatives:
+  - answer: "A larger DB instance class"
+    note: "Adds memory and CPU, but still pays the cost of each new short-lived connection."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

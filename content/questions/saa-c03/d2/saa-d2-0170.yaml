@@ -1,0 +1,40 @@
+id: "saa-d2-0170"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s2"
+services:
+  - "Amazon Route 53"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application behind an Application Load Balancer in one Region and keeps a scaled-down standby copy behind another load balancer in a second Region. The standby must receive traffic only when the primary stops passing health checks, and clients keep using one domain name. Which Route 53 configuration meets these requirements?"
+options:
+  - id: "a"
+    text: "Create failover alias records, with the primary linked to a health check and the standby as the secondary record"
+  - id: "b"
+    text: "Create latency alias records for both load balancers and associate the same health check with each"
+  - id: "c"
+    text: "Create multivalue answer records for both load balancers, each with its own health check"
+  - id: "d"
+    text: "Create geolocation records that map every location to the primary and a default record that points to the standby"
+correct:
+  - "a"
+explanation: "Active-passive failover in Route 53 is configured with the failover routing policy. The primary record is associated with a health check, and when the check reports the primary as unhealthy, Route 53 answers queries with the secondary record. Other routing policies are used for active-active designs where all endpoints serve traffic."
+whyWrong:
+  b: "Latency routing sends users to the Region with the lowest latency, so both Regions are active. The standby would receive normal traffic instead of waiting for a failure."
+  c: "Multivalue answer returns up to several healthy values and clients can use any of them, so both stacks serve traffic at once. It does not designate a primary and a standby."
+  d: "Geolocation routing answers based on where the user is, not on the health of the primary. The default record would not take over only when the primary fails."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+tags:
+  - "route53"
+  - "failover"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

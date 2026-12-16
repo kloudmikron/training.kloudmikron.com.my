@@ -1,0 +1,41 @@
+id: "saa-d3-0155"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k3"
+services:
+  - "Amazon SNS"
+  - "Amazon SQS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An application publishes every customer order to one Amazon SNS topic. Three Amazon SQS queues are subscribed to the topic. The billing queue must receive only orders that carry a payment attribute of invoice, the others must keep receiving everything. The company wants to avoid changing the publisher code and to avoid running extra compute. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create a second SNS topic for invoice orders and change the publisher to send each order to the matching topic"
+  - id: "b"
+    text: "Keep the subscription unchanged and have the billing consumer read every message and delete the ones that are not invoices"
+  - id: "c"
+    text: "Attach a filter policy to the billing queue subscription that matches the payment attribute value invoice"
+  - id: "d"
+    text: "Subscribe an AWS Lambda function to the topic that inspects each order and forwards invoice orders to the billing queue"
+correct:
+  - "c"
+explanation: "By default an SNS topic subscriber receives every message published to the topic. To receive only a subset, the subscriber assigns a filter policy to its subscription, a JSON object that defines which messages it receives based on message attributes or the message body. The other queues keep receiving all messages, and the publisher does not change."
+whyWrong:
+  a: "The publisher code would have to change and choose between topics for every order. The company wants to keep the publisher unchanged."
+  b: "The queue would still receive and store every order, and the consumer would spend time and cost on messages it throws away. The filtering should happen before delivery."
+  d: "This adds a function to build and operate, which the company wants to avoid. A subscription filter policy performs the same selection with no compute."
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html"
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+tags:
+  - "sns"
+  - "filter-policy"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

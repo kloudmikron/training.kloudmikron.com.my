@@ -1,0 +1,38 @@
+id: "saa-d2-0162"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s2"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on Amazon EC2 instances in an Auto Scaling group. Traffic rises sharply each weekday morning and falls in the evening, with a similar shape every week. The instances take several minutes to initialize, so users see slow responses while a target tracking policy catches up. The company wants capacity ready before the rise without maintaining schedules by hand. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Raise the minimum capacity of the group to the weekday peak size and keep it there at all times"
+  - id: "b"
+    text: "Create scheduled actions for the start and end of each weekday and edit them whenever the traffic shape changes"
+  - id: "c"
+    text: "Add a predictive scaling policy that forecasts load from the historical daily and weekly pattern and launches capacity ahead of it"
+  - id: "d"
+    text: "Replace the policy with a simple scaling policy that adds a large number of instances when CPU utilization crosses a low threshold"
+correct:
+  - "c"
+explanation: "Predictive scaling analyzes historical load to detect daily or weekly patterns and forecasts future capacity needs, so Amazon EC2 Auto Scaling can increase capacity before the expected load. It is well suited to cyclical traffic and to applications that take a long time to initialize. Dynamic policies alone are reactive, and scheduled actions need manual maintenance."
+whyWrong:
+  a: "Capacity is ready, but the company pays for peak-sized capacity through evenings and weekends. This also does not use any recurring pattern to reduce cost."
+  b: "This can work, but the company wants to avoid maintaining schedules by hand. Each change in the pattern would need someone to update the actions."
+  d: "This is still reactive. Instances launch only after load has risen, so the long initialization time would still cause slow responses at the start of each morning."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+tags:
+  - "predictive-scaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

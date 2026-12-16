@@ -1,0 +1,39 @@
+id: "saa-d2-0161"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s1"
+services:
+  - "Amazon EventBridge"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An online retailer's order service emits an event for each order. Billing must handle only orders paid by card, the fraud service must see orders above a set amount, and the shipping service must see every order. Teams want to add or change consumers without changing the order service. Which design meets these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Publish the events to an Amazon EventBridge event bus and create one rule per consumer with an event pattern that matches the events that consumer needs"
+  - id: "b"
+    text: "Have the order service call each consumer API directly and keep the filtering logic in the order service code"
+  - id: "c"
+    text: "Write all events to one Amazon SQS standard queue and let each service poll it and discard the events it does not need"
+  - id: "d"
+    text: "Use an Amazon Kinesis data stream with one shard per consumer and have each consumer filter records in its own code"
+correct:
+  - "a"
+explanation: "An EventBridge event bus receives events and routes them to zero or more targets according to rules. Each rule has an event pattern, so billing, fraud and shipping each receive only matching events, and a new consumer is added by creating another rule. The order service only publishes events and stays unchanged, which keeps producers and consumers loosely coupled."
+whyWrong:
+  b: "Every new or changed consumer would require changing and redeploying the order service. This tightly couples the producer to its consumers, which is what the teams want to avoid."
+  c: "Messages in one queue are consumed by one reader at a time, so the services would compete for the same events. The consumers would also have to build their own filtering."
+  d: "A stream gives each consumer every record, so filtering still has to be built and run by each team. Shard planning and consumer code add operations that rules would avoid."
+sources:
+  - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+tags:
+  - "eventbridge"
+  - "event-driven"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,40 @@
+id: "saa-d4-0169"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s5"
+services:
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs an in-memory analytics engine on Amazon EC2. The engine loads a very large data set into RAM and its performance depends on a high ratio of memory to vCPUs. CPU usage is moderate. The company wants the instance family that fits this workload. Which instance family should the company choose?"
+options:
+  - id: "a"
+    text: "Compute optimized instances"
+  - id: "b"
+    text: "General purpose burstable instances"
+  - id: "c"
+    text: "Memory optimized instances"
+  - id: "d"
+    text: "Storage optimized instances"
+correct:
+  - "c"
+explanation: "Memory optimized instances are designed to deliver fast performance for workloads that process large data sets in memory, so the engine gets the higher memory-to-vCPU ratio it needs. Compute optimized instances target compute-intensive applications, and the other families do not emphasize memory capacity."
+whyWrong:
+  a: "These suit compute-intensive applications that benefit from high-performance processors, such as batch processing and media transcoding. The engine is bound by memory, not by CPU."
+  b: "Burstable instances are intended for workloads with modest baseline CPU. They are not built around the large memory footprint that this engine needs."
+  d: "These emphasize local storage throughput and capacity. The workload keeps its data set in memory rather than on local disks."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+tags:
+  - "instance-families"
+  - "memory-optimized"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

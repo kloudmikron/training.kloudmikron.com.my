@@ -1,0 +1,24 @@
+id: "saa-card-0291"
+deck: "SAA-C03/d2/Amazon EBS"
+bullet: "2.2.k11"
+type: "scenario"
+front: "A client must be able to recover the data on an Amazon Elastic Block Store (Amazon EBS) volume even if the volume's Availability Zone becomes unavailable. What should it implement?"
+back: "Scheduled EBS snapshots. Snapshot data is replicated across all Availability Zones in the Region, so a new volume can be restored in any zone."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+compares: []
+alternatives:
+  - answer: "AWS Backup plan that creates the EBS snapshots on a schedule"
+    note: "Same protection with central scheduling and retention, but needs a plan and vault set up."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+  - answer: "An EBS multi-AZ volume that replicates across two zones"
+    note: "Keeps the volume itself available during a zone problem, but is more to configure and costs more."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

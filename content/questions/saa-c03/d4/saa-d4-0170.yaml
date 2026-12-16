@@ -1,0 +1,39 @@
+id: "saa-d4-0170"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k9"
+services:
+  - "Amazon EC2"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs development workstations on Amazon EC2 that are enabled for hibernation. Each workstation loads a large in-memory application state that takes a long time to rebuild. The workstations are not needed overnight. Today they are stopped each evening, and developers wait a long time every morning for the state to rebuild. The company wants to stop paying for the instances at night and restore the memory state each morning. Which action meets these requirements?"
+options:
+  - id: "a"
+    text: "Hibernate the instances each evening and start them each morning"
+  - id: "b"
+    text: "Keep the instances running overnight and apply a scheduled scaling policy that reduces their size"
+  - id: "c"
+    text: "Stop the instances each evening and rely on the operating system cache to preserve the application state"
+  - id: "d"
+    text: "Create an AMI from each instance every evening, terminate the instance and launch a new one from the AMI each morning"
+correct:
+  - "a"
+explanation: "When an instance is hibernated, Amazon EC2 saves the contents of instance memory to the Amazon EBS root volume and persists the volumes. When the instance starts again, the root volume is restored and the RAM contents are loaded, so applications resume where they left off. This avoids a long rebuild of memory state while the instance is not running."
+whyWrong:
+  b: "The instances would keep running and cost money overnight. Resizing does not preserve the in-memory state or stop the compute charges."
+  c: "A stopped instance does not keep the contents of memory, so the state would still have to be rebuilt each morning. This is the current problem."
+  d: "An AMI does not capture the contents of memory, so the state would still be rebuilt each morning. The process is also slower and adds image storage and management."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html"
+tags:
+  - "hibernation"
+  - "ec2"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
+examGuideVersion: "1.1"

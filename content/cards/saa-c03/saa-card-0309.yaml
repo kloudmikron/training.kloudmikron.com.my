@@ -1,0 +1,21 @@
+id: "saa-card-0309"
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.s1"
+type: "scenario"
+front: "A client's private-subnet instances only need to reach Amazon S3, and the client wants to avoid the cost of a NAT gateway for that traffic. What should it implement?"
+back: "A gateway VPC endpoint for Amazon S3. Route tables send S3 traffic to the endpoint, with no internet gateway or NAT device needed and no additional charge."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+compares: []
+alternatives:
+  - answer: "A public NAT gateway in a public subnet"
+    note: "Works for S3 and the rest of the internet, but adds NAT gateway costs for the traffic."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

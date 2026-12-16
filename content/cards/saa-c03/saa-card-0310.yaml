@@ -1,0 +1,21 @@
+id: "saa-card-0310"
+deck: "SAA-C03/d4/AWS Direct Connect"
+bullet: "4.4.s2"
+type: "scenario"
+front: "A client must transfer large volumes of data between its data center and AWS every day over a private connection that does not depend on the public internet. What should it implement?"
+back: "AWS Direct Connect. It creates a network connection from the premises to an AWS Region, and virtual interfaces give private access to VPCs."
+hint: null
+services:
+  - "AWS Direct Connect"
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+compares: []
+alternatives:
+  - answer: "AWS Site-to-Site VPN"
+    note: "Quicker to set up, but it travels over the public internet, so performance can vary."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

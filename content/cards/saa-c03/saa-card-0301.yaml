@@ -1,0 +1,21 @@
+id: "saa-card-0301"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s6"
+type: "scenario"
+front: "A client needs several independent applications to read the same stream of clickstream records within seconds of arrival. What should it implement?"
+back: "Amazon Kinesis Data Streams. Producers write to the stream and each consumer application reads the records, which are available within a second of being written."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+compares: []
+alternatives:
+  - answer: "Amazon Managed Streaming for Apache Kafka (Amazon MSK)"
+    note: "Also supports many consumers, and suits teams that already use Apache Kafka, but is more to operate."
+    source: "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

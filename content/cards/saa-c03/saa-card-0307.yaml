@@ -1,0 +1,21 @@
+id: "saa-card-0307"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.k9"
+type: "scenario"
+front: "A client runs fault-tolerant, flexible batch jobs that can be interrupted and restarted. It wants the lowest Amazon EC2 compute cost without a long-term commitment. What should it implement?"
+back: "Amazon EC2 Spot Instances. They use unused capacity at steep discounts, and the jobs tolerate interruption without any commitment."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+compares: []
+alternatives:
+  - answer: "Compute Savings Plans"
+    note: "Lower rates for a steady usage commitment, but a one- or three-year term is required."
+    source: "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null
