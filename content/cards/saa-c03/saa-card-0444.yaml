@@ -1,0 +1,21 @@
+id: "saa-card-0444"
+deck: "SAA-C03/d2/Amazon VPC"
+bullet: "2.2.s4"
+type: "scenario"
+front: "A client's private subnets in three Availability Zones share one NAT gateway, and a failure of that zone cuts off internet access for all of them. How should it improve resiliency?"
+back: "Create a NAT gateway in each Availability Zone and configure the routing so that resources use the NAT gateway in the same Availability Zone."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+compares: []
+alternatives:
+  - answer: "A Regional NAT gateway"
+    note: "It automatically expands and contracts across Availability Zones based on workload presence, so one gateway offers high availability without a gateway per zone."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

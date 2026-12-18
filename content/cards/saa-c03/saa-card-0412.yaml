@@ -2,8 +2,8 @@ id: "saa-card-0412"
 deck: "SAA-C03/d2/Amazon S3"
 bullet: "2.2.k11"
 type: "scenario"
-front: "A client asks how durable data stored in S3 Standard is and whether it can survive the loss of an entire Availability Zone. What is the answer?"
-back: "S3 Standard is designed for 99.999999999 percent durability and is designed to sustain data if an entire Amazon S3 Availability Zone is lost."
+front: "A client stores important objects in Amazon S3 and wants them to survive the loss of an entire Availability Zone, without configuring any replication. Which S3 storage class fits?"
+back: "S3 Standard. It is designed for 99.999999999 percent durability and to sustain data if an entire Amazon S3 Availability Zone is lost."
 hint: null
 services:
   - "Amazon S3"
@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
 compares: []
 alternatives:
-  - answer: "Data is lost if one zone fails"
-    note: "S3 Standard and other classes listed are designed to sustain data in the event of the loss of an entire Availability Zone."
-    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
-status: "draft"
+  - answer: "S3 Standard-IA"
+    note: "Also resilient to the loss of an Availability Zone and suited to long-lived, infrequently accessed data, but S3 charges a retrieval fee for these objects."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

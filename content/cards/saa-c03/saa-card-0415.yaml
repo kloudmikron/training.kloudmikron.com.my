@@ -2,7 +2,7 @@ id: "saa-card-0415"
 deck: "SAA-C03/d3/AWS Fargate"
 bullet: "3.2.k1"
 type: "scenario"
-front: "A team runs interruption-tolerant Amazon ECS tasks on Fargate Spot capacity. How much notice do the tasks get when AWS needs the capacity back?"
+front: "A team runs interruption-tolerant Amazon ECS tasks and wants spare capacity with no servers to manage. Which option fits, and how much warning do the tasks get when AWS needs the capacity back?"
 back: "A two-minute warning. Fargate Spot runs tasks on spare compute capacity, and the tasks are interrupted with a two-minute warning when AWS needs the capacity back."
 hint: null
 services:
@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
 compares: []
 alternatives:
-  - answer: "Two minutes"
-    note: "The stopped reason is available in the task state change event that is sent to Amazon EventBridge."
-    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
-status: "draft"
+  - answer: "Run the tasks on Amazon EC2 Spot Instances that the client manages"
+    note: "Spot Instances use spare EC2 capacity, but the client still provisions and maintains the instances that host the tasks."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

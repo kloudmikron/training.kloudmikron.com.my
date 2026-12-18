@@ -2,8 +2,8 @@ id: "saa-card-0423"
 deck: "SAA-C03/d4/Amazon EFS"
 bullet: "4.1.k11"
 type: "scenario"
-front: "A team needs a shared file system for its Linux workloads that uses the NFS protocol and can be mounted from Amazon EC2, Amazon ECS, Amazon EKS, AWS Lambda and AWS Fargate. Which AWS storage service provides it?"
-back: "Amazon EFS. It supports the Network File System versions 4.1 and 4.0, and it is accessible across most types of AWS compute, including EC2, ECS, EKS, Lambda and Fargate."
+front: "A team needs a shared file system for its Linux workloads that uses the Network File System (NFS) protocol and can be mounted from Amazon EC2 instances. Which storage service fits best?"
+back: "Amazon Elastic File System (Amazon EFS). It supports NFS versions 4.1 and 4.0 and is accessible across most types of AWS compute, including EC2, ECS, EKS, Lambda and Fargate."
 hint: null
 services:
   - "Amazon EFS"
@@ -11,9 +11,9 @@ sources:
   - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
 compares: []
 alternatives:
-  - answer: "Amazon Elastic File System"
-    note: "It is designed to be highly scalable, highly available and highly durable."
-    source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - answer: "Amazon FSx for NetApp ONTAP"
+    note: "Offers multi-protocol access over NFS, SMB, iSCSI and NVMe. It suits teams that need those extra protocols or NetApp features."
+    source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
 status: "draft"
 author: "quill"
 reviewer: null

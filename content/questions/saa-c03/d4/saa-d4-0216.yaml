@@ -1,0 +1,43 @@
+id: "saa-d4-0216"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k5"
+services:
+  - "AWS Direct Connect"
+  - "AWS Site-to-Site VPN"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company moves large amounts of data every night between its data center and a VPC. The company needs a dedicated connection from the data center to the VPC, with a more consistent network experience and higher bandwidth than an internet-based connection. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Establish an AWS Site-to-Site VPN connection between the data center and the VPC"
+  - id: "b"
+    text: "Establish a second AWS Site-to-Site VPN connection to add redundancy for the first one"
+  - id: "c"
+    text: "Place an Amazon CloudFront distribution between the data center and the VPC"
+  - id: "d"
+    text: "Establish an AWS Direct Connect dedicated connection between the data center and the VPC"
+correct:
+  - "d"
+explanation: "AWS Direct Connect establishes a dedicated connection from an on-premises network to one or more VPCs. It can increase bandwidth throughput and provide a more consistent network experience than internet-based connections, and a dedicated connection is associated with a single customer."
+whyWrong:
+  a: "Site-to-Site VPN supports IPsec VPN connections between the VPC and the on-premises network. The requirement is a dedicated connection with a more consistent experience than internet-based ones, which describes Direct Connect."
+  b: "A second VPN connection adds redundancy to the first VPN connection. It does not provide a dedicated connection or the more consistent network experience that the requirement describes."
+  c: "Amazon CloudFront delivers content to users through a network of edge locations. It is not a connection between a data center and a VPC, so it cannot provide the dedicated link."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+tags:
+  - "direct-connect"
+  - "hybrid"
+  - "vpn"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

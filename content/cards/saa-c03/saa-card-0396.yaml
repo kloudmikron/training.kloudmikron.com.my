@@ -2,7 +2,7 @@ id: "saa-card-0396"
 deck: "SAA-C03/d1/IAM"
 bullet: "1.1.s2"
 type: "scenario"
-front: "A client wants its team administrators to create IAM roles for applications, but the roles must never be granted more than an approved maximum set of permissions. What IAM feature sets that limit?"
+front: "A client wants its team administrators to create IAM roles for applications, but the roles must never be granted more than an approved maximum set of permissions. Which AWS Identity and Access Management (IAM) feature sets that limit?"
 back: "A permissions boundary. It is a managed policy that sets the maximum permissions an identity-based policy can grant to an IAM role or user."
 hint: null
 services:
@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
 compares: []
 alternatives:
-  - answer: "Attach a larger identity-based policy to the role"
-    note: "An identity-based policy grants permissions. It does not cap what other policies can grant, which a boundary does."
-    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
-status: "draft"
+  - answer: "A service control policy (SCP) in AWS Organizations on the member accounts"
+    note: "An SCP caps the maximum permissions for every IAM user and role in the accounts it covers, not only the roles that these administrators create."
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

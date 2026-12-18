@@ -1,0 +1,21 @@
+id: "saa-card-0455"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.s5"
+type: "scenario"
+front: "A client's Amazon RDS database has an unpredictable workload that fills its storage without warning. How can it avoid running out of space without resizing the storage by hand?"
+back: "Enable Amazon RDS storage autoscaling. RDS then manages the storage capacity automatically when the workload is unpredictable."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
+compares: []
+alternatives:
+  - answer: "Increase the allocated storage manually"
+    note: "You raise the storage capacity of the DB instance yourself when needed, rather than RDS managing it automatically."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

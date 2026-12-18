@@ -1,0 +1,42 @@
+id: "saa-d2-0213"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s2"
+services:
+  - "Amazon EC2"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on one Amazon EC2 instance in one Availability Zone. The business requires that the application stay available if an entire Availability Zone fails, without any manual action. The application is stateless. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Keep the single instance and write a runbook for an administrator to launch a new instance in another zone"
+  - id: "b"
+    text: "Run the instances in an Amazon EC2 Auto Scaling group that spans subnets in two Availability Zones, behind an Application Load Balancer"
+  - id: "c"
+    text: "Move the application to a larger instance type in the same Availability Zone and take regular Amazon EBS snapshots"
+  - id: "d"
+    text: "Run two instances in the same Availability Zone behind an Application Load Balancer that has a health check"
+correct:
+  - "b"
+explanation: "An Auto Scaling group can distribute instances across multiple Availability Zones, and a load balancer distributes incoming traffic across targets in multiple Availability Zones. If one zone fails, the instances in the other zone keep serving traffic and the group can replace the lost capacity, all without manual steps."
+whyWrong:
+  a: "A runbook needs an administrator to act, and the requirement is that no manual action is needed. The application would stay unavailable until someone launches the replacement."
+  c: "A larger instance is still a single instance in one Availability Zone. Snapshots protect data, but nothing restarts or serves the application when that entire zone is unavailable."
+  d: "Both instances sit in the same Availability Zone, so a failure of that zone takes down both of them. The load balancer can route only to targets that are still healthy."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+tags:
+  - "high-availability"
+  - "auto-scaling"
+  - "multi-az"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

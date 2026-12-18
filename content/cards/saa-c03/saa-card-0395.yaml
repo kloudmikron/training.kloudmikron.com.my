@@ -2,18 +2,19 @@ id: "saa-card-0395"
 deck: "SAA-C03/d1/Amazon EC2"
 bullet: "1.1.k5"
 type: "scenario"
-front: "A client asks who operates the virtualization layer and protects the physical facilities that host its Amazon EC2 instances under the shared responsibility model. What is the answer?"
-back: "AWS. It operates, manages and controls the components from the host operating system and virtualization layer down to the physical security of the facilities."
+front: "A client runs a relational database on Amazon EC2 and wants AWS to take over operating system and database engine patching, which is its largest operational burden under the shared responsibility model. What should it do?"
+back: "Move to Amazon RDS. RDS manages software patching, backups and failure detection. On EC2, the client remains responsible for the guest operating system and the software it runs."
 hint: null
 services:
+  - "Amazon RDS"
   - "Amazon EC2"
 sources:
-  - "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
 compares: []
 alternatives:
-  - answer: "The customer, because the instances belong to its account"
-    note: "The customer manages the guest operating system, application software and security group configuration, not the host layer or facilities."
-    source: "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  - answer: "Keep the database on EC2 and automate patching with AWS Systems Manager Patch Manager"
+    note: "Patch Manager automates patching of managed nodes, but the client still owns the instance, the operating system and the patch process."
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"
 status: "draft"
 author: "quill"
 reviewer: null

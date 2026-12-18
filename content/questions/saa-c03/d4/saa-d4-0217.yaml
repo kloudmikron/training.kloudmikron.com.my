@@ -1,0 +1,41 @@
+id: "saa-d4-0217"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s8"
+services:
+  - "Amazon S3"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A photography marketplace keeps millions of image files in Amazon S3. Nobody can predict which images will sell: a file may be viewed constantly for a week, sit unused for months, and then trend again after a promotion. The company wants the lowest storage cost for this changing pattern, and the team has no time for tuning. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Store all of the image files in the S3 Intelligent-Tiering storage class from the start"
+  - id: "b"
+    text: "Store all of the image files in the S3 Standard-IA storage class from the start"
+  - id: "c"
+    text: "Store the image files in S3 Standard and add a lifecycle rule that moves them to S3 Standard-IA after 30 days"
+  - id: "d"
+    text: "Store the image files in S3 Standard and review Storage Class Analysis each month to move objects by hand"
+correct:
+  - "a"
+explanation: "S3 Intelligent-Tiering is designed for data with changing or unknown access patterns. It automatically moves objects to the most cost-effective access tier when access patterns change, without operational overhead or performance impact, and has no retrieval charges. A small monthly monitoring and automation charge applies to the objects."
+whyWrong:
+  b: "S3 Standard-IA suits infrequently accessed data, and Amazon S3 charges a retrieval fee for those objects. Files that become popular again would incur retrieval fees, and nothing moves them back when they are read."
+  c: "A lifecycle rule transitions objects after a set age. It does not respond to how often an object is accessed, so files that become popular again stay in the infrequent access class and incur retrieval fees."
+  d: "Storage Class Analysis helps you decide when to move data between S3 Standard and S3 Standard-IA, but moving objects by hand each month is the operational work the company wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+tags:
+  - "intelligent-tiering"
+  - "storage-classes"
+  - "cost"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

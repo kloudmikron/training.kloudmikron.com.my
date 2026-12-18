@@ -4122,6 +4122,176 @@
    ]
   },
   {
+   "id": "saa-d1-0178",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "single",
+   "stem": "A company stores recovery points for its Amazon RDS and Amazon EFS resources in an AWS Backup vault. Compliance rules require that no user, including account administrators, can delete the vault or its recovery points before the retention period ends. The company wants the service itself to enforce this rule. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enable AWS Backup Vault Lock in compliance mode on the vault and set the minimum retention period that the rules require"
+    },
+    {
+     "id": "b",
+     "text": "Enable AWS Backup Vault Lock in governance mode on the vault and set the minimum retention period that the rules require"
+    },
+    {
+     "id": "c",
+     "text": "Attach an IAM policy to every administrator that denies the actions that delete recovery points or the vault"
+    },
+    {
+     "id": "d",
+     "text": "Copy the recovery points to a second vault in another account and keep the original vault unlocked"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Backup Vault Lock gives a vault write-once, read-many (WORM) protection. When a lock is active in compliance mode and the grace time is over, the vault configuration cannot be altered or deleted by the customer, the account owner or AWS while the vault contains recovery points. The service enforces this itself, so the rule does not depend on individual permissions.",
+   "whyWrong": {
+    "b": "A vault locked in governance mode can have the lock removed by users with sufficient IAM permissions. An administrator could therefore still remove the lock, which the requirements do not allow.",
+    "c": "IAM policies limit what particular principals can do. The requirement is that the service itself enforces retention for everyone, which is the protection that Vault Lock adds to the vault.",
+    "d": "A copy in another account is a separate set of recovery points. It does not protect the original vault, which stays unlocked and can still be changed or deleted by a user with permission."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/vaults.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0179",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "single",
+   "stem": "A company encrypts the data in several AWS services with a symmetric encryption AWS KMS key. A security policy requires that the key material be rotated automatically every 180 days, and the company wants to choose the rotation period itself. The company does not want to import its own key material. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an asymmetric customer managed KMS key and enable automatic rotation with a 180-day period"
+    },
+    {
+     "id": "b",
+     "text": "Create a customer managed symmetric encryption KMS key with AWS KMS generated key material and enable automatic rotation with a 180-day period"
+    },
+    {
+     "id": "c",
+     "text": "Use an AWS managed key for each service because AWS KMS rotates the key material for these keys automatically"
+    },
+    {
+     "id": "d",
+     "text": "Create a customer managed KMS key with imported key material and enable automatic rotation with a 180-day period"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Automatic key rotation is supported only on symmetric encryption KMS keys with key material that AWS KMS generates. For a customer managed key you can enable automatic rotation and choose a rotation period between 90 and 2,560 days, so a 180-day schedule is possible. The company can therefore meet the policy without importing key material or rotating by hand.",
+   "whyWrong": {
+    "a": "Neither automatic nor on-demand rotation is supported for asymmetric KMS keys. They can be rotated only manually, so the automatic 180-day schedule is not possible.",
+    "c": "AWS KMS rotates AWS managed keys every year, approximately 365 days, and you cannot enable, disable or change that rotation. A 180-day period cannot be set.",
+    "d": "Automatic rotation is supported only for keys with key material that AWS KMS generates. Keys with imported key material can be rotated on demand or manually, not on an automatic schedule."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0180",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company uploads new objects to an Amazon S3 bucket in one AWS Region. Each object must be copied to a bucket in a second Region, and the company needs a service level agreement (SLA) that covers how quickly the replication happens. Versioning is already enabled on both buckets. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Configure S3 Same-Region Replication from the source bucket to a destination bucket and enable S3 Replication Time Control"
+    },
+    {
+     "id": "b",
+     "text": "Create an S3 Batch Replication job that replicates the objects from the source bucket to the destination bucket"
+    },
+    {
+     "id": "c",
+     "text": "Configure S3 Cross-Region Replication from the source bucket to the destination bucket and enable S3 Replication Time Control"
+    },
+    {
+     "id": "d",
+     "text": "Configure S3 Cross-Region Replication from the source bucket to the destination bucket without any additional replication feature"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "S3 Cross-Region Replication copies new objects to a bucket in a different AWS Region. S3 Replication Time Control adds a replication time commitment: it replicates most objects in seconds and 99.9 percent of them within 15 minutes, and an SLA applies to it. Both buckets must have versioning enabled, as they already do.",
+   "whyWrong": {
+    "a": "Same-Region Replication copies objects between buckets in the same AWS Region. The objects must reach a second Region, so this option does not meet the requirement.",
+    "b": "S3 Batch Replication replicates existing objects on demand. The requirement is to copy each new object as it is uploaded, which continuous replication rules handle.",
+    "d": "Cross-Region Replication alone copies the objects to the second Region, but the replication time commitment and the SLA come from enabling S3 Replication Time Control, which this option leaves out."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0181",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores financial records in an Amazon S3 bucket. Regulations require that every object version be kept unchanged for seven years. During that time no user, including the account root user, may overwrite or delete the object versions. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enable S3 Object Lock on the bucket and apply a seven-year default retention period in governance mode"
+    },
+    {
+     "id": "b",
+     "text": "Enable S3 Versioning and rely on it to recover any version that a user deletes during the seven years"
+    },
+    {
+     "id": "c",
+     "text": "Add a bucket policy that denies the s3:DeleteObject action for every principal in the account"
+    },
+    {
+     "id": "d",
+     "text": "Enable S3 Object Lock on the bucket and apply a seven-year default retention period in compliance mode"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "S3 Object Lock provides write-once-read-many (WORM) protection with retention periods. In compliance mode, a protected object version cannot be overwritten or deleted by any user, including the root user, and its retention mode cannot be changed or its period shortened. A default retention period applies this to every new object version in the bucket.",
+   "whyWrong": {
+    "a": "In governance mode, users that have special permissions can override or remove the retention settings. The requirement says that no user may do so, which only compliance mode provides.",
+    "b": "S3 Versioning keeps earlier versions, and a simple DELETE request only adds a delete marker. It sets no retention period, so it does not stop a user who has permission from deleting object versions.",
+    "c": "A bucket policy controls access to the bucket. It does not apply a retention period to the object versions, which is the S3 Object Lock feature that the regulations call for."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+   ]
+  },
+  {
    "id": "saa-d2-0001",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -9378,6 +9548,397 @@
    ]
   },
   {
+   "id": "saa-d2-0208",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon VPC",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company is deploying a three-tier web application in a VPC. A web tier receives requests from the internet, an application tier runs the business logic, and a database tier runs on Amazon RDS. The application tier must accept traffic only from the web tier, and the database tier only from the application tier. Which design will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Put an internet-facing load balancer in public subnets, put the other tiers in private subnets, and let each tier's security group allow traffic only from the tier in front of it"
+    },
+    {
+     "id": "b",
+     "text": "Put all three tiers in public subnets and attach one shared security group that allows inbound traffic from the VPC CIDR block"
+    },
+    {
+     "id": "c",
+     "text": "Put a load balancer in public subnets and the other tiers in private subnets that share one security group allowing all traffic from the VPC CIDR block"
+    },
+    {
+     "id": "d",
+     "text": "Put all three tiers in private subnets and add a route to an internet gateway to each private subnet's route table"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The nodes of an internet-facing load balancer have public IP addresses, so the load balancer belongs in public subnets, while a private subnet has no direct route to an internet gateway. A security group rule can use another security group as its source, so each tier can accept traffic only from the tier in front of it.",
+   "whyWrong": {
+    "b": "Public subnets have a direct route to an internet gateway, so the application and database tiers would not be private. One shared security group also lets every tier talk to every other tier.",
+    "c": "The private subnets are correct, but a shared security group that allows the whole VPC CIDR block lets any tier reach any other tier, including the database from the web tier. Each tier needs its own source rule.",
+    "d": "A subnet that has a direct route to an internet gateway is a public subnet, so adding that route removes the privacy the lower tiers need. The design also has no load balancer to receive the requests."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0209",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon SNS",
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "An order service must send every new order to three other services: inventory, billing and shipping. Each service must receive every order and process it at its own pace. A failure or slowdown in one service must not stop the other two services from processing the order. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Have the order service call the inventory, billing and shipping services in turn through their HTTP endpoints"
+    },
+    {
+     "id": "b",
+     "text": "Publish each order to an Amazon SNS topic and subscribe a separate Amazon SQS queue for each of the three services"
+    },
+    {
+     "id": "c",
+     "text": "Send each order to one Amazon SQS queue and let all three services poll that queue for new messages"
+    },
+    {
+     "id": "d",
+     "text": "Publish each order to an Amazon SNS topic that has one AWS Lambda function subscribed to call the three services in sequence"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Amazon SNS sends a published message to multiple subscribers, and each Amazon SQS queue that is subscribed to the topic buffers the order for one service. Each service reads from its own queue at its own pace, and a slow or failed service affects only its own queue. This is the fanout pattern for decoupled services.",
+   "whyWrong": {
+    "a": "Calling each service directly in turn couples the order service to all three. A slow or failed service delays the later calls and the order service, which the requirements rule out.",
+    "c": "While one consumer works on a message it becomes invisible to the other consumers, and it is then deleted after processing. The three services would share the orders instead of each receiving every order.",
+    "d": "One function that calls the three services in sequence couples them together. A failure or slowdown in an earlier call can stop the later services from receiving the order."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+    "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0210",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon FSx",
+    "Amazon EFS"
+   ],
+   "type": "single",
+   "stem": "A company is moving a Windows-based application to Amazon EC2 instances in two Availability Zones. The application stores its files on a shared drive that it reaches over the Server Message Block (SMB) protocol. The company wants a fully managed shared file system that these instances can use. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon S3 bucket and have the application use it as a shared drive"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon EBS volume with Multi-Attach enabled and attach it to the instances in both zones"
+    },
+    {
+     "id": "c",
+     "text": "Create an Amazon FSx for Windows File Server file system and map it as a shared drive on the instances"
+    },
+    {
+     "id": "d",
+     "text": "Create an Amazon EFS file system and mount it on the Windows-based instances"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Amazon FSx for Windows File Server provides fully managed file storage with native Windows compatibility and the industry-standard Server Message Block (SMB) protocol. Instances can access it as a shared file system. It matches an application that already uses SMB shares and runs on Windows, so the application needs no change.",
+   "whyWrong": {
+    "a": "Amazon S3 is object storage, not an SMB file share. The application would need changes to use S3 objects instead of a shared drive, and the company wants to keep the application as it is.",
+    "b": "An EBS volume with Multi-Attach can be attached only to instances in the same Availability Zone. It is also block storage that the instances manage, not a managed SMB file share.",
+    "d": "Amazon EFS provides a Network File System (NFS) file system, and using Amazon EFS with Microsoft Windows-based Amazon EC2 instances is not supported, so these instances cannot mount it."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+    "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0211",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "Consumers read messages from an Amazon SQS queue. Some messages contain malformed data, so processing them fails every time, and each failed message returns to the queue and is received again. Developers want these messages moved out of the queue after a few failed attempts so that they can examine them later. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increase the visibility timeout of the source queue so that failed messages stay hidden for longer"
+    },
+    {
+     "id": "b",
+     "text": "Change the consumers to use long polling when they receive messages from the source queue"
+    },
+    {
+     "id": "c",
+     "text": "Add more consumer instances so that the malformed messages are received by a different consumer"
+    },
+    {
+     "id": "d",
+     "text": "Create a dead-letter queue and configure a redrive policy on the source queue with a maxReceiveCount of five"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "A dead-letter queue (DLQ) receives messages that are not processed successfully. A redrive policy sets the maxReceiveCount, which is the number of times a consumer can receive a message from the source queue before it is moved to the DLQ. DLQs are useful for debugging because you can isolate unconsumed messages to determine why processing did not succeed.",
+   "whyWrong": {
+    "a": "The visibility timeout only keeps a message temporarily invisible to other consumers while it is being processed. After the timeout the message becomes visible again, so it is not moved out of the queue.",
+    "b": "Long polling can reduce the number of empty responses when consumers poll the queue. It does not change what happens to a message that fails repeatedly, and it does not move messages anywhere.",
+    "c": "A different consumer receives the same malformed message and fails the same way. Nothing in this option sets the messages aside, so they keep returning to the source queue."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0212",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs a MySQL database on Amazon RDS in a Multi-AZ deployment. AWS Lambda functions open a new database connection on each invocation, and traffic spikes now overwhelm the database with connections. During failovers the applications also lose their connections. The company wants to fix both problems with the fewest application changes. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon RDS Proxy for the database and have the Lambda functions connect through the proxy endpoint"
+    },
+    {
+     "id": "b",
+     "text": "Create an RDS read replica and have the Lambda functions send all of their queries to the read replica"
+    },
+    {
+     "id": "c",
+     "text": "Make the Lambda functions retry a failed connection after waiting an increasing amount of time"
+    },
+    {
+     "id": "d",
+     "text": "Increase the allocated storage of the DB instance so that the database accepts more connections"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon RDS Proxy lets applications pool and share database connections, which improves their ability to scale. It also makes applications more resilient to database failures by automatically connecting to a standby DB instance while preserving application connections. Lambda functions make frequent short database connections, so they are good candidates for a proxy.",
+   "whyWrong": {
+    "b": "A read replica is a read-only copy of a DB instance. The functions also write data, and a replica does not pool or share the connections that each invocation opens.",
+    "c": "Retrying with a delay does not pool or share connections. Every invocation still opens its own connection, and the retries add more connection attempts while the database is overloaded.",
+    "d": "Adding storage does not pool or share connections. RDS Proxy pools and shares database connections so that applications can scale, which is what these functions need."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0213",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon EC2",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs a web application on one Amazon EC2 instance in one Availability Zone. The business requires that the application stay available if an entire Availability Zone fails, without any manual action. The application is stateless. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Keep the single instance and write a runbook for an administrator to launch a new instance in another zone"
+    },
+    {
+     "id": "b",
+     "text": "Run the instances in an Amazon EC2 Auto Scaling group that spans subnets in two Availability Zones, behind an Application Load Balancer"
+    },
+    {
+     "id": "c",
+     "text": "Move the application to a larger instance type in the same Availability Zone and take regular Amazon EBS snapshots"
+    },
+    {
+     "id": "d",
+     "text": "Run two instances in the same Availability Zone behind an Application Load Balancer that has a health check"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "An Auto Scaling group can distribute instances across multiple Availability Zones, and a load balancer distributes incoming traffic across targets in multiple Availability Zones. If one zone fails, the instances in the other zone keep serving traffic and the group can replace the lost capacity, all without manual steps.",
+   "whyWrong": {
+    "a": "A runbook needs an administrator to act, and the requirement is that no manual action is needed. The application would stay unavailable until someone launches the replacement.",
+    "c": "A larger instance is still a single instance in one Availability Zone. Snapshots protect data, but nothing restarts or serves the application when that entire zone is unavailable.",
+    "d": "Both instances sit in the same Availability Zone, so a failure of that zone takes down both of them. The load balancer can route only to targets that are still healthy."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0214",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS Site-to-Site VPN"
+   ],
+   "type": "single",
+   "stem": "A company connects its data center to a VPC with one AWS Site-to-Site VPN connection that ends on a single customer gateway device. A review finds that this device is a single point of failure, and the company must be able to take it down for maintenance while traffic keeps flowing. Which solution will meet these requirements with the least change?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Replace the virtual private gateway with a transit gateway and keep the single customer gateway device"
+    },
+    {
+     "id": "b",
+     "text": "Create a second VPN connection to the same virtual private gateway that uses the same customer gateway device"
+    },
+    {
+     "id": "c",
+     "text": "Create a second Site-to-Site VPN connection to the same virtual private gateway that uses a second customer gateway device"
+    },
+    {
+     "id": "d",
+     "text": "Configure both tunnels of the existing VPN connection on the existing customer gateway device"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "If a customer gateway device becomes unavailable, you can set up a second Site-to-Site VPN connection to the virtual private gateway by adding a second customer gateway device. With redundant VPN connections and devices, you can perform maintenance on one device while traffic continues to flow over the other connection.",
+   "whyWrong": {
+    "a": "A Site-to-Site VPN connection uses a virtual private gateway or a transit gateway, plus a customer gateway device. Changing the gateway on the AWS side leaves the single customer device in place.",
+    "b": "A second connection that uses the same customer gateway device still depends on that one device. Maintenance on the device would take down both connections at the same time.",
+    "d": "Each VPN connection already has two tunnels, and configuring both is recommended. Both tunnels end on the same customer gateway device, so that device is still a single point of failure."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html",
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html",
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/how_it_works.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0215",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon EFS",
+    "Amazon EBS"
+   ],
+   "type": "single",
+   "stem": "A company runs a legacy application on Amazon EC2 instances in two Availability Zones behind a load balancer. The application reads and writes files in one directory and cannot be changed. Each instance uses its own Amazon EBS volume, so files written on one instance are missing on the other and are lost if an instance fails. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create one Amazon EBS volume with Multi-Attach enabled and attach it to the instances in both zones"
+    },
+    {
+     "id": "b",
+     "text": "Store the files in an Amazon S3 bucket and update the application to read and write objects"
+    },
+    {
+     "id": "c",
+     "text": "Move the directory to the instance store volume of each instance and copy the files between the instances"
+    },
+    {
+     "id": "d",
+     "text": "Create an Amazon EFS file system and mount it on all of the instances at the directory that the application uses"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Amazon EFS provides a shared file system that many instances can mount at once. A Regional file system stores data across multiple Availability Zones, which provides continuous availability even when one or more zones are unavailable. The application keeps using a directory and needs no change, and the files outlive any single instance.",
+   "whyWrong": {
+    "a": "An EBS volume with Multi-Attach can be attached only to instances in the same Availability Zone, so it cannot serve instances in two zones. It is also tied to one zone.",
+    "b": "S3 is object storage, so the application would need to change to read and write objects. The scenario states that the application cannot be changed.",
+    "c": "Instance store data lasts only as long as its instance, and copying files between instances is extra work. Files would still be lost when an instance fails, so reliability does not improve."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0216",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon DocumentDB"
+   ],
+   "type": "single",
+   "stem": "A company's application stores JSON-style documents and uses MongoDB drivers and queries. The company wants to move to a fully managed AWS database service and keep as much of the application code as it can. Which AWS service is purpose-built for this workload?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon DocumentDB (with MongoDB compatibility) as a fully managed document database"
+    },
+    {
+     "id": "b",
+     "text": "Amazon Neptune as a fully managed graph database for connected data"
+    },
+    {
+     "id": "c",
+     "text": "Amazon Keyspaces (for Apache Cassandra) as a managed wide-column database"
+    },
+    {
+     "id": "d",
+     "text": "Amazon RDS for MySQL with a table that has a JSON column"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon DocumentDB (with MongoDB compatibility) is a fully managed database service that makes it easy to run MongoDB-compatible databases in the cloud. With it you can run the same application code and use the same drivers and tools that you use with MongoDB. The other choices are built for graph data, Apache Cassandra workloads or relational data.",
+   "whyWrong": {
+    "b": "Amazon Neptune is a fully managed graph database service for highly connected datasets. The application stores documents and uses MongoDB queries, not graph relationships.",
+    "c": "Amazon Keyspaces is built for Apache Cassandra workloads and its tools. A MongoDB-based application would have to be rewritten to use that interface.",
+    "d": "A relational table with a JSON column is not a document database with MongoDB compatibility. The application's MongoDB queries and drivers would need to be rewritten for a relational engine."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html",
+    "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
+    "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+   ]
+  },
+  {
    "id": "saa-d3-0001",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -13832,6 +14393,222 @@
     "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
     "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
     "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0190",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.1",
+   "services": [
+    "Amazon EBS",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs a database on a single Amazon EC2 instance. The instance is stopped every night and started again every morning, and the database files must still be present after each restart. A solutions architect must choose the storage for the database files. Which storage option will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An instance store volume that is encrypted with an AWS KMS key"
+    },
+    {
+     "id": "b",
+     "text": "An Amazon EBS volume attached to the instance"
+    },
+    {
+     "id": "c",
+     "text": "An instance store volume attached to the instance"
+    },
+    {
+     "id": "d",
+     "text": "An instance store volume on an instance type that has the largest local disks"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "An Amazon EBS volume is attached to the instance and used like a local hard drive, and EBS is the more persistent storage option than instance store, so it suits files that must remain after a stop and start. The data on an instance store volume does not persist when the instance is stopped, hibernated, or terminated, so it suits temporary data only.",
+   "whyWrong": {
+    "a": "Encryption protects the data but does not make it persist. When the instance is stopped, every block of the instance store volume is cryptographically erased, so the database files would still be lost.",
+    "c": "Data on an instance store volume persists across a reboot but not when the instance is stopped, hibernated, or terminated. Every block is erased when the instance stops, so the files would be gone each morning.",
+    "d": "Disk size does not change the lifetime of the data. Whatever the instance type, an instance store volume does not keep its data when the instance is stopped, so larger local disks would still lose the files."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0191",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "AWS Wavelength",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A mobile game studio needs its game servers to respond with very low latency to players who connect through a communications service provider's 5G network. The studio wants to keep using Amazon EC2 and the same AWS APIs, and the servers must run at the edge of that provider's network. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deploy the game servers on EC2 instances in a Local Zone in a nearby metropolitan area"
+    },
+    {
+     "id": "b",
+     "text": "Deploy the game servers on EC2 instances in a second AWS Region that is closest to the players"
+    },
+    {
+     "id": "c",
+     "text": "Deploy the game servers on EC2 instances in a Wavelength Zone"
+    },
+    {
+     "id": "d",
+     "text": "Deploy the game servers on EC2 instances in another Availability Zone of the parent Region"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "AWS Wavelength deploys standard AWS compute and storage services, such as EC2 instances, to the edge of communications service providers' networks. A VPC can be extended to a Wavelength Zone, which stays connected to the AWS services in the parent Region.",
+   "whyWrong": {
+    "a": "A Local Zone places compute and storage close to large population and industry centers to give users low-latency access. Wavelength, not a Local Zone, is the infrastructure that deploys compute to the edge of communications service providers' networks, as the requirement states.",
+    "b": "Another Region is still a set of Availability Zones in an AWS data center location. It does not place EC2 instances at the edge of the provider's 5G network, so the placement requirement is not met.",
+    "d": "Availability Zones are data centers inside the Region, not inside a provider's 5G network. Wavelength is the infrastructure type that places compute at the edge of communications service providers' networks."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html",
+    "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0192",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon DynamoDB",
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "A gaming company runs a player-profile database for users in North America and Europe. Players update their profiles often, and each Region must accept writes locally with low latency. The company does not want to build and maintain its own cross-Region replication. Which database architecture will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An Aurora global database with the primary cluster in one Region and a secondary cluster in the other"
+    },
+    {
+     "id": "b",
+     "text": "An RDS DB instance in one Region with a cross-Region read replica in the other Region"
+    },
+    {
+     "id": "c",
+     "text": "A DynamoDB table in one Region with a DynamoDB Accelerator cluster in the other Region"
+    },
+    {
+     "id": "d",
+     "text": "A DynamoDB global table with a replica table in each Region"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "DynamoDB global tables are a fully managed, multi-Region, multi-active feature that replicates table data automatically and gives fast local read and write performance. Each Region's replica accepts writes locally, so players in both Regions get fast writes, and the company does not build or run its own replication solution.",
+   "whyWrong": {
+    "a": "An Aurora global database has one primary Region where data is written and read-only secondary Regions. Write operations are issued to the primary DB cluster, so the other Region could not accept local writes.",
+    "b": "A read replica is a read-only copy of a DB instance. Clients have read and write access to the primary DB instance and read-only access to the replica, so the second Region could not accept writes.",
+    "c": "DynamoDB Accelerator is an in-memory cache placed in front of a table. It does not replicate the table to another Region, so the table would still be written in one Region only."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0193",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "Amazon EC2",
+    "Amazon VPC"
+   ],
+   "type": "single",
+   "stem": "A company runs a tightly coupled high performance computing application on Amazon EC2. The application nodes exchange data constantly, so the network latency and the throughput between the instances must be as good as possible. Which placement of the instances will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Launch the instances in a cluster placement group"
+    },
+    {
+     "id": "b",
+     "text": "Launch the instances in a spread placement group"
+    },
+    {
+     "id": "c",
+     "text": "Launch the instances in a partition placement group"
+    },
+    {
+     "id": "d",
+     "text": "Launch the instances in separate Availability Zones without a placement group"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A cluster placement group packs instances close together inside a single Availability Zone. Instances in the same cluster placement group get a higher per-flow throughput limit for TCP/IP traffic, which suits tightly coupled, node-to-node communication such as that of high performance computing applications.",
+   "whyWrong": {
+    "b": "A spread placement group places each instance on distinct hardware to reduce correlated failures. It is meant for a small number of critical instances, not for the lowest latency between nodes.",
+    "c": "A partition placement group spreads instances across logical partitions that do not share hardware. It is typically used for large distributed and replicated workloads such as HDFS, HBase, and Cassandra.",
+    "d": "Separate Availability Zones place the instances in different data centers, and no placement group is used. The higher per-flow throughput limit applies only to instances in the same cluster placement group."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0194",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "An application writes 6,000 small records per second to an Amazon Kinesis data stream that uses provisioned capacity. Each record is about 200 bytes, so the total data rate is low. The stream must not throttle the producers. What is the MINIMUM number of shards the stream needs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1 shard, because the total data rate is low and a single shard accepts any record count"
+    },
+    {
+     "id": "b",
+     "text": "6 shards, because each shard supports writes of up to 1,000 records per second"
+    },
+    {
+     "id": "c",
+     "text": "2 shards, because the data rate of about 1.2 MB per second needs two 1 MB per second shards"
+    },
+    {
+     "id": "d",
+     "text": "12 shards, because each shard must be provisioned at twice the expected write rate"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "The record rate and the data rate are limited separately. A shard supports writes of up to 1,000 records per second, so 6,000 records per second needs at least six shards even though the data volume is small. Sizing by data rate alone would under-provision the stream.",
+   "whyWrong": {
+    "a": "A single shard supports writes of up to 1,000 records per second, regardless of how small the records are. Sending 6,000 records per second to one shard would cause throttling errors.",
+    "c": "Sizing only by data rate ignores the record limit. Each shard accepts up to 1,000 records per second, so two shards would take only 2,000 records per second and the producers would be throttled.",
+    "d": "The limit applies per shard, with no requirement to provision at twice the write rate. Twelve shards would exceed the minimum that supports 6,000 records per second."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
    ]
   },
   {
@@ -19106,6 +19883,354 @@
     "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
     "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
     "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0211",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A research institute stores a large public dataset in an Amazon S3 bucket and shares it with partner organizations that each have an AWS account. The institute wants the organizations that download the data to pay for their requests and data transfer, while the institute keeps paying for storage. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Keep the default bucket configuration and use cost allocation tags to charge each organization"
+    },
+    {
+     "id": "b",
+     "text": "Keep the default bucket configuration and publish a cost and usage report that the organizations pay from"
+    },
+    {
+     "id": "c",
+     "text": "Configure the bucket as a Requester Pays bucket and require all requests to be authenticated"
+    },
+    {
+     "id": "d",
+     "text": "Configure the bucket as a Requester Pays bucket and allow anonymous access to the objects"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "With a Requester Pays bucket, the requester instead of the bucket owner pays the cost of the request and the data download, and the bucket owner always pays for storing the data. Requests must be authenticated so that Amazon S3 can identify and charge the requester.",
+   "whyWrong": {
+    "a": "Cost allocation tags organize and track your AWS costs in reports. They do not move charges to other accounts, so with the default configuration the bucket owner would still pay for the requests and downloads.",
+    "b": "Cost and Usage Reports publish your own billing data to a bucket that you own. They report costs and do not change who pays, so the bucket owner would still be charged for the requests and downloads.",
+    "d": "Anonymous access is not allowed on a Requester Pays bucket. Every request must be authenticated so that Amazon S3 can identify the requester and charge them, so this configuration would not work."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+    "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0212",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company has several AWS accounts, one for each business unit. Each account is billed separately, and each pays its own Reserved Instance and Savings Plans costs. The finance team wants one bill for all accounts, and wants usage to be combined so that volume pricing discounts and commitments are shared. The change must add no fee. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Keep the standalone accounts and buy Savings Plans separately in each account"
+    },
+    {
+     "id": "b",
+     "text": "Activate cost allocation tags in every account and group the costs by tag"
+    },
+    {
+     "id": "c",
+     "text": "Create a cost and usage report in each account and merge the reports in a bucket"
+    },
+    {
+     "id": "d",
+     "text": "Create an organization in AWS Organizations and use consolidated billing for the accounts"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Consolidated billing in AWS Organizations gives one bill for multiple accounts. It combines usage across accounts, which shares volume pricing discounts, Reserved Instance discounts, and Savings Plans, and it is offered at no additional cost. Each member account bill is for information only.",
+   "whyWrong": {
+    "a": "Standalone accounts do not combine their usage. Combining usage across accounts shares discounts and can lower the charge compared with individual standalone accounts.",
+    "b": "Cost allocation tags organize and track costs on your cost allocation report. They do not create a single bill or combine usage, so volume discounts and commitments would not be shared.",
+    "c": "A cost and usage report publishes billing data to a bucket. Merging reports only helps with analysis, and the accounts would still be billed separately with no shared volume discounts."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+    "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0213",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A startup's mobile app stores its data in Amazon DynamoDB. The traffic is unpredictable, with quiet days followed by sudden bursts. The team does not want to forecast read and write throughput or manage capacity settings. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create the table in on-demand capacity mode so that DynamoDB manages the throughput"
+    },
+    {
+     "id": "b",
+     "text": "Create the table in provisioned capacity mode with throughput set to the expected peak"
+    },
+    {
+     "id": "c",
+     "text": "Create the table in provisioned capacity mode with throughput set to the expected average"
+    },
+    {
+     "id": "d",
+     "text": "Create the table in provisioned capacity mode and add a DynamoDB Accelerator cluster in front of it"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "DynamoDB on-demand mode lets you create a table without worrying about capacity planning, monitoring usage, or configuring scaling policies. You do not specify how much read and write throughput the application is expected to perform, and DynamoDB serves the requests.",
+   "whyWrong": {
+    "b": "Provisioned mode requires you to specify the throughput the table must support. Setting it to a forecast peak is exactly the capacity planning the team wants to avoid, and the forecast can still be wrong.",
+    "c": "Provisioned mode still requires a throughput value that the team must forecast and tune. Setting it to the average would need ongoing capacity management for the bursts, which adds operational overhead.",
+    "d": "A DynamoDB Accelerator cluster is an in-memory cache for reads. The table would still be in provisioned mode with a throughput value to forecast, and the cluster itself adds something to manage."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0214",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "AWS DMS",
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "A company runs a busy application on an on-premises Oracle database and wants to move it to Amazon Aurora PostgreSQL with minimal downtime. The database schema and code must be converted for the new engine, and changes made on the source must keep being copied until the cutover. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Convert the schema with the AWS Schema Conversion Tool, then stop the application and load the data once"
+    },
+    {
+     "id": "b",
+     "text": "Convert the schema with the AWS Schema Conversion Tool, then use AWS DMS for the full load and ongoing replication"
+    },
+    {
+     "id": "c",
+     "text": "Export the database with Oracle Data Pump and import the dump file into the Aurora PostgreSQL cluster"
+    },
+    {
+     "id": "d",
+     "text": "Back up the Oracle database with Percona XtraBackup and restore the backup as an Aurora PostgreSQL cluster"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "The AWS Schema Conversion Tool converts a database schema from one engine to another, such as for an Aurora cluster. AWS DMS then migrates the data and can replicate ongoing changes to keep the source and target in sync, so the application stays online until the cutover.",
+   "whyWrong": {
+    "a": "The schema conversion is right, but stopping the application and loading the data once does not copy the changes made on the source during the migration, and the downtime is not minimal.",
+    "c": "Oracle Data Pump exports Oracle data to a dump file and imports it into another Oracle database. It does not convert the schema for PostgreSQL or load a dump file into Aurora PostgreSQL.",
+    "d": "Percona XtraBackup is a physical migration method for an Aurora MySQL DB cluster from a MySQL source. It cannot back up an Oracle database or restore one as an Aurora PostgreSQL cluster."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+    "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Procedural.Importing.DataPump.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.ExtMySQL.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0215",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs three microservices on Amazon ECS behind one domain name. Requests for /orders, /payments, and /users must go to three different target groups. The company wants a single load balancer for the application and the same host name for all paths. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create Amazon Route 53 latency-based routing records that send each path to its own service"
+    },
+    {
+     "id": "b",
+     "text": "Create an Application Load Balancer with listener rules that use host-header conditions"
+    },
+    {
+     "id": "c",
+     "text": "Create an Application Load Balancer with listener rules that use path-pattern conditions"
+    },
+    {
+     "id": "d",
+     "text": "Create a Network Load Balancer with listener rules that match the URL path of each request"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "An Application Load Balancer rule can use a path-pattern condition to route requests based on the path in the request URL. Each rule forwards matching requests to a target group, so one load balancer can serve all three services under one host name.",
+   "whyWrong": {
+    "a": "Latency-based routing serves requests from the AWS Region with the lowest latency for the user. It does not look at the URL path and cannot send different paths to different services.",
+    "b": "Host-header conditions route on the host name in the request. All three services share one host name, so host-header rules cannot tell them apart. The path-pattern condition is the one that matches URL paths.",
+    "d": "A Network Load Balancer functions at the fourth layer of the OSI model and selects a target for the connection. It does not evaluate URL paths, so it cannot route by path."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0216",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "AWS Direct Connect",
+    "AWS Site-to-Site VPN"
+   ],
+   "type": "single",
+   "stem": "A company moves large amounts of data every night between its data center and a VPC. The company needs a dedicated connection from the data center to the VPC, with a more consistent network experience and higher bandwidth than an internet-based connection. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Establish an AWS Site-to-Site VPN connection between the data center and the VPC"
+    },
+    {
+     "id": "b",
+     "text": "Establish a second AWS Site-to-Site VPN connection to add redundancy for the first one"
+    },
+    {
+     "id": "c",
+     "text": "Place an Amazon CloudFront distribution between the data center and the VPC"
+    },
+    {
+     "id": "d",
+     "text": "Establish an AWS Direct Connect dedicated connection between the data center and the VPC"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "AWS Direct Connect establishes a dedicated connection from an on-premises network to one or more VPCs. It can increase bandwidth throughput and provide a more consistent network experience than internet-based connections, and a dedicated connection is associated with a single customer.",
+   "whyWrong": {
+    "a": "Site-to-Site VPN supports IPsec VPN connections between the VPC and the on-premises network. The requirement is a dedicated connection with a more consistent experience than internet-based ones, which describes Direct Connect.",
+    "b": "A second VPN connection adds redundancy to the first VPN connection. It does not provide a dedicated connection or the more consistent network experience that the requirement describes.",
+    "c": "Amazon CloudFront delivers content to users through a network of edge locations. It is not a connection between a data center and a VPC, so it cannot provide the dedicated link."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html",
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0217",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A photography marketplace keeps millions of image files in Amazon S3. Nobody can predict which images will sell: a file may be viewed constantly for a week, sit unused for months, and then trend again after a promotion. The company wants the lowest storage cost for this changing pattern, and the team has no time for tuning. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Store all of the image files in the S3 Intelligent-Tiering storage class from the start"
+    },
+    {
+     "id": "b",
+     "text": "Store all of the image files in the S3 Standard-IA storage class from the start"
+    },
+    {
+     "id": "c",
+     "text": "Store the image files in S3 Standard and add a lifecycle rule that moves them to S3 Standard-IA after 30 days"
+    },
+    {
+     "id": "d",
+     "text": "Store the image files in S3 Standard and review Storage Class Analysis each month to move objects by hand"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "S3 Intelligent-Tiering is designed for data with changing or unknown access patterns. It automatically moves objects to the most cost-effective access tier when access patterns change, without operational overhead or performance impact, and has no retrieval charges. A small monthly monitoring and automation charge applies to the objects.",
+   "whyWrong": {
+    "b": "S3 Standard-IA suits infrequently accessed data, and Amazon S3 charges a retrieval fee for those objects. Files that become popular again would incur retrieval fees, and nothing moves them back when they are read.",
+    "c": "A lifecycle rule transitions objects after a set age. It does not respond to how often an object is accessed, so files that become popular again stay in the infrequent access class and incur retrieval fees.",
+    "d": "Storage Class Analysis helps you decide when to move data between S3 Standard and S3 Standard-IA, but moving objects by hand each month is the operational work the company wants to avoid."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0218",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs nightly image-rendering jobs on Amazon EC2. The jobs are stateless, can be interrupted and restarted, and can run on any instance type in any Availability Zone. The company wants to reduce the cost of this compute. Which purchasing option should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An EC2 Instance Savings Plan for a single instance family"
+    },
+    {
+     "id": "b",
+     "text": "Spot Instances with a flexible choice of instance types and Availability Zones"
+    },
+    {
+     "id": "c",
+     "text": "Dedicated Hosts that are sized for the nightly jobs"
+    },
+    {
+     "id": "d",
+     "text": "Dedicated Instances in a single Availability Zone"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Spot Instances are recommended for stateless, fault-tolerant, flexible applications, and are a cost-effective choice when you can be flexible about when applications run and if they can be interrupted. Being flexible about instance types and Availability Zones is a Spot best practice.",
+   "whyWrong": {
+    "a": "An EC2 Instance Savings Plan is a commitment to a specific instance family in a chosen Region. The jobs can run on any instance type, so that commitment gives up the flexibility that the workload allows.",
+    "c": "Dedicated Hosts give visibility and control over the physical server and provide bring-your-own-license support. The workload has no licensing need, and the option does not use its flexibility or tolerance for interruption.",
+    "d": "Dedicated Instances run on hardware that is dedicated to a single AWS account. They address isolation, not the stateless, interruptible, flexible nature of the jobs that the stem describes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
    ]
   }
  ]

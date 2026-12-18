@@ -1,0 +1,41 @@
+id: "saa-d3-0193"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s3"
+services:
+  - "Amazon EC2"
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a tightly coupled high performance computing application on Amazon EC2. The application nodes exchange data constantly, so the network latency and the throughput between the instances must be as good as possible. Which placement of the instances will meet these requirements?"
+options:
+  - id: "a"
+    text: "Launch the instances in a cluster placement group"
+  - id: "b"
+    text: "Launch the instances in a spread placement group"
+  - id: "c"
+    text: "Launch the instances in a partition placement group"
+  - id: "d"
+    text: "Launch the instances in separate Availability Zones without a placement group"
+correct:
+  - "a"
+explanation: "A cluster placement group packs instances close together inside a single Availability Zone. Instances in the same cluster placement group get a higher per-flow throughput limit for TCP/IP traffic, which suits tightly coupled, node-to-node communication such as that of high performance computing applications."
+whyWrong:
+  b: "A spread placement group places each instance on distinct hardware to reduce correlated failures. It is meant for a small number of critical instances, not for the lowest latency between nodes."
+  c: "A partition placement group spreads instances across logical partitions that do not share hardware. It is typically used for large distributed and replicated workloads such as HDFS, HBase, and Cassandra."
+  d: "Separate Availability Zones place the instances in different data centers, and no placement group is used. The higher per-flow throughput limit applies only to instances in the same cluster placement group."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
+tags:
+  - "placement-groups"
+  - "hpc"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0456"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.4.k3"
+type: "scenario"
+front: "A client has a steady compute workload and wants a commitment-based pricing model that stays flexible across instance family, size, operating system, tenancy, and Region. Which option fits?"
+back: "Compute Savings Plans. They apply to EC2 usage regardless of instance family, size, OS, tenancy, or Region, and also to AWS Fargate and AWS Lambda usage."
+hint: null
+services:
+  - "Savings Plans"
+sources:
+  - "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+compares: []
+alternatives:
+  - answer: "Amazon EC2 Spot Instances"
+    note: "Recommended for stateless, fault-tolerant, flexible applications, but they can be interrupted, so they do not suit a steady workload that must always run."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

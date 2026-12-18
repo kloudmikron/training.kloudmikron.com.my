@@ -2,8 +2,8 @@ id: "saa-card-0425"
 deck: "SAA-C03/d4/AWS Transfer Family"
 bullet: "4.1.s7"
 type: "scenario"
-front: "A partner needs to send files into AWS storage by using existing SFTP clients. Which protocols does AWS Transfer Family support for file transfers into and out of AWS storage services?"
-back: "SFTP, AS2, FTPS and FTP, plus web browser-based transfers. Existing client-side configurations for authentication, access and firewalls can be maintained."
+front: "A client exchanges business documents with partners over the AS2 protocol and wants them delivered into Amazon S3 without running its own servers. Which AWS service fits?"
+back: "AWS Transfer Family. It offers fully managed support for transferring files over SFTP, AS2, FTPS and FTP into and out of AWS storage services, keeping existing client-side configurations."
 hint: null
 services:
   - "AWS Transfer Family"
@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
 compares: []
 alternatives:
-  - answer: "SFTP, AS2, FTPS, FTP"
-    note: "Transfers go directly into and out of AWS storage services."
-    source: "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
-status: "draft"
+  - answer: "AWS B2B Data Interchange for the EDI documents"
+    note: "Automates transformation of EDI documents to and from JSON and XML. It suits EDI document formats more than plain file exchange."
+    source: "https://docs.aws.amazon.com/b2bi/latest/userguide/what-is-b2bi.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

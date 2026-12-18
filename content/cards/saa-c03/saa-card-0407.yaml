@@ -2,20 +2,21 @@ id: "saa-card-0407"
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.s5"
 type: "scenario"
-front: "A client's AWS Lambda function is slow because it is CPU-bound. Which single function setting should it increase to get more CPU power?"
-back: "Memory. Lambda allocates CPU power in proportion to the memory that is configured, and memory can be set from 128 MB to 10,240 MB."
+front: "A client has an existing containerized web service on Amazon EC2 instances. It wants to stop managing those servers but does not want to rewrite the service as functions. Which approach fits best?"
+back: "AWS Fargate with Amazon ECS or Amazon EKS. Fargate provides on-demand compute for containers, so there are no virtual machines to provision, configure or scale."
 hint: null
 services:
+  - "AWS Fargate"
   - "AWS Lambda"
 sources:
-  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
 compares: []
 alternatives:
-  - answer: "Raise the CPU setting on its own"
-    note: "Lambda has no separate CPU setting, because CPU power is allocated in proportion to the configured memory."
-    source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
-status: "draft"
+  - answer: "Package the service as an AWS Lambda container image"
+    note: "Lambda can run a container image, but the image must implement the Lambda runtime API, so the service has to be adapted to run as a function."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

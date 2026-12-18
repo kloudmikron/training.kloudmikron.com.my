@@ -2,8 +2,8 @@ id: "saa-card-0430"
 deck: "SAA-C03/d4/AWS Lambda"
 bullet: "4.2.k8"
 type: "scenario"
-front: "Which AWS compute service runs code in response to events or API calls without provisioning or managing servers, and handles capacity provisioning, scaling and patching of the underlying infrastructure?"
-back: "AWS Lambda. It is a serverless compute service that automatically manages the underlying infrastructure, including server maintenance, capacity provisioning, scaling and patching."
+front: "A client's lightly used API sees short, unpredictable spikes on a fleet of Amazon EC2 instances. It wants to stop paying for idle servers and managing capacity. Which service fits best?"
+back: "AWS Lambda. It runs code in response to events or API calls and handles server maintenance, capacity provisioning, scaling and patching of the underlying infrastructure."
 hint: null
 services:
   - "AWS Lambda"
@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
 compares: []
 alternatives:
-  - answer: "Lambda"
-    note: "You write a handler function and connect it to a trigger."
-    source: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
-status: "draft"
+  - answer: "An Amazon EC2 Auto Scaling group sized to demand"
+    note: "Keeps the correct number of EC2 instances available for the load, but the workload still runs on instances."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

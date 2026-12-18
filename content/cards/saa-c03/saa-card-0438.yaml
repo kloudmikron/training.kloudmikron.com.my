@@ -1,0 +1,22 @@
+id: "saa-card-0438"
+deck: "SAA-C03/d2/Amazon VPC"
+bullet: "2.1.k10"
+type: "scenario"
+front: "A client's application servers in a private subnet must download operating system updates from the internet, and no host on the internet may start a connection to them. Which VPC component should provide the outbound access?"
+back: "A public NAT gateway. Resources in a private subnet have no direct route to an internet gateway, so they need a NAT device to reach the public internet."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+compares: []
+alternatives:
+  - answer: "A Regional NAT gateway"
+    note: "It automatically expands across Availability Zones based on where the workload runs, so the client does not create a gateway per zone itself."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

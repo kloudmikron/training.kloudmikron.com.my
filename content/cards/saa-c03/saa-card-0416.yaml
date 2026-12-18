@@ -2,20 +2,20 @@ id: "saa-card-0416"
 deck: "SAA-C03/d3/Amazon SQS"
 bullet: "3.2.k3"
 type: "scenario"
-front: "In Amazon Simple Queue Service (Amazon SQS), where can messages that consumers fail to process successfully be sent so that they can be isolated and debugged?"
-back: "A dead-letter queue (DLQ). Source queues can target a DLQ for unprocessed messages, and the DLQ must be in the same AWS account and Region as the source queue."
+front: "A client's order-processing consumers must handle each message once and in order for every customer. Which Amazon Simple Queue Service (Amazon SQS) queue type fits?"
+back: "An SQS FIFO queue. It preserves message order and delivers each message once, and message groups let the customer ID keep each customer's orders in sequence."
 hint: null
 services:
   - "Amazon SQS"
 sources:
-  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
 compares: []
 alternatives:
-  - answer: "Dead-letter queue"
-    note: "Isolating the unconsumed messages helps to determine why processing did not succeed."
-    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
-status: "draft"
+  - answer: "Amazon Kinesis Data Streams with the customer ID as the partition key"
+    note: "Records in a shard are read in order. Each record carries a partition key, and the consumers read the stream themselves."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

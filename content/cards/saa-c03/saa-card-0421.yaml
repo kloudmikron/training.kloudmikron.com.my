@@ -2,20 +2,20 @@ id: "saa-card-0421"
 deck: "SAA-C03/d3/Amazon VPC"
 bullet: "3.4.k2"
 type: "scenario"
-front: "What two parts does each route in an Amazon VPC route table specify?"
-back: "A destination, which is a CIDR block or a prefix list, and a target, such as an internet gateway, NAT gateway, VPC peering connection or VPN connection."
+front: "A client has two VPCs in one Region that need private connectivity, and it expects to add more VPCs and an on-premises network later. Which service should it plan around?"
+back: "AWS Transit Gateway. It is a network transit hub that interconnects VPCs and on-premises networks, so new connections attach to the hub instead of to each other."
 hint: null
 services:
   - "Amazon VPC"
 sources:
-  - "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
 compares: []
 alternatives:
-  - answer: "Destination and target"
-    note: "Traffic is routed to the target according to its destination."
-    source: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
-status: "draft"
+  - answer: "VPC peering"
+    note: "A one-to-one connection between two VPCs and simple for two networks, but transitive peering relationships are not supported."
+    source: "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

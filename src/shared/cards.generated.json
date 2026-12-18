@@ -9136,6 +9136,29 @@
    ]
   },
   {
+   "id": "saa-card-0358",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3",
+    "AWS KMS"
+   ],
+   "type": "scenario",
+   "front": "A client changed a bucket's default encryption to server-side encryption with AWS Key Management Service (AWS KMS) keys. It now needs the objects that were already in the bucket encrypted the same way. What should it do?",
+   "back": "Re-copy the existing objects. Default encryption applies to new uploads, so existing objects keep their encryption type. For many objects, run an Amazon S3 Batch Operations job with the Copy objects action.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Copy each object over itself with a copy request that specifies the KMS key",
+     "note": "Works for a small number of objects, but you must write and run the copy for every object yourself instead of one managed job.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0359",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -9909,6 +9932,227 @@
    ]
   },
   {
+   "id": "saa-card-0394",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "scenario",
+   "front": "A client has end users in a large city far from any AWS Region. It needs compute and storage placed close to those users, with as little infrastructure of its own to run as possible. Which AWS infrastructure option fits best?",
+   "back": "An AWS Local Zone. Local Zones let you place resources such as compute and storage in locations closer to your end users.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Outposts racks installed in a site that the client provides",
+     "note": "AWS installs the Outpost, but the site must be a customer-managed building that meets facility, networking and power requirements. A Local Zone needs no site of the client's.",
+     "source": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0396",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client wants its team administrators to create IAM roles for applications, but the roles must never be granted more than an approved maximum set of permissions. Which AWS Identity and Access Management (IAM) feature sets that limit?",
+   "back": "A permissions boundary. It is a managed policy that sets the maximum permissions an identity-based policy can grant to an IAM role or user.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A service control policy (SCP) in AWS Organizations on the member accounts",
+     "note": "An SCP caps the maximum permissions for every IAM user and role in the accounts it covers, not only the roles that these administrators create.",
+     "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0397",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client has a service control policy (SCP) that allows an action in a member account, yet users still get an access denied error. How should the client grant the access?",
+   "back": "Attach an identity-based policy that allows the action to the users or their role. SCPs only limit what can be allowed. They never grant permissions themselves.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Attach a resource-based policy to the resource being accessed",
+     "note": "Some resources, such as S3 buckets and SQS queues, take resource-based policies that name who may use them. Not every service supports this.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0398",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Directory Service"
+   ],
+   "type": "scenario",
+   "front": "A client wants employees to sign in to AWS applications with their existing on-premises Microsoft Active Directory credentials, with the least setup. Which AWS Directory Service option fits best?",
+   "back": "AD Connector. It is a directory gateway that redirects directory requests to the on-premises Active Directory and does not cache any information in the cloud.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Managed Microsoft AD with a trust relationship to the on-premises domain",
+     "note": "Runs a managed directory in AWS and trusts the existing domain, so users keep their current credentials. It is a larger deployment than a gateway.",
+     "source": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0399",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS PrivateLink"
+   ],
+   "type": "scenario",
+   "front": "A client runs a service in its VPC and wants customers in other VPCs and accounts to reach it privately without an internet gateway, NAT device or public IP address. Which options fit?",
+   "back": "AWS PrivateLink. Host the service behind a Network Load Balancer as an endpoint service. Consumers reach only that service and need no internet gateway, NAT device or public IP address.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-share-your-services.html",
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "VPC peering between the consumer VPCs and the service VPC",
+     "note": "Routes traffic between two VPCs by private IP addresses, but the peered VPCs cannot have overlapping CIDR blocks and peering is one to one.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0401",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "scenario",
+   "front": "A client has a dedicated AWS Direct Connect connection and must encrypt the traffic that crosses it. Which options fit, and which one encrypts between its router and the Direct Connect location at Layer 2?",
+   "back": "MAC Security (MACsec). It is an IEEE standard that provides data confidentiality, integrity and origin authenticity between the client's data center and the Direct Connect location.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Site-to-Site VPN over the Direct Connect connection",
+     "note": "Gives an IPsec-encrypted private connection that crosses the link, but it is a separate VPN to set up and manage rather than link-level encryption.",
+     "source": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0402",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Secrets Manager"
+   ],
+   "type": "scenario",
+   "front": "A client's application has database passwords hard-coded in its source code. It wants the credentials stored outside the code, with automatic rotation for database credentials. Which service fits best?",
+   "back": "AWS Secrets Manager. It manages, retrieves and rotates database credentials, API keys and other secrets, so hard-coded credentials are no longer needed in source code.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Systems Manager Parameter Store with a SecureString parameter",
+     "note": "Keeps the value out of the code and encrypted with AWS KMS. Secrets Manager is recommended for database credentials because it provides automatic rotation.",
+     "source": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0403",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS Anywhere"
+   ],
+   "type": "scenario",
+   "front": "A client wants to keep some containers on its own on-premises servers but manage them from an Amazon ECS cluster. Which options fit?",
+   "back": "Amazon ECS Anywhere. It registers an external instance, such as an on-premises server or virtual machine, to the cluster, which then runs tasks with the EXTERNAL launch type.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon ECS on AWS Outposts, with Outposts hardware at the client's site",
+     "note": "Runs ECS on AWS-provided hardware in the client's facility instead of the client's own servers. AWS Outposts brings native AWS services and infrastructure to on-premises facilities.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-on-outposts.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0404",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client's web tier sits behind a load balancer that keeps sending requests to an instance that has stopped responding. What should the client configure so that traffic reaches only working instances?",
+   "back": "Health checks on the target group. The load balancer tests registered targets and routes requests only to the healthy ones in the enabled Availability Zones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Turn on the Elastic Load Balancing health check type in the Auto Scaling group",
+     "note": "The group then treats a target that the load balancer reports unhealthy as failed and replaces it with a new instance.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0405",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon Aurora cluster has read traffic that rises and falls. It wants the number of Aurora Replicas adjusted automatically by a general scaling service that also covers other resource types. Which service fits?",
+   "back": "Application Auto Scaling. It scales resources of several services, including Aurora replicas, DynamoDB tables and global secondary indexes, and Amazon ECS services.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/application/userguide/what-is-application-auto-scaling.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Aurora Serverless v2 instead of fixed-size replicas",
+     "note": "An on-demand, autoscaling configuration of Aurora that adjusts database capacity automatically as application demand changes.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0406",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -9927,6 +10171,892 @@
      "answer": "Put access keys in the container image",
      "note": "A task IAM role provides the permissions to containers in the task, so keys in the image are not needed.",
      "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0407",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Fargate",
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A client has an existing containerized web service on Amazon EC2 instances. It wants to stop managing those servers but does not want to rewrite the service as functions. Which approach fits best?",
+   "back": "AWS Fargate with Amazon ECS or Amazon EKS. Fargate provides on-demand compute for containers, so there are no virtual machines to provision, configure or scale.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Package the service as an AWS Lambda container image",
+     "note": "Lambda can run a container image, but the image must implement the Lambda runtime API, so the service has to be adapted to run as a function.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0408",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EKS"
+   ],
+   "type": "scenario",
+   "front": "A client runs Kubernetes microservices. It wants AWS to operate the Kubernetes control plane and to avoid managing the worker nodes too. Which option fits best?",
+   "back": "Amazon Elastic Kubernetes Service (Amazon EKS) with AWS Fargate. With EKS standard, AWS manages the Kubernetes control plane, and Fargate runs the pods without virtual machines to provision or scale.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+    "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon EKS with managed node groups",
+     "note": "AWS automates provisioning and lifecycle management of the Amazon EC2 nodes, but the nodes still run in the client's account.",
+     "source": "https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0409",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client needs an IPv4 subnet for about 20 instances and wants the smallest CIDR block that fits. AWS reserves five addresses in every subnet. Which block size should it choose?",
+   "back": "A /27. It has 32 addresses and AWS reserves five, leaving 27 usable. A /28 has 16 addresses and leaves 11 usable, which is too few.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A /26 block",
+     "note": "A /26 also fits the instances with room to spare. The allowed subnet range is from /28 to /16, so a larger block simply uses more of the VPC's address space.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0410",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client's Network Load Balancer has registered targets spread unevenly across two Availability Zones. By default, each load balancer node sends traffic only to targets in its own zone. How can the client even out the distribution?",
+   "back": "Cross-zone load balancing. When it is enabled, each load balancer node distributes traffic across the registered targets in all enabled Availability Zones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Keep cross-zone load balancing off and register the same number of targets in each zone",
+     "note": "With it off, each node sends only to targets in its own zone, so the split follows the number of targets per zone.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0411",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon S3 bucket holds records that users sometimes overwrite or delete by mistake. It wants to recover earlier versions with the least effort. What should it do?",
+   "back": "Turn on S3 Versioning. It keeps multiple variants of an object in the bucket, so earlier versions can be retrieved and restored after an unintended overwrite or delete.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "S3 Object Lock on the bucket",
+     "note": "Helps prevent objects from being deleted or overwritten for a fixed or variable time, using a write-once-read-many model. It blocks changes rather than restoring versions.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0412",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client stores important objects in Amazon S3 and wants them to survive the loss of an entire Availability Zone, without configuring any replication. Which S3 storage class fits?",
+   "back": "S3 Standard. It is designed for 99.999999999 percent durability and to sustain data if an entire Amazon S3 Availability Zone is lost.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "S3 Standard-IA",
+     "note": "Also resilient to the loss of an Availability Zone and suited to long-lived, infrequently accessed data, but S3 charges a retrieval fee for these objects.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0413",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "A client's disaster recovery plan must keep only replicated data and core infrastructure in the recovery Region, with the application servers switched off until a disaster. Which approach fits?",
+   "back": "Pilot light. During recovery you turn on the servers, deploy any additional non-core infrastructure and scale up.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Elastic Disaster Recovery",
+     "note": "A service that continuously replicates source servers to a low-cost staging area in the chosen Region and launches recovery instances when needed.",
+     "source": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0414",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon FSx"
+   ],
+   "type": "scenario",
+   "front": "A machine learning team needs a high-performance file system for training on datasets that are stored in Amazon S3, and its code needs full POSIX support. Which file system fits workloads where speed matters?",
+   "back": "Amazon FSx for Lustre. It is built for fast storage workloads and has full POSIX support, and when linked to an Amazon S3 bucket it presents the S3 objects as files.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html",
+    "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Mountpoint for Amazon S3 on the compute instances",
+     "note": "Mounts the bucket as a local file system with nothing to provision, but it has no file locking and no full POSIX behavior. Use it only if the code can live with that.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0415",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Fargate"
+   ],
+   "type": "scenario",
+   "front": "A team runs interruption-tolerant Amazon ECS tasks and wants spare capacity with no servers to manage. Which option fits, and how much warning do the tasks get when AWS needs the capacity back?",
+   "back": "A two-minute warning. Fargate Spot runs tasks on spare compute capacity, and the tasks are interrupted with a two-minute warning when AWS needs the capacity back.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Run the tasks on Amazon EC2 Spot Instances that the client manages",
+     "note": "Spot Instances use spare EC2 capacity, but the client still provisions and maintains the instances that host the tasks.",
+     "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0416",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's order-processing consumers must handle each message once and in order for every customer. Which Amazon Simple Queue Service (Amazon SQS) queue type fits?",
+   "back": "An SQS FIFO queue. It preserves message order and delivers each message once, and message groups let the customer ID keep each customer's orders in sequence.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Kinesis Data Streams with the customer ID as the partition key",
+     "note": "Records in a shard are read in order. Each record carries a partition key, and the consumers read the stream themselves.",
+     "source": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0417",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "A client runs a multi-instance web tier on Amazon EC2 and wants an instance that fails its health checks to be replaced automatically, with no manual action. What should it use?",
+   "back": "An Amazon EC2 Auto Scaling group. When it finds an instance unhealthy, it replaces it with a new instance to maintain the desired capacity.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Automatic instance recovery on each instance",
+     "note": "Recovers an instance after an underlying issue fails the system status check. The recovered instance keeps its instance ID and IP addresses, but data in volatile memory is lost.",
+     "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0418",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "scenario",
+   "front": "A client has an alarm on high CPU utilization and an alarm on high latency. It wants one notification only when both are in the ALARM state, to cut alert noise. What should it create?",
+   "back": "A composite alarm. Its rule expression references the other alarms as children and evaluates only their states, not metrics directly.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A single alarm on a metric math expression",
+     "note": "One alarm evaluates an expression built from metrics, so no child alarms are needed, but the combined condition must be written as a metric math expression.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create-alarm-on-metric-math-expression.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0419",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Compute Optimizer"
+   ],
+   "type": "scenario",
+   "front": "A company wants rightsizing recommendations for its Amazon EC2 resources based on configuration and utilization data. Which AWS service provides them?",
+   "back": "AWS Compute Optimizer. It analyzes configuration and utilization metrics to give rightsizing recommendations and to find idle resources.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Rightsizing recommendations in AWS Cost Explorer",
+     "note": "Cost Explorer shows rightsizing recommendations alongside its cost analysis, within the Billing and Cost Management console.",
+     "source": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0420",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "scenario",
+   "front": "A DynamoDB table has unpredictable traffic, and the team does not want to plan capacity or configure scaling policies. Which capacity mode fits?",
+   "back": "On-demand mode. It is a serverless option with pay-per-request pricing, so you do not specify expected read and write throughput or configure scaling policies.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Provisioned mode with DynamoDB auto scaling",
+     "note": "Adjusts provisioned throughput as traffic changes, but the team must specify capacity and configure the scaling settings.",
+     "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0421",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client has two VPCs in one Region that need private connectivity, and it expects to add more VPCs and an on-premises network later. Which service should it plan around?",
+   "back": "AWS Transit Gateway. It is a network transit hub that interconnects VPCs and on-premises networks, so new connections attach to the hub instead of to each other.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "VPC peering",
+     "note": "A one-to-one connection between two VPCs and simple for two networks, but transitive peering relationships are not supported.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0424",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client turned on replication to a second S3 bucket and now needs the objects that existed before replication was configured copied too. Which capability does this?",
+   "back": "S3 Batch Replication. It replicates existing objects on demand, including objects that were previously replicated or failed replication, by using a Batch Operations job.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An S3 Batch Operations Copy job to the destination bucket",
+     "note": "Copies each object in a manifest to a bucket in the same or another Region, but it is a plain copy and not a replication configuration.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0425",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "scenario",
+   "front": "A client exchanges business documents with partners over the AS2 protocol and wants them delivered into Amazon S3 without running its own servers. Which AWS service fits?",
+   "back": "AWS Transfer Family. It offers fully managed support for transferring files over SFTP, AS2, FTPS and FTP into and out of AWS storage services, keeping existing client-side configurations.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS B2B Data Interchange for the EDI documents",
+     "note": "Automates transformation of EDI documents to and from JSON and XML. It suits EDI document formats more than plain file exchange.",
+     "source": "https://docs.aws.amazon.com/b2bi/latest/userguide/what-is-b2bi.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0426",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client keeps archived images in Amazon S3 that are read about once a quarter. When an image is needed it must be returned in milliseconds. Which storage class fits best?",
+   "back": "S3 Glacier Instant Retrieval. It is for long-term data that is rarely accessed and requires millisecond retrieval, and the data is available for real-time access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "S3 One Zone-IA",
+     "note": "Millisecond access for infrequently accessed data, but it keeps data in one Availability Zone, so use it only for data the client can re-create.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0427",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A latency-sensitive application needs consistent single-digit millisecond access to frequently read objects in Amazon S3. Which storage class fits?",
+   "back": "S3 Express One Zone. It is the lowest-latency cloud object storage class, and data is redundantly stored on multiple devices within a single Availability Zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "S3 Standard",
+     "note": "The default class, listed for frequently accessed data that needs millisecond access.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0428",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer"
+   ],
+   "type": "scenario",
+   "front": "A client's finance team wants to see and filter its AWS cost trends by service over several months, with no setup beyond opening a tool. Which AWS tool fits?",
+   "back": "AWS Cost Explorer. You can explore usage and costs with the main graph, the Cost Explorer cost and usage reports and the reserved instance reports.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Cost and Usage Reports queried with its own tools",
+     "note": "Gives line items by product, usage type and operation, and can aggregate by the hour, day or month. It is more detail to process than a console graph.",
+     "source": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0429",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "scenario",
+   "front": "A client must keep its application data inside one country for compliance and wants AWS-run infrastructure. Which choice fits best?",
+   "back": "Run it in an AWS Region located in that country. A Region is a physical location in the world that has multiple Availability Zones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Outposts in the client's own facility in that country",
+     "note": "Puts AWS infrastructure on the client's premises, but the client provides the site, and AWS operates and manages the capacity as part of an AWS Region.",
+     "source": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0430",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A client's lightly used API sees short, unpredictable spikes on a fleet of Amazon EC2 instances. It wants to stop paying for idle servers and managing capacity. Which service fits best?",
+   "back": "AWS Lambda. It runs code in response to events or API calls and handles server maintenance, capacity provisioning, scaling and patching of the underlying infrastructure.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon EC2 Auto Scaling group sized to demand",
+     "note": "Keeps the correct number of EC2 instances available for the load, but the workload still runs on instances.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0432",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "scenario",
+   "front": "A client's production Amazon Aurora database must keep serving after the loss of an Availability Zone, with automatic failover. Which design fits?",
+   "back": "Aurora Replicas in other Availability Zones. If the primary instance fails, an Aurora Replica is promoted to primary, and the replicas can serve reads too.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Aurora Global Database with a secondary Region",
+     "note": "Adds recovery from Region-wide outages, with a new primary Region available more quickly than traditional replication. It goes beyond what an Availability Zone failure needs.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0433",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost and Usage Report"
+   ],
+   "type": "scenario",
+   "front": "A client tags its resources with a Project key and wants costs grouped by project in its billing reports. What must it do in the Billing and Cost Management console?",
+   "back": "Activate the Project tag key as a cost allocation tag. Activating or deactivating a tag key affects all tag values that share the same key.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Define AWS Cost Categories rules that group costs",
+     "note": "Rules map costs into categories such as teams or projects, as an allocation method of its own.",
+     "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0436",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client needs a copy of an Amazon RDS DB snapshot stored in a second AWS Region for disaster recovery. Which action fits?",
+   "back": "Copy the DB snapshot to the second AWS Region. Amazon RDS can copy snapshots to another AWS Region or account in a single step.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Backup plan with a cross-Region copy action",
+     "note": "AWS Backup can copy backups to another Region on demand or on a schedule, so the copy is part of the plan rather than a separate step.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0437",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client wants Amazon EBS snapshots of its volumes created every day and deleted automatically after 30 days. Which service fits best?",
+   "back": "Amazon Data Lifecycle Manager. A lifecycle policy automates the creation, retention and deletion of Amazon EBS snapshots.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Backup plan with a daily rule and a 30-day retention period",
+     "note": "A backup rule sets the schedule and the retention, and the same plan can also protect other supported resource types.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0438",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client's application servers in a private subnet must download operating system updates from the internet, and no host on the internet may start a connection to them. Which VPC component should provide the outbound access?",
+   "back": "A public NAT gateway. Resources in a private subnet have no direct route to an internet gateway, so they need a NAT device to reach the public internet.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Regional NAT gateway",
+     "note": "It automatically expands across Availability Zones based on where the workload runs, so the client does not create a gateway per zone itself.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0439",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "scenario",
+   "front": "A client wants to coordinate several AWS Lambda functions as a workflow with branching, defined as a state machine, without writing the coordination code itself. Which service fits best?",
+   "back": "AWS Step Functions. You create workflows, defined as state machines, that coordinate AWS services such as Lambda functions, so the coordination logic is not written in application code.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Managed Workflows for Apache Airflow (Amazon MWAA)",
+     "note": "A managed service for Apache Airflow workflows, a good fit when the team already writes its workflows for Airflow.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0440",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "scenario",
+   "front": "A client's application reads from an Amazon DynamoDB table and needs response times in microseconds, with as few application changes as possible. Which service fits?",
+   "back": "DynamoDB Accelerator (DAX). It is a DynamoDB-compatible caching service that reduces response times for eventually consistent reads from single-digit milliseconds to microseconds.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon ElastiCache as a cache that the application code manages",
+     "note": "A managed, distributed in-memory data store or cache environment, which is not specific to DynamoDB.",
+     "source": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0441",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SNS"
+   ],
+   "type": "scenario",
+   "front": "A client wants a publisher to send a message once and have it pushed to many subscribers, using a fully managed service. Which service fits?",
+   "back": "Amazon SNS. Publishers send messages to a topic, and the service delivers them from publishers to subscribers, which lets applications send time-critical messages to multiple subscribers through a push mechanism.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+    "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon EventBridge with an event bus and rules",
+     "note": "An event source sends events to an event bus, and each event that matches a rule is sent to that rule's targets, so one event can reach several targets.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0443",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's production Amazon RDS database instance must fail over automatically to a standby in another Availability Zone. Which deployment option fits?",
+   "back": "A Multi-AZ DB instance deployment. RDS automatically provisions and maintains a synchronous standby replica in a different Availability Zone, but you can't use the standby to serve read traffic.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Multi-AZ DB cluster deployment",
+     "note": "A high availability deployment mode with a writer DB instance and two reader DB instances in three separate Availability Zones. The readers add capacity for read workloads.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0444",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client's private subnets in three Availability Zones share one NAT gateway, and a failure of that zone cuts off internet access for all of them. How should it improve resiliency?",
+   "back": "Create a NAT gateway in each Availability Zone and configure the routing so that resources use the NAT gateway in the same Availability Zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Regional NAT gateway",
+     "note": "It automatically expands and contracts across Availability Zones based on workload presence, so one gateway offers high availability without a gateway per zone.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0445",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A legacy application's customers have the application's public IPv4 address on an allow list, and the instance behind it may be replaced. Which feature keeps the address the same?",
+   "back": "An Elastic IP address. It is a static, public IPv4 address that you can associate with any instance or network interface in any VPC in your AWS account.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-eips.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Network Load Balancer with an Elastic IP address for each subnet",
+     "note": "An internet-facing Network Load Balancer can use an Elastic IP address that you specify for each subnet, so customers connect to the same addresses while targets change.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0446",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "scenario",
+   "front": "A client needs a managed service to collect large volumes of data records from many producers in real time so that several applications can process them. Which service fits?",
+   "back": "Amazon Kinesis Data Streams. Producers push data directly into a stream, and the data is available for processing in seconds, including real-time metrics and reporting.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
+     "note": "A fully managed service for Apache Kafka, a fit when the producers and consumers already use the Apache Kafka APIs.",
+     "source": "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0447",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client runs a clustered application on several Nitro-based instances in one Availability Zone. All of the instances must read and write the same block volume at the same time. Which Amazon EBS capability should it use?",
+   "back": "Amazon EBS Multi-Attach on a Provisioned IOPS SSD volume. It attaches a single volume to multiple instances in the same Availability Zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon EFS file system",
+     "note": "A shared file system that many instances can mount, instead of a shared block volume. A Regional file system stores data across multiple Availability Zones.",
+     "source": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0448",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Outposts"
+   ],
+   "type": "scenario",
+   "front": "A client must process data locally in its own data center with low latency, and wants to use the same AWS APIs and tools as in the Region. Which AWS offering fits?",
+   "back": "AWS Outposts. An Outpost is a pool of AWS compute and storage capacity deployed at the customer site and operated by AWS as part of a Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon ECS Anywhere",
+     "note": "Registers an on-premises server or VM as an external instance in an Amazon ECS cluster, so the client keeps its own hardware and runs containers only.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0449",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Redshift"
+   ],
+   "type": "scenario",
+   "front": "A client needs to run complex SQL analytics on petabytes of structured data that is loaded into a managed data warehouse. Which AWS service fits?",
+   "back": "Amazon Redshift, a fully managed, petabyte-scale data warehouse service in the cloud.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Athena",
+     "note": "Queries data directly in Amazon S3 with standard SQL, so nothing is loaded into a warehouse first. It is serverless, with no infrastructure to manage.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0451",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client's critical database needs the highest-performance EBS storage for IOPS-intensive workloads that require low latency. Which volume category should it choose?",
+   "back": "Provisioned IOPS SSD volumes (io2, io1, or io2a). They are the highest-performance EBS volumes, for critical, IOPS-intensive, low-latency workloads.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "General Purpose SSD (gp3) volume",
+     "note": "Balances price and performance for a wide variety of transactional workloads and is recommended for most workloads, rather than the most demanding IOPS needs.",
+     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0453",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer"
+   ],
+   "type": "scenario",
+   "front": "A client wants to be alerted when its spend pattern is unusual, using machine learning that accounts for seasonality, without setting a fixed threshold. Which AWS Cost Management feature fits?",
+   "back": "AWS Cost Anomaly Detection. It uses machine learning models to detect and alert on anomalous spend patterns in your deployed AWS services.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Budgets",
+     "note": "Alerts on actual or forecasted spend against a budget amount that you set, so you define the threshold yourself.",
+     "source": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0454",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Aurora Serverless"
+   ],
+   "type": "scenario",
+   "front": "A client's relational database has highly variable and unpredictable activity, with sudden surges. It wants capacity measured in units that scale with the load. Which Aurora option fits?",
+   "back": "Aurora Serverless v2. Capacity is measured in Aurora capacity units (ACUs), and you set a minimum and maximum range for the database.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Aurora provisioned cluster",
+     "note": "Capacity is tied to the DB instance class that you choose for each instance, rather than a range of capacity units that moves with the load.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
     }
    ]
   }

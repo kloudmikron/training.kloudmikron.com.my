@@ -2,8 +2,8 @@ id: "saa-card-0397"
 deck: "SAA-C03/d1/AWS Organizations"
 bullet: "1.1.s4"
 type: "scenario"
-front: "A client attached a service control policy (SCP) that allows an action to a member account, but its users still receive an access denied error. What is missing?"
-back: "SCPs do not grant permissions. They only limit what can be allowed. Users still need identity-based or resource-based policies that grant the access."
+front: "A client has a service control policy (SCP) that allows an action in a member account, yet users still get an access denied error. How should the client grant the access?"
+back: "Attach an identity-based policy that allows the action to the users or their role. SCPs only limit what can be allowed. They never grant permissions themselves."
 hint: null
 services:
   - "AWS Organizations"
@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
 compares: []
 alternatives:
-  - answer: "Attach a second SCP with the same action"
-    note: "SCPs set limits. The principals still need identity-based or resource-based policies for permissions to be granted."
-    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
-status: "draft"
+  - answer: "Attach a resource-based policy to the resource being accessed"
+    note: "Some resources, such as S3 buckets and SQS queues, take resource-based policies that name who may use them. Not every service supports this."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

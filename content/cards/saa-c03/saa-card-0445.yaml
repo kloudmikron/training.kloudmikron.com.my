@@ -1,0 +1,21 @@
+id: "saa-card-0445"
+deck: "SAA-C03/d2/Amazon EC2"
+bullet: "2.2.s7"
+type: "scenario"
+front: "A legacy application's customers have the application's public IPv4 address on an allow list, and the instance behind it may be replaced. Which feature keeps the address the same?"
+back: "An Elastic IP address. It is a static, public IPv4 address that you can associate with any instance or network interface in any VPC in your AWS account."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-eips.html"
+compares: []
+alternatives:
+  - answer: "A Network Load Balancer with an Elastic IP address for each subnet"
+    note: "An internet-facing Network Load Balancer can use an Elastic IP address that you specify for each subnet, so customers connect to the same addresses while targets change."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

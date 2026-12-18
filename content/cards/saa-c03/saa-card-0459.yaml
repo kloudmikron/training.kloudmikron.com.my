@@ -1,0 +1,21 @@
+id: "saa-card-0459"
+deck: "SAA-C03/d4/AWS Cost Explorer"
+bullet: "4.2.k4"
+type: "scenario"
+front: "A client wants to view and analyze its costs and usage over time with graphs and filters, to find which service drove a rise in spend. Which AWS tool fits?"
+back: "AWS Cost Explorer. It is a tool to view and analyze your costs and usage, using graphs, reports, and filters."
+hint: null
+services:
+  - "AWS Cost Explorer"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+compares: []
+alternatives:
+  - answer: "AWS Cost and Usage Reports"
+    note: "Contains the most comprehensive set of cost and usage data available, published to an S3 bucket that you own, broken down by hour, day, or month."
+    source: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

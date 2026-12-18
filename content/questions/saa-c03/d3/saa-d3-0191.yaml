@@ -1,0 +1,42 @@
+id: "saa-d3-0191"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k1"
+services:
+  - "AWS Wavelength"
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A mobile game studio needs its game servers to respond with very low latency to players who connect through a communications service provider's 5G network. The studio wants to keep using Amazon EC2 and the same AWS APIs, and the servers must run at the edge of that provider's network. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Deploy the game servers on EC2 instances in a Local Zone in a nearby metropolitan area"
+  - id: "b"
+    text: "Deploy the game servers on EC2 instances in a second AWS Region that is closest to the players"
+  - id: "c"
+    text: "Deploy the game servers on EC2 instances in a Wavelength Zone"
+  - id: "d"
+    text: "Deploy the game servers on EC2 instances in another Availability Zone of the parent Region"
+correct:
+  - "c"
+explanation: "AWS Wavelength deploys standard AWS compute and storage services, such as EC2 instances, to the edge of communications service providers' networks. A VPC can be extended to a Wavelength Zone, which stays connected to the AWS services in the parent Region."
+whyWrong:
+  a: "A Local Zone places compute and storage close to large population and industry centers to give users low-latency access. Wavelength, not a Local Zone, is the infrastructure that deploys compute to the edge of communications service providers' networks, as the requirement states."
+  b: "Another Region is still a set of Availability Zones in an AWS data center location. It does not place EC2 instances at the edge of the provider's 5G network, so the placement requirement is not met."
+  d: "Availability Zones are data centers inside the Region, not inside a provider's 5G network. Wavelength is the infrastructure type that places compute at the edge of communications service providers' networks."
+sources:
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+tags:
+  - "wavelength"
+  - "edge"
+  - "global-infrastructure"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

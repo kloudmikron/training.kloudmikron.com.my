@@ -2,20 +2,20 @@ id: "saa-card-0432"
 deck: "SAA-C03/d4/Amazon RDS"
 bullet: "4.2.s4"
 type: "scenario"
-front: "In a Multi-AZ DB cluster deployment for Amazon RDS, how many standby DB instances are there, and can they serve read traffic?"
-back: "Two standby DB instances. They provide failover support and can also serve read traffic."
+front: "A client's production Amazon Aurora database must keep serving after the loss of an Availability Zone, with automatic failover. Which design fits?"
+back: "Aurora Replicas in other Availability Zones. If the primary instance fails, an Aurora Replica is promoted to primary, and the replicas can serve reads too."
 hint: null
 services:
-  - "Amazon RDS"
+  - "Amazon Aurora"
 sources:
-  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
 compares: []
 alternatives:
-  - answer: "Two readable standbys"
-    note: "A Multi-AZ DB instance deployment has one standby that does not serve read traffic."
-    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
-status: "draft"
+  - answer: "An Aurora Global Database with a secondary Region"
+    note: "Adds recovery from Region-wide outages, with a new primary Region available more quickly than traditional replication. It goes beyond what an Availability Zone failure needs."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

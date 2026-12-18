@@ -1,0 +1,21 @@
+id: "saa-card-0436"
+deck: "SAA-C03/d1/Amazon RDS"
+bullet: "1.3.s5"
+type: "scenario"
+front: "A client needs a copy of an Amazon RDS DB snapshot stored in a second AWS Region for disaster recovery. Which action fits?"
+back: "Copy the DB snapshot to the second AWS Region. Amazon RDS can copy snapshots to another AWS Region or account in a single step."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html"
+compares: []
+alternatives:
+  - answer: "An AWS Backup plan with a cross-Region copy action"
+    note: "AWS Backup can copy backups to another Region on demand or on a schedule, so the copy is part of the plan rather than a separate step."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

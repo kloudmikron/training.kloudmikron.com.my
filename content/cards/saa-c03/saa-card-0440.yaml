@@ -1,0 +1,21 @@
+id: "saa-card-0440"
+deck: "SAA-C03/d2/Amazon DynamoDB"
+bullet: "2.1.s6"
+type: "scenario"
+front: "A client's application reads from an Amazon DynamoDB table and needs response times in microseconds, with as few application changes as possible. Which service fits?"
+back: "DynamoDB Accelerator (DAX). It is a DynamoDB-compatible caching service that reduces response times for eventually consistent reads from single-digit milliseconds to microseconds."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+compares: []
+alternatives:
+  - answer: "Amazon ElastiCache as a cache that the application code manages"
+    note: "A managed, distributed in-memory data store or cache environment, which is not specific to DynamoDB."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

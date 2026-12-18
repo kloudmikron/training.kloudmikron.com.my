@@ -2,20 +2,21 @@ id: "saa-card-0408"
 deck: "SAA-C03/d2/Amazon EKS"
 bullet: "2.1.k4"
 type: "scenario"
-front: "A client runs microservices on Kubernetes and does not want to install and operate the Kubernetes control plane itself. Which AWS service should it use?"
-back: "Amazon Elastic Kubernetes Service (Amazon EKS). In standard mode, AWS manages the Kubernetes control plane when you create a cluster."
+front: "A client runs Kubernetes microservices. It wants AWS to operate the Kubernetes control plane and to avoid managing the worker nodes too. Which option fits best?"
+back: "Amazon Elastic Kubernetes Service (Amazon EKS) with AWS Fargate. With EKS standard, AWS manages the Kubernetes control plane, and Fargate runs the pods without virtual machines to provision or scale."
 hint: null
 services:
   - "Amazon EKS"
 sources:
   - "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
 compares: []
 alternatives:
-  - answer: "Install Kubernetes on Amazon EC2 instances"
-    note: "That leaves the control plane to the client, while EKS standard has AWS manage it."
-    source: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
-status: "draft"
+  - answer: "Amazon EKS with managed node groups"
+    note: "AWS automates provisioning and lifecycle management of the Amazon EC2 nodes, but the nodes still run in the client's account."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

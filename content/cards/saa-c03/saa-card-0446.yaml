@@ -1,0 +1,21 @@
+id: "saa-card-0446"
+deck: "SAA-C03/d2/Amazon Kinesis Data Streams"
+bullet: "2.2.s8"
+type: "scenario"
+front: "A client needs a managed service to collect large volumes of data records from many producers in real time so that several applications can process them. Which service fits?"
+back: "Amazon Kinesis Data Streams. Producers push data directly into a stream, and the data is available for processing in seconds, including real-time metrics and reporting."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+compares: []
+alternatives:
+  - answer: "Amazon Managed Streaming for Apache Kafka (Amazon MSK)"
+    note: "A fully managed service for Apache Kafka, a fit when the producers and consumers already use the Apache Kafka APIs."
+    source: "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

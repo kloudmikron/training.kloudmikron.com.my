@@ -1,0 +1,21 @@
+id: "saa-card-0453"
+deck: "SAA-C03/d4/AWS Cost Anomaly Detection"
+bullet: "4.2.k1"
+type: "scenario"
+front: "A client wants to be alerted when its spend pattern is unusual, using machine learning that accounts for seasonality, without setting a fixed threshold. Which AWS Cost Management feature fits?"
+back: "AWS Cost Anomaly Detection. It uses machine learning models to detect and alert on anomalous spend patterns in your deployed AWS services."
+hint: null
+services:
+  - "AWS Cost Explorer"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+compares: []
+alternatives:
+  - answer: "AWS Budgets"
+    note: "Alerts on actual or forecasted spend against a budget amount that you set, so you define the threshold yourself."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

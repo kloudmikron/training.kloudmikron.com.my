@@ -1,0 +1,21 @@
+id: "saa-card-0458"
+deck: "SAA-C03/d4/AWS Budgets"
+bullet: "4.1.s8"
+type: "scenario"
+front: "A client wants an email or Amazon SNS alert when its forecasted monthly spend is going to exceed an amount that it sets. Which AWS Cost Management tool fits?"
+back: "AWS Budgets. You can be alerted for both actual (after accruing) and forecasted (before accruing) spend against a budget."
+hint: null
+services:
+  - "AWS Budgets"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+compares: []
+alternatives:
+  - answer: "AWS Cost Anomaly Detection"
+    note: "Uses machine learning models to alert on unusual spend patterns, so no fixed amount is set in advance."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

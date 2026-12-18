@@ -1,0 +1,41 @@
+id: "saa-d1-0181"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s6"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores financial records in an Amazon S3 bucket. Regulations require that every object version be kept unchanged for seven years. During that time no user, including the account root user, may overwrite or delete the object versions. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Enable S3 Object Lock on the bucket and apply a seven-year default retention period in governance mode"
+  - id: "b"
+    text: "Enable S3 Versioning and rely on it to recover any version that a user deletes during the seven years"
+  - id: "c"
+    text: "Add a bucket policy that denies the s3:DeleteObject action for every principal in the account"
+  - id: "d"
+    text: "Enable S3 Object Lock on the bucket and apply a seven-year default retention period in compliance mode"
+correct:
+  - "d"
+explanation: "S3 Object Lock provides write-once-read-many (WORM) protection with retention periods. In compliance mode, a protected object version cannot be overwritten or deleted by any user, including the root user, and its retention mode cannot be changed or its period shortened. A default retention period applies this to every new object version in the bucket."
+whyWrong:
+  a: "In governance mode, users that have special permissions can override or remove the retention settings. The requirement says that no user may do so, which only compliance mode provides."
+  b: "S3 Versioning keeps earlier versions, and a simple DELETE request only adds a delete marker. It sets no retention period, so it does not stop a user who has permission from deleting object versions."
+  c: "A bucket policy controls access to the bucket. It does not apply a retention period to the object versions, which is the S3 Object Lock feature that the regulations call for."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+tags:
+  - "object-lock"
+  - "data-retention"
+  - "s3"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

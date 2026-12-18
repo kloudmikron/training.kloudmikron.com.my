@@ -1,0 +1,21 @@
+id: "saa-card-0435"
+deck: "SAA-C03/d1/AWS CloudHSM"
+bullet: "1.3.k4"
+type: "scenario"
+front: "A client must generate and store its encryption keys in a single-tenant hardware security module that it controls. Which AWS service provides this?"
+back: "AWS CloudHSM. It offers standards-compliant, single-tenant hardware security modules (HSMs) that are FIPS 140-2 or FIPS 140-3 Level 3 validated for clusters in FIPS mode."
+hint: null
+services:
+  - "AWS CloudHSM"
+sources:
+  - "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+compares: []
+alternatives:
+  - answer: "An AWS KMS custom key store backed by an AWS CloudHSM cluster"
+    note: "AWS KMS generates and stores the key material in an AWS CloudHSM cluster that the client owns and manages, so applications keep using AWS KMS."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

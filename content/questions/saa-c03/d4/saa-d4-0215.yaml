@@ -1,0 +1,42 @@
+id: "saa-d4-0215"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k3"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs three microservices on Amazon ECS behind one domain name. Requests for /orders, /payments, and /users must go to three different target groups. The company wants a single load balancer for the application and the same host name for all paths. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create Amazon Route 53 latency-based routing records that send each path to its own service"
+  - id: "b"
+    text: "Create an Application Load Balancer with listener rules that use host-header conditions"
+  - id: "c"
+    text: "Create an Application Load Balancer with listener rules that use path-pattern conditions"
+  - id: "d"
+    text: "Create a Network Load Balancer with listener rules that match the URL path of each request"
+correct:
+  - "c"
+explanation: "An Application Load Balancer rule can use a path-pattern condition to route requests based on the path in the request URL. Each rule forwards matching requests to a target group, so one load balancer can serve all three services under one host name."
+whyWrong:
+  a: "Latency-based routing serves requests from the AWS Region with the lowest latency for the user. It does not look at the URL path and cannot send different paths to different services."
+  b: "Host-header conditions route on the host name in the request. All three services share one host name, so host-header rules cannot tell them apart. The path-pattern condition is the one that matches URL paths."
+  d: "A Network Load Balancer functions at the fourth layer of the OSI model and selects a target for the connection. It does not evaluate URL paths, so it cannot route by path."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+tags:
+  - "alb"
+  - "path-routing"
+  - "load-balancing"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"
