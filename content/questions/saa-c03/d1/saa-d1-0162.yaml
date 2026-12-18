@@ -1,0 +1,41 @@
+id: "saa-d1-0162"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s7"
+services:
+  - "AWS Certificate Manager (ACM)"
+  - "Elastic Load Balancing (ELB)"
+  - "Amazon Route 53"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's Application Load Balancer serves HTTPS with a certificate that was bought from a third-party certificate authority and imported into AWS Certificate Manager (ACM). The certificate expired twice because renewal was missed. The company hosts its domain in Amazon Route 53 and wants certificate renewal to need no manual work. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Keep the imported certificate and turn on ACM managed renewal for it so that ACM renews it before expiry"
+  - id: "b"
+    text: "Request a public ACM certificate by using email validation and approve the renewal messages when they arrive"
+  - id: "c"
+    text: "Create an Amazon EventBridge rule that starts an AWS Lambda function each year to import a newly bought certificate"
+  - id: "d"
+    text: "Request a public ACM certificate for the domain by using DNS validation with the record in Route 53, and attach it to the load balancer"
+correct:
+  - "d"
+explanation: "ACM renews Amazon-issued certificates automatically when they use DNS validation and the validation record stays in place. Route 53 can hold the record, so the company does no renewal work. Imported certificates are not eligible for managed renewal, so replacing the imported certificate with an ACM-issued one removes the manual step."
+whyWrong:
+  a: "Imported certificates are not eligible for ACM managed renewal, so turning it on is not possible. The company would still have to replace the certificate itself."
+  b: "With email validation, ACM sends email notices as expiration approaches instead of renewing automatically. Someone must still act, so the manual work remains."
+  c: "This builds and maintains custom automation and still depends on buying and delivering a new certificate every year. ACM can renew its own certificates without it."
+sources:
+  - "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+tags:
+  - "acm"
+  - "certificate-renewal"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

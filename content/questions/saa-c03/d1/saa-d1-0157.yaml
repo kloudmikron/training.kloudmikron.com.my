@@ -1,0 +1,42 @@
+id: "saa-d1-0157"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k6"
+services:
+  - "AWS WAF"
+  - "Amazon CloudFront"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a product catalog website behind an Amazon CloudFront distribution that is protected by AWS WAF. Scrapers copy the catalog and slow the site for customers. Some scrapers identify themselves as bots, and others imitate normal browsers. The company wants to monitor, block, or rate limit bot traffic, including bots that do not identify themselves, with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Write custom AWS WAF rules that match the User-Agent header of each known scraper"
+  - id: "b"
+    text: "Turn on AWS Shield Advanced for the distribution so that it blocks scraper traffic"
+  - id: "c"
+    text: "Add the AWS WAF Bot Control managed rule group to the web ACL at the targeted inspection level"
+  - id: "d"
+    text: "Add the AWS WAF Bot Control managed rule group to the web ACL at the common inspection level only"
+correct:
+  - "c"
+explanation: "AWS WAF Bot Control is a managed rule group that lets you monitor, block, or rate limit bots such as scrapers and crawlers. The common inspection level detects bots that identify themselves. The targeted level adds protection against bots that do not identify themselves, including challenges. Because it is a managed rule group, there are no custom rules to maintain."
+whyWrong:
+  a: "The sender chooses the User-Agent value, so scrapers that imitate browsers pass the rule. The company would also have to maintain the list of scrapers by hand."
+  b: "AWS Shield Advanced provides protection against distributed denial of service (DDoS) attacks. It is not a bot management feature, so it does not classify scrapers or let you challenge them."
+  d: "The common level detects self-identifying bots with traditional techniques. It does not add the targeted detection and challenges needed for scrapers that imitate normal browsers."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-bot-control.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-bot-control-rg-using.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+tags:
+  - "bot-control"
+  - "web-acl"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

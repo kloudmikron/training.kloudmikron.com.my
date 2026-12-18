@@ -1,0 +1,41 @@
+id: "saa-d1-0159"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s1"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs the same web server layer in six Amazon Virtual Private Cloud (Amazon VPC) networks in one AWS Region and one AWS account. All servers need identical security group rules. Administrators currently copy every rule change into six separate security groups. The company wants to manage the rules in one place with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create one security group and associate it with all six VPCs by using the security group VPC associations feature"
+  - id: "b"
+    text: "Create a managed prefix list that contains the rules and reference the prefix list in the network ACL of each VPC"
+  - id: "c"
+    text: "Create one security group in a single VPC and use its ID as the source in the rules of the security groups in the other five VPCs"
+  - id: "d"
+    text: "Attach one network ACL to the subnets in all six VPCs and move the rules into it"
+correct:
+  - "a"
+explanation: "Security group VPC associations let you associate one security group with multiple VPCs in the same Region. You maintain a single set of rules, and every associated VPC uses it. The VPCs must be in the same Region, and a default security group cannot be associated with another VPC."
+whyWrong:
+  b: "A managed prefix list holds CIDR blocks that can be referenced in security group rules and route tables. It does not hold complete security group rules, so each VPC would still need its own security group."
+  c: "Referencing a security group as a source allows traffic from instances associated with that group. It does not share rules, and each VPC would still need its own security group to maintain."
+  d: "A network ACL belongs to one VPC and is associated with subnets in that VPC. One network ACL cannot be attached to the subnets of six VPCs."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-assoc.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+tags:
+  - "security-groups"
+  - "vpc-associations"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

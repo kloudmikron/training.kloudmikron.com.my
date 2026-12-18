@@ -1,0 +1,22 @@
+id: "saa-card-0335"
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.k3"
+type: "scenario"
+front: "A client runs a multiplayer game server that receives User Datagram Protocol (UDP) traffic from millions of players, with spiky volume. It wants a load balancer that can distribute this traffic to its servers. What should it implement?"
+back: "A Network Load Balancer. It works at the fourth layer, handles millions of requests per second, and its target groups support protocols such as TCP, UDP, and TLS."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+compares: []
+alternatives:
+  - answer: "An Application Load Balancer"
+    note: "Routes HTTP and HTTPS at the application layer and does not distribute UDP game traffic."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

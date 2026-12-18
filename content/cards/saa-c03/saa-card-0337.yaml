@@ -1,0 +1,21 @@
+id: "saa-card-0337"
+deck: "SAA-C03/d3/AWS Glue"
+bullet: "3.5.k4"
+type: "scenario"
+front: "A client keeps new data files in several Amazon Simple Storage Service (Amazon S3) prefixes. It wants the table definitions in its data catalog to be created and updated automatically as the file layout changes. What should it implement?"
+back: "An AWS Glue crawler. It scans the data stores, infers the schema, and creates or updates tables in the AWS Glue Data Catalog on a schedule or on demand."
+hint: null
+services:
+  - "AWS Glue"
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+compares: []
+alternatives:
+  - answer: "Write table definitions by hand for each prefix"
+    note: "Needs manual updates every time a file layout changes."
+    source: "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

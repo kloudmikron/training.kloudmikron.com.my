@@ -1,0 +1,43 @@
+id: "saa-d1-0160"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s3"
+services:
+  - "AWS WAF"
+  - "Amazon CloudFront"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A retailer serves its website through an Amazon CloudFront distribution. Because of local regulations, requests from two specific countries must be blocked only for URLs that begin with /checkout. Visitors from those countries must still be able to browse the rest of the site. The retailer wants the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Require CloudFront signed URLs for the /checkout path so that only approved visitors receive a valid URL"
+  - id: "b"
+    text: "Associate an AWS WAF web ACL with the distribution and add a rule that blocks requests that match both the two countries and the /checkout path"
+  - id: "c"
+    text: "Turn on CloudFront geographic restrictions and add the two countries to the block list for the distribution"
+  - id: "d"
+    text: "Configure an origin access control (OAC) on the origin so that it denies requests that come from the two countries"
+correct:
+  - "b"
+explanation: "An AWS WAF geo match statement can be combined with other conditions, such as a URI path match, in one rule. That lets the retailer block the two countries only for /checkout. CloudFront geographic restrictions apply at the country level to all files in a distribution, so they cannot target one path."
+whyWrong:
+  a: "Signed URLs control who may use a URL, not where the viewer is located. They would add work for the application and would not block requests by country."
+  c: "CloudFront geographic restrictions apply to every file in the distribution. Visitors from the two countries would be blocked from the whole site, not only from /checkout."
+  d: "Origin access control sends authenticated requests from CloudFront to an Amazon S3 origin. It does not evaluate the viewer's country, so it cannot block requests by geography."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+tags:
+  - "geo-match"
+  - "geo-restriction"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,22 @@
+id: "saa-card-0314"
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s1"
+type: "scenario"
+front: "A client's IAM users call the AWS API with access keys. The client wants them to be able to terminate Amazon Elastic Compute Cloud (Amazon EC2) instances only after authenticating with multi-factor authentication (MFA). What should it implement?"
+back: "An IAM policy that allows the action only when aws:MultiFactorAuthPresent is true. Users call AWS Security Token Service (AWS STS) with an MFA code to get temporary credentials, because long-term credentials such as access keys do not include that key."
+hint: null
+services:
+  - "IAM"
+  - "AWS STS"
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html"
+compares: []
+alternatives:
+  - answer: "Turn on MFA for each user's console sign-in only"
+    note: "Console MFA does not cover calls made with long-term access keys, which carry no MFA context."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

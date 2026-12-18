@@ -2,18 +2,18 @@ id: "saa-card-0297"
 deck: "SAA-C03/d3/AWS DMS"
 bullet: "3.3.k6"
 type: "scenario"
-front: "A client must move a live MySQL database from Amazon EC2 to Amazon RDS for MySQL with as little downtime as possible. What should it implement?"
-back: "AWS Database Migration Service (AWS DMS) with a full load plus ongoing replication. The target stays in sync with the source, so cutover needs only a short pause."
+front: "A client is moving an Oracle database to Amazon Aurora PostgreSQL, a different database engine. Before the data moves, it must convert the schema and database objects to the new engine. What should it implement?"
+back: "The AWS Schema Conversion Tool (AWS SCT). It converts the source schema to the target engine, then AWS Database Migration Service (AWS DMS) moves the data in a heterogeneous migration."
 hint: null
 services:
   - "AWS DMS"
 sources:
-  - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+  - "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
 compares: []
 alternatives:
-  - answer: "Back up the database, store the file on Amazon S3 and restore it into a new RDS for MySQL instance"
-    note: "Simple and uses built-in tools, but changes made after the backup are lost unless the application is paused."
-    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html"
+  - answer: "Run an AWS DMS task without converting the schema first"
+    note: "DMS moves data, but the target tables and objects must already exist in the new engine's format."
+    source: "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
 status: "draft"
 author: "quill"
 reviewer: null

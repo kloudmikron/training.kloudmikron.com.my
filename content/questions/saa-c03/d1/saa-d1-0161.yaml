@@ -1,0 +1,40 @@
+id: "saa-d1-0161"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s2"
+services:
+  - "AWS Systems Manager"
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs Amazon EC2 instances in private subnets. The security team has removed inbound rules for port 22 and does not want to run a bastion host. Administrators must still open shell sessions to the instances, and the company must keep a record of the commands that were run. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Open port 22 only to the office IP address range and collect the SSH logs from each instance"
+  - id: "b"
+    text: "Install a third-party remote access agent on each instance and store its logs on the local disk"
+  - id: "c"
+    text: "Use AWS Systems Manager Session Manager and send the session logs to Amazon S3 or Amazon CloudWatch Logs"
+  - id: "d"
+    text: "Place a bastion host in a public subnet and record the commands in its shell history"
+correct:
+  - "c"
+explanation: "Session Manager provides browser-based or AWS CLI shell access to managed nodes without inbound ports, bastion hosts, or SSH keys. Access is controlled with IAM, and session activity can be logged to Amazon S3 or Amazon CloudWatch Logs, which gives the record of commands. The instances stay in private subnets."
+whyWrong:
+  a: "Opening port 22 reverses the security team's change. Collecting logs from every instance adds work, and local logs are easy to lose when an instance is replaced."
+  b: "A third-party agent adds licensing, installation, and patching work on every instance. Local-disk logs are not centralized, so they do not give a reliable audit record."
+  d: "The company has already decided not to run a bastion host. A bastion host would also need patching, key management, and an inbound path, which adds overhead."
+sources:
+  - "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+tags:
+  - "session-manager"
+  - "private-subnet"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0351"
+deck: "SAA-C03/d4/AWS Compute Optimizer"
+bullet: "4.2.s6"
+type: "scenario"
+front: "A client wants right-sizing recommendations for its AWS Lambda functions and Amazon ECS services on AWS Fargate, using the same service it uses for Amazon EC2 instances. What should it implement?"
+back: "AWS Compute Optimizer. It analyzes utilization metrics and covers resource types including EC2 instances, Lambda functions, ECS services on Fargate, and EBS volumes."
+hint: null
+services:
+  - "AWS Compute Optimizer"
+sources:
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+compares: []
+alternatives:
+  - answer: "Review each service's metrics by hand"
+    note: "Possible, but it gives no recommendations and does not scale across many resources."
+    source: "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,41 @@
+id: "saa-d3-0165"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s2"
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Amazon CloudWatch"
+  - "Amazon SQS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's worker instances in an Auto Scaling group process jobs from an Amazon SQS queue. Job volume varies widely during the day. The company wants the number of instances to follow the amount of work waiting, so that each instance has a similar number of messages to process, with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a scheduled action that raises the desired capacity every morning and lowers it every evening"
+  - id: "b"
+    text: "Create a step scaling policy that adds one instance whenever the queue receives a message and removes it afterward"
+  - id: "c"
+    text: "Create a target tracking scaling policy on a backlog-per-instance metric calculated from the queue length and the group's instance count"
+  - id: "d"
+    text: "Create a target tracking scaling policy on the average CPU utilization of the instances in the Auto Scaling group"
+correct:
+  - "c"
+explanation: "For queue workers, the amount of work waiting is a better signal than CPU. The backlog per instance, which is the queue length divided by the number of running instances, tells you how much work each instance faces. A target tracking policy keeps that value near a target, so capacity grows and shrinks with the queue and stays proportional to the load."
+whyWrong:
+  a: "Scheduled actions follow a fixed timetable. They cannot react to unpredictable changes in job volume, so capacity would be too high or too low during the day."
+  b: "Adding one instance for each message cannot track a changing backlog and would launch far too many instances. A policy based on backlog per instance adjusts proportionally."
+  d: "CPU utilization does not reflect how many messages are waiting. Workers can be idle while the queue grows or busy with a short queue, so scaling lags behind demand."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+tags:
+  - "backlog-per-instance"
+  - "target-tracking"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

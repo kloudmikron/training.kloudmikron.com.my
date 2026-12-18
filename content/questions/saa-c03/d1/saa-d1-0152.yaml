@@ -11,7 +11,7 @@ caseStudyId: null
 stem: "A company has 30 security groups in 6 VPCs in one AWS Region. Each security group allows HTTPS on port 443 only from the same 40 partner CIDR ranges. Partners add or change ranges every week, and updating each security group by hand causes delays and mistakes. The company must keep allowing only those ranges on port 443. Which solution will meet these requirements with the LEAST operational overhead?"
 options:
   - id: "a"
-    text: "Create one security group that holds all 40 ranges and attach it to the instances in all six VPCs"
+    text: "Create a security group in one VPC that holds all 40 ranges and use it as the source in the rules of the security groups in the other VPCs"
   - id: "b"
     text: "Move the partner ranges into network ACL rules on the subnets of each VPC"
   - id: "c"
@@ -22,18 +22,21 @@ correct:
   - "c"
 explanation: "A managed prefix list is a set of CIDR blocks that you can reference in security group rules and route tables. When a partner range changes, you update the prefix list once, and every security group that references it picks up the change. A prefix list applies to the Region where it is created, which fits these six VPCs."
 whyWrong:
-  a: "A security group belongs to a single VPC, so the same group cannot be attached to instances in the other five VPCs. The company would still need to maintain a copy of it in every VPC."
-  b: "Each network ACL still has to be edited separately when a range changes, so the manual work remains. Network ACLs are stateless and have a limited number of rules, which makes 40 ranges hard to maintain."
-  d: "AWS WAF web ACLs protect resources such as Application Load Balancers and CloudFront distributions. They cannot be associated with a security group, so the rule cannot control instance traffic."
+  a: "A rule that names a security group as its source allows traffic from instances that are associated with that group, using their private IP addresses. Partner traffic arrives from external CIDR ranges, so it would not match the rule."
+  b: "Each network ACL still has to be edited separately when a range changes, so the manual work remains. Network ACLs are also stateless, so return traffic needs its own rules."
+  d: "AWS WAF protects resource types such as CloudFront distributions, API Gateway REST APIs, and Application Load Balancers. A security group is not one of those resource types, so a web ACL cannot control instance traffic through it."
 sources:
   - "https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
 tags:
   - "prefix-list"
   - "security-groups"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

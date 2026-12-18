@@ -1,0 +1,21 @@
+id: "saa-card-0319"
+deck: "SAA-C03/d1/Amazon CloudFront"
+bullet: "1.2.s3"
+type: "scenario"
+front: "A client's Amazon CloudFront distribution must be reachable only from viewers in two countries, for every file, and the client wants no extra service to manage. What should it implement?"
+back: "CloudFront geographic restrictions with an allow list of the two countries. They apply at the country level to all files in the distribution, with no additional service."
+hint: null
+services:
+  - "Amazon CloudFront"
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html"
+compares: []
+alternatives:
+  - answer: "An AWS WAF web ACL with a geo match rule"
+    note: "Also blocks by country, but it adds a web ACL to manage and is best when geography must be combined with other conditions."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

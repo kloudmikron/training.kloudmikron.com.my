@@ -1,0 +1,40 @@
+id: "saa-d4-0183"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.s1"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon RDS for PostgreSQL DB instance. The company must be able to restore the database to any point in time during the last 14 days. Before each yearly major release, the company must also keep a copy of the database that is not deleted until the company removes it. The company wants a native RDS solution with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Set the automated backup retention period to 14 days and create a manual DB snapshot before each yearly release"
+  - id: "b"
+    text: "Set the automated backup retention period to 14 days and rely on those backups to keep the yearly release copy"
+  - id: "c"
+    text: "Disable automated backups and create a manual DB snapshot every day, then delete snapshots that are older than 14 days"
+  - id: "d"
+    text: "Run a nightly script on an Amazon EC2 instance that dumps the database to a file in Amazon S3 and keeps the dumps"
+correct:
+  - "a"
+explanation: "Automated backups follow the retention period you specify and let you restore to any point in time within it. Manual snapshots are different: they are not subject to the retention period and do not expire, so they stay until you delete them. Combining a 14-day retention period with a manual snapshot before each release meets both needs without custom tooling."
+whyWrong:
+  b: "Automated backups are removed when they pass the retention period, so the yearly copy would disappear after 14 days. Only a manual snapshot is kept until deleted."
+  c: "Without automated backups there is no point-in-time recovery, only the time of each snapshot. Daily snapshots plus manual cleanup also add effort."
+  d: "A dump script needs a server, monitoring, and a way to restore. Native backups already support point-in-time recovery and long-term snapshots."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html"
+tags:
+  - "retention"
+  - "snapshots"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

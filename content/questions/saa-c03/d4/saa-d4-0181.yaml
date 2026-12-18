@@ -1,0 +1,41 @@
+id: "saa-d4-0181"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s2"
+services:
+  - "Amazon EBS"
+  - "AWS Compute Optimizer"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has 300 Amazon EBS volumes that were created years ago with large sizes and high provisioned IOPS. Most volumes now use only a small part of their capacity and performance. The company wants data-driven recommendations on volume type, size, and IOPS to reduce storage cost, with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a snapshot of every volume and restore each one to a volume with half the size and no provisioned IOPS"
+  - id: "b"
+    text: "Review the volumes in the EC2 console and choose new sizes for each one based on the age of the volume"
+  - id: "c"
+    text: "Move all volumes to the same large volume type so that the company has only one configuration to manage"
+  - id: "d"
+    text: "Opt in to AWS Compute Optimizer and review its EBS volume recommendations for type, size, and IOPS"
+correct:
+  - "d"
+explanation: "AWS Compute Optimizer analyzes resource utilization metrics and recommends optimal configurations. For EBS volumes it lists each volume with its finding classification and a top recommendation that includes the recommended volume type, size, and IOPS, plus the monthly price and the difference from the current volume. You compare these and decide whether to upsize or downsize."
+whyWrong:
+  a: "Resizing every volume without looking at actual use risks performance problems and takes manual effort for 300 volumes. The recommendations show which volumes need which change."
+  b: "The age of a volume says nothing about its utilization. Choosing sizes by hand is slow and likely to be wrong without metrics."
+  c: "Putting every volume on the same large type removes the chance to match cost to need. It would likely raise cost for volumes that use little."
+sources:
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ebs-recommendations.html"
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+tags:
+  - "right-sizing"
+  - "ebs"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

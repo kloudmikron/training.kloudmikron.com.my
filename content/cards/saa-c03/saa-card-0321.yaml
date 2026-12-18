@@ -1,0 +1,22 @@
+id: "saa-card-0321"
+deck: "SAA-C03/d1/AWS Certificate Manager (ACM)"
+bullet: "1.3.s7"
+type: "scenario"
+front: "A client wants to serve its custom domain over HTTPS from an Amazon CloudFront distribution by using an AWS Certificate Manager (ACM) certificate. In which AWS Region must the client request the certificate?"
+back: "US East (N. Virginia), us-east-1. An ACM certificate used with CloudFront must be requested or imported in that Region, whatever Region the origin is in."
+hint: null
+services:
+  - "AWS Certificate Manager (ACM)"
+  - "Amazon CloudFront"
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+compares: []
+alternatives:
+  - answer: "Request the certificate in the Region closest to the viewers"
+    note: "CloudFront does not use ACM certificates from other Regions, so the distribution cannot attach it."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

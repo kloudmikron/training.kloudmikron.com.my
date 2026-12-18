@@ -1,0 +1,23 @@
+id: "saa-card-0324"
+deck: "SAA-C03/d2/Amazon SNS"
+bullet: "2.2.k5"
+type: "scenario"
+front: "A client's order system publishes events for thousands of products. Each product's events must reach several downstream queues in the exact order they were published, while different products can be processed in parallel. What should it implement?"
+back: "An Amazon Simple Notification Service (Amazon SNS) FIFO topic with the product ID as the message group ID, subscribed by Amazon Simple Queue Service (Amazon SQS) FIFO queues. Order holds within a group; groups run in parallel."
+hint: null
+services:
+  - "Amazon SNS"
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/fifo-message-grouping.html"
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html"
+compares: []
+alternatives:
+  - answer: "Use a standard SNS topic and sort the messages in each consumer"
+    note: "Standard topics do not preserve order, so every consumer must rebuild it."
+    source: "https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

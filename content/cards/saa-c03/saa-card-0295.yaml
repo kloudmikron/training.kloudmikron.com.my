@@ -2,20 +2,20 @@ id: "saa-card-0295"
 deck: "SAA-C03/d3/Amazon SQS"
 bullet: "3.2.k3"
 type: "scenario"
-front: "A client processes account transactions and needs the messages for each account handled strictly in the order they were sent, without duplicates. What should it implement?"
-back: "An Amazon Simple Queue Service (Amazon SQS) FIFO queue using the account number as the message group ID. Order is preserved within each group, and deduplication IDs prevent repeats."
+front: "A client's consumers sometimes fail to process certain messages from an Amazon Simple Queue Service (Amazon SQS) queue, so the same messages return again and again. The client wants to set those messages aside for investigation. What should it implement?"
+back: "A dead-letter queue configured for the source queue. Messages that are not processed successfully are moved there, so the team can examine them and redrive them later."
 hint: null
 services:
   - "Amazon SQS"
 sources:
-  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
 compares: []
 alternatives:
-  - answer: "An Amazon Kinesis data stream with the account number as the partition key"
-    note: "A consumer reads the records of a shard in order, but each consumer application must be written and run."
-    source: "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
-status: "draft"
+  - answer: "Delete failing messages in the consumer code"
+    note: "Removes the messages, so nothing is left to investigate or replay."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -1,0 +1,21 @@
+id: "saa-card-0349"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.s1"
+type: "scenario"
+front: "A client deletes an Amazon RDS DB instance it no longer needs but wants to keep the ability to restore it. It also wants the automated backups to stay for the full retention period. What should it implement?"
+back: "Choose to retain automated backups when deleting the DB instance. They are saved for the full retention period. Without it, they are deleted, but manual snapshots stay."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+compares: []
+alternatives:
+  - answer: "Delete the instance without retaining backups"
+    note: "Removes all automated backups with the instance. Only manual and final snapshots remain."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

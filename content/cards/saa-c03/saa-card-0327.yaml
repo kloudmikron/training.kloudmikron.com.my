@@ -1,0 +1,21 @@
+id: "saa-card-0327"
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.1.k15"
+type: "scenario"
+front: "A client runs a busy Amazon Relational Database Service (Amazon RDS) for PostgreSQL instance. Its reporting team runs heavy read-only queries that slow the application, and slightly stale data is acceptable for reports. What should it implement?"
+back: "An RDS read replica for the reporting team. It copies data asynchronously from the source, so reports may lag slightly, and it moves the read load off the primary instance."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+compares: []
+alternatives:
+  - answer: "Scale up the primary instance"
+    note: "Adds cost for every workload and the reporting queries still compete with the application."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

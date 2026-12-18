@@ -1,0 +1,41 @@
+id: "saa-d2-0172"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s7"
+services:
+  - "Amazon EFS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a legacy file-processing application on one Amazon EC2 instance. The application reads and writes its working files in a local directory by using standard file system calls, and its code cannot be changed. The company wants a replacement instance in another Availability Zone to continue with the same files if the first zone fails, with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Store the working files on an Amazon EFS file system and mount it in the application's directory on the instance"
+  - id: "b"
+    text: "Rewrite the file access in the application to call the Amazon S3 API for every read and write of a working file"
+  - id: "c"
+    text: "Store the files on an Amazon EBS volume and copy a snapshot to another Availability Zone by hand after each failure"
+  - id: "d"
+    text: "Store the files on the instance store volume and copy them to a second instance with a scheduled script every hour"
+correct:
+  - "a"
+explanation: "Amazon Elastic File System (Amazon EFS) supports the Network File System version 4 (NFSv4.1 and NFSv4.0) protocol, so existing applications and tools work with it, and the application can use the file system mounted in the directory it already uses. A Regional file system stores data redundantly across multiple Availability Zones, so the files stay available when one zone is unavailable and a replacement instance can mount the same file system."
+whyWrong:
+  b: "This requires changing the application code, which the company said is not possible. Object storage also does not behave like a local directory for file system calls."
+  c: "Restoring a snapshot into another zone is a manual step after each failure, and an EBS snapshot is a point-in-time copy, so changes since the last snapshot are lost."
+  d: "Instance store is temporary block storage on disks attached to the host computer, and an hourly copy can lose up to an hour of changes. It also adds a script to maintain."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+tags:
+  - "legacy"
+  - "shared-file-system"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

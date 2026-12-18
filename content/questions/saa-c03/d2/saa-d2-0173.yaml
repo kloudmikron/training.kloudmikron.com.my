@@ -1,0 +1,41 @@
+id: "saa-d2-0173"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s8"
+services:
+  - "Amazon OpenSearch Service"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company collects application logs from hundreds of servers. Support engineers need to search the logs by free text, filter by field values, and see near-real-time dashboards of error counts. The company wants a managed service that replaces failed nodes automatically and does not require running search software on its own instances. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Store the logs in an Amazon Neptune cluster and use graph queries to find messages that contain the search text"
+  - id: "b"
+    text: "Ingest the logs into an Amazon OpenSearch Service domain and use OpenSearch Dashboards to search and visualize them"
+  - id: "c"
+    text: "Store the logs as rows in an Amazon RDS for MySQL database and use LIKE queries to search for text in the messages"
+  - id: "d"
+    text: "Store the logs in an Amazon DynamoDB table and use a scan with filter expressions to find matching entries"
+correct:
+  - "b"
+explanation: "Amazon OpenSearch Service is a managed service for search, log analytics, and real-time application monitoring. It is built for searching and analyzing log data, and OpenSearch Dashboards visualizes the results. The service detects and replaces failed nodes automatically, so the company does not operate the search software itself. This matches the workload more closely than a relational, key-value, or graph database."
+whyWrong:
+  a: "Neptune is a graph database for highly connected data. Log messages are not highly connected, and graph queries are not designed for full-text search."
+  c: "This keeps the company running SQL text queries against a relational database, which is not a managed search and log analytics service, and it includes no dashboards."
+  d: "A DynamoDB Scan operation reads every item in a table or index, so each free-text search would read all of the logs. It also includes no dashboards."
+sources:
+  - "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+tags:
+  - "log-analytics"
+  - "purpose-built"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

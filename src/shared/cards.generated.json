@@ -7618,6 +7618,28 @@
    ]
   },
   {
+   "id": "saa-card-0290",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's application connects to Amazon Relational Database Service (Amazon RDS) through RDS Proxy. The client wants applications to authenticate to the proxy with AWS Identity and Access Management (IAM) instead of database passwords. What should it implement?",
+   "back": "Standard IAM authentication on the proxy. Applications authenticate to the proxy with IAM, and the proxy connects to the database with credentials it retrieves from AWS Secrets Manager.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Store the database password in the application configuration",
+     "note": "Works, but it leaves a long-term password in application files and does not use IAM.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0291",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -7708,6 +7730,28 @@
      "answer": "Amazon Elastic File System (Amazon EFS) behind a web server",
      "note": "Grows automatically as well, but exposes a file system that servers must mount and serve from.",
      "source": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0295",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's consumers sometimes fail to process certain messages from an Amazon Simple Queue Service (Amazon SQS) queue, so the same messages return again and again. The client wants to set those messages aside for investigation. What should it implement?",
+   "back": "A dead-letter queue configured for the source queue. Messages that are not processed successfully are moved there, so the team can examine them and redrive them later.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Delete failing messages in the consumer code",
+     "note": "Removes the messages, so nothing is left to investigate or replay.",
+     "source": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
     }
    ]
   },
@@ -8066,6 +8110,783 @@
      "answer": "A scheduled job that lists the bucket and deletes old objects",
      "note": "Gives full control, but the team writes and maintains the code and the permissions it needs.",
      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0314",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM",
+    "AWS STS"
+   ],
+   "type": "scenario",
+   "front": "A client's IAM users call the AWS API with access keys. The client wants them to be able to terminate Amazon Elastic Compute Cloud (Amazon EC2) instances only after authenticating with multi-factor authentication (MFA). What should it implement?",
+   "back": "An IAM policy that allows the action only when aws:MultiFactorAuthPresent is true. Users call AWS Security Token Service (AWS STS) with an MFA code to get temporary credentials, because long-term credentials such as access keys do not include that key.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Turn on MFA for each user's console sign-in only",
+     "note": "Console MFA does not cover calls made with long-term access keys, which carry no MFA context.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0315",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client wants to find out which of its Amazon Simple Storage Service (Amazon S3) buckets and IAM roles can be accessed by principals outside its AWS account or organization. What should it implement?",
+   "back": "An IAM Access Analyzer external access analyzer, with the account or organization as the zone of trust. It generates findings for resources shared with external entities.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Review each resource policy by hand",
+     "note": "Does not scale across accounts and policies, and it gives no continuous findings as policies change.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0316",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS WAF"
+   ],
+   "type": "scenario",
+   "front": "A client's Application Load Balancer fronts a web application that queries an SQL database. The client wants AWS WAF to block request patterns used for SQL injection. What should it implement?",
+   "back": "The SQL database managed rule group in the AWS WAF web ACL. It contains rules that block request patterns associated with exploiting SQL databases, including SQL injection.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-use-case.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A custom rule that matches SQL keywords in the query string",
+     "note": "You write and maintain the patterns yourself instead of using a rule group that AWS maintains.",
+     "source": "https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-use-case.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0317",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS CloudTrail"
+   ],
+   "type": "scenario",
+   "front": "A client must find out which IAM user deleted an Amazon S3 bucket policy last week. The client never created a trail in AWS CloudTrail. What should it use?",
+   "back": "CloudTrail event history. It is on by default and keeps a searchable record of the past 90 days of management events in a Region, so no trail is needed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Create a trail and search it later",
+     "note": "Event history already covers the past 90 days, so a new trail adds setup and cannot add past activity.",
+     "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0318",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client's application tier must accept traffic only from the web tier's instances. The web tier's Auto Scaling group launches and terminates instances, so their IP addresses keep changing. What should the client implement?",
+   "back": "A rule in the application tier's security group that uses the web tier's security group as the source. It follows instances as they come and go, so there are no addresses to maintain.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A rule that allows the web tier's subnet CIDR block",
+     "note": "Allows every resource in that subnet, not only the web tier's instances.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0319",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon CloudFront distribution must be reachable only from viewers in two countries, for every file, and the client wants no extra service to manage. What should it implement?",
+   "back": "CloudFront geographic restrictions with an allow list of the two countries. They apply at the country level to all files in the distribution, with no additional service.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS WAF web ACL with a geo match rule",
+     "note": "Also blocks by country, but it adds a web ACL to manage and is best when geography must be combined with other conditions.",
+     "source": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0320",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client's database instances sit in private subnets and must not be reachable from the internet. They must still be able to download operating system patches from the internet. What should it implement?",
+   "back": "A NAT gateway in a public subnet, with the private subnets' route tables sending internet-bound traffic to it. Instances can connect to services outside the VPC, but they can't receive unsolicited inbound connections from the internet.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Give the instances public IP addresses and restrict inbound traffic with security groups",
+     "note": "Puts the instances in a reachable position and relies on rules alone, which weakens the private subnet design.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0321",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Certificate Manager (ACM)",
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A client wants to serve its custom domain over HTTPS from an Amazon CloudFront distribution by using an AWS Certificate Manager (ACM) certificate. In which AWS Region must the client request the certificate?",
+   "back": "US East (N. Virginia), us-east-1. An ACM certificate used with CloudFront must be requested or imported in that Region, whatever Region the origin is in.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Request the certificate in the Region closest to the viewers",
+     "note": "CloudFront does not use ACM certificates from other Regions, so the distribution cannot attach it.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0322",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's legacy order intake program sends bursts of requests to a backend that can only process a steady rate, and requests are lost during peaks. The client wants to absorb the bursts without the backend scaling. What should it implement?",
+   "back": "An Amazon Simple Queue Service (Amazon SQS) queue between the two parts. It buffers requests and scales transparently through spikes, and the backend takes messages at its own steady rate.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Scale up the backend to handle the peak rate all day",
+     "note": "Works, but pays for peak capacity at all times while the requests are mostly steady.",
+     "source": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0323",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Neptune"
+   ],
+   "type": "scenario",
+   "front": "A client is building a social network. It must store people and their friendships and run queries such as 'friends of friends who like the same music' with millisecond response times. What should it implement?",
+   "back": "Amazon Neptune, a managed graph database built for highly connected data. It runs relationship queries in milliseconds without the many table joins a relational database would need.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Model the relationships in a relational database",
+     "note": "Deep relationship queries need many joins and slow down as the data grows.",
+     "source": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0324",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SNS",
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's order system publishes events for thousands of products. Each product's events must reach several downstream queues in the exact order they were published, while different products can be processed in parallel. What should it implement?",
+   "back": "An Amazon Simple Notification Service (Amazon SNS) FIFO topic with the product ID as the message group ID, subscribed by Amazon Simple Queue Service (Amazon SQS) FIFO queues. Order holds within a group; groups run in parallel.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/sns/latest/dg/fifo-message-grouping.html",
+    "https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Use a standard SNS topic and sort the messages in each consumer",
+     "note": "Standard topics do not preserve order, so every consumer must rebuild it.",
+     "source": "https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0325",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client exposes a REST API to paying partners through Amazon API Gateway. It wants to limit each partner to its own request rate and monthly quota, and to identify each partner's traffic. What should it implement?",
+   "back": "A usage plan with API keys on a REST API. Each partner gets its own key and the plan sets per-client throttling and quota limits. HTTP APIs do not offer API keys.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Use a single account-level throttle for the whole API",
+     "note": "Limits all clients together, so one partner can use up the quota for the others.",
+     "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0326",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A client updates its website's images and style sheets often. It wants viewers to receive each new version immediately without paying for or waiting on cache invalidation. What should it implement?",
+   "back": "Versioned file names, such as style-v2.css, for every update. CloudFront treats a new name as a new object, so no invalidation or wait for expiry is needed. Keep an expiration date too.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Invalidate the changed files after each update",
+     "note": "Works, but each update needs an invalidation request, and paths beyond the first 1,000 each month are charged.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PayingForInvalidation.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0327",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client runs a busy Amazon Relational Database Service (Amazon RDS) for PostgreSQL instance. Its reporting team runs heavy read-only queries that slow the application, and slightly stale data is acceptable for reports. What should it implement?",
+   "back": "An RDS read replica for the reporting team. It copies data asynchronously from the source, so reports may lag slightly, and it moves the read load off the primary instance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Scale up the primary instance",
+     "note": "Adds cost for every workload and the reporting queries still compete with the application.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0328",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A client's AWS Lambda function writes to a relational database that can handle only 50 concurrent connections. During traffic spikes the function scales out and overwhelms the database. What should it implement?",
+   "back": "Reserved concurrency set to a value that matches the database limit, such as 50. It sets the maximum number of concurrent instances for the function, so the function cannot scale past what the database can handle.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Raise the database instance size",
+     "note": "Costs more and may still be overrun by an uncapped function during a spike.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0329",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's consumers take up to 5 minutes to process each message from an Amazon Simple Queue Service (Amazon SQS) queue. Other consumers keep receiving the same message and processing it twice. What should it implement?",
+   "back": "A visibility timeout longer than the processing time, such as 6 minutes or more. The timeout hides a received message from other consumers, and the consumer can extend it while working.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Switch consumers to long polling",
+     "note": "Long polling reduces empty responses but does not hide a message while it is processed.",
+     "source": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0330",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "scenario",
+   "front": "A client needs a workflow that processes a high volume of short events from streaming data and can accept at-least-once execution. Which Step Functions workflow type should it implement?",
+   "back": "An Express workflow. It is built for high-volume, short runs of up to 5 minutes with at-least-once execution. Standard workflows run up to a year with exactly-once execution, at lower volume.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Standard workflow",
+     "note": "Suits long-running, auditable processes that need exactly-once execution, not very high event volume.",
+     "source": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0331",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS X-Ray"
+   ],
+   "type": "scenario",
+   "front": "A client's request passes through Amazon API Gateway, two AWS Lambda functions, and an Amazon DynamoDB table, and some requests are slow. It wants to see where in the chain the time is spent. What should it implement?",
+   "back": "AWS X-Ray tracing. It follows a request through its downstream calls and builds a trace map with timings for each segment, which shows which component adds the delay.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Search each component's logs for timestamps",
+     "note": "Possible, but the engineer must correlate entries by hand across several log groups.",
+     "source": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0332",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client runs a database on a single Amazon Elastic Compute Cloud (Amazon EC2) instance and needs low-latency block storage with point-in-time backups kept in Amazon S3. What should it implement?",
+   "back": "Amazon Elastic Block Store (Amazon EBS) volumes attached to the instance, with EBS snapshots for point-in-time backups. Snapshots are incremental and stored durably in Amazon S3.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Store the database files in Amazon S3",
+     "note": "S3 is object storage and does not behave as a low-latency block device for a database.",
+     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0333",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Athena"
+   ],
+   "type": "scenario",
+   "front": "A client stores years of CSV log files in Amazon Simple Storage Service (Amazon S3). Analysts want to run occasional SQL queries on them without loading the data into a database or managing servers. What should it implement?",
+   "back": "Amazon Athena. It is a serverless service that runs standard SQL directly on data in Amazon S3, with no infrastructure to manage and no data loading.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Load the files into an RDS database first",
+     "note": "Adds a database to run and a load step before any query can run.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0334",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Transit Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client has attached its production, development, and shared-services VPCs to one transit gateway. Development VPCs must reach the shared-services VPC but must not reach production. What should it implement?",
+   "back": "Separate transit gateway route tables. Associate each attachment with its own table and propagate routes only where reachability is wanted, so development routes never appear in production's table.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Use one shared route table with network ACL rules per VPC",
+     "note": "Possible, but the shared table lets every attachment route to every other, so isolation depends on filters.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0335",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client runs a multiplayer game server that receives User Datagram Protocol (UDP) traffic from millions of players, with spiky volume. It wants a load balancer that can distribute this traffic to its servers. What should it implement?",
+   "back": "A Network Load Balancer. It works at the fourth layer, handles millions of requests per second, and its target groups support protocols such as TCP, UDP, and TLS.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Application Load Balancer",
+     "note": "Routes HTTP and HTTPS at the application layer and does not distribute UDP game traffic.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0337",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Glue"
+   ],
+   "type": "scenario",
+   "front": "A client keeps new data files in several Amazon Simple Storage Service (Amazon S3) prefixes. It wants the table definitions in its data catalog to be created and updated automatically as the file layout changes. What should it implement?",
+   "back": "An AWS Glue crawler. It scans the data stores, infers the schema, and creates or updates tables in the AWS Glue Data Catalog on a schedule or on demand.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Write table definitions by hand for each prefix",
+     "note": "Needs manual updates every time a file layout changes.",
+     "source": "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0338",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client runs a Multi-AZ DB instance deployment of Amazon Relational Database Service (Amazon RDS) and wants to use its standby instance for the reporting team's read queries. What should it implement?",
+   "back": "A read replica, not the standby. In a Multi-AZ DB instance deployment the standby provides failover support only and does not serve read traffic.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Connect the reporting tool to the standby endpoint",
+     "note": "A Multi-AZ DB instance standby does not accept reads, so connections fail.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0339",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "scenario",
+   "front": "A client is rotating its Aurora global database's primary cluster to another Region as a planned operation, and the application owner requires that no data be lost. What should it implement?",
+   "back": "A switchover on the Aurora global database. It moves the primary cluster to a secondary Region with no data loss. A failover is for recovering from an unplanned outage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A global database failover",
+     "note": "Meant for outages and can lose recent writes, so it does not suit a planned rotation.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0340",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon Elastic File System (Amazon EFS) file system has steady, well-understood demand that drives throughput at about 40% of its peak all day. It wants to pay for the throughput it needs without relying on burst credits. What should it implement?",
+   "back": "Provisioned throughput mode, set to the known requirement. It suits workloads whose requirements are known or whose average-to-peak ratio is 5% or more.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Bursting throughput",
+     "note": "Ties throughput to stored data size and burst credits, so a steady demand can run out of credits.",
+     "source": "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0342",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Fargate"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon ECS service runs on AWS Fargate and sits behind an Application Load Balancer. It asks how each task is attached to the VPC network so the load balancer can reach it. What should it understand about the network mode?",
+   "back": "Every Amazon ECS task on Fargate is provided its own elastic network interface (ENI) with a primary private IP address in the VPC.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Expect tasks to share the instance's network interface",
+     "note": "Each Fargate task gets its own ENI, which Fargate creates and attaches.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0343",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client's AWS Organizations organization shares Reserved Instance benefits across accounts. The finance team wants each account to benefit only from the Reserved Instances it bought itself. What should it implement?",
+   "back": "Turn off Reserved Instance discount sharing on the Preferences page of the Billing and Cost Management console. Accounts then keep the discount for their own purchases.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Remove the accounts from the organization",
+     "note": "Ends consolidated billing and its volume discounts, which is a much larger change than the sharing setting.",
+     "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0344",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer"
+   ],
+   "type": "scenario",
+   "front": "A client wants to review the past 12 months of AWS spend by service and see a forecast for the next few months, using an interactive chart. What should it implement?",
+   "back": "AWS Cost Explorer. It shows up to 13 months of cost and usage data, forecasts spend for the next 18 months, and can be filtered and grouped for trends.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Set up an AWS Budgets budget",
+     "note": "Tracks spend against a target and alerts, but it is not for exploring history by service.",
+     "source": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0345",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS DataSync"
+   ],
+   "type": "scenario",
+   "front": "A client must copy 30 TB from an on-premises Network File System (NFS) server into Amazon Elastic File System (Amazon EFS) and then keep the two in sync, with a managed service that handles the transfer. What should it implement?",
+   "back": "AWS DataSync. It transfers file data between on-premises NFS or Server Message Block (SMB) storage and AWS storage services such as Amazon EFS and Amazon S3, without the client building copy scripts.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Write a script that uses rsync over a VPN",
+     "note": "Possible, but the client builds, monitors, and retries the transfer itself.",
+     "source": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0346",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "scenario",
+   "front": "A client wants point-in-time recovery for its supported databases through AWS Backup rather than restoring only to the time of a scheduled backup. What should it implement?",
+   "back": "Enable continuous backups for point-in-time recovery in the backup plan rule. Continuous backups let it restore to a chosen moment within the retention period, for supported resources.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Take a snapshot every hour",
+     "note": "Narrows the gap but still restores only to the time of a snapshot.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0348",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's on-premises data center connects to its VPC over AWS Direct Connect. It wants on-premises servers to reach Amazon S3 privately through the VPC. What should it implement?",
+   "back": "An interface VPC endpoint for Amazon S3. Gateway endpoints do not allow access from on-premises networks, from peered VPCs in other Regions, or through a transit gateway.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A gateway endpoint for S3",
+     "note": "Gateway endpoints are not reachable from on-premises networks.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0349",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client deletes an Amazon RDS DB instance it no longer needs but wants to keep the ability to restore it. It also wants the automated backups to stay for the full retention period. What should it implement?",
+   "back": "Choose to retain automated backups when deleting the DB instance. They are saved for the full retention period. Without it, they are deleted, but manual snapshots stay.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Delete the instance without retaining backups",
+     "note": "Removes all automated backups with the instance. Only manual and final snapshots remain.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0352",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "scenario",
+   "front": "A client's trading partners upload files using Secure File Transfer Protocol (SFTP), and the client wants those files to land directly in Amazon S3 without managing its own SFTP servers. What should it implement?",
+   "back": "AWS Transfer Family. It is a managed service for file transfer over SFTP, AS2, FTPS, and FTP directly into and out of AWS storage services, keeping partners' existing client setups.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Run an SFTP server on an EC2 instance",
+     "note": "Adds a server to patch, scale, and secure.",
+     "source": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0353",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client uses S3 Intelligent-Tiering for data that can be accessed asynchronously and wants even lower storage cost for objects that go unused for a long time. What should it implement?",
+   "back": "Activate the optional automatic archive access tiers for the Intelligent-Tiering objects. This suits data that can be accessed asynchronously and lowers cost further for long-unused objects.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Move the objects to S3 Standard",
+     "note": "Raises storage cost for objects that are rarely read.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
     }
    ]
   }

@@ -1,0 +1,21 @@
+id: "saa-card-0323"
+deck: "SAA-C03/d2/Amazon Neptune"
+bullet: "2.2.s8"
+type: "scenario"
+front: "A client is building a social network. It must store people and their friendships and run queries such as 'friends of friends who like the same music' with millisecond response times. What should it implement?"
+back: "Amazon Neptune, a managed graph database built for highly connected data. It runs relationship queries in milliseconds without the many table joins a relational database would need."
+hint: null
+services:
+  - "Amazon Neptune"
+sources:
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+compares: []
+alternatives:
+  - answer: "Model the relationships in a relational database"
+    note: "Deep relationship queries need many joins and slow down as the data grows."
+    source: "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

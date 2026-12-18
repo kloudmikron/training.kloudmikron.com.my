@@ -1,0 +1,41 @@
+id: "saa-d4-0187"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k9"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores 200 TB of user-generated content in Amazon S3. Access patterns are unpredictable: some objects are read heavily for a week and then rarely, while others become popular again months later. The company wants to reduce storage cost automatically, avoid retrieval charges, and avoid managing lifecycle rules for each pattern. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Store the objects in the S3 Intelligent-Tiering storage class, which moves objects between access tiers as access patterns change"
+  - id: "b"
+    text: "Store the objects in S3 Standard-Infrequent Access so that they are all charged at the lower storage price"
+  - id: "c"
+    text: "Create a lifecycle rule that moves every object to S3 Glacier Flexible Retrieval 30 days after it was created"
+  - id: "d"
+    text: "Use S3 One Zone-Infrequent Access for all objects and restore the popular objects to S3 Standard by hand"
+correct:
+  - "a"
+explanation: "S3 Intelligent-Tiering monitors access patterns and automatically moves objects that have not been accessed to lower-cost access tiers, for a small monthly monitoring and automation charge. There are no retrieval charges, and an object in a lower tier that is accessed again moves back to the Frequent Access tier automatically. This fits access patterns that change or cannot be predicted."
+whyWrong:
+  b: "S3 Standard-IA charges for retrieving data, which is costly for objects that become popular again. It also does not adapt as access patterns change."
+  c: "A fixed rule by age ignores access. Objects that become popular again would sit in an archive class with restore delays and retrieval charges."
+  d: "One Zone-IA stores data in one Availability Zone and charges for retrieval. Manually restoring popular objects creates ongoing operational work."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+tags:
+  - "intelligent-tiering"
+  - "access-patterns"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

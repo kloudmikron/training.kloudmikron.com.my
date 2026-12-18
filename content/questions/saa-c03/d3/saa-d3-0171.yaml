@@ -1,0 +1,40 @@
+id: "saa-d3-0171"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k6"
+services:
+  - "Amazon ECS"
+  - "AWS Fargate"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a containerized web application on Amazon ECS. The operations team spends much of its time patching, scaling, and right-sizing the EC2 instances that make up the cluster. The company wants to stop managing servers and instead specify only the CPU and memory each container needs. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Keep the EC2 launch type and write a script that patches and replaces the instances in the cluster each month"
+  - id: "b"
+    text: "Move the containers into a single large EC2 instance and run them with the Docker command line interface"
+  - id: "c"
+    text: "Keep the EC2 launch type and move to larger instance types so that the cluster is rarely at risk of running out of capacity"
+  - id: "d"
+    text: "Run the ECS tasks and services with the AWS Fargate launch type and define the CPU and memory in each task definition"
+correct:
+  - "d"
+explanation: "AWS Fargate runs containers without requiring you to manage servers or clusters of EC2 instances. You package the application in containers, specify CPU and memory requirements, and define networking and permissions. With Fargate there are no instance types to choose, no cluster scaling decisions, and no packing to optimize, which removes the work the team is doing."
+whyWrong:
+  a: "A patching script still leaves the company running and scaling the instances. It also adds a script to maintain and does not remove the server management work."
+  b: "One large instance is a single point of failure and gives up ECS orchestration. The team would still patch and manage that server."
+  c: "Larger instances still need patching and capacity decisions, and they raise cost. The company would continue to manage the servers it wants to stop managing."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+tags:
+  - "fargate"
+  - "containers"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

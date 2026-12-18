@@ -1,0 +1,21 @@
+id: "saa-card-0350"
+deck: "SAA-C03/d4/AWS Site-to-Site VPN"
+bullet: "4.4.s7"
+type: "scenario"
+front: "A client's VPN connections to a transit gateway use static routing, and it wants ECMP to combine their bandwidth. What should it change?"
+back: "Reconfigure the VPN connections to use dynamic routing with BGP. ECMP works only for connections with dynamic routing and is not supported with static routing."
+hint: null
+services:
+  - "AWS Site-to-Site VPN"
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html"
+compares: []
+alternatives:
+  - answer: "Add more static routes to each connection"
+    note: "Does not enable ECMP, which still requires dynamic routing."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

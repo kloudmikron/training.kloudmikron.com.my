@@ -1,0 +1,21 @@
+id: "saa-card-0352"
+deck: "SAA-C03/d4/AWS Transfer Family"
+bullet: "4.1.s3"
+type: "scenario"
+front: "A client's trading partners upload files using Secure File Transfer Protocol (SFTP), and the client wants those files to land directly in Amazon S3 without managing its own SFTP servers. What should it implement?"
+back: "AWS Transfer Family. It is a managed service for file transfer over SFTP, AS2, FTPS, and FTP directly into and out of AWS storage services, keeping partners' existing client setups."
+hint: null
+services:
+  - "AWS Transfer Family"
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+compares: []
+alternatives:
+  - answer: "Run an SFTP server on an EC2 instance"
+    note: "Adds a server to patch, scale, and secure."
+    source: "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

@@ -1,0 +1,21 @@
+id: "saa-card-0315"
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.k4"
+type: "scenario"
+front: "A client wants to find out which of its Amazon Simple Storage Service (Amazon S3) buckets and IAM roles can be accessed by principals outside its AWS account or organization. What should it implement?"
+back: "An IAM Access Analyzer external access analyzer, with the account or organization as the zone of trust. It generates findings for resources shared with external entities."
+hint: null
+services:
+  - "IAM"
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+compares: []
+alternatives:
+  - answer: "Review each resource policy by hand"
+    note: "Does not scale across accounts and policies, and it gives no continuous findings as policies change."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

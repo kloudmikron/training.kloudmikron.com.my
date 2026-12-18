@@ -1,0 +1,21 @@
+id: "saa-card-0326"
+deck: "SAA-C03/d2/Amazon CloudFront"
+bullet: "2.1.k3"
+type: "scenario"
+front: "A client updates its website's images and style sheets often. It wants viewers to receive each new version immediately without paying for or waiting on cache invalidation. What should it implement?"
+back: "Versioned file names, such as style-v2.css, for every update. CloudFront treats a new name as a new object, so no invalidation or wait for expiry is needed. Keep an expiration date too."
+hint: null
+services:
+  - "Amazon CloudFront"
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html"
+compares: []
+alternatives:
+  - answer: "Invalidate the changed files after each update"
+    note: "Works, but each update needs an invalidation request, and paths beyond the first 1,000 each month are charged."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PayingForInvalidation.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

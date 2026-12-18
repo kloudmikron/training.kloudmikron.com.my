@@ -1,0 +1,21 @@
+id: "saa-card-0334"
+deck: "SAA-C03/d3/AWS Transit Gateway"
+bullet: "3.4.s2"
+type: "scenario"
+front: "A client has attached its production, development, and shared-services VPCs to one transit gateway. Development VPCs must reach the shared-services VPC but must not reach production. What should it implement?"
+back: "Separate transit gateway route tables. Associate each attachment with its own table and propagate routes only where reachability is wanted, so development routes never appear in production's table."
+hint: null
+services:
+  - "AWS Transit Gateway"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html"
+compares: []
+alternatives:
+  - answer: "Use one shared route table with network ACL rules per VPC"
+    note: "Possible, but the shared table lets every attachment route to every other, so isolation depends on filters."
+    source: "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
