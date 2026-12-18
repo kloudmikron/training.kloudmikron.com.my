@@ -6,7 +6,7 @@ front: "A company wants its workload to run simultaneously in several Regions an
 back: "Multi-site active/active. Users can access the workload in any Region where it is deployed. It is the most complex and costly approach, and can reduce recovery time to near zero."
 hint: null
 services:
-  - "AWS disaster recovery"
+  - "Amazon Route 53"
 sources:
   - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
 compares: []
@@ -14,8 +14,8 @@ alternatives:
   - answer: "Hot standby active/passive"
     note: "Also runs in several Regions, but serves traffic from only one Region and uses the others for recovery."
     source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

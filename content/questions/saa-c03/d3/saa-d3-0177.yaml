@@ -4,7 +4,7 @@ domain: "d3"
 task: "3.5"
 bullet: "3.5.k5"
 services:
-  - "Amazon Kinesis Data Streams"
+  - "Amazon Kinesis"
   - "Amazon VPC"
 difficulty: 2
 type: "single"
@@ -23,7 +23,7 @@ correct:
   - "c"
 explanation: "You can connect to Kinesis Data Streams through an interface VPC endpoint, which keeps traffic between your VPC and Kinesis on the Amazon network. Interface VPC endpoints do not require an internet gateway, NAT device, VPN connection or Direct Connect connection. They are powered by AWS PrivateLink, using an elastic network interface with private IP addresses in the VPC."
 whyWrong:
-  a: "A VPN connection is also excluded by the requirement, and the page states that interface VPC endpoints do not require a VPN connection to reach Kinesis Data Streams."
+  a: "A VPN connection is also excluded by the requirement, and interface VPC endpoints do not require a VPN connection to reach Kinesis Data Streams."
   b: "An internet gateway is one of the components that the security team does not want in the traffic path. The interface endpoint is described as not requiring an internet gateway."
   d: "A NAT gateway is a NAT device, which the requirement excludes. The interface VPC endpoint is described as not requiring a NAT device."
 sources:
@@ -32,9 +32,9 @@ tags:
   - "privatelink"
   - "vpc-endpoint"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

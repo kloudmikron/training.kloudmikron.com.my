@@ -14,8 +14,8 @@ alternatives:
   - answer: "Open each resource's metrics page in turn"
     note: "Works, but gives no single view of the metrics and alarms together."
     source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

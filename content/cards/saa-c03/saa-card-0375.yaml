@@ -14,8 +14,8 @@ alternatives:
   - answer: "One standard queue"
     note: "Standard queues make a best-effort attempt at ordering, so messages may occasionally arrive out of order."
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

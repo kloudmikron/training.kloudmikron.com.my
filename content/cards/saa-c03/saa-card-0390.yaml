@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "Traditional MySQL replication"
-    note: "Also possible, but the page lists Aurora global databases as the built-in feature."
+    note: "Also possible, but it is the engine's traditional replication mechanism, while Aurora global databases are the built-in feature."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

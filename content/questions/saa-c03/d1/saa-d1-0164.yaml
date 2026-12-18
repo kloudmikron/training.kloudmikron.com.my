@@ -25,7 +25,7 @@ explanation: "A role in the production account can name the sandbox account in i
 whyWrong:
   a: "An IAM user in production is what the company wants to avoid, and its access keys are long-term credentials. IAM best practices ask workloads and users to use temporary credentials where possible."
   c: "SCPs do not grant permissions to anyone. They only set limits on what identities in member accounts can be allowed to do, so this policy would not give the engineers access."
-  d: "Root user credentials give full access to the production account and must be protected, not shared. Sharing them also does not avoid long-term credentials. A role limits access to the bucket."
+  d: "Root user credentials must be protected, not shared. Sharing them also does not avoid long-term credentials. A role limits access to the bucket."
 sources:
   - "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
   - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Rewrite the applications for another orchestrator"
     note: "Requires refactoring, which Kubernetes conformance is meant to avoid."
     source: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

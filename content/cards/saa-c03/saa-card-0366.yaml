@@ -14,8 +14,8 @@ alternatives:
   - answer: "Latency-based routing"
     note: "Picks the Region with the lowest latency, not the Region that matches the user's location."
     source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

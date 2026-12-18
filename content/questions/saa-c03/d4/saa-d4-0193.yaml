@@ -23,7 +23,7 @@ correct:
 explanation: "Savings Plans give savings beyond On-Demand rates in exchange for a commitment to a specified amount of compute usage, measured per hour, for one or three years. Compute Savings Plans provide lower prices on EC2 usage regardless of instance family, size, operating system, tenancy or Region. They also apply to AWS Fargate and AWS Lambda usage."
 whyWrong:
   a: "On-Demand rates are the rates that Savings Plans are measured against. Paying them and reviewing usage gives no savings, while the company can commit to a consistent hourly amount."
-  b: "Spot Instances suit applications that are flexible and can be interrupted. The page does not describe them for steady usage, and they do not apply to Fargate or Lambda usage in this scenario."
+  b: "Spot Instances are a cost-effective choice for applications that are flexible about when they run and can be interrupted. The company has steady usage that it can commit to, and Compute Savings Plans also apply to its Fargate and Lambda usage."
   c: "SageMaker AI Savings Plans lower prices for SageMaker AI instance usage. They do not cover the EC2, Fargate and Lambda usage that the company has."
 sources:
   - "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
@@ -32,9 +32,9 @@ tags:
   - "savings-plans"
   - "commitment"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

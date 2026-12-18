@@ -14,8 +14,8 @@ alternatives:
   - answer: "Copy each backup by hand"
     note: "Works on demand but is not automatic, whereas a backup plan can copy on a schedule."
     source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Shorten the metric collection period only"
     note: "Does not stop initializing instances from contributing usage data, which the warmup does."
     source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "Request the hosted connection in the console"
-    note: "The page states that a hosted connection can't be requested through the Direct Connect console."
+    note: "A hosted connection can't be requested through the Direct Connect console. A Direct Connect Partner creates and configures it."
     source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

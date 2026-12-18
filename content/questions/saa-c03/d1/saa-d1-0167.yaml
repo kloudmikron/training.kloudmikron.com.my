@@ -23,19 +23,20 @@ correct:
   - "a"
 explanation: "You can configure an AWS account to enforce the encryption of new EBS volumes and snapshot copies that you create. Encryption by default is a Region-specific setting. When it is on for a Region, new volumes, including those created when launching an instance, and snapshot copies are encrypted, and it cannot be turned off for individual volumes or snapshots in that Region."
 whyWrong:
-  b: "The aws:SecureTransport condition key relates to requests made over HTTPS. It does not turn on encryption for EBS volumes or snapshot copies."
+  b: "The aws:SecureTransport condition key checks whether a request was sent using TLS. It does not turn on encryption for EBS volumes or snapshot copies."
   c: "A script finds problems after the volumes exist and has to be built, scheduled, and maintained. The default setting encrypts new volumes and snapshot copies when they are created."
   d: "Relying on each team to choose encryption is the manual step that is already being missed. Encryption by default applies the requirement without any action by the team."
 sources:
   - "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html"
   - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
 tags:
   - "ebs-encryption"
   - "encryption-by-default"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

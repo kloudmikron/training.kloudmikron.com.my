@@ -6,7 +6,7 @@ front: "Which Application Load Balancer metric reports the time elapsed from whe
 back: "TargetResponseTime, in seconds. It is equivalent to the target_processing_time field in the access logs."
 hint: null
 services:
-  - "Elastic Load Balancing"
+  - "Elastic Load Balancing (ELB)"
   - "Amazon CloudWatch"
 sources:
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
@@ -15,8 +15,8 @@ alternatives:
   - answer: "HTTPCode_Target_5XX_Count"
     note: "Counts server error responses from targets. It does not measure how long a target takes to respond."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

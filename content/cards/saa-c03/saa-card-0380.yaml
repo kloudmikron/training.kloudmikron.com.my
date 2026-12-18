@@ -14,8 +14,8 @@ alternatives:
   - answer: "Define every table by hand in the catalog"
     note: "Needs manual effort for each dataset, whereas crawlers infer the schema automatically."
     source: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

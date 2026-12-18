@@ -20,7 +20,7 @@ options:
     text: "Store the events in an Amazon S3 bucket and have each team poll the bucket on a schedule for new objects"
 correct:
   - "c"
-explanation: "Amazon EventBridge is a service for building event-driven applications. An event bus routes events to subscribers that the teams create, so the order application only publishes events and each team chooses what it receives. Event-driven architecture is a style of building loosely coupled systems that work together by emitting and responding to events, and EventBridge is managed, so no servers are run."
+explanation: "Amazon EventBridge is a service for building event-driven applications. An event bus routes events to subscribers that the teams create, so the order application only publishes events and each team chooses what it receives. Event-driven architecture is a style of building loosely coupled systems that work together by emitting and responding to events. EventBridge is a serverless service."
 whyWrong:
   a: "A shared table couples the teams to one schema and requires each team to poll for changes. It does not route events to subscribers, so it is not a loosely coupled event-driven design."
   b: "The order application and the teams stay tightly coupled through one instance that must know every consumer. A team change means changing and operating that instance, which is the overhead the company wants to avoid."
@@ -31,9 +31,9 @@ tags:
   - "event-driven"
   - "decoupling"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

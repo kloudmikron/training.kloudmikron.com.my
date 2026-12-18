@@ -15,8 +15,8 @@ alternatives:
   - answer: "Name only the vendor's account ID as the principal"
     note: "Does not tie the role to the client's own circumstances, so the vendor could be tricked into acting for another customer."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

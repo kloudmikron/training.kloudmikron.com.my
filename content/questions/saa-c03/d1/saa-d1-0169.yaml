@@ -25,7 +25,7 @@ explanation: "Amazon Macie is a data security service that discovers sensitive d
 whyWrong:
   a: "S3 Inventory lists objects and reports on properties such as replication and encryption status. It does not scan object contents for sensitive data."
   c: "Custom code with regular expressions must be written, tested, run at scale, and maintained, and it covers only the patterns the team writes. Macie already provides managed detection of sensitive data types."
-  d: "CloudTrail data events record S3 activity, such as who requested an object. They do not classify the contents of objects, so they cannot show which buckets hold sensitive data."
+  d: "CloudTrail data events record S3 activity. They do not classify the contents of objects, so they cannot show which buckets hold sensitive data."
 sources:
   - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
   - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
@@ -34,9 +34,9 @@ tags:
   - "macie"
   - "data-classification"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

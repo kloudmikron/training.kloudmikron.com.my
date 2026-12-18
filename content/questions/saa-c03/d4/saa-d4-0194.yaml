@@ -4,7 +4,7 @@ domain: "d4"
 task: "4.3"
 bullet: "4.3.k1"
 services:
-  - "AWS Billing and Cost Management"
+  - "AWS Cost and Usage Report"
 difficulty: 1
 type: "single"
 caseStudyId: null
@@ -24,7 +24,7 @@ explanation: "For user-defined tags to appear on billing reports, you must activ
 whyWrong:
   b: "Tag keys are case sensitive, so a differently capitalized key is a different tag. A new key would still need to be activated, and the existing CostCenter key would remain unactivated."
   c: "Applying the tag to resources is needed, but the company has already done it. The tag still must be activated before it appears on the billing reports."
-  d: "User-defined tags do not appear on their own. The page states that tags must be activated to appear on billing reports, and the delay after activation is up to 24 hours."
+  d: "User-defined tags do not appear on their own. Tags must be activated to appear on billing reports, and the delay after activation is up to 24 hours."
 sources:
   - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
   - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
@@ -32,9 +32,9 @@ tags:
   - "cost-allocation"
   - "tags"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Use the DNS name of each endpoint"
     note: "Does not give clients two static addresses that are anycast from the edge network."
     source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

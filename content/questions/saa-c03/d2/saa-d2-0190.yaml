@@ -4,7 +4,7 @@ domain: "d2"
 task: "2.2"
 bullet: "2.2.k4"
 services:
-  - "AWS disaster recovery"
+  - "AWS Backup"
 difficulty: 3
 type: "single"
 caseStudyId: null
@@ -31,9 +31,9 @@ tags:
   - "dr"
   - "pilot-light"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

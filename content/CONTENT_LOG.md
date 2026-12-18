@@ -575,3 +575,45 @@ Checks: content:bundle wrote 346 published cards and 353 published questions. co
 - Near-copy: card saa-card-0380 first rejected (0.50) and was replaced with a Glue crawlers card; saa-card-0358 was replaced with an S3 Bucket Key card; saa-d1-0164 and saa-d3-0172 stems were reworded after review flags. Remaining review flags (no rejects): saa-d1-0164 0.37, saa-d3-0172 0.37, saa-card-0358 0.38.
 - Items for Verity to check first: saa-d4-0193 (Savings Plans coverage of Fargate and Lambda; SageMaker AI Savings Plans option), saa-d4-0195 (DAX microsecond claim and the Redshift/CloudFront whyWrongs), saa-d4-0197 (Aurora Serverless v2 page and the RDS resize-downtime whyWrong), saa-d4-0188 (Glacier class descriptions), saa-card-0382 (Intelligent-Tiering archive tier days), saa-card-0350 (hosted-connection speeds), the three near-copy review items above, and cards with a single alternative.
 - Final checks: content:check (links checked) "0 errors, 15 warnings" (coverage minimums and service-name warnings for Elastic Load Balancing, AWS disaster recovery, Amazon FSx for Lustre, Amazon Kinesis Data Streams, Amazon EC2 Spot Instances, AWS Billing and Cost Management, Amazon DynamoDB Accelerator); content:nearcopy questions "reject 0 · review 2 · ok 391"; card near-copy on the 47 new or rewritten cards via the adapter folder "reject 0 · review 1 · ok 46"; npm test 16 files, 196 tests passed. content:bundle not run; generated files untouched.
+
+## Batch J review (issue #61) — 2026-12-19, verity
+
+87 items reviewed against their cited AWS pages, each opened fresh (99 cited URLs plus 5 added sources, all HTTP 200): 40 new questions (saa-d1-0163..0169, saa-d2-0184..0195, saa-d3-0172..0180, saa-d4-0188..0199), 40 new cards (saa-card-0354..0393) and the 7 rewritten cards (0297, 0304, 0336, 0341, 0347, 0350, 0351). 84 published (38 questions, 46 cards), 3 left draft. reviewer verity, reviewedAt 2026-12-19. Every changed line was reworded to what an opened AWS page states; unsourced claims were removed or a source was added. All answer keys were confirmed; no answer key changed.
+
+Left draft (near-copy review band, score ≥ 0.35; content verified correct against the pages, but each needs a fresh rewrite — Quill):
+- saa-d1-0164: score 0.37 (containment 0.13, cosine 0.61).
+- saa-d3-0172: score 0.37 (containment 0.16, cosine 0.58).
+- saa-card-0358: score 0.37 on the card run (containment 0.15, cosine 0.58).
+
+Fixes (questions):
+- saa-d1-0163: explanation and whyWrong b drop "cannot be removed by the account administrators" / "an administrator could detach it" (not on the SCP page); whyWrong b now says an SCP attached once to the OU applies to every member account.
+- saa-d1-0164 (draft): whyWrong d drops the unsourced "give full access".
+- saa-d1-0167: whyWrong b says aws:SecureTransport checks whether a request was sent using TLS; global condition keys source added.
+- saa-d1-0169: whyWrong d drops the unsourced "such as who requested an object".
+- saa-d2-0184: "EventBridge is managed, so no servers are run" replaced with the page's "EventBridge is a serverless service".
+- saa-d2-0188: whyWrong a uses the SNS page's application-to-person wording for email; whyWrong d rests on the visibility timeout page (a received message is invisible to other consumers); SNS what-is and SQS visibility timeout sources added.
+- saa-d2-0194: whyWrong b uses the stack policy page wording; whyWrong d uses the change sets page wording; both sources added.
+- saa-d3-0176: explanation no longer says the gateway is "globally available ... except China" (not on the current page); it now says a Direct Connect gateway reaches VPCs in any account in the same or different Regions, and can associate with a transit gateway or AWS Cloud WAN core network. whyWrong d matches.
+- saa-d3-0177: whyWrong a drops "the page states".
+- saa-d4-0191: whyWrong a and d drop "on the instance types page" / "the memory optimized page" and state the categories plainly.
+- saa-d4-0192: whyWrong a drops "The page describes" and uses the mixed instances page wording for Spot.
+- saa-d4-0193: whyWrong b drops the unsourced "do not apply to Fargate or Lambda"; it now says Spot suits flexible, interruptible work and Compute Savings Plans also apply to Fargate and Lambda (what-is page).
+- saa-d4-0194: whyWrong d drops "The page states".
+- saa-d4-0195: whyWrong a and c drop "The page states" / "the DynamoDB page names" and state the DAX page facts plainly.
+- Service names set to the coverage CSV names: "Elastic Load Balancing" → "Elastic Load Balancing (ELB)" (saa-d2-0185, 0195); "AWS disaster recovery" → "AWS Backup" (saa-d2-0190, bullet 2.2.k4 service); "Amazon FSx for Lustre" → "Amazon FSx (for all types)" (saa-d3-0172); "Amazon Kinesis Data Streams" → "Amazon Kinesis" (saa-d3-0177); "Amazon EC2 Spot Instances" → "Amazon EC2" (saa-d4-0192); "AWS Billing and Cost Management" → "AWS Cost and Usage Report" (saa-d4-0194); "Amazon DynamoDB Accelerator" dropped, "Amazon DynamoDB" kept (saa-d4-0195).
+- Verified, no change: saa-d1-0165, 0166, 0168; saa-d2-0186, 0187, 0189, 0191, 0192, 0193; saa-d3-0173, 0174, 0175, 0178, 0179, 0180; saa-d4-0188 (Glacier class descriptions match the storage class page), 0189, 0190, 0196, 0197 (Aurora Serverless page; downtime on reboot from the RDS modifying page), 0198, 0199. saa-d4-0193 SageMaker AI Savings Plans option and saa-d4-0195 DAX microsecond and Redshift/CloudFront whyWrongs confirmed.
+
+Fixes (cards):
+- 0360: deck fixed to SAA-C03/d1/Amazon S3 (the card is about S3 Object Lock, not Macie).
+- 0362, 0374, 0384, 0390, 0347, 0350: alternative notes drop "the page says/states/recommends/lists/describes" and state the fact plainly.
+- 0382: back says the optional archive tiers apply after a minimum of 90 or 180 consecutive days without access (page wording).
+- 0384: back grammar fixed (AWS recommends the rule as a best practice).
+- 0393: "Direct Connect, a VPN connection or similar" → "or a NAT gateway" (page lists all three).
+- Service names: "AWS disaster recovery" → "Amazon Route 53" (0367, as on card 0020 for the same bullet); "Elastic Load Balancing" → "Elastic Load Balancing (ELB)" (0368, 0372).
+- 0350: 300 Mbps confirmed in the hosted connection port speed list; console restriction confirmed.
+- Giveaway check on the 7 rewritten cards against every option of the paired question: none gives away an option (0297/saa-d3-0157, 0304/saa-d4-0167, 0336/saa-d3-0165, 0341/saa-d3-0170, 0347/saa-d4-0181, 0350/saa-d4-0184, 0351/saa-d4-0185).
+- Verified, no change: 0297, 0304, 0336, 0341, 0351 (rewrites); 0354, 0355, 0356, 0357, 0359, 0361, 0363, 0364, 0365, 0366, 0369, 0370, 0371, 0373, 0375, 0376, 0377, 0378, 0379, 0380, 0381, 0383, 0385, 0386, 0387, 0388, 0389, 0391, 0392. Every card in this batch has one alternative, each with a working source.
+
+Doc changes seen this batch: the Direct Connect gateways page no longer describes the gateway as globally available or names the China Regions exception; Amazon ECS now lists three infrastructure types (ECS Managed Instances, Fargate, EC2 instances); the SNS common scenarios URL redirects to the SNS guide root.
+
+Checks: content:bundle wrote 392 published cards and 391 published questions. content:check (links checked by default) 0 errors, 4 warnings (coverage only: 68 of 189 bullets under question minimum, 67 under concept-card minimum, 3 bullets with different numbers of published questions and cards, 4 in-scope services with no published item); the 11 service-name warnings are gone. content:nearcopy reject 0 · review 2 · ok 391 for questions (review: saa-d1-0164, saa-d3-0172, both left draft). A separate card run on the 47 cards (40 new and 7 rewrites) returned reject 0 · review 1 · ok 46 (review: saa-card-0358, left draft). Published items: reject 0, review 0. npm test passed 16 files and 196 tests.

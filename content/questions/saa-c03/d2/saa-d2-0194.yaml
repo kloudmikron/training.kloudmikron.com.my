@@ -22,18 +22,20 @@ correct:
   - "a"
 explanation: "Drift detection enables you to detect whether the actual configuration of a stack differs, or has drifted, from its expected configuration. You can run it on a whole stack or on individual resources. A resource has drifted when its actual properties differ from those defined in the template, such as the manually changed security group rule."
 whyWrong:
-  b: "A stack policy limits updates made through CloudFormation. It does not report differences, and it is not a way to find changes already made to a resource."
+  b: "A stack policy defines the update actions that can be performed on designated resources during a stack update. It does not report differences, so it is not a way to find changes already made to a resource."
   c: "Recreating the stack does not report which resources had changed, and it replaces resources that may hold data or serve traffic. The company only wants to find the differences."
-  d: "A change set previews the changes that an updated template would make to a stack. It does not report which resources were changed outside CloudFormation, so it would not find the edited rule."
+  d: "A change set previews how proposed changes to a stack might impact running resources. It does not report which resources were changed outside CloudFormation, so it would not find the edited rule."
 sources:
   - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html"
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
 tags:
   - "drift"
   - "iac"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

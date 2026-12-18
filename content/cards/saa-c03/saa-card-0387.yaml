@@ -14,8 +14,8 @@ alternatives:
   - answer: "Build and manage a cluster by hand"
     note: "Leaves the infrastructure work with the team, which AWS Batch removes."
     source: "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

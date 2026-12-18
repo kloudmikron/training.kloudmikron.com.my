@@ -14,8 +14,8 @@ alternatives:
   - answer: "Check each member account one by one"
     note: "Does not give the single view across member accounts that rightsizing recommendations provide."
     source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -23,18 +23,20 @@ correct:
   - "c"
 explanation: "In the fanout pattern, an Amazon SNS topic delivers each published message to every subscribed Amazon SQS queue. Each application reads from its own queue, so it receives every invoice and works at its own speed. Messages wait in the queue while an application is slow or down, which isolates the two applications from each other."
 whyWrong:
-  a: "Email subscriptions are for notifying people, not for application processing, and they offer no queue that holds messages until each application is ready. An outage would not be buffered."
+  a: "Email subscriptions are application-to-person messaging that delivers to email addresses, not to the billing and reporting applications. They offer no queue that holds messages until each application is ready, so an outage would not be buffered."
   b: "Calling the applications in sequence couples the producer to both. A slowdown or outage in billing delays or blocks the call to reporting, which the company wants to avoid."
-  d: "With one shared queue the consumers compete for messages, so each invoice reaches only one of the two applications. The other would never see it, which breaks the requirement that both process every invoice."
+  d: "With one shared queue, a message that one consumer receives becomes invisible to other consumers, so each invoice is processed by only one of the two applications. That breaks the requirement that both process every invoice."
 sources:
   - "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+  - "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
 tags:
   - "fanout"
   - "decoupling"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -5,7 +5,7 @@ task: "4.2"
 bullet: "4.2.s2"
 services:
   - "Amazon EC2 Auto Scaling"
-  - "Amazon EC2 Spot Instances"
+  - "Amazon EC2"
 difficulty: 2
 type: "single"
 caseStudyId: null
@@ -23,7 +23,7 @@ correct:
   - "c"
 explanation: "An Auto Scaling group can launch and scale a fleet of On-Demand Instances and Spot Instances. Spot Instances are spare capacity at steep discounts compared to On-Demand prices, and they are a cost-effective choice if you are flexible about when applications run and if they can be interrupted. Stateless workers that can be restarted are a fit."
 whyWrong:
-  a: "A fixed-size group of On-Demand Instances does not scale and does not use Spot Instances. The page describes Spot as the option for interruptible, flexible applications."
+  a: "A fixed-size group of On-Demand Instances does not scale and does not use Spot Instances, which are a cost-effective choice for applications that are flexible about when they run and can be interrupted."
   b: "Database nodes are stateful and are not the interruptible, flexible workload for which Spot Instances are described. The stateless workers are the ones that suit Spot capacity."
   d: "One large instance gives up the ability to scale out and is a single point of failure. It does not use Spot capacity, which is the described discount option for flexible, interruptible work."
 sources:
@@ -32,9 +32,9 @@ tags:
   - "spot"
   - "mixed-instances"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Store them as secrets in AWS Secrets Manager"
     note: "Billed per secret per month and suited to database credentials and API keys that need rotation."
     source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

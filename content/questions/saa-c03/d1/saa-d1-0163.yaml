@@ -20,9 +20,9 @@ options:
     text: "Create an AWS Resource Access Manager (AWS RAM) resource share that contains only the approved services and share it with the OU"
 correct:
   - "a"
-explanation: "Service control policies offer central control over the maximum available permissions for the IAM users and roles in an organization. An SCP attached to the OU applies to every member account in it, including account administrators, whose effective permissions are limited to what the SCP allows. One policy therefore replaces 30 separate sets of IAM changes and cannot be removed by the account administrators."
+explanation: "Service control policies offer central control over the maximum available permissions for the IAM users and roles in an organization. An SCP attached to the OU applies to every member account in it, including account administrators, whose effective permissions are limited to what the SCP allows. One policy therefore replaces 30 separate sets of IAM changes."
 whyWrong:
-  b: "This works only where the policy is attached, so someone must create and maintain it in all 30 accounts, and an administrator of an account could detach it. An SCP is applied once and sets limits that the account cannot remove."
+  b: "This works only where the policy is attached, so someone must create and maintain it in all 30 accounts. An SCP attached once to the OU applies to every member account in it."
   c: "SCPs do not affect users or roles in the management account. They affect only member accounts, so a policy attached directly to the management account does not restrict the 30 member accounts."
   d: "AWS RAM shares resources, such as subnets or other supported resource types, with other accounts. It is not a way to restrict which AWS services the users in an account may use."
 sources:
@@ -32,9 +32,9 @@ tags:
   - "scp"
   - "guardrails"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

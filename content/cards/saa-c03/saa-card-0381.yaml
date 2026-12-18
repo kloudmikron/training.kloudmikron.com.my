@@ -14,8 +14,8 @@ alternatives:
   - answer: "Predefined increments from CloudWatch alarms"
     note: "Also supported, but it changes the task count by set steps when an alarm fires instead of tracking a target value."
     source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

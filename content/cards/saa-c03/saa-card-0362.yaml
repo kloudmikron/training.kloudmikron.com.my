@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "Test the change on a test instance first"
-    note: "The page recommends testing changes on a test instance before modifying a production instance."
+    note: "Recommended before changing a production instance, but some modifications still cause downtime when Amazon RDS reboots the instance."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

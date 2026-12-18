@@ -15,8 +15,8 @@ alternatives:
   - answer: "Create a copy of the resource in each account"
     note: "Duplicates the resource in every account, which is the overhead that AWS RAM avoids."
     source: "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

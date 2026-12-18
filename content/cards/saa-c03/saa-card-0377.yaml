@@ -14,8 +14,8 @@ alternatives:
   - answer: "Peer them and fix the routes afterwards"
     note: "Does not help, because the peering request is rejected when the CIDR blocks overlap."
     source: "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

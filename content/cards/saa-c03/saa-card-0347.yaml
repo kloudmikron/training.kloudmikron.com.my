@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "Increase the size only, without extending the file system"
-    note: "The page says that after a size increase, the file system must also be extended."
+    note: "After a size increase, the file system must also be extended to use the added capacity."
     source: "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

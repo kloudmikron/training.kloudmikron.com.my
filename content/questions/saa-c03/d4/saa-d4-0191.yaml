@@ -22,9 +22,9 @@ correct:
   - "b"
 explanation: "Memory optimized instances are designed to deliver fast performance for workloads that process large datasets in memory. An analytics engine that loads whole datasets into memory is such a workload. The instance types page lists memory optimized as its own category of instance types."
 whyWrong:
-  a: "Compute optimized instances are a separate category on the instance types page. The family documented for processing large datasets in memory is memory optimized."
+  a: "Compute optimized instances are a separate category of instance types. The category designed for workloads that process large data sets in memory is memory optimized."
   c: "Accelerated computing instances use hardware accelerators or co-processors, for functions such as floating point calculations, graphics processing or data pattern matching. They are not the family designed for in-memory datasets."
-  d: "General purpose instances are a separate category on the instance types page. The memory optimized page is the one that states the design for workloads that process large datasets in memory."
+  d: "General purpose instances are a separate category of instance types. Memory optimized instances are the category designed for workloads that process large data sets in memory."
 sources:
   - "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
   - "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html"
@@ -33,9 +33,9 @@ tags:
   - "instance-families"
   - "memory-optimized"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

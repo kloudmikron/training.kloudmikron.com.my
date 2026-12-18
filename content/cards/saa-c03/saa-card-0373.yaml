@@ -14,8 +14,8 @@ alternatives:
   - answer: "Retry the requests while S3 scales"
     note: "Expected behavior, since the errors resolve when scaling is complete."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

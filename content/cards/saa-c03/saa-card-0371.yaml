@@ -14,8 +14,8 @@ alternatives:
   - answer: "Patch each node by hand"
     note: "Manual work on every node, whereas Patch Manager automates the process."
     source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

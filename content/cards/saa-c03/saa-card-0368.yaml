@@ -6,7 +6,7 @@ front: "An Application Load Balancer has several registered targets and one of t
 back: "It routes requests only to healthy targets. Each load balancer node tests registered targets with health checks, so a target that fails them stops receiving requests."
 hint: null
 services:
-  - "Elastic Load Balancing"
+  - "Elastic Load Balancing (ELB)"
 sources:
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
 compares: []
@@ -14,8 +14,8 @@ alternatives:
   - answer: "Send an equal share of requests to every target"
     note: "Would keep sending requests to a failed target, whereas health checks route only to healthy targets."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

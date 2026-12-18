@@ -14,8 +14,8 @@ alternatives:
   - answer: "All at once"
     note: "The default for an environment, but it is not the policy described as launching a full set of new instances."
     source: "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

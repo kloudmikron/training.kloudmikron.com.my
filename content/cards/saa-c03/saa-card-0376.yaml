@@ -14,8 +14,8 @@ alternatives:
   - answer: "Run MongoDB yourself on Amazon EC2"
     note: "Leaves the setup and operation of the database with the company, while DocumentDB is managed."
     source: "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

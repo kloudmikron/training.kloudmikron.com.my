@@ -5,7 +5,7 @@ task: "2.1"
 bullet: "2.1.k6"
 services:
   - "Amazon EC2 Auto Scaling"
-  - "Elastic Load Balancing"
+  - "Elastic Load Balancing (ELB)"
 difficulty: 1
 type: "single"
 caseStudyId: null
@@ -32,9 +32,9 @@ tags:
   - "horizontal-scaling"
   - "auto-scaling"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

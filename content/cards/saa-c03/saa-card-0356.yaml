@@ -15,8 +15,8 @@ alternatives:
   - answer: "Add more permissions to the function's execution role"
     note: "The execution role controls what the function can do. It does not control who is allowed to invoke the function."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

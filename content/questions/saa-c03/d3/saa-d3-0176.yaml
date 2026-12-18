@@ -20,11 +20,11 @@ options:
     text: "Order a separate Direct Connect connection for each Region and keep each connection dedicated to one VPC"
 correct:
   - "b"
-explanation: "A Direct Connect gateway is a globally available resource, so you can connect to any Region globally, with the exception of the AWS China Regions. You associate the gateway with a transit gateway, a virtual private gateway or an AWS Cloud WAN core network. The on-premises data center keeps its single Direct Connect connection, and the gateway reaches the VPCs in the three Regions."
+explanation: "With a Direct Connect gateway, you can connect over a private virtual interface through a virtual private gateway to one or more VPCs in any account located in the same or different Regions. You can also associate the gateway with a transit gateway or an AWS Cloud WAN core network. The on-premises data center keeps its single Direct Connect connection, and the gateway reaches the VPCs in the three Regions."
 whyWrong:
   a: "Transitive peering relationships are not supported, so one VPC cannot act as a transit point for traffic between the data center and the other VPCs. Peering does not give this path."
   c: "VPC peering is a networking connection between two VPCs. It does not connect a data center to a VPC, so it cannot replace the connection from the data center."
-  d: "A Direct Connect gateway lets one connection reach VPCs in any Region, so separate connections per Region are unnecessary. They would also add the overhead the company wants to avoid."
+  d: "A Direct Connect gateway lets one connection reach VPCs in the same or different Regions, so separate connections per Region are unnecessary. They would also add the overhead the company wants to avoid."
 sources:
   - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways.html"
   - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
@@ -32,9 +32,9 @@ tags:
   - "direct-connect"
   - "hybrid"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

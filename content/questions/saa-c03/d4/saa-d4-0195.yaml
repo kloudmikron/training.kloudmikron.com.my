@@ -5,7 +5,6 @@ task: "4.3"
 bullet: "4.3.k3"
 services:
   - "Amazon DynamoDB"
-  - "Amazon DynamoDB Accelerator"
 difficulty: 3
 type: "single"
 caseStudyId: null
@@ -23,8 +22,8 @@ correct:
   - "b"
 explanation: "DynamoDB response times can in most cases be measured in single-digit milliseconds. For use cases that require response times in microseconds, DynamoDB Accelerator (DAX) delivers fast response times for accessing eventually consistent data. DAX is a DynamoDB-compatible caching service that provides fast in-memory performance, so the application keeps using DynamoDB."
 whyWrong:
-  a: "Auto scaling adjusts read capacity. The page states that DynamoDB response times are typically single-digit milliseconds, and that DAX is the service for use cases that need microseconds."
-  c: "CloudFront delivers web content through edge locations. It is not a DynamoDB-compatible cache, and the DynamoDB page names DAX as the service for microsecond response times."
+  a: "Auto scaling adjusts read capacity. DynamoDB response times are in most cases single-digit milliseconds, and DAX is the service for use cases that need response times in microseconds."
+  c: "CloudFront delivers web content through edge locations. It is not a DynamoDB-compatible cache, and DAX is the service for DynamoDB use cases that need microsecond response times."
   d: "Amazon Redshift is a data warehouse service. Moving the data there changes the data store and query model, and it is not described as an in-memory cache for DynamoDB."
 sources:
   - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
@@ -35,9 +34,9 @@ tags:
   - "dax"
   - "caching"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"
