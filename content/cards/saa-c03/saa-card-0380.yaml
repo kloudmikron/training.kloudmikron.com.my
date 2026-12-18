@@ -1,0 +1,21 @@
+id: "saa-card-0380"
+deck: "SAA-C03/d3/AWS Glue"
+bullet: "3.5.s5"
+type: "scenario"
+front: "A client has datasets in several data stores and wants the table schemas discovered automatically and recorded in a central catalog, instead of being typed in by hand. Which AWS Glue feature does this?"
+back: "AWS Glue crawlers. They automatically infer schema information and integrate it into the AWS Glue Data Catalog."
+hint: null
+services:
+  - "AWS Glue"
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+compares: []
+alternatives:
+  - answer: "Define every table by hand in the catalog"
+    note: "Needs manual effort for each dataset, whereas crawlers infer the schema automatically."
+    source: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

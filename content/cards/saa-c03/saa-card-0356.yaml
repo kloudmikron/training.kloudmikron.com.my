@@ -1,0 +1,22 @@
+id: "saa-card-0356"
+deck: "SAA-C03/d1/AWS Lambda"
+bullet: "1.1.s5"
+type: "scenario"
+front: "A client configured an Amazon Simple Storage Service (Amazon S3) event notification to invoke a Lambda function, but S3 is not allowed to invoke it. The function's execution role already has the permissions it needs. What should the client add?"
+back: "A resource-based policy on the function that allows the S3 service principal to call lambda:InvokeFunction, with a condition that limits it to the client's account or bucket."
+hint: null
+services:
+  - "AWS Lambda"
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+compares: []
+alternatives:
+  - answer: "Add more permissions to the function's execution role"
+    note: "The execution role controls what the function can do. It does not control who is allowed to invoke the function."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

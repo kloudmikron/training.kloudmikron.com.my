@@ -1,0 +1,21 @@
+id: "saa-card-0365"
+deck: "SAA-C03/d2/Amazon MQ"
+bullet: "2.1.s3"
+type: "scenario"
+front: "A company runs an Apache ActiveMQ broker on premises and wants a managed AWS service that keeps its existing messaging code unchanged. Which service should it use?"
+back: "Amazon MQ. It is a managed message broker service for Apache ActiveMQ Classic and RabbitMQ, and you can migrate existing brokers to it without rewriting messaging code."
+hint: null
+services:
+  - "Amazon MQ"
+sources:
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+compares: []
+alternatives:
+  - answer: "Rewrite the application to use a different messaging API"
+    note: "Requires code changes that migrating to Amazon MQ avoids."
+    source: "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

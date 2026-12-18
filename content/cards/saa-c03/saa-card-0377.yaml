@@ -1,0 +1,21 @@
+id: "saa-card-0377"
+deck: "SAA-C03/d3/Amazon VPC"
+bullet: "3.4.s1"
+type: "scenario"
+front: "A team wants to create a VPC peering connection between two VPCs that both use the CIDR block 10.0.0.0/16. Will this work?"
+back: "No. The accepter VPC cannot have a CIDR block that overlaps with the CIDR block of the requester VPC."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+compares: []
+alternatives:
+  - answer: "Peer them and fix the routes afterwards"
+    note: "Does not help, because the peering request is rejected when the CIDR blocks overlap."
+    source: "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,40 @@
+id: "saa-d2-0185"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k6"
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Elastic Load Balancing"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company hosts a stateless web application on one large Amazon EC2 instance. Traffic varies during the day and the instance is a single point of failure. A solutions architect must make the application handle changes in demand and keep serving users if an instance fails. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Resize the instance to a larger instance type and take a daily snapshot of its root volume"
+  - id: "b"
+    text: "Run a second large instance in the same Availability Zone and point users to its public IP address when needed"
+  - id: "c"
+    text: "Attach an additional Amazon EBS volume to the instance to increase its storage capacity"
+  - id: "d"
+    text: "Create an Auto Scaling group of EC2 instances behind an Application Load Balancer and add scaling policies"
+correct:
+  - "d"
+explanation: "Amazon EC2 Auto Scaling keeps the number of instances between the minimum and maximum that you set and, with scaling policies, adds or removes instances as demand changes. It replaces terminated or impaired instances. Elastic Load Balancing distributes traffic to healthy instances, and Auto Scaling registers and deregisters instances from the load balancer automatically. This scales out with no single instance to fail."
+whyWrong:
+  a: "A larger instance is vertical scaling and still leaves one instance as a single point of failure. A snapshot helps recovery of data but does not keep the application serving users during a failure."
+  b: "A manually started second instance is not automatic and depends on someone sharing a new public address with users. Both instances share one Availability Zone, so a zone-level problem would affect both."
+  c: "More storage does not change how many instances serve requests or handle a failure. The requirement is about scaling with demand and availability, not about disk capacity."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+tags:
+  - "horizontal-scaling"
+  - "auto-scaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

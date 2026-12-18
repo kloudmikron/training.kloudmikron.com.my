@@ -1,0 +1,39 @@
+id: "saa-d2-0187"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k14"
+services:
+  - "Amazon ECS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company packages a web application as a container image. The company wants to run six copies of the container and have failed copies replaced automatically. The company does not need Kubernetes compatibility and wants to use an AWS managed container orchestrator. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon S3 bucket that stores the container image and start the containers from a cron job"
+  - id: "b"
+    text: "Create an Amazon ECS service with a desired count of six tasks and place it behind an Application Load Balancer"
+  - id: "c"
+    text: "Create an AWS Lambda function that starts one new task each minute until six tasks are running"
+  - id: "d"
+    text: "Run the containers directly on one Amazon EC2 instance and restart a failed container manually"
+correct:
+  - "b"
+explanation: "An Amazon ECS service runs and maintains a desired number of tasks. If one of the tasks fails or stops, the ECS service scheduler launches another instance of the task definition to replace it, which helps maintain the desired number of tasks. A service can also run behind a load balancer that distributes traffic across its tasks."
+whyWrong:
+  a: "S3 can store a container image only as a file, and a cron job is not an orchestrator. Nothing here maintains six running copies or replaces a failed one."
+  c: "A Lambda function that launches tasks on a timer must also track failures and count running tasks. An ECS service does this through its scheduler, so custom code adds work."
+  d: "Manual restarts on one instance do not provide automatic replacement, and the single instance is a single point of failure. The company asked for a managed orchestrator."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html"
+tags:
+  - "containers"
+  - "ecs"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

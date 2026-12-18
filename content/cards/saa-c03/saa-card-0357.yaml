@@ -1,0 +1,21 @@
+id: "saa-card-0357"
+deck: "SAA-C03/d1/AWS Secrets Manager"
+bullet: "1.2.k1"
+type: "scenario"
+front: "A client's application needs a few configuration values, such as service endpoints and account identifiers, kept encrypted and retrievable by name. The values do not need rotation. What should it implement?"
+back: "AWS Systems Manager Parameter Store with SecureString parameters. Parameter Store encrypts the values with AWS Key Management Service (AWS KMS), and the standard tier is free."
+hint: null
+services:
+  - "AWS Systems Manager"
+sources:
+  - "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+compares: []
+alternatives:
+  - answer: "Store them as secrets in AWS Secrets Manager"
+    note: "Billed per secret per month and suited to database credentials and API keys that need rotation."
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

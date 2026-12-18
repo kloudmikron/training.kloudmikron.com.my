@@ -1,0 +1,41 @@
+id: "saa-d3-0173"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k5"
+services:
+  - "Amazon ECS"
+  - "AWS Fargate"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company packages a web application as containers and wants to run them on Amazon ECS. The operations team does not want to provision, configure or scale clusters of virtual machines, and wants to specify only the CPU and memory that each task needs. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Install Docker on a fleet of EC2 instances and start the containers with a user data script"
+  - id: "b"
+    text: "Run the tasks on EC2 instances in an Auto Scaling group that the team patches and scales"
+  - id: "c"
+    text: "Run the tasks and services with AWS Fargate and specify the CPU and memory for each task"
+  - id: "d"
+    text: "Run the tasks on Amazon EC2 instances that the team selects, configures and maintains"
+correct:
+  - "c"
+explanation: "AWS Fargate is a technology that you use with Amazon ECS to run containers without having to manage servers or clusters of Amazon EC2 instances. You no longer provision, configure or scale clusters of virtual machines. You package the application in containers and specify the CPU and memory requirements for the task or service."
+whyWrong:
+  a: "A self-built fleet means the team provisions, configures and scales the virtual machines and the container runtime. This is the cluster management that Fargate removes."
+  b: "An Auto Scaling group of container hosts still has to be patched and scaled by the team, so they continue to manage instances. Fargate removes the need to choose server types or decide when to scale a cluster."
+  d: "With the Amazon EC2 launch type, you manage the underlying instances directly, including instance selection, configuration and maintenance. The team wants to avoid that work."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html"
+tags:
+  - "fargate"
+  - "serverless-containers"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

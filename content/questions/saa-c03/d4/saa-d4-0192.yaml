@@ -1,0 +1,40 @@
+id: "saa-d4-0192"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s2"
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Amazon EC2 Spot Instances"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs stateless image-processing workers in an Auto Scaling group. The jobs can be interrupted and restarted, and the company is flexible about when they run. The company wants to reduce the compute cost of the group while keeping the ability to scale. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Run all workers on On-Demand Instances in a fixed-size Auto Scaling group"
+  - id: "b"
+    text: "Use Spot Instances for the stateful database nodes that the workers write to"
+  - id: "c"
+    text: "Configure the Auto Scaling group to launch Spot Instances and On-Demand Instances across multiple instance types"
+  - id: "d"
+    text: "Run all workers on a single large On-Demand Instance and stop it when idle"
+correct:
+  - "c"
+explanation: "An Auto Scaling group can launch and scale a fleet of On-Demand Instances and Spot Instances. Spot Instances are spare capacity at steep discounts compared to On-Demand prices, and they are a cost-effective choice if you are flexible about when applications run and if they can be interrupted. Stateless workers that can be restarted are a fit."
+whyWrong:
+  a: "A fixed-size group of On-Demand Instances does not scale and does not use Spot Instances. The page describes Spot as the option for interruptible, flexible applications."
+  b: "Database nodes are stateful and are not the interruptible, flexible workload for which Spot Instances are described. The stateless workers are the ones that suit Spot capacity."
+  d: "One large instance gives up the ability to scale out and is a single point of failure. It does not use Spot capacity, which is the described discount option for flexible, interruptible work."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups.html"
+tags:
+  - "spot"
+  - "mixed-instances"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

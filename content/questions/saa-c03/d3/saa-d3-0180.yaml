@@ -1,0 +1,42 @@
+id: "saa-d3-0180"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k4"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An application runs in an Amazon EC2 Auto Scaling group. New instances take a long time to boot and initialize before they can serve traffic, so users see higher latency during scale-out events. The company wants instances to be ready more quickly when the group scales out. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Start an instance refresh on the group each time load increases"
+  - id: "b"
+    text: "Add a warm pool of pre-initialized instances to the Auto Scaling group"
+  - id: "c"
+    text: "Set a default instance warmup for the group"
+  - id: "d"
+    text: "Create a scheduled scaling action that changes the group size at a set time"
+correct:
+  - "b"
+explanation: "A warm pool is a pool of pre-initialized EC2 instances that sits alongside an Auto Scaling group. When the application needs to scale out, the group can draw on the warm pool to meet its new desired capacity. This helps make sure that instances are ready to quickly start serving traffic, which speeds up the response to a scale-out event."
+whyWrong:
+  a: "An instance refresh replaces instances in the group in a rolling fashion, for example to deploy a new AMI. It is not triggered by load and does not shorten the time to serve traffic."
+  c: "The default instance warmup controls how long a new instance is considered warming up for metrics and scaling decisions. It does not prepare instances in advance, so boot time stays the same."
+  d: "Scheduled scaling changes the group size at times that you set. The instances that it launches still boot and initialize from scratch, so their startup time is the same."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+tags:
+  - "warm-pool"
+  - "scale-out"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

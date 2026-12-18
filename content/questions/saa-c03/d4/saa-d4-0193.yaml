@@ -1,0 +1,40 @@
+id: "saa-d4-0193"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s3"
+services:
+  - "Savings Plans"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a steady amount of compute across Amazon EC2 instances of different families and sizes, in several Regions, and also uses AWS Fargate and AWS Lambda. The company can commit to a consistent hourly amount of compute usage for three years and wants lower prices than On-Demand rates without being tied to one instance family or Region. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Keep paying On-Demand rates and review usage each month"
+  - id: "b"
+    text: "Run all of the compute on Spot Instances"
+  - id: "c"
+    text: "Purchase a SageMaker AI Savings Plan for the hourly commitment"
+  - id: "d"
+    text: "Purchase a Compute Savings Plan for the hourly commitment"
+correct:
+  - "d"
+explanation: "Savings Plans give savings beyond On-Demand rates in exchange for a commitment to a specified amount of compute usage, measured per hour, for one or three years. Compute Savings Plans provide lower prices on EC2 usage regardless of instance family, size, operating system, tenancy or Region. They also apply to AWS Fargate and AWS Lambda usage."
+whyWrong:
+  a: "On-Demand rates are the rates that Savings Plans are measured against. Paying them and reviewing usage gives no savings, while the company can commit to a consistent hourly amount."
+  b: "Spot Instances suit applications that are flexible and can be interrupted. The page does not describe them for steady usage, and they do not apply to Fargate or Lambda usage in this scenario."
+  c: "SageMaker AI Savings Plans lower prices for SageMaker AI instance usage. They do not cover the EC2, Fargate and Lambda usage that the company has."
+sources:
+  - "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups.html"
+tags:
+  - "savings-plans"
+  - "commitment"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

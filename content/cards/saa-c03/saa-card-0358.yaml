@@ -1,0 +1,22 @@
+id: "saa-card-0358"
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.s2"
+type: "scenario"
+front: "A client's Amazon Simple Storage Service (Amazon S3) bucket uses server-side encryption with AWS Key Management Service (AWS KMS) keys, and requests to AWS KMS for millions of objects are driving up cost. What can it enable to reduce them?"
+back: "An S3 Bucket Key on the bucket. S3 then uses a short-lived bucket-level key from AWS KMS to create data keys for new objects, which can reduce AWS KMS request costs by up to 99 percent."
+hint: null
+services:
+  - "Amazon S3"
+  - "AWS KMS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
+compares: []
+alternatives:
+  - answer: "Keep an individual AWS KMS data key for every object"
+    note: "Without a Bucket Key, S3 calls AWS KMS on every request against an encrypted object, which generates large request volumes."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

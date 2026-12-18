@@ -1,0 +1,40 @@
+id: "saa-d4-0199"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k7"
+services:
+  - "Amazon Route 53"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company registered the domain example.com and hosts the zone in Amazon Route 53. The company wants requests for the root domain example.com, not only for a subdomain, to reach an Application Load Balancer. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a CNAME record for www.example.com and use only that name"
+  - id: "b"
+    text: "Create an alias record for example.com that routes traffic to the load balancer"
+  - id: "c"
+    text: "Create a latency record for example.com that has no value"
+  - id: "d"
+    text: "Create a CNAME record for example.com that points to the load balancer's DNS name"
+correct:
+  - "b"
+explanation: "Route 53 alias records let you route traffic to selected AWS resources. Unlike a CNAME record, you can create an alias record at the top node of a DNS namespace, also known as the zone apex. For example, if you register example.com, the zone apex is example.com. You cannot create a CNAME record for example.com, but you can create an alias record for it."
+whyWrong:
+  a: "A record for www.example.com serves only that subdomain. The company wants requests for the root domain example.com to reach the load balancer as well."
+  c: "A latency record without a value does not send traffic anywhere. The record needs a target, and the apex target is set with an alias record."
+  d: "You can't create a CNAME record at the zone apex. The apex of example.com is the top node of the namespace, so an alias record is used instead."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+tags:
+  - "alias-record"
+  - "zone-apex"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,22 @@
+id: "saa-card-0355"
+deck: "SAA-C03/d1/AWS STS"
+bullet: "1.1.s3"
+type: "scenario"
+front: "A client lets a third-party monitoring vendor access its account through an IAM role. The vendor serves many customers, and the client wants to be sure the vendor can use the role only when acting on the client's behalf. What should it add to the role's trust policy?"
+back: "A condition that requires an external ID that only the client and the vendor know. The vendor supplies it when assuming the role, which addresses the confused deputy problem."
+hint: null
+services:
+  - "IAM"
+  - "AWS STS"
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+compares: []
+alternatives:
+  - answer: "Name only the vendor's account ID as the principal"
+    note: "Does not tie the role to the client's own circumstances, so the vendor could be tricked into acting for another customer."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

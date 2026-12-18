@@ -1,0 +1,21 @@
+id: "saa-card-0379"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.s1"
+type: "scenario"
+front: "A security team wants one setting that blocks public access to every S3 bucket in an AWS account, including buckets created later. What should it configure?"
+back: "S3 Block Public Access at the account level. The feature has settings for access points, buckets, accounts and AWS Organizations to help manage public access."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+compares: []
+alternatives:
+  - answer: "Review each bucket policy by hand"
+    note: "Needs checking every bucket, whereas the account-level setting applies to all of them."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

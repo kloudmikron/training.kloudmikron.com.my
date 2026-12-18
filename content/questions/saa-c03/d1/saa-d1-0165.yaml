@@ -1,0 +1,42 @@
+id: "saa-d1-0165"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s5"
+services:
+  - "AWS Lambda"
+  - "IAM"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an order-validation AWS Lambda function in account A. An application in account B must invoke the function. Developers in account B already have IAM permissions to invoke Lambda functions. The company wants to allow the invocation without creating roles or users in account A. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Attach an SCP to account A that names account B as an allowed invoker of the function"
+  - id: "b"
+    text: "Copy the function to account B so that the application can invoke a local version"
+  - id: "c"
+    text: "Add a resource-based policy to the function in account A that allows the lambda:InvokeFunction action for account B"
+  - id: "d"
+    text: "Create an IAM user in account A for the application and store its access keys in account B"
+correct:
+  - "c"
+explanation: "Resource-based policies let you grant other AWS accounts, users, organizations, and AWS services access to a Lambda function. The policy is attached to the function and names the principal that is allowed to invoke it, here account B. Because the permission is on the resource, nothing has to be created in account A beyond the policy statement itself."
+whyWrong:
+  a: "An SCP never grants permissions. It limits the maximum permissions of identities in member accounts, and it cannot name another account as an invoker of a function."
+  b: "Copying the function creates a second version to maintain and does not meet the requirement to invoke the function that runs in account A."
+  d: "Creating an IAM user in account A is what the company wants to avoid, and its access keys are long-term credentials that would have to be stored and rotated. The function's resource-based policy can grant the access directly."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+tags:
+  - "resource-policy"
+  - "lambda"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

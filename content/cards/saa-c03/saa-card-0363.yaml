@@ -1,0 +1,21 @@
+id: "saa-card-0363"
+deck: "SAA-C03/d2/AWS Global Accelerator"
+bullet: "2.1.k7"
+type: "scenario"
+front: "A game company needs two fixed IP addresses that clients can allow in firewalls, and traffic must enter the AWS network at the nearest edge location. Which service provides this?"
+back: "AWS Global Accelerator. It provides two static IPv4 addresses that are anycast from the AWS edge network, and you associate them with your accelerator."
+hint: null
+services:
+  - "AWS Global Accelerator"
+sources:
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+compares: []
+alternatives:
+  - answer: "Use the DNS name of each endpoint"
+    note: "Does not give clients two static addresses that are anycast from the edge network."
+    source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

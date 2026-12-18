@@ -1,0 +1,21 @@
+id: "saa-card-0387"
+deck: "SAA-C03/d4/AWS Batch"
+bullet: "4.2.s3"
+type: "scenario"
+front: "A research team must run thousands of batch computing jobs and does not want to configure and manage the infrastructure. Which AWS service provisions compute resources for submitted jobs?"
+back: "AWS Batch. It is a fully managed service that automatically provisions compute resources in response to submitted jobs, to run batch computing workloads of any scale."
+hint: null
+services:
+  - "AWS Batch"
+sources:
+  - "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+compares: []
+alternatives:
+  - answer: "Build and manage a cluster by hand"
+    note: "Leaves the infrastructure work with the team, which AWS Batch removes."
+    source: "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

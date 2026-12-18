@@ -1,0 +1,43 @@
+id: "saa-d3-0172"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.s1"
+services:
+  - "Amazon FSx for Lustre"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A genomics team runs analysis jobs on Linux Amazon EC2 instances. The source files are stored in an Amazon S3 bucket. The jobs need a file system view of those files with sub-millisecond latencies and high throughput, and the output must be saved back to the same bucket. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon FSx for Windows File Server file system and map it as a network drive on each instance"
+  - id: "b"
+    text: "Create an Amazon FSx for Lustre file system that is linked to the S3 bucket and mount it on the instances"
+  - id: "c"
+    text: "Keep the datasets in the bucket and have the application read and write the objects through the S3 API"
+  - id: "d"
+    text: "Create an Amazon EFS file system, mount it on the instances and copy the datasets from the bucket with a script"
+correct:
+  - "b"
+explanation: "Amazon FSx for Lustre is a managed Lustre file system for workloads where speed matters, such as high performance computing and machine learning, with sub-millisecond latencies. When linked to an S3 bucket, the file system transparently presents the S3 objects as files, and it can write file system data back to S3. That matches the file interface and the write-back requirement."
+whyWrong:
+  a: "FSx for Windows File Server provides Windows file servers for enterprise Windows workloads. The instances here run Linux, and the page does not describe an S3 link or Lustre-style HPC performance."
+  c: "The S3 API is object access, not a file system interface. The requirement is a file system with sub-millisecond latencies, which is how FSx for Lustre is described when it presents S3 objects as files."
+  d: "Amazon EFS provides serverless, elastic file storage using the NFS protocol. The EFS page does not describe a link to an S3 bucket, so the company would have to copy the data in and back out."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+tags:
+  - "hpc"
+  - "file-system"
+  - "s3-integration"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

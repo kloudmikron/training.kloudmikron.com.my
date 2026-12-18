@@ -1,0 +1,22 @@
+id: "saa-card-0361"
+deck: "SAA-C03/d2/Amazon S3"
+bullet: "2.1.k5"
+type: "scenario"
+front: "A bucket owner wants an AWS Lambda function to run whenever a new object is uploaded to an Amazon S3 bucket. Which S3 feature should the owner configure?"
+back: "An S3 event notification. Configure the bucket to publish the event and name a destination, such as a Lambda function, an Amazon SNS topic or an Amazon SQS queue."
+hint: null
+services:
+  - "Amazon S3"
+  - "AWS Lambda"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+compares: []
+alternatives:
+  - answer: "Poll the bucket from a scheduled job"
+    note: "Needs custom polling code, while an event notification publishes the event to the destination."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

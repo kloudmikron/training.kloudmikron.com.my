@@ -1,0 +1,39 @@
+id: "saa-d4-0190"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s9"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company enabled S3 Versioning on a bucket that holds frequently updated documents. Old versions of each document have accumulated and increase storage costs. The company wants to permanently delete the noncurrent versions of each document automatically after a set number of days, with the LEAST operational effort. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an S3 Lifecycle rule that expires noncurrent versions after the set number of days"
+  - id: "b"
+    text: "Create an S3 Lifecycle rule that expires the current version of each object after the set number of days"
+  - id: "c"
+    text: "Delete the bucket each month and create it again with the same name"
+  - id: "d"
+    text: "Write a script that lists all object versions each week and deletes the old ones"
+correct:
+  - "a"
+explanation: "A versioning-enabled bucket has one current version and zero or more noncurrent versions for each object. S3 Lifecycle configurations can include rules that act on noncurrent versions, such as the NoncurrentVersionExpiration action with a number of days. A lifecycle rule applies automatically, so no script or manual work is needed."
+whyWrong:
+  b: "Expiring the current version acts on the latest version of each document, not on the old noncurrent versions. In a versioning-enabled bucket this does not target the accumulated old versions."
+  c: "Deleting the bucket removes the current documents as well as the old versions. This is not a way to remove only the noncurrent versions."
+  d: "A weekly script must be written, scheduled and maintained by the company. A lifecycle rule performs the same deletion automatically within S3."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+tags:
+  - "lifecycle"
+  - "versioning"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0373"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.s1"
+type: "scenario"
+front: "An application suddenly sends a very high request rate to S3 keys under a prefix that has had little traffic, and some requests return 503 Slow Down. What should the team expect?"
+back: "S3 scales gradually for each partitioned prefix, so the 503 errors resolve when scaling completes. Spreading requests across many prefixes lets S3 partition more of them in parallel."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+compares: []
+alternatives:
+  - answer: "Retry the requests while S3 scales"
+    note: "Expected behavior, since the errors resolve when scaling is complete."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

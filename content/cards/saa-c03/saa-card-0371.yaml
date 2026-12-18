@@ -1,0 +1,21 @@
+id: "saa-card-0371"
+deck: "SAA-C03/d2/AWS Systems Manager"
+bullet: "2.2.s1"
+type: "scenario"
+front: "An operations team must apply security-related updates to a fleet of managed nodes. Which AWS Systems Manager capability automates this?"
+back: "Patch Manager. It automates the process of patching managed nodes with both security-related updates and other types of updates."
+hint: null
+services:
+  - "AWS Systems Manager"
+sources:
+  - "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"
+compares: []
+alternatives:
+  - answer: "Patch each node by hand"
+    note: "Manual work on every node, whereas Patch Manager automates the process."
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

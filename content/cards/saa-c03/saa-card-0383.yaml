@@ -1,0 +1,21 @@
+id: "saa-card-0383"
+deck: "SAA-C03/d4/AWS Backup"
+bullet: "4.1.s6"
+type: "scenario"
+front: "A company wants backups to be copied automatically to another AWS Region on a schedule to meet a requirement to keep backups a minimum distance from production. Which AWS Backup capability does this?"
+back: "Cross-Region backup copy. AWS Backup can copy backups to multiple Regions on demand or automatically as part of a scheduled backup plan."
+hint: null
+services:
+  - "AWS Backup"
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+compares: []
+alternatives:
+  - answer: "Copy each backup by hand"
+    note: "Works on demand but is not automatic, whereas a backup plan can copy on a schedule."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

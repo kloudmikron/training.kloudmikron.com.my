@@ -1,0 +1,39 @@
+id: "saa-d4-0188"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k10"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company must retain compliance records in Amazon S3 for many years. The records are rarely accessed. When they are needed, no part of the data has to be available in real time or within minutes. The company wants to choose the S3 storage class that is designed for archiving data that rarely needs to be accessed. Which storage class should the company use?"
+options:
+  - id: "a"
+    text: "S3 Glacier Flexible Retrieval, with retrieval of archived objects in minutes or hours"
+  - id: "b"
+    text: "S3 Standard, the default class for frequently accessed objects"
+  - id: "c"
+    text: "S3 Glacier Deep Archive, for long-term archives that are rarely accessed"
+  - id: "d"
+    text: "S3 Glacier Instant Retrieval, with millisecond access to archived objects"
+correct:
+  - "c"
+explanation: "The S3 Glacier storage classes are designed for low-cost, long-term data storage and archiving. S3 Glacier Deep Archive is the class to use for archiving data that rarely needs to be accessed. Data in this class is archived and is not available for real-time access, which matches records that do not need to be available in real time or within minutes."
+whyWrong:
+  a: "S3 Glacier Flexible Retrieval is for archives where portions of the data might need to be retrieved in minutes. The company has no need to retrieve any part within minutes."
+  b: "S3 Standard is the default storage class for objects in S3. It is not the class designed for archiving data that rarely needs to be accessed."
+  d: "S3 Glacier Instant Retrieval is for long-term, rarely accessed data that requires milliseconds retrieval, and its data is available for real-time access. The company does not need millisecond access."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+tags:
+  - "storage-classes"
+  - "archive"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0364"
+deck: "SAA-C03/d2/Amazon EKS"
+bullet: "2.1.k14"
+type: "scenario"
+front: "A company already runs applications on Kubernetes on premises and wants a managed AWS service that runs them without refactoring. Which service is a fit?"
+back: "Amazon Elastic Kubernetes Service (Amazon EKS). It is certified Kubernetes-conformant, so Kubernetes-compatible applications run without refactoring."
+hint: null
+services:
+  - "Amazon EKS"
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+compares: []
+alternatives:
+  - answer: "Rewrite the applications for another orchestrator"
+    note: "Requires refactoring, which Kubernetes conformance is meant to avoid."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

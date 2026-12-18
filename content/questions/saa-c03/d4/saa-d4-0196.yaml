@@ -1,0 +1,39 @@
+id: "saa-d4-0196"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k8"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a read-heavy reporting workload against its Amazon RDS for MySQL primary DB instance. The reports slow down the production writes. The company wants to move the reporting reads away from the primary with the LEAST changes to the database design. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Export the database to Amazon S3 each hour and run the reports from the export"
+  - id: "b"
+    text: "Increase the number of connections that the primary allows"
+  - id: "c"
+    text: "Create an Amazon RDS read replica and point the reporting queries at the read replica"
+  - id: "d"
+    text: "Create a read replica and route both the writes and the reports to it"
+correct:
+  - "c"
+explanation: "A read replica is a read-only copy of a DB instance. You can reduce the load on your primary DB instance by routing queries from your applications to the read replica. This lets you scale out beyond the capacity constraints of a single DB instance for read-heavy workloads. Amazon RDS updates the replica with the asynchronous replication method of the DB engine."
+whyWrong:
+  a: "Hourly exports add a data pipeline to build and run, and the reports would use stale data. A read replica is updated whenever the primary changes and needs no export."
+  b: "Allowing more connections does not move read work off the primary DB instance. The read replica is the feature described for directing read traffic away from it."
+  d: "A read replica operates as a DB instance that allows only read-only connections. Writes sent to it would fail, so the production writes must continue to go to the primary."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+tags:
+  - "read-replica"
+  - "rds"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

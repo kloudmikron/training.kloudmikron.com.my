@@ -1,0 +1,43 @@
+id: "saa-d4-0195"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k3"
+services:
+  - "Amazon DynamoDB"
+  - "Amazon DynamoDB Accelerator"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "An application reads items from an Amazon DynamoDB table with eventually consistent reads. DynamoDB response times of a few milliseconds are no longer enough, and the application now requires response times in microseconds. The company wants a caching service that is compatible with DynamoDB and keeps the application changes small. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Turn on auto scaling for the read capacity of the table"
+  - id: "b"
+    text: "Create a DynamoDB Accelerator (DAX) cluster in front of the table"
+  - id: "c"
+    text: "Place an Amazon CloudFront distribution in front of the table"
+  - id: "d"
+    text: "Move the data to Amazon Redshift and read it with SQL queries"
+correct:
+  - "b"
+explanation: "DynamoDB response times can in most cases be measured in single-digit milliseconds. For use cases that require response times in microseconds, DynamoDB Accelerator (DAX) delivers fast response times for accessing eventually consistent data. DAX is a DynamoDB-compatible caching service that provides fast in-memory performance, so the application keeps using DynamoDB."
+whyWrong:
+  a: "Auto scaling adjusts read capacity. The page states that DynamoDB response times are typically single-digit milliseconds, and that DAX is the service for use cases that need microseconds."
+  c: "CloudFront delivers web content through edge locations. It is not a DynamoDB-compatible cache, and the DynamoDB page names DAX as the service for microsecond response times."
+  d: "Amazon Redshift is a data warehouse service. Moving the data there changes the data store and query model, and it is not described as an in-memory cache for DynamoDB."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+tags:
+  - "dax"
+  - "caching"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0386"
+deck: "SAA-C03/d4/Amazon EC2 Auto Scaling"
+bullet: "4.2.s2"
+type: "scenario"
+front: "Traffic to an application rises every weekday at 8:00 AM and falls at 6:00 PM. Which Auto Scaling feature changes capacity at those set times?"
+back: "Scheduled scaling. You create scheduled actions that increase or decrease the group's desired capacity at specific times, to match predictable load changes."
+hint: null
+services:
+  - "Amazon EC2 Auto Scaling"
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+compares: []
+alternatives:
+  - answer: "Change the group size by hand each day"
+    note: "Manual and easy to miss, whereas scheduled actions run automatically."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

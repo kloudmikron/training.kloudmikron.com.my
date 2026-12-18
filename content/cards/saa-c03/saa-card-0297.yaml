@@ -2,18 +2,18 @@ id: "saa-card-0297"
 deck: "SAA-C03/d3/AWS DMS"
 bullet: "3.3.k6"
 type: "scenario"
-front: "A client is moving an Oracle database to Amazon Aurora PostgreSQL, a different database engine. Before the data moves, it must convert the schema and database objects to the new engine. What should it implement?"
-back: "The AWS Schema Conversion Tool (AWS SCT). It converts the source schema to the target engine, then AWS Database Migration Service (AWS DMS) moves the data in a heterogeneous migration."
+front: "A client created a database migration task but has not run it yet. It wants to find problems that might stop the task from running as expected, such as unsupported data types, before the first run. What should it use?"
+back: "A premigration assessment run in AWS Database Migration Service (AWS DMS). It evaluates the task's source, target and table mappings so issues can be fixed before the task runs."
 hint: null
 services:
   - "AWS DMS"
 sources:
-  - "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.AssessmentReport.html"
 compares: []
 alternatives:
-  - answer: "Run an AWS DMS task without converting the schema first"
-    note: "DMS moves data, but the target tables and objects must already exist in the new engine's format."
-    source: "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+  - answer: "Run the task and fix failures as they appear"
+    note: "Task failures cause delays that a premigration assessment helps avoid."
+    source: "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.AssessmentReport.html"
 status: "draft"
 author: "quill"
 reviewer: null

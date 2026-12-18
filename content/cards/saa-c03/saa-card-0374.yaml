@@ -1,0 +1,22 @@
+id: "saa-card-0374"
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.k5"
+type: "scenario"
+front: "A Lambda function must query an Amazon RDS database that runs in private subnets of a VPC. How is the function given access to the database?"
+back: "Attach the function to the VPC through the private subnets that contain the resources. This gives the function access to resources such as RDS instances in the VPC."
+hint: null
+services:
+  - "AWS Lambda"
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+compares: []
+alternatives:
+  - answer: "Run the function without a VPC configuration"
+    note: "The page describes access to VPC resources by attaching the function to the VPC."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

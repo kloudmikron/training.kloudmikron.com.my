@@ -1,0 +1,21 @@
+id: "saa-card-0370"
+deck: "SAA-C03/d2/Amazon API Gateway"
+bullet: "2.2.k10"
+type: "scenario"
+front: "A REST API receives bursts from a few clients. The API owner wants to cap request rates for specific stages or methods to protect the backend. What does API Gateway return when a client exceeds the limit?"
+back: "HTTP 429 Too Many Requests. API Gateway throttles with a token bucket, and you can set target limits for individual stages or methods."
+hint: null
+services:
+  - "Amazon API Gateway"
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+compares: []
+alternatives:
+  - answer: "Let all requests reach the backend"
+    note: "Gives no protection from bursts, whereas throttling returns 429 responses for excess requests."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

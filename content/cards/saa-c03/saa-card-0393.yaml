@@ -1,0 +1,21 @@
+id: "saa-card-0393"
+deck: "SAA-C03/d4/Amazon Route 53"
+bullet: "4.4.k7"
+type: "scenario"
+front: "EC2 instances in a VPC must resolve DNS names that are hosted on the company's own network. What Route 53 Resolver component forwards those queries?"
+back: "A Resolver outbound endpoint with forwarding rules. The VPC must be connected to the network by Direct Connect, a VPN connection or similar, and the endpoint IP addresses are not public."
+hint: null
+services:
+  - "Amazon Route 53"
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
+compares: []
+alternatives:
+  - answer: "Edit the DNS settings on every instance"
+    note: "Does not use the managed forwarding that outbound endpoints and rules provide."
+    source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

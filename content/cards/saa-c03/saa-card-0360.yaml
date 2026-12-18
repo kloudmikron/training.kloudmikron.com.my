@@ -1,0 +1,21 @@
+id: "saa-card-0360"
+deck: "SAA-C03/d1/Amazon Macie"
+bullet: "1.3.k3"
+type: "scenario"
+front: "A client must keep financial records in an Amazon S3 bucket so that no user, including the account root user, can delete or overwrite them for seven years. What should it configure?"
+back: "S3 Object Lock in compliance mode with a seven-year retention period. In compliance mode a protected object version cannot be overwritten or deleted by any user, including the root user."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+compares: []
+alternatives:
+  - answer: "Object Lock in governance mode"
+    note: "Users with the right permission can bypass governance mode, so it does not stop every user."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

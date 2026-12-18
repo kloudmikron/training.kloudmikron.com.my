@@ -1,0 +1,21 @@
+id: "saa-card-0384"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s9"
+type: "scenario"
+front: "A bucket has many multipart uploads that were started but never completed, and their stored parts add to storage costs. What S3 feature removes them automatically?"
+back: "An S3 Lifecycle rule with the AbortIncompleteMultipartUpload action. It stops uploads not completed within a set number of days after initiation, and recommended as a best practice."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+compares: []
+alternatives:
+  - answer: "Leave the incomplete uploads in place"
+    note: "The page recommends the lifecycle rule to minimize storage costs."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

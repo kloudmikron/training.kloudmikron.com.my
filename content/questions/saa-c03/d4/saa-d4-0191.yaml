@@ -1,0 +1,41 @@
+id: "saa-d4-0191"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k7"
+services:
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs an in-memory analytics engine that loads very large datasets entirely into memory to process them. The company wants to choose the Amazon EC2 instance family that is designed for this kind of workload. Which instance family should the company use?"
+options:
+  - id: "a"
+    text: "Compute optimized instances for compute-bound workloads"
+  - id: "b"
+    text: "Memory optimized instances for workloads that process large datasets"
+  - id: "c"
+    text: "Accelerated computing instances that use hardware co-processors"
+  - id: "d"
+    text: "General purpose instances that balance compute, memory and networking"
+correct:
+  - "b"
+explanation: "Memory optimized instances are designed to deliver fast performance for workloads that process large datasets in memory. An analytics engine that loads whole datasets into memory is such a workload. The instance types page lists memory optimized as its own category of instance types."
+whyWrong:
+  a: "Compute optimized instances are a separate category on the instance types page. The family documented for processing large datasets in memory is memory optimized."
+  c: "Accelerated computing instances use hardware accelerators or co-processors, for functions such as floating point calculations, graphics processing or data pattern matching. They are not the family designed for in-memory datasets."
+  d: "General purpose instances are a separate category on the instance types page. The memory optimized page is the one that states the design for workloads that process large datasets in memory."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html"
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html"
+tags:
+  - "instance-families"
+  - "memory-optimized"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"
