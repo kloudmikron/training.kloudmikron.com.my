@@ -511,3 +511,57 @@ Checks: content:bundle wrote 309 published cards and 312 published questions. co
 - Replaced topic: saa-d2-0172 first scored 0.52 against published saa-d2-0013 in the near-copy run; replaced with an EFS question and an SQS buffering card. saa-d4-0182 scored review 0.36; stem reworded to a batch workers / log archive scenario and rerun.
 - Items for Verity to check first: the services fields on bullets 2.1.s7, 2.2.k5, 2.2.s7, 2.2.s8 (the coverage CSV lists no services; I used plain service names); EFS and OpenSearch claims in the d2 items; Quick Sight naming ("AWS Quick Sight" vs "Amazon Quick Sight") in saa-d3 item and card; DataSync agent and scheduling wording (saa-d4 DataSync/Transfer Family and S3 File Gateway items); VPN equal-cost multi-path through a transit gateway and per-tunnel bandwidth statements (saa-d4 VPN item).
 - Final checks: content:check (links checked) "0 errors, 4 warnings" (coverage minimums, standing); content:nearcopy questions "reject 0 · review 0 · ok 353"; card near-copy on the 40 new and 4 rewritten cards via the adapter folder "reject 0 · review 0 · ok 44"; npm test 16 files, 195 tests passed. content:bundle not run; generated files untouched.
+
+## Batch I review (issue #55) — 2026-12-19, verity
+
+85 items reviewed against their cited AWS pages, each opened fresh: 40 new questions (saa-d1-0155..0162, saa-d2-0172..0183, saa-d3-0163..0171, saa-d4-0177..0187), 40 new cards (saa-card-0314..0353) and the 5 batch H fixes (saa-d1-0152, saa-card-0290, 0295, 0297, 0304). 78 published (41 questions, 37 cards), 7 cards left draft. reviewer verity, reviewedAt 2026-12-19. Every changed line was reworded to what an opened AWS page states; unsourced claims were removed or a source was added.
+
+Left draft (each back gives away the paired question's answer on the same bullet; needs a different decision — Quill):
+- saa-card-0297 (batch H fix): same Oracle to Aurora PostgreSQL scenario as saa-d3-0157; the back (convert the schema, then AWS DMS moves the data) gives away correct options b and d.
+- saa-card-0304 (batch H fix): the back (S3 Lifecycle expiration action) is correct option a of saa-d4-0167.
+- saa-card-0336: the back (target tracking on backlog per instance with metric math) gives away correct option c of saa-d3-0165.
+- saa-card-0341: the back names AWS Quick Sight, correct option c of saa-d3-0170. Naming fixed to AWS Quick Sight.
+- saa-card-0347: the back (opt in to Compute Optimizer for recommendations) gives away correct option d of saa-d4-0181.
+- saa-card-0350: front and back (ECMP on a transit gateway needs dynamic routing to combine bandwidth) give away correct option b of saa-d4-0184.
+- saa-card-0351: the back (AWS Compute Optimizer right-sizing) is correct option c of saa-d4-0185.
+
+Fixes (questions):
+- saa-d1-0152 (batch H fix, now one best answer): whyWrong b trimmed (unsourced "limited number of rules" removed; NACLs are stateless); whyWrong d reworded to the AWS WAF protected resource types; security group rules, network ACL and AWS WAF sources added.
+- saa-d1-0155: explanation says most settings take effect the next time users change their passwords (page wording); permissions boundary and SCP sources added.
+- saa-d1-0157: Shield Advanced wording matches the AWS WAF/Shield page; source added. saa-d1-0158: Macie source added.
+- saa-d1-0159: whyWrong b no longer claims prefix lists can't be used in network ACLs (page names only security group rules and routes); network ACL source added.
+- saa-d1-0160: whyWrong d says OAC sends authenticated requests to an Amazon S3 origin; signed URL and OAC sources added.
+- saa-d2-0172: explanation spells out Amazon EFS and NFSv4.1/4.0 (page wording); whyWrong c drops "an EBS volume exists in one Availability Zone" (multi-AZ volumes exist); whyWrong d uses the instance store page wording; EBS snapshot and instance store sources added.
+- saa-d2-0173: unsourced "indexes for full-text and field-based search" and LIKE-scan claims removed; whyWrong d cites Scan reading every item; Neptune and DynamoDB Scan sources added.
+- saa-d2-0174: whyWrong d said Lambda runs up to 15 minutes; now up to 30 minutes per invocation; Lambda quotas source added.
+- saa-d2-0175: API mappings source added. saa-d2-0176: invalidation pricing source added (first 1,000 paths a month free). saa-d2-0177: ElastiCache source added.
+- saa-d2-0178: "adds no charge for idle capacity" replaced with the page's "no additional cost for SnapStart" for Java managed runtimes.
+- saa-d2-0179: visibility timeout source added. saa-d2-0180: Pass state source added. saa-d2-0181: X-Ray source added. saa-d2-0183: Athena and Scan sources added.
+- saa-d2-0182: unsourced "AWS manages the servers and patching" replaced with the FSx page wording (fully managed; no setting up and provisioning file servers; AWS Directory Service integration); whyWrong b drops the one-AZ EBS claim; FSx what-is and EFS sources added.
+- saa-d3-0164: whyWrong a uses "virtual appliances" (no "third-party" on the page); whyWrong c says the NLB works at OSI layer 4; NLB and GWLB sources added.
+- saa-d3-0167: read replica source added.
+- saa-d3-0168: "promote" changed to fail over in the stem, option a, explanation and whyWrong c (the global database pages use switchover and failover); disaster recovery and snapshot sources added.
+- saa-d3-0170: "Amazon Quick Sight" changed to AWS Quick Sight; unsourced "without code" and "no servers" removed; explanation rests on the Quick and dashboard sharing pages; sharing source added.
+- saa-d4-0177, 0178: Cost Explorer source added. saa-d4-0179: NFS and SMB spelled out; DataSync source added.
+- saa-d4-0180: Vault Lock wording matches the page (cannot be altered or deleted by a customer, account/data owner, or AWS as long as it contains recovery points).
+- saa-d4-0182: whyWrong b no longer misstates the stem; NAT gateway pricing source added.
+- saa-d4-0184: BGP spelled out; whyWrong d says per-tunnel bandwidth is a non-adjustable quota and large bandwidth tunnels top out at 5 Gbps.
+- saa-d4-0186: NFS and SMB spelled out; explanation cites the agent page and transferring only changed data; agent and transfer sources added.
+- saa-d4-0187: storage class source added (Standard-IA and One Zone-IA retrieval fees, One Zone-IA in one AZ).
+- Verified, no change: saa-d1-0156, 0161, 0162; saa-d3-0163, 0165, 0166, 0169, 0171; saa-d4-0181, 0183, 0185 (opt-in confirmed on the what-is page).
+
+Fixes (cards):
+- 0314: source URL fixed (id_credentials_mfa_configure-api-require.html; the underscore URL serves an empty page); back says long-term credentials such as access keys do not include aws:MultiFactorAuthPresent (page wording).
+- 0317: deck fixed to SAA-C03/d1/AWS CloudTrail. 0345: deck fixed to SAA-C03/d4/AWS DataSync; NFS, SMB and Amazon EFS spelled out.
+- 0320: back uses the NAT gateways page wording (can't receive unsolicited inbound connections); source moved to vpc-nat-gateway.html.
+- 0326: invalidation note cites the pricing page (paths beyond the first 1,000 a month are charged). 0328: back says reserved concurrency sets the maximum concurrent instances (unsourced throttling claim removed).
+- 0330: unsourced "about 100,000 events per second" removed. 0331: "service map" changed to the page's "trace map".
+- 0332: snapshot source added (incremental, stored in Amazon S3). 0340: Amazon EFS spelled out. 0352: SFTP spelled out.
+- 0342: back and note reworded to the Fargate task networking page (each task gets its own ENI); source moved there.
+- Verified, no change: 0290, 0295 (batch H fixes), 0315, 0316, 0318, 0319, 0321, 0322, 0323, 0324, 0325, 0327, 0329, 0333, 0334, 0335, 0337, 0338, 0339, 0343, 0344, 0346, 0348, 0349, 0353.
+- Cards accepted whose front premise names the paired service but whose decision differs: 0290 (RDS Proxy, saa-d2-0168), 0339 (global database, saa-d3-0168), 0343 (Organizations RI sharing, saa-d4-0177), 0353 (Intelligent-Tiering, saa-d4-0187).
+- Coverage CSV bullets 2.1.s7, 2.2.s7, 2.2.s8 and 2.2.k5 match the items' services fields; no change.
+
+Doc changes seen this batch: AWS Quick evolved from Amazon QuickSight, which continues as AWS Quick Sight; the IAM MFA page moved to a hyphenated URL; Aurora Global Database pages use switchover and failover rather than promote; Lambda invocations run up to 30 minutes.
+
+Checks: content:bundle wrote 346 published cards and 353 published questions. content:check (links checked) 0 errors, 4 warnings (coverage only: 106 of 189 bullets under question minimum, 113 under concept-card minimum, 7 bullets with different numbers of published questions and cards, 4 in-scope services with no published item). content:nearcopy reject 0 · review 0 · ok 353 for questions; a separate card run on the 44 cards (40 new and 4 batch H rewrites) returned reject 0 · review 0 · ok 44. npm test passed 16 files and 195 tests.

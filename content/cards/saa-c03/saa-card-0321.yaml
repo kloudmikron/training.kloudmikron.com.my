@@ -15,8 +15,8 @@ alternatives:
   - answer: "Request the certificate in the Region closest to the viewers"
     note: "CloudFront does not use ACM certificates from other Regions, so the distribution cannot attach it."
     source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

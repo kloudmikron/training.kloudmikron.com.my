@@ -27,13 +27,15 @@ whyWrong:
   c: "A scan reads the whole table on every request, which is slow and costly at this size. DynamoDB does not keep items ranked across the table without extra design."
 sources:
   - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
 tags:
   - "leaderboard"
   - "sorted-sets"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

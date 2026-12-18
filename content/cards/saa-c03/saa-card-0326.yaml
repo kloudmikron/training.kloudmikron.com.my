@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "Invalidate the changed files after each update"
-    note: "Works, but invalidation requests beyond the free allowance cost money and take time to complete."
-    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html"
-status: "draft"
+    note: "Works, but each update needs an invalidation request, and paths beyond the first 1,000 each month are charged."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PayingForInvalidation.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

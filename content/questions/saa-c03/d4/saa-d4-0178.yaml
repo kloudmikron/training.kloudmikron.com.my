@@ -27,13 +27,14 @@ whyWrong:
   d: "The Cost and Usage Report delivers detailed billing data to S3. A custom query and scheduler would be more to build and maintain than a built-in budget alert."
 sources:
   - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
 tags:
   - "budgets"
   - "forecast"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

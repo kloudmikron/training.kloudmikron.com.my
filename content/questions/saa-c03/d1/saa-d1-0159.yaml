@@ -22,19 +22,20 @@ correct:
   - "a"
 explanation: "Security group VPC associations let you associate one security group with multiple VPCs in the same Region. You maintain a single set of rules, and every associated VPC uses it. The VPCs must be in the same Region, and a default security group cannot be associated with another VPC."
 whyWrong:
-  b: "A managed prefix list holds CIDR blocks, and it can be referenced in security group rules and route tables, not in network ACLs. A prefix list also does not hold complete security group rules."
+  b: "A managed prefix list holds CIDR blocks that can be referenced in security group rules and route tables. It does not hold complete security group rules, so each VPC would still need its own security group."
   c: "Referencing a security group as a source allows traffic from instances associated with that group. It does not share rules, and each VPC would still need its own security group to maintain."
   d: "A network ACL belongs to one VPC and is associated with subnets in that VPC. One network ACL cannot be attached to the subnets of six VPCs."
 sources:
   - "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-assoc.html"
   - "https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
 tags:
   - "security-groups"
   - "vpc-associations"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

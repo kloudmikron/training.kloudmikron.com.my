@@ -3,19 +3,19 @@ deck: "SAA-C03/d3/AWS Fargate"
 bullet: "3.2.k6"
 type: "scenario"
 front: "A client's Amazon ECS service runs on AWS Fargate and sits behind an Application Load Balancer. It asks how each task is attached to the VPC network so the load balancer can reach it. What should it understand about the network mode?"
-back: "Fargate tasks use the awsvpc network mode, so each task has its own elastic network interface in the VPC."
+back: "Every Amazon ECS task on Fargate is provided its own elastic network interface (ENI) with a primary private IP address in the VPC."
 hint: null
 services:
   - "AWS Fargate"
 sources:
-  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html"
 compares: []
 alternatives:
   - answer: "Expect tasks to share the instance's network interface"
-    note: "Fargate has no customer-managed instance, and awsvpc tasks get their own interface."
-    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
-status: "draft"
+    note: "Each Fargate task gets its own ENI, which Fargate creates and attaches."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

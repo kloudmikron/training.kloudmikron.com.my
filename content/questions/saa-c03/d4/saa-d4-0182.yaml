@@ -27,18 +27,19 @@ correct:
 explanation: "A gateway endpoint lets resources in a VPC reach Amazon S3 without an internet gateway or NAT device, and there is no additional charge for gateway endpoints. After creating the endpoint, you add it as a target in the route tables for the subnets. Traffic to S3 then stays on the AWS network instead of passing through, and being billed by, the NAT gateway."
 whyWrong:
   a: "An interface endpoint for Amazon S3 works, but it has hourly charges of its own. A gateway endpoint has no additional charge, so it is the lower-cost choice."
-  b: "Public subnets and public IP addresses expose the instances to the internet and weaken security. The company asked for cost reduction without changing the application's design."
+  b: "Public subnets and public IP addresses expose the instances to the internet and weaken security. Moving the workers is also a larger change than adding an endpoint and a route."
   e: "More NAT gateways add hourly charges, and the same data would still be processed by them. They would not remove the data processing cost."
 sources:
   - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
   - "https://aws.amazon.com/privatelink/pricing/"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
 tags:
   - "gateway-endpoint"
   - "nat-cost"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

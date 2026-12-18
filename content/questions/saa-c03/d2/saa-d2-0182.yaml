@@ -20,20 +20,22 @@ options:
     text: "Create an Amazon FSx for Windows File Server file system in a Single-AZ deployment and rely on daily backups"
 correct:
   - "c"
-explanation: "A Multi-AZ FSx for Windows File Server file system runs a preferred and a standby file server in two Availability Zones, using Windows Server Failover Clustering. Data is replicated synchronously between them, and the service fails over automatically. It supports SMB and Active Directory, and AWS manages the servers and patching."
+explanation: "A Multi-AZ FSx for Windows File Server file system runs a preferred and a standby file server in two Availability Zones, using Windows Server Failover Clustering. Data is replicated synchronously between them, and the service fails over automatically. It supports the SMB protocol and integrates with AWS Directory Service for Microsoft Active Directory, and as a fully managed service it removes the work of setting up and provisioning file servers."
 whyWrong:
   a: "EFS is a file system for the NFS protocol and does not support SMB access from Windows clients or Windows access control through Active Directory."
-  b: "An EBS volume exists in one Availability Zone and attaches to one instance, so an outage takes the share down. The company would also manage the server and failover."
+  b: "One EC2 instance with an EBS volume is a single file server, so an outage of its zone takes the share down. The company would also manage the server and failover."
   d: "A Single-AZ file system is not designed to fail over to another Availability Zone, and restoring from a backup means downtime and loses recent changes."
 sources:
   - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html"
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
 tags:
   - "smb"
   - "multi-az"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

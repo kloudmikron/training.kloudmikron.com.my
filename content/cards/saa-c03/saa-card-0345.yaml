@@ -1,9 +1,9 @@
 id: "saa-card-0345"
-deck: "SAA-C03/d4/AWS Storage Gateway"
+deck: "SAA-C03/d4/AWS DataSync"
 bullet: "4.1.k8"
 type: "scenario"
-front: "A client must copy 30 TB from an on-premises NFS server into Amazon EFS and then keep the two in sync, with a managed service that handles the transfer. What should it implement?"
-back: "AWS DataSync. It transfers file data between on-premises NFS or SMB storage and AWS storage services such as Amazon EFS and Amazon S3, without the client building copy scripts."
+front: "A client must copy 30 TB from an on-premises Network File System (NFS) server into Amazon Elastic File System (Amazon EFS) and then keep the two in sync, with a managed service that handles the transfer. What should it implement?"
+back: "AWS DataSync. It transfers file data between on-premises NFS or Server Message Block (SMB) storage and AWS storage services such as Amazon EFS and Amazon S3, without the client building copy scripts."
 hint: null
 services:
   - "AWS DataSync"
@@ -14,8 +14,8 @@ alternatives:
   - answer: "Write a script that uses rsync over a VPN"
     note: "Possible, but the client builds, monitors, and retries the transfer itself."
     source: "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

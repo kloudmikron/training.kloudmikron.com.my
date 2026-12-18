@@ -14,8 +14,8 @@ alternatives:
   - answer: "Remove the accounts from the organization"
     note: "Ends consolidated billing and its volume discounts, which is a much larger change than the sharing setting."
     source: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

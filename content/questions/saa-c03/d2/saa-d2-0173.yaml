@@ -20,20 +20,22 @@ options:
     text: "Store the logs in an Amazon DynamoDB table and use a scan with filter expressions to find matching entries"
 correct:
   - "b"
-explanation: "Amazon OpenSearch Service is a managed service for search, log analytics, and real-time application monitoring. It indexes log data for full-text and field-based search, and OpenSearch Dashboards visualizes results. The service detects and replaces failed nodes automatically, so the company does not operate the search software itself. This matches the workload more closely than a relational, key-value, or graph database."
+explanation: "Amazon OpenSearch Service is a managed service for search, log analytics, and real-time application monitoring. It is built for searching and analyzing log data, and OpenSearch Dashboards visualizes the results. The service detects and replaces failed nodes automatically, so the company does not operate the search software itself. This matches the workload more closely than a relational, key-value, or graph database."
 whyWrong:
   a: "Neptune is a graph database for highly connected data. Log messages are not highly connected, and graph queries are not designed for full-text search."
-  c: "A relational database does not index free text for fast search. LIKE queries scan many rows and slow down as log volume grows, and dashboards are not included."
-  d: "A DynamoDB scan reads the whole table and is a poor fit for free-text search. DynamoDB is designed for key-based access, not text search or dashboards."
+  c: "This keeps the company running SQL text queries against a relational database, which is not a managed search and log analytics service, and it includes no dashboards."
+  d: "A DynamoDB Scan operation reads every item in a table or index, so each free-text search would read all of the logs. It also includes no dashboards."
 sources:
   - "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
 tags:
   - "log-analytics"
   - "purpose-built"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

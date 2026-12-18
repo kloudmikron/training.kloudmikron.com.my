@@ -8,7 +8,7 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company must move 40 TB of files from an on-premises NFS server to Amazon S3. After the first copy, the files change daily, and the company wants only the changes to be sent automatically each night over its existing internet connection. The company wants a managed service with the LEAST operational overhead. Which solution will meet these requirements?"
+stem: "A company must move 40 TB of files from an on-premises Network File System (NFS) server to Amazon S3. After the first copy, the files change daily, and the company wants only the changes to be sent automatically each night over its existing internet connection. The company wants a managed service with the LEAST operational overhead. Which solution will meet these requirements?"
 options:
   - id: "a"
     text: "Order an AWS Snowball device and ship it every night with the day's changed files to the AWS Region"
@@ -20,7 +20,7 @@ options:
     text: "Install an AWS DataSync agent on premises and run a scheduled task that transfers the files to Amazon S3"
 correct:
   - "d"
-explanation: "AWS DataSync is a managed service for moving file and object data between on-premises storage, such as NFS and SMB, and AWS storage services such as Amazon S3. An agent on premises connects to the source, and a task can run on a schedule. DataSync handles the transfer for you, so nobody has to build and monitor copy scripts."
+explanation: "AWS DataSync is a managed service for moving file and object data between on-premises storage, such as NFS and Server Message Block (SMB), and AWS storage services such as Amazon S3. Transfers between on-premises storage and AWS storage services need an agent, a task can run on a schedule, and it can transfer only the data that has changed since the previous run. DataSync handles the transfer for you, so nobody has to build and monitor copy scripts."
 whyWrong:
   a: "Shipping a physical device every night is impractical and slow. Physical transfer devices suit one-time large moves where network transfer is not workable."
   b: "A custom script must upload every file each night unless extra logic is built, and the company must handle retries and monitoring itself."
@@ -28,13 +28,15 @@ whyWrong:
 sources:
   - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
   - "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-transfer-works.html"
 tags:
   - "data-transfer"
   - "datasync"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -24,18 +24,19 @@ correct:
 explanation: "AWS WAF Bot Control is a managed rule group that lets you monitor, block, or rate limit bots such as scrapers and crawlers. The common inspection level detects bots that identify themselves. The targeted level adds protection against bots that do not identify themselves, including challenges. Because it is a managed rule group, there are no custom rules to maintain."
 whyWrong:
   a: "The sender chooses the User-Agent value, so scrapers that imitate browsers pass the rule. The company would also have to maintain the list of scrapers by hand."
-  b: "AWS Shield Advanced protects against distributed denial of service (DDoS) events. It is not a bot management feature, so it does not classify scrapers or let you challenge them."
+  b: "AWS Shield Advanced provides protection against distributed denial of service (DDoS) attacks. It is not a bot management feature, so it does not classify scrapers or let you challenge them."
   d: "The common level detects self-identifying bots with traditional techniques. It does not add the targeted detection and challenges needed for scrapers that imitate normal browsers."
 sources:
   - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-bot-control.html"
   - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-bot-control-rg-using.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
 tags:
   - "bot-control"
   - "web-acl"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

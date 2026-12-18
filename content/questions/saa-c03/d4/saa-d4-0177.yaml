@@ -28,13 +28,14 @@ whyWrong:
 sources:
   - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
   - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
 tags:
   - "consolidated-billing"
   - "reserved-instances"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

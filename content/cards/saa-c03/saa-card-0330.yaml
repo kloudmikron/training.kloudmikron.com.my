@@ -2,7 +2,7 @@ id: "saa-card-0330"
 deck: "SAA-C03/d2/AWS Step Functions"
 bullet: "2.1.k16"
 type: "scenario"
-front: "A client needs a workflow that processes about 100,000 short events per second for streaming data and can accept at-least-once execution. Which Step Functions workflow type should it implement?"
+front: "A client needs a workflow that processes a high volume of short events from streaming data and can accept at-least-once execution. Which Step Functions workflow type should it implement?"
 back: "An Express workflow. It is built for high-volume, short runs of up to 5 minutes with at-least-once execution. Standard workflows run up to a year with exactly-once execution, at lower volume."
 hint: null
 services:
@@ -14,8 +14,8 @@ alternatives:
   - answer: "A Standard workflow"
     note: "Suits long-running, auditable processes that need exactly-once execution, not very high event volume."
     source: "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Use a single account-level throttle for the whole API"
     note: "Limits all clients together, so one partner can use up the quota for the others."
     source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

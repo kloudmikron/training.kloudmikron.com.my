@@ -15,8 +15,8 @@ alternatives:
   - answer: "An Application Load Balancer"
     note: "Routes HTTP and HTTPS at the application layer and does not distribute UDP game traffic."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

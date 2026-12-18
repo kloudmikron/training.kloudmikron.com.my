@@ -14,8 +14,8 @@ alternatives:
   - answer: "Scale up the backend to handle the peak rate all day"
     note: "Works, but pays for peak capacity at all times while the requests are mostly steady."
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

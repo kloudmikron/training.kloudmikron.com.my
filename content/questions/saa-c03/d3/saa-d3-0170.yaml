@@ -15,25 +15,26 @@ options:
   - id: "b"
     text: "Write AWS Lambda functions that render chart images and store them in an Amazon S3 bucket for finance to download"
   - id: "c"
-    text: "Use Amazon Quick Sight to connect to the data sources, build interactive dashboards, and share them with finance users"
+    text: "Use AWS Quick Sight to connect to the data sources, build interactive dashboards, and share them with finance users"
   - id: "d"
     text: "Run an open-source dashboard application on Amazon EC2 instances and give analysts access to the servers"
 correct:
   - "c"
-explanation: "Amazon Quick Sight is a managed business intelligence service. It connects to data sources, lets users build interactive visualizations and dashboards without code, and shares them with other users. There are no servers to run, so analysts can create and publish dashboards themselves without a development effort."
+explanation: "AWS Quick Sight, a feature within AWS Quick, provides interactive data visualization and business intelligence. Analysts connect it to data sources and build dashboards. After a dashboard is published, they can share it with other users or groups in the account, such as the finance department."
 whyWrong:
   a: "Weekly spreadsheets are static and quickly out of date. They are not interactive dashboards, and they add manual work for every report."
   b: "Custom functions that render images need development and maintenance. The output is static pictures, not interactive dashboards that analysts can build themselves."
   d: "Running a dashboard application on EC2 means patching, scaling, and securing the servers, which is more operational work than a managed service."
 sources:
   - "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+  - "https://docs.aws.amazon.com/quick/latest/userguide/sharing-a-dashboard.html"
 tags:
   - "dashboards"
   - "bi"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

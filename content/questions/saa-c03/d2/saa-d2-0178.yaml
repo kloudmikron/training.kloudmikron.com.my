@@ -20,7 +20,7 @@ options:
     text: "Configure provisioned concurrency for the function so that execution environments are kept initialized all day"
 correct:
   - "c"
-explanation: "Lambda SnapStart takes a snapshot of the initialized execution environment when you publish a function version. New environments resume from the cached snapshot instead of running initialization again, which reduces start-up latency for supported runtimes such as Java. It needs a configuration change rather than a rewrite, and it adds no charge for idle, always-running capacity."
+explanation: "Lambda SnapStart takes a snapshot of the initialized execution environment when you publish a function version. New environments resume from the cached snapshot instead of running initialization again, which reduces start-up latency for supported runtimes such as Java. It needs a configuration change rather than a rewrite, and for Java managed runtimes there is no additional cost for SnapStart."
 whyWrong:
   a: "A rewrite is a large code change. Moving initialization into the handler makes each request repeat the work, which makes latency worse rather than better."
   b: "A scheduled ping keeps only one environment warm. Concurrent requests still start new environments, and the rule adds invocation cost and maintenance."
@@ -32,9 +32,9 @@ tags:
   - "snapstart"
   - "cold-start"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

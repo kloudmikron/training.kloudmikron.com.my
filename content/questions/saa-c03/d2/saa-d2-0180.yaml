@@ -28,13 +28,14 @@ whyWrong:
   d: "Replacing the workflow loses orchestration features such as step-level retries and visual execution history, and adds a consumer application to build and operate."
 sources:
   - "https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html"
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/state-pass.html"
 tags:
   - "sdk-integration"
   - "orchestration"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -27,13 +27,14 @@ whyWrong:
   d: "A cross-Region replica adds replication lag, data transfer charges, and another resource to manage. The cluster already has replicas that can serve the reports."
 sources:
   - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Custom.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
 tags:
   - "custom-endpoint"
   - "replicas"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

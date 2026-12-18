@@ -8,7 +8,7 @@ services:
 difficulty: 1
 type: "single"
 caseStudyId: null
-stem: "A company's on-premises applications read and write files over NFS and SMB. The company wants the files stored in Amazon S3 for durability and lower cost, while applications keep fast access to recently used files from the local network. The company does not want to rewrite the applications. Which solution will meet these requirements with the LEAST operational overhead?"
+stem: "A company's on-premises applications read and write files over the Network File System (NFS) and Server Message Block (SMB) protocols. The company wants the files stored in Amazon S3 for durability and lower cost, while applications keep fast access to recently used files from the local network. The company does not want to rewrite the applications. Which solution will meet these requirements with the LEAST operational overhead?"
 options:
   - id: "a"
     text: "Rewrite the applications to call the Amazon S3 API directly over the internet for every read and write"
@@ -27,13 +27,14 @@ whyWrong:
   d: "DataSync moves data on a schedule but does not present file shares or cache data locally. Deleting local copies would leave applications without their files."
 sources:
   - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
 tags:
   - "hybrid"
   - "file-gateway"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Switch consumers to long polling"
     note: "Long polling reduces empty responses but does not hide a message while it is processed."
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

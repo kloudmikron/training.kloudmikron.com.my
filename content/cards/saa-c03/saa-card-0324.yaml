@@ -16,8 +16,8 @@ alternatives:
   - answer: "Use a standard SNS topic and sort the messages in each consumer"
     note: "Standard topics do not preserve order, so every consumer must rebuild it."
     source: "https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -23,7 +23,7 @@ options:
 correct:
   - "b"
   - "c"
-explanation: "An AWS Backup plan defines the schedule, retention, and vault, and resource assignments let one policy cover several services from a single place. AWS Backup Vault Lock adds write-once protection. After the grace time of a compliance lock expires, the vault and its lock cannot be changed or deleted by any user or by AWS, and backups stay until their lifecycle completes."
+explanation: "An AWS Backup plan defines the schedule, retention, and vault, and resource assignments let one policy cover several services from a single place. AWS Backup Vault Lock adds write-once protection. When a lock is active in compliance mode and the grace time is over, the vault configuration cannot be altered or deleted by a customer, account or data owner, or AWS as long as it contains recovery points, and backups stay available until their retention ends."
 whyWrong:
   a: "A bucket with a status file records nothing about actual backups. It does not create backups, set retention, or prevent deletion of anything."
   d: "Separate functions for each service must be built, monitored, and maintained, and they do not provide a central place for management or protection from deletion."
@@ -35,9 +35,9 @@ tags:
   - "backup-plan"
   - "vault-lock"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -3,7 +3,7 @@ deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.k12"
 type: "scenario"
 front: "A client's AWS Lambda function writes to a relational database that can handle only 50 concurrent connections. During traffic spikes the function scales out and overwhelms the database. What should it implement?"
-back: "Reserved concurrency set to a value that matches the database limit, such as 50. It caps the function's simultaneous executions, so extra invocations are throttled instead of overloading the database."
+back: "Reserved concurrency set to a value that matches the database limit, such as 50. It sets the maximum number of concurrent instances for the function, so the function cannot scale past what the database can handle."
 hint: null
 services:
   - "AWS Lambda"
@@ -14,8 +14,8 @@ alternatives:
   - answer: "Raise the database instance size"
     note: "Costs more and may still be overrun by an uncapped function during a spike."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

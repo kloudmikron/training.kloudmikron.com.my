@@ -14,8 +14,8 @@ alternatives:
   - answer: "Load the files into an RDS database first"
     note: "Adds a database to run and a load step before any query can run."
     source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

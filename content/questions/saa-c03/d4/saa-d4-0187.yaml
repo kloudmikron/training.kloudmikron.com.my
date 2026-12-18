@@ -28,13 +28,14 @@ whyWrong:
 sources:
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
 tags:
   - "intelligent-tiering"
   - "access-patterns"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -20,20 +20,22 @@ options:
     text: "Store the files on the instance store volume and copy them to a second instance with a scheduled script every hour"
 correct:
   - "a"
-explanation: "Amazon EFS provides a shared file system that supports standard NFS file operations, so a legacy application can use it by mounting it in the directory it already uses. A Regional file system stores data redundantly across multiple Availability Zones, so the files stay available when one zone is unavailable and a replacement instance can mount the same file system."
+explanation: "Amazon Elastic File System (Amazon EFS) supports the Network File System version 4 (NFSv4.1 and NFSv4.0) protocol, so existing applications and tools work with it, and the application can use the file system mounted in the directory it already uses. A Regional file system stores data redundantly across multiple Availability Zones, so the files stay available when one zone is unavailable and a replacement instance can mount the same file system."
 whyWrong:
   b: "This requires changing the application code, which the company said is not possible. Object storage also does not behave like a local directory for file system calls."
-  c: "An EBS volume exists in one Availability Zone, and restoring a snapshot into another zone is a manual step after each failure. Changes since the last snapshot are lost."
-  d: "Instance store data is lost when the instance stops or fails, and an hourly copy can lose up to an hour of changes. It also adds a script to maintain."
+  c: "Restoring a snapshot into another zone is a manual step after each failure, and an EBS snapshot is a point-in-time copy, so changes since the last snapshot are lost."
+  d: "Instance store is temporary block storage on disks attached to the host computer, and an hourly copy can lose up to an hour of changes. It also adds a script to maintain."
 sources:
   - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
 tags:
   - "legacy"
   - "shared-file-system"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

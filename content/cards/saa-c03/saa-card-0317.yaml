@@ -1,5 +1,5 @@
 id: "saa-card-0317"
-deck: "SAA-C03/d1/AWS Lake Formation"
+deck: "SAA-C03/d1/AWS CloudTrail"
 bullet: "1.3.k1"
 type: "scenario"
 front: "A client must find out which IAM user deleted an Amazon S3 bucket policy last week. The client never created a trail in AWS CloudTrail. What should it use?"
@@ -14,8 +14,8 @@ alternatives:
   - answer: "Create a trail and search it later"
     note: "Event history already covers the past 90 days, so a new trail adds setup and cannot add past activity."
     source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

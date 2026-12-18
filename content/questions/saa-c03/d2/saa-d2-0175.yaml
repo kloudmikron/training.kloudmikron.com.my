@@ -27,13 +27,14 @@ whyWrong:
   c: "A custom domain mapping points a path to one stage and does not split a share of requests between two stages. Splitting by client also gives no percentage control."
 sources:
   - "https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mappings.html"
 tags:
   - "canary"
   - "rest-api"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

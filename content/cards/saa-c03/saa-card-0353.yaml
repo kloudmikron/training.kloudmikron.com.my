@@ -14,8 +14,8 @@ alternatives:
   - answer: "Move the objects to S3 Standard"
     note: "Raises storage cost for objects that are rarely read."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

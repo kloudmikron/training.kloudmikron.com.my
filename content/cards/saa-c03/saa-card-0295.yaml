@@ -14,8 +14,8 @@ alternatives:
   - answer: "Delete failing messages in the consumer code"
     note: "Removes the messages, so nothing is left to investigate or replay."
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

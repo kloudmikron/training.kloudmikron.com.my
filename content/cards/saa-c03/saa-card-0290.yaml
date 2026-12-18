@@ -14,8 +14,8 @@ alternatives:
   - answer: "Store the database password in the application configuration"
     note: "Works, but it leaves a long-term password in application files and does not use IAM."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

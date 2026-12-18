@@ -20,20 +20,22 @@ options:
     text: "Apply a service control policy (SCP) to the account that denies sign-in unless the password has at least 14 characters"
 correct:
   - "a"
-explanation: "An IAM account password policy sets the rules for all IAM user passwords in one place: a minimum length of up to 128 characters, required character types, expiration after 1 to 1,095 days, and prevention of reuse of the last 1 to 24 passwords. AWS enforces the policy when users sign in and change passwords, so no custom code or per-user work is needed."
+explanation: "An IAM account password policy sets the rules for all IAM user passwords in one place: a minimum length of up to 128 characters, required character types, expiration after 1 to 1,095 days, and prevention of reuse of the last 1 to 24 passwords. Most settings take effect the next time users change their passwords, and no custom code or per-user work is needed."
 whyWrong:
   b: "A permissions boundary limits which actions an identity can be allowed to perform. It cannot evaluate password age or length, and it does not define password rules for console sign-in."
   c: "Custom code adds a function to build, schedule, and maintain. It also finds problems only after the fact and cannot stop a user from choosing a short password. The built-in password policy enforces the rules directly."
   d: "Service control policies set the maximum permissions for accounts in an organization. They do not define password length, expiration, or reuse, and they depend on AWS Organizations."
 sources:
   - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
 tags:
   - "password-policy"
   - "iam-users"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

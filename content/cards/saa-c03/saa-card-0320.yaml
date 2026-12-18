@@ -3,19 +3,19 @@ deck: "SAA-C03/d1/Amazon VPC"
 bullet: "1.2.s2"
 type: "scenario"
 front: "A client's database instances sit in private subnets and must not be reachable from the internet. They must still be able to download operating system patches from the internet. What should it implement?"
-back: "A NAT gateway in a public subnet, with the private subnets' route tables sending internet-bound traffic to it. Instances can start outbound connections, but the internet cannot start connections to them."
+back: "A NAT gateway in a public subnet, with the private subnets' route tables sending internet-bound traffic to it. Instances can connect to services outside the VPC, but they can't receive unsolicited inbound connections from the internet."
 hint: null
 services:
   - "Amazon VPC"
 sources:
-  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
 compares: []
 alternatives:
   - answer: "Give the instances public IP addresses and restrict inbound traffic with security groups"
     note: "Puts the instances in a reachable position and relies on rules alone, which weakens the private subnet design."
-    source: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
-status: "draft"
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

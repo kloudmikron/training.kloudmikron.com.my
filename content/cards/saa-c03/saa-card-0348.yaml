@@ -15,8 +15,8 @@ alternatives:
   - answer: "A gateway endpoint for S3"
     note: "Gateway endpoints are not reachable from on-premises networks."
     source: "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

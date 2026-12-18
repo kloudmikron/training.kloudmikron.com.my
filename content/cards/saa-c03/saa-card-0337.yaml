@@ -14,8 +14,8 @@ alternatives:
   - answer: "Write table definitions by hand for each prefix"
     note: "Needs manual updates every time a file layout changes."
     source: "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

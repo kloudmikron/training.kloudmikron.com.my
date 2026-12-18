@@ -14,8 +14,8 @@ alternatives:
   - answer: "Delete the instance without retaining backups"
     note: "Removes all automated backups with the instance. Only manual and final snapshots remain."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

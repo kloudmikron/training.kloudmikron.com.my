@@ -27,13 +27,14 @@ whyWrong:
   d: "Downloading and searching by hand does not scale, is slow during an incident, and moves log data off AWS. A query on the log group is faster."
 sources:
   - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+  - "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
 tags:
   - "logs-insights"
   - "observability"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Use one shared route table with network ACL rules per VPC"
     note: "Possible, but the shared table lets every attachment route to every other, so isolation depends on filters."
     source: "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

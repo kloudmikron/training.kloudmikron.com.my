@@ -26,16 +26,17 @@ explanation: "A Distributed Map state can read a dataset directly from S3 and ru
 whyWrong:
   a: "An inline Map state is limited by the 256 KiB state payload, the history size, and 40 concurrent iterations. It cannot hold 6 million keys or process thousands in parallel."
   b: "This could process the files, but the company must build and operate the queue consumers and the fleet. It also needs custom logic to stop at a failure percentage."
-  d: "A single Lambda function has a maximum run time of 15 minutes and processes files one after another. It cannot handle 6 million files in parallel or track a failure threshold."
+  d: "A single Lambda invocation can run for up to 30 minutes and processes files one after another. It cannot handle 6 million files in parallel or track a failure threshold."
 sources:
   - "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
 tags:
   - "distributed-map"
   - "fan-out"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"
