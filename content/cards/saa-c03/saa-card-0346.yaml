@@ -1,0 +1,21 @@
+id: "saa-card-0346"
+deck: "SAA-C03/d4/AWS Backup"
+bullet: "4.1.k5"
+type: "scenario"
+front: "A client wants point-in-time recovery for its supported databases through AWS Backup rather than restoring only to the time of a scheduled backup. What should it implement?"
+back: "Enable continuous backups for point-in-time recovery in the backup plan rule. Continuous backups let it restore to a chosen moment within the retention period, for supported resources."
+hint: null
+services:
+  - "AWS Backup"
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+compares: []
+alternatives:
+  - answer: "Take a snapshot every hour"
+    note: "Narrows the gap but still restores only to the time of a snapshot."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

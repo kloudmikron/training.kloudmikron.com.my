@@ -1,0 +1,21 @@
+id: "saa-card-0343"
+deck: "SAA-C03/d4/AWS Organizations"
+bullet: "4.2.k1"
+type: "scenario"
+front: "A client's AWS Organizations organization shares Reserved Instance benefits across accounts. The finance team wants each account to benefit only from the Reserved Instances it bought itself. What should it implement?"
+back: "Turn off Reserved Instance discount sharing on the Preferences page of the Billing and Cost Management console. Accounts then keep the discount for their own purchases."
+hint: null
+services:
+  - "AWS Organizations"
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
+compares: []
+alternatives:
+  - answer: "Remove the accounts from the organization"
+    note: "Ends consolidated billing and its volume discounts, which is a much larger change than the sharing setting."
+    source: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

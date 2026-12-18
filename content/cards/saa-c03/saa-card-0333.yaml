@@ -1,0 +1,21 @@
+id: "saa-card-0333"
+deck: "SAA-C03/d2/Amazon Athena"
+bullet: "2.1.s7"
+type: "scenario"
+front: "A client stores years of CSV log files in Amazon Simple Storage Service (Amazon S3). Analysts want to run occasional SQL queries on them without loading the data into a database or managing servers. What should it implement?"
+back: "Amazon Athena. It is a serverless service that runs standard SQL directly on data in Amazon S3, with no infrastructure to manage and no data loading."
+hint: null
+services:
+  - "Amazon Athena"
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+compares: []
+alternatives:
+  - answer: "Load the files into an RDS database first"
+    note: "Adds a database to run and a load step before any query can run."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

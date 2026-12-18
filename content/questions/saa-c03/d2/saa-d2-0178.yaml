@@ -1,0 +1,40 @@
+id: "saa-d2-0178"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k12"
+services:
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a Java function on AWS Lambda behind an API. Initialization takes several seconds when a new execution environment starts, so some users wait too long after periods of low traffic. The company wants to cut start-up latency for new execution environments with the LEAST code change and without paying for always-running capacity. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Rewrite the function to a lighter runtime and move all initialization work into the handler that runs for each request"
+  - id: "b"
+    text: "Schedule an Amazon EventBridge rule to invoke the function every minute so that an environment is usually available"
+  - id: "c"
+    text: "Enable Lambda SnapStart on the function so that new environments resume from a cached snapshot of an initialized state"
+  - id: "d"
+    text: "Configure provisioned concurrency for the function so that execution environments are kept initialized all day"
+correct:
+  - "c"
+explanation: "Lambda SnapStart takes a snapshot of the initialized execution environment when you publish a function version. New environments resume from the cached snapshot instead of running initialization again, which reduces start-up latency for supported runtimes such as Java. It needs a configuration change rather than a rewrite, and it adds no charge for idle, always-running capacity."
+whyWrong:
+  a: "A rewrite is a large code change. Moving initialization into the handler makes each request repeat the work, which makes latency worse rather than better."
+  b: "A scheduled ping keeps only one environment warm. Concurrent requests still start new environments, and the rule adds invocation cost and maintenance."
+  d: "Provisioned concurrency removes cold starts but charges for the configured environments even when idle. The company wants to avoid paying for always-running capacity."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+tags:
+  - "snapstart"
+  - "cold-start"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,39 @@
+id: "saa-d4-0178"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k3"
+services:
+  - "AWS Budgets"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company's development account sometimes exceeds its planned monthly spend because of forgotten test resources. The finance team wants an email when the forecasted spend for the month is expected to pass 90% of a set amount, so the team can act before the money is spent. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Create an Amazon CloudWatch alarm on an EC2 CPU metric and email the team when utilization drops below a threshold"
+  - id: "b"
+    text: "Create a cost budget in AWS Budgets with a forecasted-spend alert at 90% of the budgeted amount and an email recipient"
+  - id: "c"
+    text: "Open AWS Cost Explorer every morning and compare the month-to-date chart with the planned amount"
+  - id: "d"
+    text: "Create an AWS Cost and Usage Report and write a scheduled query that sends an email when totals are high"
+correct:
+  - "b"
+explanation: "AWS Budgets lets you set a custom cost budget and be alerted for both actual spend and forecasted spend before it accrues. You choose thresholds, such as 90% of the amount, and notification recipients. This gives an early warning without any queries or manual review, and budgets can also trigger actions when thresholds are met."
+whyWrong:
+  a: "A CPU alarm measures resource utilization, not spend. It would not warn about cost and would miss costs from idle or forgotten resources."
+  c: "Cost Explorer shows trends and forecasts, but someone has to open it and look every day. It does not send an alert on its own when a threshold is forecast to pass."
+  d: "The Cost and Usage Report delivers detailed billing data to S3. A custom query and scheduler would be more to build and maintain than a built-in budget alert."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+tags:
+  - "budgets"
+  - "forecast"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

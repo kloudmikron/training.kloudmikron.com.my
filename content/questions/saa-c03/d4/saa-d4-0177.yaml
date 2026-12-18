@@ -1,0 +1,40 @@
+id: "saa-d4-0177"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k1"
+services:
+  - "AWS Organizations"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company has eight AWS accounts, each paid separately. One account purchased Reserved Instances for Amazon EC2 and uses only part of the capacity. Other accounts run matching instances at On-Demand prices. The company wants all accounts to benefit from the unused Reserved Instance capacity and to receive one combined bill, with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Add all accounts to one AWS Organizations organization so that consolidated billing combines usage and shares the Reserved Instance discounts"
+  - id: "b"
+    text: "Transfer ownership of the Reserved Instances to each account by contacting AWS Support every month"
+  - id: "c"
+    text: "Create an IAM role in the purchasing account and let the other accounts assume it to launch their instances there"
+  - id: "d"
+    text: "Use AWS Cost Explorer in each account to move the unused Reserved Instance hours to other account owners"
+correct:
+  - "a"
+explanation: "With consolidated billing in AWS Organizations, AWS treats all accounts in the organization as one account for billing. Every account can receive the hourly cost benefit of Reserved Instances purchased by any other account when the instances match, and the management account receives one bill. Consolidated billing has no additional charge and needs no per-account changes beyond joining the organization."
+whyWrong:
+  b: "Reserved Instances stay in the purchasing account. A monthly manual transfer request is not how sharing works, and it adds recurring administrative effort."
+  c: "Launching other teams' workloads in the purchasing account mixes ownership and security boundaries. The accounts would also need to change their deployments instead of simply sharing the discount."
+  d: "Cost Explorer reports and forecasts costs and usage. It cannot reassign or move Reserved Instance hours between accounts."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-behavior.html"
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+tags:
+  - "consolidated-billing"
+  - "reserved-instances"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

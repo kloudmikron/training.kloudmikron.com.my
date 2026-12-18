@@ -1,0 +1,41 @@
+id: "saa-d4-0184"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s7"
+services:
+  - "AWS Site-to-Site VPN"
+  - "AWS Transit Gateway"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company needs about 8 Gbps of encrypted bandwidth between its data center and AWS over the internet until an AWS Direct Connect connection is ready. A single Site-to-Site VPN tunnel supports at most 5 Gbps. The data center router supports BGP. The company wants to meet the bandwidth requirement with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a second VPC and peer it with the first so that each VPC can carry part of the traffic over its own tunnel"
+  - id: "b"
+    text: "Terminate several Site-to-Site VPN connections that use dynamic routing on a transit gateway and enable equal-cost multi-path (ECMP) routing"
+  - id: "c"
+    text: "Create one Site-to-Site VPN connection on a virtual private gateway and send traffic over both of its tunnels to reach 8 Gbps"
+  - id: "d"
+    text: "Create one Site-to-Site VPN connection that uses static routing and increase the tunnel bandwidth in the connection settings"
+correct:
+  - "b"
+explanation: "On a transit gateway, ECMP can aggregate multiple VPN tunnels to get higher bandwidth than a single tunnel supports. ECMP requires the VPN connections to use dynamic routing, which the router's BGP support allows. Adding VPN connections on the transit gateway raises total throughput without building new infrastructure, and ECMP is not supported on static routing."
+whyWrong:
+  a: "VPC peering connects two VPCs and does not create more VPN tunnels to the data center. The VPN limit would remain."
+  c: "The two tunnels of a connection exist for redundancy. Traffic from AWS to the data center prefers one tunnel, and a single connection does not combine them into 8 Gbps."
+  d: "Tunnel bandwidth limits are fixed, not adjustable, and ECMP is not supported on VPN connections that use static routing, so this cannot reach 8 Gbps."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"
+tags:
+  - "ecmp"
+  - "bandwidth"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

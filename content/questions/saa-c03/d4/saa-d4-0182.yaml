@@ -1,0 +1,44 @@
+id: "saa-d4-0182"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s3"
+services:
+  - "Amazon VPC"
+  - "Amazon S3"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs batch workers in private subnets that archive about 50 TB of log files each month to an Amazon S3 bucket in the same Region. The workers reach S3 through a NAT gateway, and the data processing charges on the NAT gateway are now a large part of the bill. The company wants to cut this cost without changing the workers' code. Which combination of steps will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Create an interface endpoint for Amazon S3 and attach a security group that allows HTTPS from the private subnets"
+  - id: "b"
+    text: "Move the application to a public subnet and assign public IP addresses to each instance"
+  - id: "c"
+    text: "Create a gateway VPC endpoint for Amazon S3 in the VPC"
+  - id: "d"
+    text: "Add the endpoint as a route target in the route tables that the private subnets use"
+  - id: "e"
+    text: "Create a second NAT gateway in each Availability Zone and split the traffic among them"
+correct:
+  - "c"
+  - "d"
+explanation: "A gateway endpoint lets resources in a VPC reach Amazon S3 without an internet gateway or NAT device, and there is no additional charge for gateway endpoints. After creating the endpoint, you add it as a target in the route tables for the subnets. Traffic to S3 then stays on the AWS network instead of passing through, and being billed by, the NAT gateway."
+whyWrong:
+  a: "An interface endpoint for Amazon S3 works, but it has hourly charges of its own. A gateway endpoint has no additional charge, so it is the lower-cost choice."
+  b: "Public subnets and public IP addresses expose the instances to the internet and weaken security. The company asked for cost reduction without changing the application's design."
+  e: "More NAT gateways add hourly charges, and the same data would still be processed by them. They would not remove the data processing cost."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+  - "https://aws.amazon.com/privatelink/pricing/"
+tags:
+  - "gateway-endpoint"
+  - "nat-cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

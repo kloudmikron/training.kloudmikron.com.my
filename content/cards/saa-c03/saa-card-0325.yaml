@@ -1,0 +1,21 @@
+id: "saa-card-0325"
+deck: "SAA-C03/d2/Amazon API Gateway"
+bullet: "2.1.k1"
+type: "scenario"
+front: "A client exposes a REST API to paying partners through Amazon API Gateway. It wants to limit each partner to its own request rate and monthly quota, and to identify each partner's traffic. What should it implement?"
+back: "A usage plan with API keys on a REST API. Each partner gets its own key and the plan sets per-client throttling and quota limits. HTTP APIs do not offer API keys."
+hint: null
+services:
+  - "Amazon API Gateway"
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+compares: []
+alternatives:
+  - answer: "Use a single account-level throttle for the whole API"
+    note: "Limits all clients together, so one partner can use up the quota for the others."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

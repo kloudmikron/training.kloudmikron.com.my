@@ -1,0 +1,21 @@
+id: "saa-card-0331"
+deck: "SAA-C03/d2/AWS X-Ray"
+bullet: "2.2.k12"
+type: "scenario"
+front: "A client's request passes through Amazon API Gateway, two AWS Lambda functions, and an Amazon DynamoDB table, and some requests are slow. It wants to see where in the chain the time is spent. What should it implement?"
+back: "AWS X-Ray tracing. It follows a request through its downstream calls and builds a service map with timings for each segment, which shows which component adds the delay."
+hint: null
+services:
+  - "AWS X-Ray"
+sources:
+  - "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+compares: []
+alternatives:
+  - answer: "Search each component's logs for timestamps"
+    note: "Possible, but the engineer must correlate entries by hand across several log groups."
+    source: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

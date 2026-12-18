@@ -2,18 +2,18 @@ id: "saa-card-0290"
 deck: "SAA-C03/d2/Amazon RDS"
 bullet: "2.2.k9"
 type: "scenario"
-front: "A client's serverless functions each open a new database connection, and traffic bursts use up the connections on its Amazon Relational Database Service (Amazon RDS) instance. What should it implement?"
-back: "Amazon RDS Proxy. It pools and shares connections, so bursts of short-lived clients reuse a limited set of database connections instead of exhausting them."
+front: "A client's application connects to Amazon Relational Database Service (Amazon RDS) through RDS Proxy. The client wants applications to authenticate to the proxy with AWS Identity and Access Management (IAM) instead of database passwords. What should it implement?"
+back: "Standard IAM authentication on the proxy. Applications authenticate to the proxy with IAM, and the proxy connects to the database with credentials it retrieves from AWS Secrets Manager."
 hint: null
 services:
   - "Amazon RDS"
 sources:
-  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html"
 compares: []
 alternatives:
-  - answer: "A larger DB instance class"
-    note: "Adds memory and CPU, but still pays the cost of each new short-lived connection."
-    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html"
+  - answer: "Store the database password in the application configuration"
+    note: "Works, but it leaves a long-term password in application files and does not use IAM."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html"
 status: "draft"
 author: "quill"
 reviewer: null

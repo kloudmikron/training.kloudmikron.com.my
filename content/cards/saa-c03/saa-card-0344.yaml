@@ -1,0 +1,21 @@
+id: "saa-card-0344"
+deck: "SAA-C03/d4/AWS Cost Explorer"
+bullet: "4.1.k3"
+type: "scenario"
+front: "A client wants to review the past 12 months of AWS spend by service and see a forecast for the next few months, using an interactive chart. What should it implement?"
+back: "AWS Cost Explorer. It shows up to 13 months of cost and usage data, forecasts spend for the next 18 months, and can be filtered and grouped for trends."
+hint: null
+services:
+  - "AWS Cost Explorer"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+compares: []
+alternatives:
+  - answer: "Set up an AWS Budgets budget"
+    note: "Tracks spend against a target and alerts, but it is not for exploring history by service."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

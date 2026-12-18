@@ -1,0 +1,21 @@
+id: "saa-card-0339"
+deck: "SAA-C03/d3/Amazon Aurora"
+bullet: "3.3.k7"
+type: "scenario"
+front: "A client is rotating its Aurora global database's primary cluster to another Region as a planned operation, and the application owner requires that no data be lost. What should it implement?"
+back: "A switchover on the Aurora global database. It moves the primary cluster to a secondary Region with no data loss. A failover is for recovering from an unplanned outage."
+hint: null
+services:
+  - "Amazon Aurora"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+compares: []
+alternatives:
+  - answer: "A global database failover"
+    note: "Meant for outages and can lose recent writes, so it does not suit a planned rotation."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,21 @@
+id: "saa-card-0353"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k9"
+type: "scenario"
+front: "A client uses S3 Intelligent-Tiering for data that can be accessed asynchronously and wants even lower storage cost for objects that go unused for a long time. What should it implement?"
+back: "Activate the optional automatic archive access tiers for the Intelligent-Tiering objects. This suits data that can be accessed asynchronously and lowers cost further for long-unused objects."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+compares: []
+alternatives:
+  - answer: "Move the objects to S3 Standard"
+    note: "Raises storage cost for objects that are rarely read."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

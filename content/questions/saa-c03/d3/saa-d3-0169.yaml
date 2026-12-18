@@ -1,0 +1,39 @@
+id: "saa-d3-0169"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.s2"
+services:
+  - "Amazon EFS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A media company runs a shared file system on Amazon EFS for a rendering application. The application is idle for hours, then a batch of jobs suddenly needs very high throughput. The company cannot predict the throughput it will need, and it does not want to size or manage throughput settings. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Move the data to an Amazon EBS volume attached to one instance and use the volume's maximum throughput"
+  - id: "b"
+    text: "Use Elastic throughput mode so that the file system adjusts throughput automatically with the workload"
+  - id: "c"
+    text: "Use Provisioned throughput mode and set the highest throughput value the application could ever need"
+  - id: "d"
+    text: "Use Bursting throughput mode and store extra data in the file system so that the baseline throughput increases"
+correct:
+  - "b"
+explanation: "Elastic throughput is the recommended default for spiky or unpredictable workloads where requirements are hard to forecast, such as an average-to-peak ratio of 5% or less. The file system scales throughput up and down automatically with the workload, so nothing needs to be sized in advance and the company is not paying for unused capacity."
+whyWrong:
+  a: "An EBS volume attaches to one instance and is not a shared file system. The renderers need shared access, which EFS already provides."
+  c: "Provisioned throughput fits workloads whose requirements are known. Setting the maximum value means paying for capacity that sits idle for hours and still needs forecasting."
+  d: "Bursting throughput scales with stored data and burst credits. Padding the file system with data to raise throughput is wasteful and may still not match the spikes."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+tags:
+  - "elastic-throughput"
+  - "scaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

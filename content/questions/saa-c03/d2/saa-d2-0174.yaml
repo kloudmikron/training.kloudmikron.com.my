@@ -1,0 +1,41 @@
+id: "saa-d2-0174"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k5"
+services:
+  - "AWS Step Functions"
+  - "Amazon S3"
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company stores 6 million image files in an Amazon S3 bucket. A nightly job must process every file with an AWS Lambda function, with thousands of files processed in parallel. The company wants the job to continue when a small number of files fail and to stop only if more than 1% of files fail. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Use an inline Map state in Step Functions that iterates over an array of all 6 million object keys passed as input"
+  - id: "b"
+    text: "Send the object keys to an Amazon SQS queue and process them with a fleet of Amazon EC2 instances that poll the queue"
+  - id: "c"
+    text: "Use an AWS Step Functions Distributed Map state that reads the objects from the bucket and sets a tolerated failure percentage of 1"
+  - id: "d"
+    text: "Run one Lambda function that lists the bucket and processes each file in a loop until the function finishes"
+correct:
+  - "c"
+explanation: "A Distributed Map state can read a dataset directly from S3 and run a large number of child workflow executions in parallel, up to 10,000 by default. The ToleratedFailurePercentage setting lets the run continue until the chosen share of items has failed. This gives parallelism and failure control without custom code or servers."
+whyWrong:
+  a: "An inline Map state is limited by the 256 KiB state payload, the history size, and 40 concurrent iterations. It cannot hold 6 million keys or process thousands in parallel."
+  b: "This could process the files, but the company must build and operate the queue consumers and the fleet. It also needs custom logic to stop at a failure percentage."
+  d: "A single Lambda function has a maximum run time of 15 minutes and processes files one after another. It cannot handle 6 million files in parallel or track a failure threshold."
+sources:
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html"
+tags:
+  - "distributed-map"
+  - "fan-out"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

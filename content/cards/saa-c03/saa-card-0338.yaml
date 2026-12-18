@@ -1,0 +1,21 @@
+id: "saa-card-0338"
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.k5"
+type: "scenario"
+front: "A client runs a Multi-AZ DB instance deployment of Amazon Relational Database Service (Amazon RDS) and wants to use its standby instance for the reporting team's read queries. What should it implement?"
+back: "A read replica, not the standby. In a Multi-AZ DB instance deployment the standby provides failover support only and does not serve read traffic."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+compares: []
+alternatives:
+  - answer: "Connect the reporting tool to the standby endpoint"
+    note: "A Multi-AZ DB instance standby does not accept reads, so connections fail."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,39 @@
+id: "saa-d2-0176"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k3"
+services:
+  - "Amazon CloudFront"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company serves product pages through Amazon CloudFront. The origin returns the same page for any value of the utm_source and session_id query strings, but CloudFront currently forwards all query strings and caches each combination separately. The cache hit ratio is low and origin load is high. The company needs to cache more content with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Attach a cache policy that includes only the query strings that change the response, so other values are left out of the cache key"
+  - id: "b"
+    text: "Create an invalidation for the whole distribution every few minutes so that CloudFront fetches fresh copies"
+  - id: "c"
+    text: "Raise the minimum time to live (TTL) of the cache policy to one year and keep forwarding all query strings"
+  - id: "d"
+    text: "Add a second CloudFront distribution and send half of the requests to each distribution"
+correct:
+  - "a"
+explanation: "The cache key decides whether CloudFront treats two requests as the same cached object. A cache policy specifies which headers, cookies, and query strings are part of the key. Including fewer values means more requests match an existing cached object, so the hit ratio rises and fewer requests reach the origin. Excluding query strings that do not change the response is the intended approach."
+whyWrong:
+  b: "Invalidations remove cached objects, so more requests miss the cache and go to the origin. They also cost money beyond the free monthly allowance."
+  c: "A longer TTL keeps each object longer, but every query string combination is still a separate cache entry. The hit ratio stays low for new combinations."
+  d: "A second distribution splits the same traffic into two caches, which lowers the hit ratio further. It also adds a distribution to manage."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html"
+tags:
+  - "cache-policy"
+  - "hit-ratio"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

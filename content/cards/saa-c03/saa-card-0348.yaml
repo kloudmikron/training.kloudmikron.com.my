@@ -1,0 +1,22 @@
+id: "saa-card-0348"
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.s3"
+type: "scenario"
+front: "A client's on-premises data center connects to its VPC over AWS Direct Connect. It wants on-premises servers to reach Amazon S3 privately through the VPC. What should it implement?"
+back: "An interface VPC endpoint for Amazon S3. Gateway endpoints do not allow access from on-premises networks, from peered VPCs in other Regions, or through a transit gateway."
+hint: null
+services:
+  - "Amazon VPC"
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+compares: []
+alternatives:
+  - answer: "A gateway endpoint for S3"
+    note: "Gateway endpoints are not reachable from on-premises networks."
+    source: "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

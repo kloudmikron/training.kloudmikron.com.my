@@ -1,0 +1,39 @@
+id: "saa-d2-0177"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k15"
+services:
+  - "Amazon Aurora"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon Aurora MySQL DB cluster with one writer and four Aurora Replicas. Two of the replicas use a larger instance class. Analysts run long reporting queries, and these queries slow down the application's read traffic that uses the cluster reader endpoint. The company wants reporting queries to run only on the two larger replicas. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Add an Amazon ElastiCache cluster in front of the database and cache the results of every reporting query"
+  - id: "b"
+    text: "Create a custom endpoint that includes the two larger replicas and have the analysts connect to that endpoint"
+  - id: "c"
+    text: "Give the analysts the instance endpoint of one larger replica and tell them to connect to it directly"
+  - id: "d"
+    text: "Create an Amazon RDS read replica of the cluster in a second Region and send the reporting queries there"
+correct:
+  - "b"
+explanation: "An Aurora custom endpoint represents a set of DB instances that you choose, such as replicas with a larger instance class. Connections to the endpoint are balanced across only those instances, so reporting traffic stays off the other replicas. The cluster reader endpoint keeps serving the application. Each provisioned cluster can have up to five custom endpoints."
+whyWrong:
+  a: "Caching can help repeated queries, but ad hoc reporting queries rarely repeat. It adds a cluster to run and does not separate reporting load from the application's replicas."
+  c: "The instance endpoint ties the analysts to one replica. It gives no load balancing across both larger replicas and needs a change if that instance fails or is replaced."
+  d: "A cross-Region replica adds replication lag, data transfer charges, and another resource to manage. The cluster already has replicas that can serve the reports."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Custom.html"
+tags:
+  - "custom-endpoint"
+  - "replicas"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

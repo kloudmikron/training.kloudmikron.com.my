@@ -1,0 +1,22 @@
+id: "saa-card-0336"
+deck: "SAA-C03/d3/AWS Auto Scaling"
+bullet: "3.2.s2"
+type: "scenario"
+front: "A client scales its Amazon Elastic Compute Cloud (Amazon EC2) workers on queue backlog per instance, but does not want to write code that publishes a custom Amazon CloudWatch metric. What should it implement?"
+back: "A target tracking scaling policy that uses metric math. It divides the queue's ApproximateNumberOfMessages by the group's capacity, so no custom publishing code or extra metric cost is needed."
+hint: null
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Amazon CloudWatch"
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+compares: []
+alternatives:
+  - answer: "Publish the ratio as a custom metric from a scheduled function"
+    note: "Works, but adds code to maintain and the cost of a custom metric."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

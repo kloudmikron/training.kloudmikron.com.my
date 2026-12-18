@@ -1,0 +1,41 @@
+id: "saa-d4-0185"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s6"
+services:
+  - "Amazon EC2"
+  - "AWS Compute Optimizer"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs 120 Amazon EC2 instances that were sized by estimate. Monitoring shows many instances use little CPU and memory, but the company does not know which instance types would fit better. The company wants specific right-sizing recommendations based on actual utilization, with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Convert all instances to a larger family so that no instance is ever short of CPU or memory again"
+  - id: "b"
+    text: "Create a custom Amazon CloudWatch dashboard and size each instance by comparing its graph with the others"
+  - id: "c"
+    text: "Opt in to AWS Compute Optimizer and review its recommended instance types for each instance"
+  - id: "d"
+    text: "Change every instance to the smallest available instance type and increase sizes if users complain"
+correct:
+  - "c"
+explanation: "AWS Compute Optimizer analyzes the utilization metrics of resources such as EC2 instances and recommends optimal configurations. It reports whether each instance is over-provisioned or under-provisioned and suggests instance types, so the company can right-size with data. It must be opted in first and needs enough metric data to produce recommendations."
+whyWrong:
+  a: "Larger families increase cost and do not address the over-provisioning that already exists. It is the opposite of right-sizing."
+  b: "Comparing graphs by hand for 120 instances is slow and subjective. It does not tell the company which instance type would fit."
+  d: "Choosing the smallest type for everything ignores actual need and risks outages and slow performance. Users become the monitoring system."
+sources:
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html"
+tags:
+  - "right-sizing"
+  - "ec2"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

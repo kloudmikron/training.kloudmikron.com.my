@@ -1,0 +1,39 @@
+id: "saa-d3-0170"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s4"
+services:
+  - "Amazon Quick"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A retail company stores sales data in Amazon S3 and Amazon Redshift. Business analysts with no programming skills need interactive dashboards that they can build and share with the finance department. The company wants a fully managed service and the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Export the data to spreadsheets each week and send the files to the finance department by email"
+  - id: "b"
+    text: "Write AWS Lambda functions that render chart images and store them in an Amazon S3 bucket for finance to download"
+  - id: "c"
+    text: "Use Amazon Quick Sight to connect to the data sources, build interactive dashboards, and share them with finance users"
+  - id: "d"
+    text: "Run an open-source dashboard application on Amazon EC2 instances and give analysts access to the servers"
+correct:
+  - "c"
+explanation: "Amazon Quick Sight is a managed business intelligence service. It connects to data sources, lets users build interactive visualizations and dashboards without code, and shares them with other users. There are no servers to run, so analysts can create and publish dashboards themselves without a development effort."
+whyWrong:
+  a: "Weekly spreadsheets are static and quickly out of date. They are not interactive dashboards, and they add manual work for every report."
+  b: "Custom functions that render images need development and maintenance. The output is static pictures, not interactive dashboards that analysts can build themselves."
+  d: "Running a dashboard application on EC2 means patching, scaling, and securing the servers, which is more operational work than a managed service."
+sources:
+  - "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+tags:
+  - "dashboards"
+  - "bi"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

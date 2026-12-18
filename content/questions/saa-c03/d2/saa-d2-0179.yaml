@@ -1,0 +1,39 @@
+id: "saa-d2-0179"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k11"
+services:
+  - "Amazon SQS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company uses an Amazon SQS standard queue. Consumers poll the queue continuously, and the queue is often empty, so most receive requests return no messages. The company is billed for every request and wants to reduce the number of empty responses and the cost. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Set the delivery delay of the queue to 15 minutes so messages arrive in larger groups"
+  - id: "b"
+    text: "Replace the standard queue with a FIFO queue so that consumers receive messages in order"
+  - id: "c"
+    text: "Shorten the visibility timeout to one second so messages return to the queue sooner"
+  - id: "d"
+    text: "Enable long polling by setting the queue's receive message wait time to a value up to 20 seconds"
+correct:
+  - "d"
+explanation: "With short polling, which is the default, SQS samples a subset of servers and can return an empty response even when messages exist. With long polling, the receive request waits up to the configured time, with a maximum of 20 seconds, until a message is available. This reduces empty responses and false empty responses, which lowers the number of requests and the cost."
+whyWrong:
+  a: "Delivery delay hides new messages from consumers for a time. It does not stop consumers from sending requests that return empty responses, and it slows processing."
+  b: "A FIFO queue preserves order and deduplicates messages. It does not change how often empty receive requests are made, and it has different throughput characteristics."
+  c: "The visibility timeout controls how long a received message stays hidden from other consumers. It has no effect on empty responses to receive requests."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+tags:
+  - "long-polling"
+  - "cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

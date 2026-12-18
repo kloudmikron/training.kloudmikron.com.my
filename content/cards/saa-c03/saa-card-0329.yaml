@@ -1,0 +1,21 @@
+id: "saa-card-0329"
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.1.k11"
+type: "scenario"
+front: "A client's consumers take up to 5 minutes to process each message from an Amazon Simple Queue Service (Amazon SQS) queue. Other consumers keep receiving the same message and processing it twice. What should it implement?"
+back: "A visibility timeout longer than the processing time, such as 6 minutes or more. The timeout hides a received message from other consumers, and the consumer can extend it while working."
+hint: null
+services:
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+compares: []
+alternatives:
+  - answer: "Switch consumers to long polling"
+    note: "Long polling reduces empty responses but does not hide a message while it is processed."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

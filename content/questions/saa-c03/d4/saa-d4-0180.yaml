@@ -1,0 +1,43 @@
+id: "saa-d4-0180"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k5"
+services:
+  - "AWS Backup"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company must back up Amazon EBS volumes, Amazon RDS databases, and Amazon EFS file systems on a daily schedule and keep each backup for seven years. Auditors require that nobody, including administrators, can delete or shorten the retention of the backups before they expire. The company wants to manage the backups from one place. Which combination of steps will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Enable versioning on a bucket and store a text file that lists each resource and its backup status"
+  - id: "b"
+    text: "Create an AWS Backup plan with a daily rule and a seven-year retention, and assign the resources to the plan"
+  - id: "c"
+    text: "Configure AWS Backup Vault Lock on the backup vault in compliance mode so that backups cannot be deleted early"
+  - id: "d"
+    text: "Write a Lambda function for each service that creates snapshots daily and copies them to an S3 bucket"
+  - id: "e"
+    text: "Attach an IAM policy that denies the delete actions to every administrator who has access to the account"
+correct:
+  - "b"
+  - "c"
+explanation: "An AWS Backup plan defines the schedule, retention, and vault, and resource assignments let one policy cover several services from a single place. AWS Backup Vault Lock adds write-once protection. After the grace time of a compliance lock expires, the vault and its lock cannot be changed or deleted by any user or by AWS, and backups stay until their lifecycle completes."
+whyWrong:
+  a: "A bucket with a status file records nothing about actual backups. It does not create backups, set retention, or prevent deletion of anything."
+  d: "Separate functions for each service must be built, monitored, and maintained, and they do not provide a central place for management or protection from deletion."
+  e: "An IAM policy can be edited or removed by someone with sufficient permissions, so it is not an immutable control. The auditors need protection that administrators cannot bypass."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html"
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+tags:
+  - "backup-plan"
+  - "vault-lock"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

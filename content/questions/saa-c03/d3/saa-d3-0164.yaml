@@ -1,0 +1,39 @@
+id: "saa-d3-0164"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k3"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs two services on Amazon ECS: an order service that handles requests under the /orders path and an inventory service that handles requests under the /inventory path. Both services must be reachable at the same domain name through one load balancer, and each service must scale independently. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Use a Gateway Load Balancer and have its virtual appliances inspect the path before forwarding requests to services"
+  - id: "b"
+    text: "Use an Application Load Balancer with listener rules that route by path pattern to a separate target group for each service"
+  - id: "c"
+    text: "Use a Network Load Balancer with one listener and register the tasks of both services in a single target group"
+  - id: "d"
+    text: "Create two Classic Load Balancers and use Amazon Route 53 weighted records to split traffic between them"
+correct:
+  - "b"
+explanation: "Application Load Balancer listener rules can use path-pattern conditions to route requests by the path in the URL. Each rule forwards to its own target group, so the /orders and /inventory services run behind one load balancer and one domain name and scale independently. Host-header, HTTP header, and query string conditions are also available when needed."
+whyWrong:
+  a: "A Gateway Load Balancer is designed to deploy and scale third-party network appliances such as firewalls. It is not meant to route application requests by path."
+  c: "A Network Load Balancer works at the connection level and cannot route by URL path. With one shared target group, requests for both services would be mixed."
+  d: "Weighted DNS records split traffic by percentage, not by path, and each service would need its own load balancer. A path cannot be used to choose a record."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+tags:
+  - "path-routing"
+  - "alb"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

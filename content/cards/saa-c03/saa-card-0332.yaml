@@ -1,0 +1,21 @@
+id: "saa-card-0332"
+deck: "SAA-C03/d2/Amazon EBS"
+bullet: "2.1.k13"
+type: "scenario"
+front: "A client runs a database on a single Amazon Elastic Compute Cloud (Amazon EC2) instance and needs low-latency block storage with point-in-time backups kept in Amazon S3. What should it implement?"
+back: "Amazon Elastic Block Store (Amazon EBS) volumes attached to the instance, with EBS snapshots for point-in-time backups. Snapshots are incremental and stored durably in Amazon S3."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+compares: []
+alternatives:
+  - answer: "Store the database files in Amazon S3"
+    note: "S3 is object storage and does not behave as a low-latency block device for a database."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

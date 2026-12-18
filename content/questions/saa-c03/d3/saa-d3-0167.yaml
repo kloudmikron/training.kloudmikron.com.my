@@ -1,0 +1,44 @@
+id: "saa-d3-0167"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k5"
+services:
+  - "Amazon RDS"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs a critical application on an Amazon RDS for MySQL DB instance in a single Availability Zone. During a recent maintenance event, the application lost its database connections and took several minutes to recover. The company wants to shorten the time to recover from a database failover and keep application connections open during the failover. The change must need little or no application code. Which combination of actions will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Convert the DB instance to a Multi-AZ DB instance deployment so that a standby takes over when the primary fails"
+  - id: "b"
+    text: "Create an Amazon RDS Proxy for the DB instance and update the application to connect to the proxy endpoint"
+  - id: "c"
+    text: "Add a read replica in the same Region and update the application to send all of its queries to the replica"
+  - id: "d"
+    text: "Increase the instance class of the DB instance so that it restarts more quickly after a failure"
+  - id: "e"
+    text: "Add retry logic that opens a new connection to the instance endpoint every second until the database answers"
+correct:
+  - "a"
+  - "b"
+explanation: "Failover requires a standby: a Multi-AZ DB instance deployment keeps a standby in another Availability Zone and promotes it when the primary fails. RDS Proxy then bypasses Domain Name System (DNS) caches to reduce failover times by up to 66% for Multi-AZ DB instances, and it routes traffic to the new instance while preserving application connections. Most applications need no code change beyond the new endpoint."
+whyWrong:
+  c: "A read replica serves read traffic and does not provide automatic failover for the writer in this design. Sending all queries there would also break writes."
+  d: "A larger instance class does not give the instance a standby. It does not remove the outage or keep connections during a failover."
+  e: "Custom retries add application code and still drop every connection. Each client must rebuild its connection after DNS updates, so recovery remains slow."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+tags:
+  - "rds-proxy"
+  - "multi-az"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,39 @@
+id: "saa-d4-0179"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k8"
+services:
+  - "AWS Storage Gateway"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company's on-premises applications read and write files over NFS and SMB. The company wants the files stored in Amazon S3 for durability and lower cost, while applications keep fast access to recently used files from the local network. The company does not want to rewrite the applications. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Rewrite the applications to call the Amazon S3 API directly over the internet for every read and write"
+  - id: "b"
+    text: "Mount an Amazon EBS volume on an on-premises server and replicate its snapshots to Amazon S3 each night"
+  - id: "c"
+    text: "Deploy an Amazon S3 File Gateway on premises and have the applications mount its file shares"
+  - id: "d"
+    text: "Run an AWS DataSync task that copies the files to Amazon S3 once a week and delete the local copies"
+correct:
+  - "c"
+explanation: "An S3 File Gateway presents file shares to on-premises applications and stores the data as objects in Amazon S3. It provides low-latency access to recent data through transparent local caching, manages the transfer to AWS, and buffers applications from network congestion. Applications keep using their existing file protocols, so they do not change."
+whyWrong:
+  a: "Rewriting the applications is the work the company wants to avoid, and every read would cross the network with no local cache, which adds latency."
+  b: "EBS volumes attach to Amazon EC2 instances, not to on-premises servers. Snapshots would not give applications file protocol access to data in S3."
+  d: "DataSync moves data on a schedule but does not present file shares or cache data locally. Deleting local copies would leave applications without their files."
+sources:
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+tags:
+  - "hybrid"
+  - "file-gateway"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

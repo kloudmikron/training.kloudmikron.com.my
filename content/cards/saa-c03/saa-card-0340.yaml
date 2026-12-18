@@ -1,0 +1,21 @@
+id: "saa-card-0340"
+deck: "SAA-C03/d3/Amazon EFS"
+bullet: "3.1.s2"
+type: "scenario"
+front: "A client's Amazon EFS file system has steady, well-understood demand that drives throughput at about 40% of its peak all day. It wants to pay for the throughput it needs without relying on burst credits. What should it implement?"
+back: "Provisioned throughput mode, set to the known requirement. It suits workloads whose requirements are known or whose average-to-peak ratio is 5% or more."
+hint: null
+services:
+  - "Amazon EFS"
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+compares: []
+alternatives:
+  - answer: "Bursting throughput"
+    note: "Ties throughput to stored data size and burst credits, so a steady demand can run out of credits."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

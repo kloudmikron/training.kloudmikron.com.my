@@ -1,0 +1,39 @@
+id: "saa-d3-0168"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k7"
+services:
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a global application on Amazon Aurora in us-east-1. Users in Europe need low-latency reads, and the company needs a recovery plan if all of us-east-1 becomes unavailable. The plan must keep a copy of the data in eu-west-1 with replication lag typically under a second, and it must minimize the effort needed to promote that copy. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Convert the cluster to an Aurora global database with a secondary DB cluster in eu-west-1 and promote it if us-east-1 fails"
+  - id: "b"
+    text: "Take a snapshot of the cluster every hour and copy it to eu-west-1 so that it can be restored after a Regional failure"
+  - id: "c"
+    text: "Run an AWS DMS task that copies data to a database on an EC2 instance in eu-west-1 and switch the application during an outage"
+  - id: "d"
+    text: "Add Aurora Replicas in more Availability Zones in us-east-1 so that the cluster survives the loss of any single zone"
+correct:
+  - "a"
+explanation: "An Aurora global database has one primary Region for writes and up to 10 read-only secondary Regions. Aurora replicates changes to the secondary Regions with dedicated infrastructure, typically in under a second. Applications in other Regions read locally, and a secondary cluster can be promoted if the primary Region has an outage, which gives fast recovery."
+whyWrong:
+  b: "Hourly snapshots can lose up to an hour of changes, and restoring takes time. They give no continuous replication or low-latency reads in Europe."
+  c: "A self-managed target on EC2 adds a database to operate and keep in sync. It does not give the managed replication and promotion that a global database provides."
+  d: "Replicas in the same Region survive a zone failure but not the loss of the entire Region. They also do not help Europe's read latency."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+tags:
+  - "global-database"
+  - "dr"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

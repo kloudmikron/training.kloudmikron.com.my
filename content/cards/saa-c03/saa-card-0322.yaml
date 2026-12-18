@@ -1,0 +1,21 @@
+id: "saa-card-0322"
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.2.s7"
+type: "scenario"
+front: "A client's legacy order intake program sends bursts of requests to a backend that can only process a steady rate, and requests are lost during peaks. The client wants to absorb the bursts without the backend scaling. What should it implement?"
+back: "An Amazon Simple Queue Service (Amazon SQS) queue between the two parts. It buffers requests and scales transparently through spikes, and the backend takes messages at its own steady rate."
+hint: null
+services:
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+compares: []
+alternatives:
+  - answer: "Scale up the backend to handle the peak rate all day"
+    note: "Works, but pays for peak capacity at all times while the requests are mostly steady."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
