@@ -2,18 +2,18 @@ id: "saa-card-0450"
 deck: "SAA-C03/d3/Amazon EC2"
 bullet: "3.4.s3"
 type: "scenario"
-front: "A client must run server-bound software licensed per socket and per physical core. Which EC2 option lets it use these existing licenses?"
-back: "Amazon EC2 Dedicated Hosts. They support bring-your-own-license use of per-socket, per-core, or per-VM software licenses."
+front: "A client expects a product launch and must be sure it can start a set of EC2 instances of one type in a specific Availability Zone when needed, for as long as it needs them. What should it create?"
+back: "An On-Demand Capacity Reservation. It reserves compute capacity for Amazon EC2 instances in a specific Availability Zone for any duration, so capacity is there when the client launches."
 hint: null
 services:
   - "Amazon EC2"
 sources:
-  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html"
 compares: []
 alternatives:
-  - answer: "Amazon EC2 Dedicated Instances"
-    note: "Run on hardware dedicated to one AWS account, but give no visibility or control over instance placement and are not meant for per-socket or per-core licenses."
-    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+  - answer: "A zonal Reserved Instance for that Availability Zone"
+    note: "A zonal Reserved Instance reserves capacity in the specified Availability Zone, but it is bought for a term, and its discount applies only in that zone and for that instance family and size."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
 status: "draft"
 author: "quill"
 reviewer: null

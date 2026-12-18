@@ -1,19 +1,21 @@
 id: "saa-card-0456"
-deck: "SAA-C03/d4/Amazon EC2"
+deck: "SAA-C03/d4/Elastic Load Balancing (ELB)"
 bullet: "4.4.k3"
 type: "scenario"
-front: "A client has a steady compute workload and wants a commitment-based pricing model that stays flexible across instance family, size, operating system, tenancy, and Region. Which option fits?"
-back: "Compute Savings Plans. They apply to EC2 usage regardless of instance family, size, OS, tenancy, or Region, and also to AWS Fargate and AWS Lambda usage."
+front: "A client wants visitors to reach its web application over HTTPS, with the load balancer decrypting requests before it sends them to the targets, and with a certificate that renews itself. What should it set up?"
+back: "An Application Load Balancer with an HTTPS listener that uses a certificate from AWS Certificate Manager (ACM). The listener needs a server certificate and a security policy, and ACM can renew eligible certificates automatically."
 hint: null
 services:
-  - "Savings Plans"
+  - "Elastic Load Balancing (ELB)"
+  - "AWS Certificate Manager (ACM)"
 sources:
-  - "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
+  - "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
 compares: []
 alternatives:
-  - answer: "Amazon EC2 Spot Instances"
-    note: "Recommended for stateless, fault-tolerant, flexible applications, but they can be interrupted, so they do not suit a steady workload that must always run."
-    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"
+  - answer: "A Network Load Balancer with a TCP listener that passes encrypted traffic to targets that hold the certificate"
+    note: "The load balancer does not decrypt the traffic, so each target handles TLS and its own certificate. Use it when the encrypted traffic must reach the targets untouched."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
 status: "draft"
 author: "quill"
 reviewer: null

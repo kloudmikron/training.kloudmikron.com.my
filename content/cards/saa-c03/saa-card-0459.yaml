@@ -1,19 +1,20 @@
 id: "saa-card-0459"
-deck: "SAA-C03/d4/AWS Cost Explorer"
+deck: "SAA-C03/d4/Savings Plans"
 bullet: "4.2.k4"
 type: "scenario"
-front: "A client wants to view and analyze its costs and usage over time with graphs and filters, to find which service drove a rise in spend. Which AWS tool fits?"
-back: "AWS Cost Explorer. It is a tool to view and analyze your costs and usage, using graphs, reports, and filters."
+front: "A client's Amazon RDS usage will stay steady for three years, but it may move some databases from RDS for Oracle to Aurora PostgreSQL. Which purchasing option gives a discount that keeps applying after the change?"
+back: "Database Savings Plans. They apply to the latest provisioned instance generations regardless of engine, instance family, size, Availability Zone or Region, and also to serverless usage."
 hint: null
 services:
-  - "AWS Cost Explorer"
+  - "Savings Plans"
+  - "Amazon RDS"
 sources:
-  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+  - "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
 compares: []
 alternatives:
-  - answer: "AWS Cost and Usage Reports"
-    note: "Contains the most comprehensive set of cost and usage data available, published to an S3 bucket that you own, broken down by hour, day, or month."
-    source: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+  - answer: "Reserved DB instances for the databases that will stay as they are"
+    note: "A reserved DB instance is a billing discount for a one- or three-year term that is tied to instance type and AWS Region. It fits databases that keep the same type and Region."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html"
 status: "draft"
 author: "quill"
 reviewer: null

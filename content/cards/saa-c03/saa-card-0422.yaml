@@ -1,22 +1,20 @@
 id: "saa-card-0422"
-deck: "SAA-C03/d3/AWS DataSync"
+deck: "SAA-C03/d3/AWS Storage Gateway"
 bullet: "3.5.s3"
 type: "scenario"
-front: "A client must copy files from an on-premises NFS share to Amazon S3 every night, without custom transfer code. Which option fits best?"
-back: "An AWS DataSync task with a schedule. DataSync transfers data between storage locations, and a scheduled task runs at a frequency that you specify, with a minimum interval of one hour."
+front: "A client's on-premises application writes reports to an SMB file share, and the client wants every report to end up in Amazon S3 without changing the application. Which option fits best?"
+back: "Amazon S3 File Gateway, deployed on premises. The application keeps using a standard SMB or NFS file share, and the gateway stores each file as an object that you can also reach directly in Amazon S3."
 hint: null
 services:
-  - "AWS DataSync"
+  - "AWS Storage Gateway"
+  - "Amazon S3"
 sources:
-  - "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
 compares: []
 alternatives:
-  - answer: "A scheduled AWS CLI s3 sync command"
-    note: "The simplest option if scripts are acceptable. It recursively copies new and updated files, but the client writes, schedules and monitors the job itself."
+  - answer: "A scheduled AWS CLI s3 sync command that copies the share's folder to the bucket"
+    note: "The application keeps writing to its own file server. The sync recursively copies new and updated files, but the client writes, schedules and monitors the job itself."
     source: "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html"
-  - answer: "Amazon S3 File Gateway"
-    note: "Deployed on premises, it presents objects in S3 as files over NFS or SMB. It suits applications that keep using a file share rather than a nightly copy."
-    source: "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
 status: "draft"
 author: "quill"
 reviewer: null

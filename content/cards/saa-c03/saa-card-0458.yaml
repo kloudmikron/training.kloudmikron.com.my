@@ -1,19 +1,19 @@
 id: "saa-card-0458"
-deck: "SAA-C03/d4/AWS Budgets"
+deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.s8"
 type: "scenario"
-front: "A client wants an email or Amazon SNS alert when its forecasted monthly spend is going to exceed an amount that it sets. Which AWS Cost Management tool fits?"
-back: "AWS Budgets. You can be alerted for both actual (after accruing) and forecasted (before accruing) spend against a budget."
+front: "A client archives compliance records in Amazon S3 that rarely need to be accessed, and the application can wait to restore an object before reading it. Which storage class fits best?"
+back: "S3 Glacier Deep Archive. It is for archiving data that rarely needs to be accessed, and its objects are archived and not available for real-time access until they are restored."
 hint: null
 services:
-  - "AWS Budgets"
+  - "Amazon S3"
 sources:
-  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
 compares: []
 alternatives:
-  - answer: "AWS Cost Anomaly Detection"
-    note: "Uses machine learning models to alert on unusual spend patterns, so no fixed amount is set in advance."
-    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+  - answer: "S3 Glacier Flexible Retrieval"
+    note: "Use it for archives where portions of the data might need to be retrieved in minutes. Its objects are also archived and not available for real-time access."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
 status: "draft"
 author: "quill"
 reviewer: null

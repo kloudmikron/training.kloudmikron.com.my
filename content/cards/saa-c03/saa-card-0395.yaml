@@ -1,20 +1,20 @@
 id: "saa-card-0395"
-deck: "SAA-C03/d1/Amazon EC2"
+deck: "SAA-C03/d1/AWS Artifact"
 bullet: "1.1.k5"
 type: "scenario"
-front: "A client runs a relational database on Amazon EC2 and wants AWS to take over operating system and database engine patching, which is its largest operational burden under the shared responsibility model. What should it do?"
-back: "Move to Amazon RDS. RDS manages software patching, backups and failure detection. On EC2, the client remains responsible for the guest operating system and the software it runs."
+front: "A client's auditors ask which AWS services it uses are covered by compliance programs such as SOC and PCI DSS, which is part of AWS's security of the cloud. Where should the client check?"
+back: "The AWS Services in Scope by Compliance Program page. AWS is responsible for protecting the infrastructure that runs its services, and third-party auditors test and verify that security as part of the compliance programs."
 hint: null
 services:
-  - "Amazon RDS"
-  - "Amazon EC2"
+  - "AWS Artifact"
 sources:
-  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+  - "https://aws.amazon.com/compliance/services-in-scope/"
 compares: []
 alternatives:
-  - answer: "Keep the database on EC2 and automate patching with AWS Systems Manager Patch Manager"
-    note: "Patch Manager automates patching of managed nodes, but the client still owns the instance, the operating system and the patch process."
-    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"
+  - answer: "Download the audit reports from AWS Artifact"
+    note: "Artifact provides on-demand downloads of AWS security and compliance documents, such as SOC, ISO and PCI reports, that the client can hand to auditors. It means reading reports instead of a service list."
+    source: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
 status: "draft"
 author: "quill"
 reviewer: null
