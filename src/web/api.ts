@@ -82,6 +82,7 @@ export const rateCard = (sessionId: string, cardId: string, rating: number, elap
   call<SessionReply>("POST", "/api/cards/review", { sessionId, cardId, rating, ...(elapsedMs !== undefined ? { elapsedMs: Math.min(elapsedMs, 3_600_000) } : {}) });
 export const skipCard = (sessionId: string, cardId: string) => call<SessionReply>("POST", "/api/cards/skip", { sessionId, cardId });
 export const restoreSkipped = (deck: string) => call<{ restored: number }>("POST", "/api/cards/restore", { deck });
+export const resetCardProgress = () => call<{ ok: true }>("POST", "/api/cards/reset", { confirm: true });
 export const saveCardSettings = (newPerDay: number) => call<{ settings: Overview["settings"] }>("PUT", "/api/cards/settings", { newPerDay });
 
 // Exams (/api/exams, decision 0014)

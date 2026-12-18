@@ -47,6 +47,12 @@ for (const scheme of ["light", "dark"] as const) {
       await page.getByRole("button", { name: "Study Design Secure Architectures" }).click();
       await expect(page.getByRole("heading", { name: "Replace your current session?" })).toBeVisible();
       expect(await scan(page)).toEqual([]);
+      await page.getByRole("button", { name: "Keep current session" }).click();
+
+      await page.getByText("Settings", { exact: true }).click();
+      await page.getByRole("button", { name: "Reset progress" }).click();
+      await expect(page.getByRole("heading", { name: "Reset all flash card progress?" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
 
       await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
       await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();

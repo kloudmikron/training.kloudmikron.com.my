@@ -114,6 +114,7 @@ async function sessionResponse(c: Context<AppEnv>, now: number) {
 const ratingBody = z.object({ sessionId: z.string().uuid(), cardId: z.string().max(64), rating: z.number().int().min(1).max(4), elapsedMs: z.number().int().min(0).max(3_600_000).optional() }).strict();
 const skipBody = z.object({ sessionId: z.string().uuid(), cardId: z.string().max(64) }).strict();
 const deckBody = z.object({ deck: z.string().max(120), timeZone: z.string().max(64).optional() }).strict();
+const resetBody = z.object({ confirm: z.literal(true) }).strict();
 const settingsBody = z.object({ newPerDay: z.number().int().min(0).max(MAX_NEW_PER_DAY).optional(), timeZone: z.string().max(64).optional() }).strict();
 
 async function json<T extends z.ZodType>(c: Context<AppEnv>, schema: T): Promise<z.infer<T> | null> {
@@ -297,6 +298,21 @@ export const cardRoutes = new Hono<AppEnv>()
     const now = Date.now();
     if (ids.length) await c.env.DB.batch(ids.map((id) => d.prepare("UPDATE card_states SET suspended = 0, updated_at = ?3 WHERE user_id = ?1 AND card_id = ?2", id, now)));
     return c.json({ restored: ids.length });
+  })
+
+  /**
+   * Reset all flash card progress (issue #56, decision 0022): card states, the active session
+   * and the review log go, so every card is new again. Settings and exam history stay.
+   */
+  .post("/reset", async (c) => {
+    if (!(await json(c, resetBody))) return c.json({ error: "invalid_input" }, 400);
+    const d = db(c);
+    await c.env.DB.batch([
+      d.prepare("DELETE FROM card_states WHERE user_id = ?1"),
+      d.prepare("DELETE FROM card_sessions WHERE user_id = ?1"),
+      d.prepare("DELETE FROM reviews WHERE user_id = ?1"),
+    ]);
+    return c.json({ ok: true });
   })
 
   .put("/settings", async (c) => {

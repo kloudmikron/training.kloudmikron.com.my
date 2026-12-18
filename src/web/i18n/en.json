@@ -307,7 +307,16 @@
     },
     "loading": "Loading your cards…",
     "loadFailed": "We couldn't load your cards. Try again.",
-    "start": "Start studying"
+    "start": "Start studying",
+    "reset": {
+      "button": "Reset progress",
+      "help": "Start every card again as new.",
+      "title": "Reset all flash card progress?",
+      "body": "This deletes your card ratings, review history, streak and current session. Every card becomes new again. Your settings and exam results are kept. This can't be undone.",
+      "yes": "Reset progress",
+      "no": "Cancel",
+      "done": "Progress reset. Every card is new again."
+    }
   },
   "exams": {
     "title": "Exam practice",

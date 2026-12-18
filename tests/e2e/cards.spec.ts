@@ -135,3 +135,29 @@ test("scenario cards list other ways, simplest first, on the back", async ({ pag
     expect(scrolls).toBe(false);
   }
 });
+
+test("reset progress asks first, Cancel and Esc keep progress, confirm makes every card new", async ({ page }) => {
+  await signIn(page, uniqueEmail("cards-reset"));
+  await startAll(page);
+  await page.getByTestId("flash-card").click();
+  await page.getByRole("button", { name: "Got it" }).click();
+  await page.getByRole("link", { name: "Back to decks" }).click();
+  await expect(page.getByTestId("today")).toContainText("Done1");
+  await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
+
+  await page.getByText("Settings", { exact: true }).click();
+  const open = page.getByRole("button", { name: "Reset progress" });
+  await open.click();
+  const cancel = page.getByRole("button", { name: "Cancel" });
+  await expect(cancel).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+  await expect(page.getByTestId("today")).toContainText("Done1");
+
+  await open.click();
+  await page.getByRole("group", { name: "Reset all flash card progress?" }).getByRole("button", { name: "Reset progress" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Progress reset" })).toBeVisible();
+  await expect(page.getByTestId("today")).toContainText("Done0");
+  await expect(page.getByTestId("today")).toContainText("New20");
+  await expect(page.getByRole("button", { name: "Continue" })).toHaveCount(0);
+});
