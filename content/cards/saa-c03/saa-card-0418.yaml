@@ -1,0 +1,21 @@
+id: "saa-card-0418"
+deck: "SAA-C03/d3/Amazon CloudWatch"
+bullet: "3.2.s2"
+type: "scenario"
+front: "Which type of Amazon CloudWatch alarm evaluates the states of other alarms by using a rule expression instead of evaluating metrics directly?"
+back: "A composite alarm. Its rule expression can reference other alarms as children, such as standard metric alarms, and it evaluates only their states."
+hint: null
+services:
+  - "Amazon CloudWatch"
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"
+compares: []
+alternatives:
+  - answer: "Composite alarm"
+    note: "Composite alarms do not evaluate metrics directly."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

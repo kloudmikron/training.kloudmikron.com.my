@@ -1,0 +1,42 @@
+id: "saa-d2-0203"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k3"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs instances in a VPC subnet that use IPv6 addresses only. The instances must download updates from the internet, but the internet must not be able to start a connection to the instances. A solutions architect must update the VPC networking. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a gateway VPC endpoint and add a route to it in the subnet's route table"
+  - id: "b"
+    text: "Create an AWS Site-to-Site VPN connection and route the internet traffic through it"
+  - id: "c"
+    text: "Create an egress-only internet gateway and add a route for the IPv6 range to it in the subnet's route table"
+  - id: "d"
+    text: "Create a NAT gateway for IPv4 traffic and add a route to it in the subnet's route table"
+correct:
+  - "c"
+explanation: "An egress-only internet gateway allows outbound communication over IPv6 from instances in a VPC to the internet and prevents the internet from initiating an IPv6 connection with the instances. IPv6 addresses are public by default, so the subnet's route table needs a route for the IPv6 range that points to the egress-only gateway."
+whyWrong:
+  a: "Gateway VPC endpoints provide connectivity to Amazon S3 and DynamoDB. They do not provide general internet access for downloading updates."
+  b: "A Site-to-Site VPN is a secure connection between on-premises equipment and a VPC. It is not a way to give IPv6 instances outbound-only internet access."
+  d: "A NAT gateway is the choice for outbound-only communication over IPv4. The egress-only internet gateway is for IPv6 traffic only, and these instances use IPv6."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+tags:
+  - "ipv6"
+  - "route-tables"
+  - "egress-only-igw"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

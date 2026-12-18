@@ -1,0 +1,42 @@
+id: "saa-d3-0188"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k2"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company is designing a three-tier web application in a VPC across two Availability Zones. Web traffic must reach the application through a load balancer. The application servers and databases must not receive unsolicited inbound connections from the internet, but the application servers must be able to download software updates. Which network design meets these requirements?"
+options:
+  - id: "a"
+    text: "Put the load balancer in public subnets and the other tiers in private subnets, with a public NAT gateway placed in a private subnet"
+  - id: "b"
+    text: "Put the other tiers in private subnets and attach an egress-only internet gateway for outbound IPv4 traffic"
+  - id: "c"
+    text: "Put the load balancer and a public NAT gateway in public subnets, and put the other tiers in private subnets that route internet traffic to the NAT gateway"
+  - id: "d"
+    text: "Put every tier in public subnets and route all traffic through the internet gateway of the VPC"
+correct:
+  - "c"
+explanation: "A public NAT gateway is created in a public subnet and lets instances in private subnets connect to the internet while they cannot receive unsolicited inbound connections from the internet. Putting the load balancer in public subnets and the application and database tiers in private subnets, with a default route to the NAT gateway, satisfies both requirements."
+whyWrong:
+  a: "A public NAT gateway must be created in a public subnet and associated with an Elastic IP address. A NAT gateway in a private subnet does not give the instances internet access."
+  b: "An egress-only internet gateway is for outbound-only communication over IPv6. It does not provide outbound IPv4 access for the application servers."
+  d: "Public subnets route to the internet gateway. Private subnets do not have routes to an internet gateway, which is what keeps the application and database tiers from receiving unsolicited inbound connections."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+tags:
+  - "subnet-tiers"
+  - "nat-gateway"
+  - "routing"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

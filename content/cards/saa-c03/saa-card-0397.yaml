@@ -1,0 +1,21 @@
+id: "saa-card-0397"
+deck: "SAA-C03/d1/AWS Organizations"
+bullet: "1.1.s4"
+type: "scenario"
+front: "A client attached a service control policy (SCP) that allows an action to a member account, but its users still receive an access denied error. What is missing?"
+back: "SCPs do not grant permissions. They only limit what can be allowed. Users still need identity-based or resource-based policies that grant the access."
+hint: null
+services:
+  - "AWS Organizations"
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+compares: []
+alternatives:
+  - answer: "Attach a second SCP with the same action"
+    note: "SCPs set limits. The principals still need identity-based or resource-based policies for permissions to be granted."
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

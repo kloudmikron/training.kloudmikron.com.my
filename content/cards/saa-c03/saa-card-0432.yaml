@@ -1,0 +1,21 @@
+id: "saa-card-0432"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.2.s4"
+type: "scenario"
+front: "In a Multi-AZ DB cluster deployment for Amazon RDS, how many standby DB instances are there, and can they serve read traffic?"
+back: "Two standby DB instances. They provide failover support and can also serve read traffic."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+compares: []
+alternatives:
+  - answer: "Two readable standbys"
+    note: "A Multi-AZ DB instance deployment has one standby that does not serve read traffic."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

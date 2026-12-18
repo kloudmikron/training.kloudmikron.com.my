@@ -1,0 +1,21 @@
+id: "saa-card-0423"
+deck: "SAA-C03/d4/Amazon EFS"
+bullet: "4.1.k11"
+type: "scenario"
+front: "A team needs a shared file system for its Linux workloads that uses the NFS protocol and can be mounted from Amazon EC2, Amazon ECS, Amazon EKS, AWS Lambda and AWS Fargate. Which AWS storage service provides it?"
+back: "Amazon EFS. It supports the Network File System versions 4.1 and 4.0, and it is accessible across most types of AWS compute, including EC2, ECS, EKS, Lambda and Fargate."
+hint: null
+services:
+  - "Amazon EFS"
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+compares: []
+alternatives:
+  - answer: "Amazon Elastic File System"
+    note: "It is designed to be highly scalable, highly available and highly durable."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

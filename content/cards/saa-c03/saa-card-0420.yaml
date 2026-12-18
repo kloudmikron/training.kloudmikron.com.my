@@ -1,0 +1,21 @@
+id: "saa-card-0420"
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k3"
+type: "scenario"
+front: "A DynamoDB table has unpredictable traffic, and the team does not want to plan capacity or configure scaling policies. Which capacity mode fits?"
+back: "On-demand mode. It is a serverless option with pay-per-request pricing, so you do not specify expected read and write throughput or configure scaling policies."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+compares: []
+alternatives:
+  - answer: "On-demand capacity mode"
+    note: "You pay per request for reads and writes, so you only pay for what you use."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

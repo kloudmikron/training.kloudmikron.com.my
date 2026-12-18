@@ -1,0 +1,21 @@
+id: "saa-card-0411"
+deck: "SAA-C03/d2/Amazon DynamoDB"
+bullet: "2.2.s5"
+type: "scenario"
+front: "A client wants to restore a DynamoDB table to its state at a specific second within the past few weeks. What is the maximum period that DynamoDB point-in-time recovery covers?"
+back: "Up to 35 days. DynamoDB point-in-time recovery backups are fully managed and provide recovery points at per-second granularity."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html"
+compares: []
+alternatives:
+  - answer: "Seven days"
+    note: "The default recovery period is 35 days, and it can be set to any value from 1 to 35."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,42 @@
+id: "saa-d1-0177"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s4"
+services:
+  - "AWS Site-to-Site VPN"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company must connect its on-premises network to a VPC and encrypt the traffic. The connection must be usable over the existing internet connection, and the design must include a second encrypted path so that one tunnel failing does not interrupt traffic. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Order an AWS Direct Connect connection and rely on the dedicated fiber link for the whole path"
+  - id: "b"
+    text: "Create a VPC peering connection between the VPC and the on-premises network"
+  - id: "c"
+    text: "Create a gateway VPC endpoint in the VPC and route the on-premises traffic through it"
+  - id: "d"
+    text: "Create an AWS Site-to-Site VPN connection, which includes two VPN tunnels that can be used together"
+correct:
+  - "d"
+explanation: "AWS Site-to-Site VPN supports IPsec VPN connections between on-premises equipment and a VPC over the internet. Each VPN connection includes two VPN tunnels that can be used simultaneously for high availability, and each tunnel is an encrypted link. That gives the encrypted second path the company requires."
+whyWrong:
+  a: "Direct Connect links a network to a Direct Connect location over a fiber-optic cable, bypassing internet providers. That does not match the requirement to use the existing internet connection."
+  b: "A VPC peering connection lets traffic flow between VPCs, so it cannot connect an on-premises network to the VPC. The VPN connection is the option that links on-premises equipment to a VPC."
+  c: "Gateway endpoints provide connectivity to Amazon S3 and DynamoDB from a VPC. They do not connect an on-premises network, which is what the VPN connection does."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+tags:
+  - "vpn"
+  - "hybrid-connectivity"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,40 @@
+id: "saa-d2-0207"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s6"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a critical workload in one Region. The company must recover in another Region after a disaster with a recovery time of minutes, which is shorter than rebuilding from backups. The company will pay for a smaller always-on copy of the workload in the second Region that can be scaled up during a failover, but it does not want to serve live traffic from two Regions at full size. Which disaster recovery strategy will meet these requirements?"
+options:
+  - id: "a"
+    text: "Multi-site active/active, with the full workload serving live traffic from both Regions"
+  - id: "b"
+    text: "Single-Region design with additional Availability Zones and no resources in a second Region"
+  - id: "c"
+    text: "Warm standby, with a scaled-down but fully functional copy of the workload running in the second Region"
+  - id: "d"
+    text: "Backup and restore, with periodic backups copied to the second Region and restored after a disaster"
+correct:
+  - "c"
+explanation: "Warm standby keeps a scaled-down, but fully functional, copy of the production environment in another Region. Because the workload is always on in the other Region, the time to recovery is shorter, and failover only requires scaling up because everything is already deployed and running. That fits a recovery time of minutes without full-size capacity in both Regions."
+whyWrong:
+  a: "Multi-site active/active runs the workload in multiple active Regions. The company does not want full-size live traffic from two Regions, and this is a more complex strategy."
+  b: "Additional Availability Zones protect against a failure in one location of a Region. The requirement is recovery in another Region after a disaster, so a second Region is needed."
+  d: "Backup and restore is the low-cost, low-complexity end of the options, and resources must be rebuilt from backups first. The company wants a shorter recovery time than that."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+tags:
+  - "disaster-recovery"
+  - "warm-standby"
+  - "rto"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

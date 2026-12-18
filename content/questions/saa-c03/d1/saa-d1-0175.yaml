@@ -1,0 +1,39 @@
+id: "saa-d1-0175"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k2"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An application runs on Amazon EC2 instances in private subnets of a VPC. The subnets have no internet gateway and no NAT device. The application must read and write objects in Amazon S3 and items in Amazon DynamoDB, and the company does not want to pay an additional charge for the connectivity. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an AWS Site-to-Site VPN connection between the VPC and the Amazon S3 service"
+  - id: "b"
+    text: "Create gateway VPC endpoints for Amazon S3 and Amazon DynamoDB and update the route tables of the private subnets"
+  - id: "c"
+    text: "Create a NAT gateway in a public subnet and route the private subnets to it"
+  - id: "d"
+    text: "Attach an internet gateway to the VPC and assign public IP addresses to the instances"
+correct:
+  - "b"
+explanation: "Gateway VPC endpoints provide reliable connectivity to Amazon S3 and DynamoDB without requiring an internet gateway or a NAT device for the VPC. There is no additional charge for using gateway endpoints. A route in the private subnets' route tables sends the traffic to the endpoint."
+whyWrong:
+  a: "A Site-to-Site VPN connects a VPC to a customer network, not to Amazon S3. Gateway endpoints are the described way to reach S3 and DynamoDB from the VPC."
+  c: "A NAT gateway would give private subnets internet access. The gateway endpoints reach S3 and DynamoDB without a NAT device, and the company wants no additional charge."
+  d: "An internet gateway and public IP addresses expose the instances to the internet path. Gateway endpoints reach both services without requiring an internet gateway."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+tags:
+  - "vpc-endpoints"
+  - "gateway-endpoint"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

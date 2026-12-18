@@ -1,0 +1,42 @@
+id: "saa-d3-0182"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k1"
+services:
+  - "AWS Batch"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A research company runs thousands of independent containerized analysis jobs. The jobs are submitted at irregular times, and each job needs a different amount of vCPU and memory. The company wants compute resources to be provisioned only in response to the submitted jobs, with the LEAST operational overhead and no cluster to manage by hand. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Submit the jobs to AWS Batch and let it provision compute resources based on the volume and requirements of the jobs"
+  - id: "b"
+    text: "Create an Amazon EMR cluster and run each analysis job as a step in the cluster"
+  - id: "c"
+    text: "Create an Amazon ECS service that keeps a fixed number of tasks running continuously"
+  - id: "d"
+    text: "Launch Amazon EC2 instances in an Auto Scaling group and write a custom scheduler that assigns each job"
+correct:
+  - "a"
+explanation: "AWS Batch runs batch computing workloads at any scale. It automatically provisions compute resources and optimizes the workload distribution based on the quantity and scale of the submitted jobs. It removes the heavy lifting of configuring and managing the infrastructure, so the company manages no cluster and no scheduler."
+whyWrong:
+  b: "Amazon EMR is a managed cluster platform for big data frameworks such as Apache Hadoop and Apache Spark. These independent containerized jobs are not described as using those frameworks, and a cluster would still have to be managed."
+  c: "An Amazon ECS service runs and maintains a specified number of tasks at the same time. A fixed, continuously running count does not provision compute in response to submitted jobs."
+  d: "A custom scheduler on Auto Scaling groups makes the company build and operate the job-distribution logic. AWS Batch is described as removing the undifferentiated heavy lifting of managing the infrastructure."
+sources:
+  - "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html"
+tags:
+  - "batch-processing"
+  - "compute-selection"
+  - "aws-batch"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

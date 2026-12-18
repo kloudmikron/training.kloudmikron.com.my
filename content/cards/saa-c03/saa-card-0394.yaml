@@ -1,0 +1,21 @@
+id: "saa-card-0394"
+deck: "SAA-C03/d1/Availability Zones"
+bullet: "1.1.k3"
+type: "scenario"
+front: "A client has end users in a large city that is far from any AWS Region. It wants compute and storage closer to those users without building its own data center. Which AWS infrastructure option fits?"
+back: "An AWS Local Zone. Local Zones let you place resources such as compute and storage in locations closer to your end users."
+hint: null
+services:
+  - "AWS Regions"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+compares: []
+alternatives:
+  - answer: "Run everything in the nearest Region"
+    note: "Resources stay in the Region, which is not close to these users. Local Zones place resources in locations closer to end users."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

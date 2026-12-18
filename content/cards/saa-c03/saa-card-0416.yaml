@@ -1,0 +1,21 @@
+id: "saa-card-0416"
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.k3"
+type: "scenario"
+front: "In Amazon Simple Queue Service (Amazon SQS), where can messages that consumers fail to process successfully be sent so that they can be isolated and debugged?"
+back: "A dead-letter queue (DLQ). Source queues can target a DLQ for unprocessed messages, and the DLQ must be in the same AWS account and Region as the source queue."
+hint: null
+services:
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+compares: []
+alternatives:
+  - answer: "Dead-letter queue"
+    note: "Isolating the unconsumed messages helps to determine why processing did not succeed."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

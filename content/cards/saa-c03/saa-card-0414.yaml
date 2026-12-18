@@ -1,0 +1,21 @@
+id: "saa-card-0414"
+deck: "SAA-C03/d3/Amazon FSx"
+bullet: "3.1.k3"
+type: "scenario"
+front: "A machine learning team needs a high-performance file system to process datasets that are stored in Amazon S3. Which Amazon FSx file system type is built for workloads where speed matters, such as machine learning and high performance computing?"
+back: "Amazon FSx for Lustre. It is built for fast storage workloads, and when it is linked to an Amazon S3 bucket it presents the S3 objects as files."
+hint: null
+services:
+  - "Amazon FSx"
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+compares: []
+alternatives:
+  - answer: "FSx for Lustre linked to the S3 bucket"
+    note: "When linked to a bucket, the file system transparently presents S3 objects as files."
+    source: "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

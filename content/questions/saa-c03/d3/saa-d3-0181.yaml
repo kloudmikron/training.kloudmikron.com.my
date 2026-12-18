@@ -1,0 +1,43 @@
+id: "saa-d3-0181"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k3"
+services:
+  - "Amazon EBS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a transactional database on a single Amazon EC2 instance. The database needs low-latency block-level storage that the operating system can format with a file system. The data must stay available when the instance is stopped, and the company wants to take point-in-time snapshots of it. Which storage type should the company use?"
+options:
+  - id: "a"
+    text: "An Amazon S3 bucket that the database reaches through the S3 API"
+  - id: "b"
+    text: "An Amazon EFS file system that the instance mounts over the Network File System protocol"
+  - id: "c"
+    text: "An instance store volume on the physical host that runs the instance"
+  - id: "d"
+    text: "An Amazon EBS volume attached to the instance"
+correct:
+  - "d"
+explanation: "Amazon EBS provides scalable, high-performance block storage resources that are used with Amazon EC2 instances. A volume is attached to the instance and formatted by the operating system, and it persists independently of the instance. This matches a transactional database that needs block-level storage and snapshots."
+whyWrong:
+  a: "Amazon S3 is an object storage service that stores data as objects in buckets and is reached through requests. It does not present a block device that the operating system formats with a file system."
+  b: "Amazon EFS is a file system that is accessed over the NFS protocol, so it is file storage rather than the block-level storage the database needs."
+  c: "Instance store data does not persist if the instance is stopped, hibernated or terminated. The company needs the data to stay available when the instance is stopped."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+tags:
+  - "storage-types"
+  - "block-storage"
+  - "ebs"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,41 @@
+id: "saa-d4-0208"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s1"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on Amazon EC2 instances behind an Application Load Balancer. The application keeps each user's shopping cart in the memory of the instance that served the user. Users report that their carts sometimes appear empty because requests go to different instances. The company wants to fix this with the fewest changes and keep the Application Load Balancer. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Enable sticky sessions on the target group of the Application Load Balancer"
+  - id: "b"
+    text: "Turn on cross-zone load balancing for the Application Load Balancer"
+  - id: "c"
+    text: "Shorten the health check interval of the target group"
+  - id: "d"
+    text: "Lengthen the deregistration delay of the target group"
+correct:
+  - "a"
+explanation: "By default an Application Load Balancer routes each request independently to a registered target. The sticky session feature, also known as session affinity, binds a user's session to a specific target so that all requests from the user during the session go to the same target. It is useful for servers that maintain state information, and it is enabled at the target group level."
+whyWrong:
+  b: "Cross-zone load balancing distributes requests across the registered targets in all enabled Availability Zones. It does not bind a user's session to one target, so carts would still be lost."
+  c: "Health checks determine whether a target is healthy, and the load balancer routes requests only to healthy targets. They do not keep a user on the same target."
+  d: "The deregistration delay is how long the load balancer waits before it completes the deregistration of a target, so that in-flight requests can finish. It does not affect how new requests are routed."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+tags:
+  - "load-balancing"
+  - "sticky-sessions"
+  - "alb"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

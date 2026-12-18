@@ -1,0 +1,21 @@
+id: "saa-card-0405"
+deck: "SAA-C03/d2/AWS Auto Scaling"
+bullet: "2.1.s2"
+type: "scenario"
+front: "A client wants one service to scale the throughput of its Amazon DynamoDB tables and the task count of its Amazon ECS services. Which AWS service provides this scaling?"
+back: "Application Auto Scaling. It scales resources of several services, including DynamoDB tables and global secondary indexes and Amazon ECS services."
+hint: null
+services:
+  - "AWS Auto Scaling"
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/application/userguide/what-is-application-auto-scaling.html"
+compares: []
+alternatives:
+  - answer: "Amazon EC2 Auto Scaling only"
+    note: "EC2 Auto Scaling manages groups of EC2 instances, while Application Auto Scaling supports the DynamoDB and ECS resources listed."
+    source: "https://docs.aws.amazon.com/autoscaling/application/userguide/what-is-application-auto-scaling.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

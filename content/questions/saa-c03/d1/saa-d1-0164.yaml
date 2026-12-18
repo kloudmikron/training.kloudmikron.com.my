@@ -9,31 +9,30 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company has a sandbox account and a production account. Engineers sign in to the sandbox account with IAM users and sometimes must download objects from an Amazon S3 bucket in the production account. Security policy forbids creating IAM users in the production account and forbids sharing long-term access keys for this purpose. Which solution will meet these requirements?"
+stem: "A company hires a software-as-a-service (SaaS) vendor that analyzes resources in its AWS account. The vendor serves many customers from its own AWS account and the company must not share long-term access keys. The company also wants to make sure the vendor cannot be tricked into using this role on behalf of another vendor customer. Which solution will meet these requirements?"
 options:
   - id: "a"
-    text: "Create an IAM user in the production account with read access to the bucket and give its access keys to the engineers"
+    text: "Create an IAM user for the vendor, attach the required permissions and send the access keys to the vendor over a secure channel"
   - id: "b"
-    text: "Create an IAM role in the production account that trusts the sandbox account and grants read access to the bucket, and allow the engineers to assume the role"
+    text: "Create an IAM role that trusts the vendor's AWS account and add a condition on the external ID that the vendor assigned to the company"
   - id: "c"
-    text: "Attach an SCP to the production account that allows the sandbox account to read the bucket"
+    text: "Create an IAM role that trusts the vendor's AWS account and lets any principal in that account assume it with no further condition"
   - id: "d"
-    text: "Give the engineers the credentials of the production account root user so that they can read the bucket when needed"
+    text: "Create an IAM group for the vendor's staff in the company account and give each staff member a console password"
 correct:
   - "b"
-explanation: "A role in the production account can name the sandbox account in its trust policy, and its permissions policy grants read access to the bucket. Engineers who are allowed to call the AWS Security Token Service (AWS STS) AssumeRole action on that role receive temporary security credentials that expire after a few minutes to several hours. No production IAM users or long-term keys are created."
+explanation: "The company creates an IAM role that trusts the vendor's AWS account, so the vendor receives temporary credentials instead of long-term keys. Adding a Condition on sts:ExternalId to the role's trust policy requires the vendor to present a unique value that it generates for each customer. That prevents the vendor from acting as a confused deputy and granting access to another customer's account."
 whyWrong:
-  a: "An IAM user in production is what the company wants to avoid, and its access keys are long-term credentials. IAM best practices ask workloads and users to use temporary credentials where possible."
-  c: "SCPs do not grant permissions to anyone. They only set limits on what identities in member accounts can be allowed to do, so this policy would not give the engineers access."
-  d: "Root user credentials must be protected, not shared. Sharing them also does not avoid long-term credentials. A role limits access to the bucket."
+  a: "IAM users carry long-term credentials, and the company wants to avoid sharing them. The guidance for third-party access is to let the third party assume a role in the account instead of sharing security credentials."
+  c: "Without an ExternalId condition in the trust policy, nothing stops the vendor from being used as a confused deputy for another customer's request. The ExternalId check is the protection that the confused deputy guidance describes."
+  d: "The third party's staff would receive standing sign-in credentials in the company's account, and nothing in this design addresses the confused deputy problem. Third-party access is granted by letting them assume a role."
 sources:
-  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html"
   - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
-  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
-  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
 tags:
-  - "cross-account"
-  - "sts"
+  - "third-party-access"
+  - "external-id"
   - "assume-role"
 compares: []
 status: "draft"

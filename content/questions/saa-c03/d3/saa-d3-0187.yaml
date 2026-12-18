@@ -1,0 +1,43 @@
+id: "saa-d3-0187"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k3"
+services:
+  - "Amazon DynamoDB"
+  - "Amazon ElastiCache"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A gaming company stores player profiles in an Amazon DynamoDB table. The workload is read-heavy, and most reads request the same items repeatedly. The company needs response times in microseconds for eventually consistent reads and wants to make minimal changes to the application code. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Convert the table to a global table in a second AWS Region"
+  - id: "b"
+    text: "Place a DynamoDB Accelerator (DAX) cluster in front of the table"
+  - id: "c"
+    text: "Add an Amazon ElastiCache cluster and write the caching logic into the application"
+  - id: "d"
+    text: "Increase the provisioned read capacity units of the table"
+correct:
+  - "b"
+explanation: "DAX is a DynamoDB-compatible in-memory cache. For read-heavy workloads it reduces response times for eventually consistent reads from single-digit milliseconds to microseconds. Because DAX is API-compatible with DynamoDB, it requires only minimal functional changes to an existing application, which matches a repeated-read pattern."
+whyWrong:
+  a: "Global tables are a multi-active, multi-Region replication feature. They address multi-Region access, not microsecond read latency for repeatedly read items."
+  c: "ElastiCache is a separate caching layer that the application must work with through its own logic. DAX is API-compatible with DynamoDB and needs only minimal functional changes."
+  d: "More read capacity adds throughput, but the requirement is response time in microseconds. DAX is what reduces eventually consistent read times from single-digit milliseconds to microseconds."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+tags:
+  - "access-patterns"
+  - "read-intensive"
+  - "dax"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

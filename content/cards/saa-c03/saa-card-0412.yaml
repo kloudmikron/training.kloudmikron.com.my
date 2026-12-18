@@ -1,0 +1,21 @@
+id: "saa-card-0412"
+deck: "SAA-C03/d2/Amazon S3"
+bullet: "2.2.k11"
+type: "scenario"
+front: "A client asks how durable data stored in S3 Standard is and whether it can survive the loss of an entire Availability Zone. What is the answer?"
+back: "S3 Standard is designed for 99.999999999 percent durability and is designed to sustain data if an entire Amazon S3 Availability Zone is lost."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+compares: []
+alternatives:
+  - answer: "Data is lost if one zone fails"
+    note: "S3 Standard and other classes listed are designed to sustain data in the event of the loss of an entire Availability Zone."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

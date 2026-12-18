@@ -1,0 +1,21 @@
+id: "saa-card-0410"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
+bullet: "2.2.k8"
+type: "scenario"
+front: "A client's Network Load Balancer has registered targets spread unevenly across two Availability Zones. By default, each load balancer node sends traffic only to targets in its own zone. Which setting changes this?"
+back: "Cross-zone load balancing. When it is enabled, each load balancer node distributes traffic across the registered targets in all enabled Availability Zones."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+compares: []
+alternatives:
+  - answer: "Leave cross-zone load balancing disabled"
+    note: "By default each node sends traffic only to targets in its own Availability Zone, which keeps the uneven distribution."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

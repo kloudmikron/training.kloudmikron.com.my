@@ -1,0 +1,41 @@
+id: "saa-d3-0186"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s4"
+services:
+  - "AWS Lambda"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an image-resizing function in AWS Lambda. The function uses the default memory setting, and the compute-intensive resizing takes longer than the company wants. The function is not waiting on any other service. Which change will most directly give the function more CPU power?"
+options:
+  - id: "a"
+    text: "Increase the memory setting of the function"
+  - id: "b"
+    text: "Specify the number of virtual CPUs in the function configuration"
+  - id: "c"
+    text: "Increase the reserved concurrency of the function"
+  - id: "d"
+    text: "Attach the function to a virtual private cloud (VPC)"
+correct:
+  - "a"
+explanation: "Lambda allocates CPU power in proportion to the amount of memory that is configured. You can increase or decrease the memory and CPU power of a function by using the Memory setting, which accepts values from 128 MB to 10,240 MB. For a compute-bound function, raising memory is the direct lever."
+whyWrong:
+  b: "There is no separate CPU setting for a function. The Memory setting is the way to increase or decrease both the memory and the CPU power that are allocated to the function."
+  c: "Reserved concurrency relates to the number of in-flight requests that the function handles, not to the CPU power that each invocation receives."
+  d: "VPC configuration gives a function network access to VPC resources. It is not described as a way to change the CPU that is allocated to the function."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+tags:
+  - "lambda"
+  - "memory"
+  - "right-sizing"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

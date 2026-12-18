@@ -1,0 +1,43 @@
+id: "saa-d4-0205"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k2"
+services:
+  - "AWS Budgets"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company wants to receive an email notification when its actual or forecasted monthly AWS spend is expected to go above a set amount. The company also wants the option to apply an automatic action when the threshold is reached. Which AWS service should the company use?"
+options:
+  - id: "a"
+    text: "Create tag policies in AWS Organizations for the accounts"
+  - id: "b"
+    text: "Create a budget in AWS Budgets with notifications and an action"
+  - id: "c"
+    text: "Review the recommendations that AWS Compute Optimizer produces"
+  - id: "d"
+    text: "Turn on AWS CloudTrail and review the recorded events"
+correct:
+  - "b"
+explanation: "AWS Budgets lets you set cost budgets and be alerted for both actual spend, after it accrues, and forecasted spend, before it accrues. You can configure notifications at a percentage of the budgeted amount and apply an action, for example automatically applying a custom IAM policy that denies provisioning additional resources."
+whyWrong:
+  a: "Tag policies standardize the tags that are attached to resources in an organization's accounts. They do not notify anyone about actual or forecasted spend."
+  c: "AWS Compute Optimizer analyzes the configuration and utilization metrics of resources to give rightsizing recommendations and find idle resources. It does not alert on spend thresholds."
+  d: "AWS CloudTrail records actions taken by a user, a role or an AWS service as events for auditing, governance and compliance. It is not a spend-threshold alerting service."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+tags:
+  - "cost-management"
+  - "budgets"
+  - "alerts"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

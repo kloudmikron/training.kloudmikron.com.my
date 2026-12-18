@@ -1,0 +1,39 @@
+id: "saa-d1-0172"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s2"
+services:
+  - "IAM"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company has 60 developers who need the same permissions to several AWS services. New developers join every month and some developers change teams. A security engineer wants to manage permissions in one place and avoid editing each person's permissions. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Create one IAM user that all developers share and attach the policy to that user"
+  - id: "b"
+    text: "Name an IAM user group as the principal in a resource-based policy on each service"
+  - id: "c"
+    text: "Create an IAM user group, attach the identity-based policy to the group and add each developer's IAM user to it"
+  - id: "d"
+    text: "Attach a separate copy of the same identity-based policy to each developer's IAM user"
+correct:
+  - "c"
+explanation: "An IAM user group is a collection of IAM users that lets you specify permissions for multiple users in one place. Users in the group automatically receive the permissions of the policy attached to it. A new developer is added to the group, and a developer who changes teams is moved between groups instead of having a policy edited."
+whyWrong:
+  a: "A shared user removes individual identity and does not address team changes. The group page describes adding each person to a group so that users receive the group permissions."
+  b: "A user group cannot be identified as a principal in a policy. Groups relate to permissions, not authentication, so this design is not possible."
+  d: "Per-user copies must each be changed whenever the permissions or the team changes. A user group lets the policy be managed once for everyone in it."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+tags:
+  - "iam-groups"
+  - "least-privilege"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

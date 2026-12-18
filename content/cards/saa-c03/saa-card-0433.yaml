@@ -1,0 +1,21 @@
+id: "saa-card-0433"
+deck: "SAA-C03/d4/AWS Cost and Usage Report"
+bullet: "4.3.k2"
+type: "scenario"
+front: "After you add user-defined tags to your resources, what must you do in the Billing and Cost Management console before the tags can be used as cost allocation tags?"
+back: "Activate the tag keys. Activating or deactivating a tag key affects all tag values that share the same tag key."
+hint: null
+services:
+  - "AWS Cost and Usage Report"
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+compares: []
+alternatives:
+  - answer: "Activate the cost allocation tag keys"
+    note: "You can also activate tags in bulk with the UpdateCostAllocationTagsStatus API operation."
+    source: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,21 @@
+id: "saa-card-0424"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s1"
+type: "scenario"
+front: "Which Amazon S3 capability replicates objects that existed before a replication configuration was in place, as an on-demand job?"
+back: "S3 Batch Replication. It replicates existing objects on demand, including objects that were previously replicated or that failed replication, by using a Batch Operations job."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html"
+compares: []
+alternatives:
+  - answer: "Batch Replication"
+    note: "Live replication, by contrast, continuously replicates new objects."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

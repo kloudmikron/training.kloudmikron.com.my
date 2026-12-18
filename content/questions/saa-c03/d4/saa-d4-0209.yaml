@@ -1,0 +1,45 @@
+id: "saa-d4-0209"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s4"
+services:
+  - "Amazon RDS"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs a production database and a development database on Amazon RDS. The production database must remain available if an Availability Zone fails. The development database is used only during business hours, and brief unavailability is acceptable. Which combination of actions will meet these requirements MOST cost-effectively? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Take daily snapshots of the production DB instance and restore a snapshot after any failure"
+  - id: "b"
+    text: "Configure the production DB instance as a Multi-AZ DB instance deployment"
+  - id: "c"
+    text: "Configure the development DB instance as a Multi-AZ DB instance deployment"
+  - id: "d"
+    text: "Stop the development DB instance outside business hours"
+  - id: "e"
+    text: "Run the production DB instance as a single DB instance in one Availability Zone"
+correct:
+  - "b"
+  - "d"
+explanation: "A Multi-AZ DB instance deployment has a standby DB instance that provides failover support, which keeps production available when an Availability Zone fails. A non-production database that is needed only during business hours can be stopped intermittently for daily development activity, which RDS describes as a common cost optimization use case."
+whyWrong:
+  a: "Restoring a snapshot creates a new DB instance after a failure. A Multi-AZ deployment keeps a standby that provides failover support, which production needs when an Availability Zone fails."
+  c: "The development database tolerates brief unavailability, so a standby that provides failover support adds cost without meeting a requirement."
+  e: "A single DB instance in one Availability Zone has no standby DB instance. A Multi-AZ deployment is what provides failover support for production."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html"
+tags:
+  - "availability-classes"
+  - "non-production"
+  - "multi-az"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

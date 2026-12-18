@@ -1,0 +1,42 @@
+id: "saa-d4-0204"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s10"
+services:
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company keeps backups of its application data as objects. The backups are read only a few times a year, and when they are needed the company must be able to access them within milliseconds. The company wants to reduce storage cost for this long-lived, infrequently accessed data. Which storage option should the company use?"
+options:
+  - id: "a"
+    text: "Store the backups in the Amazon S3 Standard-IA storage class"
+  - id: "b"
+    text: "Store the backups in the Amazon S3 Glacier Deep Archive storage class"
+  - id: "c"
+    text: "Store the backups in the Amazon S3 Glacier Flexible Retrieval storage class"
+  - id: "d"
+    text: "Store the backups on Amazon EBS Cold HDD (sc1) volumes"
+correct:
+  - "a"
+explanation: "The S3 Standard-IA and S3 One Zone-IA storage classes are designed for long-lived and infrequently accessed data. Their objects are available for millisecond access, similar to S3 Standard, and they suit uses such as storing backups or older data that is still needed with millisecond access."
+whyWrong:
+  b: "S3 Glacier Deep Archive is an archival class. Its objects are not available for real-time access and must be restored first, so it does not meet the millisecond access requirement."
+  c: "S3 Glacier Flexible Retrieval is an archival class. Objects are archived and not available for real-time access, so they must be restored before use."
+  d: "Cold HDD volumes are block storage for use with EC2 instances. The company stores objects that it accesses directly, so an object storage class fits the data better than a volume."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+tags:
+  - "storage-classes"
+  - "infrequent-access"
+  - "backups"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"
