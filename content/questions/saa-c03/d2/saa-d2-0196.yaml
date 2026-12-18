@@ -22,7 +22,7 @@ correct:
   - "a"
 explanation: "AWS Transfer Family offers fully managed support for transferring files over SFTP, AS2, FTPS and FTP directly into and out of AWS storage services such as Amazon S3. Existing client-side configurations for authentication, access and firewalls can be maintained, so nothing changes for the partner. The company does not run or patch any server."
 whyWrong:
-  b: "A self-run SFTP server on EC2 works only if the company installs and operates it. Transfer Family is described as fully managed support for SFTP transfers into AWS storage, which removes that work."
+  b: "A self-run SFTP server on EC2 works only if the company installs and operates it. Transfer Family offers fully managed support for SFTP transfers into AWS storage, which removes that work."
   c: "Application Load Balancer listeners support the HTTP and HTTPS protocols only. The partner uses SFTP, and Transfer Family is the service that supports that protocol."
   d: "DataSync is an online data transfer service for moving data between storage systems. It does not give the partner an SFTP endpoint with its existing client settings, which Transfer Family provides."
 sources:
@@ -34,9 +34,9 @@ tags:
   - "managed-services"
   - "file-transfer"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

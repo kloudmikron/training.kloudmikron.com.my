@@ -24,7 +24,7 @@ explanation: "AWS Batch runs batch computing workloads at any scale. It automati
 whyWrong:
   b: "Amazon EMR is a managed cluster platform for big data frameworks such as Apache Hadoop and Apache Spark. These independent containerized jobs are not described as using those frameworks, and a cluster would still have to be managed."
   c: "An Amazon ECS service runs and maintains a specified number of tasks at the same time. A fixed, continuously running count does not provision compute in response to submitted jobs."
-  d: "A custom scheduler on Auto Scaling groups makes the company build and operate the job-distribution logic. AWS Batch is described as removing the undifferentiated heavy lifting of managing the infrastructure."
+  d: "A custom scheduler on Auto Scaling groups makes the company build and operate the job-distribution logic. AWS Batch removes the undifferentiated heavy lifting of managing the infrastructure."
 sources:
   - "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
   - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
@@ -34,9 +34,9 @@ tags:
   - "compute-selection"
   - "aws-batch"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

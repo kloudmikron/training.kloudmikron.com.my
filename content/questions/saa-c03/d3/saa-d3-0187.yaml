@@ -24,7 +24,7 @@ correct:
 explanation: "DAX is a DynamoDB-compatible in-memory cache. For read-heavy workloads it reduces response times for eventually consistent reads from single-digit milliseconds to microseconds. Because DAX is API-compatible with DynamoDB, it requires only minimal functional changes to an existing application, which matches a repeated-read pattern."
 whyWrong:
   a: "Global tables are a multi-active, multi-Region replication feature. They address multi-Region access, not microsecond read latency for repeatedly read items."
-  c: "ElastiCache is a separate caching layer that the application must work with through its own logic. DAX is API-compatible with DynamoDB and needs only minimal functional changes."
+  c: "ElastiCache is a separate distributed in-memory cache, and this option requires writing caching logic into the application. DAX is API-compatible with DynamoDB, so it requires only minimal functional changes."
   d: "More read capacity adds throughput, but the requirement is response time in microseconds. DAX is what reduces eventually consistent read times from single-digit milliseconds to microseconds."
 sources:
   - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
@@ -35,9 +35,9 @@ tags:
   - "read-intensive"
   - "dax"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

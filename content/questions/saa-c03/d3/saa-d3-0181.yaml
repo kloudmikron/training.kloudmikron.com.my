@@ -20,7 +20,7 @@ options:
     text: "An Amazon EBS volume attached to the instance"
 correct:
   - "d"
-explanation: "Amazon EBS provides scalable, high-performance block storage resources that are used with Amazon EC2 instances. A volume is attached to the instance and formatted by the operating system, and it persists independently of the instance. This matches a transactional database that needs block-level storage and snapshots."
+explanation: "Amazon EBS provides scalable, high-performance block storage resources that are used with Amazon EC2 instances. A volume is attached to the instance and used like a local hard drive, and snapshots give point-in-time backups. EBS volumes are the more persistent alternative to instance store, so this matches a transactional database that needs block-level storage and snapshots."
 whyWrong:
   a: "Amazon S3 is an object storage service that stores data as objects in buckets and is reached through requests. It does not present a block device that the operating system formats with a file system."
   b: "Amazon EFS is a file system that is accessed over the NFS protocol, so it is file storage rather than the block-level storage the database needs."
@@ -35,9 +35,9 @@ tags:
   - "block-storage"
   - "ebs"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

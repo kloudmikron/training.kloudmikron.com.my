@@ -22,9 +22,9 @@ correct:
   - "a"
 explanation: "Lambda allocates CPU power in proportion to the amount of memory that is configured. You can increase or decrease the memory and CPU power of a function by using the Memory setting, which accepts values from 128 MB to 10,240 MB. For a compute-bound function, raising memory is the direct lever."
 whyWrong:
-  b: "There is no separate CPU setting for a function. The Memory setting is the way to increase or decrease both the memory and the CPU power that are allocated to the function."
+  b: "CPU is allocated in proportion to memory for a function. The Memory setting is the way to increase or decrease both the memory and the CPU power that are allocated to the function."
   c: "Reserved concurrency relates to the number of in-flight requests that the function handles, not to the CPU power that each invocation receives."
-  d: "VPC configuration gives a function network access to VPC resources. It is not described as a way to change the CPU that is allocated to the function."
+  d: "VPC configuration gives a function network access to VPC resources. It is not a way to change the CPU that is allocated to the function."
 sources:
   - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
   - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
@@ -33,9 +33,9 @@ tags:
   - "memory"
   - "right-sizing"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

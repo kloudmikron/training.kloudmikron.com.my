@@ -24,7 +24,7 @@ explanation: "S3 Intelligent-Tiering monitors access patterns and automatically 
 whyWrong:
   a: "S3 Standard-IA charges a retrieval fee for objects, so it is most suitable for data that is infrequently accessed. Images that are read daily would not suit it, and it does not adapt to changing patterns."
   b: "Objects in S3 Glacier Flexible Retrieval are archived and not available for real-time access. They must be restored first, which does not meet the millisecond access requirement."
-  c: "S3 Express One Zone is purpose-built for latency-sensitive applications that need consistent single-digit millisecond access. The scenario needs no such latency and instead needs automatic cost optimization."
+  c: "S3 Express One Zone is a single-zone class purpose-built for latency-sensitive applications needing consistent single-digit millisecond access. It does not move objects between access tiers as access patterns change."
 sources:
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
@@ -34,9 +34,9 @@ tags:
   - "cost-optimization"
   - "intelligent-tiering"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Put access keys in the container image"
     note: "A task IAM role provides the permissions to containers in the task, so keys in the image are not needed."
     source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

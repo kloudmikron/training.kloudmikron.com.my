@@ -24,8 +24,8 @@ correct:
 explanation: "Amazon SNS pushes time-critical messages to multiple subscribers, and Amazon SQS is a message queue that decouples sending and receiving components without requiring both to be available at once. When SNS and SQS are used together, each queue receives a copy and the messages persist for the consuming application to process later."
 whyWrong:
   a: "Amazon SNS delivers through a push mechanism that removes the need to poll for updates. Systems do not poll a topic, and a queue is what keeps messages for a system that is offline."
-  c: "When a consumer receives a message from an SQS queue, it stays hidden from other consumers until it is deleted. With one shared queue, each event would normally be handled by only one of the three systems."
-  d: "Direct calls tie the order service to every consumer. Amazon SQS is described as decoupling components without requiring them to be available at the same time, which direct calls do not provide."
+  c: "When a consumer receives a message from an SQS queue, it becomes temporarily invisible to other consumers (visibility timeout) so they cannot process the same message. With one shared queue, each event would normally be handled by only one of the three systems."
+  d: "Direct calls tie the order service to every consumer. Amazon SQS decouples components without requiring them to be available at the same time, which direct calls do not provide."
 sources:
   - "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
   - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
@@ -34,9 +34,9 @@ tags:
   - "fanout"
   - "decoupling"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

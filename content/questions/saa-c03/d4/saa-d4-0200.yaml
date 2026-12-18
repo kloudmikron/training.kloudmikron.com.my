@@ -20,9 +20,9 @@ options:
     text: "Use an instance store volume on each instance and have the application copy data between the volumes"
 correct:
   - "a"
-explanation: "Amazon EBS Multi-Attach lets you attach a single Provisioned IOPS SSD volume (io2 or io1) to multiple instances in the same Availability Zone. Each attached instance has full read and write permission to the shared volume. It suits applications that manage concurrent write operations, as this clustered application does."
+explanation: "Amazon EBS Multi-Attach lets you attach a single Provisioned IOPS SSD volume (io2 or io1) or a Provisioned IOPS Adaptive SSD (io2a) volume to multiple instances in the same Availability Zone. Each attached instance has full read and write permission to the shared volume. It suits applications that manage concurrent write operations, as this clustered application does."
 whyWrong:
-  b: "Multi-Attach is described for Provisioned IOPS SSD volumes (io2, io1) and Provisioned IOPS Adaptive SSD volumes. A gp3 volume is not among the volume types that the feature supports."
+  b: "Multi-Attach supports Provisioned IOPS SSD volumes (io2, io1) and Provisioned IOPS Adaptive SSD volumes. A gp3 volume is not among the volume types that the feature supports."
   c: "The Throughput Optimized HDD (st1) volume type is listed with Multi-Attach as not supported, so one st1 volume cannot be attached to both instances at once."
   d: "Instance store volumes are tied to the lifetime of their own instance, and each instance would hold a separate copy. The requirement is one shared volume that both instances read and write at the same time."
 sources:
@@ -34,9 +34,9 @@ tags:
   - "multi-attach"
   - "block-storage"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

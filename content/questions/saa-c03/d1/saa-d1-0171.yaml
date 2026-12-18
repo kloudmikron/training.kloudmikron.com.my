@@ -22,7 +22,7 @@ correct:
   - "b"
 explanation: "Under the shared responsibility model, AWS operates and controls the components from the host operating system and virtualization layer down to the facilities. The customer is responsible for the guest operating system, including updates and security patches, plus application software and security group configuration. The company must therefore patch the instances."
 whyWrong:
-  a: "The model divides responsibility between AWS and the customer only. The vendor publishes patches, but the customer's responsibility for guest operating system updates and security patches is the one stated."
+  a: "The model divides responsibility between AWS and the customer. The vendor publishes the patch, but guest operating system updates and security patches are the customer's responsibility."
   c: "AWS manages the host operating system and virtualization layer, not the guest operating system. The customer assumes responsibility for guest operating system updates and security patches."
   d: "The model assigns guest operating system patching to the customer, so no joint approval step exists. AWS does not need to approve or install the patch for the customer's instances."
 sources:
@@ -31,9 +31,9 @@ tags:
   - "shared-responsibility"
   - "patching"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

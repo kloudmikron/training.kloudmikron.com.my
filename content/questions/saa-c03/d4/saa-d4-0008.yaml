@@ -18,7 +18,7 @@ correct: [a, b]
 explanation: "DMS Schema Conversion converts your source database schemas to a format compatible with the target database, and it converts the schema, not the data. An AWS DMS task with full load plus CDC migrates the existing data and then updates the target based on changes to the source, which keeps the downtime short."
 whyWrong:
   c: "DMS Schema Conversion is described as converting the schema, not the data, and the documentation describes DMS for the data. The option of restoring Oracle backup files into Aurora PostgreSQL does not do either of the migration steps."
-  d: "A Snowball Edge export is a one-time copy of the data at one point in time. The stem requires only a few minutes of downtime, so the changes made after the export must be carried over too, which is what CDC does."
+  d: "A Snowball Edge export is a one-time copy of the data at one point in time. The stem requires only a few minutes of downtime, so the changes made after the export must be carried over too, which is what CDC does. AWS Snowball Edge is also no longer available to new customers."
   e: "AWS Data Pipeline is in maintenance mode and no longer available to new customers. A nightly copy also does not replicate ongoing changes the way full load plus CDC does."
 sources:
   - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"

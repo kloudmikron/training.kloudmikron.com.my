@@ -23,7 +23,7 @@ correct:
   - "c"
 explanation: "An AWS Region contains multiple Availability Zones. Availability Zones consist of one or more discrete data centers with redundant power, networking and connectivity in separate facilities. They let you operate production applications that are more highly available and fault tolerant than would be possible from a single data center, and all of it stays inside one Region."
 whyWrong:
-  a: "Local Zones place compute and storage in locations closer to end users. They are described as a latency feature, not as the way to spread an application across the isolated data centers of a Region."
+  a: "Local Zones place compute and storage in locations closer to end users. They are not the way to spread an application across the isolated data centers of a Region."
   b: "Regions are separate geographic areas. A second Region would place resources outside the one Region that the company wants to use."
   d: "Two instances in one Availability Zone still depend on the same facilities. Availability Zones are the separate, isolated locations within a Region that protect against a single data center failing."
 sources:
@@ -34,9 +34,9 @@ tags:
   - "availability-zones"
   - "high-availability"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

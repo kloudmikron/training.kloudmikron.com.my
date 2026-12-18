@@ -22,7 +22,7 @@ correct:
   - "a"
 explanation: "By default an Application Load Balancer routes each request independently to a registered target. The sticky session feature, also known as session affinity, binds a user's session to a specific target so that all requests from the user during the session go to the same target. It is useful for servers that maintain state information, and it is enabled at the target group level."
 whyWrong:
-  b: "Cross-zone load balancing distributes requests across the registered targets in all enabled Availability Zones. It does not bind a user's session to one target, so carts would still be lost."
+  b: "Cross-zone load balancing distributes requests across the registered targets in all registered Availability Zones. It does not bind a user's session to one target, so carts would still be lost."
   c: "Health checks determine whether a target is healthy, and the load balancer routes requests only to healthy targets. They do not keep a user on the same target."
   d: "The deregistration delay is how long the load balancer waits before it completes the deregistration of a target, so that in-flight requests can finish. It does not affect how new requests are routed."
 sources:
@@ -33,9 +33,9 @@ tags:
   - "sticky-sessions"
   - "alb"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

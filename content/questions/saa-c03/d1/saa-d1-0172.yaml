@@ -22,7 +22,7 @@ correct:
   - "c"
 explanation: "An IAM user group is a collection of IAM users that lets you specify permissions for multiple users in one place. Users in the group automatically receive the permissions of the policy attached to it. A new developer is added to the group, and a developer who changes teams is moved between groups instead of having a policy edited."
 whyWrong:
-  a: "A shared user removes individual identity and does not address team changes. The group page describes adding each person to a group so that users receive the group permissions."
+  a: "A shared user removes individual identity and does not address team changes. Adding each user to a group gives that user the permissions of the group."
   b: "A user group cannot be identified as a principal in a policy. Groups relate to permissions, not authentication, so this design is not possible."
   d: "Per-user copies must each be changed whenever the permissions or the team changes. A user group lets the policy be managed once for everyone in it."
 sources:
@@ -31,9 +31,9 @@ tags:
   - "iam-groups"
   - "least-privilege"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

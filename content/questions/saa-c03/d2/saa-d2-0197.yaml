@@ -24,7 +24,7 @@ explanation: "Amazon ECR is an AWS managed container image registry service that
 whyWrong:
   a: "Parameter Store is a configuration data store for named values called parameters, such as text, a list of names or an AMI ID. ECR is the service that supports container image repositories with IAM-based permissions."
   c: "An S3 bucket stores objects and has no registry features. ECR is the managed registry that supports pushing, pulling and managing container images with your preferred CLI."
-  d: "A self-hosted registry leaves the company to operate and scale it. ECR is described as an AWS managed registry service, which meets the requirement to avoid running registry servers."
+  d: "A self-hosted registry leaves the company to operate and scale it. ECR is an AWS managed registry service, which meets the requirement to avoid running registry servers."
 sources:
   - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
   - "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
@@ -33,9 +33,9 @@ tags:
   - "registry"
   - "migration"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

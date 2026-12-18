@@ -22,7 +22,7 @@ correct:
   - "c"
 explanation: "A target tracking scaling policy scales the capacity of an Auto Scaling group based on a target metric value. With a target of 50 percent average CPU utilization, the group scales out when CPU exceeds the target and scales in when it drops below it. It adapts to changing usage without manual intervention and without maintaining many idle resources."
 whyWrong:
-  a: "A capacity fixed at the peak keeps many idle instances during quiet periods. Target tracking is described as giving extra capacity for spikes without maintaining an excessive number of idle resources."
+  a: "A capacity fixed at the peak keeps many idle instances during quiet periods. Target tracking gives extra capacity for spikes without maintaining an excessive number of idle resources."
   b: "Manual changes are the intervention the company wants to avoid. Target tracking adjusts capacity automatically to keep the metric near the target."
   d: "Scheduled scaling changes capacity at times that you set in advance. The traffic here is unpredictable, so fixed times would not follow the real load that target tracking responds to."
 sources:
@@ -32,9 +32,9 @@ tags:
   - "auto-scaling"
   - "target-tracking"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

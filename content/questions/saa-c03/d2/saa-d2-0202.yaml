@@ -25,7 +25,7 @@ explanation: "A stateless design keeps session data outside the instances so tha
 whyWrong:
   a: "Keeping sessions in each instance's memory leaves the state on individual instances. A larger instance type does not share sessions, and ElastiCache is the shared in-memory store."
   c: "Instance store data does not persist when the instance is stopped, hibernated or terminated, and each instance would still keep its own copy. That does not make the instances stateless."
-  d: "Multi-Attach lets a volume attach to multiple instances in the same Availability Zone only, so instances in other zones could not use it. It also needs a Provisioned IOPS SSD volume."
+  d: "Multi-Attach lets a volume attach to multiple instances in the same Availability Zone only, so instances in other zones could not use it. It also works only with Provisioned IOPS SSD (io1, io2) or Provisioned IOPS Adaptive SSD (io2a) volumes."
 sources:
   - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
   - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
@@ -36,9 +36,9 @@ tags:
   - "session-state"
   - "microservices"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"
