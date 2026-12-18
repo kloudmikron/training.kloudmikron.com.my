@@ -1,0 +1,21 @@
+id: "saa-card-0359"
+deck: "SAA-C03/d1/AWS KMS"
+bullet: "1.3.s4"
+type: "scenario"
+front: "A client wants an AWS service integration to use a customer managed AWS KMS key for one task and then lose that access, without editing the key policy or any IAM policy. What should be used?"
+back: "A KMS grant. A grant lets a principal use the key and can be created, used, and deleted without changing key or IAM policies. AWS services that integrate with KMS retire the grant when the task is done."
+hint: null
+services:
+  - "AWS KMS"
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+compares: []
+alternatives:
+  - answer: "Add a statement to the key policy and remove it later"
+    note: "Works, but changes the key policy twice and adds manual steps that a grant avoids."
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

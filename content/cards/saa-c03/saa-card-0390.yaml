@@ -1,0 +1,21 @@
+id: "saa-card-0390"
+deck: "SAA-C03/d4/Amazon Aurora"
+bullet: "4.3.k8"
+type: "scenario"
+front: "A company needs an Aurora MySQL DB cluster to be replicated to another AWS Region. Which built-in Aurora feature supports this?"
+back: "An Aurora global database. Aurora MySQL DB clusters in different Regions can be replicated by using an Aurora global database."
+hint: null
+services:
+  - "Amazon Aurora"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+compares: []
+alternatives:
+  - answer: "Traditional MySQL replication"
+    note: "Also possible, but it is the engine's traditional replication mechanism, while Aurora global databases are the built-in feature."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

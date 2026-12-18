@@ -1,0 +1,40 @@
+id: "saa-d3-0177"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k5"
+services:
+  - "Amazon Kinesis"
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "Applications on Amazon EC2 instances in private subnets send records to an Amazon Kinesis data stream. The security team requires that this traffic stays on the Amazon network and that the VPC has no internet gateway, NAT device, VPN connection or Direct Connect connection for it. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an AWS Site-to-Site VPN connection and route the traffic through it to Kinesis"
+  - id: "b"
+    text: "Attach an internet gateway to the VPC and give the instances public IP addresses"
+  - id: "c"
+    text: "Create an interface VPC endpoint for Kinesis Data Streams in the VPC"
+  - id: "d"
+    text: "Create a NAT gateway in a public subnet and route the private subnets through it"
+correct:
+  - "c"
+explanation: "You can connect to Kinesis Data Streams through an interface VPC endpoint, which keeps traffic between your VPC and Kinesis on the Amazon network. Interface VPC endpoints do not require an internet gateway, NAT device, VPN connection or Direct Connect connection. They are powered by AWS PrivateLink, using an elastic network interface with private IP addresses in the VPC."
+whyWrong:
+  a: "A VPN connection is also excluded by the requirement, and interface VPC endpoints do not require a VPN connection to reach Kinesis Data Streams."
+  b: "An internet gateway is one of the components that the security team does not want in the traffic path. The interface endpoint is described as not requiring an internet gateway."
+  d: "A NAT gateway is a NAT device, which the requirement excludes. The interface VPC endpoint is described as not requiring a NAT device."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/vpc.html"
+tags:
+  - "privatelink"
+  - "vpc-endpoint"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,21 +1,21 @@
 id: "saa-card-0351"
-deck: "SAA-C03/d4/AWS Compute Optimizer"
+deck: "SAA-C03/d4/AWS Cost Explorer"
 bullet: "4.2.s6"
 type: "scenario"
-front: "A client wants right-sizing recommendations for its AWS Lambda functions and Amazon ECS services on AWS Fargate, using the same service it uses for Amazon EC2 instances. What should it implement?"
-back: "AWS Compute Optimizer. It analyzes utilization metrics and covers resource types including EC2 instances, Lambda functions, ECS services on Fargate, and EBS volumes."
+front: "A client wants to see its underutilized Amazon EC2 instances across member accounts in a single view, inside its cost management tooling. What should it use?"
+back: "Rightsizing recommendations in AWS Cost Explorer. They show underutilized EC2 instances across member accounts and opportunities to downsize or terminate them."
 hint: null
 services:
-  - "AWS Compute Optimizer"
+  - "AWS Cost Explorer"
 sources:
-  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
 compares: []
 alternatives:
-  - answer: "Review each service's metrics by hand"
-    note: "Possible, but it gives no recommendations and does not scale across many resources."
-    source: "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
-status: "draft"
+  - answer: "Check each member account one by one"
+    note: "Does not give the single view across member accounts that rightsizing recommendations provide."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

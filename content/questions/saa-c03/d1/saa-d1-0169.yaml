@@ -1,0 +1,42 @@
+id: "saa-d1-0169"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.k3"
+services:
+  - "Amazon Macie"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores millions of objects in 60 Amazon S3 buckets. A compliance review asks the company to find which buckets contain sensitive data, such as personally identifiable information (PII), and to report each location. The company wants to meet the request with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Configure S3 Inventory reports for the buckets and search the report files for PII"
+  - id: "b"
+    text: "Run an Amazon Macie sensitive data discovery job on the buckets and review the findings that Macie creates"
+  - id: "c"
+    text: "Write an AWS Lambda function with regular expressions that reads every object and run it for all 60 buckets"
+  - id: "d"
+    text: "Turn on AWS CloudTrail data events for the buckets and search the logged events for PII"
+correct:
+  - "b"
+explanation: "Amazon Macie is a data security service that discovers sensitive data by using machine learning and pattern matching. It detects many sensitive data types, including personally identifiable information and credentials data. Macie can run sensitive data discovery jobs on S3 objects and creates a sensitive data finding with a report of what it found and where, so no scanning code has to be written."
+whyWrong:
+  a: "S3 Inventory lists objects and reports on properties such as replication and encryption status. It does not scan object contents for sensitive data."
+  c: "Custom code with regular expressions must be written, tested, run at scale, and maintained, and it covers only the patterns the team writes. Macie already provides managed detection of sensitive data types."
+  d: "CloudTrail data events record S3 activity. They do not classify the contents of objects, so they cannot show which buckets hold sensitive data."
+sources:
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html"
+tags:
+  - "macie"
+  - "data-classification"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

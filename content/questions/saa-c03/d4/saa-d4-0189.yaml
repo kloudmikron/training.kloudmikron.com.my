@@ -1,0 +1,39 @@
+id: "saa-d4-0189"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s6"
+services:
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company keeps full Amazon EBS snapshots of its volumes for audit purposes. The snapshots must be kept for more than a year and are rarely accessed. The company wants to reduce the snapshot storage cost while keeping the snapshots available to restore when an audit requires it. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Copy each snapshot to the same Region a second time"
+  - id: "b"
+    text: "Keep the snapshots in the standard tier and add a tag that marks them as archived"
+  - id: "c"
+    text: "Delete all but the most recent snapshot of each volume"
+  - id: "d"
+    text: "Move the snapshots to the Amazon EBS Snapshots Archive tier"
+correct:
+  - "d"
+explanation: "Amazon EBS Snapshots Archive moves a full snapshot from the standard tier to the archive tier. It offers up to 75 percent lower snapshot storage costs for snapshots that you plan to store for 90 days or longer and that you rarely need to access. When an archived snapshot is needed, you restore it from the archive tier to the standard tier and use it like any other snapshot."
+whyWrong:
+  a: "A second copy in the standard tier adds snapshot storage instead of reducing it. The saving is described for snapshots that are moved to the archive tier."
+  b: "A tag does not change the tier in which the snapshot is stored, so the storage cost stays the same. The lower cost applies to snapshots that are moved to the archive tier."
+  c: "Deleting snapshots removes data that the company must keep for the audit. The requirement is to keep the snapshots available to restore, at a lower cost."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+tags:
+  - "ebs"
+  - "snapshot-archive"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

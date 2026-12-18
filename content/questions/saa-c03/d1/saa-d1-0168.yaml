@@ -1,0 +1,47 @@
+id: "saa-d1-0168"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s4"
+services:
+  - "AWS KMS"
+  - "Amazon S3"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company's security account owns a customer managed AWS KMS key that encrypts objects in an Amazon S3 bucket. An application role in a separate workload account must decrypt objects from that bucket. The workload account is not part of the same organizational unit as the security account, and the company wants to follow the cross-account access rules for KMS keys. Which combination of steps will allow the role to use the key? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Add a statement to the key policy that allows the workload account's role to use the key for decryption"
+  - id: "b"
+    text: "Attach an IAM policy to the role in the workload account that allows kms:Decrypt on the key"
+  - id: "c"
+    text: "Attach an SCP to the workload account that allows kms:Decrypt on the key"
+  - id: "d"
+    text: "Attach an IAM policy in the security account that names the workload role and allows kms:Decrypt, without changing the key policy"
+  - id: "e"
+    text: "Export the key material from AWS KMS and import it as a new key in the workload account"
+correct:
+  - "a"
+  - "b"
+explanation: "Cross-account access to a KMS key requires permission in the key policy of the KMS key and in an IAM policy in the external principal's account. The key policy statement in the owning account allows the external account or role. The IAM policy in the workload account then allows the role to call the KMS operation on that key. Both permissions must be present."
+whyWrong:
+  c: "SCPs do not grant permissions to any identity. They only limit the maximum permissions in member accounts, so an SCP cannot provide the key policy and IAM permissions that cross-account access requires."
+  d: "Unless the key policy explicitly allows it, you cannot use IAM policies to allow access to a KMS key. An IAM policy in the owning account without a key policy statement has no effect for the external role."
+  e: "KMS keys are created, managed, used, and deleted within AWS KMS and never leave the service unencrypted. Exporting the key material is not how cross-account access to a KMS key is provided."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+tags:
+  - "kms"
+  - "key-policy"
+  - "cross-account"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,22 +1,21 @@
 id: "saa-card-0336"
-deck: "SAA-C03/d3/AWS Auto Scaling"
+deck: "SAA-C03/d3/Amazon EC2 Auto Scaling"
 bullet: "3.2.s2"
 type: "scenario"
-front: "A client scales its Amazon Elastic Compute Cloud (Amazon EC2) workers on queue backlog per instance, but does not want to write code that publishes a custom Amazon CloudWatch metric. What should it implement?"
-back: "A target tracking scaling policy that uses metric math. It divides the queue's ApproximateNumberOfMessages by the group's capacity, so no custom publishing code or extra metric cost is needed."
+front: "A client's Amazon Elastic Compute Cloud (Amazon EC2) group launches instances that need about 4 minutes to initialize. Their temporary high CPU use is counted by the scaling policy, so the group adds more instances than needed. What should the client configure?"
+back: "The default instance warmup for the Auto Scaling group. Instances then wait the set time after reaching InService before contributing usage data to the aggregated metrics."
 hint: null
 services:
   - "Amazon EC2 Auto Scaling"
-  - "Amazon CloudWatch"
 sources:
-  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html"
 compares: []
 alternatives:
-  - answer: "Publish the ratio as a custom metric from a scheduled function"
-    note: "Works, but adds code to maintain and the cost of a custom metric."
-    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
-status: "draft"
+  - answer: "Shorten the metric collection period only"
+    note: "Does not stop initializing instances from contributing usage data, which the warmup does."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

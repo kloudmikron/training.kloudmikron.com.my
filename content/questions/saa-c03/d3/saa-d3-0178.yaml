@@ -1,0 +1,42 @@
+id: "saa-d3-0178"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s1"
+services:
+  - "AWS Lake Formation"
+  - "AWS Glue"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company stores data lake data in Amazon S3 and catalogs it in the AWS Glue Data Catalog. Several analyst teams query the data. The company must centrally grant and revoke access to specific tables, columns and rows for each team, in a way that works across the analytics services that the teams use. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Enable Amazon Macie on the bucket and have it report which teams read sensitive data"
+  - id: "b"
+    text: "Run AWS Glue jobs that copy a filtered version of the data into a separate bucket for each team"
+  - id: "c"
+    text: "Create IAM policies for each team that allow only particular S3 object prefixes"
+  - id: "d"
+    text: "Use AWS Lake Formation permissions to grant and revoke access on the data and its catalog metadata"
+correct:
+  - "d"
+explanation: "AWS Lake Formation manages fine-grained access control for data lake data in Amazon S3 and its metadata in the AWS Glue Data Catalog. Its permissions model augments the IAM model and works through a grant or revoke mechanism. Lake Formation permissions are enforced with granular controls at the column, row and cell levels across AWS analytics and machine learning services."
+whyWrong:
+  a: "Amazon Macie discovers sensitive data and reports findings. It does not grant or revoke access to tables, columns or rows for the teams."
+  b: "AWS Glue is a data integration service for discovering, preparing, moving and integrating data. Copying filtered datasets creates one set of data per team, not central grants and revokes on the original tables."
+  c: "IAM policies on object prefixes control access to objects. Lake Formation augments IAM with column-, row- and cell-level permissions on the data and catalog, which prefix-based policies do not provide."
+sources:
+  - "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+  - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+tags:
+  - "data-lake"
+  - "fine-grained-access"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

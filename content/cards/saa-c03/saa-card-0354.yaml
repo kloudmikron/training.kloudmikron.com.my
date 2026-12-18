@@ -1,0 +1,22 @@
+id: "saa-card-0354"
+deck: "SAA-C03/d1/AWS Organizations"
+bullet: "1.1.k1"
+type: "scenario"
+front: "A client wants other accounts in its organization to use a resource that it created in one central account, without creating duplicate resources in every account. What should it implement?"
+back: "An AWS Resource Access Manager (AWS RAM) resource share. The client creates the resource once, then shares it with accounts or organizational units (OUs) in the organization."
+hint: null
+services:
+  - "AWS RAM"
+  - "AWS Organizations"
+sources:
+  - "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+compares: []
+alternatives:
+  - answer: "Create a copy of the resource in each account"
+    note: "Duplicates the resource in every account, which is the overhead that AWS RAM avoids."
+    source: "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

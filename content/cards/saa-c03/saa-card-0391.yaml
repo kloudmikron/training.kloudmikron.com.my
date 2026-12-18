@@ -1,0 +1,21 @@
+id: "saa-card-0391"
+deck: "SAA-C03/d4/Amazon DynamoDB"
+bullet: "4.3.k9"
+type: "scenario"
+front: "A DynamoDB table stores order history that is rarely read, and storage is the dominant cost. Which table class is designed for this?"
+back: "DynamoDB Standard-Infrequent Access (Standard-IA). It is optimized for tables where storage is the dominant cost, and you can change a table's class later."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.TableClasses.html"
+compares: []
+alternatives:
+  - answer: "DynamoDB Standard"
+    note: "The default table class, recommended for the vast majority of workloads rather than storage-dominated tables."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.TableClasses.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

@@ -1,0 +1,21 @@
+id: "saa-card-0378"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.k5"
+type: "scenario"
+front: "A web application must let a signed-in user download one private object from an S3 bucket for a limited time, without changing the bucket policy. What should the application generate?"
+back: "A presigned URL. It grants time-limited access to the object without updating the bucket policy, and uses the credentials of the IAM principal that generated it."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+compares: []
+alternatives:
+  - answer: "Make the bucket public"
+    note: "Opens the objects to everyone, whereas a presigned URL grants time-limited access."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

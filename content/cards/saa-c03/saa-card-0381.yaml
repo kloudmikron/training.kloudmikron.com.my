@@ -1,0 +1,21 @@
+id: "saa-card-0381"
+deck: "SAA-C03/d3/Amazon ECS"
+bullet: "3.2.k4"
+type: "scenario"
+front: "An Amazon ECS service must keep the average CPU utilization of its tasks near a chosen value as load changes. Which type of ECS Service Auto Scaling fits?"
+back: "Scaling with a target metric. The number of tasks increases or decreases based on a target value for a specific metric, like a thermostat keeping a temperature."
+hint: null
+services:
+  - "Amazon ECS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html"
+compares: []
+alternatives:
+  - answer: "Predefined increments from CloudWatch alarms"
+    note: "Also supported, but it changes the task count by set steps when an alarm fires instead of tracking a target value."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

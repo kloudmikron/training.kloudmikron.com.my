@@ -1,0 +1,42 @@
+id: "saa-d2-0186"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k7"
+services:
+  - "Amazon CloudFront"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company serves images and downloadable files from an Amazon S3 bucket in us-east-1 to users around the world. Users far from that Region report slow downloads. The company wants to reduce latency for these users without moving the content or changing the application code. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon CloudFront distribution that uses the S3 bucket as its origin and serve the content through the distribution"
+  - id: "b"
+    text: "Create an Amazon Route 53 weighted routing policy that sends users to different prefixes in the same bucket"
+  - id: "c"
+    text: "Increase the size of the Amazon EBS volumes that are attached to the instances in us-east-1"
+  - id: "d"
+    text: "Move the application to a larger Amazon EC2 instance type in us-east-1"
+correct:
+  - "a"
+explanation: "Amazon CloudFront delivers content through a worldwide network of data centers called edge locations. When a user requests content that CloudFront serves, the request is routed to the edge location that provides the lowest latency. An S3 bucket can be the origin, so the content stays where it is and users receive it from a nearby location."
+whyWrong:
+  b: "Weighted routing splits traffic in proportions that you specify. It does not put the content closer to users, and every request would still travel to the bucket's Region."
+  c: "The content is stored in S3, not on EBS volumes, and volume size does not change the distance between users and the Region. This does not address the latency for distant users."
+  d: "A larger instance does not apply, because the files are served from the bucket. Whatever the instance size, a distant user still reaches the content in us-east-1 over the same path."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+tags:
+  - "cdn"
+  - "edge"
+  - "latency"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

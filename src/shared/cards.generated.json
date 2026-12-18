@@ -7783,6 +7783,28 @@
    ]
   },
   {
+   "id": "saa-card-0297",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS DMS"
+   ],
+   "type": "scenario",
+   "front": "A client created a database migration task but has not run it yet. It wants to find problems that might stop the task from running as expected, such as unsupported data types, before the first run. What should it use?",
+   "back": "A premigration assessment run in AWS Database Migration Service (AWS DMS). It evaluates the task's source, target and table mappings so issues can be fixed before the task runs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.AssessmentReport.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Run the task and fix failures as they appear",
+     "note": "Task failures cause delays that a premigration assessment helps avoid.",
+     "source": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.AssessmentReport.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0298",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -7912,6 +7934,28 @@
      "answer": "A General Purpose SSD (gp3) volume",
      "note": "Suits a wide range of workloads, including medium-sized single-instance databases, but io2 is the type for workloads that need sustained IOPS performance.",
      "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0304",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon Simple Storage Service (Amazon S3) Lifecycle rule moves objects to a colder storage class after 30 days, but thousands of 50 KB objects stay where they are. Why?",
+   "back": "By default, S3 Lifecycle does not transition objects smaller than 128 KB to any storage class. An object size filter in the transition rule allows smaller objects to transition.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Wait longer for S3 to process the rule",
+     "note": "The default small-object behavior blocks these transitions, so waiting does not change the result.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
     }
    ]
   },
@@ -8604,6 +8648,28 @@
    ]
   },
   {
+   "id": "saa-card-0336",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon Elastic Compute Cloud (Amazon EC2) group launches instances that need about 4 minutes to initialize. Their temporary high CPU use is counted by the scaling policy, so the group adds more instances than needed. What should the client configure?",
+   "back": "The default instance warmup for the Auto Scaling group. Instances then wait the set time after reaching InService before contributing usage data to the aggregated metrics.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Shorten the metric collection period only",
+     "note": "Does not stop initializing instances from contributing usage data, which the warmup does.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0337",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -8688,6 +8754,28 @@
      "answer": "Bursting throughput",
      "note": "Ties throughput to stored data size and burst credits, so a steady demand can run out of credits.",
      "source": "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0341",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "scenario",
+   "front": "An operations team wants one customizable view of selected metrics and alarms for its Amazon EC2 instances and load balancers, including resources in more than one AWS Region. What should it create?",
+   "back": "An Amazon CloudWatch dashboard. It gives a single view of selected metrics and alarms, even for resources spread across different Regions.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Open each resource's metrics page in turn",
+     "note": "Works, but gives no single view of the metrics and alarms together.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
     }
    ]
   },
@@ -8802,6 +8890,28 @@
    ]
   },
   {
+   "id": "saa-card-0347",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client's gp3 volume is almost full on an instance that must keep running. It wants to increase the volume size without detaching the volume. What should it do?",
+   "back": "Request a volume modification with Amazon EBS Elastic Volumes to increase the size, then extend the file system on the instance so it can use the added capacity.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Increase the size only, without extending the file system",
+     "note": "After a size increase, the file system must also be extended to use the added capacity.",
+     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0348",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -8847,6 +8957,50 @@
    ]
   },
   {
+   "id": "saa-card-0350",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "scenario",
+   "front": "A client needs about 300 Mbps of dedicated connectivity from its data center to AWS and does not want a full 1 Gbps port. What can it request?",
+   "back": "A hosted connection from an AWS Direct Connect Partner. Hosted connection speeds include 300 Mbps, and the partner creates it. It cannot be requested in the console.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Request the hosted connection in the console",
+     "note": "A hosted connection can't be requested through the Direct Connect console. A Direct Connect Partner creates and configures it.",
+     "source": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0351",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer"
+   ],
+   "type": "scenario",
+   "front": "A client wants to see its underutilized Amazon EC2 instances across member accounts in a single view, inside its cost management tooling. What should it use?",
+   "back": "Rightsizing recommendations in AWS Cost Explorer. They show underutilized EC2 instances across member accounts and opportunities to downsize or terminate them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Check each member account one by one",
+     "note": "Does not give the single view across member accounts that rightsizing recommendations provide.",
+     "source": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0352",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -8887,6 +9041,870 @@
      "answer": "Move the objects to S3 Standard",
      "note": "Raises storage cost for objects that are rarely read.",
      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0354",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS RAM",
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client wants other accounts in its organization to use a resource that it created in one central account, without creating duplicate resources in every account. What should it implement?",
+   "back": "An AWS Resource Access Manager (AWS RAM) resource share. The client creates the resource once, then shares it with accounts or organizational units (OUs) in the organization.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Create a copy of the resource in each account",
+     "note": "Duplicates the resource in every account, which is the overhead that AWS RAM avoids.",
+     "source": "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0355",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM",
+    "AWS STS"
+   ],
+   "type": "scenario",
+   "front": "A client lets a third-party monitoring vendor access its account through an IAM role. The vendor serves many customers, and the client wants to be sure the vendor can use the role only when acting on the client's behalf. What should it add to the role's trust policy?",
+   "back": "A condition that requires an external ID that only the client and the vendor know. The vendor supplies it when assuming the role, which addresses the confused deputy problem.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Name only the vendor's account ID as the principal",
+     "note": "Does not tie the role to the client's own circumstances, so the vendor could be tricked into acting for another customer.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0356",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Lambda",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client configured an Amazon Simple Storage Service (Amazon S3) event notification to invoke a Lambda function, but S3 is not allowed to invoke it. The function's execution role already has the permissions it needs. What should the client add?",
+   "back": "A resource-based policy on the function that allows the S3 service principal to call lambda:InvokeFunction, with a condition that limits it to the client's account or bucket.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Add more permissions to the function's execution role",
+     "note": "The execution role controls what the function can do. It does not control who is allowed to invoke the function.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0357",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Systems Manager"
+   ],
+   "type": "scenario",
+   "front": "A client's application needs a few configuration values, such as service endpoints and account identifiers, kept encrypted and retrievable by name. The values do not need rotation. What should it implement?",
+   "back": "AWS Systems Manager Parameter Store with SecureString parameters. Parameter Store encrypts the values with AWS Key Management Service (AWS KMS), and the standard tier is free.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Store them as secrets in AWS Secrets Manager",
+     "note": "Billed per secret per month and suited to database credentials and API keys that need rotation.",
+     "source": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0359",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "scenario",
+   "front": "A client wants an AWS service integration to use a customer managed AWS KMS key for one task and then lose that access, without editing the key policy or any IAM policy. What should be used?",
+   "back": "A KMS grant. A grant lets a principal use the key and can be created, used, and deleted without changing key or IAM policies. AWS services that integrate with KMS retire the grant when the task is done.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Add a statement to the key policy and remove it later",
+     "note": "Works, but changes the key policy twice and adds manual steps that a grant avoids.",
+     "source": "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0360",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client must keep financial records in an Amazon S3 bucket so that no user, including the account root user, can delete or overwrite them for seven years. What should it configure?",
+   "back": "S3 Object Lock in compliance mode with a seven-year retention period. In compliance mode a protected object version cannot be overwritten or deleted by any user, including the root user.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Object Lock in governance mode",
+     "note": "Users with the right permission can bypass governance mode, so it does not stop every user.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0361",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3",
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A bucket owner wants an AWS Lambda function to run whenever a new object is uploaded to an Amazon S3 bucket. Which S3 feature should the owner configure?",
+   "back": "An S3 event notification. Configure the bucket to publish the event and name a destination, such as a Lambda function, an Amazon SNS topic or an Amazon SQS queue.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Poll the bucket from a scheduled job",
+     "note": "Needs custom polling code, while an event notification publishes the event to the destination.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0362",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A database administrator must move an Amazon RDS DB instance to a larger DB instance class. What should the administrator know before choosing a time for the change?",
+   "back": "Modify the DB instance and set the new class. Some modifications cause downtime because Amazon RDS must reboot the instance, so review the impact first.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Test the change on a test instance first",
+     "note": "Recommended before changing a production instance, but some modifications still cause downtime when Amazon RDS reboots the instance.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0363",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Global Accelerator"
+   ],
+   "type": "scenario",
+   "front": "A game company needs two fixed IP addresses that clients can allow in firewalls, and traffic must enter the AWS network at the nearest edge location. Which service provides this?",
+   "back": "AWS Global Accelerator. It provides two static IPv4 addresses that are anycast from the AWS edge network, and you associate them with your accelerator.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Use the DNS name of each endpoint",
+     "note": "Does not give clients two static addresses that are anycast from the edge network.",
+     "source": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0364",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EKS"
+   ],
+   "type": "scenario",
+   "front": "A company already runs applications on Kubernetes on premises and wants a managed AWS service that runs them without refactoring. Which service is a fit?",
+   "back": "Amazon Elastic Kubernetes Service (Amazon EKS). It is certified Kubernetes-conformant, so Kubernetes-compatible applications run without refactoring.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Rewrite the applications for another orchestrator",
+     "note": "Requires refactoring, which Kubernetes conformance is meant to avoid.",
+     "source": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0365",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon MQ"
+   ],
+   "type": "scenario",
+   "front": "A company runs an Apache ActiveMQ broker on premises and wants a managed AWS service that keeps its existing messaging code unchanged. Which service should it use?",
+   "back": "Amazon MQ. It is a managed message broker service for Apache ActiveMQ Classic and RabbitMQ, and you can migrate existing brokers to it without rewriting messaging code.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Rewrite the application to use a different messaging API",
+     "note": "Requires code changes that migrating to Amazon MQ avoids.",
+     "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0366",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "scenario",
+   "front": "A streaming company has distribution rights only in some countries and must send queries from Europe to a load balancer in Frankfurt. Which Route 53 routing policy fits?",
+   "back": "Geolocation routing. It chooses resources by where DNS queries come from, by continent, country or US state, and can limit content to locations where you have distribution rights.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Latency-based routing",
+     "note": "Picks the Region with the lowest latency, not the Region that matches the user's location.",
+     "source": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0367",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "scenario",
+   "front": "A company wants its workload to run simultaneously in several Regions and serve traffic from all of them. Which disaster recovery strategy is this?",
+   "back": "Multi-site active/active. Users can access the workload in any Region where it is deployed. It is the most complex and costly approach, and can reduce recovery time to near zero.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Hot standby active/passive",
+     "note": "Also runs in several Regions, but serves traffic from only one Region and uses the others for recovery.",
+     "source": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0368",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "An Application Load Balancer has several registered targets and one of them stops responding. What does the load balancer do with new requests?",
+   "back": "It routes requests only to healthy targets. Each load balancer node tests registered targets with health checks, so a target that fails them stops receiving requests.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Send an equal share of requests to every target",
+     "note": "Would keep sending requests to a failed target, whereas health checks route only to healthy targets.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0369",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Elastic Beanstalk"
+   ],
+   "type": "scenario",
+   "front": "An Elastic Beanstalk application must deploy a new version, and a failed deployment must leave the original instances untouched. Which deployment policy fits?",
+   "back": "Immutable. Elastic Beanstalk launches a full set of new instances in a separate Auto Scaling group. If they fail health checks, it terminates them and leaves the originals untouched.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "All at once",
+     "note": "The default for an environment, but it is not the policy described as launching a full set of new instances.",
+     "source": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0370",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A REST API receives bursts from a few clients. The API owner wants to cap request rates for specific stages or methods to protect the backend. What does API Gateway return when a client exceeds the limit?",
+   "back": "HTTP 429 Too Many Requests. API Gateway throttles with a token bucket, and you can set target limits for individual stages or methods.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Let all requests reach the backend",
+     "note": "Gives no protection from bursts, whereas throttling returns 429 responses for excess requests.",
+     "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0371",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Systems Manager"
+   ],
+   "type": "scenario",
+   "front": "An operations team must apply security-related updates to a fleet of managed nodes. Which AWS Systems Manager capability automates this?",
+   "back": "Patch Manager. It automates the process of patching managed nodes with both security-related updates and other types of updates.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Patch each node by hand",
+     "note": "Manual work on every node, whereas Patch Manager automates the process.",
+     "source": "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0372",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "Amazon CloudWatch"
+   ],
+   "type": "scenario",
+   "front": "Which Application Load Balancer metric reports the time elapsed from when a request leaves the load balancer until the target starts to send response headers?",
+   "back": "TargetResponseTime, in seconds. It is equivalent to the target_processing_time field in the access logs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "HTTPCode_Target_5XX_Count",
+     "note": "Counts server error responses from targets. It does not measure how long a target takes to respond.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0373",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "An application suddenly sends a very high request rate to S3 keys under a prefix that has had little traffic, and some requests return 503 Slow Down. What should the team expect?",
+   "back": "S3 scales gradually for each partitioned prefix, so the 503 errors resolve when scaling completes. Spreading requests across many prefixes lets S3 partition more of them in parallel.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Retry the requests while S3 scales",
+     "note": "Expected behavior, since the errors resolve when scaling is complete.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0374",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda",
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A Lambda function must query an Amazon RDS database that runs in private subnets of a VPC. How is the function given access to the database?",
+   "back": "Attach the function to the VPC through the private subnets that contain the resources. This gives the function access to resources such as RDS instances in the VPC.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Run the function without a VPC configuration",
+     "note": "Without a VPC configuration the function is not attached to the private subnets that contain the database.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0375",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "An order system must process each customer's messages strictly in order, while different customers are processed independently from one queue. Which SQS feature supports this?",
+   "back": "A FIFO queue with message groups. FIFO queues preserve order, and message groups allow multiple ordered groups within a single queue, with no quota on the number of groups.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "One standard queue",
+     "note": "Standard queues make a best-effort attempt at ordering, so messages may occasionally arrive out of order.",
+     "source": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0376",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DocumentDB"
+   ],
+   "type": "scenario",
+   "front": "An application stores JSON documents and uses MongoDB drivers. The company wants a fully managed AWS database service for it. Which service should it consider?",
+   "back": "Amazon DocumentDB (with MongoDB compatibility). It is a fast, reliable and fully managed database service that is compatible with MongoDB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Run MongoDB yourself on Amazon EC2",
+     "note": "Leaves the setup and operation of the database with the company, while DocumentDB is managed.",
+     "source": "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0377",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A team wants to create a VPC peering connection between two VPCs that both use the CIDR block 10.0.0.0/16. Will this work?",
+   "back": "No. The accepter VPC cannot have a CIDR block that overlaps with the CIDR block of the requester VPC.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Peer them and fix the routes afterwards",
+     "note": "Does not help, because the peering request is rejected when the CIDR blocks overlap.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0378",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A web application must let a signed-in user download one private object from an S3 bucket for a limited time, without changing the bucket policy. What should the application generate?",
+   "back": "A presigned URL. It grants time-limited access to the object without updating the bucket policy, and uses the credentials of the IAM principal that generated it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Make the bucket public",
+     "note": "Opens the objects to everyone, whereas a presigned URL grants time-limited access.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0379",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A security team wants one setting that blocks public access to every S3 bucket in an AWS account, including buckets created later. What should it configure?",
+   "back": "S3 Block Public Access at the account level. The feature has settings for access points, buckets, accounts and AWS Organizations to help manage public access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Review each bucket policy by hand",
+     "note": "Needs checking every bucket, whereas the account-level setting applies to all of them.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0380",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Glue"
+   ],
+   "type": "scenario",
+   "front": "A client has datasets in several data stores and wants the table schemas discovered automatically and recorded in a central catalog, instead of being typed in by hand. Which AWS Glue feature does this?",
+   "back": "AWS Glue crawlers. They automatically infer schema information and integrate it into the AWS Glue Data Catalog.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Define every table by hand in the catalog",
+     "note": "Needs manual effort for each dataset, whereas crawlers infer the schema automatically.",
+     "source": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0381",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon ECS"
+   ],
+   "type": "scenario",
+   "front": "An Amazon ECS service must keep the average CPU utilization of its tasks near a chosen value as load changes. Which type of ECS Service Auto Scaling fits?",
+   "back": "Scaling with a target metric. The number of tasks increases or decreases based on a target value for a specific metric, like a thermostat keeping a temperature.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Predefined increments from CloudWatch alarms",
+     "note": "Also supported, but it changes the task count by set steps when an alarm fires instead of tracking a target value.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0382",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A company has data with unknown or changing access patterns and wants S3 to move objects between access tiers automatically as the patterns change. Which storage class fits?",
+   "back": "S3 Intelligent-Tiering. It automatically moves objects between access tiers at the object level when access patterns change. Optional archive tiers apply after a minimum of 90 or 180 consecutive days without access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Move objects with manual scripts",
+     "note": "Needs custom code to track access, whereas Intelligent-Tiering moves objects automatically.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0383",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "scenario",
+   "front": "A company wants backups to be copied automatically to another AWS Region on a schedule to meet a requirement to keep backups a minimum distance from production. Which AWS Backup capability does this?",
+   "back": "Cross-Region backup copy. AWS Backup can copy backups to multiple Regions on demand or automatically as part of a scheduled backup plan.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Copy each backup by hand",
+     "note": "Works on demand but is not automatic, whereas a backup plan can copy on a schedule.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0384",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A bucket has many multipart uploads that were started but never completed, and their stored parts add to storage costs. What S3 feature removes them automatically?",
+   "back": "An S3 Lifecycle rule with the AbortIncompleteMultipartUpload action. It stops uploads that are not completed within a set number of days after initiation, and AWS recommends it as a best practice.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Leave the incomplete uploads in place",
+     "note": "The stored parts keep adding to storage costs, which the lifecycle rule is recommended to minimize.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0385",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A workload performs graphics processing and floating point calculations that are done more efficiently on hardware co-processors than on CPUs. Which EC2 instance family is meant for this?",
+   "back": "Accelerated computing instances. They use hardware accelerators, or co-processors, for functions such as floating point calculations, graphics processing and data pattern matching.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Memory optimized instances for workloads that process large datasets",
+     "note": "Designed for workloads that process large datasets in memory, not for hardware-accelerated functions.",
+     "source": "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0386",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "Traffic to an application rises every weekday at 8:00 AM and falls at 6:00 PM. Which Auto Scaling feature changes capacity at those set times?",
+   "back": "Scheduled scaling. You create scheduled actions that increase or decrease the group's desired capacity at specific times, to match predictable load changes.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Change the group size by hand each day",
+     "note": "Manual and easy to miss, whereas scheduled actions run automatically.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0387",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Batch"
+   ],
+   "type": "scenario",
+   "front": "A research team must run thousands of batch computing jobs and does not want to configure and manage the infrastructure. Which AWS service provisions compute resources for submitted jobs?",
+   "back": "AWS Batch. It is a fully managed service that automatically provisions compute resources in response to submitted jobs, to run batch computing workloads of any scale.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Build and manage a cluster by hand",
+     "note": "Leaves the infrastructure work with the team, which AWS Batch removes.",
+     "source": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0388",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A company wants consistent tag keys and capitalization across all accounts in its organization, so that cost reports group correctly. Which Organizations policy type helps?",
+   "back": "Tag policies. They standardize the tags attached to resources in the organization's accounts, including the preferred case treatment of tag keys and tag values.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Ask each team to follow a style guide",
+     "note": "Not enforced centrally, whereas tag policies standardize tags across the accounts.",
+     "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0389",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A REST API gets many identical requests, and the team wants to reduce calls to the backend endpoint and improve latency. Which API Gateway feature helps?",
+   "back": "API caching. API Gateway caches endpoint responses for a time-to-live (TTL) period in seconds, and answers matching requests from the cache instead of calling the endpoint.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Send every request to the backend",
+     "note": "Misses the benefit of a cache, since each request calls the endpoint.",
+     "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0390",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "scenario",
+   "front": "A company needs an Aurora MySQL DB cluster to be replicated to another AWS Region. Which built-in Aurora feature supports this?",
+   "back": "An Aurora global database. Aurora MySQL DB clusters in different Regions can be replicated by using an Aurora global database.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Traditional MySQL replication",
+     "note": "Also possible, but it is the engine's traditional replication mechanism, while Aurora global databases are the built-in feature.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0391",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "scenario",
+   "front": "A DynamoDB table stores order history that is rarely read, and storage is the dominant cost. Which table class is designed for this?",
+   "back": "DynamoDB Standard-Infrequent Access (Standard-IA). It is optimized for tables where storage is the dominant cost, and you can change a table's class later.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.TableClasses.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "DynamoDB Standard",
+     "note": "The default table class, recommended for the vast majority of workloads rather than storage-dominated tables.",
+     "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.TableClasses.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0392",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Client VPN"
+   ],
+   "type": "scenario",
+   "front": "Remote employees need to securely access AWS resources and on-premises resources from any location using an OpenVPN-based client. Which managed service supports this?",
+   "back": "AWS Client VPN. It is a managed client-based VPN service that lets users securely access AWS and on-premises resources from any location with an OpenVPN-based client.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Run a third-party VPN server yourself",
+     "note": "Leaves deployment and maintenance with the company, whereas Client VPN is managed.",
+     "source": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0393",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "scenario",
+   "front": "EC2 instances in a VPC must resolve DNS names that are hosted on the company's own network. What Route 53 Resolver component forwards those queries?",
+   "back": "A Resolver outbound endpoint with forwarding rules. The VPC must be connected to the network by Direct Connect, a VPN connection or a NAT gateway, and the endpoint IP addresses are not public.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Edit the DNS settings on every instance",
+     "note": "Does not use the managed forwarding that outbound endpoints and rules provide.",
+     "source": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
     }
    ]
   }

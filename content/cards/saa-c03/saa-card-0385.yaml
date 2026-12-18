@@ -1,0 +1,21 @@
+id: "saa-card-0385"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.k7"
+type: "scenario"
+front: "A workload performs graphics processing and floating point calculations that are done more efficiently on hardware co-processors than on CPUs. Which EC2 instance family is meant for this?"
+back: "Accelerated computing instances. They use hardware accelerators, or co-processors, for functions such as floating point calculations, graphics processing and data pattern matching."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html"
+compares: []
+alternatives:
+  - answer: "Memory optimized instances for workloads that process large datasets"
+    note: "Designed for workloads that process large datasets in memory, not for hardware-accelerated functions."
+    source: "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

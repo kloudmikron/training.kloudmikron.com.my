@@ -1,0 +1,21 @@
+id: "saa-card-0392"
+deck: "SAA-C03/d4/AWS Client VPN"
+bullet: "4.4.k5"
+type: "scenario"
+front: "Remote employees need to securely access AWS resources and on-premises resources from any location using an OpenVPN-based client. Which managed service supports this?"
+back: "AWS Client VPN. It is a managed client-based VPN service that lets users securely access AWS and on-premises resources from any location with an OpenVPN-based client."
+hint: null
+services:
+  - "AWS Client VPN"
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+compares: []
+alternatives:
+  - answer: "Run a third-party VPN server yourself"
+    note: "Leaves deployment and maintenance with the company, whereas Client VPN is managed."
+    source: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

@@ -1,0 +1,21 @@
+id: "saa-card-0382"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k10"
+type: "scenario"
+front: "A company has data with unknown or changing access patterns and wants S3 to move objects between access tiers automatically as the patterns change. Which storage class fits?"
+back: "S3 Intelligent-Tiering. It automatically moves objects between access tiers at the object level when access patterns change. Optional archive tiers apply after a minimum of 90 or 180 consecutive days without access."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+compares: []
+alternatives:
+  - answer: "Move objects with manual scripts"
+    note: "Needs custom code to track access, whereas Intelligent-Tiering moves objects automatically."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

@@ -1,0 +1,22 @@
+id: "saa-card-0372"
+deck: "SAA-C03/d2/Elastic Load Balancing"
+bullet: "2.2.s3"
+type: "scenario"
+front: "Which Application Load Balancer metric reports the time elapsed from when a request leaves the load balancer until the target starts to send response headers?"
+back: "TargetResponseTime, in seconds. It is equivalent to the target_processing_time field in the access logs."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+  - "Amazon CloudWatch"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
+compares: []
+alternatives:
+  - answer: "HTTPCode_Target_5XX_Count"
+    note: "Counts server error responses from targets. It does not measure how long a target takes to respond."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

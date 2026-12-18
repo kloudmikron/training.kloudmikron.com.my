@@ -1,0 +1,21 @@
+id: "saa-card-0375"
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.s1"
+type: "scenario"
+front: "An order system must process each customer's messages strictly in order, while different customers are processed independently from one queue. Which SQS feature supports this?"
+back: "A FIFO queue with message groups. FIFO queues preserve order, and message groups allow multiple ordered groups within a single queue, with no quota on the number of groups."
+hint: null
+services:
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+compares: []
+alternatives:
+  - answer: "One standard queue"
+    note: "Standard queues make a best-effort attempt at ordering, so messages may occasionally arrive out of order."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

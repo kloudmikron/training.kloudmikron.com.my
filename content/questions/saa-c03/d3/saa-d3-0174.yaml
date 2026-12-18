@@ -1,0 +1,41 @@
+id: "saa-d3-0174"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s1"
+services:
+  - "Amazon SQS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A web tier accepts image-processing jobs and a separate worker tier processes them. The jobs are independent, the processing is safe to repeat, and the order of processing does not matter. The company expects large bursts of jobs and wants the web tier and the workers to scale independently. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Have the web tier call each worker directly and wait for the worker to finish"
+  - id: "b"
+    text: "Send each job to an Amazon MQ broker that the company creates for this application"
+  - id: "c"
+    text: "Send each job to an Amazon SQS FIFO queue and have the workers receive the jobs from it"
+  - id: "d"
+    text: "Send each job to an Amazon SQS standard queue and have the workers receive the jobs from it"
+correct:
+  - "d"
+explanation: "Amazon SQS provides standard queues as the default queue type, supporting a nearly unlimited number of API calls per second. Standard queues ensure at-least-once delivery, so a message might be delivered more than once and might occasionally arrive out of order. Because the jobs can be safely repeated and order does not matter, a standard queue fits and lets the tiers scale independently."
+whyWrong:
+  a: "Direct calls tie the web tier to the workers. A burst or a slow worker would hold up the web tier, while a queue lets each tier scale at its own pace."
+  b: "Amazon MQ is a managed message broker service for Apache ActiveMQ Classic and RabbitMQ. The company has no existing broker or protocol requirement, so a queue service fits without running a broker."
+  c: "FIFO queues are designed for cases where the order of operations is critical or duplicates cannot be tolerated. The jobs here need neither, so the standard queue is the default type that fits."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+tags:
+  - "queues"
+  - "decoupling"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

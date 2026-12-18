@@ -1,21 +1,21 @@
 id: "saa-card-0341"
-deck: "SAA-C03/d3/Amazon Quick"
+deck: "SAA-C03/d3/Amazon CloudWatch"
 bullet: "3.5.s4"
 type: "scenario"
-front: "A client sells a software-as-a-service product and wants to show customers interactive analytics charts inside its own web application, without building a charting engine. What should it implement?"
-back: "AWS Quick Sight embedded analytics. Dashboards built in Quick Sight can be embedded in the application, so customers see interactive charts without a custom charting system."
+front: "An operations team wants one customizable view of selected metrics and alarms for its Amazon EC2 instances and load balancers, including resources in more than one AWS Region. What should it create?"
+back: "An Amazon CloudWatch dashboard. It gives a single view of selected metrics and alarms, even for resources spread across different Regions."
 hint: null
 services:
-  - "Amazon Quick"
+  - "Amazon CloudWatch"
 sources:
-  - "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+  - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
 compares: []
 alternatives:
-  - answer: "Build a charting library into the application"
-    note: "Takes development effort and ongoing maintenance that a managed service avoids."
-    source: "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
-status: "draft"
+  - answer: "Open each resource's metrics page in turn"
+    note: "Works, but gives no single view of the metrics and alarms together."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

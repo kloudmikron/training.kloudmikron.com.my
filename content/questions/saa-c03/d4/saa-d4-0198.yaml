@@ -1,0 +1,42 @@
+id: "saa-d4-0198"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k5"
+services:
+  - "AWS Direct Connect"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company must transfer large amounts of data from its data center to Amazon S3 and its VPCs every day. The company wants a dedicated link from its network to AWS that bypasses internet service providers in the network path. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Use AWS Direct Connect with virtual interfaces to S3 and the VPCs"
+  - id: "b"
+    text: "Use AWS Global Accelerator to move the data to S3"
+  - id: "c"
+    text: "Use a VPC peering connection from the data center to the VPCs"
+  - id: "d"
+    text: "Use Amazon CloudFront to deliver the data to the VPCs"
+correct:
+  - "a"
+explanation: "AWS Direct Connect links your internal network to a Direct Connect location over a standard Ethernet fiber-optic cable. With this connection, you can create virtual interfaces directly to public AWS services, such as Amazon S3, or to Amazon VPC, bypassing internet service providers in your network path. A Direct Connect location gives access to AWS in its associated Region."
+whyWrong:
+  b: "AWS Global Accelerator provides static IP addresses that are anycast from the AWS edge network. It is not described as a dedicated link from a data center that bypasses internet service providers."
+  c: "VPC peering is a networking connection between two VPCs. A data center is not a VPC, so peering cannot provide a link from the company's network."
+  d: "Amazon CloudFront delivers content to users through edge locations. It is not a dedicated link from a data center to S3 and VPCs."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+tags:
+  - "direct-connect"
+  - "hybrid"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

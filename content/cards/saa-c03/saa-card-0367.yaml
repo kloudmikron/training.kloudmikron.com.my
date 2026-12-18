@@ -1,0 +1,21 @@
+id: "saa-card-0367"
+deck: "SAA-C03/d2/Disaster recovery"
+bullet: "2.2.k4"
+type: "scenario"
+front: "A company wants its workload to run simultaneously in several Regions and serve traffic from all of them. Which disaster recovery strategy is this?"
+back: "Multi-site active/active. Users can access the workload in any Region where it is deployed. It is the most complex and costly approach, and can reduce recovery time to near zero."
+hint: null
+services:
+  - "Amazon Route 53"
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+compares: []
+alternatives:
+  - answer: "Hot standby active/passive"
+    note: "Also runs in several Regions, but serves traffic from only one Region and uses the others for recovery."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

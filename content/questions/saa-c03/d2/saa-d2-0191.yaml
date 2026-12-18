@@ -1,0 +1,40 @@
+id: "saa-d2-0191"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k6"
+services:
+  - "Amazon Route 53"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company hosts a website in us-east-1 with a standby copy in us-west-2. The company wants Amazon Route 53 to return the us-east-1 endpoint normally and return the us-west-2 endpoint automatically when the us-east-1 endpoint is unhealthy. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a geolocation record for each endpoint and update the record manually if us-east-1 fails"
+  - id: "b"
+    text: "Create failover records for both endpoints and associate a Route 53 health check with the primary record"
+  - id: "c"
+    text: "Create latency records for both endpoints with no health check"
+  - id: "d"
+    text: "Create two weighted records with equal weights and monitor the endpoints in the console"
+correct:
+  - "b"
+explanation: "Route 53 health checks monitor the health and performance of web applications, web servers and other resources. Failover routing is the policy to use when you want active-passive failover. A health check on the primary record lets Route 53 detect that the primary endpoint is unhealthy and answer with the secondary endpoint, with no manual step."
+whyWrong:
+  a: "Geolocation chooses by user location, and a manual update means the change happens only after someone notices the failure. The requirement is an automatic change."
+  c: "Latency records choose by latency, and without a health check Route 53 has no way to know that an endpoint is unhealthy. The us-west-2 endpoint would not be selected because of a failure."
+  d: "Equal weights send traffic to both endpoints at all times, not just during a failure, and monitoring in the console does not change what Route 53 returns. The failover is not automatic."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+tags:
+  - "failover"
+  - "health-check"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

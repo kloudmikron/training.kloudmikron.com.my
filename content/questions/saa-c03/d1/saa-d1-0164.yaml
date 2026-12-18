@@ -1,0 +1,44 @@
+id: "saa-d1-0164"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s3"
+services:
+  - "IAM"
+  - "AWS STS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has a sandbox account and a production account. Engineers sign in to the sandbox account with IAM users and sometimes must download objects from an Amazon S3 bucket in the production account. Security policy forbids creating IAM users in the production account and forbids sharing long-term access keys for this purpose. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an IAM user in the production account with read access to the bucket and give its access keys to the engineers"
+  - id: "b"
+    text: "Create an IAM role in the production account that trusts the sandbox account and grants read access to the bucket, and allow the engineers to assume the role"
+  - id: "c"
+    text: "Attach an SCP to the production account that allows the sandbox account to read the bucket"
+  - id: "d"
+    text: "Give the engineers the credentials of the production account root user so that they can read the bucket when needed"
+correct:
+  - "b"
+explanation: "A role in the production account can name the sandbox account in its trust policy, and its permissions policy grants read access to the bucket. Engineers who are allowed to call the AWS Security Token Service (AWS STS) AssumeRole action on that role receive temporary security credentials that expire after a few minutes to several hours. No production IAM users or long-term keys are created."
+whyWrong:
+  a: "An IAM user in production is what the company wants to avoid, and its access keys are long-term credentials. IAM best practices ask workloads and users to use temporary credentials where possible."
+  c: "SCPs do not grant permissions to anyone. They only set limits on what identities in member accounts can be allowed to do, so this policy would not give the engineers access."
+  d: "Root user credentials must be protected, not shared. Sharing them also does not avoid long-term credentials. A role limits access to the bucket."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+tags:
+  - "cross-account"
+  - "sts"
+  - "assume-role"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

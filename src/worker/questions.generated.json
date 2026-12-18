@@ -3477,6 +3477,272 @@
    ]
   },
   {
+   "id": "saa-d1-0163",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company uses AWS Organizations with 30 member accounts in one organizational unit (OU). Administrators in each member account have broad IAM permissions. The security team must make sure that no IAM user or role in any member account, including the account administrators, can use AWS services that are not on an approved list. The company wants to enforce this centrally with the LEAST operational overhead. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Attach a service control policy (SCP) to the OU that limits the maximum permissions to the approved services"
+    },
+    {
+     "id": "b",
+     "text": "Create an IAM policy that denies the unapproved services and attach it to every user and role in each of the 30 accounts"
+    },
+    {
+     "id": "c",
+     "text": "Attach an SCP that denies the unapproved services directly to the management account of the organization"
+    },
+    {
+     "id": "d",
+     "text": "Create an AWS Resource Access Manager (AWS RAM) resource share that contains only the approved services and share it with the OU"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Service control policies offer central control over the maximum available permissions for the IAM users and roles in an organization. An SCP attached to the OU applies to every member account in it, including account administrators, whose effective permissions are limited to what the SCP allows. One policy therefore replaces 30 separate sets of IAM changes.",
+   "whyWrong": {
+    "b": "This works only where the policy is attached, so someone must create and maintain it in all 30 accounts. An SCP attached once to the OU applies to every member account in it.",
+    "c": "SCPs do not affect users or roles in the management account. They affect only member accounts, so a policy attached directly to the management account does not restrict the 30 member accounts.",
+    "d": "AWS RAM shares resources, such as subnets or other supported resource types, with other accounts. It is not a way to restrict which AWS services the users in an account may use."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0165",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Lambda",
+    "IAM"
+   ],
+   "type": "single",
+   "stem": "A company runs an order-validation AWS Lambda function in account A. An application in account B must invoke the function. Developers in account B already have IAM permissions to invoke Lambda functions. The company wants to allow the invocation without creating roles or users in account A. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Attach an SCP to account A that names account B as an allowed invoker of the function"
+    },
+    {
+     "id": "b",
+     "text": "Copy the function to account B so that the application can invoke a local version"
+    },
+    {
+     "id": "c",
+     "text": "Add a resource-based policy to the function in account A that allows the lambda:InvokeFunction action for account B"
+    },
+    {
+     "id": "d",
+     "text": "Create an IAM user in account A for the application and store its access keys in account B"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Resource-based policies let you grant other AWS accounts, users, organizations, and AWS services access to a Lambda function. The policy is attached to the function and names the principal that is allowed to invoke it, here account B. Because the permission is on the resource, nothing has to be created in account A beyond the policy statement itself.",
+   "whyWrong": {
+    "a": "An SCP never grants permissions. It limits the maximum permissions of identities in member accounts, and it cannot name another account as an invoker of a function.",
+    "b": "Copying the function creates a second version to maintain and does not meet the requirement to invoke the function that runs in account A.",
+    "d": "Creating an IAM user in account A is what the company wants to avoid, and its access keys are long-term credentials that would have to be stored and rotated. The function's resource-based policy can grant the access directly."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0166",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "AWS Secrets Manager"
+   ],
+   "type": "single",
+   "stem": "A web application on Amazon EC2 stores its database password in a configuration file in the application source code. A new security policy requires that the password is not stored in code and is changed automatically every 30 days. The company wants to meet the policy with the LEAST operational overhead. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Store the password in an S3 bucket and run a script on a schedule to download and replace it"
+    },
+    {
+     "id": "b",
+     "text": "Store the password in an Amazon EC2 user data script that is run when the instance starts"
+    },
+    {
+     "id": "c",
+     "text": "Store the password as a plain text value in an environment variable of each instance"
+    },
+    {
+     "id": "d",
+     "text": "Store the password in AWS Secrets Manager, retrieve it at run time, and configure automatic rotation"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "AWS Secrets Manager helps manage, retrieve, and rotate database credentials. The application replaces hard-coded credentials with a runtime call to Secrets Manager, and an automatic rotation schedule replaces long-term secrets with short-term ones. Because the credentials are no longer stored with the application, rotation does not require updating the application or deploying changes.",
+   "whyWrong": {
+    "a": "A bucket can hold a file but does not manage secrets. The company would have to write and run the script that creates the new password and updates the database, which is the work that Secrets Manager rotation performs.",
+    "b": "User data runs at launch and is part of the instance configuration. It keeps the password stored with the instance, does not change it every 30 days, and does not provide rotation.",
+    "c": "A plain text environment variable still stores the password with the application and gives no rotation. Secrets Manager retrieves credentials at run time and can rotate them automatically."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0167",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon EBS",
+    "AWS KMS"
+   ],
+   "type": "single",
+   "stem": "A company's policy requires that every new Amazon EBS volume and every snapshot copy in one AWS Region of its production account is encrypted. Several teams create volumes by launching instances and by copying snapshots, and some teams forget to select encryption. The company wants to enforce the policy for the Region with the LEAST operational overhead. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enable Amazon EBS encryption by default for the Region in the account"
+    },
+    {
+     "id": "b",
+     "text": "Create an IAM group that contains the team members and attach a policy that requires the aws:SecureTransport condition"
+    },
+    {
+     "id": "c",
+     "text": "Run a daily script that finds unencrypted volumes and replaces them with encrypted copies"
+    },
+    {
+     "id": "d",
+     "text": "Ask each team to select encryption every time it creates a volume or copies a snapshot"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "You can configure an AWS account to enforce the encryption of new EBS volumes and snapshot copies that you create. Encryption by default is a Region-specific setting. When it is on for a Region, new volumes, including those created when launching an instance, and snapshot copies are encrypted, and it cannot be turned off for individual volumes or snapshots in that Region.",
+   "whyWrong": {
+    "b": "The aws:SecureTransport condition key checks whether a request was sent using TLS. It does not turn on encryption for EBS volumes or snapshot copies.",
+    "c": "A script finds problems after the volumes exist and has to be built, scheduled, and maintained. The default setting encrypts new volumes and snapshot copies when they are created.",
+    "d": "Relying on each team to choose encryption is the manual step that is already being missed. Encryption by default applies the requirement without any action by the team."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0168",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS KMS",
+    "Amazon S3"
+   ],
+   "type": "multi",
+   "stem": "A company's security account owns a customer managed AWS KMS key that encrypts objects in an Amazon S3 bucket. An application role in a separate workload account must decrypt objects from that bucket. The workload account is not part of the same organizational unit as the security account, and the company wants to follow the cross-account access rules for KMS keys. Which combination of steps will allow the role to use the key? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add a statement to the key policy that allows the workload account's role to use the key for decryption"
+    },
+    {
+     "id": "b",
+     "text": "Attach an IAM policy to the role in the workload account that allows kms:Decrypt on the key"
+    },
+    {
+     "id": "c",
+     "text": "Attach an SCP to the workload account that allows kms:Decrypt on the key"
+    },
+    {
+     "id": "d",
+     "text": "Attach an IAM policy in the security account that names the workload role and allows kms:Decrypt, without changing the key policy"
+    },
+    {
+     "id": "e",
+     "text": "Export the key material from AWS KMS and import it as a new key in the workload account"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "Cross-account access to a KMS key requires permission in the key policy of the KMS key and in an IAM policy in the external principal's account. The key policy statement in the owning account allows the external account or role. The IAM policy in the workload account then allows the role to call the KMS operation on that key. Both permissions must be present.",
+   "whyWrong": {
+    "c": "SCPs do not grant permissions to any identity. They only limit the maximum permissions in member accounts, so an SCP cannot provide the key policy and IAM permissions that cross-account access requires.",
+    "d": "Unless the key policy explicitly allows it, you cannot use IAM policies to allow access to a KMS key. An IAM policy in the owning account without a key policy statement has no effect for the external role.",
+    "e": "KMS keys are created, managed, used, and deleted within AWS KMS and never leave the service unencrypted. Exporting the key material is not how cross-account access to a KMS key is provided."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0169",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon Macie",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores millions of objects in 60 Amazon S3 buckets. A compliance review asks the company to find which buckets contain sensitive data, such as personally identifiable information (PII), and to report each location. The company wants to meet the request with the LEAST operational overhead. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Configure S3 Inventory reports for the buckets and search the report files for PII"
+    },
+    {
+     "id": "b",
+     "text": "Run an Amazon Macie sensitive data discovery job on the buckets and review the findings that Macie creates"
+    },
+    {
+     "id": "c",
+     "text": "Write an AWS Lambda function with regular expressions that reads every object and run it for all 60 buckets"
+    },
+    {
+     "id": "d",
+     "text": "Turn on AWS CloudTrail data events for the buckets and search the logged events for PII"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Amazon Macie is a data security service that discovers sensitive data by using machine learning and pattern matching. It detects many sensitive data types, including personally identifiable information and credentials data. Macie can run sensitive data discovery jobs on S3 objects and creates a sensitive data finding with a report of what it found and where, so no scanning code has to be written.",
+   "whyWrong": {
+    "a": "S3 Inventory lists objects and reports on properties such as replication and encryption status. It does not scan object contents for sensitive data.",
+    "c": "Custom code with regular expressions must be written, tested, run at scale, and maintained, and it covers only the patterns the team writes. Macie already provides managed detection of sensitive data types.",
+    "d": "CloudTrail data events record S3 activity. They do not classify the contents of objects, so they cannot show which buckets hold sensitive data."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html"
+   ]
+  },
+  {
    "id": "saa-d2-0001",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -7709,6 +7975,514 @@
    ]
   },
   {
+   "id": "saa-d2-0184",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "single",
+   "stem": "A company runs an order application that emits an event each time an order changes state. Three separate teams build services that each need only some of those events, and the teams want to add or remove their own consumers without changing the order application. The company wants a loosely coupled, event-driven design with the LEAST operational overhead. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Write the events to a single Amazon RDS table and give each team a database user that reads the table"
+    },
+    {
+     "id": "b",
+     "text": "Run a dedicated Amazon EC2 instance that receives every event and calls each team's service directly with an HTTP request"
+    },
+    {
+     "id": "c",
+     "text": "Publish the events to an Amazon EventBridge event bus and let each team subscribe to the events it needs"
+    },
+    {
+     "id": "d",
+     "text": "Store the events in an Amazon S3 bucket and have each team poll the bucket on a schedule for new objects"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Amazon EventBridge is a service for building event-driven applications. An event bus routes events to subscribers that the teams create, so the order application only publishes events and each team chooses what it receives. Event-driven architecture is a style of building loosely coupled systems that work together by emitting and responding to events. EventBridge is a serverless service.",
+   "whyWrong": {
+    "a": "A shared table couples the teams to one schema and requires each team to poll for changes. It does not route events to subscribers, so it is not a loosely coupled event-driven design.",
+    "b": "The order application and the teams stay tightly coupled through one instance that must know every consumer. A team change means changing and operating that instance, which is the overhead the company wants to avoid.",
+    "d": "Polling a bucket makes each team write its own scheduling and filtering logic. This is not an event-driven design, because nothing routes only the needed events to each consumer."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0185",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EC2 Auto Scaling",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company hosts a stateless web application on one large Amazon EC2 instance. Traffic varies during the day and the instance is a single point of failure. A solutions architect must make the application handle changes in demand and keep serving users if an instance fails. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Resize the instance to a larger instance type and take a daily snapshot of its root volume"
+    },
+    {
+     "id": "b",
+     "text": "Run a second large instance in the same Availability Zone and point users to its public IP address when needed"
+    },
+    {
+     "id": "c",
+     "text": "Attach an additional Amazon EBS volume to the instance to increase its storage capacity"
+    },
+    {
+     "id": "d",
+     "text": "Create an Auto Scaling group of EC2 instances behind an Application Load Balancer and add scaling policies"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Amazon EC2 Auto Scaling keeps the number of instances between the minimum and maximum that you set and, with scaling policies, adds or removes instances as demand changes. It replaces terminated or impaired instances. Elastic Load Balancing distributes traffic to healthy instances, and Auto Scaling registers and deregisters instances from the load balancer automatically. This scales out with no single instance to fail.",
+   "whyWrong": {
+    "a": "A larger instance is vertical scaling and still leaves one instance as a single point of failure. A snapshot helps recovery of data but does not keep the application serving users during a failure.",
+    "b": "A manually started second instance is not automatic and depends on someone sharing a new public address with users. Both instances share one Availability Zone, so a zone-level problem would affect both.",
+    "c": "More storage does not change how many instances serve requests or handle a failure. The requirement is about scaling with demand and availability, not about disk capacity."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0186",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon CloudFront",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company serves images and downloadable files from an Amazon S3 bucket in us-east-1 to users around the world. Users far from that Region report slow downloads. The company wants to reduce latency for these users without moving the content or changing the application code. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon CloudFront distribution that uses the S3 bucket as its origin and serve the content through the distribution"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon Route 53 weighted routing policy that sends users to different prefixes in the same bucket"
+    },
+    {
+     "id": "c",
+     "text": "Increase the size of the Amazon EBS volumes that are attached to the instances in us-east-1"
+    },
+    {
+     "id": "d",
+     "text": "Move the application to a larger Amazon EC2 instance type in us-east-1"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon CloudFront delivers content through a worldwide network of data centers called edge locations. When a user requests content that CloudFront serves, the request is routed to the edge location that provides the lowest latency. An S3 bucket can be the origin, so the content stays where it is and users receive it from a nearby location.",
+   "whyWrong": {
+    "b": "Weighted routing splits traffic in proportions that you specify. It does not put the content closer to users, and every request would still travel to the bucket's Region.",
+    "c": "The content is stored in S3, not on EBS volumes, and volume size does not change the distance between users and the Region. This does not address the latency for distant users.",
+    "d": "A larger instance does not apply, because the files are served from the bucket. Whatever the instance size, a distant user still reaches the content in us-east-1 over the same path."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0187",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon ECS"
+   ],
+   "type": "single",
+   "stem": "A company packages a web application as a container image. The company wants to run six copies of the container and have failed copies replaced automatically. The company does not need Kubernetes compatibility and wants to use an AWS managed container orchestrator. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon S3 bucket that stores the container image and start the containers from a cron job"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon ECS service with a desired count of six tasks and place it behind an Application Load Balancer"
+    },
+    {
+     "id": "c",
+     "text": "Create an AWS Lambda function that starts one new task each minute until six tasks are running"
+    },
+    {
+     "id": "d",
+     "text": "Run the containers directly on one Amazon EC2 instance and restart a failed container manually"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "An Amazon ECS service runs and maintains a desired number of tasks. If one of the tasks fails or stops, the ECS service scheduler launches another instance of the task definition to replace it, which helps maintain the desired number of tasks. A service can also run behind a load balancer that distributes traffic across its tasks.",
+   "whyWrong": {
+    "a": "S3 can store a container image only as a file, and a cron job is not an orchestrator. Nothing here maintains six running copies or replaces a failed one.",
+    "c": "A Lambda function that launches tasks on a timer must also track failures and count running tasks. An ECS service does this through its scheduler, so custom code adds work.",
+    "d": "Manual restarts on one instance do not provide automatic replacement, and the single instance is a single point of failure. The company asked for a managed orchestrator."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0188",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon SNS",
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "A company publishes each new invoice as a message. Two independent applications, billing and reporting, must each process every invoice at their own pace. A slowdown or outage in one application must not delay the other, and no invoice may be lost. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Publish to an Amazon SNS topic and subscribe both applications by email so that each reads its own copy"
+    },
+    {
+     "id": "b",
+     "text": "Have the producer call the billing application first and then call the reporting application"
+    },
+    {
+     "id": "c",
+     "text": "Publish to an Amazon SNS topic and subscribe a separate Amazon SQS queue for each application"
+    },
+    {
+     "id": "d",
+     "text": "Publish to one Amazon SQS queue that both applications read from so that each message is processed once"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "In the fanout pattern, an Amazon SNS topic delivers each published message to every subscribed Amazon SQS queue. Each application reads from its own queue, so it receives every invoice and works at its own speed. Messages wait in the queue while an application is slow or down, which isolates the two applications from each other.",
+   "whyWrong": {
+    "a": "Email subscriptions are application-to-person messaging that delivers to email addresses, not to the billing and reporting applications. They offer no queue that holds messages until each application is ready, so an outage would not be buffered.",
+    "b": "Calling the applications in sequence couples the producer to both. A slowdown or outage in billing delays or blocks the call to reporting, which the company wants to avoid.",
+    "d": "With one shared queue, a message that one consumer receives becomes invisible to other consumers, so each invoice is processed by only one of the two applications. That breaks the requirement that both process every invoice."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+    "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0189",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "single",
+   "stem": "A company runs the same web application in us-east-1 and eu-west-1 behind Application Load Balancers. The company wants Amazon Route 53 to answer each DNS query with the Region that gives the user the lowest network latency. Which routing policy should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Weighted routing with equal weights for both Regions"
+    },
+    {
+     "id": "b",
+     "text": "Simple routing with one record for the application"
+    },
+    {
+     "id": "c",
+     "text": "Failover routing with us-east-1 as the primary"
+    },
+    {
+     "id": "d",
+     "text": "Latency-based routing with a record for each Region"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "If an application is hosted in multiple AWS Regions, latency-based routing can improve performance by serving requests from the Region with the lowest latency. You create latency records for the resources in each Region, and Route 53 responds to a DNS query with the record for the Region that has the lowest latency for that user.",
+   "whyWrong": {
+    "a": "Weighted routing divides traffic in the proportions that you specify, regardless of where the user is. Users near one Region would still be sent to the other about half of the time.",
+    "b": "Simple routing is for a single resource that performs a given function for the domain. It does not choose between two Regions by latency.",
+    "c": "Failover routing is for active-passive failover, so traffic goes to the primary while it is available. It does not choose a Region by latency, so users would all be sent to us-east-1."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0190",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "single",
+   "stem": "A company must set up disaster recovery for an application in a second Region. The plan requires the data to be replicated continuously, and the application servers in the recovery Region should stay switched off during normal operation. During a disaster the servers are started and the application serves traffic. Which disaster recovery strategy matches this plan?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pilot light, with the core infrastructure provisioned and replicated in the second Region"
+    },
+    {
+     "id": "b",
+     "text": "Backup and restore, with the application redeployed from backups in the second Region"
+    },
+    {
+     "id": "c",
+     "text": "Multi-site active/active, with the application serving traffic from both Regions"
+    },
+    {
+     "id": "d",
+     "text": "Warm standby, with a scaled-down copy of the application running in the second Region"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "With the pilot light approach, you replicate your data to another Region and provision a copy of your core workload infrastructure. Resources that support data replication, such as databases and object storage, are always on. Other elements, such as application servers, are loaded with code and configuration but are switched off until a failover is invoked or testing takes place.",
+   "whyWrong": {
+    "b": "Backup and restore requires you to redeploy the infrastructure, configuration and application code in the recovery Region from backups. The plan calls for continuous replication and a ready copy of the core infrastructure.",
+    "c": "Multi-site active/active runs the workload simultaneously in multiple Regions and serves traffic from all of them. The plan keeps the application servers switched off, so this does not match.",
+    "d": "Warm standby keeps a scaled-down but fully functional copy of the environment running in the other Region. The plan keeps the application servers switched off, which is the pilot light approach."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0191",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "single",
+   "stem": "A company hosts a website in us-east-1 with a standby copy in us-west-2. The company wants Amazon Route 53 to return the us-east-1 endpoint normally and return the us-west-2 endpoint automatically when the us-east-1 endpoint is unhealthy. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a geolocation record for each endpoint and update the record manually if us-east-1 fails"
+    },
+    {
+     "id": "b",
+     "text": "Create failover records for both endpoints and associate a Route 53 health check with the primary record"
+    },
+    {
+     "id": "c",
+     "text": "Create latency records for both endpoints with no health check"
+    },
+    {
+     "id": "d",
+     "text": "Create two weighted records with equal weights and monitor the endpoints in the console"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Route 53 health checks monitor the health and performance of web applications, web servers and other resources. Failover routing is the policy to use when you want active-passive failover. A health check on the primary record lets Route 53 detect that the primary endpoint is unhealthy and answer with the secondary endpoint, with no manual step.",
+   "whyWrong": {
+    "a": "Geolocation chooses by user location, and a manual update means the change happens only after someone notices the failure. The requirement is an automatic change.",
+    "c": "Latency records choose by latency, and without a health check Route 53 has no way to know that an endpoint is unhealthy. The us-west-2 endpoint would not be selected because of a failure.",
+    "d": "Equal weights send traffic to both endpoints at all times, not just during a failure, and monitoring in the console does not change what Route 53 returns. The failover is not automatic."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0192",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "single",
+   "stem": "A company has an Auto Scaling group of 40 Amazon EC2 instances behind a load balancer. The company created a new launch template version with an updated Amazon Machine Image (AMI) and must replace the running instances with instances that use it. The replacement should be done in a rolling fashion with the LEAST manual effort. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a second Auto Scaling group by hand for each instance and remove the old group"
+    },
+    {
+     "id": "b",
+     "text": "Terminate all 40 instances at the same time so that the group launches replacements from the new version"
+    },
+    {
+     "id": "c",
+     "text": "Start an instance refresh on the Auto Scaling group to replace the instances in a rolling fashion"
+    },
+    {
+     "id": "d",
+     "text": "Connect to each instance over SSH and install the updated software by hand"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "The instance refresh feature of Amazon EC2 Auto Scaling provides a mechanism to update the instances in a group in a rolling fashion. Deploying a new AMI across the group is an example use case: create a launch template version with the change, then start an instance refresh to roll out the update and replace the instances.",
+   "whyWrong": {
+    "a": "Creating groups by hand for each instance is a large manual task and does not replace instances in a rolling fashion within the existing group. An instance refresh does this for the group.",
+    "b": "Terminating every instance at once removes all capacity at the same time, so the application would be unavailable until replacements start. The requirement is a rolling replacement.",
+    "d": "Updating 40 instances by hand is the manual effort the company wants to avoid, and it changes running instances instead of replacing them with ones from the new AMI."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0193",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Service Quotas"
+   ],
+   "type": "single",
+   "stem": "A company plans a launch that will need more AWS resources in one Region than the default limits allow. A solutions architect must check the current limits for several AWS services from one place and request increases where they are too low. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon CloudWatch dashboard that shows the default limits as widgets"
+    },
+    {
+     "id": "b",
+     "text": "Run a scheduled AWS Lambda function that increases each limit when it is reached"
+    },
+    {
+     "id": "c",
+     "text": "Open a separate request on each service's console without checking the current limits"
+    },
+    {
+     "id": "d",
+     "text": "Use Service Quotas to view the quotas for the services and request increases"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "With Service Quotas, you can view and manage the quotas for AWS services from a central location. Quotas, also called limits, are the maximum values for the resources, actions and items in an account. Service Quotas enables you to look up your quotas and to request increases. Support might approve, deny or partially approve a request.",
+   "whyWrong": {
+    "a": "A dashboard displays CloudWatch information. The Service Quotas page describes the place to look up quotas and request increases, so a dashboard is not the way to ask for an increase.",
+    "b": "A function cannot raise a limit by itself, because requests can be approved, denied or partially approved. The request should be made ahead of the launch, not when a limit is already reached.",
+    "c": "This skips the central place that shows the current quotas, so the architect cannot see which ones are too low. Service Quotas gives one place to look up quotas and request increases."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0194",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS CloudFormation"
+   ],
+   "type": "single",
+   "stem": "A company deploys its infrastructure with AWS CloudFormation stacks. During an incident, an engineer changed a security group rule directly in the console. The company wants to find which stack resources no longer match their template definitions. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run drift detection on the CloudFormation stack to find resources whose configuration has changed"
+    },
+    {
+     "id": "b",
+     "text": "Enable a CloudFormation stack policy that blocks all updates to the stack"
+    },
+    {
+     "id": "c",
+     "text": "Delete the stack and create it again from the same template"
+    },
+    {
+     "id": "d",
+     "text": "Create a change set from the unchanged template and apply it to the stack"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Drift detection enables you to detect whether the actual configuration of a stack differs, or has drifted, from its expected configuration. You can run it on a whole stack or on individual resources. A resource has drifted when its actual properties differ from those defined in the template, such as the manually changed security group rule.",
+   "whyWrong": {
+    "b": "A stack policy defines the update actions that can be performed on designated resources during a stack update. It does not report differences, so it is not a way to find changes already made to a resource.",
+    "c": "Recreating the stack does not report which resources had changed, and it replaces resources that may hold data or serve traffic. The company only wants to find the differences.",
+    "d": "A change set previews how proposed changes to a stack might impact running resources. It does not report which resources were changed outside CloudFormation, so it would not find the edited rule."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0195",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "Amazon CloudWatch"
+   ],
+   "type": "multi",
+   "stem": "A company runs a web application behind an Application Load Balancer. A solutions architect wants Amazon CloudWatch alarms that show when registered targets have become unhealthy and when the targets are returning server errors to clients. Which metrics should the architect alarm on? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "The NewConnectionCount metric of the load balancer"
+    },
+    {
+     "id": "b",
+     "text": "The UnHealthyHostCount metric of the load balancer"
+    },
+    {
+     "id": "c",
+     "text": "The ActiveConnectionCount metric of the load balancer"
+    },
+    {
+     "id": "d",
+     "text": "The HTTPCode_Target_5XX_Count metric of the target group"
+    },
+    {
+     "id": "e",
+     "text": "The ProcessedBytes metric of the load balancer"
+    }
+   ],
+   "correct": [
+    "b",
+    "d"
+   ],
+   "explanation": "UnHealthyHostCount reports the number of targets that are considered unhealthy, so an alarm on it shows that targets are failing health checks. HTTPCode_Target_5XX_Count reports the number of HTTP 5XX response codes generated by the targets, which shows that the application is returning server errors. Together they cover target health and target errors.",
+   "whyWrong": {
+    "a": "NewConnectionCount is the total number of new TCP connections established from clients to the load balancer and from the load balancer to targets. It describes connection volume, not health or errors.",
+    "c": "ActiveConnectionCount is the total number of concurrent TCP connections active from clients to the load balancer and from the load balancer to targets. It describes connections, not target health or errors.",
+    "e": "ProcessedBytes is the total number of bytes processed by the load balancer. It measures traffic volume and does not show target health or server errors."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
+   ]
+  },
+  {
    "id": "saa-d3-0001",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -11385,6 +12159,351 @@
    },
    "sources": [
     "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0173",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "Amazon ECS",
+    "AWS Fargate"
+   ],
+   "type": "single",
+   "stem": "A company packages a web application as containers and wants to run them on Amazon ECS. The operations team does not want to provision, configure or scale clusters of virtual machines, and wants to specify only the CPU and memory that each task needs. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Install Docker on a fleet of EC2 instances and start the containers with a user data script"
+    },
+    {
+     "id": "b",
+     "text": "Run the tasks on EC2 instances in an Auto Scaling group that the team patches and scales"
+    },
+    {
+     "id": "c",
+     "text": "Run the tasks and services with AWS Fargate and specify the CPU and memory for each task"
+    },
+    {
+     "id": "d",
+     "text": "Run the tasks on Amazon EC2 instances that the team selects, configures and maintains"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "AWS Fargate is a technology that you use with Amazon ECS to run containers without having to manage servers or clusters of Amazon EC2 instances. You no longer provision, configure or scale clusters of virtual machines. You package the application in containers and specify the CPU and memory requirements for the task or service.",
+   "whyWrong": {
+    "a": "A self-built fleet means the team provisions, configures and scales the virtual machines and the container runtime. This is the cluster management that Fargate removes.",
+    "b": "An Auto Scaling group of container hosts still has to be patched and scaled by the team, so they continue to manage instances. Fargate removes the need to choose server types or decide when to scale a cluster.",
+    "d": "With the Amazon EC2 launch type, you manage the underlying instances directly, including instance selection, configuration and maintenance. The team wants to avoid that work."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0174",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "A web tier accepts image-processing jobs and a separate worker tier processes them. The jobs are independent, the processing is safe to repeat, and the order of processing does not matter. The company expects large bursts of jobs and wants the web tier and the workers to scale independently. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Have the web tier call each worker directly and wait for the worker to finish"
+    },
+    {
+     "id": "b",
+     "text": "Send each job to an Amazon MQ broker that the company creates for this application"
+    },
+    {
+     "id": "c",
+     "text": "Send each job to an Amazon SQS FIFO queue and have the workers receive the jobs from it"
+    },
+    {
+     "id": "d",
+     "text": "Send each job to an Amazon SQS standard queue and have the workers receive the jobs from it"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Amazon SQS provides standard queues as the default queue type, supporting a nearly unlimited number of API calls per second. Standard queues ensure at-least-once delivery, so a message might be delivered more than once and might occasionally arrive out of order. Because the jobs can be safely repeated and order does not matter, a standard queue fits and lets the tiers scale independently.",
+   "whyWrong": {
+    "a": "Direct calls tie the web tier to the workers. A burst or a slow worker would hold up the web tier, while a queue lets each tier scale at its own pace.",
+    "b": "Amazon MQ is a managed message broker service for Apache ActiveMQ Classic and RabbitMQ. The company has no existing broker or protocol requirement, so a queue service fits without running a broker.",
+    "c": "FIFO queues are designed for cases where the order of operations is critical or duplicates cannot be tolerated. The jobs here need neither, so the standard queue is the default type that fits."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0175",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "A company runs a MySQL database on Amazon EC2 instances. The application uses standard MySQL drivers and tools. The company wants a fully managed relational database that stays compatible with MySQL, so the application code does not change, and whose storage grows automatically as needed. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Migrate the database to Amazon Aurora with MySQL compatibility"
+    },
+    {
+     "id": "b",
+     "text": "Keep MySQL on two EC2 instances in separate Availability Zones and manage replication manually"
+    },
+    {
+     "id": "c",
+     "text": "Migrate the data to Amazon DynamoDB and rewrite the application to use its API"
+    },
+    {
+     "id": "d",
+     "text": "Migrate the data to Amazon Redshift and run the application queries on it"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon Aurora is a fully managed relational database engine that is compatible with MySQL and PostgreSQL, so the code, tools and applications that you use with MySQL can be used with Aurora. The underlying storage grows automatically as needed, up to a maximum Aurora cluster volume size of 256 tebibytes (TiB). Aurora also automates database clustering and replication.",
+   "whyWrong": {
+    "b": "Running MySQL on EC2 keeps the administration and replication work with the company. The requirement is a fully managed database, which Aurora automates.",
+    "c": "DynamoDB is a NoSQL database with its own API, so the relational application would have to be rewritten. The company wants the application code to stay the same.",
+    "d": "Amazon Redshift is a data warehouse service. It is not described as a MySQL-compatible database for an application that uses standard MySQL drivers."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+    "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0176",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "single",
+   "stem": "A company has one AWS Direct Connect connection from its data center to a Direct Connect location. The company has VPCs in three AWS Regions and wants the data center to reach all of them privately over this connection, with the LEAST operational overhead. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Peer the VPCs with each other and route data center traffic to the other VPCs through one VPC"
+    },
+    {
+     "id": "b",
+     "text": "Create a Direct Connect gateway and associate it with the VPCs through virtual private gateways or transit gateways"
+    },
+    {
+     "id": "c",
+     "text": "Create a VPC peering connection between the data center and each of the three VPCs"
+    },
+    {
+     "id": "d",
+     "text": "Order a separate Direct Connect connection for each Region and keep each connection dedicated to one VPC"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "With a Direct Connect gateway, you can connect over a private virtual interface through a virtual private gateway to one or more VPCs in any account located in the same or different Regions. You can also associate the gateway with a transit gateway or an AWS Cloud WAN core network. The on-premises data center keeps its single Direct Connect connection, and the gateway reaches the VPCs in the three Regions.",
+   "whyWrong": {
+    "a": "Transitive peering relationships are not supported, so one VPC cannot act as a transit point for traffic between the data center and the other VPCs. Peering does not give this path.",
+    "c": "VPC peering is a networking connection between two VPCs. It does not connect a data center to a VPC, so it cannot replace the connection from the data center.",
+    "d": "A Direct Connect gateway lets one connection reach VPCs in the same or different Regions, so separate connections per Region are unnecessary. They would also add the overhead the company wants to avoid."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways.html",
+    "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0177",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis",
+    "Amazon VPC"
+   ],
+   "type": "single",
+   "stem": "Applications on Amazon EC2 instances in private subnets send records to an Amazon Kinesis data stream. The security team requires that this traffic stays on the Amazon network and that the VPC has no internet gateway, NAT device, VPN connection or Direct Connect connection for it. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Site-to-Site VPN connection and route the traffic through it to Kinesis"
+    },
+    {
+     "id": "b",
+     "text": "Attach an internet gateway to the VPC and give the instances public IP addresses"
+    },
+    {
+     "id": "c",
+     "text": "Create an interface VPC endpoint for Kinesis Data Streams in the VPC"
+    },
+    {
+     "id": "d",
+     "text": "Create a NAT gateway in a public subnet and route the private subnets through it"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "You can connect to Kinesis Data Streams through an interface VPC endpoint, which keeps traffic between your VPC and Kinesis on the Amazon network. Interface VPC endpoints do not require an internet gateway, NAT device, VPN connection or Direct Connect connection. They are powered by AWS PrivateLink, using an elastic network interface with private IP addresses in the VPC.",
+   "whyWrong": {
+    "a": "A VPN connection is also excluded by the requirement, and interface VPC endpoints do not require a VPN connection to reach Kinesis Data Streams.",
+    "b": "An internet gateway is one of the components that the security team does not want in the traffic path. The interface endpoint is described as not requiring an internet gateway.",
+    "d": "A NAT gateway is a NAT device, which the requirement excludes. The interface VPC endpoint is described as not requiring a NAT device."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/vpc.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0178",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS Lake Formation",
+    "AWS Glue"
+   ],
+   "type": "single",
+   "stem": "A company stores data lake data in Amazon S3 and catalogs it in the AWS Glue Data Catalog. Several analyst teams query the data. The company must centrally grant and revoke access to specific tables, columns and rows for each team, in a way that works across the analytics services that the teams use. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enable Amazon Macie on the bucket and have it report which teams read sensitive data"
+    },
+    {
+     "id": "b",
+     "text": "Run AWS Glue jobs that copy a filtered version of the data into a separate bucket for each team"
+    },
+    {
+     "id": "c",
+     "text": "Create IAM policies for each team that allow only particular S3 object prefixes"
+    },
+    {
+     "id": "d",
+     "text": "Use AWS Lake Formation permissions to grant and revoke access on the data and its catalog metadata"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "AWS Lake Formation manages fine-grained access control for data lake data in Amazon S3 and its metadata in the AWS Glue Data Catalog. Its permissions model augments the IAM model and works through a grant or revoke mechanism. Lake Formation permissions are enforced with granular controls at the column, row and cell levels across AWS analytics and machine learning services.",
+   "whyWrong": {
+    "a": "Amazon Macie discovers sensitive data and reports findings. It does not grant or revoke access to tables, columns or rows for the teams.",
+    "b": "AWS Glue is a data integration service for discovering, preparing, moving and integrating data. Copying filtered datasets creates one set of data per team, not central grants and revokes on the original tables.",
+    "c": "IAM policies on object prefixes control access to objects. Lake Formation augments IAM with column-, row- and cell-level permissions on the data and catalog, which prefix-based policies do not provide."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+    "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+    "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0179",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon EMR"
+   ],
+   "type": "single",
+   "stem": "A company runs Apache Hadoop and Apache Spark jobs on premises to process large datasets for analytics. The company wants to run the same open-source frameworks on AWS on a managed cluster platform instead of managing the cluster software itself. Which AWS service should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon EMR, which runs the frameworks on a managed cluster platform"
+    },
+    {
+     "id": "b",
+     "text": "Amazon Redshift, which runs analytic queries in a data warehouse"
+    },
+    {
+     "id": "c",
+     "text": "AWS Lake Formation, which manages permissions on data lake data"
+    },
+    {
+     "id": "d",
+     "text": "Amazon DynamoDB, which stores items in tables for operational workloads"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon EMR is a managed cluster platform that simplifies running big data frameworks, such as Apache Hadoop and Apache Spark, on AWS to process and analyze vast amounts of data. The company can keep the open-source frameworks it already uses and use the managed platform for the cluster.",
+   "whyWrong": {
+    "b": "Amazon Redshift is a fully managed, petabyte-scale data warehouse service. It is not the managed platform for running existing Hadoop and Spark jobs.",
+    "c": "AWS Lake Formation manages access control for data lake data. It does not run Hadoop or Spark jobs.",
+    "d": "Amazon DynamoDB is a serverless NoSQL database for operational workloads. It is not a cluster platform for Hadoop and Spark."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
+    "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0180",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "single",
+   "stem": "An application runs in an Amazon EC2 Auto Scaling group. New instances take a long time to boot and initialize before they can serve traffic, so users see higher latency during scale-out events. The company wants instances to be ready more quickly when the group scales out. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start an instance refresh on the group each time load increases"
+    },
+    {
+     "id": "b",
+     "text": "Add a warm pool of pre-initialized instances to the Auto Scaling group"
+    },
+    {
+     "id": "c",
+     "text": "Set a default instance warmup for the group"
+    },
+    {
+     "id": "d",
+     "text": "Create a scheduled scaling action that changes the group size at a set time"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A warm pool is a pool of pre-initialized EC2 instances that sits alongside an Auto Scaling group. When the application needs to scale out, the group can draw on the warm pool to meet its new desired capacity. This helps make sure that instances are ready to quickly start serving traffic, which speeds up the response to a scale-out event.",
+   "whyWrong": {
+    "a": "An instance refresh replaces instances in the group in a rolling fashion, for example to deploy a new AMI. It is not triggered by load and does not shorten the time to serve traffic.",
+    "c": "The default instance warmup controls how long a new instance is considered warming up for metrics and scaling decisions. It does not prepare instances in advance, so boot time stays the same.",
+    "d": "Scheduled scaling changes the group size at times that you set. The instances that it launches still boot and initialize from scratch, so their startup time is the same."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
    ]
   },
   {
@@ -15675,6 +16794,511 @@
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html",
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0188",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company must retain compliance records in Amazon S3 for many years. The records are rarely accessed. When they are needed, no part of the data has to be available in real time or within minutes. The company wants to choose the S3 storage class that is designed for archiving data that rarely needs to be accessed. Which storage class should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "S3 Glacier Flexible Retrieval, with retrieval of archived objects in minutes or hours"
+    },
+    {
+     "id": "b",
+     "text": "S3 Standard, the default class for frequently accessed objects"
+    },
+    {
+     "id": "c",
+     "text": "S3 Glacier Deep Archive, for long-term archives that are rarely accessed"
+    },
+    {
+     "id": "d",
+     "text": "S3 Glacier Instant Retrieval, with millisecond access to archived objects"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "The S3 Glacier storage classes are designed for low-cost, long-term data storage and archiving. S3 Glacier Deep Archive is the class to use for archiving data that rarely needs to be accessed. Data in this class is archived and is not available for real-time access, which matches records that do not need to be available in real time or within minutes.",
+   "whyWrong": {
+    "a": "S3 Glacier Flexible Retrieval is for archives where portions of the data might need to be retrieved in minutes. The company has no need to retrieve any part within minutes.",
+    "b": "S3 Standard is the default storage class for objects in S3. It is not the class designed for archiving data that rarely needs to be accessed.",
+    "d": "S3 Glacier Instant Retrieval is for long-term, rarely accessed data that requires milliseconds retrieval, and its data is available for real-time access. The company does not need millisecond access."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0189",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "single",
+   "stem": "A company keeps full Amazon EBS snapshots of its volumes for audit purposes. The snapshots must be kept for more than a year and are rarely accessed. The company wants to reduce the snapshot storage cost while keeping the snapshots available to restore when an audit requires it. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Copy each snapshot to the same Region a second time"
+    },
+    {
+     "id": "b",
+     "text": "Keep the snapshots in the standard tier and add a tag that marks them as archived"
+    },
+    {
+     "id": "c",
+     "text": "Delete all but the most recent snapshot of each volume"
+    },
+    {
+     "id": "d",
+     "text": "Move the snapshots to the Amazon EBS Snapshots Archive tier"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Amazon EBS Snapshots Archive moves a full snapshot from the standard tier to the archive tier. It offers up to 75 percent lower snapshot storage costs for snapshots that you plan to store for 90 days or longer and that you rarely need to access. When an archived snapshot is needed, you restore it from the archive tier to the standard tier and use it like any other snapshot.",
+   "whyWrong": {
+    "a": "A second copy in the standard tier adds snapshot storage instead of reducing it. The saving is described for snapshots that are moved to the archive tier.",
+    "b": "A tag does not change the tier in which the snapshot is stored, so the storage cost stays the same. The lower cost applies to snapshots that are moved to the archive tier.",
+    "c": "Deleting snapshots removes data that the company must keep for the audit. The requirement is to keep the snapshots available to restore, at a lower cost."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0190",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company enabled S3 Versioning on a bucket that holds frequently updated documents. Old versions of each document have accumulated and increase storage costs. The company wants to permanently delete the noncurrent versions of each document automatically after a set number of days, with the LEAST operational effort. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an S3 Lifecycle rule that expires noncurrent versions after the set number of days"
+    },
+    {
+     "id": "b",
+     "text": "Create an S3 Lifecycle rule that expires the current version of each object after the set number of days"
+    },
+    {
+     "id": "c",
+     "text": "Delete the bucket each month and create it again with the same name"
+    },
+    {
+     "id": "d",
+     "text": "Write a script that lists all object versions each week and deletes the old ones"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A versioning-enabled bucket has one current version and zero or more noncurrent versions for each object. S3 Lifecycle configurations can include rules that act on noncurrent versions, such as the NoncurrentVersionExpiration action with a number of days. A lifecycle rule applies automatically, so no script or manual work is needed.",
+   "whyWrong": {
+    "b": "Expiring the current version acts on the latest version of each document, not on the old noncurrent versions. In a versioning-enabled bucket this does not target the accumulated old versions.",
+    "c": "Deleting the bucket removes the current documents as well as the old versions. This is not a way to remove only the noncurrent versions.",
+    "d": "A weekly script must be written, scheduled and maintained by the company. A lifecycle rule performs the same deletion automatically within S3."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0191",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs an in-memory analytics engine that loads very large datasets entirely into memory to process them. The company wants to choose the Amazon EC2 instance family that is designed for this kind of workload. Which instance family should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Compute optimized instances for compute-bound workloads"
+    },
+    {
+     "id": "b",
+     "text": "Memory optimized instances for workloads that process large datasets"
+    },
+    {
+     "id": "c",
+     "text": "Accelerated computing instances that use hardware co-processors"
+    },
+    {
+     "id": "d",
+     "text": "General purpose instances that balance compute, memory and networking"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Memory optimized instances are designed to deliver fast performance for workloads that process large datasets in memory. An analytics engine that loads whole datasets into memory is such a workload. The instance types page lists memory optimized as its own category of instance types.",
+   "whyWrong": {
+    "a": "Compute optimized instances are a separate category of instance types. The category designed for workloads that process large data sets in memory is memory optimized.",
+    "c": "Accelerated computing instances use hardware accelerators or co-processors, for functions such as floating point calculations, graphics processing or data pattern matching. They are not the family designed for in-memory datasets.",
+    "d": "General purpose instances are a separate category of instance types. Memory optimized instances are the category designed for workloads that process large data sets in memory."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0192",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon EC2 Auto Scaling",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs stateless image-processing workers in an Auto Scaling group. The jobs can be interrupted and restarted, and the company is flexible about when they run. The company wants to reduce the compute cost of the group while keeping the ability to scale. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run all workers on On-Demand Instances in a fixed-size Auto Scaling group"
+    },
+    {
+     "id": "b",
+     "text": "Use Spot Instances for the stateful database nodes that the workers write to"
+    },
+    {
+     "id": "c",
+     "text": "Configure the Auto Scaling group to launch Spot Instances and On-Demand Instances across multiple instance types"
+    },
+    {
+     "id": "d",
+     "text": "Run all workers on a single large On-Demand Instance and stop it when idle"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "An Auto Scaling group can launch and scale a fleet of On-Demand Instances and Spot Instances. Spot Instances are spare capacity at steep discounts compared to On-Demand prices, and they are a cost-effective choice if you are flexible about when applications run and if they can be interrupted. Stateless workers that can be restarted are a fit.",
+   "whyWrong": {
+    "a": "A fixed-size group of On-Demand Instances does not scale and does not use Spot Instances, which are a cost-effective choice for applications that are flexible about when they run and can be interrupted.",
+    "b": "Database nodes are stateful and are not the interruptible, flexible workload for which Spot Instances are described. The stateless workers are the ones that suit Spot capacity.",
+    "d": "One large instance gives up the ability to scale out and is a single point of failure. It does not use Spot capacity, which is the described discount option for flexible, interruptible work."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0193",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Savings Plans"
+   ],
+   "type": "single",
+   "stem": "A company runs a steady amount of compute across Amazon EC2 instances of different families and sizes, in several Regions, and also uses AWS Fargate and AWS Lambda. The company can commit to a consistent hourly amount of compute usage for three years and wants lower prices than On-Demand rates without being tied to one instance family or Region. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Keep paying On-Demand rates and review usage each month"
+    },
+    {
+     "id": "b",
+     "text": "Run all of the compute on Spot Instances"
+    },
+    {
+     "id": "c",
+     "text": "Purchase a SageMaker AI Savings Plan for the hourly commitment"
+    },
+    {
+     "id": "d",
+     "text": "Purchase a Compute Savings Plan for the hourly commitment"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Savings Plans give savings beyond On-Demand rates in exchange for a commitment to a specified amount of compute usage, measured per hour, for one or three years. Compute Savings Plans provide lower prices on EC2 usage regardless of instance family, size, operating system, tenancy or Region. They also apply to AWS Fargate and AWS Lambda usage.",
+   "whyWrong": {
+    "a": "On-Demand rates are the rates that Savings Plans are measured against. Paying them and reviewing usage gives no savings, while the company can commit to a consistent hourly amount.",
+    "b": "Spot Instances are a cost-effective choice for applications that are flexible about when they run and can be interrupted. The company has steady usage that it can commit to, and Compute Savings Plans also apply to its Fargate and Lambda usage.",
+    "c": "SageMaker AI Savings Plans lower prices for SageMaker AI instance usage. They do not cover the EC2, Fargate and Lambda usage that the company has."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0194",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "AWS Cost and Usage Report"
+   ],
+   "type": "single",
+   "stem": "A company applies a CostCenter tag to its AWS resources to see the cost of each department. Several days later, the tag does not appear in the cost allocation reports. A solutions architect must make the tag available for cost allocation. What should the architect do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Activate the CostCenter tag key as a cost allocation tag in the Billing and Cost Management console"
+    },
+    {
+     "id": "b",
+     "text": "Create the tag again with different capitalization in the tag key"
+    },
+    {
+     "id": "c",
+     "text": "Apply the same CostCenter tag again to every resource"
+    },
+    {
+     "id": "d",
+     "text": "Wait several weeks, because user-defined tags appear in the reports without any action"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "For user-defined tags to appear on billing reports, you must activate them as cost allocation tags in the Billing and Cost Management console. Activating or deactivating a tag key affects all tag values that share the same key. After you apply the tags to resources and activate the keys, it can take up to 24 hours for the keys to appear on the cost allocation tags page.",
+   "whyWrong": {
+    "b": "Tag keys are case sensitive, so a differently capitalized key is a different tag. A new key would still need to be activated, and the existing CostCenter key would remain unactivated.",
+    "c": "Applying the tag to resources is needed, but the company has already done it. The tag still must be activated before it appears on the billing reports.",
+    "d": "User-defined tags do not appear on their own. Tags must be activated to appear on billing reports, and the delay after activation is up to 24 hours."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0195",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "An application reads items from an Amazon DynamoDB table with eventually consistent reads. DynamoDB response times of a few milliseconds are no longer enough, and the application now requires response times in microseconds. The company wants a caching service that is compatible with DynamoDB and keeps the application changes small. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on auto scaling for the read capacity of the table"
+    },
+    {
+     "id": "b",
+     "text": "Create a DynamoDB Accelerator (DAX) cluster in front of the table"
+    },
+    {
+     "id": "c",
+     "text": "Place an Amazon CloudFront distribution in front of the table"
+    },
+    {
+     "id": "d",
+     "text": "Move the data to Amazon Redshift and read it with SQL queries"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "DynamoDB response times can in most cases be measured in single-digit milliseconds. For use cases that require response times in microseconds, DynamoDB Accelerator (DAX) delivers fast response times for accessing eventually consistent data. DAX is a DynamoDB-compatible caching service that provides fast in-memory performance, so the application keeps using DynamoDB.",
+   "whyWrong": {
+    "a": "Auto scaling adjusts read capacity. DynamoDB response times are in most cases single-digit milliseconds, and DAX is the service for use cases that need response times in microseconds.",
+    "c": "CloudFront delivers web content through edge locations. It is not a DynamoDB-compatible cache, and DAX is the service for DynamoDB use cases that need microsecond response times.",
+    "d": "Amazon Redshift is a data warehouse service. Moving the data there changes the data store and query model, and it is not described as an in-memory cache for DynamoDB."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0196",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs a read-heavy reporting workload against its Amazon RDS for MySQL primary DB instance. The reports slow down the production writes. The company wants to move the reporting reads away from the primary with the LEAST changes to the database design. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Export the database to Amazon S3 each hour and run the reports from the export"
+    },
+    {
+     "id": "b",
+     "text": "Increase the number of connections that the primary allows"
+    },
+    {
+     "id": "c",
+     "text": "Create an Amazon RDS read replica and point the reporting queries at the read replica"
+    },
+    {
+     "id": "d",
+     "text": "Create a read replica and route both the writes and the reports to it"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "A read replica is a read-only copy of a DB instance. You can reduce the load on your primary DB instance by routing queries from your applications to the read replica. This lets you scale out beyond the capacity constraints of a single DB instance for read-heavy workloads. Amazon RDS updates the replica with the asynchronous replication method of the DB engine.",
+   "whyWrong": {
+    "a": "Hourly exports add a data pipeline to build and run, and the reports would use stale data. A read replica is updated whenever the primary changes and needs no export.",
+    "b": "Allowing more connections does not move read work off the primary DB instance. The read replica is the feature described for directing read traffic away from it.",
+    "d": "A read replica operates as a DB instance that allows only read-only connections. Writes sent to it would fail, so the production writes must continue to go to the primary."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0197",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "A company has an e-commerce database on Amazon Aurora whose load changes suddenly and unpredictably. The company wants the database capacity to adjust automatically to application demand and wants to pay only for the resources that the DB cluster consumes. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use the largest provisioned DB instance size at all times"
+    },
+    {
+     "id": "b",
+     "text": "Resize the DB instance by hand when the load increases"
+    },
+    {
+     "id": "c",
+     "text": "Move the data to Amazon S3 and query it with a custom application"
+    },
+    {
+     "id": "d",
+     "text": "Use Aurora Serverless so that capacity is adjusted automatically with demand"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Aurora Serverless is an on-demand, autoscaling configuration for Amazon Aurora. It automates monitoring the workload and adjusting the capacity of the database, and capacity is adjusted automatically based on application demand. You are charged only for the resources that your DB clusters consume. It is useful for variable workloads with sudden, unpredictable increases in activity.",
+   "whyWrong": {
+    "a": "A largest-size instance always provides the same, large capacity whether or not it is needed. It does not adjust capacity to demand or limit what the company pays to what the cluster consumes.",
+    "b": "Manual resizing depends on someone noticing the load, and RDS modifications can cause downtime when the instance must reboot. Aurora Serverless adjusts the capacity automatically.",
+    "c": "S3 is object storage, not an Aurora database. A custom application would replace the database the e-commerce site relies on, rather than automatically scaling it."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0198",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "single",
+   "stem": "A company must transfer large amounts of data from its data center to Amazon S3 and its VPCs every day. The company wants a dedicated link from its network to AWS that bypasses internet service providers in the network path. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use AWS Direct Connect with virtual interfaces to S3 and the VPCs"
+    },
+    {
+     "id": "b",
+     "text": "Use AWS Global Accelerator to move the data to S3"
+    },
+    {
+     "id": "c",
+     "text": "Use a VPC peering connection from the data center to the VPCs"
+    },
+    {
+     "id": "d",
+     "text": "Use Amazon CloudFront to deliver the data to the VPCs"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Direct Connect links your internal network to a Direct Connect location over a standard Ethernet fiber-optic cable. With this connection, you can create virtual interfaces directly to public AWS services, such as Amazon S3, or to Amazon VPC, bypassing internet service providers in your network path. A Direct Connect location gives access to AWS in its associated Region.",
+   "whyWrong": {
+    "b": "AWS Global Accelerator provides static IP addresses that are anycast from the AWS edge network. It is not described as a dedicated link from a data center that bypasses internet service providers.",
+    "c": "VPC peering is a networking connection between two VPCs. A data center is not a VPC, so peering cannot provide a link from the company's network.",
+    "d": "Amazon CloudFront delivers content to users through edge locations. It is not a dedicated link from a data center to S3 and VPCs."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+    "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0199",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "single",
+   "stem": "A company registered the domain example.com and hosts the zone in Amazon Route 53. The company wants requests for the root domain example.com, not only for a subdomain, to reach an Application Load Balancer. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a CNAME record for www.example.com and use only that name"
+    },
+    {
+     "id": "b",
+     "text": "Create an alias record for example.com that routes traffic to the load balancer"
+    },
+    {
+     "id": "c",
+     "text": "Create a latency record for example.com that has no value"
+    },
+    {
+     "id": "d",
+     "text": "Create a CNAME record for example.com that points to the load balancer's DNS name"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Route 53 alias records let you route traffic to selected AWS resources. Unlike a CNAME record, you can create an alias record at the top node of a DNS namespace, also known as the zone apex. For example, if you register example.com, the zone apex is example.com. You cannot create a CNAME record for example.com, but you can create an alias record for it.",
+   "whyWrong": {
+    "a": "A record for www.example.com serves only that subdomain. The company wants requests for the root domain example.com to reach the load balancer as well.",
+    "c": "A latency record without a value does not send traffic anywhere. The record needs a target, and the apex target is set with an alias record.",
+    "d": "You can't create a CNAME record at the zone apex. The apex of example.com is the top node of the namespace, so an alias record is used instead."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
    ]
   }
  ]

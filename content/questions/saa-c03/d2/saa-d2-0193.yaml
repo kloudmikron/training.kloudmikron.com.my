@@ -1,0 +1,39 @@
+id: "saa-d2-0193"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k10"
+services:
+  - "Service Quotas"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company plans a launch that will need more AWS resources in one Region than the default limits allow. A solutions architect must check the current limits for several AWS services from one place and request increases where they are too low. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon CloudWatch dashboard that shows the default limits as widgets"
+  - id: "b"
+    text: "Run a scheduled AWS Lambda function that increases each limit when it is reached"
+  - id: "c"
+    text: "Open a separate request on each service's console without checking the current limits"
+  - id: "d"
+    text: "Use Service Quotas to view the quotas for the services and request increases"
+correct:
+  - "d"
+explanation: "With Service Quotas, you can view and manage the quotas for AWS services from a central location. Quotas, also called limits, are the maximum values for the resources, actions and items in an account. Service Quotas enables you to look up your quotas and to request increases. Support might approve, deny or partially approve a request."
+whyWrong:
+  a: "A dashboard displays CloudWatch information. The Service Quotas page describes the place to look up quotas and request increases, so a dashboard is not the way to ask for an increase."
+  b: "A function cannot raise a limit by itself, because requests can be approved, denied or partially approved. The request should be made ahead of the launch, not when a limit is already reached."
+  c: "This skips the central place that shows the current quotas, so the architect cannot see which ones are too low. Service Quotas gives one place to look up quotas and request increases."
+sources:
+  - "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+tags:
+  - "quotas"
+  - "limits"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

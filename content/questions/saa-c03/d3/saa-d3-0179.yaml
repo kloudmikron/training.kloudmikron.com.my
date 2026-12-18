@@ -1,0 +1,43 @@
+id: "saa-d3-0179"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s5"
+services:
+  - "Amazon EMR"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs Apache Hadoop and Apache Spark jobs on premises to process large datasets for analytics. The company wants to run the same open-source frameworks on AWS on a managed cluster platform instead of managing the cluster software itself. Which AWS service should the company use?"
+options:
+  - id: "a"
+    text: "Amazon EMR, which runs the frameworks on a managed cluster platform"
+  - id: "b"
+    text: "Amazon Redshift, which runs analytic queries in a data warehouse"
+  - id: "c"
+    text: "AWS Lake Formation, which manages permissions on data lake data"
+  - id: "d"
+    text: "Amazon DynamoDB, which stores items in tables for operational workloads"
+correct:
+  - "a"
+explanation: "Amazon EMR is a managed cluster platform that simplifies running big data frameworks, such as Apache Hadoop and Apache Spark, on AWS to process and analyze vast amounts of data. The company can keep the open-source frameworks it already uses and use the managed platform for the cluster."
+whyWrong:
+  b: "Amazon Redshift is a fully managed, petabyte-scale data warehouse service. It is not the managed platform for running existing Hadoop and Spark jobs."
+  c: "AWS Lake Formation manages access control for data lake data. It does not run Hadoop or Spark jobs."
+  d: "Amazon DynamoDB is a serverless NoSQL database for operational workloads. It is not a cluster platform for Hadoop and Spark."
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+  - "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+tags:
+  - "big-data"
+  - "hadoop"
+  - "spark"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

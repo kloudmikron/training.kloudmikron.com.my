@@ -1,0 +1,41 @@
+id: "saa-d2-0194"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s1"
+services:
+  - "AWS CloudFormation"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company deploys its infrastructure with AWS CloudFormation stacks. During an incident, an engineer changed a security group rule directly in the console. The company wants to find which stack resources no longer match their template definitions. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Run drift detection on the CloudFormation stack to find resources whose configuration has changed"
+  - id: "b"
+    text: "Enable a CloudFormation stack policy that blocks all updates to the stack"
+  - id: "c"
+    text: "Delete the stack and create it again from the same template"
+  - id: "d"
+    text: "Create a change set from the unchanged template and apply it to the stack"
+correct:
+  - "a"
+explanation: "Drift detection enables you to detect whether the actual configuration of a stack differs, or has drifted, from its expected configuration. You can run it on a whole stack or on individual resources. A resource has drifted when its actual properties differ from those defined in the template, such as the manually changed security group rule."
+whyWrong:
+  b: "A stack policy defines the update actions that can be performed on designated resources during a stack update. It does not report differences, so it is not a way to find changes already made to a resource."
+  c: "Recreating the stack does not report which resources had changed, and it replaces resources that may hold data or serve traffic. The company only wants to find the differences."
+  d: "A change set previews how proposed changes to a stack might impact running resources. It does not report which resources were changed outside CloudFormation, so it would not find the edited rule."
+sources:
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html"
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+tags:
+  - "drift"
+  - "iac"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

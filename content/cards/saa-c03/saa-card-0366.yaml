@@ -1,0 +1,21 @@
+id: "saa-card-0366"
+deck: "SAA-C03/d2/Amazon Route 53"
+bullet: "2.2.k1"
+type: "scenario"
+front: "A streaming company has distribution rights only in some countries and must send queries from Europe to a load balancer in Frankfurt. Which Route 53 routing policy fits?"
+back: "Geolocation routing. It chooses resources by where DNS queries come from, by continent, country or US state, and can limit content to locations where you have distribution rights."
+hint: null
+services:
+  - "Amazon Route 53"
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html"
+compares: []
+alternatives:
+  - answer: "Latency-based routing"
+    note: "Picks the Region with the lowest latency, not the Region that matches the user's location."
+    source: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

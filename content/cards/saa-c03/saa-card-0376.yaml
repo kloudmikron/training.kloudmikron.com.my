@@ -1,0 +1,21 @@
+id: "saa-card-0376"
+deck: "SAA-C03/d3/Amazon DocumentDB"
+bullet: "3.3.s3"
+type: "scenario"
+front: "An application stores JSON documents and uses MongoDB drivers. The company wants a fully managed AWS database service for it. Which service should it consider?"
+back: "Amazon DocumentDB (with MongoDB compatibility). It is a fast, reliable and fully managed database service that is compatible with MongoDB."
+hint: null
+services:
+  - "Amazon DocumentDB"
+sources:
+  - "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+compares: []
+alternatives:
+  - answer: "Run MongoDB yourself on Amazon EC2"
+    note: "Leaves the setup and operation of the database with the company, while DocumentDB is managed."
+    source: "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

@@ -1,0 +1,21 @@
+id: "saa-card-0362"
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.1.k6"
+type: "scenario"
+front: "A database administrator must move an Amazon RDS DB instance to a larger DB instance class. What should the administrator know before choosing a time for the change?"
+back: "Modify the DB instance and set the new class. Some modifications cause downtime because Amazon RDS must reboot the instance, so review the impact first."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html"
+compares: []
+alternatives:
+  - answer: "Test the change on a test instance first"
+    note: "Recommended before changing a production instance, but some modifications still cause downtime when Amazon RDS reboots the instance."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

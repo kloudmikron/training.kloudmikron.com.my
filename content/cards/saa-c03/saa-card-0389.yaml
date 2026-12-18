@@ -1,0 +1,21 @@
+id: "saa-card-0389"
+deck: "SAA-C03/d4/Amazon API Gateway"
+bullet: "4.3.k3"
+type: "scenario"
+front: "A REST API gets many identical requests, and the team wants to reduce calls to the backend endpoint and improve latency. Which API Gateway feature helps?"
+back: "API caching. API Gateway caches endpoint responses for a time-to-live (TTL) period in seconds, and answers matching requests from the cache instead of calling the endpoint."
+hint: null
+services:
+  - "Amazon API Gateway"
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+compares: []
+alternatives:
+  - answer: "Send every request to the backend"
+    note: "Misses the benefit of a cache, since each request calls the endpoint."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

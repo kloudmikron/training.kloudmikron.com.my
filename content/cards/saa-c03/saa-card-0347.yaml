@@ -1,21 +1,21 @@
 id: "saa-card-0347"
-deck: "SAA-C03/d4/AWS Compute Optimizer"
+deck: "SAA-C03/d4/Amazon EBS"
 bullet: "4.1.s2"
 type: "scenario"
-front: "A client enabled AWS Compute Optimizer a few hours ago, but it shows no recommendations for the client's accounts. What should it check?"
-back: "Compute Optimizer does not analyze resources or give recommendations until the account opts in. Resources must also meet requirements and have enough utilization metric data."
+front: "A client's gp3 volume is almost full on an instance that must keep running. It wants to increase the volume size without detaching the volume. What should it do?"
+back: "Request a volume modification with Amazon EBS Elastic Volumes to increase the size, then extend the file system on the instance so it can use the added capacity."
 hint: null
 services:
-  - "AWS Compute Optimizer"
+  - "Amazon EBS"
 sources:
-  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html"
 compares: []
 alternatives:
-  - answer: "Wait a few more days and re-check the console"
-    note: "Ignores the opt-in and the resource requirements, which must be met first."
-    source: "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
-status: "draft"
+  - answer: "Increase the size only, without extending the file system"
+    note: "After a size increase, the file system must also be extended to use the added capacity."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

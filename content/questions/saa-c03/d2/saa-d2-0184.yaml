@@ -1,0 +1,39 @@
+id: "saa-d2-0184"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k5"
+services:
+  - "Amazon EventBridge"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an order application that emits an event each time an order changes state. Three separate teams build services that each need only some of those events, and the teams want to add or remove their own consumers without changing the order application. The company wants a loosely coupled, event-driven design with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Write the events to a single Amazon RDS table and give each team a database user that reads the table"
+  - id: "b"
+    text: "Run a dedicated Amazon EC2 instance that receives every event and calls each team's service directly with an HTTP request"
+  - id: "c"
+    text: "Publish the events to an Amazon EventBridge event bus and let each team subscribe to the events it needs"
+  - id: "d"
+    text: "Store the events in an Amazon S3 bucket and have each team poll the bucket on a schedule for new objects"
+correct:
+  - "c"
+explanation: "Amazon EventBridge is a service for building event-driven applications. An event bus routes events to subscribers that the teams create, so the order application only publishes events and each team chooses what it receives. Event-driven architecture is a style of building loosely coupled systems that work together by emitting and responding to events. EventBridge is a serverless service."
+whyWrong:
+  a: "A shared table couples the teams to one schema and requires each team to poll for changes. It does not route events to subscribers, so it is not a loosely coupled event-driven design."
+  b: "The order application and the teams stay tightly coupled through one instance that must know every consumer. A team change means changing and operating that instance, which is the overhead the company wants to avoid."
+  d: "Polling a bucket makes each team write its own scheduling and filtering logic. This is not an event-driven design, because nothing routes only the needed events to each consumer."
+sources:
+  - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+tags:
+  - "event-driven"
+  - "decoupling"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

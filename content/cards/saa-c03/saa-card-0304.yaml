@@ -2,20 +2,20 @@ id: "saa-card-0304"
 deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.s5"
 type: "scenario"
-front: "A client must delete temporary export files from an Amazon Simple Storage Service (Amazon S3) bucket 7 days after they are created, without writing code or scheduling jobs. What should it implement?"
-back: "An S3 Lifecycle rule with an expiration action set to 7 days. Amazon S3 deletes expired objects on the client's behalf, with no custom automation."
+front: "A client's Amazon Simple Storage Service (Amazon S3) Lifecycle rule moves objects to a colder storage class after 30 days, but thousands of 50 KB objects stay where they are. Why?"
+back: "By default, S3 Lifecycle does not transition objects smaller than 128 KB to any storage class. An object size filter in the transition rule allows smaller objects to transition."
 hint: null
 services:
   - "Amazon S3"
 sources:
-  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
 compares: []
 alternatives:
-  - answer: "A scheduled function that lists and deletes old objects"
-    note: "Works, but the client must write, run, and monitor the function."
-    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
-status: "draft"
+  - answer: "Wait longer for S3 to process the rule"
+    note: "The default small-object behavior blocks these transitions, so waiting does not change the result."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

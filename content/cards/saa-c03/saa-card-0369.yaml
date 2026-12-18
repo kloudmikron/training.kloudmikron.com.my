@@ -1,0 +1,21 @@
+id: "saa-card-0369"
+deck: "SAA-C03/d2/AWS Elastic Beanstalk"
+bullet: "2.2.k7"
+type: "scenario"
+front: "An Elastic Beanstalk application must deploy a new version, and a failed deployment must leave the original instances untouched. Which deployment policy fits?"
+back: "Immutable. Elastic Beanstalk launches a full set of new instances in a separate Auto Scaling group. If they fail health checks, it terminates them and leaves the originals untouched."
+hint: null
+services:
+  - "AWS Elastic Beanstalk"
+sources:
+  - "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
+compares: []
+alternatives:
+  - answer: "All at once"
+    note: "The default for an environment, but it is not the policy described as launching a full set of new instances."
+    source: "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
