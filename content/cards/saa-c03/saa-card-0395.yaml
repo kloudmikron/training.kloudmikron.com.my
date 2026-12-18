@@ -15,8 +15,8 @@ alternatives:
   - answer: "Download the audit reports from AWS Artifact"
     note: "Artifact provides on-demand downloads of AWS security and compliance documents, such as SOC, ISO and PCI reports, that the client can hand to auditors. It means reading reports instead of a service list."
     source: "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

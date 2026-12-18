@@ -14,8 +14,8 @@ alternatives:
   - answer: "Replicate the data into a bucket that each partner owns"
     note: "Replication can copy objects between buckets in different AWS accounts, and the replica owner can be changed to the destination account. The partner then reads its own copy, which duplicates the data."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

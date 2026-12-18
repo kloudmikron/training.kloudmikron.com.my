@@ -2,7 +2,7 @@ id: "saa-card-0435"
 deck: "SAA-C03/d1/AWS KMS"
 bullet: "1.3.k4"
 type: "scenario"
-front: "A client's application encrypts data in one AWS Region and must decrypt that data in a second Region without re-encrypting it or calling AWS KMS in the first Region. What should it use?"
+front: "A client's application encrypts data in one AWS Region and wants to decrypt that data in a second Region, ideally without re-encrypting it or calling AWS KMS in the first Region. What should it use?"
 back: "AWS KMS multi-Region keys. Related keys in different Regions share the same key ID and key material, so any related key can decrypt ciphertext that another one encrypted."
 hint: null
 services:
@@ -14,8 +14,8 @@ alternatives:
   - answer: "Separate single-Region KMS keys, re-encrypting the data when it moves to the second Region"
     note: "Each Region keeps its own key and nothing is shared. The cost is a cross-Region call or re-encrypting data under a different key in each Region, which multi-Region keys avoid."
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

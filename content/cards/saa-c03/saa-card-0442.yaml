@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html"
 compares: []
 alternatives:
-  - answer: "Aurora Serverless v2 reader instances"
+  - answer: "Aurora serverless reader DB instances"
     note: "The reader DB instances can scale their capacity independently of the writer and scale back down after a spike. It changes the capacity of each reader instead of the number of replicas."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

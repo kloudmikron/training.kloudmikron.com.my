@@ -15,8 +15,8 @@ alternatives:
   - answer: "A scheduled AWS CLI s3 sync command that copies the share's folder to the bucket"
     note: "The application keeps writing to its own file server. The sync recursively copies new and updated files, but the client writes, schedules and monitors the job itself."
     source: "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

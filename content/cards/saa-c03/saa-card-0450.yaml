@@ -14,8 +14,8 @@ alternatives:
   - answer: "A zonal Reserved Instance for that Availability Zone"
     note: "A zonal Reserved Instance reserves capacity in the specified Availability Zone, but it is bought for a term, and its discount applies only in that zone and for that instance family and size."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

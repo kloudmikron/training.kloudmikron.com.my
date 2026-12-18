@@ -2,7 +2,7 @@ id: "saa-card-0455"
 deck: "SAA-C03/d4/Amazon Aurora"
 bullet: "4.3.s5"
 type: "scenario"
-front: "A client wants to move an Amazon RDS for MySQL DB instance to Amazon Aurora MySQL and keep writing to the source until the cutover. Which approach fits?"
+front: "A client wants to move an Amazon RDS for MySQL DB instance to Amazon Aurora MySQL and keep writing to the source for as long as possible before the cutover. Which approach fits?"
 back: "Create an Aurora read replica of the RDS for MySQL DB instance. The replica is a DB cluster that replicates from the instance, so the client keeps writing to the instance until it cuts over to the replica."
 hint: null
 services:
@@ -15,8 +15,8 @@ alternatives:
   - answer: "Migrate a DB snapshot of the DB instance to Aurora"
     note: "Amazon RDS restores the snapshot as a new Aurora MySQL DB cluster. It is simple, but writes to the DB instance after the snapshot aren't included."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.RDSMySQL.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

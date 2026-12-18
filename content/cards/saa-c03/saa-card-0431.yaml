@@ -2,7 +2,7 @@ id: "saa-card-0431"
 deck: "SAA-C03/d4/Elastic Load Balancing (ELB)"
 bullet: "4.2.s1"
 type: "scenario"
-front: "Partners of a client accept connections to its TCP service only from fixed IP addresses. Which load balancer type lets the client keep one unchanging address in each Availability Zone?"
+front: "Partners of a client accept connections to its TCP service only from fixed IP addresses. Which load balancer type lets the client give partners IP addresses that do not change?"
 back: "A Network Load Balancer. For an internet-facing one, the client assigns its own Elastic IP address to each subnet, and that address then stays the same."
 hint: null
 services:
@@ -14,8 +14,8 @@ alternatives:
   - answer: "An AWS Global Accelerator accelerator in front of the load balancer"
     note: "Global Accelerator provides two static IPv4 addresses, anycast from the AWS edge network, that stay assigned to the accelerator. It adds another service in front of the load balancer."
     source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -2,7 +2,7 @@ id: "saa-card-0400"
 deck: "SAA-C03/d1/Amazon Cognito"
 bullet: "1.2.k4"
 type: "scenario"
-front: "A client's backend service, with no human user signing in, must call the client's API and be allowed only the access that the API grants to that service. Which Amazon Cognito feature fits?"
+front: "A client's backend service, with no human user signing in, must call the client's API and be allowed only the access that the API grants to that service. Which option fits?"
 back: "A user pool app client that uses the client credentials grant. The service requests an access token from the token endpoint, and the API accepts the token only if it carries the custom scopes defined on a resource server."
 hint: null
 services:
@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon API Gateway IAM authorization, with an IAM policy on the calling service's role"
     note: "The caller signs each request with Signature Version 4 using AWS credentials, and IAM policy allows or denies the API method. It suits callers that run on AWS, but they need AWS credentials and the API gets no OAuth scopes."
     source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-control-access-using-iam-policies-to-invoke-api.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
