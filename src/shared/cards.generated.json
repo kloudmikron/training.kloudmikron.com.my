@@ -11286,6 +11286,54 @@
    ]
   },
   {
+   "id": "saa-card-0456",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "AWS Certificate Manager (ACM)"
+   ],
+   "type": "scenario",
+   "front": "A client wants visitors to reach its web application over HTTPS, with the load balancer decrypting requests before it sends them to the targets, and with a certificate that renews itself. What should it set up?",
+   "back": "An Application Load Balancer with an HTTPS listener that uses a certificate from AWS Certificate Manager (ACM). The listener needs a server certificate and a security policy, and ACM can renew eligible certificates automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+    "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Network Load Balancer with a TLS listener that uses an AWS Certificate Manager (ACM) certificate",
+     "note": "A TLS listener needs at least one server certificate deployed on the load balancer, and certificates provided by ACM and deployed on the load balancer can be renewed automatically.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0457",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Direct Connect",
+    "AWS Transit Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client with one AWS Direct Connect connection wants to reach several VPCs in the same Region, and wants a single gateway to attach them to. What should it use?",
+   "back": "A Direct Connect gateway associated with a transit gateway. A Direct Connect gateway connects your VPCs, and a transit gateway suits multiple VPCs in the same Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Direct Connect gateway associated with each VPC's virtual private gateway",
+     "note": "Each VPC has a virtual private gateway that connects to the Direct Connect gateway through a virtual private gateway association. The gateway uses a private virtual interface to the Direct Connect location, so one connection reaches several VPCs.",
+     "source": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0458",
    "exam": "SAA-C03",
    "domain": "d4",

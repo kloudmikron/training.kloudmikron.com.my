@@ -15,10 +15,10 @@ sources:
 compares: []
 alternatives:
   - answer: "A Network Load Balancer with a TLS listener that uses an AWS Certificate Manager (ACM) certificate"
-    note: "A TLS listener offloads the work of encryption and decryption to the load balancer, and ACM certificates deployed on the load balancer can be renewed automatically."
+    note: "A TLS listener needs at least one server certificate deployed on the load balancer, and certificates provided by ACM and deployed on the load balancer can be renewed automatically."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

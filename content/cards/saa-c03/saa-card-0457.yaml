@@ -15,8 +15,8 @@ alternatives:
   - answer: "A Direct Connect gateway associated with each VPC's virtual private gateway"
     note: "Each VPC has a virtual private gateway that connects to the Direct Connect gateway through a virtual private gateway association. The gateway uses a private virtual interface to the Direct Connect location, so one connection reaches several VPCs."
     source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
