@@ -9954,6 +9954,29 @@
    ]
   },
   {
+   "id": "saa-card-0395",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Artifact"
+   ],
+   "type": "scenario",
+   "front": "A client's auditors ask which AWS services it uses are covered by compliance programs such as SOC and PCI DSS, which is part of AWS's security of the cloud. Where should the client check?",
+   "back": "The AWS Services in Scope by Compliance Program page. AWS is responsible for protecting the infrastructure that runs its services, and third-party auditors test and verify that security as part of the compliance programs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+    "https://aws.amazon.com/compliance/services-in-scope/"
+   ],
+   "alternatives": [
+    {
+     "answer": "Download the audit reports from AWS Artifact",
+     "note": "Artifact provides on-demand downloads of AWS security and compliance documents, such as SOC, ISO and PCI reports, that the client can hand to auditors. It means reading reports instead of a service list.",
+     "source": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0396",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -10039,6 +10062,29 @@
      "answer": "VPC peering between the consumer VPCs and the service VPC",
      "note": "Routes traffic between two VPCs by private IP addresses, but the peered VPCs cannot have overlapping CIDR blocks and peering is one to one.",
      "source": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0400",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Cognito"
+   ],
+   "type": "scenario",
+   "front": "A client's backend service, with no human user signing in, must call the client's API and be allowed only the access that the API grants to that service. Which option fits?",
+   "back": "A user pool app client that uses the client credentials grant. The service requests an access token from the token endpoint, and the API accepts the token only if it carries the custom scopes defined on a resource server.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.html",
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon API Gateway IAM authorization, with an IAM policy on the calling service's role",
+     "note": "The caller signs each request with Signature Version 4 using AWS credentials, and IAM policy allows or denies the API method. It suits callers that run on AWS, but they need AWS credentials and the API gets no OAuth scopes.",
+     "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-control-access-using-iam-policies-to-invoke-api.html"
     }
    ]
   },
@@ -10508,6 +10554,52 @@
    ]
   },
   {
+   "id": "saa-card-0422",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Storage Gateway",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's on-premises application writes reports to an SMB file share, and the client wants every report to end up in Amazon S3 without changing the application. Which option fits best?",
+   "back": "Amazon S3 File Gateway, deployed on premises. The application keeps using a standard SMB or NFS file share, and the gateway stores each file as an object that you can also reach directly in Amazon S3.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A scheduled AWS CLI s3 sync command that copies the share's folder to the bucket",
+     "note": "The application keeps writing to its own file server. The sync recursively copies new and updated files, but the client writes, schedules and monitors the job itself.",
+     "source": "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0423",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon FSx",
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A team needs file storage for Windows workloads on Amazon EC2, accessed over the Server Message Block (SMB) protocol and integrated with Microsoft Active Directory. Which storage service fits best?",
+   "back": "Amazon FSx for Windows File Server. It provides native Windows compatibility and the SMB protocol, and integrates with AWS Directory Service for Microsoft Active Directory.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon FSx for NetApp ONTAP",
+     "note": "It supports SMB access with Microsoft Active Directory authentication, and also NFS, iSCSI and NVMe. It suits teams that want those extra protocols or NetApp features.",
+     "source": "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0424",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -10662,6 +10754,28 @@
    ]
   },
   {
+   "id": "saa-card-0431",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "Partners of a client accept connections to its TCP service only from fixed IP addresses. Which load balancer type lets the client give partners IP addresses that do not change?",
+   "back": "A Network Load Balancer. For an internet-facing one, the client assigns its own Elastic IP address to each subnet, and that address then stays the same.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Global Accelerator accelerator in front of the load balancer",
+     "note": "Global Accelerator provides two static IPv4 addresses, anycast from the AWS edge network, that stay assigned to the accelerator. It adds another service in front of the load balancer.",
+     "source": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0432",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -10702,6 +10816,50 @@
      "answer": "Define AWS Cost Categories rules that group costs",
      "note": "Rules map costs into categories such as teams or projects, as an allocation method of its own.",
      "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0434",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "Users of a client's application sometimes overwrite or delete objects in an Amazon S3 bucket by mistake. What should the client turn on so that it can get an earlier version of an object back?",
+   "back": "S3 Versioning. Deleting an object inserts a delete marker, overwriting creates a new object version, and you can always restore the previous version. It is disabled by default.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Backup for Amazon S3, with continuous backups",
+     "note": "Backups can be restored to a point in time, but S3 Versioning must be enabled on the bucket to use AWS Backup for S3, so it adds a service on top of versioning.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0435",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "scenario",
+   "front": "A client's application encrypts data in one AWS Region and wants to decrypt that data in a second Region, ideally without re-encrypting it or calling AWS KMS in the first Region. What should it use?",
+   "back": "AWS KMS multi-Region keys. Related keys in different Regions share the same key ID and key material, so any related key can decrypt ciphertext that another one encrypted.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Separate single-Region KMS keys, re-encrypting the data when it moves to the second Region",
+     "note": "Each Region keeps its own key and nothing is shared. The cost is a cross-Region call or re-encrypting data under a different key in each Region, which multi-Region keys avoid.",
+     "source": "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html"
     }
    ]
   },
@@ -10836,6 +10994,28 @@
      "answer": "Amazon EventBridge with an event bus and rules",
      "note": "An event source sends events to an event bus, and each event that matches a rule is sent to that rule's targets, so one event can reach several targets.",
      "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0442",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon Aurora cluster has bursts of read traffic, and it wants the number of Aurora Replicas to rise and fall with the workload without manual changes. What should it use?",
+   "back": "Aurora Auto Scaling. A scaling policy sets the minimum and maximum number of Aurora Replicas, and Aurora adds replicas when load rises and removes unneeded ones when it falls.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Aurora serverless reader DB instances",
+     "note": "The reader DB instances can scale their capacity independently of the writer and scale back down after a spike. It changes the capacity of each reader instead of the number of replicas.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
     }
    ]
   },
@@ -10994,6 +11174,28 @@
    ]
   },
   {
+   "id": "saa-card-0450",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A client expects a product launch and must be sure it can start a set of EC2 instances of one type in a specific Availability Zone when needed, for as long as it needs them. What should it create?",
+   "back": "An On-Demand Capacity Reservation. It reserves compute capacity for Amazon EC2 instances in a specific Availability Zone for any duration, so capacity is there when the client launches.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A zonal Reserved Instance for that Availability Zone",
+     "note": "A zonal Reserved Instance reserves capacity in the specified Availability Zone, but it is bought for a term, and its discount applies only in that zone and for that instance family and size.",
+     "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0451",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -11057,6 +11259,144 @@
      "answer": "Aurora provisioned cluster",
      "note": "Capacity is tied to the DB instance class that you choose for each instance, rather than a range of capacity units that moves with the load.",
      "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0455",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Aurora",
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client wants to move an Amazon RDS for MySQL DB instance to Amazon Aurora MySQL and keep writing to the source for as long as possible before the cutover. Which approach fits?",
+   "back": "Create an Aurora read replica of the RDS for MySQL DB instance. The replica is a DB cluster that replicates from the instance, so the client keeps writing to the instance until it cuts over to the replica.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.RDSMySQL.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Migrate a DB snapshot of the DB instance to Aurora",
+     "note": "Amazon RDS restores the snapshot as a new Aurora MySQL DB cluster. It is simple, but writes to the DB instance after the snapshot aren't included.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Migrating.RDSMySQL.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0456",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "AWS Certificate Manager (ACM)"
+   ],
+   "type": "scenario",
+   "front": "A client wants visitors to reach its web application over HTTPS, with the load balancer decrypting requests before it sends them to the targets, and with a certificate that renews itself. What should it set up?",
+   "back": "An Application Load Balancer with an HTTPS listener that uses a certificate from AWS Certificate Manager (ACM). The listener needs a server certificate and a security policy, and ACM can renew eligible certificates automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+    "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Network Load Balancer with a TLS listener that uses an AWS Certificate Manager (ACM) certificate",
+     "note": "A TLS listener needs at least one server certificate deployed on the load balancer, and certificates provided by ACM and deployed on the load balancer can be renewed automatically.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0457",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Direct Connect",
+    "AWS Transit Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client with one AWS Direct Connect connection wants to reach several VPCs in the same Region, and wants a single gateway to attach them to. What should it use?",
+   "back": "A Direct Connect gateway associated with a transit gateway. A Direct Connect gateway connects your VPCs, and a transit gateway suits multiple VPCs in the same Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Direct Connect gateway associated with each VPC's virtual private gateway",
+     "note": "Each VPC has a virtual private gateway that connects to the Direct Connect gateway through a virtual private gateway association. The gateway uses a private virtual interface to the Direct Connect location, so one connection reaches several VPCs.",
+     "source": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0458",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client archives compliance records in Amazon S3 that rarely need to be accessed, and the application can wait to restore an object before reading it. Which storage class fits best?",
+   "back": "S3 Glacier Deep Archive. It is for archiving data that rarely needs to be accessed, and its objects are archived and not available for real-time access until they are restored.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "S3 Glacier Flexible Retrieval",
+     "note": "Use it for archives where portions of the data might need to be retrieved in minutes. Its objects are also archived and not available for real-time access.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0459",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Savings Plans",
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon RDS usage will stay steady for three years, but it may move some databases from RDS for Oracle to Aurora PostgreSQL. Which purchasing option gives a discount that keeps applying after the change?",
+   "back": "Database Savings Plans. They apply to the latest provisioned instance generations regardless of engine, instance family, size, Availability Zone or Region, and also to serverless usage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Reserved DB instances for the databases that will stay as they are",
+     "note": "A reserved DB instance is a billing discount for a one- or three-year term that is tied to instance type and AWS Region. It fits databases that keep the same type and Region.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0460",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's partners read its Requester Pays bucket by assuming an IAM role that the client created in its own account, yet the client is still charged for their requests. What should the partners change?",
+   "back": "Send requests with credentials from their own AWS accounts. When the requester assumes an IAM role, the account to which the role belongs is charged for the request.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Replicate the data into a bucket that each partner owns",
+     "note": "Replication can copy objects between buckets in different AWS accounts, and the replica owner can be changed to the destination account. The partner then reads its own copy, which duplicates the data.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
     }
    ]
   }

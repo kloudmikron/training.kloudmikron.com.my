@@ -1,0 +1,21 @@
+id: "saa-card-0460"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k1"
+type: "scenario"
+front: "A client's partners read its Requester Pays bucket by assuming an IAM role that the client created in its own account, yet the client is still charged for their requests. What should the partners change?"
+back: "Send requests with credentials from their own AWS accounts. When the requester assumes an IAM role, the account to which the role belongs is charged for the request."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+compares: []
+alternatives:
+  - answer: "Replicate the data into a bucket that each partner owns"
+    note: "Replication can copy objects between buckets in different AWS accounts, and the replica owner can be changed to the destination account. The partner then reads its own copy, which duplicates the data."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

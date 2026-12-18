@@ -1,21 +1,21 @@
 id: "saa-card-0434"
-deck: "SAA-C03/d1/Amazon DynamoDB"
+deck: "SAA-C03/d1/Amazon S3"
 bullet: "1.3.k2"
 type: "scenario"
-front: "A client is about to run a risky bulk update on an Amazon DynamoDB table and wants to be able to return the table to its earlier state afterward. What should it turn on for the table?"
-back: "Point-in-time recovery. DynamoDB keeps continuous backups, so the table can be restored to a chosen second within the recovery period, which can go back up to 35 days."
+front: "Users of a client's application sometimes overwrite or delete objects in an Amazon S3 bucket by mistake. What should the client turn on so that it can get an earlier version of an object back?"
+back: "S3 Versioning. Deleting an object inserts a delete marker, overwriting creates a new object version, and you can always restore the previous version. It is disabled by default."
 hint: null
 services:
-  - "Amazon DynamoDB"
+  - "Amazon S3"
 sources:
-  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
 compares: []
 alternatives:
-  - answer: "Create an on-demand backup of the table just before the update"
-    note: "The backup captures the table as it is when you create it, with no impact on performance and availability. You restore from that single point."
-    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Backup-and-Restore.html"
-status: "draft"
+  - answer: "AWS Backup for Amazon S3, with continuous backups"
+    note: "Backups can be restored to a point in time, but S3 Versioning must be enabled on the bucket to use AWS Backup for S3, so it adds a service on top of versioning."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -1,21 +1,22 @@
 id: "saa-card-0457"
-deck: "SAA-C03/d4/Amazon Route 53"
+deck: "SAA-C03/d4/AWS Direct Connect"
 bullet: "4.4.k5"
 type: "scenario"
-front: "A client hosts an application in several AWS Regions and wants each user to be served from the Region with the lowest latency for that user. Which Route 53 routing policy fits?"
-back: "Latency-based routing. It serves each request from the AWS Region that has the lowest latency for the user."
+front: "A client with one AWS Direct Connect connection wants to reach several VPCs in the same Region, and wants a single gateway to attach them to. What should it use?"
+back: "A Direct Connect gateway associated with a transit gateway. A Direct Connect gateway connects your VPCs, and a transit gateway suits multiple VPCs in the same Region."
 hint: null
 services:
-  - "Amazon Route 53"
+  - "AWS Direct Connect"
+  - "AWS Transit Gateway"
 sources:
-  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
 compares: []
 alternatives:
-  - answer: "Amazon CloudFront"
-    note: "Delivers content through edge locations and routes each request to the edge location with the lowest latency, caching copies of the objects there."
-    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
-status: "draft"
+  - answer: "A Direct Connect gateway associated with each VPC's virtual private gateway"
+    note: "Each VPC has a virtual private gateway that connects to the Direct Connect gateway through a virtual private gateway association. The gateway uses a private virtual interface to the Direct Connect location, so one connection reaches several VPCs."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
