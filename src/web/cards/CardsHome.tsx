@@ -1,7 +1,6 @@
-import { type FormEvent, type RefObject, useEffect, useId, useRef, useState } from "react";
-import { cardsOverview, type DeckStats, endSession, isError, type Overview, resetCardProgress, restoreSkipped, saveCardSettings, startSession } from "../api.ts";
+import { type RefObject, useEffect, useId, useRef, useState } from "react";
+import { cardsOverview, type DeckStats, endSession, isError, type Overview, restoreSkipped, startSession } from "../api.ts";
 import { Button } from "../components/ui/button.tsx";
-import { Input } from "../components/ui/input.tsx";
 import { Label } from "../components/ui/label.tsx";
 import { t } from "../i18n/index.ts";
 import { navigate, PATHS } from "../router.ts";
@@ -136,32 +135,25 @@ export function CardsHome({ headingRef }: { headingRef: RefObject<HTMLHeadingEle
           )}
 
           {data.exams.map((exam) => (
-            <details key={exam.code} className="group rounded-3xl border border-border bg-card">
-              <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.decks.byTopic")}</summary>
-              <div className="space-y-5 px-5 pb-5">
-                <ul className="divide-y divide-border">
+            <div key={exam.code} className="space-y-4">
+              <details className="rounded-3xl border border-border bg-card">
+                <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.decks.byTopic")}</summary>
+                <ul className="divide-y divide-border px-5 pb-2">
                   {exam.domains.map((d) => (
                     <DeckRow key={d.deck} stats={d} label={d.name} busy={busy} onStudy={begin} onRestore={restore} />
                   ))}
                 </ul>
-                <ServicePicker exam={exam} busy={busy} onStudy={begin} />
-              </div>
-            </details>
-          ))}
-
-          <details className="rounded-3xl border border-border bg-card">
-            <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.settings.heading")}</summary>
-            <div className="px-5 pb-5">
-              <NewPerDay value={data.settings.newPerDay} onSaved={load} />
-              <ResetProgress
-                onReset={async () => {
-                  setNotice(t("cards.reset.done"));
-                  await load();
-                }}
-                onFailed={() => setNotice(t("cards.study.error"))}
-              />
+              </details>
+              {exam.services.length > 0 && (
+                <details className="rounded-3xl border border-border bg-card">
+                  <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.decks.byService")}</summary>
+                  <div className="px-5 pb-5">
+                    <ServicePicker exam={exam} busy={busy} onStudy={begin} />
+                  </div>
+                </details>
+              )}
             </div>
-          </details>
+          ))}
         </>
       )}
     </div>
@@ -223,7 +215,6 @@ function ServicePicker({ exam, busy, onStudy }: { exam: Overview["exams"][number
   if (!exam.services.length) return null;
   return (
     <div className="space-y-2">
-      <h3 className="pt-2 font-semibold">{t("cards.decks.byService")}</h3>
       <div className="grid min-w-0 gap-2">
         <Label htmlFor={id}>{t("cards.decks.service")}</Label>
         <select
@@ -246,101 +237,5 @@ function ServicePicker({ exam, busy, onStudy }: { exam: Overview["exams"][number
         </Button>
       </div>
     </div>
-  );
-}
-
-function NewPerDay({ value, onSaved }: { value: number; onSaved: () => void }) {
-  const [n, setN] = useState(String(value));
-  const [msg, setMsg] = useState<string | null>(null);
-  async function save(e: FormEvent) {
-    e.preventDefault();
-    const r = await saveCardSettings(Number(n));
-    setMsg(isError(r) ? t("cards.study.error") : t("cards.settings.saved"));
-    if (!isError(r)) onSaved();
-  }
-  return (
-    <section aria-label={t("cards.settings.heading")} className="space-y-3">
-      <form onSubmit={save} className="flex flex-wrap items-end gap-3">
-        <div className="grid gap-2">
-          <Label htmlFor="new-per-day">{t("cards.settings.newPerDay")}</Label>
-          <Input id="new-per-day" type="number" inputMode="numeric" min={0} max={200} required value={n} onChange={(e) => setN(e.target.value)} aria-describedby="new-per-day-help" className="w-28" />
-        </div>
-        <Button type="submit" variant="outline">
-          {t("cards.settings.save")}
-        </Button>
-      </form>
-      <p id="new-per-day-help" className="text-sm text-muted-foreground">
-        {t("cards.settings.newPerDayHelp")}
-      </p>
-      <p role="status" className="text-sm">
-        {msg}
-      </p>
-    </section>
-  );
-}
-
-function ResetProgress({ onReset, onFailed }: { onReset: () => Promise<void>; onFailed: () => void }) {
-  const [asking, setAsking] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const cancel = useRef<HTMLButtonElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (asking) cancel.current?.focus();
-  }, [asking]);
-
-  const close = () => {
-    setAsking(false);
-    requestAnimationFrame(() => opener.current?.focus());
-  };
-
-  async function reset() {
-    setBusy(true);
-    const r = await resetCardProgress();
-    setBusy(false);
-    setAsking(false);
-    if (isError(r)) return onFailed();
-    await onReset();
-    requestAnimationFrame(() => opener.current?.focus());
-  }
-
-  return (
-    <section aria-labelledby="reset-help" className="mt-6 space-y-3 border-t border-border pt-5">
-      <p id="reset-help" className="text-sm text-muted-foreground">
-        {t("cards.reset.help")}
-      </p>
-      {!asking ? (
-        <Button ref={opener} variant="outline" className="min-h-11" onClick={() => setAsking(true)}>
-          {t("cards.reset.button")}
-        </Button>
-      ) : (
-        <div
-          role="group"
-          aria-labelledby="reset-title"
-          aria-describedby="reset-body"
-          className="space-y-3 rounded-2xl border border-destructive p-4"
-          onKeyDown={(e) => {
-            if (e.key === "Escape" && !busy) {
-              e.stopPropagation();
-              close();
-            }
-          }}
-        >
-          <h3 id="reset-title" className="font-semibold">
-            {t("cards.reset.title")}
-          </h3>
-          <p id="reset-body" className="text-sm">
-            {t("cards.reset.body")}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button ref={cancel} variant="outline" className="min-h-11" onClick={close} disabled={busy}>
-              {t("cards.reset.no")}
-            </Button>
-            <Button variant="destructive" className="min-h-11" onClick={reset} disabled={busy}>
-              {t("cards.reset.yes")}
-            </Button>
-          </div>
-        </div>
-      )}
-    </section>
   );
 }

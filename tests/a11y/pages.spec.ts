@@ -49,14 +49,19 @@ for (const scheme of ["light", "dark"] as const) {
       expect(await scan(page)).toEqual([]);
       await page.getByRole("button", { name: "Keep current session" }).click();
 
-      await page.getByText("Settings", { exact: true }).click();
-      await page.getByRole("button", { name: "Reset progress" }).click();
-      await expect(page.getByRole("heading", { name: "Reset all flash card progress?" })).toBeVisible();
+      await page.getByText("Study one service", { exact: true }).click();
+      await expect(page.getByRole("combobox", { name: "Service" })).toBeVisible();
       expect(await scan(page)).toEqual([]);
 
       await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
       await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
+      await expect(page.getByLabel("New cards per day")).toBeVisible();
       expect(await scan(page)).toEqual([]);
+
+      await page.getByRole("button", { name: "Reset progress" }).click();
+      await expect(page.getByRole("heading", { name: "Reset all flash card progress?" })).toBeVisible();
+      expect(await scan(page)).toEqual([]);
+      await page.getByRole("button", { name: "Cancel" }).click();
 
       // With the browser offering install, the Install app section shows (decision 0020).
       await page.evaluate(() => {

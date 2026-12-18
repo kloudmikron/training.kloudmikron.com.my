@@ -111,7 +111,7 @@ test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
 
 test("scenario cards list other ways, simplest first, on the back", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-alt"));
-  await topics(page);
+  await page.getByText("Study one service", { exact: true }).click();
   await page.getByRole("combobox", { name: "Service" }).selectOption("SAA-C03/s/Amazon CloudWatch");
   await page.getByRole("button", { name: "Study Amazon CloudWatch" }).click();
   for (let i = 0; i < 15; i++) {
@@ -136,6 +136,26 @@ test("scenario cards list other ways, simplest first, on the back", async ({ pag
   }
 });
 
+test("topics and services are separate dropdowns; settings live on Account", async ({ page }) => {
+  await signIn(page, uniqueEmail("cards-split"));
+  await expect(page.getByText("Settings", { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel("New cards per day")).toHaveCount(0);
+  await page.getByText("Study one topic", { exact: true }).click();
+  await expect(page.getByRole("button", { name: "Study Design Secure Architectures" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Service" })).toBeHidden();
+  await page.getByText("Study one service", { exact: true }).click();
+  await expect(page.getByRole("combobox", { name: "Service" })).toBeVisible();
+
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
+  const perDay = page.getByLabel("New cards per day");
+  await expect(perDay).toHaveValue("20");
+  await perDay.fill("5");
+  await page.getByTestId("card-settings").getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved.")).toBeVisible();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Flash cards" }).click();
+  await expect(page.getByTestId("today")).toContainText("New5");
+});
+
 test("reset progress asks first, Cancel and Esc keep progress, confirm makes every card new", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-reset"));
   await startAll(page);
@@ -145,18 +165,21 @@ test("reset progress asks first, Cancel and Esc keep progress, confirm makes eve
   await expect(page.getByTestId("today")).toContainText("Done1");
   await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
 
-  await page.getByText("Settings", { exact: true }).click();
-  const open = page.getByRole("button", { name: "Reset progress" });
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
+  const settings = page.getByTestId("card-settings");
+  await expect(settings.getByRole("heading", { name: "Flash cards" })).toBeVisible();
+  const open = settings.getByRole("button", { name: "Reset progress" });
   await open.click();
   const cancel = page.getByRole("button", { name: "Cancel" });
   await expect(cancel).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
-  await expect(page.getByTestId("today")).toContainText("Done1");
 
   await open.click();
   await page.getByRole("group", { name: "Reset all flash card progress?" }).getByRole("button", { name: "Reset progress" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Progress reset" })).toBeVisible();
+  await expect(open).toBeFocused();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Flash cards" }).click();
   await expect(page.getByTestId("today")).toContainText("Done0");
   await expect(page.getByTestId("today")).toContainText("New20");
   await expect(page.getByRole("button", { name: "Continue" })).toHaveCount(0);

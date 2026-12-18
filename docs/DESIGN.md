@@ -55,7 +55,7 @@ The mood board's sage `#6B7F6E` gives white text only 4.30:1, so the primary is 
 ## Screens
 | Screen | Actions in view |
 |---|---|
-| Flash cards home | **Start studying** (or **Continue** / End session). Folded: Study one topic, Settings |
+| Flash cards home | **Start studying** (or **Continue** / End session). Folded: Study one topic, Study one service (each its own dropdown). Card settings live on Account (#58) |
 | Flash card, question side | **Not yet**, **Got it** below the card at all times; "Tap to flip" sits inside the card. Header is only a back-arrow icon |
 | Flash card, answer side | **Not yet**, **Got it** (keys 1, 2; swipe left/right). The card shows only the answer; tap it again for only the question |
 | Exams home | **Start mock exam**; domain drill form. Folded: How it works |

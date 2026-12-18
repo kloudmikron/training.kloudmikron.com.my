@@ -258,7 +258,7 @@
       "studyDeck": "Study {deck}",
       "restore": "Bring back {n} skipped",
       "restored": "{n} skipped cards are back in the deck.",
-      "byService": "By service",
+      "byService": "Study one service",
       "service": "Service",
       "nothingDue": "Nothing to study in {deck} today. Come back tomorrow or pick another deck.",
       "byTopic": "Study one topic"
@@ -270,7 +270,7 @@
       "no": "Keep current session"
     },
     "settings": {
-      "heading": "Settings",
+      "heading": "Flash cards",
       "newPerDay": "New cards per day",
       "newPerDayHelp": "0 to 200. Fewer new cards means fewer reviews later.",
       "save": "Save",
