@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-19 · Separate topic and service dropdowns; card settings on Account (#58)
+- Flash cards: "Study one topic" and "Study one service" are now two separate dropdowns.
+- New cards per day and Reset progress moved from Flash cards › Settings to a Flash cards section on the Account screen.
+
 ### 2026-12-19 · Reset flash card progress (decision 0022)
 - Flash cards › Settings has a Reset progress button. After you confirm, your card ratings, review history, streak and current session are deleted and every card is new again. Settings and exam results are kept.
 

@@ -1,5 +1,6 @@
 import { type FormEvent, type RefObject, useEffect, useRef, useState } from "react";
 import { type ApiError, deleteAccount, EXPORT_URL, isError, logout, me, requestCode, type User, verifyCode } from "./api.ts";
+import { CardSettings } from "./cards/CardSettings.tsx";
 import { CardsHome } from "./cards/CardsHome.tsx";
 import { Study } from "./cards/Study.tsx";
 import { AboutPage, LegalPage } from "./components/LegalPage.tsx";
@@ -302,6 +303,7 @@ function Account({ user, onSignedOut, onDeleted, headingRef: heading }: { user: 
         <ThemeSwitch />
       </section>
       <InstallApp />
+      <CardSettings />
       <section aria-labelledby="your-data" className="space-y-4 border-t border-border pt-6">
         <h2 id="your-data" className="text-lg font-semibold">
           {t("account.yourData")}
