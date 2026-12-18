@@ -34,6 +34,8 @@ for (const scheme of ["light", "dark"] as const) {
 
       await page.getByRole("button", { name: /^Start studying.*All SAA-C03 cards/ }).click();
       await expect(page.getByTestId("card-front")).toBeVisible();
+      // Scan the settled question too, not a frame of its fade-in.
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
       expect(await scan(page)).toEqual([]);
       await page.getByRole("button", { name: "Tap to flip" }).click();
       await expect(page.getByTestId("card-back")).toBeVisible();
