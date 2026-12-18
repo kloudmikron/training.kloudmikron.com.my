@@ -14,8 +14,8 @@ alternatives:
   - answer: "An Amazon ElastiCache cache that the application fills and reads itself"
     note: "Gives fast reads too, but the application needs new code for lookups and invalidation."
     source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

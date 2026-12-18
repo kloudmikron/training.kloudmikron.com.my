@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "AWS Backup for Amazon S3 with continuous backups"
-    note: "Adds point-in-time restore and central backup policies, but needs a backup plan and costs more."
+    note: "Adds point-in-time restore and central backup policies, but needs a backup plan set up."
     source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

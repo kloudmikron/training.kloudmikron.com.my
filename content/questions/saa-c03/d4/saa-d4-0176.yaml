@@ -28,13 +28,15 @@ whyWrong:
   d: "This is manual work on hundreds of volumes and is easy to miss. The company wants automatic creation and deletion."
 sources:
   - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-ami-policy.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
 tags:
   - "dlm"
   - "snapshots"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

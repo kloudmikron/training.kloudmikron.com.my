@@ -28,15 +28,15 @@ whyWrong:
   c: "The company would manage and patch the instance, which also keeps running between jobs. A cron job on one server adds the operational work that serverless containers avoid."
   d: "The task would run all day for a job that needs one hour, so capacity is billed between runs. A scheduled task starts only when needed."
 sources:
-  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/scheduled_tasks.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/tasks-scheduled-eventbridge-scheduler.html"
   - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
 tags:
   - "fargate"
   - "scheduled-tasks"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

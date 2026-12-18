@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
 compares: []
 alternatives:
-  - answer: "An AWS Storage Gateway file gateway that the partners write to over a file share"
+  - answer: "An Amazon S3 File Gateway that the partners write to over a file share"
     note: "Also lands files in S3, but partners would need to use file shares instead of SFTP."
-    source: "https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html"
-status: "draft"
+    source: "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

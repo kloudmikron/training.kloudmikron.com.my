@@ -15,10 +15,10 @@ alternatives:
     note: "Simplest change, but new capacity takes time to start, so short spikes can still outrun it."
     source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
   - answer: "An Amazon Simple Notification Service (Amazon SNS) topic with the application tier subscribed over HTTPS"
-    note: "Pushes messages without holding them for slow consumers, so retry and buffering logic must be built."
-    source: "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
-status: "draft"
+    note: "Pushes each message to the HTTPS endpoint and retries only under its delivery policy, so the tier must accept messages as they arrive."
+    source: "https://docs.aws.amazon.com/sns/latest/dg/sns-http-https-endpoint-as-subscriber.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

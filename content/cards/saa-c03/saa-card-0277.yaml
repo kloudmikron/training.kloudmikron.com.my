@@ -14,8 +14,8 @@ alternatives:
   - answer: "An IAM identity provider for OpenID Connect (OIDC) and web identity federation"
     note: "Works if each workload can get a signed identity token from an OIDC provider, which means running and trusting that provider."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

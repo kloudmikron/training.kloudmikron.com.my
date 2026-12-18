@@ -27,12 +27,13 @@ whyWrong:
   d: "An egress-only internet gateway provides outbound-only communication for IPv6 traffic. The servers need outbound IPv4 access, which needs a NAT gateway."
 sources:
   - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"
 tags:
   - "nat-gateway"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

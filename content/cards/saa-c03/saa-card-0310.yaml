@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "AWS Site-to-Site VPN"
-    note: "Quicker to set up, but it travels over the public internet, so performance can vary."
+    note: "Encrypted IPsec tunnels with no physical connection to order, but not a dedicated connection that bypasses internet service providers."
     source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

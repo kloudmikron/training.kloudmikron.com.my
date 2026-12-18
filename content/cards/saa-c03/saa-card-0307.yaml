@@ -14,8 +14,8 @@ alternatives:
   - answer: "Compute Savings Plans"
     note: "Lower rates for a steady usage commitment, but a one- or three-year term is required."
     source: "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

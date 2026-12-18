@@ -27,13 +27,16 @@ whyWrong:
   c: "A locked snapshot cannot be deleted by anyone, so the scripts would fail to delete it and the current cleanup behavior would change. The requirement is recovery after deletion, not blocking deletion."
 sources:
   - "https://docs.aws.amazon.com/ebs/latest/userguide/recycle-bin.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshot-lock.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
 tags:
   - "recycle-bin"
   - "snapshots"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

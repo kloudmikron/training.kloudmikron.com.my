@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
 compares: []
 alternatives:
-  - answer: "A signed URL requirement and unguessable object names only"
-    note: "No setup in the bucket, but anyone with a link can still read directly from the bucket."
-    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
-status: "draft"
+  - answer: "CloudFront signed URLs without restricting access to the bucket"
+    note: "Controls who can use CloudFront URLs, but users can bypass those restrictions by requesting files directly from the bucket."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

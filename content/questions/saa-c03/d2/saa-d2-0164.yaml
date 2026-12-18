@@ -21,20 +21,22 @@ options:
     text: "Create an AWS Step Functions Standard workflow that pauses at the approval step by using a task token and continues when the manager response returns the token"
 correct:
   - "d"
-explanation: "Step Functions Standard workflows are designed for long-running, auditable workflows, show execution history and can run for up to one year. A task can wait for a callback with a task token, so the workflow stays paused at no cost of its own until the manager decision arrives. Lambda functions can implement the validation and payment steps without servers."
+explanation: "Step Functions Standard workflows are designed for long-running, auditable workflows, show execution history and can run for up to one year. A task can wait for a callback with a task token, so the workflow stays paused until the manager decision arrives. Lambda functions can implement the validation and payment steps without servers."
 whyWrong:
-  a: "A function invocation has a maximum run time and is billed while it waits, so a wait of several days cannot fit. The company would also have to build its own execution records."
+  a: "A single Lambda invocation can run for up to 30 minutes, so a wait of several days cannot fit in one function. The company would also have to build its own execution records."
   b: "This works, but the company must patch, scale and recover the instance. The requirement is to run no servers, and a workflow service already provides execution history."
   c: "The company would build the state tracking, timers and audit trail itself, and a function would run every minute for days. A workflow service gives these features without custom code."
 sources:
   - "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
 tags:
   - "step-functions"
   - "callback"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

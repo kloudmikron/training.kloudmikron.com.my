@@ -23,17 +23,18 @@ correct:
 explanation: "When an instance is hibernated, Amazon EC2 saves the contents of instance memory to the Amazon EBS root volume and persists the volumes. When the instance starts again, the root volume is restored and the RAM contents are loaded, so applications resume where they left off. This avoids a long rebuild of memory state while the instance is not running."
 whyWrong:
   b: "The instances would keep running and cost money overnight. Resizing does not preserve the in-memory state or stop the compute charges."
-  c: "A stopped instance does not keep the contents of memory, so the state would still have to be rebuilt each morning. This is the current problem."
-  d: "An AMI does not capture the contents of memory, so the state would still be rebuilt each morning. The process is also slower and adds image storage and management."
+  c: "Saving the contents of instance memory (RAM) is what hibernation does. A plain stop does not save it, so the state would still be rebuilt each morning, which is the current problem."
+  d: "A new instance launched from an AMI starts its application fresh, so the in-memory state would still be rebuilt each morning. It also adds image creation and management."
 sources:
   - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html"
 tags:
   - "hibernation"
   - "ec2"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

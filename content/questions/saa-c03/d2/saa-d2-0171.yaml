@@ -20,7 +20,7 @@ options:
     text: "Copy the backups to a second AWS account and let an administrator delete them manually when the retention period ends"
 correct:
   - "c"
-explanation: "AWS Backup Vault Lock in compliance mode protects recovery points in a vault. After the grace time ends, the lock configuration cannot be changed or deleted by the account owner or AWS while the vault contains recovery points, and backups cannot be deleted until their lifecycle completes. Governance mode can be removed by users with sufficient IAM permissions."
+explanation: "AWS Backup Vault Lock in compliance mode protects recovery points in a vault. After the grace time ends, the lock configuration cannot be changed or deleted by any user or by AWS while the vault contains recovery points, and backups cannot be deleted until their lifecycle completes. Governance mode can be removed by users with sufficient IAM permissions."
 whyWrong:
   a: "Administrators with IAM permissions could edit or remove the policy, so deletion is not truly prevented. The requirement covers account administrators as well."
   b: "A vault locked in governance mode can have its lock removed by users with sufficient IAM permissions, so an administrator could still change the protection."
@@ -31,9 +31,9 @@ tags:
   - "backup-vault-lock"
   - "compliance"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

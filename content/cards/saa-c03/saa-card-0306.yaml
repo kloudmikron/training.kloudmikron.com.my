@@ -14,8 +14,8 @@ alternatives:
   - answer: "Memory optimized instances"
     note: "Work for the job, but pay for a memory ratio that transcoding does not need."
     source: "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

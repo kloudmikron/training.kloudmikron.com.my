@@ -9,13 +9,14 @@ services:
   - "Elastic Load Balancing (ELB)"
 sources:
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
 compares: []
 alternatives:
   - answer: "A Network Load Balancer with a TCP listener that passes TLS through to the servers"
     note: "Traffic stays encrypted end to end, but there is no Layer 7 routing and the servers handle every Transport Layer Security (TLS) handshake."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

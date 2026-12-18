@@ -15,10 +15,10 @@ alternatives:
     note: "Adds pattern-based routing and more targets, but is more to configure when no filtering is needed."
     source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
   - answer: "An Amazon Kinesis data stream read by three consumer applications"
-    note: "Lets each application replay records, but needs shard sizing and consumer code."
+    note: "Each application reads the records as a consumer, but each one needs consumer code."
     source: "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

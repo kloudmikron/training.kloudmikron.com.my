@@ -17,8 +17,8 @@ alternatives:
   - answer: "An internal Application Load Balancer in front of every service"
     note: "Gives each service a stable endpoint, but adds load balancers to run and pay for per service."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

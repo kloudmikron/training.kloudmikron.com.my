@@ -22,19 +22,21 @@ correct:
   - "c"
 explanation: "Amazon FSx for Windows File Server provides fully managed Windows file storage built on Windows Server with native support for the SMB protocol, and integrates with Active Directory. The Multi-AZ deployment type keeps a standby file server in a second Availability Zone and fails over to it, which meets the availability requirement."
 whyWrong:
-  a: "Amazon EFS supports the NFS protocol, not SMB, so Windows clients could not use it as the file shares that the application expects."
+  a: "Amazon EFS supports the Network File System version 4 (NFSv4) protocol, not SMB, so Windows clients could not use it as the file shares that the application expects."
   b: "An S3 bucket is object storage reached through an API. It is not an SMB file share, so the application would need to be changed and Active Directory file permissions would not apply."
   d: "A volume is stored in one Availability Zone by default, and the single instance that shares it would be a point of failure. The company wants a managed, highly available service."
 sources:
   - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
   - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
 tags:
   - "fsx"
   - "smb"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

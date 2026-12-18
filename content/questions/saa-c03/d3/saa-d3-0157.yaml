@@ -28,16 +28,17 @@ explanation: "Migrating to a different database engine is a heterogeneous migrat
 whyWrong:
   a: "A read replica copies a database using the same engine. Oracle and PostgreSQL are different engines, so this cannot be created."
   c: "Converted schema and code objects must exist before data is loaded, and the application cannot rebuild stored code on its own. Schema conversion is needed for a different engine."
-  e: "The export format is specific to Oracle and cannot be loaded into a PostgreSQL-compatible engine. The target would also fall behind while the live application keeps writing."
+  e: "A one-time export and import gives a single copy, so the target would fall behind while the live application keeps writing. The schema and code objects would also still need conversion for the new engine."
 sources:
   - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"
 tags:
   - "dms"
   - "heterogeneous-migration"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

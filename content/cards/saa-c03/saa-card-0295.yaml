@@ -12,7 +12,7 @@ sources:
 compares: []
 alternatives:
   - answer: "An Amazon Kinesis data stream with the account number as the partition key"
-    note: "Keeps related records together for consumers, but needs shard planning and consumer code."
+    note: "A consumer reads the records of a shard in order, but each consumer application must be written and run."
     source: "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
 status: "draft"
 author: "quill"

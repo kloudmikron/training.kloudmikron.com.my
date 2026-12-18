@@ -3,22 +3,23 @@ deck: "SAA-C03/d1/AWS Config"
 bullet: "1.3.s1"
 type: "scenario"
 front: "A client must make sure that any Amazon Simple Storage Service (Amazon S3) bucket that becomes public is detected and fixed automatically, to stay compliant. What should they implement?"
-back: "An AWS Config managed rule for public buckets with an automatic remediation action. Config evaluates resources continuously and runs an AWS Systems Manager Automation runbook on noncompliant ones."
+back: "An AWS Config managed rule for public buckets with an automatic remediation action. Config applies a remediation action, defined in an SSM document, to noncompliant resources."
 hint: null
 services:
   - "AWS Config"
 sources:
   - "https://docs.aws.amazon.com/config/latest/developerguide/setup-autoremediation.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html"
 compares: []
 alternatives:
   - answer: "Amazon S3 Block Public Access turned on for the account"
     note: "Prevents public access up front, but does not report or fix other noncompliant settings."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
-  - answer: "An Amazon EventBridge rule on AWS Security Hub findings that starts an AWS Lambda function to fix the bucket"
+  - answer: "An Amazon EventBridge rule on AWS Security Hub CSPM findings that starts an AWS Lambda function to fix the bucket"
     note: "Reacts to findings from many sources, but you write and maintain the function."
     source: "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-integration-types.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

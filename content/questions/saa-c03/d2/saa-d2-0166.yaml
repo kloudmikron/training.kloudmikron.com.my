@@ -24,16 +24,16 @@ explanation: "To allow private IPv4 traffic between instances in peered VPCs, a 
 whyWrong:
   b: "Peering traffic is carried over the peering connection on private addresses. Sending it to an internet gateway would not reach VPC B's private addresses."
   c: "A peering connection is a two-way link between the VPCs, so a second one is not needed. The missing piece is a return route in VPC B."
-  d: "A default route would send all internet-bound traffic toward the peer, and the peer VPC does not forward it. VPC B still has no route for replies."
+  d: "This changes only the routes in VPC A and sends all of its internet-bound traffic toward the peer. VPC B would still have no route back for replies."
 sources:
   - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-routing.html"
 tags:
   - "vpc-peering"
   - "route-tables"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

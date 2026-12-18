@@ -14,8 +14,8 @@ alternatives:
   - answer: "A cache in the nearer Region that holds frequently read data"
     note: "Serves repeated reads quickly, but the application must fill and invalidate the cache."
     source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

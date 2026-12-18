@@ -13,12 +13,12 @@ compares: []
 alternatives:
   - answer: "Provisioned mode with auto scaling to follow small daily changes"
     note: "Adjusts capacity within a range, but needs scaling targets and limits to be defined."
-    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html"
   - answer: "On-demand capacity mode"
     note: "Needs no capacity values at all, but charges per request instead of for set capacity."
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

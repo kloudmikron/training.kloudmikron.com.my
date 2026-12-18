@@ -23,17 +23,18 @@ correct:
 explanation: "S3 Intelligent-Tiering is designed to optimize storage costs by automatically moving data to the most cost-effective access tier when access patterns change, without operational overhead. When an object in an infrequent tier is accessed later, it moves back to the Frequent Access tier. It is the recommended class for data with unknown, changing or unpredictable access patterns."
 whyWrong:
   a: "Every object would stay in the highest-cost tier, including those unused for months. Nothing moves objects to cheaper tiers automatically."
-  c: "Objects in an archive class must be restored before they can be read, which does not suit objects that may be requested at any time."
+  c: "Objects in S3 Glacier Deep Archive are archived and not accessible in real time, so they must be restored before they can be read, which does not suit objects that may be requested at any time."
   d: "This is a fixed schedule based on age, not on actual access. Popular objects would be moved too, and nothing moves them back automatically."
 sources:
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html"
 tags:
   - "intelligent-tiering"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

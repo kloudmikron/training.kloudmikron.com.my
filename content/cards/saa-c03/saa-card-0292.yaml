@@ -11,11 +11,11 @@ sources:
   - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
 compares: []
 alternatives:
-  - answer: "A Multi-AZ DB cluster deployment with two readable standby instances"
-    note: "Also fails over, and adds read capacity, but needs a more complex cluster with its own endpoints."
+  - answer: "A Multi-AZ DB cluster deployment with one writer and two readable reader DB instances"
+    note: "Also highly available and adds read capacity, but runs three DB instances instead of a primary and one standby."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

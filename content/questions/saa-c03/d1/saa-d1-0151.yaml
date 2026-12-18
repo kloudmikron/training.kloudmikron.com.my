@@ -25,17 +25,19 @@ correct:
 explanation: "IAM Identity Center connects to the corporate identity provider and assigns permission sets to users for each account in the organization. After a developer runs aws configure sso once, aws sso login signs in through the browser and the AWS CLI retrieves temporary credentials. No long-term keys exist, and access is limited by the assigned permission sets."
 whyWrong:
   a: "The credentials are still long-term access keys tied to IAM users. The audit requires removing them, and the design adds a rotation function and secret handling to maintain."
-  c: "Cognito user pool tokens are meant for application users and are not accepted to sign AWS API requests. They also do not map developers to accounts and roles across the organization."
+  c: "Cognito user pools sign in application users and issue tokens, which an identity pool exchanges for AWS credentials. This is built for app users and does not map developers to accounts and permission sets across the organization."
   d: "Everyone would share one set of long-term access keys, which the audit forbids. It also removes individual sign-in through the corporate identity provider and weakens accountability."
 sources:
-  - "https://docs.aws.amazon.com/cli/latest/userguide/sso-configure-profile-token.html"
+  - "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html"
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
 tags:
   - "federation"
   - "cli"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

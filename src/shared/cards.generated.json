@@ -7220,6 +7220,854 @@
      "source": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0274",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "An administrator must make sure that no member of a Developers group can delete Amazon Simple Storage Service (Amazon S3) buckets, even if another policy allows it. What should they implement?",
+   "back": "An explicit Deny for s3:DeleteBucket in a policy attached to the group. In AWS Identity and Access Management (IAM) policy evaluation, an explicit deny overrides every allow.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A permissions boundary on each developer user that leaves out s3:DeleteBucket",
+     "note": "Caps what any policy can grant, but must be set on every user or role.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+    },
+    {
+     "answer": "A service control policy (SCP) that denies s3:DeleteBucket",
+     "note": "Sets the maximum permissions for users and roles across member accounts, not only developers, and needs AWS Organizations.",
+     "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0275",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client runs development, test and production workloads that must be isolated at the network level, with no connectivity between them unless explicitly approved. What should they implement?",
+   "back": "A separate virtual private cloud (VPC) for each environment. VPCs are isolated networks by default, so traffic crosses only where you add peering or similar links.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Separate subnets in one VPC with network access control list (network ACL) rules between them",
+     "note": "One network to manage, but isolation depends on every rule staying correct.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    },
+    {
+     "answer": "A separate AWS account for each environment, each with its own VPC",
+     "note": "Adds an account-level isolation boundary, but needs AWS Organizations and cross-account governance.",
+     "source": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0276",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "Users sometimes overwrite or delete objects in an Amazon Simple Storage Service (Amazon S3) bucket by mistake. The client needs earlier versions to be recoverable without running backup jobs. What should they implement?",
+   "back": "S3 Versioning. Each overwrite keeps the earlier version, and a delete adds a delete marker instead of removing data, so you can restore a previous version.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Backup for Amazon S3 with continuous backups",
+     "note": "Adds point-in-time restore and central backup policies, but needs a backup plan set up.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0277",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "Servers in a client's own data center must call AWS APIs, and the client does not want long-term access keys stored on them. What should they implement?",
+   "back": "AWS Identity and Access Management (IAM) Roles Anywhere. The servers use X.509 certificates from the client's certificate authority to obtain temporary credentials for an IAM role.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An IAM identity provider for OpenID Connect (OIDC) and web identity federation",
+     "note": "Works if each workload can get a signed identity token from an OIDC provider, which means running and trusting that provider.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0278",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Network Firewall"
+   ],
+   "type": "scenario",
+   "front": "A client must inspect traffic entering and leaving its virtual private cloud (VPC) with intrusion prevention rules, without running its own inspection appliances. What should it implement?",
+   "back": "AWS Network Firewall. It is a managed, stateful firewall and intrusion detection and prevention service that filters VPC traffic with rule groups, including Suricata-compatible rules.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Gateway Load Balancer with third-party inspection appliances",
+     "note": "Lets you keep a preferred vendor's features, but you deploy, scale and manage the appliances.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0279",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Config"
+   ],
+   "type": "scenario",
+   "front": "A client must make sure that any Amazon Simple Storage Service (Amazon S3) bucket that becomes public is detected and fixed automatically, to stay compliant. What should they implement?",
+   "back": "An AWS Config managed rule for public buckets with an automatic remediation action. Config applies a remediation action, defined in an SSM document, to noncompliant resources.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/setup-autoremediation.html",
+    "https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon S3 Block Public Access turned on for the account",
+     "note": "Prevents public access up front, but does not report or fix other noncompliant settings.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+    },
+    {
+     "answer": "An Amazon EventBridge rule on AWS Security Hub CSPM findings that starts an AWS Lambda function to fix the bucket",
+     "note": "Reacts to findings from many sources, but you write and maintain the function.",
+     "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-integration-types.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0280",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "An Application Load Balancer must keep traffic encrypted on both legs: from users to the load balancer and from the load balancer to its web servers. What should the client implement?",
+   "back": "An HTTPS listener with an AWS Certificate Manager (ACM) certificate, plus a target group that uses the HTTPS protocol, with certificates installed on the web servers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Network Load Balancer with a TCP listener that passes TLS through to the servers",
+     "note": "Traffic stays encrypted end to end, but there is no Layer 7 routing and the servers handle every Transport Layer Security (TLS) handshake.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0281",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client runs a web tier and an application tier. Short traffic spikes make the application tier fall behind, and orders get dropped. What should the client implement between the tiers?",
+   "back": "An Amazon Simple Queue Service (Amazon SQS) queue between the tiers. It buffers requests so the application tier processes them at its own pace and no order is lost.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Scale the application tier with a target tracking policy",
+     "note": "Simplest change, but new capacity takes time to start, so short spikes can still outrun it.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+    },
+    {
+     "answer": "An Amazon Simple Notification Service (Amazon SNS) topic with the application tier subscribed over HTTPS",
+     "note": "Pushes each message to the HTTPS endpoint and retries only under its delivery policy, so the tier must accept messages as they arrive.",
+     "source": "https://docs.aws.amazon.com/sns/latest/dg/sns-http-https-endpoint-as-subscriber.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0282",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS"
+   ],
+   "type": "scenario",
+   "front": "A client must run containers on servers in its own data center and manage them from the same AWS orchestration service it already uses in the cloud. What should it implement?",
+   "back": "Amazon Elastic Container Service (Amazon ECS) Anywhere. It registers on-premises servers as external instances, so the existing ECS control plane schedules the containers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Elastic Kubernetes Service (Amazon EKS) Hybrid Nodes",
+     "note": "Keeps the EKS control plane in AWS with nodes on-premises, but needs Kubernetes skills.",
+     "source": "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+    },
+    {
+     "answer": "Amazon EKS Anywhere",
+     "note": "Runs self-contained Kubernetes clusters, including in air-gapped environments, but needs Kubernetes skills to operate.",
+     "source": "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0283",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SNS"
+   ],
+   "type": "scenario",
+   "front": "A client must deliver each new-order message to three independent processing systems, and each system must keep its own backlog if it is slow. What should the client implement?",
+   "back": "An Amazon Simple Notification Service (Amazon SNS) topic with one Amazon Simple Queue Service (Amazon SQS) queue subscribed per system. Each queue holds its own copy of every message.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon EventBridge bus with a rule and an SQS queue target for each system",
+     "note": "Adds pattern-based routing and more targets, but is more to configure when no filtering is needed.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+    },
+    {
+     "answer": "An Amazon Kinesis data stream read by three consumer applications",
+     "note": "Each application reads the records as a consumer, but each one needs consumer code.",
+     "source": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0284",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "A client knows that a one-time product launch next Friday at noon will multiply traffic, and wants more instances in the group before then. What should it implement?",
+   "back": "A scheduled action on the Auto Scaling group. It raises desired capacity at the chosen time, because the load change is known in advance and does not follow a repeating pattern.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Manually raise the desired capacity just before the launch and lower it afterwards",
+     "note": "Needs no setup, but depends on someone remembering both changes.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-manually.html"
+    },
+    {
+     "answer": "Predictive scaling",
+     "note": "Adds capacity ahead of forecast load, but forecasts come from daily or weekly patterns in historical data, and a one-off launch has none.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0285",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS"
+   ],
+   "type": "scenario",
+   "front": "A client runs ten Amazon ECS services that call each other by name. It wants consistent service discovery and request metrics without changing application code. What should it implement?",
+   "back": "Amazon ECS Service Connect. It adds service discovery and a service mesh to the ECS configuration, so services reach each other by short names and emit standard metrics.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Cloud Map service discovery configured on each ECS service",
+     "note": "Gives services DNS names for lookup, but not the mesh features and standard metrics of Service Connect.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html"
+    },
+    {
+     "answer": "An internal Application Load Balancer in front of every service",
+     "note": "Gives each service a stable endpoint, but adds load balancers to run and pay for per service.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0286",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Fargate"
+   ],
+   "type": "scenario",
+   "front": "A client has a containerized data-processing job that runs for several hours at a time. The client does not want to provision or patch servers. What should it implement?",
+   "back": "Run the job as an Amazon ECS task on AWS Fargate. Fargate runs containers without servers or clusters of Amazon EC2 instances to manage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon EKS cluster that runs the job as a pod on Fargate",
+     "note": "Also removes node management, but adds a Kubernetes control plane and tooling to operate.",
+     "source": "https://docs.aws.amazon.com/eks/latest/userguide/eks-compute.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0287",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "scenario",
+   "front": "A client has Linux application servers in several Availability Zones that all need the same shared files. It wants storage that grows on its own with no capacity planning. What should it implement?",
+   "back": "An Amazon Elastic File System (Amazon EFS) Regional file system mounted over the Network File System (NFS) protocol. It grows and shrinks automatically and is reachable from every zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon FSx for OpenZFS or NetApp ONTAP",
+     "note": "Fully managed and reachable over NFS, but a heavier choice than Amazon EFS when only shared Linux files are needed.",
+     "source": "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0288",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client needs instances in one subnet to be reachable from the internet. Which subnet routing and addressing should it implement?",
+   "back": "A route table with a route to an internet gateway, and public IPv4 or IPv6 addresses on the instances. A subnet with that route is a public subnet.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Keep the instances private and place an Application Load Balancer in public subnets in front of them",
+     "note": "Keeps instances off the internet, but adds a load balancer to run and pay for.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0289",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client removes instances from an Application Load Balancer target group during deployments and wants requests already in progress to finish. What should it configure?",
+   "back": "The target group deregistration delay. The load balancer stops sending new requests to a deregistering target and waits for in-flight requests to complete.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Stop the old instances only after traffic has drained, using a deployment script that checks the target state",
+     "note": "Gives full control, but the team writes and maintains the check.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0291",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client must be able to recover the data on an Amazon Elastic Block Store (Amazon EBS) volume even if the volume's Availability Zone becomes unavailable. What should it implement?",
+   "back": "Scheduled EBS snapshots. Snapshot data is replicated across all Availability Zones in the Region, so a new volume can be restored in any zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Backup plan that creates the EBS snapshots on a schedule",
+     "note": "Same protection with central scheduling and retention, but needs a plan and vault set up.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+    },
+    {
+     "answer": "An EBS multi-AZ volume that replicates across two zones",
+     "note": "Keeps a synchronous copy in a second zone that you can fail over to, but is more to configure than scheduled snapshots.",
+     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0292",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's production Amazon RDS database must recover from an Availability Zone outage automatically, with no data loss and no manual steps. What should it implement?",
+   "back": "A Multi-AZ DB instance deployment. Amazon RDS keeps a synchronous standby replica in another zone and fails over to it automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Multi-AZ DB cluster deployment with one writer and two readable reader DB instances",
+     "note": "Also highly available and adds read capacity, but runs three DB instances instead of a primary and one standby.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0293",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "scenario",
+   "front": "A client runs Amazon RDS, Amazon EFS and Amazon DynamoDB workloads. It wants one scheduled backup policy with retention rules that covers all three. What should it implement?",
+   "back": "An AWS Backup backup plan. It defines schedule and retention once and applies them to resources across services from one central place.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Each service's own automated backup feature, configured separately",
+     "note": "Simple for one service, but schedules and retention are managed per service.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0294",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client must store millions of user-uploaded images and serve them over HTTPS. It does not want to plan storage capacity. What should it implement?",
+   "back": "Amazon Simple Storage Service (Amazon S3). It stores any amount of data as objects, and S3 Standard stores objects across a minimum of three Availability Zones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Elastic File System (Amazon EFS) behind a web server",
+     "note": "Grows automatically as well, but exposes a file system that servers must mount and serve from.",
+     "source": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0296",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon DynamoDB table has steady, well-understood traffic every day. It wants the throughput set to match that known load. What should it implement?",
+   "back": "Provisioned capacity mode. The client specifies the reads and writes per second the application needs and is charged for that provisioned capacity.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Provisioned mode with auto scaling to follow small daily changes",
+     "note": "Adjusts capacity within a range, but needs scaling targets and limits to be defined.",
+     "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html"
+    },
+    {
+     "answer": "On-demand capacity mode",
+     "note": "Needs no capacity values at all, but charges per request instead of for set capacity.",
+     "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0298",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client runs Amazon RDS for MySQL in one AWS Region and wants users in another Region to get low-latency read access to the same data. What should it implement?",
+   "back": "A cross-Region read replica in the Region near those users. Amazon RDS copies updates asynchronously, and the users read locally while writes go to the source.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A cache in the nearer Region that holds frequently read data",
+     "note": "Serves repeated reads quickly, but the application must fill and invalidate the cache.",
+     "source": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0299",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon DynamoDB table serves a read-heavy workload that now needs microsecond response times. The client wants minimal application changes. What should it implement?",
+   "back": "Amazon DynamoDB Accelerator (DAX). It is a DynamoDB-compatible in-memory cache, so the application keeps its DynamoDB API calls and reads eventually consistent data faster.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon ElastiCache cache that the application fills and reads itself",
+     "note": "Gives fast reads too, but the application needs new code for lookups and invalidation.",
+     "source": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0300",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client must send all traffic entering its VPC through third-party firewall appliances and scale them with demand. What should it implement?",
+   "back": "A Gateway Load Balancer in front of the appliance fleet. It is a transparent gateway for all traffic and spreads it across virtual appliances that scale with demand.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Network Firewall",
+     "note": "A managed firewall that removes the appliances, but it cannot run the client's third-party software.",
+     "source": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0301",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "scenario",
+   "front": "A client needs several independent applications to read the same stream of clickstream records within seconds of arrival. What should it implement?",
+   "back": "Amazon Kinesis Data Streams. Producers write records to the stream, and each consumer application reads them in real time.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
+     "note": "A fully managed service for applications that use Apache Kafka, which suits teams that already use Kafka.",
+     "source": "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0302",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "scenario",
+   "front": "A client's partners send files by Secure File Transfer Protocol (SFTP) and will not change their tools. The client wants the files to land in Amazon S3. What should it implement?",
+   "back": "An AWS Transfer Family SFTP server with Amazon S3 as storage. Partners keep using SFTP clients while the files are stored directly in the S3 bucket.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon S3 File Gateway that the partners write to over a file share",
+     "note": "Also lands files in S3, but partners would need to use file shares instead of SFTP.",
+     "source": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0303",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client runs an I/O-intensive database on Amazon EC2 that needs sustained high input/output operations per second (IOPS) from its Amazon Elastic Block Store (Amazon EBS) volume. What should it implement?",
+   "back": "A Provisioned IOPS SSD volume (io2). Provisioned IOPS SSD volumes are designed for I/O-intensive workloads, particularly databases, that need sustained IOPS performance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A General Purpose SSD (gp3) volume",
+     "note": "Suits a wide range of workloads, including medium-sized single-instance databases, but io2 is the type for workloads that need sustained IOPS performance.",
+     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0305",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's latency-sensitive application needs consistent single-digit millisecond access to its Amazon S3 data. What should it implement?",
+   "back": "The S3 Express One Zone storage class. It is a high-performance, single-zone class purpose-built for consistent single-digit millisecond access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "S3 Standard with an Amazon CloudFront distribution in front",
+     "note": "Speeds repeated reads through caching, but the first request still goes to the origin.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0306",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A client runs CPU-bound batch video transcoding on Amazon EC2 and wants the instance family that fits it best. What should it implement?",
+   "back": "Compute optimized instances. They are built for compute-intensive work that benefits from high-performance processors, such as batch processing and media transcoding.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Memory optimized instances",
+     "note": "Work for the job, but pay for a memory ratio that transcoding does not need.",
+     "source": "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0307",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A client runs fault-tolerant, flexible batch jobs that can be interrupted and restarted. It wants the lowest Amazon EC2 compute cost without a long-term commitment. What should it implement?",
+   "back": "Amazon EC2 Spot Instances. They use unused capacity at steep discounts, and the jobs tolerate interruption without any commitment.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Compute Savings Plans",
+     "note": "Lower rates for a steady usage commitment, but a one- or three-year term is required.",
+     "source": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0308",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's test database on Amazon Relational Database Service (Amazon RDS) is only used during working hours. It wants to stop paying for database compute outside those hours. What should it implement?",
+   "back": "Stop the DB instance outside working hours. A stopped instance can be kept for up to seven days, which makes stopping a simple cost-optimization step for test databases.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Aurora Serverless with scaling to zero capacity when idle",
+     "note": "Pauses compute automatically, but needs an Aurora-compatible database and its capacity settings.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0309",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client's private-subnet instances only need to reach Amazon S3, and the client wants to avoid the cost of a NAT gateway for that traffic. What should it implement?",
+   "back": "A gateway VPC endpoint for Amazon S3. Route tables send S3 traffic to the endpoint, with no internet gateway or NAT device needed and no additional charge.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A public NAT gateway in a public subnet",
+     "note": "Works for S3 and the rest of the internet, but is charged for each hour it is available and each gigabyte it processes.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0310",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "scenario",
+   "front": "A client must transfer large volumes of data between its data center and AWS every day over a private connection that does not depend on the public internet. What should it implement?",
+   "back": "AWS Direct Connect. It creates a network connection from the premises to an AWS Region, and virtual interfaces give private access to VPCs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Site-to-Site VPN",
+     "note": "Encrypted IPsec tunnels with no physical connection to order, but not a dedicated connection that bypasses internet service providers.",
+     "source": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0311",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A client serves content from an Amazon S3 bucket through Amazon CloudFront and wants users to reach the files only through CloudFront, not directly from the bucket. What should it implement?",
+   "back": "An origin access control (OAC) for the S3 origin. CloudFront signs its requests to the bucket, so the bucket policy can allow CloudFront and block direct access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "CloudFront signed URLs without restricting access to the bucket",
+     "note": "Controls who can use CloudFront URLs, but users can bypass those restrictions by requesting files directly from the bucket.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0312",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Budgets"
+   ],
+   "type": "scenario",
+   "front": "A client wants an email as soon as its forecasted monthly AWS spend is expected to pass a set amount, before the money is spent. What should it implement?",
+   "back": "An AWS Budgets cost budget with a forecasted-spend alert. Budgets can alert on forecasted spend, before the costs accrue.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Checking AWS Cost Explorer forecasts manually each week",
+     "note": "Shows the forecast, but someone must check it regularly.",
+     "source": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0313",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client must delete Amazon S3 objects automatically once a regulatory retention period ends, without writing code. What should it implement?",
+   "back": "A lifecycle rule with an expiration action. S3 deletes expired objects on the client's behalf once the retention period passes.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A scheduled job that lists the bucket and deletes old objects",
+     "note": "Gives full control, but the team writes and maintains the code and the permissions it needs.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+    }
+   ]
   }
  ]
 }

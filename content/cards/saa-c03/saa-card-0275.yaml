@@ -15,10 +15,10 @@ alternatives:
     note: "One network to manage, but isolation depends on every rule staying correct."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
   - answer: "A separate AWS account for each environment, each with its own VPC"
-    note: "Adds an account-level security boundary, but needs AWS Organizations and cross-account governance."
+    note: "Adds an account-level isolation boundary, but needs AWS Organizations and cross-account governance."
     source: "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

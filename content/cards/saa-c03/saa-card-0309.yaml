@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "A public NAT gateway in a public subnet"
-    note: "Works for S3 and the rest of the internet, but adds NAT gateway costs for the traffic."
-    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
-status: "draft"
+    note: "Works for S3 and the rest of the internet, but is charged for each hour it is available and each gigabyte it processes."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

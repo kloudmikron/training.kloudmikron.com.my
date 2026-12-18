@@ -30,13 +30,14 @@ sources:
   - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
   - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
   - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
 tags:
   - "fsx-lustre"
   - "file-storage"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

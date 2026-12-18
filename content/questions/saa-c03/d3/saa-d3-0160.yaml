@@ -24,18 +24,19 @@ explanation: "A Network Load Balancer functions at the fourth layer of the OSI m
 whyWrong:
   b: "An Application Load Balancer routes HTTP and HTTPS requests at the application layer. The game uses a custom protocol over TCP, so it would not fit."
   c: "A Gateway Load Balancer distributes traffic to virtual appliances such as firewalls. It is not meant to balance connections to application servers."
-  d: "DNS returns the addresses without checking connection load or server health, and clients cache the answers. It does not balance TCP connections."
+  d: "With simple routing, Route 53 returns all the addresses in random order and the client chooses one, and the addresses are not health checked. It does not balance TCP connections across healthy servers."
 sources:
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-simple.html"
 tags:
   - "nlb"
   - "layer-4"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

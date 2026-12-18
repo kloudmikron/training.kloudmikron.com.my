@@ -20,20 +20,22 @@ options:
     text: "Throughput Optimized HDD (st1)"
 correct:
   - "d"
-explanation: "Throughput Optimized HDD (st1) volumes are HDD-backed types for throughput-oriented workloads such as big data, data warehouses and log processing. They cost less than SSD types for large sequential access. Cold HDD (sc1) is meant for infrequently accessed data, and Provisioned IOPS SSD is meant for sustained, I/O-intensive databases."
+explanation: "Throughput Optimized HDD (st1) volumes are HDD-backed types for throughput-oriented workloads such as big data, data warehouses and log processing. st1 is a low-cost HDD designed for frequently accessed, throughput-intensive workloads. Cold HDD (sc1) is the lowest-cost HDD for less frequently accessed workloads, and Provisioned IOPS SSD is meant for I/O-intensive database workloads that need sustained IOPS."
 whyWrong:
-  a: "This type is built for sustained, high IOPS and latency-sensitive databases. The job needs sequential throughput, so it would pay for performance it does not use."
-  b: "SSD volumes suit a wide range of workloads, but for large sequential throughput on a tight budget they cost more per gigabyte than a hard disk drive volume type."
-  c: "This type targets throughput-oriented data that is infrequently accessed where the lowest storage cost matters most. The job reads its data every night, so st1 is the closer fit."
+  a: "This type is built for I/O-intensive workloads, particularly databases, that need sustained IOPS performance. The job needs large sequential throughput, not IOPS."
+  b: "SSD-backed volumes are optimized for transactional workloads with small I/O, where the dominant performance attribute is IOPS. HDD-backed volumes are optimized for large streaming workloads where throughput dominates, which matches this job."
+  c: "Cold HDD is the lowest-cost HDD, designed for less frequently accessed workloads. The job reads its data every night, and st1 is designed for frequently accessed, throughput-intensive workloads."
 sources:
   - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
 tags:
   - "ebs"
   - "hdd"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

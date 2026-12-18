@@ -22,18 +22,19 @@ correct:
   - "d"
 explanation: "An Application Load Balancer listener has rules, and each rule has a priority, conditions and actions. A path-pattern condition routes by the request URL path, so /api/* and /images/* can each forward to a different target group, with the default rule covering all other requests. One load balancer and one DNS name serve all three fleets."
 whyWrong:
-  a: "DNS records route by domain name, not by URL path, and the company wants a single load balancer. Three load balancers would also cost more to run."
+  a: "DNS records route by domain name, not by URL path, and the company wants a single load balancer."
   b: "Every request would first land on any instance and then be redirected, adding latency and code to every fleet. The load balancer can route by path itself."
   c: "A Network Load Balancer works at the connection level and does not inspect URL paths. All requests would be spread across the fleets without regard to path."
 sources:
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
 tags:
   - "alb"
   - "path-routing"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

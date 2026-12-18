@@ -27,15 +27,17 @@ whyWrong:
   b: "Amazon ECS is a different orchestrator and does not run Kubernetes. The team needs Kubernetes components built into clusters it operates itself."
   c: "Fargate runs pods on AWS-managed compute in the Region, not on the company servers. It also leaves the control plane managed by AWS, which the team does not need."
 sources:
-  - "https://docs.aws.amazon.com/eks/latest/userguide/eks-anywhere.html"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
   - "https://aws.amazon.com/eks/eks-distro/"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/eks-compute.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
 tags:
   - "eks-distro"
   - "hybrid"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

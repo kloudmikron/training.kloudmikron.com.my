@@ -14,8 +14,8 @@ alternatives:
   - answer: "S3 Standard with an Amazon CloudFront distribution in front"
     note: "Speeds repeated reads through caching, but the first request still goes to the origin."
     source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

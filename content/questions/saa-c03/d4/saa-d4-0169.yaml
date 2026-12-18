@@ -20,21 +20,23 @@ options:
     text: "Storage optimized instances"
 correct:
   - "c"
-explanation: "Memory optimized instances are designed to deliver fast performance for workloads that process large data sets in memory, so the engine gets the higher memory-to-vCPU ratio it needs. Compute optimized instances target compute-intensive applications, and the other families do not emphasize memory capacity."
+explanation: "Memory optimized instances are designed to deliver fast performance for workloads that process large data sets in memory, which fits this in-memory engine. Compute optimized instances target compute-intensive applications, and the other families do not emphasize memory capacity."
 whyWrong:
   a: "These suit compute-intensive applications that benefit from high-performance processors, such as batch processing and media transcoding. The engine is bound by memory, not by CPU."
-  b: "Burstable instances are intended for workloads with modest baseline CPU. They are not built around the large memory footprint that this engine needs."
-  d: "These emphasize local storage throughput and capacity. The workload keeps its data set in memory rather than on local disks."
+  b: "Burstable (T) instances provide a baseline CPU performance with the ability to burst above it. They are not built around the large memory footprint that this engine needs."
+  d: "Storage optimized instances are designed for high, sequential read and write access to very large data sets on local storage. The workload keeps its data set in memory rather than on local disks."
 sources:
   - "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
   - "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html"
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html"
 tags:
   - "instance-families"
   - "memory-optimized"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

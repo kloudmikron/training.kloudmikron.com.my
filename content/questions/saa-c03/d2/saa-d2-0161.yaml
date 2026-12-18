@@ -20,20 +20,22 @@ options:
     text: "Use an Amazon Kinesis data stream with one shard per consumer and have each consumer filter records in its own code"
 correct:
   - "a"
-explanation: "An EventBridge event bus receives events and routes them to zero or more targets according to rules. Each rule has an event pattern, so billing, fraud and shipping each receive only matching events, and a new consumer is added by creating another rule. The order service only publishes events and stays unchanged, which keeps producers and consumers loosely coupled."
+explanation: "An EventBridge event bus receives events and delivers them to zero or more targets, and on a classic custom event bus, rules route the events to targets. Each rule has an event pattern, so billing, fraud and shipping each receive only matching events, and a new consumer is added by creating another rule. The order service only publishes events and stays unchanged, which keeps producers and consumers loosely coupled."
 whyWrong:
   b: "Every new or changed consumer would require changing and redeploying the order service. This tightly couples the producer to its consumers, which is what the teams want to avoid."
-  c: "Messages in one queue are consumed by one reader at a time, so the services would compete for the same events. The consumers would also have to build their own filtering."
-  d: "A stream gives each consumer every record, so filtering still has to be built and run by each team. Shard planning and consumer code add operations that rules would avoid."
+  c: "When one consumer receives a message from a queue, the message becomes temporarily invisible to other consumers, so the services would compete for the same events. The consumers would also have to build their own filtering."
+  d: "Each consumer reads the records from the stream, so every team would build and run its own filtering code. Rules on an event bus would avoid that work."
 sources:
   - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
 tags:
   - "eventbridge"
   - "event-driven"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

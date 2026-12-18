@@ -23,18 +23,19 @@ correct:
 explanation: "Active-passive failover in Route 53 is configured with the failover routing policy. The primary record is associated with a health check, and when the check reports the primary as unhealthy, Route 53 answers queries with the secondary record. Other routing policies are used for active-active designs where all endpoints serve traffic."
 whyWrong:
   b: "Latency routing sends users to the Region with the lowest latency, so both Regions are active. The standby would receive normal traffic instead of waiting for a failure."
-  c: "Multivalue answer returns up to several healthy values and clients can use any of them, so both stacks serve traffic at once. It does not designate a primary and a standby."
+  c: "Multivalue answer routing responds with up to eight healthy records and clients can use any of them, so both stacks serve traffic at once. It does not designate a primary and a standby."
   d: "Geolocation routing answers based on where the user is, not on the health of the primary. The default record would not take over only when the primary fails."
 sources:
   - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html"
   - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
 tags:
   - "route53"
   - "failover"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

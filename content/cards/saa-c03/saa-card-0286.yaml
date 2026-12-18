@@ -3,7 +3,7 @@ deck: "SAA-C03/d2/AWS Fargate"
 bullet: "2.1.s5"
 type: "scenario"
 front: "A client has a containerized data-processing job that runs for several hours at a time. The client does not want to provision or patch servers. What should it implement?"
-back: "Run the job as an Amazon ECS task on AWS Fargate. Fargate runs containers without servers or clusters of instances to manage, and the job can run as long as it needs."
+back: "Run the job as an Amazon ECS task on AWS Fargate. Fargate runs containers without servers or clusters of Amazon EC2 instances to manage."
 hint: null
 services:
   - "AWS Fargate"
@@ -14,8 +14,8 @@ alternatives:
   - answer: "An Amazon EKS cluster that runs the job as a pod on Fargate"
     note: "Also removes node management, but adds a Kubernetes control plane and tooling to operate."
     source: "https://docs.aws.amazon.com/eks/latest/userguide/eks-compute.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

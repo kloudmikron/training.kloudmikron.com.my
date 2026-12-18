@@ -13,12 +13,12 @@ compares: []
 alternatives:
   - answer: "Manually raise the desired capacity just before the launch and lower it afterwards"
     note: "Needs no setup, but depends on someone remembering both changes."
-    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
-  - answer: "Predictive scaling with a forecast override"
-    note: "Can add capacity ahead of load, but a one-off event has no history to forecast from."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-manually.html"
+  - answer: "Predictive scaling"
+    note: "Adds capacity ahead of forecast load, but forecasts come from daily or weekly patterns in historical data, and a one-off launch has none."
     source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

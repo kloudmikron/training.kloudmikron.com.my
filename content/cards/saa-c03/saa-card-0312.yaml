@@ -3,7 +3,7 @@ deck: "SAA-C03/d4/AWS Budgets"
 bullet: "4.1.k2"
 type: "scenario"
 front: "A client wants an email as soon as its forecasted monthly AWS spend is expected to pass a set amount, before the money is spent. What should it implement?"
-back: "An AWS Budgets cost budget with a forecasted-spend alert. Budgets can notify before costs accrue, while Cost Explorer only shows data without alerting."
+back: "An AWS Budgets cost budget with a forecasted-spend alert. Budgets can alert on forecasted spend, before the costs accrue."
 hint: null
 services:
   - "AWS Budgets"
@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "Checking AWS Cost Explorer forecasts manually each week"
-    note: "Shows the forecast, but someone must look at it regularly because it does not send alerts."
+    note: "Shows the forecast, but someone must check it regularly."
     source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

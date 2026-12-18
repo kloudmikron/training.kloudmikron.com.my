@@ -15,10 +15,10 @@ alternatives:
     note: "Caps what any policy can grant, but must be set on every user or role."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
   - answer: "A service control policy (SCP) that denies s3:DeleteBucket"
-    note: "Covers every principal in an account or organizational unit, not only developers, and needs AWS Organizations."
+    note: "Sets the maximum permissions for users and roles across member accounts, not only developers, and needs AWS Organizations."
     source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

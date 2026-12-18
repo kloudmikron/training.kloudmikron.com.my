@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "Gateway Load Balancer with third-party inspection appliances"
-    note: "Lets you keep a preferred vendor's features, but you run, scale and license the appliances."
+    note: "Lets you keep a preferred vendor's features, but you deploy, scale and manage the appliances."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"

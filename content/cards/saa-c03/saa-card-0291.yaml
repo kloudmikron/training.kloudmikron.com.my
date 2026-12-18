@@ -15,10 +15,10 @@ alternatives:
     note: "Same protection with central scheduling and retention, but needs a plan and vault set up."
     source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
   - answer: "An EBS multi-AZ volume that replicates across two zones"
-    note: "Keeps the volume itself available during a zone problem, but is more to configure and costs more."
+    note: "Keeps a synchronous copy in a second zone that you can fail over to, but is more to configure than scheduled snapshots."
     source: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-16"
-reviewedAt: null
+reviewedAt: "2026-12-19"
