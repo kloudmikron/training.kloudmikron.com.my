@@ -1,0 +1,22 @@
+id: "saa-card-0454"
+deck: "SAA-C03/d4/Amazon Aurora Serverless"
+bullet: "4.3.k5"
+type: "scenario"
+front: "A client's relational database has highly variable and unpredictable activity, with sudden surges. It wants capacity measured in units that scale with the load. Which Aurora option fits?"
+back: "Aurora Serverless v2. Capacity is measured in Aurora capacity units (ACUs), and you set a minimum and maximum range for the database."
+hint: null
+services:
+  - "Amazon Aurora Serverless"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+compares: []
+alternatives:
+  - answer: "Aurora provisioned cluster"
+    note: "Capacity is tied to the DB instance class that you choose for each instance, rather than a range of capacity units that moves with the load."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

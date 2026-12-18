@@ -1,0 +1,41 @@
+id: "saa-d4-0213"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k5"
+services:
+  - "Amazon DynamoDB"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A startup's mobile app stores its data in Amazon DynamoDB. The traffic is unpredictable, with quiet days followed by sudden bursts. The team does not want to forecast read and write throughput or manage capacity settings. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Create the table in on-demand capacity mode so that DynamoDB manages the throughput"
+  - id: "b"
+    text: "Create the table in provisioned capacity mode with throughput set to the expected peak"
+  - id: "c"
+    text: "Create the table in provisioned capacity mode with throughput set to the expected average"
+  - id: "d"
+    text: "Create the table in provisioned capacity mode and add a DynamoDB Accelerator cluster in front of it"
+correct:
+  - "a"
+explanation: "DynamoDB on-demand mode lets you create a table without worrying about capacity planning, monitoring usage, or configuring scaling policies. You do not specify how much read and write throughput the application is expected to perform, and DynamoDB serves the requests."
+whyWrong:
+  b: "Provisioned mode requires you to specify the throughput the table must support. Setting it to a forecast peak is exactly the capacity planning the team wants to avoid, and the forecast can still be wrong."
+  c: "Provisioned mode still requires a throughput value that the team must forecast and tune. Setting it to the average would need ongoing capacity management for the bursts, which adds operational overhead."
+  d: "A DynamoDB Accelerator cluster is an in-memory cache for reads. The table would still be in provisioned mode with a throughput value to forecast, and the cluster itself adds something to manage."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+tags:
+  - "dynamodb"
+  - "on-demand"
+  - "capacity"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

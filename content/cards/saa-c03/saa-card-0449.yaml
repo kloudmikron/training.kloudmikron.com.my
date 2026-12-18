@@ -1,0 +1,21 @@
+id: "saa-card-0449"
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.s2"
+type: "scenario"
+front: "A client needs to run complex SQL analytics on petabytes of structured data that is loaded into a managed data warehouse. Which AWS service fits?"
+back: "Amazon Redshift, a fully managed, petabyte-scale data warehouse service in the cloud."
+hint: null
+services:
+  - "Amazon Redshift"
+sources:
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+compares: []
+alternatives:
+  - answer: "Amazon Athena"
+    note: "Queries data directly in Amazon S3 with standard SQL, so nothing is loaded into a warehouse first. It is serverless, with no infrastructure to manage."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

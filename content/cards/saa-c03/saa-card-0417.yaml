@@ -2,18 +2,18 @@ id: "saa-card-0417"
 deck: "SAA-C03/d3/Amazon EC2 Auto Scaling"
 bullet: "3.2.k4"
 type: "scenario"
-front: "Which three size settings does an Amazon EC2 Auto Scaling group use to control how many instances run?"
-back: "Minimum size, maximum size and desired capacity. The group never goes below the minimum or above the maximum, and it keeps the desired number of instances."
+front: "A client runs a multi-instance web tier on Amazon EC2 and wants an instance that fails its health checks to be replaced automatically, with no manual action. What should it use?"
+back: "An Amazon EC2 Auto Scaling group. When it finds an instance unhealthy, it replaces it with a new instance to maintain the desired capacity."
 hint: null
 services:
   - "Amazon EC2 Auto Scaling"
 sources:
-  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
 compares: []
 alternatives:
-  - answer: "Minimum, maximum and desired capacity"
-    note: "Scaling policies let the group launch or terminate instances as demand changes."
-    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+  - answer: "Automatic instance recovery on each instance"
+    note: "Recovers an instance after an underlying issue fails the system status check. The recovered instance keeps its instance ID and IP addresses, but data in volatile memory is lost."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html"
 status: "draft"
 author: "quill"
 reviewer: null

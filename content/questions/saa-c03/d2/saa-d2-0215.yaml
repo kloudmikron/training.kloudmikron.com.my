@@ -1,0 +1,43 @@
+id: "saa-d2-0215"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s7"
+services:
+  - "Amazon EFS"
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a legacy application on Amazon EC2 instances in two Availability Zones behind a load balancer. The application reads and writes files in one directory and cannot be changed. Each instance uses its own Amazon EBS volume, so files written on one instance are missing on the other and are lost if an instance fails. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create one Amazon EBS volume with Multi-Attach enabled and attach it to the instances in both zones"
+  - id: "b"
+    text: "Store the files in an Amazon S3 bucket and update the application to read and write objects"
+  - id: "c"
+    text: "Move the directory to the instance store volume of each instance and copy the files between the instances"
+  - id: "d"
+    text: "Create an Amazon EFS file system and mount it on all of the instances at the directory that the application uses"
+correct:
+  - "d"
+explanation: "Amazon EFS provides a shared file system that many instances can mount at once. A Regional file system stores data across multiple Availability Zones, which provides continuous availability even when one or more zones are unavailable. The application keeps using a directory and needs no change, and the files outlive any single instance."
+whyWrong:
+  a: "An EBS volume with Multi-Attach can be attached only to instances in the same Availability Zone, so it cannot serve instances in two zones. It is also tied to one zone."
+  b: "S3 is object storage, so the application would need to change to read and write objects. The scenario states that the application cannot be changed."
+  c: "Instance store data lasts only as long as its instance, and copying files between instances is extra work. Files would still be lost when an instance fails, so reliability does not improve."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+tags:
+  - "legacy-applications"
+  - "shared-storage"
+  - "efs"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

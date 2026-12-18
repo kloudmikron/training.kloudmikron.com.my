@@ -1,0 +1,44 @@
+id: "saa-d4-0218"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k4"
+services:
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs nightly image-rendering jobs on Amazon EC2. The jobs are stateless, can be interrupted and restarted, and can run on any instance type in any Availability Zone. The company wants to reduce the cost of this compute. Which purchasing option should the company use?"
+options:
+  - id: "a"
+    text: "An EC2 Instance Savings Plan for a single instance family"
+  - id: "b"
+    text: "Spot Instances with a flexible choice of instance types and Availability Zones"
+  - id: "c"
+    text: "Dedicated Hosts that are sized for the nightly jobs"
+  - id: "d"
+    text: "Dedicated Instances in a single Availability Zone"
+correct:
+  - "b"
+explanation: "Spot Instances are recommended for stateless, fault-tolerant, flexible applications, and are a cost-effective choice when you can be flexible about when applications run and if they can be interrupted. Being flexible about instance types and Availability Zones is a Spot best practice."
+whyWrong:
+  a: "An EC2 Instance Savings Plan is a commitment to a specific instance family in a chosen Region. The jobs can run on any instance type, so that commitment gives up the flexibility that the workload allows."
+  c: "Dedicated Hosts give visibility and control over the physical server and provide bring-your-own-license support. The workload has no licensing need, and the option does not use its flexibility or tolerance for interruption."
+  d: "Dedicated Instances run on hardware that is dedicated to a single AWS account. They address isolation, not the stateless, interruptible, flexible nature of the jobs that the stem describes."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"
+  - "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
+tags:
+  - "spot"
+  - "purchasing-options"
+  - "cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

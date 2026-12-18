@@ -1,0 +1,21 @@
+id: "saa-card-0447"
+deck: "SAA-C03/d3/Amazon EBS"
+bullet: "3.1.k2"
+type: "scenario"
+front: "A client runs a clustered application on several Nitro-based instances in one Availability Zone. All of the instances must read and write the same block volume at the same time. Which Amazon EBS capability should it use?"
+back: "Amazon EBS Multi-Attach on a Provisioned IOPS SSD volume. It attaches a single volume to multiple instances in the same Availability Zone."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+compares: []
+alternatives:
+  - answer: "Amazon EFS file system"
+    note: "A shared file system that many instances can mount, instead of a shared block volume. A Regional file system stores data across multiple Availability Zones."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

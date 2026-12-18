@@ -1,0 +1,21 @@
+id: "saa-card-0439"
+deck: "SAA-C03/d2/AWS Step Functions"
+bullet: "2.1.s1"
+type: "scenario"
+front: "A client wants to coordinate several AWS Lambda functions as a workflow with branching, defined as a state machine, without writing the coordination code itself. Which service fits best?"
+back: "AWS Step Functions. You create workflows, defined as state machines, that coordinate AWS services such as Lambda functions, so the coordination logic is not written in application code."
+hint: null
+services:
+  - "AWS Step Functions"
+sources:
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+compares: []
+alternatives:
+  - answer: "Amazon Managed Workflows for Apache Airflow (Amazon MWAA)"
+    note: "A managed service for Apache Airflow workflows, a good fit when the team already writes its workflows for Airflow."
+    source: "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

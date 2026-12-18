@@ -1,0 +1,43 @@
+id: "saa-d2-0210"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s6"
+services:
+  - "Amazon FSx"
+  - "Amazon EFS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company is moving a Windows-based application to Amazon EC2 instances in two Availability Zones. The application stores its files on a shared drive that it reaches over the Server Message Block (SMB) protocol. The company wants a fully managed shared file system that these instances can use. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon S3 bucket and have the application use it as a shared drive"
+  - id: "b"
+    text: "Create an Amazon EBS volume with Multi-Attach enabled and attach it to the instances in both zones"
+  - id: "c"
+    text: "Create an Amazon FSx for Windows File Server file system and map it as a shared drive on the instances"
+  - id: "d"
+    text: "Create an Amazon EFS file system and mount it on the Windows-based instances"
+correct:
+  - "c"
+explanation: "Amazon FSx for Windows File Server provides fully managed file storage with native Windows compatibility and the industry-standard Server Message Block (SMB) protocol. Instances can access it as a shared file system. It matches an application that already uses SMB shares and runs on Windows, so the application needs no change."
+whyWrong:
+  a: "Amazon S3 is object storage, not an SMB file share. The application would need changes to use S3 objects instead of a shared drive, and the company wants to keep the application as it is."
+  b: "An EBS volume with Multi-Attach can be attached only to instances in the same Availability Zone. It is also block storage that the instances manage, not a managed SMB file share."
+  d: "Amazon EFS provides a Network File System (NFS) file system, and using Amazon EFS with Microsoft Windows-based Amazon EC2 instances is not supported, so these instances cannot mount it."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+tags:
+  - "storage-selection"
+  - "fsx"
+  - "smb"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

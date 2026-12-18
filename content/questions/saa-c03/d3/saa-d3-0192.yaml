@@ -1,0 +1,44 @@
+id: "saa-d3-0192"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s2"
+services:
+  - "Amazon DynamoDB"
+  - "Amazon Aurora"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A gaming company runs a player-profile database for users in North America and Europe. Players update their profiles often, and each Region must accept writes locally with low latency. The company does not want to build and maintain its own cross-Region replication. Which database architecture will meet these requirements?"
+options:
+  - id: "a"
+    text: "An Aurora global database with the primary cluster in one Region and a secondary cluster in the other"
+  - id: "b"
+    text: "An RDS DB instance in one Region with a cross-Region read replica in the other Region"
+  - id: "c"
+    text: "A DynamoDB table in one Region with a DynamoDB Accelerator cluster in the other Region"
+  - id: "d"
+    text: "A DynamoDB global table with a replica table in each Region"
+correct:
+  - "d"
+explanation: "DynamoDB global tables are a fully managed, multi-Region, multi-active feature that replicates table data automatically and gives fast local read and write performance. Each Region's replica accepts writes locally, so players in both Regions get fast writes, and the company does not build or run its own replication solution."
+whyWrong:
+  a: "An Aurora global database has one primary Region where data is written and read-only secondary Regions. Only the primary cluster performs write operations, so the other Region could not accept local writes."
+  b: "A read replica is a read-only copy of a DB instance. Clients have read and write access to the primary DB instance and read-only access to the replica, so the second Region could not accept writes."
+  c: "DynamoDB Accelerator is an in-memory cache placed in front of a table. It does not replicate the table to another Region, so the table would still be written in one Region only."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+tags:
+  - "global-tables"
+  - "multi-region"
+  - "databases"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

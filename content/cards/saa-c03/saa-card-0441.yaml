@@ -1,0 +1,22 @@
+id: "saa-card-0441"
+deck: "SAA-C03/d2/Amazon SNS"
+bullet: "2.2.k5"
+type: "scenario"
+front: "A client wants a publisher to send a message once and have it pushed to many subscribers, using a fully managed service. Which service fits?"
+back: "Amazon SNS. Publishers send messages to a topic, and the service delivers them from publishers to subscribers, which lets applications send time-critical messages to multiple subscribers through a push mechanism."
+hint: null
+services:
+  - "Amazon SNS"
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+compares: []
+alternatives:
+  - answer: "Amazon EventBridge with an event bus and rules"
+    note: "An event source sends events to an event bus, and each event that matches a rule is sent to that rule's targets, so one event can reach several targets."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

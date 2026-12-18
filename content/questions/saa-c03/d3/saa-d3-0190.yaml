@@ -1,0 +1,42 @@
+id: "saa-d3-0190"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k2"
+services:
+  - "Amazon EBS"
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a database on a single Amazon EC2 instance. The instance is stopped every night and started again every morning, and the database files must still be present after each restart. A solutions architect must choose the storage for the database files. Which storage option will meet these requirements?"
+options:
+  - id: "a"
+    text: "An instance store volume that is encrypted with an AWS KMS key"
+  - id: "b"
+    text: "An Amazon EBS volume attached to the instance"
+  - id: "c"
+    text: "An instance store volume attached to the instance"
+  - id: "d"
+    text: "An instance store volume on an instance type that has the largest local disks"
+correct:
+  - "b"
+explanation: "Amazon EBS volumes and EBS snapshots persist independently of the instance, so the files remain after the instance is stopped and started. The data on an instance store volume does not persist when the instance is stopped, hibernated, or terminated, so it suits temporary data only."
+whyWrong:
+  a: "Encryption protects the data but does not make it persist. When the instance is stopped, every block of the instance store volume is cryptographically erased, so the database files would still be lost."
+  c: "Data on an instance store volume persists across a reboot but not when the instance is stopped, hibernated, or terminated. Every block is erased when the instance stops, so the files would be gone each morning."
+  d: "Disk size does not change the lifetime of the data. Whatever the instance type, an instance store volume does not keep its data when the instance is stopped, so larger local disks would still lose the files."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+tags:
+  - "ebs"
+  - "instance-store"
+  - "persistence"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

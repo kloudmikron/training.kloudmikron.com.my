@@ -2,18 +2,18 @@ id: "saa-card-0431"
 deck: "SAA-C03/d4/Elastic Load Balancing (ELB)"
 bullet: "4.2.s1"
 type: "scenario"
-front: "By default, how long does Elastic Load Balancing wait before it completes the deregistration of a target?"
-back: "300 seconds. This deregistration delay can help in-flight requests to the target complete, and the target is in the draining state during the wait."
+front: "A client must inspect all traffic leaving its VPC with third-party firewall virtual appliances, while the traffic path stays transparent to the applications. Which load balancing option fits?"
+back: "A Gateway Load Balancer. It lets you deploy, scale and manage virtual appliances such as firewalls and intrusion detection systems behind a single entry and exit point for traffic."
 hint: null
 services:
   - "Elastic Load Balancing (ELB)"
 sources:
-  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
 compares: []
 alternatives:
-  - answer: "5 minutes"
-    note: "The deregistration delay value can be changed on the target group."
-    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+  - answer: "AWS Network Firewall"
+    note: "A managed network firewall and intrusion detection and prevention service that filters traffic at the VPC perimeter, with no appliance fleet to run."
+    source: "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
 status: "draft"
 author: "quill"
 reviewer: null

@@ -1,0 +1,42 @@
+id: "saa-d4-0212"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k1"
+services:
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has several AWS accounts, one for each business unit. Each account is billed separately, and each pays its own Reserved Instance and Savings Plans costs. The finance team wants one bill for all accounts, and wants usage to be combined so that volume pricing discounts and commitments are shared. The change must add no fee. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Keep the standalone accounts and buy Savings Plans separately in each account"
+  - id: "b"
+    text: "Activate cost allocation tags in every account and group the costs by tag"
+  - id: "c"
+    text: "Create a cost and usage report in each account and merge the reports in a bucket"
+  - id: "d"
+    text: "Create an organization in AWS Organizations and use consolidated billing for the accounts"
+correct:
+  - "d"
+explanation: "Consolidated billing in AWS Organizations gives one bill for multiple accounts. It combines usage across accounts, which shares volume pricing discounts, Reserved Instance discounts, and Savings Plans, and it is offered at no additional cost. Each member account bill is for information only."
+whyWrong:
+  a: "Standalone accounts do not combine their usage. The documentation notes that combining usage across accounts shares discounts and can lower the charge compared with individual standalone accounts."
+  b: "Cost allocation tags organize and track costs on your cost allocation report. They do not create a single bill or combine usage, so volume discounts and commitments would not be shared."
+  c: "A cost and usage report publishes billing data to a bucket. Merging reports only helps with analysis, and the accounts would still be billed separately with no shared volume discounts."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+  - "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+tags:
+  - "consolidated-billing"
+  - "organizations"
+  - "cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

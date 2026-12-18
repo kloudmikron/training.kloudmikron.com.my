@@ -2,8 +2,8 @@ id: "saa-card-0404"
 deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.1.k9"
 type: "scenario"
-front: "A client's load balancer keeps sending requests to a target that has stopped responding. What does Elastic Load Balancing use to decide which targets should receive requests?"
-back: "Health checks. Each load balancer node tests its registered targets and routes requests only to the healthy targets in the enabled Availability Zones."
+front: "A client's web tier sits behind a load balancer that keeps sending requests to an instance that has stopped responding. What should the client configure so that traffic reaches only working instances?"
+back: "Health checks on the target group. The load balancer tests registered targets and routes requests only to the healthy ones in the enabled Availability Zones."
 hint: null
 services:
   - "Elastic Load Balancing (ELB)"
@@ -11,9 +11,9 @@ sources:
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
 compares: []
 alternatives:
-  - answer: "Send requests to every registered target regardless of status"
-    note: "Load balancer nodes check target health and route only to healthy targets, unless every target is unhealthy."
-    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+  - answer: "Turn on the Elastic Load Balancing health check type in the Auto Scaling group"
+    note: "The group then treats a target that the load balancer reports unhealthy as failed and replaces it with a new instance."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
 status: "draft"
 author: "quill"
 reviewer: null

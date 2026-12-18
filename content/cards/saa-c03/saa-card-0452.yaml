@@ -1,0 +1,21 @@
+id: "saa-card-0452"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k1"
+type: "scenario"
+front: "A client wants rightsizing recommendations for its EC2 instances, based on the configuration and utilization metrics of the resources. Which AWS service provides them?"
+back: "AWS Compute Optimizer. It analyzes configuration and utilization metrics of resources to give rightsizing recommendations and find idle resources."
+hint: null
+services:
+  - "AWS Compute Optimizer"
+sources:
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+compares: []
+alternatives:
+  - answer: "AWS Cost Explorer rightsizing recommendations"
+    note: "A feature inside Cost Explorer that identifies cost-saving opportunities by downsizing or terminating Amazon EC2 instances, found in the billing console."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

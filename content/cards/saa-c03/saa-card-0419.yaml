@@ -2,7 +2,7 @@ id: "saa-card-0419"
 deck: "SAA-C03/d3/AWS Compute Optimizer"
 bullet: "3.2.s4"
 type: "scenario"
-front: "A company wants rightsizing recommendations and idle-resource findings based on the configuration and utilization metrics of its AWS resources. Which AWS service provides them?"
+front: "A company wants rightsizing recommendations for its Amazon EC2 resources based on configuration and utilization data. Which AWS services provide them?"
 back: "AWS Compute Optimizer. It analyzes configuration and utilization metrics to give rightsizing recommendations and to find idle resources."
 hint: null
 services:
@@ -11,9 +11,9 @@ sources:
   - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
 compares: []
 alternatives:
-  - answer: "Compute Optimizer"
-    note: "You can compare recommendations with utilization graphs to choose the best balance of price and performance."
-    source: "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+  - answer: "Rightsizing recommendations in AWS Cost Explorer"
+    note: "Cost Explorer shows rightsizing recommendations alongside its cost analysis, within the Billing and Cost Management console."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
 status: "draft"
 author: "quill"
 reviewer: null

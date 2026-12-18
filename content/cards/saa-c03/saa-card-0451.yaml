@@ -1,0 +1,21 @@
+id: "saa-card-0451"
+deck: "SAA-C03/d3/Amazon EBS"
+bullet: "3.5.k6"
+type: "scenario"
+front: "A client's critical database needs the highest-performance EBS storage for IOPS-intensive workloads that require low latency. Which volume category should it choose?"
+back: "Provisioned IOPS SSD volumes (io2, io1, or io2a). They are the highest-performance EBS volumes, for critical, IOPS-intensive, low-latency workloads."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+compares: []
+alternatives:
+  - answer: "General Purpose SSD (gp3) volume"
+    note: "Balances price and performance for a wide variety of transactional workloads and is recommended for most workloads, rather than the most demanding IOPS needs."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

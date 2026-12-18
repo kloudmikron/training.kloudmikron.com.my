@@ -2,8 +2,8 @@ id: "saa-card-0422"
 deck: "SAA-C03/d3/AWS DataSync"
 bullet: "3.5.s3"
 type: "scenario"
-front: "A team schedules a recurring AWS DataSync task to transfer data between storage locations. What is the shortest interval allowed between scheduled runs?"
-back: "One hour. A scheduled DataSync task runs at the frequency you specify, with a minimum interval of one hour, using cron or rate expressions."
+front: "A client must copy files from an on-premises NFS share to Amazon S3 every night, without custom transfer code. Which option fits best?"
+back: "An AWS DataSync task with a schedule. DataSync transfers data between storage locations, and a scheduled task runs at a frequency that you specify, with a minimum interval of one hour."
 hint: null
 services:
   - "AWS DataSync"
@@ -11,9 +11,12 @@ sources:
   - "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
 compares: []
 alternatives:
-  - answer: "1 hour"
-    note: "A task cannot be scheduled to run at an interval faster than one hour."
-    source: "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+  - answer: "A scheduled AWS CLI s3 sync command"
+    note: "The simplest option if scripts are acceptable. It recursively copies new and updated files, but the client writes, schedules and monitors the job itself."
+    source: "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html"
+  - answer: "Amazon S3 File Gateway"
+    note: "Deployed on premises, it presents objects in S3 as files over NFS or SMB. It suits applications that keep using a file share rather than a nightly copy."
+    source: "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
 status: "draft"
 author: "quill"
 reviewer: null

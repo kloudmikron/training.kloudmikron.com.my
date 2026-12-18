@@ -2,8 +2,8 @@ id: "saa-card-0399"
 deck: "SAA-C03/d1/AWS PrivateLink"
 bullet: "1.2.k2"
 type: "scenario"
-front: "A client runs a service in its VPC and wants customers in other VPCs and accounts to reach it privately without an internet gateway, NAT device or public IP address. Which AWS technology should it use?"
-back: "AWS PrivateLink. Host the service behind a Network Load Balancer as an endpoint service and share it with other AWS customers."
+front: "A client runs a service in its VPC and wants customers in other VPCs and accounts to reach it privately without an internet gateway, NAT device or public IP address. Which options fit?"
+back: "AWS PrivateLink. Host the service behind a Network Load Balancer as an endpoint service. Consumers reach only that service and need no internet gateway, NAT device or public IP address."
 hint: null
 services:
   - "AWS PrivateLink"
@@ -11,9 +11,9 @@ sources:
   - "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-share-your-services.html"
 compares: []
 alternatives:
-  - answer: "Give the service a public IP address and restrict it by security group"
-    note: "That still exposes the service on a public address, while PrivateLink connects privately without an internet gateway or public IP."
-    source: "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-share-your-services.html"
+  - answer: "VPC peering between the consumer VPCs and the service VPC"
+    note: "Routes traffic between two VPCs by private IP addresses, but the peered VPCs cannot have overlapping CIDR blocks and peering is one to one."
+    source: "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
 status: "draft"
 author: "quill"
 reviewer: null

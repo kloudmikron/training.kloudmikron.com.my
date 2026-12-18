@@ -1,0 +1,21 @@
+id: "saa-card-0448"
+deck: "SAA-C03/d3/AWS Wavelength"
+bullet: "3.3.k1"
+type: "scenario"
+front: "A client must process data locally in its own data center with low latency, and wants to use the same AWS APIs and tools as in the Region. Which AWS offering fits?"
+back: "AWS Outposts. An Outpost is a pool of AWS compute and storage capacity deployed at the customer site and operated by AWS as part of a Region."
+hint: null
+services:
+  - "AWS Outposts"
+sources:
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+compares: []
+alternatives:
+  - answer: "Amazon ECS Anywhere"
+    note: "Registers an on-premises server or VM as an external instance in an Amazon ECS cluster, so the client keeps its own hardware and runs containers only."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

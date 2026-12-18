@@ -1,0 +1,41 @@
+id: "saa-d3-0194"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k6"
+services:
+  - "Amazon Kinesis"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "An application writes 6,000 small records per second to an Amazon Kinesis data stream that uses provisioned capacity. Each record is about 200 bytes, so the total data rate is low. The stream must not throttle the producers. What is the MINIMUM number of shards the stream needs?"
+options:
+  - id: "a"
+    text: "1 shard, because the total data rate is low and a single shard accepts any record count"
+  - id: "b"
+    text: "6 shards, because each shard supports writes of up to 1,000 records per second"
+  - id: "c"
+    text: "2 shards, because the data rate of about 1.2 MB per second needs two 1 MB per second shards"
+  - id: "d"
+    text: "12 shards, because each shard must be provisioned at twice the expected write rate"
+correct:
+  - "b"
+explanation: "The record rate and the data rate are limited separately. A shard supports writes of up to 1,000 records per second, so 6,000 records per second needs at least six shards even though the data volume is small. Sizing by data rate alone would under-provision the stream."
+whyWrong:
+  a: "A single shard supports writes of up to 1,000 records per second, regardless of how small the records are. Sending 6,000 records per second to one shard would cause throttling errors."
+  c: "Sizing only by data rate ignores the record limit. Each shard accepts up to 1,000 records per second, so two shards would take only 2,000 records per second and the producers would be throttled."
+  d: "The documented limit is applied per shard as stated, with no requirement to provision at twice the write rate. Twelve shards would exceed the minimum that supports 6,000 records per second."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+tags:
+  - "kinesis"
+  - "shards"
+  - "throughput"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

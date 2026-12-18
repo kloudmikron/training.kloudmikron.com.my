@@ -2,8 +2,8 @@ id: "saa-card-0418"
 deck: "SAA-C03/d3/Amazon CloudWatch"
 bullet: "3.2.s2"
 type: "scenario"
-front: "Which type of Amazon CloudWatch alarm evaluates the states of other alarms by using a rule expression instead of evaluating metrics directly?"
-back: "A composite alarm. Its rule expression can reference other alarms as children, such as standard metric alarms, and it evaluates only their states."
+front: "A client has an alarm on high CPU utilization and an alarm on high latency. It wants one notification only when both are in the ALARM state, to cut alert noise. What should it create?"
+back: "A composite alarm. Its rule expression references the other alarms as children and evaluates only their states, not metrics directly."
 hint: null
 services:
   - "Amazon CloudWatch"
@@ -11,9 +11,9 @@ sources:
   - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"
 compares: []
 alternatives:
-  - answer: "Composite alarm"
-    note: "Composite alarms do not evaluate metrics directly."
-    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"
+  - answer: "A single alarm on a metric math expression"
+    note: "One alarm evaluates an expression built from metrics, so no child alarms are needed, but the combined condition must be written as a metric math expression."
+    source: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create-alarm-on-metric-math-expression.html"
 status: "draft"
 author: "quill"
 reviewer: null

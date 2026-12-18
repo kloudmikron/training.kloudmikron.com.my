@@ -1,0 +1,42 @@
+id: "saa-d2-0216"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s8"
+services:
+  - "Amazon DocumentDB"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company's application stores JSON-style documents and uses MongoDB drivers and queries. The company wants to move to a fully managed AWS database service and keep as much of the application code as it can. Which AWS service is purpose-built for this workload?"
+options:
+  - id: "a"
+    text: "Amazon DocumentDB (with MongoDB compatibility) as a fully managed document database"
+  - id: "b"
+    text: "Amazon Neptune as a fully managed graph database for connected data"
+  - id: "c"
+    text: "Amazon Keyspaces (for Apache Cassandra) as a managed wide-column database"
+  - id: "d"
+    text: "Amazon RDS for MySQL with a table that has a JSON column"
+correct:
+  - "a"
+explanation: "Amazon DocumentDB (with MongoDB compatibility) is a fully managed database service that makes it easy to run MongoDB-compatible databases in the cloud. With it you can run the same application code and use the same drivers and tools that you use with MongoDB. The other choices are built for graph data, Apache Cassandra workloads or relational data."
+whyWrong:
+  b: "Amazon Neptune is a fully managed graph database service for highly connected datasets. The application stores documents and uses MongoDB queries, not graph relationships."
+  c: "Amazon Keyspaces is built for Apache Cassandra workloads and its tools. A MongoDB-based application would have to be rewritten to use that interface."
+  d: "A relational table with a JSON column is not a document database with MongoDB compatibility. The application's MongoDB queries and drivers would need to be rewritten for a relational engine."
+sources:
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+tags:
+  - "purpose-built-databases"
+  - "documentdb"
+  - "mongodb"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

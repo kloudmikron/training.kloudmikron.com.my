@@ -1,0 +1,21 @@
+id: "saa-card-0450"
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.4.s3"
+type: "scenario"
+front: "A client must run server-bound software licensed per socket and per physical core. Which EC2 option lets it use these existing licenses?"
+back: "Amazon EC2 Dedicated Hosts. They support bring-your-own-license use of per-socket, per-core, or per-VM software licenses."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+compares: []
+alternatives:
+  - answer: "Amazon EC2 Dedicated Instances"
+    note: "Run on hardware dedicated to one AWS account, but give no visibility or control over instance placement and are not meant for per-socket or per-core licenses."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

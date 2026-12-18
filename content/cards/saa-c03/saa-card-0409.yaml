@@ -2,8 +2,8 @@ id: "saa-card-0409"
 deck: "SAA-C03/d2/Amazon VPC"
 bullet: "2.2.k3"
 type: "scenario"
-front: "A client creates a subnet with an IPv4 CIDR block of /28. How many IPv4 addresses can the client assign to resources in that subnet?"
-back: "Eleven. A /28 block has 16 addresses, and AWS reserves five in every subnet: the first four and the last address."
+front: "A client needs an IPv4 subnet for about 20 instances and wants the smallest CIDR block that fits. AWS reserves five addresses in every subnet. Which block size should it choose?"
+back: "A /27. It has 32 addresses and AWS reserves five, leaving 27 usable. A /28 has 16 addresses and leaves 11 usable, which is too few."
 hint: null
 services:
   - "Amazon VPC"
@@ -11,8 +11,8 @@ sources:
   - "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
 compares: []
 alternatives:
-  - answer: "Sixteen"
-    note: "That counts the five addresses that AWS reserves in each subnet, which cannot be assigned to resources."
+  - answer: "A /26 block"
+    note: "A /26 also fits the instances with room to spare. The allowed subnet range is from /28 to /16, so a larger block simply uses more of the VPC's address space."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
 status: "draft"
 author: "quill"

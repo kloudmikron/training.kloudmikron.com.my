@@ -1,0 +1,21 @@
+id: "saa-card-0442"
+deck: "SAA-C03/d2/Amazon Aurora"
+bullet: "2.2.k9"
+type: "scenario"
+front: "A client's Amazon Aurora cluster has several Aurora Replicas, and its reporting application wants one endpoint that spreads its read connections across them. Which endpoint fits?"
+back: "The cluster's reader endpoint. Aurora automatically performs connection-balancing among all the Aurora Replicas for connections that use it."
+hint: null
+services:
+  - "Amazon Aurora"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+compares: []
+alternatives:
+  - answer: "A custom endpoint associated with a chosen set of Aurora Replicas"
+    note: "Maps connections to a subset of the DB instances, which suits clusters whose DB instances have different capacities or configurations."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

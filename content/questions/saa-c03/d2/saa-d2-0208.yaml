@@ -1,0 +1,43 @@
+id: "saa-d2-0208"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k10"
+services:
+  - "Amazon VPC"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company is deploying a three-tier web application in a VPC. A web tier receives requests from the internet, an application tier runs the business logic, and a database tier runs on Amazon RDS. The application tier must accept traffic only from the web tier, and the database tier only from the application tier. Which design will meet these requirements?"
+options:
+  - id: "a"
+    text: "Put an internet-facing load balancer in public subnets, put the other tiers in private subnets, and let each tier's security group allow traffic only from the tier in front of it"
+  - id: "b"
+    text: "Put all three tiers in public subnets and attach one shared security group that allows inbound traffic from the VPC CIDR block"
+  - id: "c"
+    text: "Put a load balancer in public subnets and the other tiers in private subnets that share one security group allowing all traffic from the VPC CIDR block"
+  - id: "d"
+    text: "Put all three tiers in private subnets and add a route to an internet gateway to each private subnet's route table"
+correct:
+  - "a"
+explanation: "The nodes of an internet-facing load balancer have public IP addresses, so the load balancer belongs in public subnets, while a private subnet has no direct route to an internet gateway. A security group rule can use another security group as its source, so each tier can accept traffic only from the tier in front of it."
+whyWrong:
+  b: "Public subnets have a direct route to an internet gateway, so the application and database tiers would not be private. One shared security group also lets every tier talk to every other tier."
+  c: "The private subnets are correct, but a shared security group that allows the whole VPC CIDR block lets any tier reach any other tier, including the database from the web tier. Each tier needs its own source rule."
+  d: "A subnet that has a direct route to an internet gateway is a public subnet, so adding that route removes the privacy the lower tiers need. The design also has no load balancer to receive the requests."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+tags:
+  - "multi-tier"
+  - "security-groups"
+  - "subnets"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

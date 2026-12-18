@@ -1,0 +1,42 @@
+id: "saa-d2-0214"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s4"
+services:
+  - "AWS Site-to-Site VPN"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company connects its data center to a VPC with one AWS Site-to-Site VPN connection that ends on a single customer gateway device. A review finds that this device is a single point of failure, and the company must be able to take it down for maintenance while traffic keeps flowing. Which solution will meet these requirements with the least change?"
+options:
+  - id: "a"
+    text: "Replace the virtual private gateway with a transit gateway and keep the single customer gateway device"
+  - id: "b"
+    text: "Create a second VPN connection to the same virtual private gateway that uses the same customer gateway device"
+  - id: "c"
+    text: "Create a second Site-to-Site VPN connection to the same virtual private gateway that uses a second customer gateway device"
+  - id: "d"
+    text: "Configure both tunnels of the existing VPN connection on the existing customer gateway device"
+correct:
+  - "c"
+explanation: "If a customer gateway device becomes unavailable, you can set up a second Site-to-Site VPN connection to the virtual private gateway by adding a second customer gateway device. With redundant VPN connections and devices, you can perform maintenance on one device while traffic continues to flow over the other connection."
+whyWrong:
+  a: "A Site-to-Site VPN connection uses a virtual private gateway or a transit gateway, plus a customer gateway device. Changing the gateway on the AWS side leaves the single customer device in place."
+  b: "A second connection that uses the same customer gateway device still depends on that one device. Maintenance on the device would take down both connections at the same time."
+  d: "Each VPN connection already has two tunnels, and configuring both is recommended. Both tunnels end on the same customer gateway device, so that device is still a single point of failure."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/how_it_works.html"
+tags:
+  - "single-point-of-failure"
+  - "vpn"
+  - "redundancy"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

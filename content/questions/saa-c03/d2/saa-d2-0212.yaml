@@ -1,0 +1,42 @@
+id: "saa-d2-0212"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k9"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a MySQL database on Amazon RDS in a Multi-AZ deployment. AWS Lambda functions open a new database connection on each invocation, and traffic spikes now overwhelm the database with connections. During failovers the applications also lose their connections. The company wants to fix both problems with the fewest application changes. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon RDS Proxy for the database and have the Lambda functions connect through the proxy endpoint"
+  - id: "b"
+    text: "Create an RDS read replica and have the Lambda functions send all of their queries to the read replica"
+  - id: "c"
+    text: "Make the Lambda functions retry a failed connection after waiting an increasing amount of time"
+  - id: "d"
+    text: "Increase the allocated storage of the DB instance so that the database accepts more connections"
+correct:
+  - "a"
+explanation: "Amazon RDS Proxy lets applications pool and share database connections, which improves their ability to scale. It also makes applications more resilient to database failures by automatically connecting to a standby DB instance while preserving application connections. Lambda functions make frequent short database connections, so they are good candidates for a proxy."
+whyWrong:
+  b: "A read replica is a read-only copy of a DB instance. The functions also write data, and a replica does not pool or share the connections that each invocation opens."
+  c: "Retrying with a delay does not pool or share connections. Every invocation still opens its own connection, and the retries add more connection attempts while the database is overloaded."
+  d: "Adding storage does not pool or share connections. RDS Proxy is the feature described for pooling and sharing database connections so that applications can scale, which is what these functions need."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+tags:
+  - "rds-proxy"
+  - "connection-pooling"
+  - "failover"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

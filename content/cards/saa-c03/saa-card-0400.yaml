@@ -2,8 +2,8 @@ id: "saa-card-0400"
 deck: "SAA-C03/d1/Amazon Cognito"
 bullet: "1.2.k4"
 type: "scenario"
-front: "A client needs a managed user directory so that customers of its web app can sign up and sign in. The directory should act as an OpenID Connect (OIDC) identity provider for the app. Which Amazon Cognito feature fits?"
-back: "An Amazon Cognito user pool. It is a user directory for web and mobile app authentication and authorization, and appears to the app as an OIDC identity provider."
+front: "A client needs a managed user directory so that customers of its web app can sign up and sign in, and wants customers to be able to use their existing social accounts instead of new passwords. Which Amazon Cognito feature fits?"
+back: "An Amazon Cognito user pool. It is a user directory for web and mobile app sign-up and sign-in, and it can pass users on to third-party identity providers while issuing OpenID Connect tokens."
 hint: null
 services:
   - "Amazon Cognito"
@@ -11,8 +11,8 @@ sources:
   - "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html"
 compares: []
 alternatives:
-  - answer: "Create IAM users for each customer"
-    note: "IAM users represent identities in an AWS account. A user pool is the directory built for app sign-up and sign-in."
+  - answer: "A user pool that redirects customers to a third-party identity provider for sign-in"
+    note: "Customers authorize with their existing provider, which passes their information to Amazon Cognito. The pool is still the directory the app talks to."
     source: "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html"
 status: "draft"
 author: "quill"

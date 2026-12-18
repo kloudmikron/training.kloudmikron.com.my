@@ -2,8 +2,8 @@ id: "saa-card-0398"
 deck: "SAA-C03/d1/AWS Directory Service"
 bullet: "1.1.s6"
 type: "scenario"
-front: "A client wants a directory gateway that redirects authentication requests to its on-premises Microsoft Active Directory without caching any directory information in the cloud. Which AWS Directory Service option fits?"
-back: "AD Connector. It redirects directory requests to the on-premises Active Directory and does not cache any information in the cloud."
+front: "A client wants employees to sign in to AWS applications with their existing on-premises Microsoft Active Directory credentials, with the least setup. Which AWS Directory Service option fits best?"
+back: "AD Connector. It is a directory gateway that redirects directory requests to the on-premises Active Directory and does not cache any information in the cloud."
 hint: null
 services:
   - "AWS Directory Service"
@@ -11,9 +11,9 @@ sources:
   - "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html"
 compares: []
 alternatives:
-  - answer: "Copy the directory into a new cloud directory"
-    note: "That stores directory data in the cloud, while AD Connector only redirects requests to the on-premises directory."
-    source: "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html"
+  - answer: "AWS Managed Microsoft AD with a trust relationship to the on-premises domain"
+    note: "Runs a managed directory in AWS and trusts the existing domain, so users keep their current credentials. It is a larger deployment than a gateway."
+    source: "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html"
 status: "draft"
 author: "quill"
 reviewer: null

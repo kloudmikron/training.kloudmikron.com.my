@@ -11,9 +11,9 @@ sources:
   - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
 compares: []
 alternatives:
-  - answer: "On-demand capacity mode"
-    note: "You pay per request for reads and writes, so you only pay for what you use."
-    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+  - answer: "Provisioned mode with DynamoDB auto scaling"
+    note: "Adjusts provisioned throughput as traffic changes, but the team must specify capacity and configure the scaling settings."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
 status: "draft"
 author: "quill"
 reviewer: null

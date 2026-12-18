@@ -1,0 +1,21 @@
+id: "saa-card-0443"
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.s2"
+type: "scenario"
+front: "A client's production Amazon RDS database instance must fail over automatically to a standby in another Availability Zone. Which deployment option fits?"
+back: "A Multi-AZ DB instance deployment. RDS automatically provisions and maintains a synchronous standby replica in a different Availability Zone, but you can't use the standby to serve read traffic."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+compares: []
+alternatives:
+  - answer: "A Multi-AZ DB cluster deployment"
+    note: "A high availability deployment mode with a writer DB instance and two reader DB instances in three separate Availability Zones. The readers add capacity for read workloads."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

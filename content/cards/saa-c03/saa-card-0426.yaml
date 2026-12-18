@@ -2,8 +2,8 @@ id: "saa-card-0426"
 deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.s10"
 type: "scenario"
-front: "What happens to S3 Intelligent-Tiering objects that are smaller than 128 KB?"
-back: "They are not monitored and are not eligible for auto-tiering. Objects smaller than 128 KB are always stored in the Frequent Access tier."
+front: "A client keeps archived images in Amazon S3 that are read about once a quarter. When an image is needed it must be returned in milliseconds. Which storage class fits best?"
+back: "S3 Glacier Instant Retrieval. It is for long-term data that is rarely accessed and requires millisecond retrieval, and the data is available for real-time access."
 hint: null
 services:
   - "Amazon S3"
@@ -11,8 +11,8 @@ sources:
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
 compares: []
 alternatives:
-  - answer: "Always in the Frequent Access tier"
-    note: "Only objects of 128 KB or more are monitored for auto-tiering."
+  - answer: "S3 One Zone-IA"
+    note: "Millisecond access for infrequently accessed data, but it keeps data in one Availability Zone, so use it only for data the client can re-create."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
 status: "draft"
 author: "quill"
