@@ -1,0 +1,43 @@
+id: "saa-d3-0154"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k3"
+services:
+  - "Amazon FSx"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A research team runs machine learning training on a fleet of Linux Amazon EC2 instances. The training data is a large dataset stored in an Amazon S3 bucket. All instances need shared, POSIX-compliant file access to the data at very high throughput, and the team does not want to copy the dataset onto every instance by hand. Which storage solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon EBS volume for each instance and copy the dataset onto every volume before each training run"
+  - id: "b"
+    text: "Create an Amazon FSx for Lustre file system linked to the S3 bucket and mount it on the instances"
+  - id: "c"
+    text: "Create an Amazon FSx for Windows File Server file system and share the dataset to the Linux instances over SMB"
+  - id: "d"
+    text: "Use the local instance store volumes of the training instances and copy the dataset into them at launch"
+correct:
+  - "b"
+explanation: "Amazon FSx for Lustre provides the high-performance, POSIX-compliant Lustre file system for workloads such as machine learning and high performance computing. It integrates with Amazon S3, so a file system linked to a bucket lets all instances process the dataset without manual copying. EBS is block storage attached to one instance, and FSx for Windows File Server targets SMB."
+whyWrong:
+  a: "Each volume is attached to a single instance and is block storage, so the data is not shared. The team would copy the dataset onto every volume by hand."
+  c: "This service is built on Windows Server and exposes SMB shares for Windows workloads. It is not the high-performance POSIX file system that the Linux training fleet needs."
+  d: "Instance store volumes are local to one instance, so the file access is not shared. The dataset would have to be copied to each instance again at every launch."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+tags:
+  - "fsx-lustre"
+  - "file-storage"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

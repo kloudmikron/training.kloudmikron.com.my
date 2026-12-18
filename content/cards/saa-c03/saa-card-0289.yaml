@@ -1,0 +1,21 @@
+id: "saa-card-0289"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
+bullet: "2.2.k8"
+type: "scenario"
+front: "A client removes instances from an Application Load Balancer target group during deployments and wants requests already in progress to finish. What should it configure?"
+back: "The target group deregistration delay. The load balancer stops sending new requests to a deregistering target and waits for in-flight requests to complete."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+compares: []
+alternatives:
+  - answer: "Stop the old instances only after traffic has drained, using a deployment script that checks the target state"
+    note: "Gives full control, but the team writes and maintains the check."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

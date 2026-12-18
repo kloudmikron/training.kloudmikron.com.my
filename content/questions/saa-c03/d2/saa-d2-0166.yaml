@@ -1,0 +1,39 @@
+id: "saa-d2-0166"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k3"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has two VPCs in the same Region with non-overlapping CIDR blocks. An engineer created a VPC peering connection and accepted it. The engineer then added a route in the route table of the subnet in VPC A that sends VPC B's CIDR block to the peering connection. Security groups allow the traffic, but instances in VPC A still cannot communicate with instances in VPC B. What should the engineer do?"
+options:
+  - id: "a"
+    text: "Add a route to the route table of the subnet in VPC B that sends VPC A's CIDR block to the peering connection"
+  - id: "b"
+    text: "Add a route to the route table of the subnet in VPC A that sends VPC B's CIDR block to an internet gateway"
+  - id: "c"
+    text: "Create a second peering connection in the opposite direction from VPC B to VPC A"
+  - id: "d"
+    text: "Add a route for 0.0.0.0/0 in the route table of VPC A that targets the peering connection"
+correct:
+  - "a"
+explanation: "To allow private IPv4 traffic between instances in peered VPCs, a route must be added to the route tables associated with the subnets of both instances. Each destination is the CIDR block of the other VPC and the target is the peering connection ID. Without the route in VPC B, requests arrive but responses have no path back."
+whyWrong:
+  b: "Peering traffic is carried over the peering connection on private addresses. Sending it to an internet gateway would not reach VPC B's private addresses."
+  c: "A peering connection is a two-way link between the VPCs, so a second one is not needed. The missing piece is a return route in VPC B."
+  d: "This changes only the routes in VPC A and sends all of its internet-bound traffic toward the peer. VPC B would still have no route back for replies."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-routing.html"
+tags:
+  - "vpc-peering"
+  - "route-tables"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,43 @@
+id: "saa-d3-0162"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k3"
+services:
+  - "AWS DataSync"
+  - "Amazon EFS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company keeps files on an on-premises NFS server and wants a copy on an Amazon EFS file system. Changes must be synced every night. The transfer must be encrypted, must check that the data arrived intact, and must run on a schedule without scripts that the team has to maintain. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Deploy an AWS DataSync agent on premises and create a scheduled task that transfers the NFS data to the EFS file system"
+  - id: "b"
+    text: "Create an AWS Transfer Family SFTP server backed by Amazon EFS and ask the file server team to upload the files each night"
+  - id: "c"
+    text: "Deploy an AWS Storage Gateway S3 File Gateway on premises and write the files to its share"
+  - id: "d"
+    text: "Run an rsync command from a cron job on an Amazon EC2 instance that mounts both the NFS server and the EFS file system"
+correct:
+  - "a"
+explanation: "AWS DataSync is a secure, reliable file transfer service that moves file or object data between on-premises storage such as NFS servers and AWS storage services including Amazon S3 and Amazon EFS. It includes automatic encryption and data integrity validation, and tasks can run on a schedule, so no custom scripts are needed."
+whyWrong:
+  b: "Transfer Family offers fully managed file transfers over SFTP, AS2, FTPS, FTP and the web browser into and out of AWS storage. A client on the file server would still have to run the nightly uploads."
+  c: "S3 File Gateway stores and retrieves files as objects in Amazon S3 over NFS and SMB. The files would land in S3, not in the EFS file system the company wants."
+  d: "This works only through custom scripts that the team must write, secure and maintain. The company wants a managed, scheduled service."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+tags:
+  - "datasync"
+  - "hybrid-transfer"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

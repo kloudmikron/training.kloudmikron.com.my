@@ -1,0 +1,24 @@
+id: "saa-card-0283"
+deck: "SAA-C03/d2/Amazon SNS"
+bullet: "2.1.s1"
+type: "scenario"
+front: "A client must deliver each new-order message to three independent processing systems, and each system must keep its own backlog if it is slow. What should the client implement?"
+back: "An Amazon Simple Notification Service (Amazon SNS) topic with one Amazon Simple Queue Service (Amazon SQS) queue subscribed per system. Each queue holds its own copy of every message."
+hint: null
+services:
+  - "Amazon SNS"
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+compares: []
+alternatives:
+  - answer: "An Amazon EventBridge bus with a rule and an SQS queue target for each system"
+    note: "Adds pattern-based routing and more targets, but is more to configure when no filtering is needed."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+  - answer: "An Amazon Kinesis data stream read by three consumer applications"
+    note: "Each application reads the records as a consumer, but each one needs consumer code."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

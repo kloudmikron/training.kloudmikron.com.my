@@ -432,3 +432,72 @@ Branch content/scenario-first-batch-1. 63 cards edited in place (id, deck, bulle
 - The single-Region Application Load Balancer plus multi-AZ Auto Scaling answer is the best fit for continuing a stateless web application through one zone loss with the least operational overhead; neither multi-Region alternative is better for the stated constraints. Current service names, acronym expansion, bullet mapping, source suitability and the 33-word back all pass. No wording or source changes were needed.
 - Published `saa-card-0154` with reviewer `verity` and reviewedAt 2026-12-13. Deck: 273 published cards, 0 draft.
 - Checks after publishing: `npm run content:bundle` wrote 273 published cards and 273 published questions. `npm run content:nearcopy` returned reject 0, review 0, ok 273 for questions; a separate front+back adapter run for this card returned reject 0, review 0, ok 1. `npm run content:check` checked links and returned 0 errors and 3 coverage warnings. `npm test` passed 16 files and 195 tests.
+
+## 2026-12-16 · Batch H drafts (issue #52) · Quill
+- Done. 80 drafts (status: draft, author: quill, reviewer null): 40 questions and 40 scenario cards, one pair per bullet, with the card on the same bullet and a different decision. Difficulty 12 easy / 20 medium / 8 hard. 4 multi-answer (saa-d2-0169, saa-d3-0157, saa-d4-0167, saa-d4-0175). Split d2 13 / d4 11 / d3 9 / d1 7.
+- Questions saa-d1-0148..0154, saa-d2-0159..0171, saa-d3-0154..0162, saa-d4-0166..0176. Cards saa-card-0274..0313.
+- Bullets: d1 1.1.s2, 1.2.s2, 1.3.k2, 1.1.k2, 1.2.k3, 1.3.s1, 1.3.s3 · d2 2.1.k10, 2.1.k14, 2.1.s1, 2.1.s2, 2.1.s4, 2.1.s5, 2.1.s6, 2.2.k3, 2.2.k8, 2.2.k9, 2.2.k11, 2.2.s2, 2.2.s5 · d3 3.1.k3, 3.2.k3, 3.3.k4, 3.3.k6, 3.3.s1, 3.3.s5, 3.4.s4, 3.5.s6, 3.5.k3 · d4 4.1.k6, 4.1.s5, 4.1.s8, 4.2.s5, 4.2.k9, 4.3.s3, 4.4.s1, 4.4.s2, 4.4.s4, 4.1.k2, 4.1.k7.
+- Deviation: only 3 d1 bullets had exactly one published question, so 4 d1 bullets that already had two were used (1.1.k2, 1.2.k3, 1.3.s1, 1.3.s3).
+- In-scope services newly covered: AWS CLI (saa-d1-0151) and Amazon EKS Distro (saa-d2-0160).
+- Not covered: VMware Cloud on AWS and AWS Proton (retired or closed; not used, doc status for VMware not re-verified this batch), AWS Service Catalog and AWS Application Discovery Service (no bullet fit).
+- Sources: every question and card source and alternative source was opened and read before use; all returned 200 in content:check. Lambda limits were not used (maximum timeout is now 30 minutes).
+- Items for Verity to check first: saa-d3-0162 (Storage Gateway and Transfer Family statements in wrong options), saa-d4-0168 (archive-class and restore claims), saa-d3-0159 and saa-d3-0299-area card saa-card-0299 (DAX vs ElastiCache notes), and cards with a single alternative (saa-card-0303..0313 and several earlier ones).
+- Near-copy flagged saa-d2-0165 (review, score 0.35); stem rewritten with a new scenario and rerun.
+- Final checks: content:check "0 errors, 3 warnings" (standing coverage warnings); content:nearcopy "reject 0 · review 0 · ok 313"; npm test 16 files, 195 tests passed. content:bundle not run; generated files untouched.
+
+## Batch H review (issue #52) — 2026-12-19, verity
+
+80 items reviewed against their cited AWS pages, each opened fresh: 40 questions (saa-d1-0148..0154, saa-d2-0159..0171, saa-d3-0154..0162, saa-d4-0166..0176) and 40 cards (saa-card-0274..0313). 75 published (39 questions, 36 cards), 5 left draft. reviewer verity, reviewedAt 2026-12-19. Every changed line was reworded to what an opened AWS page states; unsourced claims were removed or a source was added. Redirected source URLs were replaced with their current pages.
+
+Left draft:
+- saa-d1-0152 (question): option a is now possible. The Security Group VPC Associations feature lets one security group be associated with multiple VPCs in the same Region (vpc/latest/userguide/security-group-assoc.html), so "one security group for all six VPCs" is now a second workable answer and whyWrong a ("a security group belongs to a single VPC") contradicts the page. Needs a stem or option change — Quill.
+- saa-card-0290 (RDS Proxy): back gives away the answer to paired question saa-d2-0168. Needs a different decision — Quill.
+- saa-card-0297 (DMS full load plus ongoing replication): back gives away correct option d of saa-d3-0157. Needs a different decision — Quill.
+- saa-card-0304 (lifecycle transition after 30 days): back gives away correct option c of saa-d4-0167. Needs a different decision — Quill.
+- saa-card-0295: near-copy reject in a card run (front, back and alternative answers scored as stem and options): score 0.30, phrase overlap 0.25 (threshold 0.25). Quill's original text scores the same; front and back alone pass. Too close to a legacy item; rewrite from scratch — Quill. Text fix below is kept.
+
+Fixes (questions):
+- saa-d1-0148: whyWrong a (Access Analyzer identifies external sharing, unused access and policy issues; reports only) and d (SCPs set maximum permissions in member accounts; they don't affect the management account) reworded; IAM policy types, Access Analyzer and SCP sources added.
+- saa-d1-0149: gateway endpoints source added. saa-d1-0150: snapshot archive, snapshot lock and CloudTrail sources added.
+- saa-d1-0151: source moved to cli-configure-sso.html (old sso-configure-profile-token.html redirects there); whyWrong c reworded (user pool tokens are exchanged by an identity pool for AWS credentials); IAM Identity Center and Cognito sources added.
+- saa-d1-0153: renamed to AWS Security Hub CSPM in option b and explanation (precedent saa-d1-0004); "aggregation Region" is now the home Region; whyWrong d reworded (GuardDuty claims cut to the page); source moved to standards-view-manage.html; CIS, cross-Region aggregation, Artifact, Inspector and GuardDuty sources added.
+- saa-d2-0160: source moved to eks-deployment-options.html (eks-anywhere.html redirects there); EKS compute and ECS Anywhere sources added.
+- saa-d2-0161: explanation matches the page's new bus model (Custom Event Bus vs Custom Event Bus - Classic; rules and targets are on the classic bus); whyWrong c (visibility timeout) and d (shard planning claim removed) reworded; SQS and Kinesis sources added.
+- saa-d2-0163: source moved to tasks-scheduled-eventbridge-scheduler.html (scheduled_tasks.html redirects there).
+- saa-d2-0164: "at no cost of its own" removed; whyWrong a now cites the Lambda limit of up to 30 minutes per invocation; callback and Lambda quota sources added.
+- saa-d2-0165: whyWrong a says NFSv4; EFS and EBS volume sources added.
+- saa-d2-0166: whyWrong d reworded (unsourced "peer does not forward" removed). saa-d2-0167: unsourced "cost more" removed; NLB source added.
+- saa-d2-0170: whyWrong c says "up to eight healthy records"; routing policy source added. saa-d2-0171: explanation says "by any user or by AWS" (page wording).
+- saa-d3-0154: instance store source added. saa-d3-0157: whyWrong e reworded (unsourced "export format specific to Oracle" removed); DMS Schema Conversion source added.
+- saa-d3-0160: whyWrong d reworded to the simple routing page (random order, client chooses, no health checks); source added.
+- saa-d3-0162: whyWrong b (Transfer Family protocols) and c (S3 File Gateway stores in S3 over NFS/SMB) reworded; Storage Gateway landing page replaced by what-is-file-s3.html; DataSync scheduling source added.
+- saa-d4-0166: unsourced "cost less than SSD" and "cost more per gigabyte" removed; explanation and whyWrong a/b/c reworded to the HDD, io1/io2 and volume-type pages; HDD and Provisioned IOPS sources added.
+- saa-d4-0168: whyWrong c names S3 Glacier Deep Archive as not accessible in real time; restore source added.
+- saa-d4-0169: unsourced "higher memory-to-vCPU ratio" removed from explanation; whyWrong b (T baseline and burst) and d (storage optimized page wording) reworded; sources added.
+- saa-d4-0170: whyWrong c/d reworded (unsourced AMI and "slower" claims removed); stop/start source added.
+- saa-d4-0172: egress-only internet gateway source added.
+- saa-d4-0173 (flagged): "set up quickly and at low cost" and "slower and more costly to set up" had no source (same as batch G d3-0150). Explanation now rests on IPsec tunnels and needing no physical connection at a Direct Connect location; whyWrong a cites a physical Ethernet connection charged for port hours and data transfer; dedicated/hosted connections and Direct Connect pricing sources added.
+- saa-d4-0175: CloudTrail source added. saa-d4-0176: DLM policy page (target tags) and S3 lifecycle sources added.
+- Verified, no change: saa-d1-0154; saa-d2-0159, 0162, 0168, 0169; saa-d3-0155, 0156, 0158, 0159, 0161; saa-d4-0167, 0171, 0174.
+
+Fixes (cards):
+- 0274: SCP note matches the SCP page. 0275: "isolation boundary" (whitepaper wording). 0276: unsourced "costs more" removed. 0278: "license" removed.
+- 0279: back says Config applies a remediation action defined in an SSM document (unsourced "continuously" and "runbook" removed); alternative renamed to Security Hub CSPM; s3-bucket-public-read-prohibited source added.
+- 0280: HTTPS listener (ACM) source added. 0281: SNS note and source changed to the HTTPS subscriber page (delivery policy retries).
+- 0282: EKS sources moved to eks-deployment-options.html; EKS Anywhere note uses the page's "air-gapped" wording; ECS Anywhere source added.
+- 0283, 0295: unsourced shard planning and replay claims removed from Kinesis notes.
+- 0284: manual alternative now cites the manual scaling page; "forecast override" removed (not on the page); predictive note uses the daily or weekly patterns wording.
+- 0286: unsourced "can run as long as it needs" removed. 0289: sources moved to edit-target-group-attributes.html (sticky-sessions.html redirects there).
+- 0291: unsourced "costs more" removed from the multi-AZ volume note. 0292: Multi-AZ DB cluster alternative uses the page's writer and two reader DB instances.
+- 0294: back reworded to the S3 pages (any amount of data; minimum of three Availability Zones); S3 overview source added.
+- 0296: auto scaling alternative now cites the DynamoDB auto scaling page. 0301: unsourced "within a second" and "more to operate" removed.
+- 0302: alternative renamed Amazon S3 File Gateway; source moved to what-is-file-s3.html. 0303: back and gp3 note reworded to the volume-type pages; io1/io2 source added.
+- 0309: NAT note cites NAT gateway pricing (hourly plus per GB). 0310: unsourced "performance can vary" removed.
+- 0311: alternative reworded to the signed URL page (users can bypass signed URLs by going to the bucket directly unless it is restricted).
+- 0312: unsourced "Cost Explorer only shows data without alerting" removed.
+- Verified, no change: 0277, 0285, 0287, 0288, 0293, 0298, 0299, 0300, 0305, 0306, 0307, 0308, 0313.
+- Cards that name the paired question's answer only as an alternative were accepted (0283, 0284, 0296, 0308, 0309, 0310).
+
+Doc changes seen this batch: Security Hub is now a unified product and the older one is Security Hub CSPM, with the aggregation Region renamed home Region; EventBridge has a new Custom Event Bus beside Custom Event Bus - Classic; EBS now has multi-AZ volumes and gp3a/io2a adaptive volumes; Lambda invocations can run up to 30 minutes; security groups can be associated with multiple VPCs in one Region.
+
+Checks: content:bundle wrote 309 published cards and 312 published questions. content:check (links checked) 0 errors, 4 warnings (coverage only; the "bullets with different numbers of published questions and cards" warning reads 5, and went from 4 to 5 when saa-card-0295 was set back to draft). content:nearcopy reject 0 · review 0 · ok 313 for questions; a separate card run on the 40 batch H cards returned reject 1 (saa-card-0295, left draft) · review 0 · ok 39. npm test passed 16 files and 195 tests.

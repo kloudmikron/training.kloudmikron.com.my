@@ -1,0 +1,21 @@
+id: "saa-card-0300"
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.s4"
+type: "scenario"
+front: "A client must send all traffic entering its VPC through third-party firewall appliances and scale them with demand. What should it implement?"
+back: "A Gateway Load Balancer in front of the appliance fleet. It is a transparent gateway for all traffic and spreads it across virtual appliances that scale with demand."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+compares: []
+alternatives:
+  - answer: "AWS Network Firewall"
+    note: "A managed firewall that removes the appliances, but it cannot run the client's third-party software."
+    source: "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

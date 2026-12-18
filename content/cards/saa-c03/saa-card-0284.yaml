@@ -1,0 +1,24 @@
+id: "saa-card-0284"
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
+bullet: "2.1.s2"
+type: "scenario"
+front: "A client knows that a one-time product launch next Friday at noon will multiply traffic, and wants more instances in the group before then. What should it implement?"
+back: "A scheduled action on the Auto Scaling group. It raises desired capacity at the chosen time, because the load change is known in advance and does not follow a repeating pattern."
+hint: null
+services:
+  - "Amazon EC2 Auto Scaling"
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+compares: []
+alternatives:
+  - answer: "Manually raise the desired capacity just before the launch and lower it afterwards"
+    note: "Needs no setup, but depends on someone remembering both changes."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-manually.html"
+  - answer: "Predictive scaling"
+    note: "Adds capacity ahead of forecast load, but forecasts come from daily or weekly patterns in historical data, and a one-off launch has none."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

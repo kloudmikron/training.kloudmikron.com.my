@@ -1,0 +1,21 @@
+id: "saa-card-0299"
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.s5"
+type: "scenario"
+front: "A client's Amazon DynamoDB table serves a read-heavy workload that now needs microsecond response times. The client wants minimal application changes. What should it implement?"
+back: "Amazon DynamoDB Accelerator (DAX). It is a DynamoDB-compatible in-memory cache, so the application keeps its DynamoDB API calls and reads eventually consistent data faster."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+compares: []
+alternatives:
+  - answer: "An Amazon ElastiCache cache that the application fills and reads itself"
+    note: "Gives fast reads too, but the application needs new code for lookups and invalidation."
+    source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

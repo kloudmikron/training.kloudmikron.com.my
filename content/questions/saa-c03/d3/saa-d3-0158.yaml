@@ -1,0 +1,39 @@
+id: "saa-d3-0158"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s1"
+services:
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon Aurora MySQL cluster with one writer and three Aurora Replicas. A reporting application runs heavy read queries. The company wants these queries spread across all replicas, and wants the application to keep working if replicas are added or removed. The application connection string should not list individual instances. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Configure the reporting application to connect to the cluster endpoint"
+  - id: "b"
+    text: "Configure the reporting application to connect to the cluster reader endpoint"
+  - id: "c"
+    text: "Configure the reporting application with the instance endpoint of one replica and update it when the replica set changes"
+  - id: "d"
+    text: "Create Route 53 weighted records that point to the instance endpoints of the replicas and update them when replicas change"
+correct:
+  - "b"
+explanation: "An Aurora reader endpoint is used to perform queries, and Aurora automatically performs connection-balancing among all the Aurora Replicas. As replicas are added or removed, the reader endpoint continues to represent the replica set, so the application does not need individual instance names. The cluster endpoint connects to the primary instance."
+whyWrong:
+  a: "The cluster endpoint connects to the primary instance, which handles writes. Reporting queries would compete with the production writes instead of using the replicas."
+  c: "All queries would go to one replica, and the connection string would need updating whenever replicas are added or removed. The company wants neither."
+  d: "This can spread traffic, but someone must maintain the records as replicas change. The reader endpoint already follows the replica set automatically."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+tags:
+  - "aurora"
+  - "reader-endpoint"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

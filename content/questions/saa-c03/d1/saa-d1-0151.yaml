@@ -1,0 +1,43 @@
+id: "saa-d1-0151"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k2"
+services:
+  - "AWS CLI"
+  - "AWS IAM Identity Center"
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's developers run AWS CLI commands and scripts from their laptops. Each developer has an IAM user with long-term access keys stored in a local file. A security audit requires removing long-term keys, signing in with the existing corporate identity provider, and limiting each developer to the accounts and roles they need. The company has 20 accounts in AWS Organizations. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Rotate each developer's IAM access keys every 30 days with an AWS Lambda function that stores the new keys in AWS Secrets Manager"
+  - id: "b"
+    text: "Enable IAM Identity Center with the corporate identity provider and assign permission sets per account. Developers run aws configure sso and aws sso login to get short-term credentials"
+  - id: "c"
+    text: "Create an Amazon Cognito user pool that federates with the identity provider, and have developers pass the Cognito tokens to the AWS CLI"
+  - id: "d"
+    text: "Create one IAM user in the management account, give developers its access keys, and let them assume a role in each member account"
+correct:
+  - "b"
+explanation: "IAM Identity Center connects to the corporate identity provider and assigns permission sets to users for each account in the organization. After a developer runs aws configure sso once, aws sso login signs in through the browser and the AWS CLI retrieves temporary credentials. No long-term keys exist, and access is limited by the assigned permission sets."
+whyWrong:
+  a: "The credentials are still long-term access keys tied to IAM users. The audit requires removing them, and the design adds a rotation function and secret handling to maintain."
+  c: "Cognito user pools sign in application users and issue tokens, which an identity pool exchanges for AWS credentials. This is built for app users and does not map developers to accounts and permission sets across the organization."
+  d: "Everyone would share one set of long-term access keys, which the audit forbids. It also removes individual sign-in through the corporate identity provider and weakens accountability."
+sources:
+  - "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html"
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+tags:
+  - "federation"
+  - "cli"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,40 @@
+id: "saa-d4-0171"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.s3"
+services:
+  - "Amazon Aurora Serverless"
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an internal reporting application on a relational database. The load is highly variable. It is quiet most of the day, then surges unpredictably when teams run large reports. The company currently provisions a large database instance for the peaks and pays for it all day. The company wants a MySQL-compatible database that scales capacity with demand and avoids paying for peak capacity at all times. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Use a provisioned Amazon RDS for MySQL instance of the largest size, with a Multi-AZ standby"
+  - id: "b"
+    text: "Use a provisioned Amazon Aurora cluster and resize the writer instance manually before each expected surge"
+  - id: "c"
+    text: "Move the data to Amazon DynamoDB with provisioned capacity sized for the report load"
+  - id: "d"
+    text: "Use Amazon Aurora Serverless with an upper capacity limit set for the worst-case load"
+correct:
+  - "d"
+explanation: "Aurora Serverless suits variable workloads that have sudden and unpredictable increases in activity. The database automatically scales capacity to meet peak load and scales back down when the surge ends, so the company no longer provisions for peak or average capacity. An upper capacity limit can be set for the worst case, and that capacity is not used unless needed."
+whyWrong:
+  a: "This pays for the largest capacity at all hours, which is what the company wants to stop. Multi-AZ adds availability but not elastic capacity."
+  b: "Surges are unpredictable, so someone would have to react after the load rises. Manual resizing adds work and still pays for the larger size while it is active."
+  c: "The application is relational and MySQL-compatible. DynamoDB would need a redesign, and provisioned capacity would still be sized for peak reads."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+tags:
+  - "aurora-serverless"
+  - "variable-workload"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

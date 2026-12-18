@@ -1,0 +1,21 @@
+id: "saa-card-0311"
+deck: "SAA-C03/d4/Amazon CloudFront"
+bullet: "4.4.s4"
+type: "scenario"
+front: "A client serves content from an Amazon S3 bucket through Amazon CloudFront and wants users to reach the files only through CloudFront, not directly from the bucket. What should it implement?"
+back: "An origin access control (OAC) for the S3 origin. CloudFront signs its requests to the bucket, so the bucket policy can allow CloudFront and block direct access."
+hint: null
+services:
+  - "Amazon CloudFront"
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+compares: []
+alternatives:
+  - answer: "CloudFront signed URLs without restricting access to the bucket"
+    note: "Controls who can use CloudFront URLs, but users can bypass those restrictions by requesting files directly from the bucket."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

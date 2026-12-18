@@ -1,0 +1,21 @@
+id: "saa-card-0277"
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.k2"
+type: "scenario"
+front: "Servers in a client's own data center must call AWS APIs, and the client does not want long-term access keys stored on them. What should they implement?"
+back: "AWS Identity and Access Management (IAM) Roles Anywhere. The servers use X.509 certificates from the client's certificate authority to obtain temporary credentials for an IAM role."
+hint: null
+services:
+  - "IAM"
+sources:
+  - "https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html"
+compares: []
+alternatives:
+  - answer: "An IAM identity provider for OpenID Connect (OIDC) and web identity federation"
+    note: "Works if each workload can get a signed identity token from an OIDC provider, which means running and trusting that provider."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

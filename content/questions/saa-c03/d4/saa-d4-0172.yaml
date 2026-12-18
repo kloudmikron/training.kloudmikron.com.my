@@ -1,0 +1,39 @@
+id: "saa-d4-0172"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s1"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs application servers in private subnets of a VPC. The servers must download operating system updates from the internet, but they must not accept connections that start from the internet. The VPC has an internet gateway and public subnets in each Availability Zone. Which NAT gateway configuration meets these requirements?"
+options:
+  - id: "a"
+    text: "Create a private NAT gateway in a private subnet and route internet-bound traffic from the private subnets to it"
+  - id: "b"
+    text: "Create a public NAT gateway with an Elastic IP address in a public subnet and route internet-bound traffic from the private subnets to it"
+  - id: "c"
+    text: "Route internet-bound traffic from the private subnets directly to the internet gateway and assign public IPv4 addresses to the servers"
+  - id: "d"
+    text: "Create an egress-only internet gateway and route internet-bound IPv4 traffic from the private subnets to it"
+correct:
+  - "b"
+explanation: "A public NAT gateway lets instances in private subnets connect to the internet but not receive unsolicited inbound connections. It is created in a public subnet, must have an Elastic IP address associated at creation, and routes to the VPC internet gateway. A private NAT gateway has no Elastic IP address and is meant for other VPCs or on-premises networks."
+whyWrong:
+  a: "A private NAT gateway cannot have an Elastic IP address, and an internet gateway drops traffic that is routed to it from a private NAT gateway. It is for connecting to other VPCs or on-premises networks."
+  c: "Servers with public addresses behind an internet gateway can receive connections started from the internet, which is not allowed. NAT is needed for outbound-only access."
+  d: "An egress-only internet gateway provides outbound-only communication for IPv6 traffic. The servers need outbound IPv4 access, which needs a NAT gateway."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"
+tags:
+  - "nat-gateway"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

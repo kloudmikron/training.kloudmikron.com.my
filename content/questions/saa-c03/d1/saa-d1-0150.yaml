@@ -1,0 +1,42 @@
+id: "saa-d1-0150"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.k2"
+services:
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's administrators run scripts that delete old Amazon EBS snapshots. A script bug recently deleted snapshots that were still needed for recovery. The company wants deleted snapshots to remain recoverable for 7 days. The scripts must keep deleting snapshots as they do today, and the backup schedule must not change. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Move all snapshots to the EBS Snapshots Archive tier so that deleted snapshots can be restored"
+  - id: "b"
+    text: "Turn on AWS CloudTrail logging for snapshot deletion events and alert administrators"
+  - id: "c"
+    text: "Lock every snapshot with EBS snapshot lock for 7 days after it is created"
+  - id: "d"
+    text: "Create a Recycle Bin retention rule for EBS snapshots with a 7-day retention period"
+correct:
+  - "d"
+explanation: "Recycle Bin is a data recovery feature for EBS volumes, snapshots and EBS-backed AMIs. When a resource covered by a retention rule is deleted, it is held in the Recycle Bin for the period you choose and can be restored at any time before that period ends. One retention rule protects the snapshots without changing the scripts or the backup schedule."
+whyWrong:
+  a: "The archive tier lowers storage cost for rarely used snapshots. It does not keep a snapshot after it is deleted, so a deletion by the script would still be permanent."
+  b: "CloudTrail records that a deletion happened, so administrators learn about it. The snapshot itself is already gone, which means the data cannot be recovered from the log."
+  c: "A locked snapshot cannot be deleted by anyone, so the scripts would fail to delete it and the current cleanup behavior would change. The requirement is recovery after deletion, not blocking deletion."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/recycle-bin.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshot-lock.html"
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+tags:
+  - "recycle-bin"
+  - "snapshots"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

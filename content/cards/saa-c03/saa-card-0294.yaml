@@ -1,0 +1,22 @@
+id: "saa-card-0294"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.k3"
+type: "scenario"
+front: "A client must store millions of user-uploaded images and serve them over HTTPS. It does not want to plan storage capacity. What should it implement?"
+back: "Amazon Simple Storage Service (Amazon S3). It stores any amount of data as objects, and S3 Standard stores objects across a minimum of three Availability Zones."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+compares: []
+alternatives:
+  - answer: "Amazon Elastic File System (Amazon EFS) behind a web server"
+    note: "Grows automatically as well, but exposes a file system that servers must mount and serve from."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

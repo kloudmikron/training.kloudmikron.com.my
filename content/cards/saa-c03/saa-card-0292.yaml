@@ -1,0 +1,21 @@
+id: "saa-card-0292"
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.s2"
+type: "scenario"
+front: "A client's production Amazon RDS database must recover from an Availability Zone outage automatically, with no data loss and no manual steps. What should it implement?"
+back: "A Multi-AZ DB instance deployment. Amazon RDS keeps a synchronous standby replica in another zone and fails over to it automatically."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+compares: []
+alternatives:
+  - answer: "A Multi-AZ DB cluster deployment with one writer and two readable reader DB instances"
+    note: "Also highly available and adds read capacity, but runs three DB instances instead of a primary and one standby."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

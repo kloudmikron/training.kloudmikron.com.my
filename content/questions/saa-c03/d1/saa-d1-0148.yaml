@@ -1,0 +1,42 @@
+id: "saa-d1-0148"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s2"
+services:
+  - "IAM"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company wants team leads to create IAM roles for their own applications without waiting for the platform team. A team lead must never be able to create a role that grants more than Amazon S3 and Amazon DynamoDB actions, even if the lead attaches a broader policy to that role. The platform team wants a preventive control that needs no review after roles are created. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Let team leads create roles without conditions, and use IAM Access Analyzer to alert the platform team when a role grants more than S3 and DynamoDB actions"
+  - id: "b"
+    text: "Give team leads a session policy that allows only S3 and DynamoDB actions whenever they sign in to create roles"
+  - id: "c"
+    text: "Create a permissions boundary that allows only S3 and DynamoDB actions, and allow iam:CreateRole for team leads only when the new role carries that boundary"
+  - id: "d"
+    text: "Attach a service control policy (SCP) to the account that allows only S3 and DynamoDB actions, so that roles created there are limited"
+correct:
+  - "c"
+explanation: "A permissions boundary sets the maximum permissions that an identity-based policy can grant to an IAM entity, and it grants nothing on its own. The iam:PermissionsBoundary condition key lets the platform team allow role creation and policy attachment only when the approved boundary is attached. Any role a lead creates is therefore capped at S3 and DynamoDB actions, even if a broader policy is attached later. The control is preventive and needs no review."
+whyWrong:
+  a: "IAM Access Analyzer identifies resources shared with an external entity, unused access and policies that need fixing. It reports what it finds and does not stop a lead from creating a broader role, but the requirement is a preventive control that needs no review."
+  b: "A session policy limits the permissions of the lead's own session. It does not limit the permissions of the roles the lead creates, so a created role could still carry broader policies."
+  d: "An SCP specifies the maximum available permissions for the IAM users and roles in member accounts, so it would block all other services for the platform team and existing workloads too. It cannot target only roles created by team leads, and SCPs do not affect users or roles in the management account."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+tags:
+  - "permissions-boundary"
+  - "delegation"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

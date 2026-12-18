@@ -1,0 +1,41 @@
+id: "saa-d4-0166"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k6"
+services:
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a nightly log-processing job on Amazon EC2 that reads very large files from an Amazon EBS volume in long sequential passes. The job is limited by throughput, not by the number of I/O operations per second. Boot and random-access performance do not matter for this data volume. The company wants the lowest-cost EBS volume type that suits this access pattern. Which volume type should the company choose?"
+options:
+  - id: "a"
+    text: "Provisioned IOPS SSD (io2)"
+  - id: "b"
+    text: "General Purpose SSD (gp3)"
+  - id: "c"
+    text: "Cold HDD (sc1)"
+  - id: "d"
+    text: "Throughput Optimized HDD (st1)"
+correct:
+  - "d"
+explanation: "Throughput Optimized HDD (st1) volumes are HDD-backed types for throughput-oriented workloads such as big data, data warehouses and log processing. st1 is a low-cost HDD designed for frequently accessed, throughput-intensive workloads. Cold HDD (sc1) is the lowest-cost HDD for less frequently accessed workloads, and Provisioned IOPS SSD is meant for I/O-intensive database workloads that need sustained IOPS."
+whyWrong:
+  a: "This type is built for I/O-intensive workloads, particularly databases, that need sustained IOPS performance. The job needs large sequential throughput, not IOPS."
+  b: "SSD-backed volumes are optimized for transactional workloads with small I/O, where the dominant performance attribute is IOPS. HDD-backed volumes are optimized for large streaming workloads where throughput dominates, which matches this job."
+  c: "Cold HDD is the lowest-cost HDD, designed for less frequently accessed workloads. The job reads its data every night, and st1 is designed for frequently accessed, throughput-intensive workloads."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+tags:
+  - "ebs"
+  - "hdd"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

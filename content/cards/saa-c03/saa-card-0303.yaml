@@ -1,0 +1,22 @@
+id: "saa-card-0303"
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.k6"
+type: "scenario"
+front: "A client runs an I/O-intensive database on Amazon EC2 that needs sustained high input/output operations per second (IOPS) from its Amazon Elastic Block Store (Amazon EBS) volume. What should it implement?"
+back: "A Provisioned IOPS SSD volume (io2). Provisioned IOPS SSD volumes are designed for I/O-intensive workloads, particularly databases, that need sustained IOPS performance."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+compares: []
+alternatives:
+  - answer: "A General Purpose SSD (gp3) volume"
+    note: "Suits a wide range of workloads, including medium-sized single-instance databases, but io2 is the type for workloads that need sustained IOPS performance."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

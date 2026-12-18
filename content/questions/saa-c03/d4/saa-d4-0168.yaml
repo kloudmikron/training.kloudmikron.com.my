@@ -1,0 +1,40 @@
+id: "saa-d4-0168"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s8"
+services:
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A media company stores millions of objects in Amazon S3. Some objects are requested daily and others sit unused for months, but the company cannot predict which will become popular. The company wants S3 to move each object to the lowest-cost access tier that fits its use and move it back when requested, without tuning lifecycle rules. Which storage class should the company choose?"
+options:
+  - id: "a"
+    text: "S3 Standard storage class for all objects"
+  - id: "b"
+    text: "S3 Intelligent-Tiering storage class"
+  - id: "c"
+    text: "S3 Glacier Deep Archive storage class for all objects"
+  - id: "d"
+    text: "S3 Standard with a lifecycle rule moving every object to an infrequent-access class at 30 days"
+correct:
+  - "b"
+explanation: "S3 Intelligent-Tiering is designed to optimize storage costs by automatically moving data to the most cost-effective access tier when access patterns change, without operational overhead. When an object in an infrequent tier is accessed later, it moves back to the Frequent Access tier. It is the recommended class for data with unknown, changing or unpredictable access patterns."
+whyWrong:
+  a: "Every object would stay in the highest-cost tier, including those unused for months. Nothing moves objects to cheaper tiers automatically."
+  c: "Objects in S3 Glacier Deep Archive are archived and not accessible in real time, so they must be restored before they can be read, which does not suit objects that may be requested at any time."
+  d: "This is a fixed schedule based on age, not on actual access. Popular objects would be moved too, and nothing moves them back automatically."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html"
+tags:
+  - "intelligent-tiering"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

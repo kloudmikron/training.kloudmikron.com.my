@@ -1,0 +1,40 @@
+id: "saa-d3-0159"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s5"
+services:
+  - "Amazon ElastiCache"
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A retail application reads product details from an Amazon RDS database, and the same popular products are requested repeatedly. Most of the catalog is rarely viewed. The company wants to add an Amazon ElastiCache cache so that only data that the application actually requests is held in memory, and wants the application to keep working if a cache node fails. Which caching strategy meets these requirements?"
+options:
+  - id: "a"
+    text: "Write-through, where every database write also adds or updates the record in the cache"
+  - id: "b"
+    text: "Preloading the full catalog into the cache at start-up and refreshing it nightly"
+  - id: "c"
+    text: "Moving all reads to the database and using the cache only for writes"
+  - id: "d"
+    text: "Lazy loading, where the application loads a record into the cache only after a cache miss"
+correct:
+  - "d"
+explanation: "Lazy loading loads data into the cache only when necessary. On a request the application checks the cache, and on a miss it reads the database and writes the result to the cache for later requests. Only requested data is cached, and a node failure is not fatal because the application falls back to the database. Write-through adds every written record to the cache."
+whyWrong:
+  a: "Every written record is placed in the cache, including records that are never requested. This fills the cache with data that is rarely viewed."
+  b: "The whole catalog would sit in memory although most of it is rarely viewed, and records would be stale between refreshes. The company wants only requested data cached."
+  c: "This removes the cache from the read path, so the repeated reads for popular products would still hit the database."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+tags:
+  - "elasticache"
+  - "lazy-loading"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

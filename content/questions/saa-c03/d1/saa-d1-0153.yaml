@@ -1,0 +1,45 @@
+id: "saa-d1-0153"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s1"
+services:
+  - "AWS Security Hub"
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company with 25 accounts in AWS Organizations must show auditors that its resources continuously meet the CIS AWS Foundations Benchmark. Security staff want one place to see a compliance score and the failed controls across all accounts and Regions. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Download the CIS benchmark report from AWS Artifact every quarter and give it to the auditors"
+  - id: "b"
+    text: "Enable AWS Security Hub CSPM with a delegated administrator, turn on the CIS standard for the organization, and aggregate findings in one Region"
+  - id: "c"
+    text: "Run Amazon Inspector scans in every account and compare the findings with the benchmark by hand"
+  - id: "d"
+    text: "Enable Amazon GuardDuty in every account and use the number of findings as the compliance score"
+correct:
+  - "b"
+explanation: "A security standard in AWS Security Hub CSPM is a set of controls based on a framework such as the CIS AWS Foundations Benchmark. When you enable the standard, Security Hub CSPM runs automatic checks and generates findings and a security score. With a delegated administrator and a home Region (formerly called the aggregation Region), the score and failed controls cover the organization's accounts and linked Regions in one place."
+whyWrong:
+  a: "AWS Artifact provides AWS's own audit and compliance reports. It does not check the company's resources against the benchmark, so it cannot show continuous compliance of the accounts."
+  c: "Amazon Inspector finds software vulnerabilities and unintended network exposure in workloads. It does not evaluate the CIS controls or produce a score, and the manual comparison adds overhead."
+  d: "GuardDuty is a threat detection service that monitors AWS data sources and logs. It does not evaluate controls from the CIS benchmark, so its findings cannot serve as a compliance score."
+sources:
+  - "https://docs.aws.amazon.com/securityhub/latest/userguide/standards-view-manage.html"
+  - "https://docs.aws.amazon.com/securityhub/latest/userguide/cis-aws-foundations-benchmark.html"
+  - "https://docs.aws.amazon.com/securityhub/latest/userguide/finding-aggregation.html"
+  - "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+  - "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+  - "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+tags:
+  - "compliance"
+  - "security-hub"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

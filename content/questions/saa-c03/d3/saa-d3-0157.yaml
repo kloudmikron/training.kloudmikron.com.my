@@ -1,0 +1,44 @@
+id: "saa-d3-0157"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k6"
+services:
+  - "AWS DMS"
+  - "Amazon Aurora"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs an on-premises Oracle database and wants to move it to Amazon Aurora PostgreSQL. The schema contains tables, views and stored code that must be converted for the new engine. The database serves a live application, so the company wants the target to stay in sync with the source until cutover. Which TWO actions meet these requirements? (Choose TWO.)"
+options:
+  - id: "a"
+    text: "Create an Aurora PostgreSQL read replica of the on-premises Oracle database"
+  - id: "b"
+    text: "Use AWS DMS Schema Conversion to convert the source schema and code objects to a format compatible with PostgreSQL"
+  - id: "c"
+    text: "Run an AWS DMS task for the data only and let the application create the target schema and code objects on first use"
+  - id: "d"
+    text: "Run an AWS DMS migration task that performs a full load and then replicates ongoing changes until cutover"
+  - id: "e"
+    text: "Export the Oracle database with its native export utility and import the file directly into Aurora PostgreSQL"
+correct:
+  - "b"
+  - "d"
+explanation: "Migrating to a different database engine is a heterogeneous migration. DMS Schema Conversion assesses and converts source schemas and code objects to a format compatible with the target engine. After the schema is converted, AWS DMS can migrate the data with a one-time load and replicate ongoing changes, which keeps the source and target in sync until cutover."
+whyWrong:
+  a: "A read replica copies a database using the same engine. Oracle and PostgreSQL are different engines, so this cannot be created."
+  c: "Converted schema and code objects must exist before data is loaded, and the application cannot rebuild stored code on its own. Schema conversion is needed for a different engine."
+  e: "A one-time export and import gives a single copy, so the target would fall behind while the live application keeps writing. The schema and code objects would also still need conversion for the new engine."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"
+tags:
+  - "dms"
+  - "heterogeneous-migration"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

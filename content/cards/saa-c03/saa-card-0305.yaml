@@ -1,0 +1,21 @@
+id: "saa-card-0305"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s8"
+type: "scenario"
+front: "A client's latency-sensitive application needs consistent single-digit millisecond access to its Amazon S3 data. What should it implement?"
+back: "The S3 Express One Zone storage class. It is a high-performance, single-zone class purpose-built for consistent single-digit millisecond access."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+compares: []
+alternatives:
+  - answer: "S3 Standard with an Amazon CloudFront distribution in front"
+    note: "Speeds repeated reads through caching, but the first request still goes to the origin."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

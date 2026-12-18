@@ -1,0 +1,42 @@
+id: "saa-d4-0173"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s2"
+services:
+  - "AWS Site-to-Site VPN"
+  - "AWS Direct Connect"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company opens a small branch office and needs encrypted connectivity from the office network to its VPC. Traffic volume is modest, the company is comfortable using the internet as the transport, and it wants the connection running within days at the lowest cost. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Order a dedicated AWS Direct Connect connection from the office to an AWS Direct Connect location"
+  - id: "b"
+    text: "Order a hosted AWS Direct Connect connection and create a private virtual interface"
+  - id: "c"
+    text: "Create an AWS Site-to-Site VPN connection between the office network and the VPC"
+  - id: "d"
+    text: "Run VPN software on one Amazon EC2 instance in a public subnet and connect the office to it"
+correct:
+  - "c"
+explanation: "AWS Site-to-Site VPN supports IPsec VPN connections between an on-premises network and a VPC. Each VPN connection includes two VPN tunnels, encrypted links that can be used simultaneously for high availability. It needs a customer gateway device at the office rather than a physical connection at a Direct Connect location, which fits a small branch office."
+whyWrong:
+  a: "A dedicated connection is a physical Ethernet connection to a Direct Connect location, charged for port hours and data transfer. The branch needs only modest, encrypted connectivity."
+  b: "Direct Connect charges for port hours and data transfer, and a hosted connection must be provisioned through a partner. This is more than a small office needs."
+  d: "The company would operate, patch and make highly available a single instance. The managed Site-to-Site VPN provides two tunnels for availability."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithConnections.html"
+  - "https://aws.amazon.com/directconnect/pricing/"
+tags:
+  - "site-to-site-vpn"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

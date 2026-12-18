@@ -1,0 +1,25 @@
+id: "saa-card-0282"
+deck: "SAA-C03/d2/Amazon ECS"
+bullet: "2.1.k14"
+type: "scenario"
+front: "A client must run containers on servers in its own data center and manage them from the same AWS orchestration service it already uses in the cloud. What should it implement?"
+back: "Amazon Elastic Container Service (Amazon ECS) Anywhere. It registers on-premises servers as external instances, so the existing ECS control plane schedules the containers."
+hint: null
+services:
+  - "Amazon ECS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+compares: []
+alternatives:
+  - answer: "Amazon Elastic Kubernetes Service (Amazon EKS) Hybrid Nodes"
+    note: "Keeps the EKS control plane in AWS with nodes on-premises, but needs Kubernetes skills."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+  - answer: "Amazon EKS Anywhere"
+    note: "Runs self-contained Kubernetes clusters, including in air-gapped environments, but needs Kubernetes skills to operate."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

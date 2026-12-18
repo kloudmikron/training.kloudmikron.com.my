@@ -1,0 +1,21 @@
+id: "saa-card-0297"
+deck: "SAA-C03/d3/AWS DMS"
+bullet: "3.3.k6"
+type: "scenario"
+front: "A client must move a live MySQL database from Amazon EC2 to Amazon RDS for MySQL with as little downtime as possible. What should it implement?"
+back: "AWS Database Migration Service (AWS DMS) with a full load plus ongoing replication. The target stays in sync with the source, so cutover needs only a short pause."
+hint: null
+services:
+  - "AWS DMS"
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+compares: []
+alternatives:
+  - answer: "Back up the database, store the file on Amazon S3 and restore it into a new RDS for MySQL instance"
+    note: "Simple and uses built-in tools, but changes made after the backup are lost unless the application is paused."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-16"
+reviewedAt: null

@@ -1,0 +1,21 @@
+id: "saa-card-0276"
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.k2"
+type: "scenario"
+front: "Users sometimes overwrite or delete objects in an Amazon Simple Storage Service (Amazon S3) bucket by mistake. The client needs earlier versions to be recoverable without running backup jobs. What should they implement?"
+back: "S3 Versioning. Each overwrite keeps the earlier version, and a delete adds a delete marker instead of removing data, so you can restore a previous version."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+compares: []
+alternatives:
+  - answer: "AWS Backup for Amazon S3 with continuous backups"
+    note: "Adds point-in-time restore and central backup policies, but needs a backup plan set up."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

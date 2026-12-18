@@ -1,0 +1,39 @@
+id: "saa-d2-0171"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s5"
+services:
+  - "AWS Backup"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A regulated company must keep backups of its databases and file systems for the full retention period. During that period no user, including account administrators, may delete the backups or shorten the retention. The company wants to use a managed AWS service with the LEAST operational overhead. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Store the backups in an AWS Backup vault and add an IAM policy that denies the delete action to all users"
+  - id: "b"
+    text: "Store the backups in an AWS Backup vault and enable AWS Backup Vault Lock in governance mode"
+  - id: "c"
+    text: "Store the backups in an AWS Backup vault and enable AWS Backup Vault Lock in compliance mode with the required retention"
+  - id: "d"
+    text: "Copy the backups to a second AWS account and let an administrator delete them manually when the retention period ends"
+correct:
+  - "c"
+explanation: "AWS Backup Vault Lock in compliance mode protects recovery points in a vault. After the grace time ends, the lock configuration cannot be changed or deleted by any user or by AWS while the vault contains recovery points, and backups cannot be deleted until their lifecycle completes. Governance mode can be removed by users with sufficient IAM permissions."
+whyWrong:
+  a: "Administrators with IAM permissions could edit or remove the policy, so deletion is not truly prevented. The requirement covers account administrators as well."
+  b: "A vault locked in governance mode can have its lock removed by users with sufficient IAM permissions, so an administrator could still change the protection."
+  d: "A copy in another account adds manual work and still depends on account permissions. Nothing prevents deletion or shortening of retention before the period ends."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+tags:
+  - "backup-vault-lock"
+  - "compliance"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

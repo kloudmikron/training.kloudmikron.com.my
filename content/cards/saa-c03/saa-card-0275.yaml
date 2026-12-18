@@ -1,0 +1,24 @@
+id: "saa-card-0275"
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.s2"
+type: "scenario"
+front: "A client runs development, test and production workloads that must be isolated at the network level, with no connectivity between them unless explicitly approved. What should they implement?"
+back: "A separate virtual private cloud (VPC) for each environment. VPCs are isolated networks by default, so traffic crosses only where you add peering or similar links."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+compares: []
+alternatives:
+  - answer: "Separate subnets in one VPC with network access control list (network ACL) rules between them"
+    note: "One network to manage, but isolation depends on every rule staying correct."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  - answer: "A separate AWS account for each environment, each with its own VPC"
+    note: "Adds an account-level isolation boundary, but needs AWS Organizations and cross-account governance."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

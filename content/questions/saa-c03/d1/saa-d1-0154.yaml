@@ -1,0 +1,40 @@
+id: "saa-d1-0154"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s3"
+services:
+  - "Amazon CloudFront"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company serves a website through an Amazon CloudFront distribution. The origin is an Application Load Balancer that already accepts only HTTPS. Some visitors still request pages over HTTP, and a new compliance rule says that traffic between viewers and CloudFront must be encrypted. Existing HTTP links must keep working for visitors. Which change will meet these requirements?"
+options:
+  - id: "a"
+    text: "Set the origin protocol policy of the distribution to HTTPS only"
+  - id: "b"
+    text: "Add an AWS WAF rule to the distribution that blocks requests sent over HTTP"
+  - id: "c"
+    text: "Add an Amazon S3 bucket policy that denies requests when aws:SecureTransport is false"
+  - id: "d"
+    text: "Set the viewer protocol policy of the cache behaviors to Redirect HTTP to HTTPS"
+correct:
+  - "d"
+explanation: "The viewer protocol policy of a cache behavior sets how viewers can connect to CloudFront. With Redirect HTTP to HTTPS, viewers can use both protocols, and HTTP GET and HEAD requests are redirected to HTTPS with a 301 response. Old HTTP links keep working, and the viewer connection is encrypted after the redirect."
+whyWrong:
+  a: "The origin protocol policy controls the connection between CloudFront and the origin. The origin is already HTTPS only, so viewers could still connect to CloudFront over HTTP."
+  b: "Blocking HTTP requests would make existing HTTP links fail for visitors. The requirement is that those links keep working, which a redirect to HTTPS satisfies and a block does not."
+  c: "The origin is an Application Load Balancer, not an S3 bucket. A bucket policy cannot control how viewers connect to CloudFront."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html"
+tags:
+  - "https"
+  - "cloudfront"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

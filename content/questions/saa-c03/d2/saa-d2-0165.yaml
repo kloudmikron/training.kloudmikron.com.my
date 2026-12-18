@@ -1,0 +1,42 @@
+id: "saa-d2-0165"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s6"
+services:
+  - "Amazon FSx"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "An engineering firm is rehosting its design-review tool on Amazon EC2 Windows instances. Team members open shared project folders as network drives, and folder permissions follow existing Active Directory groups. The firm needs a fully managed file system that keeps serving these shares even if a whole Availability Zone becomes unavailable. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon EFS file system and mount it on the Windows instances to share the documents"
+  - id: "b"
+    text: "Create an Amazon S3 bucket and have the application read and write documents through the S3 API"
+  - id: "c"
+    text: "Create an Amazon FSx for Windows File Server file system with the Multi-AZ deployment type and join it to the Active Directory domain"
+  - id: "d"
+    text: "Create an Amazon EBS volume and attach it to one Windows instance that shares the folder with the clients"
+correct:
+  - "c"
+explanation: "Amazon FSx for Windows File Server provides fully managed Windows file storage built on Windows Server with native support for the SMB protocol, and integrates with Active Directory. The Multi-AZ deployment type keeps a standby file server in a second Availability Zone and fails over to it, which meets the availability requirement."
+whyWrong:
+  a: "Amazon EFS supports the Network File System version 4 (NFSv4) protocol, not SMB, so Windows clients could not use it as the file shares that the application expects."
+  b: "An S3 bucket is object storage reached through an API. It is not an SMB file share, so the application would need to be changed and Active Directory file permissions would not apply."
+  d: "A volume is stored in one Availability Zone by default, and the single instance that shares it would be a point of failure. The company wants a managed, highly available service."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+tags:
+  - "fsx"
+  - "smb"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

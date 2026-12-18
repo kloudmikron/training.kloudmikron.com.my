@@ -1,0 +1,21 @@
+id: "saa-card-0293"
+deck: "SAA-C03/d2/AWS Backup"
+bullet: "2.2.s5"
+type: "scenario"
+front: "A client runs Amazon RDS, Amazon EFS and Amazon DynamoDB workloads. It wants one scheduled backup policy with retention rules that covers all three. What should it implement?"
+back: "An AWS Backup backup plan. It defines schedule and retention once and applies them to resources across services from one central place."
+hint: null
+services:
+  - "AWS Backup"
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+compares: []
+alternatives:
+  - answer: "Each service's own automated backup feature, configured separately"
+    note: "Simple for one service, but schedules and retention are managed per service."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

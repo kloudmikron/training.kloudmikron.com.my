@@ -1,0 +1,21 @@
+id: "saa-card-0306"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.s5"
+type: "scenario"
+front: "A client runs CPU-bound batch video transcoding on Amazon EC2 and wants the instance family that fits it best. What should it implement?"
+back: "Compute optimized instances. They are built for compute-intensive work that benefits from high-performance processors, such as batch processing and media transcoding."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+compares: []
+alternatives:
+  - answer: "Memory optimized instances"
+    note: "Work for the job, but pay for a memory ratio that transcoding does not need."
+    source: "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"

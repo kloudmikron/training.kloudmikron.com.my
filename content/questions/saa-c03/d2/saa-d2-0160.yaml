@@ -1,0 +1,43 @@
+id: "saa-d2-0160"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k14"
+services:
+  - "Amazon EKS Distro"
+  - "Amazon EKS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company must run Kubernetes clusters on its own servers in a private data center. The platform team already has provisioning tooling and wants to build and operate the clusters itself from the same open-source Kubernetes components that Amazon EKS uses. The team does not need AWS to manage the control plane. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon EKS cluster with managed node groups in an AWS Region and connect the data center servers to it over a VPN"
+  - id: "b"
+    text: "Register the data center servers as external instances in an Amazon ECS cluster by using ECS Anywhere"
+  - id: "c"
+    text: "Create an Amazon EKS cluster that uses AWS Fargate profiles so that AWS runs the Kubernetes data plane"
+  - id: "d"
+    text: "Use Amazon EKS Distro to build the clusters on the company servers with its own tooling"
+correct:
+  - "d"
+explanation: "Amazon EKS Distro is the AWS distribution of the Kubernetes components that power Amazon EKS, including the control plane and networking parts. It can be used to self-manage clusters with the customer's own tooling, on infrastructure the customer owns. The other choices run the Kubernetes control plane or compute in an AWS Region, or use a different orchestrator."
+whyWrong:
+  a: "Managed node groups run EC2 instances in AWS and the control plane runs in a Region. This does not put the clusters on the company servers or use the team tooling."
+  b: "Amazon ECS is a different orchestrator and does not run Kubernetes. The team needs Kubernetes components built into clusters it operates itself."
+  c: "Fargate runs pods on AWS-managed compute in the Region, not on the company servers. It also leaves the control plane managed by AWS, which the team does not need."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+  - "https://aws.amazon.com/eks/eks-distro/"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/eks-compute.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+tags:
+  - "eks-distro"
+  - "hybrid"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

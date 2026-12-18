@@ -1,0 +1,42 @@
+id: "saa-d4-0176"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k7"
+services:
+  - "Amazon Data Lifecycle Manager"
+  - "Amazon EBS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company has hundreds of Amazon EBS volumes that carry a backup tag. The company wants a snapshot of each tagged volume every day, with snapshots older than two weeks deleted automatically. The company wants to avoid writing and maintaining scripts. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Write an AWS Lambda function that creates snapshots and deletes old ones, and run it on a schedule"
+  - id: "b"
+    text: "Create an Amazon S3 Lifecycle rule that expires snapshots after 14 days"
+  - id: "c"
+    text: "Create an Amazon Data Lifecycle Manager policy that targets volumes by tag, with a daily schedule and a retention rule"
+  - id: "d"
+    text: "Ask an administrator to create snapshots each day and delete the old ones by hand"
+correct:
+  - "c"
+explanation: "Amazon Data Lifecycle Manager can automate the creation, retention and deletion of EBS snapshots and EBS-backed AMIs. A policy enforces a regular backup schedule and reduces storage costs by deleting outdated backups, so no custom scripts are needed. The policy targets resources by tag, so new volumes with the tag are covered."
+whyWrong:
+  a: "This works but the company would write, test and maintain code. A lifecycle policy provides creation and retention without scripts."
+  b: "EBS snapshots are managed through the EBS snapshot service, and S3 lifecycle rules apply to objects in buckets. They do not create or expire EBS snapshots."
+  d: "This is manual work on hundreds of volumes and is easy to miss. The company wants automatic creation and deletion."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-ami-policy.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+tags:
+  - "dlm"
+  - "snapshots"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-16"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"
