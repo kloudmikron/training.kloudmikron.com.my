@@ -1,5 +1,5 @@
 import { type FormEvent, type RefObject, useEffect, useId, useRef, useState } from "react";
-import { cardsOverview, type DeckStats, endSession, isError, type Overview, restoreSkipped, saveCardSettings, startSession } from "../api.ts";
+import { cardsOverview, type DeckStats, endSession, isError, type Overview, resetCardProgress, restoreSkipped, saveCardSettings, startSession } from "../api.ts";
 import { Button } from "../components/ui/button.tsx";
 import { Input } from "../components/ui/input.tsx";
 import { Label } from "../components/ui/label.tsx";
@@ -153,6 +153,13 @@ export function CardsHome({ headingRef }: { headingRef: RefObject<HTMLHeadingEle
             <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.settings.heading")}</summary>
             <div className="px-5 pb-5">
               <NewPerDay value={data.settings.newPerDay} onSaved={load} />
+              <ResetProgress
+                onReset={async () => {
+                  setNotice(t("cards.reset.done"));
+                  await load();
+                }}
+                onFailed={() => setNotice(t("cards.study.error"))}
+              />
             </div>
           </details>
         </>
@@ -268,6 +275,72 @@ function NewPerDay({ value, onSaved }: { value: number; onSaved: () => void }) {
       <p role="status" className="text-sm">
         {msg}
       </p>
+    </section>
+  );
+}
+
+function ResetProgress({ onReset, onFailed }: { onReset: () => Promise<void>; onFailed: () => void }) {
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const cancel = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (asking) cancel.current?.focus();
+  }, [asking]);
+
+  const close = () => {
+    setAsking(false);
+    requestAnimationFrame(() => opener.current?.focus());
+  };
+
+  async function reset() {
+    setBusy(true);
+    const r = await resetCardProgress();
+    setBusy(false);
+    setAsking(false);
+    if (isError(r)) return onFailed();
+    await onReset();
+    requestAnimationFrame(() => opener.current?.focus());
+  }
+
+  return (
+    <section aria-labelledby="reset-help" className="mt-6 space-y-3 border-t border-border pt-5">
+      <p id="reset-help" className="text-sm text-muted-foreground">
+        {t("cards.reset.help")}
+      </p>
+      {!asking ? (
+        <Button ref={opener} variant="outline" className="min-h-11" onClick={() => setAsking(true)}>
+          {t("cards.reset.button")}
+        </Button>
+      ) : (
+        <div
+          role="group"
+          aria-labelledby="reset-title"
+          aria-describedby="reset-body"
+          className="space-y-3 rounded-2xl border border-destructive p-4"
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && !busy) {
+              e.stopPropagation();
+              close();
+            }
+          }}
+        >
+          <h3 id="reset-title" className="font-semibold">
+            {t("cards.reset.title")}
+          </h3>
+          <p id="reset-body" className="text-sm">
+            {t("cards.reset.body")}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button ref={cancel} variant="outline" className="min-h-11" onClick={close} disabled={busy}>
+              {t("cards.reset.no")}
+            </Button>
+            <Button variant="destructive" className="min-h-11" onClick={reset} disabled={busy}>
+              {t("cards.reset.yes")}
+            </Button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

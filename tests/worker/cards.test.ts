@@ -231,4 +231,34 @@ describe("flash cards", () => {
       expect(n!.n, table).toBe(0);
     }
   });
+  it("reset clears only the caller's card progress and keeps settings", async () => {
+    expect((await h.call("/api/cards/reset", { body: { confirm: true } })).status).toBe(401);
+    const email = "cards-reset@example.com";
+    const cookie = await h.signIn(email);
+    const other = await h.signIn("cards-reset-other@example.com");
+    const id = await userId(email);
+    const otherId = await userId("cards-reset-other@example.com");
+    await h.call("/api/cards/settings", { method: "PUT", body: { newPerDay: 15 }, cookie });
+    const s = await start(cookie);
+    await rate(cookie, s, 3);
+    const so = await start(other);
+    await rate(other, so, 3);
+
+    expect((await h.call("/api/cards/reset", { body: {}, cookie })).status).toBe(400);
+    expect((await h.call("/api/cards/reset", { method: "POST", cookie })).status).toBe(415);
+    expect((await h.call("/api/cards/reset", { body: { confirm: true }, cookie, headers: { Origin: "https://evil.example" } })).status).toBe(403);
+    const r = await h.call("/api/cards/reset", { body: { confirm: true }, cookie });
+    expect(r.status).toBe(200);
+
+    const count = async (table: string, uid: string) => (await h.db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE user_id = ?1`).bind(uid).first<{ n: number }>())!.n;
+    for (const table of ["reviews", "card_states", "card_sessions"]) {
+      expect(await count(table, id), table).toBe(0);
+      expect(await count(table, otherId), `other ${table}`).toBeGreaterThan(0);
+    }
+    const o = (await h.call("/api/cards/overview", { cookie })).json;
+    expect(o.settings.newPerDay).toBe(15);
+    expect(o.exams[0].all).toMatchObject({ total, new: total, due: 0, mastered: 0, skipped: 0 });
+    expect(o.today).toMatchObject({ reviewed: 0, streak: 0, newLeft: 15 });
+    expect(o.session).toBeNull();
+  });
 });

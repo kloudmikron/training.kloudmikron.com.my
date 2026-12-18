@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 2026-12-19 · Reset flash card progress (decision 0022)
+- Flash cards › Settings has a Reset progress button. After you confirm, your card ratings, review history, streak and current session are deleted and every card is new again. Settings and exam results are kept.
+
 ### 2026-12-13 · Simpler study screen
 - "Tap to flip" is on the card; Not yet and Got it are always visible below it.
 - The study header is a back arrow; the deck title is gone.
