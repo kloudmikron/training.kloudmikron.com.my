@@ -23,7 +23,7 @@ correct:
   - "d"
 explanation: "DynamoDB global tables are a fully managed, multi-Region, multi-active feature that replicates table data automatically and gives fast local read and write performance. Each Region's replica accepts writes locally, so players in both Regions get fast writes, and the company does not build or run its own replication solution."
 whyWrong:
-  a: "An Aurora global database has one primary Region where data is written and read-only secondary Regions. Only the primary cluster performs write operations, so the other Region could not accept local writes."
+  a: "An Aurora global database has one primary Region where data is written and read-only secondary Regions. Write operations are issued to the primary DB cluster, so the other Region could not accept local writes."
   b: "A read replica is a read-only copy of a DB instance. Clients have read and write access to the primary DB instance and read-only access to the replica, so the second Region could not accept writes."
   c: "DynamoDB Accelerator is an in-memory cache placed in front of a table. It does not replicate the table to another Region, so the table would still be written in one Region only."
 sources:
@@ -36,9 +36,9 @@ tags:
   - "multi-region"
   - "databases"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

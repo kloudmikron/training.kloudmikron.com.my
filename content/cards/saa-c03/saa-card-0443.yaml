@@ -14,8 +14,8 @@ alternatives:
   - answer: "A Multi-AZ DB cluster deployment"
     note: "A high availability deployment mode with a writer DB instance and two reader DB instances in three separate Availability Zones. The readers add capacity for read workloads."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

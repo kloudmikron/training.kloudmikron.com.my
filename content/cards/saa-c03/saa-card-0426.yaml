@@ -14,8 +14,8 @@ alternatives:
   - answer: "S3 One Zone-IA"
     note: "Millisecond access for infrequently accessed data, but it keeps data in one Availability Zone, so use it only for data the client can re-create."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

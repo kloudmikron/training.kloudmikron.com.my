@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Managed Microsoft AD with a trust relationship to the on-premises domain"
     note: "Runs a managed directory in AWS and trusts the existing domain, so users keep their current credentials. It is a larger deployment than a gateway."
     source: "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon ElastiCache as a cache that the application code manages"
     note: "A managed, distributed in-memory data store or cache environment, which is not specific to DynamoDB."
     source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

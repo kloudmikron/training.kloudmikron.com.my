@@ -14,8 +14,8 @@ alternatives:
   - answer: "Keep cross-zone load balancing off and register the same number of targets in each zone"
     note: "With it off, each node sends only to targets in its own zone, so the split follows the number of targets per zone."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

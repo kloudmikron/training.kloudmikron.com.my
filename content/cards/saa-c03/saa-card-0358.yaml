@@ -15,8 +15,8 @@ alternatives:
   - answer: "Copy each object over itself with a copy request that specifies the KMS key"
     note: "Works for a small number of objects, but you must write and run the copy for every object yourself instead of one managed job."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

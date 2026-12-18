@@ -23,7 +23,7 @@ correct:
   - "c"
 explanation: "AWS Wavelength deploys standard AWS compute and storage services, such as EC2 instances, to the edge of communications service providers' networks. A VPC can be extended to a Wavelength Zone, which stays connected to the AWS services in the parent Region."
 whyWrong:
-  a: "A Local Zone places compute and storage close to large population and industry centers to give users low-latency access. It is not deployed inside a communications service provider's network as the requirement states."
+  a: "A Local Zone places compute and storage close to large population and industry centers to give users low-latency access. Wavelength, not a Local Zone, is the infrastructure that deploys compute to the edge of communications service providers' networks, as the requirement states."
   b: "Another Region is still a set of Availability Zones in an AWS data center location. It does not place EC2 instances at the edge of the provider's 5G network, so the placement requirement is not met."
   d: "Availability Zones are data centers inside the Region, not inside a provider's 5G network. Wavelength is the infrastructure type that places compute at the edge of communications service providers' networks."
 sources:
@@ -34,9 +34,9 @@ tags:
   - "edge"
   - "global-infrastructure"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

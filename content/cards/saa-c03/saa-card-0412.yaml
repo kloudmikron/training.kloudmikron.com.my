@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "S3 Standard-IA"
-    note: "Millisecond access for long-lived, infrequently accessed data, but S3 charges a retrieval fee for these objects."
+    note: "Also resilient to the loss of an Availability Zone and suited to long-lived, infrequently accessed data, but S3 charges a retrieval fee for these objects."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

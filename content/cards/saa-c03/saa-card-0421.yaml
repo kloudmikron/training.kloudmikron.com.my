@@ -14,8 +14,8 @@ alternatives:
   - answer: "VPC peering"
     note: "A one-to-one connection between two VPCs and simple for two networks, but transitive peering relationships are not supported."
     source: "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -24,7 +24,7 @@ explanation: "Amazon RDS Proxy lets applications pool and share database connect
 whyWrong:
   b: "A read replica is a read-only copy of a DB instance. The functions also write data, and a replica does not pool or share the connections that each invocation opens."
   c: "Retrying with a delay does not pool or share connections. Every invocation still opens its own connection, and the retries add more connection attempts while the database is overloaded."
-  d: "Adding storage does not pool or share connections. RDS Proxy is the feature described for pooling and sharing database connections so that applications can scale, which is what these functions need."
+  d: "Adding storage does not pool or share connections. RDS Proxy pools and shares database connections so that applications can scale, which is what these functions need."
 sources:
   - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
   - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html"
@@ -34,9 +34,9 @@ tags:
   - "connection-pooling"
   - "failover"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

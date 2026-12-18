@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Cost and Usage Reports queried with its own tools"
     note: "Gives line items by product, usage type and operation, and can aggregate by the hour, day or month. It is more detail to process than a console graph."
     source: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

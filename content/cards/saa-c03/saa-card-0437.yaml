@@ -14,8 +14,8 @@ alternatives:
   - answer: "An AWS Backup plan with a daily rule and a 30-day retention period"
     note: "A backup rule sets the schedule and the retention, and the same plan can also protect other supported resource types."
     source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

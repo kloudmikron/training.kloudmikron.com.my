@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "AWS Systems Manager Parameter Store with a SecureString parameter"
-    note: "Keeps the value out of the code and encrypted with AWS KMS. For database credentials, the Parameter Store page itself recommends Secrets Manager for its automatic rotation."
+    note: "Keeps the value out of the code and encrypted with AWS KMS. Secrets Manager is recommended for database credentials because it provides automatic rotation."
     source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

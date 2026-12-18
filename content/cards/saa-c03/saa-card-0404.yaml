@@ -14,8 +14,8 @@ alternatives:
   - answer: "Turn on the Elastic Load Balancing health check type in the Auto Scaling group"
     note: "The group then treats a target that the load balancer reports unhealthy as failed and replaces it with a new instance."
     source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

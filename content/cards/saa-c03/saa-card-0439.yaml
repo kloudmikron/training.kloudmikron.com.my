@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon Managed Workflows for Apache Airflow (Amazon MWAA)"
     note: "A managed service for Apache Airflow workflows, a good fit when the team already writes its workflows for Airflow."
     source: "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

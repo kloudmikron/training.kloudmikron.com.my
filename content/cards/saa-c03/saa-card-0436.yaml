@@ -14,8 +14,8 @@ alternatives:
   - answer: "An AWS Backup plan with a cross-Region copy action"
     note: "AWS Backup can copy backups to another Region on demand or on a schedule, so the copy is part of the plan rather than a separate step."
     source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

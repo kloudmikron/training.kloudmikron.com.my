@@ -14,8 +14,8 @@ alternatives:
   - answer: "General Purpose SSD (gp3) volume"
     note: "Balances price and performance for a wide variety of transactional workloads and is recommended for most workloads, rather than the most demanding IOPS needs."
     source: "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -15,8 +15,8 @@ alternatives:
   - answer: "Package the service as an AWS Lambda container image"
     note: "Lambda can run a container image, but the image must implement the Lambda runtime API, so the service has to be adapted to run as a function."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

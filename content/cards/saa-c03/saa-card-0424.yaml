@@ -14,8 +14,8 @@ alternatives:
   - answer: "An S3 Batch Operations Copy job to the destination bucket"
     note: "Copies each object in a manifest to a bucket in the same or another Region, but it is a plain copy and not a replication configuration."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

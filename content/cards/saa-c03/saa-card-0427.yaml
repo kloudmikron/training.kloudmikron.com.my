@@ -14,8 +14,8 @@ alternatives:
   - answer: "S3 Standard"
     note: "The default class, listed for frequently accessed data that needs millisecond access."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

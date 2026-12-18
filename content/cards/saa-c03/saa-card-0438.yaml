@@ -15,8 +15,8 @@ alternatives:
   - answer: "A Regional NAT gateway"
     note: "It automatically expands across Availability Zones based on where the workload runs, so the client does not create a gateway per zone itself."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

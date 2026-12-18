@@ -14,8 +14,8 @@ alternatives:
   - answer: "A Regional NAT gateway"
     note: "It automatically expands and contracts across Availability Zones based on workload presence, so one gateway offers high availability without a gateway per zone."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

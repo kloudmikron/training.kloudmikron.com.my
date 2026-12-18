@@ -14,8 +14,8 @@ alternatives:
   - answer: "Amazon EFS file system"
     note: "A shared file system that many instances can mount, instead of a shared block volume. A Regional file system stores data across multiple Availability Zones."
     source: "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

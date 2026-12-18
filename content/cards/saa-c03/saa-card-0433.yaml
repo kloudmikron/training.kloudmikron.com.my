@@ -14,8 +14,8 @@ alternatives:
   - answer: "Define AWS Cost Categories rules that group costs"
     note: "Rules map costs into categories such as teams or projects, as an allocation method of its own."
     source: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

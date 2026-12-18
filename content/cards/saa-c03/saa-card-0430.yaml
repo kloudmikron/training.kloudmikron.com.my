@@ -14,8 +14,8 @@ alternatives:
   - answer: "An Amazon EC2 Auto Scaling group sized to demand"
     note: "Keeps the correct number of EC2 instances available for the load, but the workload still runs on instances."
     source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

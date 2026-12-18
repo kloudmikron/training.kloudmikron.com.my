@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Budgets"
     note: "Alerts on actual or forecasted spend against a budget amount that you set, so you define the threshold yourself."
     source: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

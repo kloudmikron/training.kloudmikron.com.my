@@ -20,7 +20,7 @@ options:
     text: "Create a customer managed KMS key with imported key material and enable automatic rotation with a 180-day period"
 correct:
   - "b"
-explanation: "Automatic key rotation is supported only on symmetric encryption KMS keys with key material that AWS KMS generates. For a customer managed key you can enable automatic rotation and choose the rotation period, so a 180-day schedule is possible. The company can therefore meet the policy without importing key material or rotating by hand."
+explanation: "Automatic key rotation is supported only on symmetric encryption KMS keys with key material that AWS KMS generates. For a customer managed key you can enable automatic rotation and choose a rotation period between 90 and 2,560 days, so a 180-day schedule is possible. The company can therefore meet the policy without importing key material or rotating by hand."
 whyWrong:
   a: "Neither automatic nor on-demand rotation is supported for asymmetric KMS keys. They can be rotated only manually, so the automatic 180-day schedule is not possible."
   c: "AWS KMS rotates AWS managed keys every year, approximately 365 days, and you cannot enable, disable or change that rotation. A 180-day period cannot be set."
@@ -28,14 +28,15 @@ whyWrong:
 sources:
   - "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
   - "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.html"
 tags:
   - "kms"
   - "key-rotation"
   - "encryption"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

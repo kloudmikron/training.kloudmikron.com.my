@@ -24,7 +24,7 @@ correct:
 explanation: "A cluster placement group packs instances close together inside a single Availability Zone. Instances in the same cluster placement group get a higher per-flow throughput limit for TCP/IP traffic, which suits tightly coupled, node-to-node communication such as that of high performance computing applications."
 whyWrong:
   b: "A spread placement group places each instance on distinct hardware to reduce correlated failures. It is meant for a small number of critical instances, not for the lowest latency between nodes."
-  c: "A partition placement group spreads instances across logical partitions that do not share hardware. It is typically used for large distributed and replicated workloads such as Hadoop, Cassandra, and Kafka."
+  c: "A partition placement group spreads instances across logical partitions that do not share hardware. It is typically used for large distributed and replicated workloads such as HDFS, HBase, and Cassandra."
   d: "Separate Availability Zones place the instances in different data centers, and no placement group is used. The higher per-flow throughput limit applies only to instances in the same cluster placement group."
 sources:
   - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"
@@ -33,9 +33,9 @@ tags:
   - "placement-groups"
   - "hpc"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

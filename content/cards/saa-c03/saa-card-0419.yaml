@@ -2,7 +2,7 @@ id: "saa-card-0419"
 deck: "SAA-C03/d3/AWS Compute Optimizer"
 bullet: "3.2.s4"
 type: "scenario"
-front: "A company wants rightsizing recommendations for its Amazon EC2 resources based on configuration and utilization data. Which AWS services provide them?"
+front: "A company wants rightsizing recommendations for its Amazon EC2 resources based on configuration and utilization data. Which AWS service provides them?"
 back: "AWS Compute Optimizer. It analyzes configuration and utilization metrics to give rightsizing recommendations and to find idle resources."
 hint: null
 services:
@@ -14,8 +14,8 @@ alternatives:
   - answer: "Rightsizing recommendations in AWS Cost Explorer"
     note: "Cost Explorer shows rightsizing recommendations alongside its cost analysis, within the Billing and Cost Management console."
     source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

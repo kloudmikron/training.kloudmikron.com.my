@@ -14,8 +14,8 @@ alternatives:
   - answer: "Automatic instance recovery on each instance"
     note: "Recovers an instance after an underlying issue fails the system status check. The recovered instance keeps its instance ID and IP addresses, but data in volatile memory is lost."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

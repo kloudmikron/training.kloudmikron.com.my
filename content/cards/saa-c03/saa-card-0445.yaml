@@ -14,8 +14,8 @@ alternatives:
   - answer: "A Network Load Balancer with an Elastic IP address for each subnet"
     note: "An internet-facing Network Load Balancer can use an Elastic IP address that you specify for each subnet, so customers connect to the same addresses while targets change."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

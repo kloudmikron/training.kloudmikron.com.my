@@ -24,7 +24,7 @@ explanation: "The record rate and the data rate are limited separately. A shard 
 whyWrong:
   a: "A single shard supports writes of up to 1,000 records per second, regardless of how small the records are. Sending 6,000 records per second to one shard would cause throttling errors."
   c: "Sizing only by data rate ignores the record limit. Each shard accepts up to 1,000 records per second, so two shards would take only 2,000 records per second and the producers would be throttled."
-  d: "The documented limit is applied per shard as stated, with no requirement to provision at twice the write rate. Twelve shards would exceed the minimum that supports 6,000 records per second."
+  d: "The limit applies per shard, with no requirement to provision at twice the write rate. Twelve shards would exceed the minimum that supports 6,000 records per second."
 sources:
   - "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
   - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
@@ -33,9 +33,9 @@ tags:
   - "shards"
   - "throughput"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

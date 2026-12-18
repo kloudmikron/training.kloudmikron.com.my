@@ -15,8 +15,8 @@ alternatives:
   - answer: "Amazon EventBridge with an event bus and rules"
     note: "An event source sends events to an event bus, and each event that matches a rule is sent to that rule's targets, so one event can reach several targets."
     source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

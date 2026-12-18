@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "Amazon ECS on AWS Outposts, with Outposts hardware at the client's site"
-    note: "Runs ECS on AWS-provided hardware in the client's facility instead of the client's own servers, so it fits low-latency work near on-premises data."
+    note: "Runs ECS on AWS-provided hardware in the client's facility instead of the client's own servers. AWS Outposts brings native AWS services and infrastructure to on-premises facilities."
     source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-on-outposts.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

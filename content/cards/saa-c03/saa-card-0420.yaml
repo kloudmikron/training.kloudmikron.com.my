@@ -14,8 +14,8 @@ alternatives:
   - answer: "Provisioned mode with DynamoDB auto scaling"
     note: "Adjusts provisioned throughput as traffic changes, but the team must specify capacity and configure the scaling settings."
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

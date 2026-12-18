@@ -14,8 +14,8 @@ alternatives:
   - answer: "A service control policy (SCP) in AWS Organizations on the member accounts"
     note: "An SCP caps the maximum permissions for every IAM user and role in the accounts it covers, not only the roles that these administrators create."
     source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

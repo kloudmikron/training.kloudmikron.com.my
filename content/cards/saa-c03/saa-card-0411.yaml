@@ -1,12 +1,12 @@
 id: "saa-card-0411"
-deck: "SAA-C03/d2/Amazon DynamoDB"
+deck: "SAA-C03/d2/Amazon S3"
 bullet: "2.2.s5"
 type: "scenario"
 front: "A client's Amazon S3 bucket holds records that users sometimes overwrite or delete by mistake. It wants to recover earlier versions with the least effort. What should it do?"
 back: "Turn on S3 Versioning. It keeps multiple variants of an object in the bucket, so earlier versions can be retrieved and restored after an unintended overwrite or delete."
 hint: null
 services:
-  - "Amazon DynamoDB"
+  - "Amazon S3"
 sources:
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
 compares: []
@@ -14,8 +14,8 @@ alternatives:
   - answer: "S3 Object Lock on the bucket"
     note: "Helps prevent objects from being deleted or overwritten for a fixed or variable time, using a write-once-read-many model. It blocks changes rather than restoring versions."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

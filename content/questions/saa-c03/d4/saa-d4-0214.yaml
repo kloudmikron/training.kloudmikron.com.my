@@ -21,11 +21,11 @@ options:
     text: "Back up the Oracle database with Percona XtraBackup and restore the backup as an Aurora PostgreSQL cluster"
 correct:
   - "b"
-explanation: "The AWS Schema Conversion Tool converts a database schema from one engine to another, such as for an Aurora cluster. AWS DMS supports fully heterogeneous migrations and can capture ongoing changes after the initial full load, so the application stays online until the cutover."
+explanation: "The AWS Schema Conversion Tool converts a database schema from one engine to another, such as for an Aurora cluster. AWS DMS then migrates the data and can replicate ongoing changes to keep the source and target in sync, so the application stays online until the cutover."
 whyWrong:
   a: "The schema conversion is right, but stopping the application and loading the data once does not copy the changes made on the source during the migration, and the downtime is not minimal."
   c: "Oracle Data Pump exports Oracle data to a dump file and imports it into another Oracle database. It does not convert the schema for PostgreSQL or load a dump file into Aurora PostgreSQL."
-  d: "The Percona XtraBackup method in the Aurora documentation applies to a MySQL source. It cannot back up an Oracle database or restore one as an Aurora PostgreSQL cluster."
+  d: "Percona XtraBackup is a physical migration method for an Aurora MySQL DB cluster from a MySQL source. It cannot back up an Oracle database or restore one as an Aurora PostgreSQL cluster."
 sources:
   - "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
   - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
@@ -37,9 +37,9 @@ tags:
   - "sct"
   - "heterogeneous-migration"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

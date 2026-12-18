@@ -14,8 +14,8 @@ alternatives:
   - answer: "A /26 block"
     note: "A /26 also fits the instances with room to spare. The allowed subnet range is from /28 to /16, so a larger block simply uses more of the VPC's address space."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

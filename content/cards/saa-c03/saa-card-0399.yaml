@@ -9,13 +9,14 @@ services:
   - "AWS PrivateLink"
 sources:
   - "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-share-your-services.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
 compares: []
 alternatives:
   - answer: "VPC peering between the consumer VPCs and the service VPC"
     note: "Routes traffic between two VPCs by private IP addresses, but the peered VPCs cannot have overlapping CIDR blocks and peering is one to one."
     source: "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Site-to-Site VPN over the Direct Connect connection"
     note: "Gives an IPsec-encrypted private connection that crosses the link, but it is a separate VPN to set up and manage rather than link-level encryption."
     source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

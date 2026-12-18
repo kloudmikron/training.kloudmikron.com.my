@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Elastic Disaster Recovery"
     note: "A service that continuously replicates source servers to a low-cost staging area in the chosen Region and launches recovery instances when needed."
     source: "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

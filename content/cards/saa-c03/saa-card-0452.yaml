@@ -14,7 +14,7 @@ alternatives:
   - answer: "AWS Cost Explorer rightsizing recommendations"
     note: "A feature inside Cost Explorer that identifies cost-saving opportunities by downsizing or terminating Amazon EC2 instances, found in the billing console."
     source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-rightsizing.html"
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-19"

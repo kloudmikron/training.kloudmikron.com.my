@@ -21,7 +21,7 @@ options:
     text: "An instance store volume on an instance type that has the largest local disks"
 correct:
   - "b"
-explanation: "Amazon EBS volumes and EBS snapshots persist independently of the instance, so the files remain after the instance is stopped and started. The data on an instance store volume does not persist when the instance is stopped, hibernated, or terminated, so it suits temporary data only."
+explanation: "An Amazon EBS volume is attached to the instance and used like a local hard drive, and EBS is the more persistent storage option than instance store, so it suits files that must remain after a stop and start. The data on an instance store volume does not persist when the instance is stopped, hibernated, or terminated, so it suits temporary data only."
 whyWrong:
   a: "Encryption protects the data but does not make it persist. When the instance is stopped, every block of the instance store volume is cryptographically erased, so the database files would still be lost."
   c: "Data on an instance store volume persists across a reboot but not when the instance is stopped, hibernated, or terminated. Every block is erased when the instance stops, so the files would be gone each morning."
@@ -34,9 +34,9 @@ tags:
   - "instance-store"
   - "persistence"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

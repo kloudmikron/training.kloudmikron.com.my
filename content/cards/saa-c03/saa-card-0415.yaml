@@ -14,8 +14,8 @@ alternatives:
   - answer: "Run the tasks on Amazon EC2 Spot Instances that the client manages"
     note: "Spot Instances use spare EC2 capacity, but the client still provisions and maintains the instances that host the tasks."
     source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

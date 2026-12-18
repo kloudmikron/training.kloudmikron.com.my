@@ -9,13 +9,14 @@ services:
   - "Amazon FSx"
 sources:
   - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html"
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
 compares: []
 alternatives:
   - answer: "Mountpoint for Amazon S3 on the compute instances"
     note: "Mounts the bucket as a local file system with nothing to provision, but it has no file locking and no full POSIX behavior. Use it only if the code can live with that."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

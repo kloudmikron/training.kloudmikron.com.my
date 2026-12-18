@@ -14,8 +14,8 @@ alternatives:
   - answer: "AWS Outposts racks installed in a site that the client provides"
     note: "AWS installs the Outpost, but the site must be a customer-managed building that meets facility, networking and power requirements. A Local Zone needs no site of the client's."
     source: "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

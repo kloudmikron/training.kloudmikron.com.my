@@ -22,7 +22,7 @@ correct:
   - "d"
 explanation: "Consolidated billing in AWS Organizations gives one bill for multiple accounts. It combines usage across accounts, which shares volume pricing discounts, Reserved Instance discounts, and Savings Plans, and it is offered at no additional cost. Each member account bill is for information only."
 whyWrong:
-  a: "Standalone accounts do not combine their usage. The documentation notes that combining usage across accounts shares discounts and can lower the charge compared with individual standalone accounts."
+  a: "Standalone accounts do not combine their usage. Combining usage across accounts shares discounts and can lower the charge compared with individual standalone accounts."
   b: "Cost allocation tags organize and track costs on your cost allocation report. They do not create a single bill or combine usage, so volume discounts and commitments would not be shared."
   c: "A cost and usage report publishes billing data to a bucket. Merging reports only helps with analysis, and the accounts would still be billed separately with no shared volume discounts."
 sources:
@@ -34,9 +34,9 @@ tags:
   - "organizations"
   - "cost"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"
