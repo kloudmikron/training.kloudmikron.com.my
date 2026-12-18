@@ -9,13 +9,14 @@ services:
   - "Elastic Load Balancing (ELB)"
   - "AWS Certificate Manager (ACM)"
 sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html"
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
   - "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
 compares: []
 alternatives:
-  - answer: "A Network Load Balancer with a TCP listener that passes encrypted traffic to targets that hold the certificate"
-    note: "The load balancer does not decrypt the traffic, so each target handles TLS and its own certificate. Use it when the encrypted traffic must reach the targets untouched."
-    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
+  - answer: "A Network Load Balancer with a TLS listener that uses an AWS Certificate Manager (ACM) certificate"
+    note: "A TLS listener offloads the work of encryption and decryption to the load balancer, and ACM certificates deployed on the load balancer can be renewed automatically."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html"
 status: "draft"
 author: "quill"
 reviewer: null
