@@ -1,0 +1,41 @@
+id: "saa-d4-0202"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s7"
+services:
+  - "AWS DataSync"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company must migrate 80 TB of data from an on-premises Network File System (NFS) server to an Amazon EFS file system. The company wants to run incremental transfers to pick up changes before cutover, and it wants to avoid writing and maintaining custom copy scripts. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an AWS Site-to-Site VPN connection and copy the files with scripts that run on the NFS server"
+  - id: "b"
+    text: "Mount the EFS file system from on premises over the internet and copy the files with a shell script"
+  - id: "c"
+    text: "Create an AWS DataSync task that uses the on-premises NFS server as the source location and the EFS file system as the destination"
+  - id: "d"
+    text: "Run rsync from a cron job on an Amazon EC2 instance that mounts both storage systems"
+correct:
+  - "c"
+explanation: "AWS DataSync is a secure, reliable, high-speed file transfer service for moving file or object data to, from and between AWS storage services. It works with on-premises NFS servers and with Amazon EFS, and a task can run on a schedule to repeat transfers. This avoids custom scripts for the migration."
+whyWrong:
+  a: "Site-to-Site VPN provides a connection between a network and AWS. It moves no data by itself, so the company would still write and maintain the copy scripts."
+  b: "A shell script that copies files over the internet is the custom scripting the company wants to avoid. DataSync works directly with NFS sources and EFS destinations without scripts."
+  d: "Running rsync from cron means the company writes, schedules and maintains the copy tooling itself, which is the custom scripting the company wants to avoid. DataSync is built for this transfer."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+tags:
+  - "data-migration"
+  - "datasync"
+  - "efs"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0407"
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.s5"
+type: "scenario"
+front: "A client's AWS Lambda function is slow because it is CPU-bound. Which single function setting should it increase to get more CPU power?"
+back: "Memory. Lambda allocates CPU power in proportion to the memory that is configured, and memory can be set from 128 MB to 10,240 MB."
+hint: null
+services:
+  - "AWS Lambda"
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+compares: []
+alternatives:
+  - answer: "Raise the CPU setting on its own"
+    note: "Lambda has no separate CPU setting, because CPU power is allocated in proportion to the configured memory."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,21 @@
+id: "saa-card-0425"
+deck: "SAA-C03/d4/AWS Transfer Family"
+bullet: "4.1.s7"
+type: "scenario"
+front: "A partner needs to send files into AWS storage by using existing SFTP clients. Which protocols does AWS Transfer Family support for file transfers into and out of AWS storage services?"
+back: "SFTP, AS2, FTPS and FTP, plus web browser-based transfers. Existing client-side configurations for authentication, access and firewalls can be maintained."
+hint: null
+services:
+  - "AWS Transfer Family"
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+compares: []
+alternatives:
+  - answer: "SFTP, AS2, FTPS, FTP"
+    note: "Transfers go directly into and out of AWS storage services."
+    source: "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

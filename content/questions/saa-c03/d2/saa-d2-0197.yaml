@@ -1,0 +1,41 @@
+id: "saa-d2-0197"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k8"
+services:
+  - "Amazon ECR"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company is moving a monolithic application into containers. The team builds container images in its CI pipeline and needs a managed private place to store, version and pull the images. Access must be controlled with AWS Identity and Access Management (IAM), and the company does not want to run its own registry servers. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Store each image in AWS Systems Manager Parameter Store as a parameter that tasks read at start"
+  - id: "b"
+    text: "Push the images to a private repository in Amazon Elastic Container Registry (Amazon ECR)"
+  - id: "c"
+    text: "Save each image as an archive file in an Amazon S3 bucket and download it before every deployment"
+  - id: "d"
+    text: "Install a container registry on Amazon EC2 instances and manage its availability and storage"
+correct:
+  - "b"
+explanation: "Amazon ECR is an AWS managed container image registry service that is secure, scalable and reliable. It supports private repositories with resource-based permissions using IAM, so specified users or EC2 instances can access the images. You can push, pull and manage Docker and Open Container Initiative images with your preferred command line tool."
+whyWrong:
+  a: "Parameter Store is a configuration data store for named values called parameters, such as text, a list of names or an AMI ID. ECR is the service that supports container image repositories with IAM-based permissions."
+  c: "An S3 bucket stores objects and has no registry features. ECR is the managed registry that supports pushing, pulling and managing container images with your preferred CLI."
+  d: "A self-hosted registry leaves the company to operate and scale it. ECR is an AWS managed registry service, which meets the requirement to avoid running registry servers."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+  - "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+tags:
+  - "containers"
+  - "registry"
+  - "migration"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

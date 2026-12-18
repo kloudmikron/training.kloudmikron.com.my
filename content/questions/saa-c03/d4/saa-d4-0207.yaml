@@ -1,0 +1,43 @@
+id: "saa-d4-0207"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k8"
+services:
+  - "AWS Fargate"
+  - "Amazon ECS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs containers on an Amazon ECS cluster of Amazon EC2 instances. The team patches the instances, decides when to scale the cluster and tunes how the containers are packed onto the instances. The company wants to stop managing the underlying servers and only specify CPU and memory for each task, with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Register on-premises servers to the cluster by using Amazon ECS Anywhere"
+  - id: "b"
+    text: "Use Amazon EC2 Auto Scaling to add and remove instances in the existing cluster"
+  - id: "c"
+    text: "Move the container images to Amazon Elastic Container Registry (Amazon ECR)"
+  - id: "d"
+    text: "Run the tasks on AWS Fargate and specify CPU and memory for each task"
+correct:
+  - "d"
+explanation: "AWS Fargate is a technology that you use with Amazon ECS to run containers without managing servers or clusters of EC2 instances. You no longer provision, configure or scale clusters of virtual machines, which removes the need to choose server types, decide when to scale or optimize cluster packing. You specify the CPU and memory requirements for each task."
+whyWrong:
+  a: "ECS Anywhere registers external instances, such as on-premises servers, to an ECS cluster. The company would still own and manage those servers, which does not reduce server management."
+  b: "Auto Scaling adjusts how many instances are in the group, but the company still runs, patches and packs the instances. Fargate removes the need to provision and scale clusters of virtual machines."
+  c: "Amazon ECR is a managed container image registry that stores images. It does not run containers, so it does not remove the server management that the company wants to stop."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+  - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+tags:
+  - "containers"
+  - "fargate"
+  - "operational-overhead"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

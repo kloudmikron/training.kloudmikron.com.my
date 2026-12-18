@@ -1,0 +1,21 @@
+id: "saa-card-0417"
+deck: "SAA-C03/d3/Amazon EC2 Auto Scaling"
+bullet: "3.2.k4"
+type: "scenario"
+front: "Which three size settings does an Amazon EC2 Auto Scaling group use to control how many instances run?"
+back: "Minimum size, maximum size and desired capacity. The group never goes below the minimum or above the maximum, and it keeps the desired number of instances."
+hint: null
+services:
+  - "Amazon EC2 Auto Scaling"
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+compares: []
+alternatives:
+  - answer: "Minimum, maximum and desired capacity"
+    note: "Scaling policies let the group launch or terminate instances as demand changes."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

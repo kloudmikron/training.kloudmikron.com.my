@@ -1,0 +1,42 @@
+id: "saa-d3-0183"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k3"
+services:
+  - "Amazon SNS"
+  - "Amazon SQS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An order service must send each new-order event to three independent systems: inventory, billing and analytics. Each system processes events at its own pace, and events must not be lost if a system is offline for a while. The company wants the order service to stay decoupled from the three systems. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Publish each event to an Amazon SNS topic and have each system poll the topic for new messages"
+  - id: "b"
+    text: "Publish each event to an Amazon SNS topic and subscribe a separate Amazon SQS queue for each of the three systems"
+  - id: "c"
+    text: "Send each event to one Amazon SQS queue and have all three systems poll that queue"
+  - id: "d"
+    text: "Have the order service call the API of each of the three systems directly for every event"
+correct:
+  - "b"
+explanation: "Amazon SNS pushes time-critical messages to multiple subscribers, and Amazon SQS is a message queue that decouples sending and receiving components without requiring both to be available at once. When SNS and SQS are used together, each queue receives a copy and the messages persist for the consuming application to process later."
+whyWrong:
+  a: "Amazon SNS delivers through a push mechanism that removes the need to poll for updates. Systems do not poll a topic, and a queue is what keeps messages for a system that is offline."
+  c: "When a consumer receives a message from an SQS queue, it becomes temporarily invisible to other consumers (visibility timeout) so they cannot process the same message. With one shared queue, each event would normally be handled by only one of the three systems."
+  d: "Direct calls tie the order service to every consumer. Amazon SQS decouples components without requiring them to be available at the same time, which direct calls do not provide."
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+tags:
+  - "pub-sub"
+  - "fanout"
+  - "decoupling"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

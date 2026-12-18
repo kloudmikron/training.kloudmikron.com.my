@@ -1,0 +1,21 @@
+id: "saa-card-0401"
+deck: "SAA-C03/d1/AWS Direct Connect"
+bullet: "1.2.s4"
+type: "scenario"
+front: "A client has a dedicated AWS Direct Connect connection and wants Layer 2 point-to-point encryption between its router and the Direct Connect location. Which feature provides it?"
+back: "MAC Security (MACsec). It is an IEEE standard that provides data confidentiality, integrity and origin authenticity over the cross-connect to AWS."
+hint: null
+services:
+  - "AWS Direct Connect"
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"
+compares: []
+alternatives:
+  - answer: "Rely on the dedicated fiber link alone"
+    note: "The link is private, but MACsec adds Layer 2 encryption between the router and the Direct Connect location."
+    source: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

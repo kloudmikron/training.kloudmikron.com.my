@@ -1,0 +1,21 @@
+id: "saa-card-0396"
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s2"
+type: "scenario"
+front: "A client wants its team administrators to create IAM roles for applications, but the roles must never be granted more than an approved maximum set of permissions. What IAM feature sets that limit?"
+back: "A permissions boundary. It is a managed policy that sets the maximum permissions an identity-based policy can grant to an IAM role or user."
+hint: null
+services:
+  - "IAM"
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+compares: []
+alternatives:
+  - answer: "Attach a larger identity-based policy to the role"
+    note: "An identity-based policy grants permissions. It does not cap what other policies can grant, which a boundary does."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

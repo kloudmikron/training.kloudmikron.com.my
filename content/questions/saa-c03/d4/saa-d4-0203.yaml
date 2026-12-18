@@ -1,0 +1,42 @@
+id: "saa-d4-0203"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s10"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores user-generated images in Amazon S3. Access patterns are unknown and change unpredictably: some images are read daily and others are not read for months. The images must stay available with millisecond access whenever they are read, and the company does not want to manage lifecycle rules for each pattern. Which storage class is the MOST cost-effective?"
+options:
+  - id: "a"
+    text: "Store the images in the S3 Standard-IA storage class"
+  - id: "b"
+    text: "Store the images in the S3 Glacier Flexible Retrieval storage class"
+  - id: "c"
+    text: "Store the images in the S3 Express One Zone storage class"
+  - id: "d"
+    text: "Store the images in the S3 Intelligent-Tiering storage class"
+correct:
+  - "d"
+explanation: "S3 Intelligent-Tiering monitors access patterns and automatically moves objects between access tiers, for example to the Infrequent Access tier when they have not been accessed for 30 consecutive days. This fits unknown or changing access patterns without lifecycle rules and without performance impact when objects are accessed."
+whyWrong:
+  a: "S3 Standard-IA charges a retrieval fee for objects, so it is most suitable for data that is infrequently accessed. Images that are read daily would not suit it, and it does not adapt to changing patterns."
+  b: "Objects in S3 Glacier Flexible Retrieval are archived and not available for real-time access. They must be restored first, which does not meet the millisecond access requirement."
+  c: "S3 Express One Zone is a single-zone class purpose-built for latency-sensitive applications needing consistent single-digit millisecond access. It does not move objects between access tiers as access patterns change."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+tags:
+  - "storage-classes"
+  - "cost-optimization"
+  - "intelligent-tiering"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

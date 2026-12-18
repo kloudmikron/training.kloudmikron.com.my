@@ -1,0 +1,21 @@
+id: "saa-card-0413"
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
+bullet: "2.2.s6"
+type: "scenario"
+front: "A client's disaster recovery site must keep only core infrastructure such as replicated data, with the servers switched off until a disaster. Which disaster recovery strategy is this?"
+back: "Pilot light. During recovery you turn on the servers, deploy any additional non-core infrastructure and scale up."
+hint: null
+services:
+  - "Amazon EC2 Auto Scaling"
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+compares: []
+alternatives:
+  - answer: "Run no resources in the recovery site until after a disaster"
+    note: "Pilot light keeps core pieces such as replicated data in the recovery site, so recovery starts from that base."
+    source: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,21 @@
+id: "saa-card-0422"
+deck: "SAA-C03/d3/AWS DataSync"
+bullet: "3.5.s3"
+type: "scenario"
+front: "A team schedules a recurring AWS DataSync task to transfer data between storage locations. What is the shortest interval allowed between scheduled runs?"
+back: "One hour. A scheduled DataSync task runs at the frequency you specify, with a minimum interval of one hour, using cron or rate expressions."
+hint: null
+services:
+  - "AWS DataSync"
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+compares: []
+alternatives:
+  - answer: "1 hour"
+    note: "A task cannot be scheduled to run at an interval faster than one hour."
+    source: "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

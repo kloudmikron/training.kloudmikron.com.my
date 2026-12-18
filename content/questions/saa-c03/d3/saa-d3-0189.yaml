@@ -1,0 +1,43 @@
+id: "saa-d3-0189"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s3"
+services:
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A media company collects video files from contributors all over the world. All files are uploaded to one Amazon S3 bucket in a single Region, and contributors who are far from that Region report slow uploads over the internet. The company wants to speed up the uploads with the LEAST operational overhead. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an AWS Site-to-Site VPN connection from each contributor location to the bucket's Region"
+  - id: "b"
+    text: "Order an AWS Direct Connect connection for each contributor location"
+  - id: "c"
+    text: "Create an S3 gateway endpoint in the VPC of the bucket's Region and have contributors use it"
+  - id: "d"
+    text: "Enable S3 Transfer Acceleration on the bucket and have contributors upload through the accelerated endpoint"
+correct:
+  - "d"
+explanation: "Amazon S3 Transfer Acceleration is a bucket-level feature that enables fast, secure transfers of files over long distances between a client and an S3 general purpose bucket. It uses globally distributed Amazon CloudFront edge locations and routes data to S3 over an optimized network path. It fits customers who upload from all over the world to one bucket."
+whyWrong:
+  a: "Site-to-Site VPN connects an on-premises network to a VPC. Setting up a VPN for every contributor location adds heavy operational work and is not the S3 feature built for long-distance uploads."
+  b: "AWS Direct Connect provides a dedicated network connection from a premises to AWS. Ordering one for each contributor location is far more effort than a bucket-level setting."
+  c: "A gateway endpoint routes traffic to S3 from within a VPC. Contributors uploading over the internet from around the world are not in that VPC, so it does not speed up their uploads."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+tags:
+  - "data-transfer"
+  - "transfer-acceleration"
+  - "s3"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

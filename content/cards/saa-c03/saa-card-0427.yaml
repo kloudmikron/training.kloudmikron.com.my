@@ -1,0 +1,21 @@
+id: "saa-card-0427"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s10"
+type: "scenario"
+front: "Which Amazon S3 storage class is purpose-built for latency-sensitive applications that need consistent single-digit millisecond access?"
+back: "S3 Express One Zone. It is the lowest-latency cloud object storage class, and data is redundantly stored on multiple devices within a single Availability Zone."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+compares: []
+alternatives:
+  - answer: "Express One Zone"
+    note: "It is a single-Availability-Zone storage class."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

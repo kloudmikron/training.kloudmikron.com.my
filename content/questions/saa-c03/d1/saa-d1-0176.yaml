@@ -1,0 +1,40 @@
+id: "saa-d1-0176"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k4"
+services:
+  - "Amazon Cognito"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company builds a mobile photo app. Users start as guests and can later sign in with a social identity provider. The app must upload each user's photos directly to Amazon S3 by using temporary AWS credentials, without storing any long-term access keys in the app. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an IAM Identity Center permission set and ask each app user to sign in to the AWS access portal"
+  - id: "b"
+    text: "Make the bucket writable by anyone on the internet and rely on object names to separate users"
+  - id: "c"
+    text: "Create an Amazon Cognito identity pool that exchanges identities for temporary AWS credentials for IAM roles"
+  - id: "d"
+    text: "Embed the access keys of an IAM user that can write to the bucket in the app package"
+correct:
+  - "c"
+explanation: "An Amazon Cognito identity pool is a directory of federated identities that you can exchange for AWS credentials. It generates temporary AWS credentials for the users of an app, whether they have signed in or not. Users can start as guests, then sign in with a social provider, and IAM roles and policies set the level of access."
+whyWrong:
+  a: "IAM Identity Center is for workforce access to AWS accounts and applications. The app's consumers need temporary credentials from the app, which identity pools provide for guests and signed-in users."
+  b: "Public write access has no identity or role limiting what each user can do. Identity pools use IAM roles and policies to choose the level of permission for users."
+  d: "Keys embedded in the app are long-term credentials, which the company wants to avoid. Identity pools provide temporary credentials instead."
+sources:
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+tags:
+  - "cognito"
+  - "identity-pools"
+  - "mobile"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

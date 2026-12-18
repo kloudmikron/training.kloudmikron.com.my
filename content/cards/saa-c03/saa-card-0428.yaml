@@ -1,0 +1,21 @@
+id: "saa-card-0428"
+deck: "SAA-C03/d4/AWS Cost Explorer"
+bullet: "4.2.k2"
+type: "scenario"
+front: "Which AWS tool lets you view and analyze your costs and usage by using a main graph and its own cost and usage reports?"
+back: "AWS Cost Explorer. You can explore usage and costs by using the main graph, the Cost Explorer cost and usage reports, or the Cost Explorer reserved instance (RI) reports."
+hint: null
+services:
+  - "AWS Cost Explorer"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+compares: []
+alternatives:
+  - answer: "Cost Explorer"
+    note: "It is a tool to view and analyze costs and usage."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

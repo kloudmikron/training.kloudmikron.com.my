@@ -1,0 +1,21 @@
+id: "saa-card-0395"
+deck: "SAA-C03/d1/Amazon EC2"
+bullet: "1.1.k5"
+type: "scenario"
+front: "A client asks who operates the virtualization layer and protects the physical facilities that host its Amazon EC2 instances under the shared responsibility model. What is the answer?"
+back: "AWS. It operates, manages and controls the components from the host operating system and virtualization layer down to the physical security of the facilities."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://aws.amazon.com/compliance/shared-responsibility-model/"
+compares: []
+alternatives:
+  - answer: "The customer, because the instances belong to its account"
+    note: "The customer manages the guest operating system, application software and security group configuration, not the host layer or facilities."
+    source: "https://aws.amazon.com/compliance/shared-responsibility-model/"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

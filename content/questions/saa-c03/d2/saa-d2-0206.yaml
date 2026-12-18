@@ -1,0 +1,43 @@
+id: "saa-d2-0206"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k11"
+services:
+  - "Amazon EFS"
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs Linux instances in three Availability Zones. All instances must read and write the same shared files by using a standard file protocol. The storage must grow automatically and the files must stay available if one Availability Zone becomes unavailable. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Store the files on the instance store volumes of the instances and copy them between instances"
+  - id: "b"
+    text: "Create an Amazon EFS Regional file system and mount it on the instances over NFS"
+  - id: "c"
+    text: "Create an Amazon EFS One Zone file system in one zone and mount it on the instances"
+  - id: "d"
+    text: "Create an Amazon EBS io2 volume and use Multi-Attach to attach it to all instances"
+correct:
+  - "b"
+explanation: "Amazon EFS provides serverless, fully elastic file storage that supports the NFSv4.1 and NFSv4.0 protocols. Regional file systems store data redundantly across multiple geographically separated Availability Zones within the Region. This gives continuous availability even when one or more Availability Zones are unavailable, and the storage grows and shrinks automatically."
+whyWrong:
+  a: "Instance store data does not persist when the instance is stopped, hibernated or terminated. Copying files between instances does not give them one shared, automatically growing file system."
+  c: "One Zone file systems store data within a single Availability Zone. In the unlikely case of loss or damage to that zone, the data might be lost, so it does not meet the availability requirement."
+  d: "Multi-Attach attaches a volume to multiple instances in the same Availability Zone only. The instances here run in three zones, so one volume cannot be attached to all of them."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+tags:
+  - "efs"
+  - "shared-storage"
+  - "availability"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

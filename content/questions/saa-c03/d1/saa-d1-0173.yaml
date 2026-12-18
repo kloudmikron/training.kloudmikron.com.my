@@ -1,0 +1,42 @@
+id: "saa-d1-0173"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s4"
+services:
+  - "AWS Control Tower"
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company is moving to a multi-account strategy on AWS. A cloud team of two people must set up a landing zone with best-practice security guardrails and a way to provision governed accounts. The team wants the LEAST operational effort and does not want to build the multi-account foundation from scratch. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create every account by hand in the console and attach an IAM policy to each account administrator"
+  - id: "b"
+    text: "Write custom scripts that call the AWS Organizations APIs to build each part of the foundation"
+  - id: "c"
+    text: "Place all workloads in a single account and separate teams by using IAM user groups"
+  - id: "d"
+    text: "Use AWS Control Tower to set up and govern the multi-account environment"
+correct:
+  - "d"
+explanation: "AWS Control Tower offers a straightforward way to set up and govern an AWS multi-account environment by following prescriptive best practices. It orchestrates AWS Organizations, AWS Service Catalog and AWS IAM Identity Center to build a landing zone, so the team does not assemble these pieces itself."
+whyWrong:
+  a: "Manual account creation leaves the team to design and maintain the guardrails and governance itself. Control Tower sets up and governs the environment by following prescriptive best practices."
+  b: "Custom scripts mean the team builds and maintains the foundation that Control Tower provides. Control Tower orchestrates Organizations and other services, which is less effort than custom automation."
+  c: "A single account gives up the multi-account strategy the company chose. IAM user groups manage permissions for users, not governance of separate accounts."
+sources:
+  - "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+tags:
+  - "control-tower"
+  - "landing-zone"
+  - "multi-account"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

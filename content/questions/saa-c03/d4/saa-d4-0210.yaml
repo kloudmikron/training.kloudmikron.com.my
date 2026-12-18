@@ -1,0 +1,43 @@
+id: "saa-d4-0210"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k2"
+services:
+  - "AWS Cost and Usage Report"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A finance team wants the most detailed AWS cost and usage data available, broken down by the hour and by resource, delivered to an Amazon S3 bucket that the company owns. The team will analyze the data with its own queries. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Review the recommendations in AWS Compute Optimizer for each account"
+  - id: "b"
+    text: "Create an AWS Cost and Usage Report that publishes billing data to the S3 bucket"
+  - id: "c"
+    text: "Use the main graph in AWS Cost Explorer and download its charts"
+  - id: "d"
+    text: "Create an AWS Budgets budget with a notification for the monthly amount"
+correct:
+  - "b"
+explanation: "AWS Cost and Usage Reports contain the most comprehensive set of cost and usage data available. You can publish the billing reports to an Amazon S3 bucket that you own and receive reports that break down costs by the hour, day or month, by product or product resource, or by tags that you define. The files are updated in the bucket once a day."
+whyWrong:
+  a: "Compute Optimizer gives rightsizing recommendations and finds idle resources from utilization metrics. It does not provide billing data broken down by the hour and by resource."
+  c: "Cost Explorer is a tool to view and analyze costs and usage through its graph and reports. It is not the report that publishes the most comprehensive data set to a bucket the company owns."
+  d: "AWS Budgets sets cost or usage budgets and sends alerts about actual and forecasted spend. It does not deliver detailed hourly, per-resource billing data for custom queries."
+sources:
+  - "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+tags:
+  - "cost-management"
+  - "cost-and-usage-report"
+  - "analysis"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0406"
+deck: "SAA-C03/d2/Amazon ECS"
+bullet: "2.1.s4"
+type: "scenario"
+front: "A client's Amazon ECS application code in a container must call Amazon DynamoDB with only the permissions that the application needs. Where should it attach those permissions?"
+back: "To an Amazon ECS task IAM role. The permissions in the role are passed to the containers running in the task, so application code can use other AWS services."
+hint: null
+services:
+  - "Amazon ECS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"
+compares: []
+alternatives:
+  - answer: "Put access keys in the container image"
+    note: "A task IAM role provides the permissions to containers in the task, so keys in the image are not needed."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

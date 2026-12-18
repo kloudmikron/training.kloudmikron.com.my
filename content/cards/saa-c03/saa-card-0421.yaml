@@ -1,0 +1,21 @@
+id: "saa-card-0421"
+deck: "SAA-C03/d3/Amazon VPC"
+bullet: "3.4.k2"
+type: "scenario"
+front: "What two parts does each route in an Amazon VPC route table specify?"
+back: "A destination, which is a CIDR block or a prefix list, and a target, such as an internet gateway, NAT gateway, VPC peering connection or VPN connection."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+compares: []
+alternatives:
+  - answer: "Destination and target"
+    note: "Traffic is routed to the target according to its destination."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

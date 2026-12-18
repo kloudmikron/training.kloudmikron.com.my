@@ -1,0 +1,41 @@
+id: "saa-d4-0201"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s1"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uploads 5-GB video files to Amazon S3 from a branch office over an unreliable network. When a network error occurs, the whole upload restarts from the beginning. The company wants to improve throughput and recover from network errors without restarting complete uploads. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Upload each file to the bucket in a loop that sends one request at a time"
+  - id: "b"
+    text: "Upload each file with S3 multipart upload so that the parts are uploaded in parallel and failed parts are retried"
+  - id: "c"
+    text: "Upload each file in a single operation and add retry logic that repeats the whole upload"
+  - id: "d"
+    text: "Enable S3 Versioning on the bucket so that interrupted uploads can resume from the last stored version"
+correct:
+  - "b"
+explanation: "It is a best practice to use multipart upload for objects that are 100 MB or larger instead of uploading them in a single operation. Parts can be uploaded in parallel to improve throughput, and a smaller part size minimizes the impact of restarting a failed upload because of a network error. Amazon S3 assembles the parts into the object."
+whyWrong:
+  a: "Sending one request at a time gives no parallelism. Multipart upload improves throughput by letting parts be uploaded in parallel, so a sequential loop does not meet the throughput goal."
+  c: "Uploading a large object in a single operation is what the guidance advises against for objects of 100 MB or larger. A repeat of the whole upload restarts everything after each network error."
+  d: "S3 Versioning keeps multiple versions of an object so that you can recover from unintended user actions and application failures. It is not an upload-resume mechanism for a partly transferred file."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+tags:
+  - "multipart-upload"
+  - "upload-strategy"
+  - "s3"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0403"
+deck: "SAA-C03/d2/Amazon ECS Anywhere"
+bullet: "2.1.k8"
+type: "scenario"
+front: "A client wants to keep some containers on its own on-premises servers but manage them from an Amazon ECS cluster. Which Amazon ECS capability supports this?"
+back: "Amazon ECS Anywhere. It registers an external instance, such as an on-premises server or virtual machine, to the cluster, which then runs tasks with the EXTERNAL launch type."
+hint: null
+services:
+  - "Amazon ECS Anywhere"
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+compares: []
+alternatives:
+  - answer: "Use the Fargate launch type"
+    note: "Fargate runs containers without servers to manage in AWS. ECS Anywhere registers external instances such as on-premises servers."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

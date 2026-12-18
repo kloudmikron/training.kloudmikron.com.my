@@ -1,0 +1,21 @@
+id: "saa-card-0402"
+deck: "SAA-C03/d2/AWS Secrets Manager"
+bullet: "2.1.k2"
+type: "scenario"
+front: "A client's application has database passwords hard-coded in its source code. Which AWS service can store those credentials and rotate them so that the code no longer holds them?"
+back: "AWS Secrets Manager. It manages, retrieves and rotates database credentials, API keys and other secrets, so hard-coded credentials are no longer needed in source code."
+hint: null
+services:
+  - "AWS Secrets Manager"
+sources:
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+compares: []
+alternatives:
+  - answer: "Keep the passwords in the source repository"
+    note: "Secrets Manager exists so that credentials need not be hard-coded in application source code."
+    source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

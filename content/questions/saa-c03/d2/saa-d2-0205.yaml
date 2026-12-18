@@ -1,0 +1,42 @@
+id: "saa-d2-0205"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s5"
+services:
+  - "AWS Backup"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company stores data in Amazon DynamoDB tables and Amazon EFS file systems. The company wants to automate and manage backup schedules and retention for both resource types from one place, without writing scripts for each service. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an AWS Backup plan and assign the DynamoDB tables and EFS file systems to it"
+  - id: "b"
+    text: "Write one script per service that runs on a schedule and copies the data to an Amazon S3 bucket"
+  - id: "c"
+    text: "Create manual backups in each service console whenever an engineer remembers to do so"
+  - id: "d"
+    text: "Enable point-in-time recovery on the DynamoDB tables and leave the EFS file systems without scheduled backups"
+correct:
+  - "a"
+explanation: "AWS Backup is a fully managed service that centralizes and automates data protection across AWS services. A backup plan is a policy expression that defines when and how to back up resources such as DynamoDB tables or EFS file systems. After resources are assigned to the plan, AWS Backup automatically backs up and retains them according to the plan."
+whyWrong:
+  b: "Custom scripts for each service are the manual processes that AWS Backup consolidates. A backup plan automates service-by-service tasks without custom scripts."
+  c: "Manual backups depend on people remembering to run them. A backup plan automatically backs up and retains the assigned resources according to its schedule."
+  d: "Point-in-time recovery covers only the DynamoDB tables, so the EFS file systems stay unprotected. A single backup plan covers both resource types with one schedule and retention."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html"
+tags:
+  - "backup"
+  - "automation"
+  - "data-protection"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

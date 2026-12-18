@@ -1,0 +1,41 @@
+id: "saa-d3-0184"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k4"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs an application on Amazon EC2 instances in an Auto Scaling group. New instances take several minutes to become ready because the application writes a large amount of data to disk during startup. During traffic spikes, users see high latency while the group scales out. The company wants to reduce scale-out latency without permanently running extra instances. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Increase the maximum capacity of the group so that more instances can be launched at one time"
+  - id: "b"
+    text: "Set the minimum capacity of the group to the expected peak so that the instances are always running"
+  - id: "c"
+    text: "Add a warm pool to the Auto Scaling group so that pre-initialized instances are ready to join when needed"
+  - id: "d"
+    text: "Create a scheduled action that increases the desired capacity at the start of each hour"
+correct:
+  - "c"
+explanation: "A warm pool is a pool of pre-initialized EC2 instances that sits alongside an Auto Scaling group. It decreases latency for applications with long boot times, for example because instances must write large amounts of data to disk. Using one means the company no longer has to over-provision the group to manage latency."
+whyWrong:
+  a: "A higher maximum only allows a larger group. Each new instance would still need the same long boot time, which is the cause of the latency. Warm pools address long boot times."
+  b: "Running the peak number of instances all the time is the over-provisioning that warm pools are meant to avoid, and it conflicts with the requirement not to run extra instances permanently."
+  d: "Scheduled actions change capacity at specific times for predictable load changes. They do not shorten the startup time of instances that launch during a spike, and the spikes here are not tied to a known schedule."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+tags:
+  - "warm-pools"
+  - "scaling"
+  - "boot-time"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

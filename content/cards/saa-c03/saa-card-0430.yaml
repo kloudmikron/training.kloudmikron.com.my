@@ -1,0 +1,21 @@
+id: "saa-card-0430"
+deck: "SAA-C03/d4/AWS Lambda"
+bullet: "4.2.k8"
+type: "scenario"
+front: "Which AWS compute service runs code in response to events or API calls without provisioning or managing servers, and handles capacity provisioning, scaling and patching of the underlying infrastructure?"
+back: "AWS Lambda. It is a serverless compute service that automatically manages the underlying infrastructure, including server maintenance, capacity provisioning, scaling and patching."
+hint: null
+services:
+  - "AWS Lambda"
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+compares: []
+alternatives:
+  - answer: "Lambda"
+    note: "You write a handler function and connect it to a trigger."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

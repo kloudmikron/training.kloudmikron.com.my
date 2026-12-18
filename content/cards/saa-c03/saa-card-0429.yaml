@@ -1,0 +1,21 @@
+id: "saa-card-0429"
+deck: "SAA-C03/d4/AWS Regions"
+bullet: "4.2.k3"
+type: "scenario"
+front: "Which type of AWS zone lets you build applications that deliver ultra-low latencies to 5G devices and end users?"
+back: "Wavelength Zones. They deploy standard AWS compute and storage services to the edge of communications service providers' 5G networks."
+hint: null
+services:
+  - "AWS Regions"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+compares: []
+alternatives:
+  - answer: "AWS Wavelength Zones"
+    note: "Wavelength deploys standard AWS compute and storage services at the edge of 5G networks."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

@@ -1,0 +1,39 @@
+id: "saa-d1-0171"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k5"
+services:
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on Amazon EC2 instances. The operating system vendor releases an important security patch for the guest operating system. A manager asks which party is responsible for applying the patch to these instances. Which statement is correct under the AWS shared responsibility model?"
+options:
+  - id: "a"
+    text: "The operating system vendor is responsible for installing the patch on instances that run in AWS accounts"
+  - id: "b"
+    text: "The company is responsible for applying updates and security patches to the guest operating system on its instances"
+  - id: "c"
+    text: "AWS applies updates and security patches to the guest operating system on every instance in the Region"
+  - id: "d"
+    text: "AWS and the company must both approve the patch before either party can install it on the instances"
+correct:
+  - "b"
+explanation: "Under the shared responsibility model, AWS operates and controls the components from the host operating system and virtualization layer down to the facilities. The customer is responsible for the guest operating system, including updates and security patches, plus application software and security group configuration. The company must therefore patch the instances."
+whyWrong:
+  a: "The model divides responsibility between AWS and the customer. The vendor publishes the patch, but guest operating system updates and security patches are the customer's responsibility."
+  c: "AWS manages the host operating system and virtualization layer, not the guest operating system. The customer assumes responsibility for guest operating system updates and security patches."
+  d: "The model assigns guest operating system patching to the customer, so no joint approval step exists. AWS does not need to approve or install the patch for the customer's instances."
+sources:
+  - "https://aws.amazon.com/compliance/shared-responsibility-model/"
+tags:
+  - "shared-responsibility"
+  - "patching"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

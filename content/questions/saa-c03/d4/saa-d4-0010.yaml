@@ -18,7 +18,7 @@ explanation: "An AWS DMS full load plus CDC task migrates the existing data and 
 whyWrong:
   b: "DMS Schema Conversion converts schemas, and the stem says the schema needs no conversion. A full dump and restore during a weekend outage does not meet the stem's limit of less than 5 minutes of downtime."
   c: "A nightly dump restored at cutover contains only the data up to that dump. Writes made all day after it would be missing, unlike CDC which carries over the ongoing changes."
-  d: "A Snowball Edge export is a copy of the data at one point in time. It has no ongoing replication, so the writes made afterwards would not reach the target."
+  d: "A Snowball Edge export is a copy of the data at one point in time. It has no ongoing replication, so the writes made afterwards would not reach the target. AWS Snowball Edge is also no longer available to new customers."
 sources:
   - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
   - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"

@@ -18,7 +18,7 @@ explanation: "AWS Transfer Family provides fully managed SFTP, FTPS, FTP and AS2
 whyWrong:
   a: "DataSync copies data from storage that the company can reach, by using an agent or a supported location. It does not give partners an SFTP endpoint to send files to."
   b: "An S3 File Gateway gives on-premises applications NFS or SMB access with a local cache. Partners would have to mount it, and it does not accept SFTP uploads."
-  d: "Snow Family devices are for offline transfers when the network is too slow, and AWS no longer offers them to new customers. Daily small files suit an online endpoint."
+  d: "Snow Family devices are for offline transfers when the network is too slow, and AWS Snowball Edge is no longer available to new customers. Daily small files suit an online endpoint."
 sources:
   - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
   - "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/migration-services.html"

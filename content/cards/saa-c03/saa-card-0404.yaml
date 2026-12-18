@@ -1,0 +1,21 @@
+id: "saa-card-0404"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
+bullet: "2.1.k9"
+type: "scenario"
+front: "A client's load balancer keeps sending requests to a target that has stopped responding. What does Elastic Load Balancing use to decide which targets should receive requests?"
+back: "Health checks. Each load balancer node tests its registered targets and routes requests only to the healthy targets in the enabled Availability Zones."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+compares: []
+alternatives:
+  - answer: "Send requests to every registered target regardless of status"
+    note: "Load balancer nodes check target health and route only to healthy targets, unless every target is unhealthy."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

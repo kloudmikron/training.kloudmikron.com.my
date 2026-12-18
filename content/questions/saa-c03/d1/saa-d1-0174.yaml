@@ -1,0 +1,41 @@
+id: "saa-d1-0174"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s6"
+services:
+  - "AWS Directory Service"
+  - "AWS IAM Identity Center"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a self-managed Microsoft Active Directory on premises. Employees must use their existing directory credentials to get single sign-on access to several AWS accounts through AWS IAM Identity Center. The company does not want to create separate IAM users for each employee. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an AWS Managed Microsoft AD directory, set up a trust with the self-managed directory and use it as the IAM Identity Center identity source"
+  - id: "b"
+    text: "Create an IAM user in every AWS account for each employee and give each person a unique password"
+  - id: "c"
+    text: "Create one shared IAM user for the company and give its sign-in credentials to every employee"
+  - id: "d"
+    text: "Create an Amazon Cognito identity pool and map every employee to one IAM role in each account"
+correct:
+  - "a"
+explanation: "IAM Identity Center can use a directory in AWS Managed Microsoft AD as its identity source. To connect an existing self-managed Active Directory, AWS Directory Service uses trust relationships to extend authentication to the cloud, and IAM Identity Center performs pass-through authentication. Employees then sign in with their corporate credentials and receive access to assigned accounts."
+whyWrong:
+  b: "Separate IAM users in each account are what the company wants to avoid. This also does not use the existing directory credentials for single sign-on."
+  c: "A shared user removes individual identities and does not use the existing directory credentials. IAM Identity Center is set up to grant directory users or groups access to accounts."
+  d: "Amazon Cognito identity pools exchange identities for AWS credentials for app users. The company needs workforce sign-in with its directory, which IAM Identity Center provides by connecting to Active Directory."
+sources:
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-ad.html"
+tags:
+  - "directory-service"
+  - "federation"
+  - "identity-center"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

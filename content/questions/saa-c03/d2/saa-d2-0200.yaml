@@ -1,0 +1,41 @@
+id: "saa-d2-0200"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s4"
+services:
+  - "Amazon ECS"
+  - "AWS Fargate"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has packaged a web application in containers and will run it on Amazon Elastic Container Service (Amazon ECS). The small operations team does not want to provision, configure or scale clusters of virtual machines to run the containers. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Run the ECS tasks on a cluster of Amazon EC2 instances that the team patches and scales"
+  - id: "b"
+    text: "Run the containers directly on one large Amazon EC2 instance that the team manages"
+  - id: "c"
+    text: "Run the ECS tasks on an Auto Scaling group of Amazon EC2 instances with a fixed size"
+  - id: "d"
+    text: "Run the ECS tasks and services with the AWS Fargate launch type"
+correct:
+  - "d"
+explanation: "AWS Fargate is a technology that you can use with Amazon ECS to run containers without having to manage servers or clusters of Amazon EC2 instances. The team packages the application in containers, specifies the CPU and memory requirements, defines networking and IAM policies, and launches the application. Choosing server types and scaling the cluster is no longer needed."
+whyWrong:
+  a: "Instances that the team patches and scales are the clusters of virtual machines it wants to avoid. Fargate removes the need to provision, configure or scale them."
+  b: "One instance that the team manages still requires server provisioning and configuration. Fargate runs containers without managing servers."
+  c: "An Auto Scaling group of EC2 instances is still a cluster of virtual machines to provision and configure. With Fargate, the team no longer chooses server types or decides when to scale clusters."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+tags:
+  - "fargate"
+  - "containers"
+  - "ecs"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

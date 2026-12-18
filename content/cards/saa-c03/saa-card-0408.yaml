@@ -1,0 +1,21 @@
+id: "saa-card-0408"
+deck: "SAA-C03/d2/Amazon EKS"
+bullet: "2.1.k4"
+type: "scenario"
+front: "A client runs microservices on Kubernetes and does not want to install and operate the Kubernetes control plane itself. Which AWS service should it use?"
+back: "Amazon Elastic Kubernetes Service (Amazon EKS). In standard mode, AWS manages the Kubernetes control plane when you create a cluster."
+hint: null
+services:
+  - "Amazon EKS"
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+compares: []
+alternatives:
+  - answer: "Install Kubernetes on Amazon EC2 instances"
+    note: "That leaves the control plane to the client, while EKS standard has AWS manage it."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
