@@ -1,0 +1,39 @@
+id: "saa-d4-0223"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k1"
+services:
+  - "AWS Service Catalog"
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uses AWS Organizations with 40 accounts. Finance requires that every resource developers launch carries the CostCenter and Project tag keys so that costs can be allocated. The company also wants developers to launch only approved infrastructure from a self-service catalog, and the tag keys and values must be defined once and reused in every account. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an AWS Service Catalog portfolio of approved products with TagOptions and share it with the organization" }
+  - { id: b, text: "Publish a list of approved AWS CloudFormation templates and ask each team to add the tags when it launches a stack" }
+  - { id: c, text: "Create a tag policy in AWS Organizations that defines the allowed tag keys and values" }
+  - { id: d, text: "Deploy an AWS Lambda function in every account that adds the tags to new resources" }
+correct:
+  - "a"
+explanation: "AWS Service Catalog lets administrators create portfolios of approved products and share them with other accounts or with an organization. TagOptions let administrators define and enforce the tag taxonomy, and they can be shared with the portfolio, so the tags are defined once and applied to what developers launch."
+whyWrong:
+  b: "A list of templates relies on every team following it and adding the tags correctly. It offers no self-service catalog and no central control of tag values."
+  c: "Tag policies standardize the tag keys and values in the organization, but they do not provide a catalog of approved products and they do not add the tags to resources."
+  d: "Functions in 40 accounts must be built, deployed and maintained, and they do not restrict developers to approved infrastructure."
+sources:
+  - "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+  - "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html"
+  - "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/catalogs_portfolios_sharing_how-to-share.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+tags:
+  - "governance"
+  - "tagging"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

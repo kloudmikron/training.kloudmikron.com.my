@@ -1,0 +1,24 @@
+id: "saa-card-0466"
+deck: "SAA-C03/d3/Amazon MSK"
+bullet: "3.5.k7"
+type: "scenario"
+front: "A team with an Amazon MSK cluster must copy topic data to Amazon S3 continuously, ideally without writing consumer code or running Connect servers. What should it use?"
+back: "MSK Connect, which runs fully managed Kafka Connect connectors, such as a sink to Amazon S3, and scales them as the load changes."
+hint: null
+services:
+  - "Amazon MSK"
+sources:
+  - "https://docs.aws.amazon.com/msk/latest/developerguide/msk-connect.html"
+compares: []
+alternatives:
+  - answer: "Amazon Data Firehose reading from the MSK topic"
+    note: "Little to configure for delivery to S3, but it is built for delivery, not for general Kafka Connect connectors."
+    source: "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-msk.html"
+  - answer: "Self-managed Kafka Connect on Amazon EC2"
+    note: "Full control over connector versions, but you run, patch and scale the workers."
+    source: "https://docs.aws.amazon.com/msk/latest/developerguide/msk-connect.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

@@ -1,0 +1,21 @@
+id: "saa-card-0470"
+deck: "SAA-C03/d4/AWS DMS"
+bullet: "4.3.k7"
+type: "scenario"
+front: "A migration's load will vary widely, and the team would rather not estimate or manage a replication instance. What should it use?"
+back: "AWS DMS Serverless, which provisions and scales replication capacity automatically and bills for what you use."
+hint: null
+services:
+  - "AWS DMS"
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Serverless.html"
+compares: []
+alternatives:
+  - answer: "A DMS replication instance"
+    note: "Predictable capacity that you choose, but you size and maintain it and pay while it runs."
+    source: "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_ReplicationInstance.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

@@ -1,0 +1,39 @@
+id: "saa-d3-0197"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k1"
+services:
+  - "AWS Lake Formation"
+  - "Amazon Athena"
+  - "Amazon Redshift"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company keeps customer data in an Amazon S3 data lake and catalogs it in the AWS Glue Data Catalog. Analysts in the marketing group query the tables with Amazon Athena but must not see the columns that hold personal data. Analysts in the finance group must see every column. The company wants to manage these permissions in one place with the LEAST operational overhead. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Grant each group column-level permissions on the Data Catalog tables by using AWS Lake Formation" }
+  - { id: b, text: "Write Amazon S3 bucket policies that deny the marketing group access to the columns that hold personal data" }
+  - { id: c, text: "Attach IAM policies to the marketing group that allow Athena queries only on columns that do not hold personal data" }
+  - { id: d, text: "Keep a second copy of each table without the personal data columns for the marketing group and refresh it every night" }
+correct:
+  - "a"
+explanation: "AWS Lake Formation lets you grant and revoke permissions on Data Catalog databases, tables and columns, much like a relational database. The permissions are enforced across services such as Amazon Athena and Amazon Redshift Spectrum, so one set of grants covers both groups."
+whyWrong:
+  b: "S3 bucket policies control access to buckets and objects, not to individual columns inside the data files, so they cannot hide only the personal data columns."
+  c: "IAM policies for Athena control which actions and resources a user can use, not which columns of a table a query can read."
+  d: "Maintaining and refreshing a second copy of every table works, but it adds storage, a nightly job and a copy that can go stale, which is more operational overhead than granting permissions."
+sources:
+  - "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+tags:
+  - "data-lake"
+  - "governance"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

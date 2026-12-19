@@ -1,0 +1,21 @@
+id: "saa-card-0463"
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k8"
+type: "scenario"
+front: "A new application has unpredictable traffic, and the team doesn't want to estimate read and write capacity for its DynamoDB table. What fits?"
+back: "On-demand capacity mode. DynamoDB serves requests without capacity planning, and you pay for the requests you make."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html"
+compares: []
+alternatives:
+  - answer: "Provisioned capacity with auto scaling"
+    note: "Cheaper for steady, predictable traffic, but you set the capacity limits yourself and a sudden spike can be throttled."
+    source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

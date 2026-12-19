@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-19 · Content batch N: coverage gaps closed, Snowball removed (#68, decision 0023)
+- 13 new SAA-C03 questions and 14 new flash cards; every exam-guide topic now has as many published cards as questions (472 each).
+- Snowball Edge is no longer offered as a wrong option in any question (AWS stops supporting Snowball devices on 31 Dec 2026).
+- One surplus Aurora Auto Scaling card retired so its topic matches its question count.
+- Content check no longer asks for content on services AWS no longer recommends (Proton, Data Pipeline, Snow Family, VMware Cloud on AWS, Application Discovery Service).
+
 ### 2026-12-19 · Separate topic and service dropdowns; card settings on Account (#58)
 - Flash cards: "Study one topic" and "Study one service" are now two separate dropdowns.
 - New cards per day and Reset progress moved from Flash cards › Settings to a Flash cards section on the Account screen.

@@ -1,0 +1,39 @@
+id: "saa-d3-0198"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k2"
+services:
+  - "Amazon Kinesis"
+  - "AWS Glue"
+  - "Amazon Redshift"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A mobile game produces player events continuously from millions of devices. Several independent applications must each process the events within seconds of arrival to update leaderboards and detect cheating. Which ingestion approach meets these requirements?"
+options:
+  - { id: a, text: "Send the events to an Amazon Kinesis data stream and have each application read from the stream" }
+  - { id: b, text: "Write the events to Amazon S3 as hourly files and run an AWS Glue job on each new file" }
+  - { id: c, text: "Collect the events on the devices and upload one batch file each night to an Amazon S3 bucket" }
+  - { id: d, text: "Load the events into an Amazon Redshift table with a COPY command that runs once a day" }
+correct:
+  - "a"
+explanation: "Kinesis Data Streams ingests data continuously, so applications can process records as they arrive. Several consumers can read the same stream at the same time, which suits real-time analytics where independent applications each need the events within seconds."
+whyWrong:
+  b: "Hourly files add up to an hour of delay before the Glue job even starts, so the applications would not see events within seconds."
+  c: "A nightly batch file means the events are processed once a day, far from within seconds of arrival."
+  d: "A COPY command that runs once a day loads data in a daily batch, so the events would not be available within seconds."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+  - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+tags:
+  - "ingestion"
+  - "streaming"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

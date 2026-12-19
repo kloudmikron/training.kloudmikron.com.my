@@ -1,0 +1,40 @@
+id: "saa-d4-0225"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s5"
+services:
+  - "AWS Cost Explorer"
+  - "Amazon CloudFront"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company serves large video files to internet viewers directly from an Amazon S3 bucket. AWS Cost Explorer shows that data transfer out of Amazon S3 to the internet is the largest charge, and viewers far from the Region report slow downloads. The files change rarely. Which change will reduce the cost and improve download speed MOST cost-effectively?"
+options:
+  - { id: a, text: "Create an Amazon CloudFront distribution with the bucket as its origin and have viewers use the distribution" }
+  - { id: b, text: "Turn on S3 Transfer Acceleration on the bucket and have viewers use the accelerated endpoint" }
+  - { id: c, text: "Turn on Requester Pays on the bucket so that viewers pay for their own downloads" }
+  - { id: d, text: "Replicate the bucket to additional Regions and route each viewer to the nearest copy" }
+correct:
+  - "a"
+explanation: "CloudFront caches the files at edge locations, so repeated requests are served from the edge and viewers get lower latency. Data transferred out of Amazon S3 to CloudFront is not charged, which removes the S3 internet transfer charge that Cost Explorer shows for these files."
+whyWrong:
+  b: "Transfer Acceleration speeds up transfers between clients and a bucket over long distances and adds a per-GB charge. It does not remove the internet transfer charge."
+  c: "Requester Pays requires every request to be authenticated with an AWS account, so anonymous internet viewers could no longer download the files."
+  d: "Replicating to more Regions adds storage and replication charges and routing to manage, and viewers still download over the internet from S3."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  - "https://aws.amazon.com/s3/pricing/"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+tags:
+  - "data-transfer"
+  - "cost"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

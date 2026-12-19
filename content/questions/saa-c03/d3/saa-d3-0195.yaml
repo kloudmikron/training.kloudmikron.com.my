@@ -1,0 +1,40 @@
+id: "saa-d3-0195"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k2"
+services:
+  - "AWS Outposts"
+  - "AWS Wavelength"
+  - "AWS Direct Connect"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A manufacturer runs machine-control software that must process sensor data inside its factory with single-digit millisecond response times, and the data must stay on the premises. The factory is far from the nearest AWS Region and from any city that has AWS infrastructure. The company wants to use the same AWS APIs and tools that it uses in the Region. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Install AWS Outposts racks in the factory and run the software on Amazon EC2 instances on the Outposts" }
+  - { id: b, text: "Run the software on Amazon EC2 instances in a Wavelength Zone in a communications service provider's network" }
+  - { id: c, text: "Run the software in the nearest AWS Region and connect the factory to the Region with AWS Direct Connect" }
+  - { id: d, text: "Run the software on Amazon EC2 instances in the AWS Local Zone that is closest to the factory" }
+correct:
+  - "a"
+explanation: "AWS Outposts extends AWS infrastructure, services, APIs and tools to a customer's own site. The hardware is owned and managed by AWS and installed in the factory, so compute runs next to the machines and the data can stay on the premises, while the team keeps using the AWS APIs and tools it knows."
+whyWrong:
+  b: "Wavelength Zones embed AWS compute in the networks of communications service providers, to serve mobile devices on 5G networks. The compute is not in the factory, so the data would leave the premises."
+  c: "A Region reached over Direct Connect is far from the factory, so response times would not reach single-digit milliseconds, and the data would leave the premises."
+  d: "Local Zones place AWS resources close to large population and industry centers. They run in AWS facilities, not in the factory, so the data would leave the premises."
+sources:
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+tags:
+  - "edge"
+  - "hybrid"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

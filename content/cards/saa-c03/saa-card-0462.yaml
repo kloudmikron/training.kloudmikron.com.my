@@ -1,0 +1,23 @@
+id: "saa-card-0462"
+deck: "SAA-C03/d3/AWS Organizations"
+bullet: "3.2.k2"
+type: "scenario"
+front: "A company's regulator requires customer data to stay in one country. How should the company choose where to run its workloads, and stop teams from using other Regions?"
+back: "Choose the AWS Region located in that country, because a Region's geography is the physical location of its infrastructure. Then use a service control policy with an aws:RequestedRegion condition that denies requests to other Regions."
+hint: null
+services:
+  - "AWS Organizations"
+sources:
+  - "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+compares: []
+alternatives:
+  - answer: "An IAM policy with an aws:RequestedRegion condition in each account"
+    note: "Works per account, but administrators in that account can change it. An SCP restricts every IAM user and role in member accounts, including the root user."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

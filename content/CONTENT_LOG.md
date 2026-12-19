@@ -696,3 +696,93 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
 - Follow-up (2026-12-19, verity): Quill's reworked alternatives on 0456 and 0457 reviewed against 4 freshly fetched pages, all HTTP 200 (NLB server certificates, ALB HTTPS listener, ACM managed renewal, Direct Connect gateways). 0456 alternative (NLB TLS listener with an ACM certificate) is workable; its note now uses the page wording ("at least one certificate on the load balancer", ACM certificates "can be renewed automatically"), replacing "offloads the work of encryption and decryption", which is not on the page. 0457 alternative (Direct Connect gateway with each VPC's virtual private gateway) matches the page ("Each VPC has a virtual private gateway that connects to the Direct Connect gateway using a virtual private gateway association"). No giveaway against the 4.4.k3 or 4.4.k5 questions. Both published. Risk: the Direct Connect gateways page recommends a separate Direct Connect gateway per VPC when VPCs must not reach each other; the card does not state that.
 - Follow-up checks: content:bundle "wrote 459 published cards for SAA-C03" and "wrote 459 published questions for SAA-C03"; content:check (links checked) "questions: 459 {"published":459} · cards: 460", "0 errors, 4 warnings" (coverage warnings only: 13 bullets under question minimum, 14 under concept-card minimum, 2 with unequal counts, 4 services without items); content:nearcopy questions "reject 0 · review 0 · ok 459"; card near-copy on the 2 cards "reject 0 · review 0 · ok 2" (0457 0.296, 0456 0.293); npm test 16 files, 196 tests passed.
 - Final counts after follow-up: 459 published questions (target met); 459 published cards (target met; 0452 retired, 460 IDs).
+
+## Batch N drafts (issue #68) - 2026-12-19
+- New questions (draft, 13): saa-d3-0195 (3.2.k2), 0196 (3.3.k8), 0197 (3.5.k1), 0198 (3.5.k2), 0199 (3.5.k7), 0200 (3.5.s7); saa-d4-0219 (4.3.k4), 0220 (4.3.k6), 0221 (4.3.k7), 0222 (4.3.s2), 0223 (4.4.k1), 0224 (4.4.k2), 0225 (4.4.s5).
+- New cards (draft, 14): saa-card-0461 (2.2.k9, card only), 0462 (3.2.k2), 0463 (3.3.k8), 0464 (3.5.k1), 0465 (3.5.k2), 0466 (3.5.k7), 0467 (3.5.s7), 0468 (4.3.k4), 0469 (4.3.k6), 0470 (4.3.k7), 0471 (4.3.s2), 0472 (4.4.k1), 0473 (4.4.k2), 0474 (4.4.s5).
+- Unused in-scope services: AWS Service Catalog used in saa-d4-0223. VMware Cloud on AWS and AWS Application Discovery Service marked `STATUS: do-not-recommend (checked 2026-12-19)` with AWS source in the coverage CSV notes; no content written.
+- Snowball options replaced (set back to draft, whyWrong rewritten, Snowball source removed): saa-d3-0128 (d), saa-d4-0008 (d), saa-d4-0010 (d), saa-d4-0186 (a).
+- Checks: content:bundle run; content:check 0 errors (4 coverage warnings); content:nearcopy reject 0, review 0 on 472 questions; card near-copy via adapter reject 0, review 0 on 14 cards; npm test 197 passed.
+
+## Batch N review (issue #68) — 2026-12-19, verity
+
+- Scope: 31 drafts. 13 new questions (saa-d3-0195..0200, saa-d4-0219..0225), 4 edited questions with the Snowball option replaced (saa-d3-0128, saa-d4-0008, saa-d4-0010, saa-d4-0186), 14 new cards (saa-card-0461..0474). All 70 cited AWS pages were fetched (HTTP 200) and checked.
+- Published (29, reviewer verity, reviewedAt 2026-12-19): all 17 questions, plus cards 0461, 0463, 0464, 0465, 0466, 0467, 0468, 0470, 0471, 0472, 0473, 0474.
+- Held as draft (2):
+  - saa-card-0462 (3.2.k2): gives away saa-d3-0195 (Outposts at the site), and its Local Zones alternative repeats d3-0195's wrong option. Wavelength, Local Zones and Outposts are already answers on 3.2.k2. Fix: rewrite on a different 3.2.k2 decision that no question on the bullet answers (for example, choosing a Region for data residency or service availability).
+  - saa-card-0469 (4.3.k6): the alternative "a larger DB instance class" does not meet the front's requirement to keep connections free for administrators (its own note says it reserves nothing for them). Fix: replace the alternative with one that does reserve admin headroom, with an AWS source, or remove it.
+- Flagged risks checked:
+  - d4-0224: the Budgets controls page says actions run "either automatically or after your manual approval" and can apply an IAM policy or an SCP, or target EC2/RDS instances. The answer is supported.
+  - d4-0225: the S3 pricing page excludes "Data transferred out to Amazon CloudFront" from S3 bandwidth charges. Supported.
+- Do-not-recommend statuses confirmed:
+  - AWS Application Discovery Service: "no longer open to new customers", closed to new customers from November 7, 2025.
+  - VMware Cloud on AWS: "As of April 30, 2024, VMware Cloud on AWS is no longer resold by AWS or its channel partners".
+  - AWS Snowball Edge: "no longer available to new customers".
+  - The Snowball replacement options are all clearly wrong per their pages (Direct Connect, DataSync, Transfer Family).
+- Edits:
+  - Small wording fixes to fit the sources. No answers or options were changed.
+  - d4-0008: the meta wording ("is described as", "the documentation describes") was removed from the why-wrong text for option c.
+  - d3-0128: dropped the unsourced "150 partners cannot each be given a link" from the why-wrong text for option d.
+  - Card fronts softened so that every alternative stays workable: 0465 ("should reach ... as soon as possible"), 0466, 0467 ("ideally"), 0468 ("ideally to any moment"), 0470 ("would rather not"), 0471 (dropped "lag typically under a second", which also gave the answer away), 0473 ("fits best").
+- Risks:
+  - Accepted with notes, under the alternative-naming and premise-naming precedents:
+    - The 0461, 0466 and 0470 premises name services that are on their bullets.
+    - The alternatives in 0464 (Athena = d3-0003 a), 0465 (schedule flow = d3-0004 a) and 0467 (Glue ETL = d3-0006 a) name a question's answer.
+    - 0468's "up to 35 days" helps rule out wrong options in d4-0219 and d4-0133.
+  - Cross-bullet overlap: d4-0219 (Vault Lock) and published d1-0178.
+  - Card near-copy top score is 0.344 (saa-card-0464), just under the 0.35 review line.
+- Checks (final):
+  - content:bundle: 470 cards, 472 questions.
+  - content:check: 0 errors, 2 warnings. Bullets 3.2.k2 and 4.3.k6 are each one card short because of the holds.
+  - content:nearcopy: reject 0, review 0, ok 472.
+  - Card adapter: reject 0, review 0, ok 14.
+  - npm test: 197 passed.
+- Counts: published 472 questions and 470 cards.
+- Batch N follow-up (2026-12-19): Verity held saa-card-0462 and saa-card-0469. 0462 rewritten on Region choice for data residency (SCP with aws:RequestedRegion), no longer overlaps saa-d3-0195 or its options; 0469 lost its "larger DB instance class" alternative (it did not keep connections free for administrators), alternatives now empty. Both draft. Checks re-run, see commit.
+- Second follow-up (2026-12-19): saa-card-0469 now has a sourced alternative, a per-user connection limit (MySQL max_user_connections, Aurora MySQL parameter reference), because scenario cards need one. Still draft.
+
+## Batch N follow-up review (issue #68) — 2026-12-19, verity
+
+- Scope: 2 cards that Quill rewrote, saa-card-0462 and saa-card-0469. All cited pages fetched with HTTP 200 and read, plus 4 more AWS pages searched for 0469.
+- Published (1): saa-card-0462 (3.2.k2, data residency), with reviewer verity and reviewedAt 2026-12-19. No giveaway: the 3.2.k2 questions (d3-0001, d3-0104, d3-0195) are about edge services, not Region choice or SCPs.
+  - Fixes to fit the sources:
+    - The AWS Regions page doesn't say "Regions are isolated and data isn't replicated out unless you choose". It says a Region's geography "is the specific physical location of its infrastructure", which helps meet regulatory requirements. The back now says that.
+    - The SCP examples page now has no examples (it points to a GitHub repo). That source was replaced with the SCPs page ("central control over the maximum available permissions") and the IAM condition keys page (aws:RequestedRegion "control which Regions can be requested").
+    - The back now names the aws:RequestedRegion condition.
+    - The alternative's note now uses the condition keys page: an SCP restricts IAM users and roles in member accounts, "including the member account's root user".
+- Held (1): saa-card-0469 (4.3.k6).
+  - The new alternative (MySQL max_user_connections) would work, but no AWS page states how it behaves.
+  - The Aurora MySQL parameter reference only lists max_user_connections as modifiable. The RDS for MySQL parameters page lists no parameters. A re:Post article names it and points to the MySQL website.
+  - The schema allows only AWS sources, and dropping the alternative triggers the decision-0018 "no alternatives" warning (an error under --launch).
+  - Fix: use an alternative whose admin-headroom effect an AWS page states, with that page as its source.
+- Risk: aws:RequestedRegion controls which endpoint is called, not the impact of the operation; the condition keys page notes that some services have cross-Region impacts. The card's claim doesn't go beyond this.
+- Checks (final):
+  - content:bundle: 471 cards, 472 questions.
+  - content:check: 0 errors, 2 warnings (4.3.k6 is one card short).
+  - content:nearcopy: reject 0, review 0, ok 472.
+  - Card adapter on 0462 and 0469: reject 0, review 0, ok 2. Top score 0.138.
+  - npm test: 197 passed.
+- Counts: 472 published questions and 471 published cards.
+- Third follow-up (2026-12-19): saa-card-0469 rewritten as a draft scenario card on Lambda connection reuse (connection created outside the handler, per Lambda best practices) with RDS Proxy as the sourced alternative. The max_user_connections alternative is removed because no AWS page states it keeps connections free for administrators.
+
+## Batch N final item review (issue #68) — 2026-12-19, verity
+
+- Scope: saa-card-0469 (4.3.k6), rewritten by Quill as a scenario about reusing Lambda connections. Both cited pages were fetched (HTTP 200) and read.
+- Published: saa-card-0469, with reviewer verity and reviewedAt 2026-12-19.
+  - Back: the Lambda best-practices page says "Initialize SDK clients and database connections outside of the function handler... Subsequent invocations processed by the same instance of your function can reuse these resources."
+  - Alternative: the RDS Proxy page says it lets applications "pool and share database connections", handles "unpredictable surges", and can be enabled "for most applications with no code changes".
+  - Edits:
+    - Front: "simplest code change" became "simplest fix", so the RDS Proxy alternative (no code change) stays workable.
+    - Alternative note: "configure and pay for" became "set up and manage", because pricing isn't on the cited page.
+  - Giveaway check:
+    - It doesn't give away d4-0220 (proxy pinning) or card 0204 (failover).
+    - It names d4-0149's answer (RDS Proxy) only as an alternative, which the alternative-naming precedent accepts.
+    - Order: the back (a code change) is simpler than the one alternative (adding a proxy).
+- Risk: connection reuse limits connections to one per execution environment. A very large concurrency spike can still create many environments, and the alternative covers that case.
+- Checks (final):
+  - content:bundle: 472 cards, 472 questions.
+  - content:check: 0 errors, 0 warnings.
+  - content:nearcopy: reject 0, review 0, ok 472.
+  - Card adapter on 0469: reject 0, review 0, ok 1. Score 0.117.
+  - npm test: 197 passed.
+- Counts: 472 published questions and 472 published cards. 4.3.k6 is equal.

@@ -1,0 +1,23 @@
+id: "saa-card-0473"
+deck: "SAA-C03/d4/AWS Cost Explorer"
+bullet: "4.4.k2"
+type: "scenario"
+front: "Finance wants to see how much the company is likely to spend over the coming months, based on its past usage. Which tool fits best?"
+back: "AWS Cost Explorer forecasting, which predicts spend for up to the next 18 months from historical usage."
+hint: null
+services:
+  - "AWS Cost Explorer"
+  - "AWS Budgets"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html"
+compares: []
+alternatives:
+  - answer: "An AWS Budgets forecasted-cost alert"
+    note: "Warns when the forecast crosses a threshold, but it is an alert, not an analysis report."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

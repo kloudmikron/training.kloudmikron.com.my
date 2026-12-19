@@ -1,0 +1,25 @@
+id: "saa-card-0461"
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.k9"
+type: "scenario"
+front: "Developers must query a database through an RDS Proxy from laptops that sit outside the VPC. What should the team set up?"
+back: "Give the laptops private access to the proxy's VPC, for example with AWS Client VPN. An RDS Proxy can't be publicly accessible, even when the database can be."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+  - "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+compares: []
+alternatives:
+  - answer: "Session Manager port forwarding through an EC2 instance in the VPC"
+    note: "No VPN to run, but each developer opens a session and the instance must be kept running and patched."
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html"
+  - answer: "AWS Site-to-Site VPN from the office network"
+    note: "Connects a whole office network to the VPC, so it suits a fixed site rather than individual laptops."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

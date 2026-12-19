@@ -10998,28 +10998,6 @@
    ]
   },
   {
-   "id": "saa-card-0442",
-   "exam": "SAA-C03",
-   "domain": "d3",
-   "services": [
-    "Amazon Aurora"
-   ],
-   "type": "scenario",
-   "front": "A client's Amazon Aurora cluster has bursts of read traffic, and it wants the number of Aurora Replicas to rise and fall with the workload without manual changes. What should it use?",
-   "back": "Aurora Auto Scaling. A scaling policy sets the minimum and maximum number of Aurora Replicas, and Aurora adds replicas when load rises and removes unneeded ones when it falls.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html"
-   ],
-   "alternatives": [
-    {
-     "answer": "Aurora serverless reader DB instances",
-     "note": "The reader DB instances can scale their capacity independently of the writer and scale back down after a spike. It changes the capacity of each reader instead of the number of replicas.",
-     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
-    }
-   ]
-  },
-  {
    "id": "saa-card-0443",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -11397,6 +11375,347 @@
      "answer": "Replicate the data into a bucket that each partner owns",
      "note": "Replication can copy objects between buckets in different AWS accounts, and the replica owner can be changed to the destination account. The partner then reads its own copy, which duplicates the data.",
      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0461",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "Developers must query a database through an RDS Proxy from laptops that sit outside the VPC. What should the team set up?",
+   "back": "Give the laptops private access to the proxy's VPC, for example with AWS Client VPN. An RDS Proxy can't be publicly accessible, even when the database can be.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+    "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Session Manager port forwarding through an EC2 instance in the VPC",
+     "note": "No VPN to run, but each developer opens a session and the instance must be kept running and patched.",
+     "source": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html"
+    },
+    {
+     "answer": "AWS Site-to-Site VPN from the office network",
+     "note": "Connects a whole office network to the VPC, so it suits a fixed site rather than individual laptops.",
+     "source": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0462",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A company's regulator requires customer data to stay in one country. How should the company choose where to run its workloads, and stop teams from using other Regions?",
+   "back": "Choose the AWS Region located in that country, because a Region's geography is the physical location of its infrastructure. Then use a service control policy with an aws:RequestedRegion condition that denies requests to other Regions.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An IAM policy with an aws:RequestedRegion condition in each account",
+     "note": "Works per account, but administrators in that account can change it. An SCP restricts every IAM user and role in member accounts, including the root user.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0463",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "scenario",
+   "front": "A new application has unpredictable traffic, and the team doesn't want to estimate read and write capacity for its DynamoDB table. What fits?",
+   "back": "On-demand capacity mode. DynamoDB serves requests without capacity planning, and you pay for the requests you make.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Provisioned capacity with auto scaling",
+     "note": "Cheaper for steady, predictable traffic, but you set the capacity limits yourself and a sudden spike can be throttled.",
+     "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0464",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Redshift"
+   ],
+   "type": "scenario",
+   "front": "Analysts on an Amazon Redshift warehouse must join its tables with large datasets that stay in Amazon S3, without loading the S3 data first. What should they use?",
+   "back": "Amazon Redshift Spectrum, which runs SQL from Redshift directly against data in S3, so results can use S3 data together with local Redshift tables.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Load the S3 data into Redshift with COPY",
+     "note": "Fastest for repeated queries, but it duplicates the data and adds load time and storage.",
+     "source": "https://docs.aws.amazon.com/redshift/latest/dg/t_Loading_data.html"
+    },
+    {
+     "answer": "Query the S3 data with Amazon Athena",
+     "note": "Serverless and pay per query, but it is a separate engine from the Redshift cluster.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0465",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon AppFlow"
+   ],
+   "type": "scenario",
+   "front": "Changes to records in a SaaS application should reach Amazon S3 as soon as possible after they happen. Which AppFlow trigger fits best?",
+   "back": "An event-triggered flow, which runs in response to a change event in the source application. Only some SaaS sources offer this trigger.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A schedule-triggered flow",
+     "note": "Runs on a recurring schedule, so it is simple but the data lags by the interval.",
+     "source": "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html"
+    },
+    {
+     "answer": "A scheduled Lambda function that calls the SaaS API",
+     "note": "Works for any source and interval, but you write and maintain the code and handle retries.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0466",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon MSK"
+   ],
+   "type": "scenario",
+   "front": "A team with an Amazon MSK cluster must copy topic data to Amazon S3 continuously, ideally without writing consumer code or running Connect servers. What should it use?",
+   "back": "MSK Connect, which runs fully managed Kafka Connect connectors, such as a sink to Amazon S3, and scales them as the load changes.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/msk/latest/developerguide/msk-connect.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Data Firehose reading from the MSK topic",
+     "note": "Little to configure for delivery to S3, but it is built for delivery, not for general Kafka Connect connectors.",
+     "source": "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-msk.html"
+    },
+    {
+     "answer": "Self-managed Kafka Connect on Amazon EC2",
+     "note": "Full control over connector versions, but you run, patch and scale the workers.",
+     "source": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-connect.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0467",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Athena",
+    "AWS Glue"
+   ],
+   "type": "scenario",
+   "front": "Analysts want to turn CSV tables they already query in Athena into Parquet, ideally using only SQL with no ETL job to build. What should they run?",
+   "back": "A CREATE TABLE AS SELECT (CTAS) query that writes the results to Amazon S3 in Parquet format.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/ctas.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Glue ETL job",
+     "note": "Better for large or scheduled pipelines and complex transforms, but someone has to build and run the job.",
+     "source": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0468",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "An Amazon RDS database should be restorable to a recent point in time, ideally to any moment in the last 30 days. What should the team configure?",
+   "back": "Set the automated backup retention period to 30 days. RDS restores to any point within the retention period, up to 35 days.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Backup continuous backups",
+     "note": "One backup plan can cover many resources, but it is another service to set up and manage.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html"
+    },
+    {
+     "answer": "Daily manual snapshots",
+     "note": "Simple, but a restore returns only to a snapshot time, not to any moment in between.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0469",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A Lambda function opens a new database connection inside its handler on every invocation, and traffic spikes now exhaust the database's connection limit. What is the simplest fix?",
+   "back": "Create the database connection outside the handler. Warm invocations on the same execution environment then reuse it instead of opening a new one each time.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "RDS Proxy between the function and the database",
+     "note": "Pools and shares connections across many function instances with no code change to the connection logic, but it adds a proxy to set up and manage.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0470",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS DMS"
+   ],
+   "type": "scenario",
+   "front": "A migration's load will vary widely, and the team would rather not estimate or manage a replication instance. What should it use?",
+   "back": "AWS DMS Serverless, which provisions and scales replication capacity automatically and bills for what you use.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Serverless.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A DMS replication instance",
+     "note": "Predictable capacity that you choose, but you size and maintain it and pay while it runs.",
+     "source": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_ReplicationInstance.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0471",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "scenario",
+   "front": "A PostgreSQL application needs low-latency reads in a second Region and the fastest Regional failover it can get. Which engine setup fits best?",
+   "back": "Aurora PostgreSQL with an Aurora global database, which replicates to secondary Regions with latency typically under a second.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "RDS for PostgreSQL with a cross-Region read replica",
+     "note": "Simpler and uses PostgreSQL replication, so lag depends on write load and promotion is a manual step.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0472",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A team tagged resources with a Project tag, but the tag doesn't appear in the cost reports. What should they do?",
+   "back": "Activate the tag as a cost allocation tag in Billing and Cost Management. Tags must be activated before they appear in billing reports.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Group costs by linked account in Cost Explorer",
+     "note": "Needs no tags, but it works only if each project has its own account.",
+     "source": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0473",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer",
+    "AWS Budgets"
+   ],
+   "type": "scenario",
+   "front": "Finance wants to see how much the company is likely to spend over the coming months, based on its past usage. Which tool fits best?",
+   "back": "AWS Cost Explorer forecasting, which predicts spend for up to the next 18 months from historical usage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Budgets forecasted-cost alert",
+     "note": "Warns when the forecast crosses a threshold, but it is an alert, not an analysis report.",
+     "source": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0474",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer",
+    "AWS Cost and Usage Report"
+   ],
+   "type": "scenario",
+   "front": "Network charges are rising, and the team doesn't know which service or usage type causes them. What should it use to break them down?",
+   "back": "AWS Cost Explorer, filtered and grouped by service and usage type, to see which data transfer usage types drive the cost.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Cost and Usage Report queried with Amazon Athena",
+     "note": "Gives line items per resource, but it takes setup and SQL.",
+     "source": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
     }
    ]
   }

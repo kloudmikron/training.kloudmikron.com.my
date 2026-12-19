@@ -1,0 +1,24 @@
+id: "saa-card-0465"
+deck: "SAA-C03/d3/Amazon AppFlow"
+bullet: "3.5.k2"
+type: "scenario"
+front: "Changes to records in a SaaS application should reach Amazon S3 as soon as possible after they happen. Which AppFlow trigger fits best?"
+back: "An event-triggered flow, which runs in response to a change event in the source application. Only some SaaS sources offer this trigger."
+hint: null
+services:
+  - "Amazon AppFlow"
+sources:
+  - "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html"
+compares: []
+alternatives:
+  - answer: "A schedule-triggered flow"
+    note: "Runs on a recurring schedule, so it is simple but the data lags by the interval."
+    source: "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html"
+  - answer: "A scheduled Lambda function that calls the SaaS API"
+    note: "Works for any source and interval, but you write and maintain the code and handle retries."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"

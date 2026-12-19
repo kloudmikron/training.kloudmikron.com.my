@@ -17,6 +17,17 @@ describe("content checks", () => {
     expect(e).toMatch(/in-scope services have no published/);
   });
 
+  it("does not ask for content on a do-not-recommend service (decision 0023)", () => {
+    const cov = parseCoverage(
+      "﻿domain_id,domain_name,domain_weight,task_id,task_statement,bullet_type,bullet_text,services,target_questions,target_cards,notes\r\n" +
+        "d1,One,1,1.1,Task,knowledge,Bucket policies,Amazon S3,1,1,\r\n" +
+        ",,,,,service,Amazon S3,Amazon S3,0,0,\r\n" +
+        ",,,,,service,AWS Proton,AWS Proton,0,0,In scope. STATUS: do-not-recommend (end of support).\r\n",
+    );
+    const msgs = runChecks({ exam, coverage: cov, questions: [], cards: [] }).findings.map((f) => f.message).join("\n");
+    expect(msgs).toMatch(/1 in-scope services have no published/);
+  });
+
   it("flags duplicate ids and wrong file names", () => {
     const q = question();
     const e = errs(run([file(q), { path: "d1/other.yaml", data: q }])).join("\n");
