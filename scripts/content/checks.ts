@@ -220,7 +220,12 @@ export function runChecks(input: CheckInput, opts: CheckOptions = {}): CheckResu
   if (noAlts.length) gate("cards", `${noAlts.length} published scenario cards have no alternatives: ${noAlts.map((c) => c.id).join(", ")}`);
 
   const usedServices = new Set([...published.flatMap((q) => q.services), ...pubCards.flatMap((c) => c.services)]);
-  const unusedServices = [...coverage.inScope.keys()].filter((s) => !usedServices.has(s));
+  // Decision 0023: a service whose AWS status is do-not-recommend (end of support, closed to new customers)
+  // is never the right answer, so it needs no content of its own.
+  const retiredService = (notes: string) => /STATUS: do-not-recommend/.test(notes);
+  const unusedServices = [...coverage.inScope.entries()]
+    .filter(([s, v]) => !usedServices.has(s) && !retiredService(v.notes))
+    .map(([s]) => s);
   if (unusedServices.length) gate(exam.coverageFile, `${unusedServices.length} in-scope services have no published question or card`);
 
   // ---- Confusable groups: each needs a published comparison card and question
