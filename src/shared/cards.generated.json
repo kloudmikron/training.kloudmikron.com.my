@@ -13962,22 +13962,6 @@
    ]
   },
   {
-   "id": "saa-card-0593",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon SQS"
-   ],
-   "type": "basic",
-   "front": "What delivery and ordering guarantees does an Amazon SQS standard queue give?",
-   "back": "At-least-once delivery, so a message can be delivered more than once, and best-effort ordering, so messages can arrive out of order. Consumers should handle duplicates.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
-   ],
-   "alternatives": []
-  },
-  {
    "id": "saa-card-0595",
    "exam": "SAA-C03",
    "domain": "d2",
