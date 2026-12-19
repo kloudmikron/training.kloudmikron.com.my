@@ -764,3 +764,25 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - npm test: 197 passed.
 - Counts: 472 published questions and 471 published cards.
 - Third follow-up (2026-12-19): saa-card-0469 rewritten as a draft scenario card on Lambda connection reuse (connection created outside the handler, per Lambda best practices) with RDS Proxy as the sourced alternative. The max_user_connections alternative is removed because no AWS page states it keeps connections free for administrators.
+
+## Batch N final item review (issue #68) — 2026-12-19, verity
+
+- Scope: saa-card-0469 (4.3.k6), rewritten by Quill as a scenario about reusing Lambda connections. Both cited pages were fetched (HTTP 200) and read.
+- Published: saa-card-0469, with reviewer verity and reviewedAt 2026-12-19.
+  - Back: the Lambda best-practices page says "Initialize SDK clients and database connections outside of the function handler... Subsequent invocations processed by the same instance of your function can reuse these resources."
+  - Alternative: the RDS Proxy page says it lets applications "pool and share database connections", handles "unpredictable surges", and can be enabled "for most applications with no code changes".
+  - Edits:
+    - Front: "simplest code change" became "simplest fix", so the RDS Proxy alternative (no code change) stays workable.
+    - Alternative note: "configure and pay for" became "set up and manage", because pricing isn't on the cited page.
+  - Giveaway check:
+    - It doesn't give away d4-0220 (proxy pinning) or card 0204 (failover).
+    - It names d4-0149's answer (RDS Proxy) only as an alternative, which the alternative-naming precedent accepts.
+    - Order: the back (a code change) is simpler than the one alternative (adding a proxy).
+- Risk: connection reuse limits connections to one per execution environment. A very large concurrency spike can still create many environments, and the alternative covers that case.
+- Checks (final):
+  - content:bundle: 472 cards, 472 questions.
+  - content:check: 0 errors, 0 warnings.
+  - content:nearcopy: reject 0, review 0, ok 472.
+  - Card adapter on 0469: reject 0, review 0, ok 1. Score 0.117.
+  - npm test: 197 passed.
+- Counts: 472 published questions and 472 published cards. 4.3.k6 is equal.

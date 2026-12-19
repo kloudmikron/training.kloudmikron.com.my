@@ -2,7 +2,7 @@ id: "saa-card-0469"
 deck: "SAA-C03/d4/Amazon RDS"
 bullet: "4.3.k6"
 type: "scenario"
-front: "A Lambda function opens a new database connection inside its handler on every invocation, and traffic spikes now exhaust the database's connection limit. What is the simplest code change?"
+front: "A Lambda function opens a new database connection inside its handler on every invocation, and traffic spikes now exhaust the database's connection limit. What is the simplest fix?"
 back: "Create the database connection outside the handler. Warm invocations on the same execution environment then reuse it instead of opening a new one each time."
 hint: null
 services:
@@ -12,10 +12,10 @@ sources:
 compares: []
 alternatives:
   - answer: "RDS Proxy between the function and the database"
-    note: "Pools and shares connections across many function instances with no code change to the connection logic, but it adds a proxy to configure and pay for."
+    note: "Pools and shares connections across many function instances with no code change to the connection logic, but it adds a proxy to set up and manage."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
