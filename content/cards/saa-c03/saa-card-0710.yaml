@@ -1,0 +1,20 @@
+id: "saa-card-0710"
+deck: "SAA-C03/d3/AWS PrivateLink"
+bullet: "3.4.k4"
+type: "basic"
+front: "A client wants instances to reach Amazon DynamoDB with no hourly charge for the endpoint. Gateway endpoint or interface endpoint?"
+back: "A gateway endpoint. S3 and DynamoDB support them with no additional charge; interface endpoints bill by the hour and for data processed."
+hint: null
+services:
+  - "AWS PrivateLink"
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

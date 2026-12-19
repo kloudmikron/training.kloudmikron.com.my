@@ -1,0 +1,37 @@
+id: "saa-d3-0306"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k3"
+services:
+  - "AWS DataSync"
+  - "Amazon FSx"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company is moving Windows file shares from on-premises servers to Amazon FSx for Windows File Server. The company needs to keep file permissions and timestamps, and it wants the transfer to run over a few weekends with the LEAST custom scripting. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use AWS DataSync with an agent on premises and a task that has the FSx for Windows File Server file system as the destination" }
+  - { id: b, text: "Copy the files with the AWS CLI to Amazon S3 and then to the file system with a script" }
+  - { id: c, text: "Create an AWS Snowball Edge job and ask AWS to copy the shares into the file system" }
+  - { id: d, text: "Use AWS Transfer Family to expose an SFTP server in front of the file system" }
+correct:
+  - "a"
+explanation: "DataSync can copy data from SMB file servers to an FSx for Windows File Server file system. It preserves metadata such as permissions and timestamps, runs on a schedule, and verifies the transfer, so little scripting is needed."
+whyWrong:
+  b: "The AWS CLI copies objects to S3 and does not keep Windows file permissions, and the second step would need a custom script."
+  c: "A Snowball Edge job is shipped to the company and data is imported into S3, not placed directly into the FSx file system."
+  d: "Transfer Family offers SFTP, FTPS and FTP endpoints for files in S3 or EFS. It is not a tool to migrate SMB shares with their permissions."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/create-fsx-location.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+tags:
+  - "datasync"
+  - "fsx"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

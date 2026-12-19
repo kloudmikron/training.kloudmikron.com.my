@@ -1,0 +1,38 @@
+id: "saa-d3-0323"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s2"
+services:
+  - "Amazon Kinesis"
+  - "Amazon OpenSearch Service"
+  - "AWS Lambda"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company sends web server logs to Amazon Data Firehose. Each log line must be parsed into JSON fields and then indexed in an Amazon OpenSearch Service domain for search. The company wants the LEAST operational overhead. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Configure the Firehose stream with a Lambda function for data transformation and an OpenSearch Service domain as the destination" }
+  - { id: b, text: "Write the logs to Amazon S3 and run a script on an Amazon EC2 instance to parse and index them" }
+  - { id: c, text: "Send the logs to Amazon SNS and subscribe the OpenSearch Service domain" }
+  - { id: d, text: "Send the logs to Amazon SQS and run an Amazon ECS service to poll and index them" }
+correct:
+  - "a"
+explanation: "Firehose can invoke a Lambda function to transform records before delivery, and OpenSearch Service is a supported destination. The company writes only the parsing code, and Firehose handles buffering, retries and delivery."
+whyWrong:
+  b: "A script on an EC2 instance needs a server to run, patch and scale, and adds delay because the logs go through S3 first."
+  c: "OpenSearch Service cannot subscribe to an SNS topic, and SNS would not parse the logs."
+  d: "A polling service on ECS must be built, run and scaled by the company, which is more work than Firehose delivery."
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html"
+  - "https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html"
+tags:
+  - "firehose"
+  - "opensearch"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

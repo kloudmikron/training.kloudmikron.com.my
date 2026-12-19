@@ -1,0 +1,36 @@
+id: "saa-d3-0324"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s2"
+services:
+  - "Amazon Kinesis"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has 100,000 sensors that publish small messages with the MQTT protocol. The messages must be received securely, and those with a temperature above a limit must be sent to an Amazon Kinesis data stream. The company wants a managed solution that needs no brokers to run. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Connect the sensors to AWS IoT Core and create a rule that forwards matching messages to the Kinesis data stream" }
+  - { id: b, text: "Run an MQTT broker on Amazon EC2 instances and write a consumer that filters and forwards the messages" }
+  - { id: c, text: "Send the sensor messages to an Amazon S3 bucket and filter them with S3 Lifecycle rules" }
+  - { id: d, text: "Connect the sensors to an Amazon SQS standard queue with the MQTT protocol" }
+correct:
+  - "a"
+explanation: "AWS IoT Core is a managed service that devices connect to with MQTT. Rules in AWS IoT Core evaluate messages with SQL and can send matching ones to other services, such as a Kinesis data stream."
+whyWrong:
+  b: "A broker on EC2 instances means the company must run, scale and secure the servers and write the filtering code."
+  c: "Lifecycle rules manage object storage classes and expiry. They cannot filter messages by their content."
+  d: "SQS does not accept the MQTT protocol, so the sensors could not publish to it directly."
+sources:
+  - "https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html"
+  - "https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html"
+tags:
+  - "iot-core"
+  - "mqtt"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

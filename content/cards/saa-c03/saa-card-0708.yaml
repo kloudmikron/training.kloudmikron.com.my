@@ -1,0 +1,18 @@
+id: "saa-card-0708"
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.k3"
+type: "basic"
+front: "A client needs a load balancer that keeps the original client IP address on a TCP connection. Network Load Balancer or Classic Load Balancer?"
+back: "Network Load Balancer. It can pass the client address to targets, and it is built for TCP traffic at very high rates."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

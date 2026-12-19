@@ -1,0 +1,19 @@
+id: "saa-card-0732"
+deck: "SAA-C03/d3/AWS Glue"
+bullet: "3.5.k4"
+type: "basic"
+front: "A client wants a visual, no-code way to build ETL jobs that run on Spark. Glue Studio or Glue crawler?"
+back: "Glue Studio. It builds jobs visually; a crawler only discovers schemas and fills the Data Catalog."
+hint: null
+services:
+  - "AWS Glue"
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue-studio.html"
+  - "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

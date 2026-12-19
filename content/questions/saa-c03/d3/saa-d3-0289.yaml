@@ -1,0 +1,36 @@
+id: "saa-d3-0289"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s1"
+services:
+  - "AWS Transit Gateway"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has VPCs in two AWS Regions. Each Region already has a transit gateway that connects its VPCs. The VPCs in the two Regions must now communicate with private IP addresses, and the traffic must not use the public internet. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create a transit gateway peering attachment between the two transit gateways and add static routes" }
+  - { id: b, text: "Create a Site-to-Site VPN connection between the two transit gateways over the internet" }
+  - { id: c, text: "Create a VPC peering connection between every pair of VPCs in the two Regions" }
+  - { id: d, text: "Attach an internet gateway to each VPC and route cross-Region traffic through public IP addresses" }
+correct:
+  - "a"
+explanation: "Transit gateways in different Regions can be peered. Traffic between peered transit gateways stays on the AWS global network and is encrypted, and static routes on each side direct traffic to the peer, so one attachment joins all the VPCs on both sides."
+whyWrong:
+  b: "A VPN between the transit gateways would run over the internet and needs tunnels to be set up and managed, when peering is built in."
+  c: "A peering connection for every pair of VPCs grows as the number of VPCs grows and has no transitive routing, so it is much more to manage."
+  d: "Public IP addresses and internet gateways send the traffic over the public internet, which the company wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-peering.html"
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+tags:
+  - "transit-gateway"
+  - "multi-region"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

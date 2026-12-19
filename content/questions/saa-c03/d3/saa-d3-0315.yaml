@@ -1,0 +1,35 @@
+id: "saa-d3-0315"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k6"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores large 50 GB files in Amazon S3. Analysts need to read the same 1 GB section from many files, and a full download of each file takes too long. Which solution speeds this up with the LEAST change?"
+options:
+  - { id: a, text: "Use byte-range fetches with the Range header to read only the needed section, in parallel for several files" }
+  - { id: b, text: "Download each full file to the analysts' computers and read the section locally" }
+  - { id: c, text: "Change the storage class of the files to S3 Glacier Deep Archive" }
+  - { id: d, text: "Compress each file to a single archive before it is uploaded" }
+correct:
+  - "a"
+explanation: "S3 supports byte-range fetches. An application can request only a section of an object with the Range header, and several requests can run in parallel, which cuts the data transferred and the time taken."
+whyWrong:
+  b: "Downloading the full file moves 50 GB to read 1 GB, which is the slowness that the company wants to remove."
+  c: "S3 Glacier Deep Archive is for long-term archives with retrieval times of hours, so it would make access slower."
+  d: "A single archive still has to be downloaded, or unpacked, as a whole before the section can be read."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-design-patterns.html"
+tags:
+  - "s3"
+  - "byte-range"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

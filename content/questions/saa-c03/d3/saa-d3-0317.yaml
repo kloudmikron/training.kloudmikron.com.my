@@ -1,0 +1,35 @@
+id: "saa-d3-0317"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k7"
+services:
+  - "Amazon Kinesis"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company streams telemetry from 5,000 devices into an Amazon Kinesis data stream with many shards. The consumers must process the readings of each device in the order that the device sent them. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Use the device ID as the partition key when each record is put into the stream" }
+  - { id: b, text: "Use a random value as the partition key so that records are spread evenly" }
+  - { id: c, text: "Create one stream for every device" }
+  - { id: d, text: "Switch the stream to enhanced fan-out consumers" }
+correct:
+  - "a"
+explanation: "Records with the same partition key go to the same shard, and Kinesis keeps the order of records within a shard. Using the device ID as the partition key keeps each device's readings in order, while many devices are spread across the shards."
+whyWrong:
+  b: "Random keys spread records of one device across several shards, and order is kept only within a shard, so a device's readings could be read out of order."
+  c: "5,000 streams would be hard to manage and costly, when a partition key already keeps each device in order."
+  d: "Enhanced fan-out gives each consumer dedicated read throughput. It does not change how records are placed in shards or their order."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+tags:
+  - "kinesis"
+  - "ordering"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

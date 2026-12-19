@@ -1,0 +1,18 @@
+id: "saa-card-0725"
+deck: "SAA-C03/d3/Amazon Athena"
+bullet: "3.5.k1"
+type: "cloze"
+front: "To limit what each team can spend on Athena queries, put the teams in separate {{c1::workgroups}} with data usage limits."
+back: "Workgroups. Each one has its own settings, and query data limits can stop or alert on a team's usage."
+hint: null
+services:
+  - "Amazon Athena"
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

@@ -1,0 +1,36 @@
+id: "saa-d3-0307"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k3"
+services:
+  - "AWS Transfer Family"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A manufacturer exchanges purchase orders and invoices with trading partners as Electronic Data Interchange (EDI) documents. The partners send them over the AS2 protocol, and the manufacturer wants the documents stored in Amazon S3 without running servers. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an AWS Transfer Family AS2 connector and server that stores the files in Amazon S3" }
+  - { id: b, text: "Run an AS2 software package on Amazon EC2 instances and copy the files to Amazon S3" }
+  - { id: c, text: "Create an Amazon API Gateway REST API and ask the partners to upload through HTTP" }
+  - { id: d, text: "Use AWS DataSync to pull the documents from the partners' servers" }
+correct:
+  - "a"
+explanation: "AWS Transfer Family supports the AS2 protocol for exchanging business documents, such as EDI, with trading partners. Files are stored in Amazon S3, and the service is fully managed, so there are no servers to run."
+whyWrong:
+  b: "Software on EC2 instances means the company runs, patches and scales the servers, which it wants to avoid."
+  c: "An HTTP API is not the AS2 protocol that the partners send. The partners would need to change their systems."
+  d: "DataSync moves data between storage systems. It does not receive AS2 messages from trading partners."
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+tags:
+  - "transfer-family"
+  - "as2"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

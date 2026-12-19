@@ -1,0 +1,35 @@
+id: "saa-d3-0297"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s3"
+services:
+  - "Amazon EC2"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a tightly coupled weather simulation on a cluster of Amazon EC2 instances in one placement group. The nodes use Message Passing Interface (MPI) and need the lowest possible network latency and OS-bypass networking between nodes. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use instance types that support Elastic Fabric Adapter and enable it on the network interfaces of the nodes" }
+  - { id: b, text: "Use enhanced networking with the Elastic Network Adapter and a larger instance size" }
+  - { id: c, text: "Spread the nodes across three Availability Zones to avoid failures" }
+  - { id: d, text: "Attach an additional Elastic IP address to every node" }
+correct:
+  - "a"
+explanation: "Elastic Fabric Adapter is a network device for EC2 instances that runs high performance computing and machine learning applications at scale. It supports OS-bypass for MPI libraries, which gives lower and more consistent latency between nodes than standard networking."
+whyWrong:
+  b: "Enhanced networking raises packet rates and lowers latency, but it does not give the OS-bypass capability of Elastic Fabric Adapter for MPI traffic."
+  c: "Spreading nodes across Availability Zones increases latency between them, which works against a tightly coupled workload."
+  d: "Elastic IP addresses are public addresses. They do not change the network latency between nodes."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
+tags:
+  - "efa"
+  - "hpc"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

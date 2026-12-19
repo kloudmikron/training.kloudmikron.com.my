@@ -1,0 +1,37 @@
+id: "saa-d3-0311"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k5"
+services:
+  - "Amazon VPC"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "Instances in a private subnet use a gateway VPC endpoint to upload data to an Amazon S3 bucket that belongs to the company. A security review requires that the endpoint cannot be used to reach S3 buckets that belong to other accounts, so that the instances cannot copy data out of the company. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Attach an endpoint policy to the gateway endpoint that allows access only to the company's buckets" }
+  - { id: b, text: "Add a network ACL rule to the private subnet that blocks the S3 prefix list" }
+  - { id: c, text: "Remove the route to the gateway endpoint from the route table" }
+  - { id: d, text: "Turn on S3 Block Public Access for the company's bucket" }
+correct:
+  - "a"
+explanation: "A VPC endpoint policy controls which principals can use the endpoint and which resources they can reach through it. A policy that allows only the company's buckets stops instances from using the endpoint to reach other accounts' buckets."
+whyWrong:
+  b: "A network ACL rule that blocks the S3 prefix list would also block the company's own bucket, so the uploads would fail."
+  c: "Removing the route stops the traffic to S3 through the endpoint altogether, including the uploads the company needs."
+  d: "Block Public Access protects the company's bucket from public access. It does not limit which buckets the instances can reach."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"
+tags:
+  - "vpc-endpoint"
+  - "endpoint-policy"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

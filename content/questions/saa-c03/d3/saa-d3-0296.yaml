@@ -1,0 +1,36 @@
+id: "saa-d3-0296"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s3"
+services:
+  - "AWS Wavelength"
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company is building an augmented reality application for smartphones on a 5G network. The application needs ultra-low latency between the phones and the compute that renders the scenes. The company wants to use Amazon EC2 and the same AWS tools that it uses in the Region. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Run the rendering on EC2 instances in an AWS Wavelength Zone" }
+  - { id: b, text: "Run the rendering on EC2 instances in an Availability Zone of the closest Region" }
+  - { id: c, text: "Run the rendering on AWS Outposts racks in the company's office" }
+  - { id: d, text: "Run the rendering on EC2 instances behind Amazon CloudFront" }
+correct:
+  - "a"
+explanation: "AWS Wavelength embeds AWS compute and storage inside the networks of communications service providers. Traffic from 5G devices reaches the instances without leaving the provider's network, which gives ultra-low latency for mobile applications."
+whyWrong:
+  b: "Traffic from phones would cross the provider network and the internet to reach a Region, so latency would be higher than from a Wavelength Zone."
+  c: "An Outposts rack in the office would be near the office, not near phones that move around on a 5G network."
+  d: "CloudFront caches content at edge locations. It does not run EC2 rendering instances."
+sources:
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+tags:
+  - "wavelength"
+  - "5g"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

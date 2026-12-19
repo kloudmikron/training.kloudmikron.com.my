@@ -1,0 +1,19 @@
+id: "saa-card-0736"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.k5"
+type: "basic"
+front: "A client needs data in a Kinesis data stream encrypted at rest. Turn on stream server-side encryption or encrypt the S3 bucket?"
+back: "Turn on stream server-side encryption with a KMS key. S3 bucket encryption protects only objects stored in S3."
+hint: null
+services:
+  - "Amazon Kinesis"
+  - "AWS KMS"
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/server-side-encryption.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

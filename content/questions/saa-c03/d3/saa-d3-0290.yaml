@@ -1,0 +1,36 @@
+id: "saa-d3-0290"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s1"
+services:
+  - "Amazon VPC"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company has exactly two VPCs, one in the us-east-1 Region and one in the eu-west-1 Region. The VPCs use different non-overlapping CIDR blocks and need private communication between them. The company expects no more VPCs and wants the LOWEST cost and no extra gateway to run. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an inter-Region VPC peering connection between the two VPCs and update the route tables" }
+  - { id: b, text: "Create a transit gateway in each Region and peer them" }
+  - { id: c, text: "Create an AWS Site-to-Site VPN connection between the two VPCs" }
+  - { id: d, text: "Create an AWS Direct Connect gateway and associate both VPCs with it" }
+correct:
+  - "a"
+explanation: "VPC peering connections can be created between VPCs in different Regions. Traffic stays on the AWS global network, there is no gateway to run, and for only two VPCs it is the simplest and cheapest design."
+whyWrong:
+  b: "Two transit gateways and a peering attachment cost more and add parts to manage. They make sense when many VPCs must be connected, which the company does not expect."
+  c: "A VPN between two VPCs needs a gateway and tunnels on each side, adding cost and management that peering avoids."
+  d: "A Direct Connect gateway connects a Direct Connect link to VPCs. It is not a way to connect two VPCs to each other."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+tags:
+  - "vpc-peering"
+  - "multi-region"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

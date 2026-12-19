@@ -1,0 +1,18 @@
+id: "saa-card-0735"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.k5"
+type: "cloze"
+front: "To refuse any request that arrives over plain HTTP, deny it in the bucket policy when {{c1::aws:SecureTransport}} is false."
+back: "aws:SecureTransport. It is false for requests made over HTTP."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

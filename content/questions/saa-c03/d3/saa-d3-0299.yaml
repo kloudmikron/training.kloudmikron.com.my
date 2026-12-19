@@ -1,0 +1,35 @@
+id: "saa-d3-0299"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s4"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company deploys new versions of a web application to Amazon EC2 instances behind an Application Load Balancer. Some requests take up to 8 minutes. During deployments, instances are deregistered and these long requests are cut off with errors. The company wants the requests to finish. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Set the deregistration delay of the target group to at least 600 seconds" }
+  - { id: b, text: "Set the health check interval of the target group to 5 seconds" }
+  - { id: c, text: "Turn on sticky sessions for the target group" }
+  - { id: d, text: "Set the load balancer idle timeout to 30 seconds" }
+correct:
+  - "a"
+explanation: "When a target is deregistered, the load balancer stops sending it new requests and waits for the deregistration delay before it closes connections. A delay longer than the longest request lets in-flight requests complete."
+whyWrong:
+  b: "A shorter health check interval finds unhealthy targets faster. It does not give in-flight requests time to finish when an instance is deregistered."
+  c: "Sticky sessions keep a client on the same target. They do not delay the removal of a target from the group."
+  d: "A shorter idle timeout closes connections that are idle sooner, which would make cut-off requests more likely."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+tags:
+  - "alb"
+  - "deregistration-delay"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

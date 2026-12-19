@@ -1,0 +1,37 @@
+id: "saa-d3-0285"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k3"
+services:
+  - "Elastic Load Balancing (ELB)"
+  - "AWS Certificate Manager (ACM)"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a financial messaging service on Amazon EC2 instances. Clients connect over TLS with a custom binary protocol on a single port, and the connections are not HTTP. The company wants the load balancer to end the TLS sessions with a certificate from AWS Certificate Manager (ACM), so that the instances handle plain TCP, and to keep very high throughput. Which solution meets these requirements?"
+options:
+  - { id: a, text: "A Network Load Balancer with a TLS listener that uses the ACM certificate" }
+  - { id: b, text: "An Application Load Balancer with an HTTPS listener that uses the ACM certificate" }
+  - { id: c, text: "A Gateway Load Balancer with a TLS listener that uses the ACM certificate" }
+  - { id: d, text: "A Network Load Balancer with a TCP listener, with the ACM certificate installed on each instance" }
+correct:
+  - "a"
+explanation: "A Network Load Balancer supports TLS listeners. It can end the TLS sessions with a certificate from ACM and send plain TCP to the targets, and it works at the connection level for any protocol, so it fits a custom binary protocol with high throughput."
+whyWrong:
+  b: "An Application Load Balancer works at the request level for HTTP and HTTPS. A custom binary protocol that is not HTTP does not fit its listeners."
+  c: "A Gateway Load Balancer works at the network layer to send traffic to virtual appliances. It does not have TLS listeners that use ACM certificates."
+  d: "A TCP listener passes the encrypted traffic to the instances, so each instance must end TLS itself. That leaves certificate work on the instances, which the company wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/create-tls-listener.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html"
+tags:
+  - "nlb"
+  - "tls"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

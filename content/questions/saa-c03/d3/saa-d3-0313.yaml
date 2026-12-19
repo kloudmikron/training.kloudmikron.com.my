@@ -1,0 +1,37 @@
+id: "saa-d3-0313"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k5"
+services:
+  - "AWS DataSync"
+  - "Amazon VPC"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company copies data from its data center to Amazon S3 with AWS DataSync. The data center connects to a VPC over AWS Direct Connect with a private virtual interface. Security requires that the DataSync agent communicate with the DataSync service without using public IP addresses or the internet. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a VPC interface endpoint for DataSync and activate the agent by using the endpoint" }
+  - { id: b, text: "Activate the agent with the public service endpoint and allow only TLS traffic in the firewall" }
+  - { id: c, text: "Create a gateway VPC endpoint for DataSync and add it to the VPC route tables" }
+  - { id: d, text: "Add a NAT gateway to the VPC and send the agent traffic through it to the public endpoint" }
+correct:
+  - "a"
+explanation: "DataSync supports VPC interface endpoints that are powered by AWS PrivateLink. An agent that is activated with the endpoint connects to the service over private IP addresses, through the Direct Connect link and the VPC, without the internet."
+whyWrong:
+  b: "TLS encrypts the traffic, but the public endpoint is still reached over public IP addresses, which the requirement forbids."
+  c: "Gateway endpoints exist only for Amazon S3 and Amazon DynamoDB. DataSync uses an interface endpoint."
+  d: "A NAT gateway reaches the public endpoint over the internet, so the traffic would still use public IP addresses."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/choose-service-endpoint.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+tags:
+  - "datasync"
+  - "privatelink"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

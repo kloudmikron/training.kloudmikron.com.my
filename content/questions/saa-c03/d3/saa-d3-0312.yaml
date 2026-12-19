@@ -1,0 +1,36 @@
+id: "saa-d3-0312"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k5"
+services:
+  - "Amazon Kinesis"
+  - "AWS KMS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A healthcare company streams patient device readings into an Amazon Kinesis data stream. Security policy requires that the data be encrypted at rest with a customer managed key in AWS KMS, with the LEAST change to producers and consumers. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Turn on server-side encryption for the data stream and choose the customer managed KMS key" }
+  - { id: b, text: "Have every producer encrypt each record with its own library before sending it" }
+  - { id: c, text: "Turn on S3 default encryption on the bucket that the consumers write to" }
+  - { id: d, text: "Place the stream in a private subnet with a network ACL that denies public traffic" }
+correct:
+  - "a"
+explanation: "Server-side encryption for Kinesis Data Streams encrypts records before they are stored at rest, with a KMS key that the company chooses. Producers and consumers continue to send and read data as before."
+whyWrong:
+  b: "Encrypting in every producer means every producer and consumer needs library and key handling changes, which is the work the company wants to avoid."
+  c: "Default encryption on a bucket protects objects in S3. It does not encrypt the data that is stored in the stream."
+  d: "A Kinesis data stream is a regional service and is not placed in a subnet, and network rules do not encrypt data at rest."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/server-side-encryption.html"
+tags:
+  - "kinesis"
+  - "encryption"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

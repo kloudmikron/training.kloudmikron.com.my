@@ -1,0 +1,21 @@
+id: "saa-card-0721"
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.s4"
+type: "scenario"
+front: "A client's Network Load Balancer has targets in two Availability Zones, but one zone has far more targets than the other. How can it spread requests evenly across all targets?"
+back: "Turn on cross-zone load balancing. It is off by default for a Network Load Balancer and always on for an Application Load Balancer."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
+compares: []
+alternatives:
+  - answer: "Register the same number of targets in each zone"
+    note: "Needs no setting, but it forces uneven capacity into a layout the client may not want."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

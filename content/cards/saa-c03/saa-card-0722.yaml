@@ -1,0 +1,18 @@
+id: "saa-card-0722"
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.s4"
+type: "cloze"
+front: "To let in-flight requests finish before an instance is removed from a target group, set a {{c1::deregistration delay}}."
+back: "A deregistration delay. The load balancer stops new requests to the target and waits for current ones to complete."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

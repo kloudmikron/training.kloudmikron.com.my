@@ -1,0 +1,19 @@
+id: "saa-card-0738"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.k6"
+type: "basic"
+front: "A shard in a Kinesis stream is overloaded by one device. Choose a partition key with a few values, or with many different values?"
+back: "Many different values. A high-cardinality key spreads records evenly over shards; a key with few values creates hot shards."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-producers.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

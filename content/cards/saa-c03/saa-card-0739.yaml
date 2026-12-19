@@ -1,0 +1,18 @@
+id: "saa-card-0739"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.k6"
+type: "cloze"
+front: "To raise the request rate on a busy S3 bucket, spread objects across many {{c1::prefixes}}, because each one supports its own request rate."
+back: "Prefixes. S3 scales request rates per prefix, with no limit on the number of prefixes."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

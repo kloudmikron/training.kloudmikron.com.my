@@ -1345,3 +1345,21 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: 704 candidates, reject 0, review 0.
   - Card near-copy on the 58 Batch Q and T cards: reject 0, review 0.
   - npm test -- --testTimeout=20000: 16 files and 198 tests passed.
+
+## Batch U (2026-12-20): Batch T holds, then 5 questions and 5 cards on 15 topics (Refs #72)
+- Part 1, Batch T and Q holds (63 items), all resolved in commit 463205b:
+  - 17 cloze cards recast as "To <client need>, use {{c1::feature}}" (0674 among them), 10 recall cards recast as "A or B?" basics, and card 0562 changed to a 2-hour step.
+  - Retired cards (16): 0664, 0676, 0692, 0695, 0700, 0702, 0704, 0675, 0686, 0705 (Batch T) and 0545, 0556, 0567, 0570, 0579, 0581 (Batch Q), as duplicates of published cards or points already in the bank.
+  - Fixed questions: saa-d2-0242 (option d replaced) and saa-d3-0240 (option d reworded).
+  - Retired questions (18), as duplicates or giveaways: saa-d3-0250, 0251, 0252, 0257, 0260, 0262, 0264, 0266, 0269, 0270, 0272, 0273, 0274, 0275, 0277, 0278, 0279, 0281. This leaves topics 3.3.* and 3.4.k1/k2 thinner; they can be refilled with new decisions in a later batch.
+- Part 2, drafted from AWS documentation, all `status: draft`, author quill, reviewer null:
+  - Questions saa-d3-0283 to saa-d3-0324 (42) and cards saa-card-0706 to saa-card-0747 (42).
+  - Each of 3.4.k3, 3.4.k4, 3.4.s1-s4, 3.5.k1-k7, 3.5.s1 and 3.5.s2 now has 5 non-retired questions and 5 cards. The coverage CSV targets for these 15 bullets are raised to 5 and 5. No target was lowered.
+  - Decisions covered, none repeating an earlier item: ALB gRPC, weighted target groups and deregistration delay; NLB TLS listener; Direct Connect with VPN backup, hosted connections, Client VPN; transit gateway peering, inter-Region VPC peering, appliance mode; gateway endpoint for S3, Resolver outbound endpoint, egress-only gateway; Local Zones, Wavelength, Elastic Fabric Adapter; Lambda targets and Global Accelerator; Amazon Quick, EMR; Firehose buffering, DMS change data capture; File Gateway, DataSync to FSx, Transfer Family AS2; Glue streaming ETL, Schema Registry, workflows; endpoint policy, Kinesis encryption, DataSync interface endpoint; S3 prefix rates, byte-range fetches, KPL aggregation; Kinesis partition keys, MSK Replicator; Lake Formation cross-account, Macie, aws:PrincipalOrgID; Managed Service for Apache Flink, Firehose with Lambda transform, IoT Core rules.
+  - Three first drafts were replaced before commit because content:check found near-duplicates of published items (ALB Cognito sign-in, ALB sticky sessions, S3 aws:SecureTransport). The cards keep the SecureTransport point as a cloze, which is not a duplicate question.
+  - Service names follow the coverage CSV ("AWS Local Zones", "Internet of Things" and Firehose are not in it, so the items use Amazon EC2 and Amazon Kinesis).
+- Checks (real output):
+  - content:bundle wrote 611 published cards and 655 published questions.
+  - content:check: questions 746 (published 655, draft 73, retired 18), cards 747, 0 errors, 4 warnings, all from earlier batches (bullets under minimum, mismatched counts, 7 scenario cards without alternatives).
+  - Near-copy on the 42 new questions: reject 0, review 1 (saa-d3-0306, score 0.38, containment 0.09). Verity should look at it. Cards: 42 checked, reject 0, review 0.
+  - npm test: 16 files and 198 tests passed.
