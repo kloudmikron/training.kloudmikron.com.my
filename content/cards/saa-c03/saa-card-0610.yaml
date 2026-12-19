@@ -1,16 +1,16 @@
 id: saa-card-0610
 deck: "SAA-C03/d2/AWS Systems Manager"
 bullet: "2.2.s1"
-type: cloze
-front: "To run a documented, repeatable fix on demand, on a schedule or from an alarm without manual steps, a client defines an {{c1::AWS Systems Manager Automation}} runbook."
-back: "AWS Systems Manager Automation. The runbook defines the steps, and it can be started manually, on a schedule, or by an event."
+type: basic
+front: "A client needs patching and software installs on its managed nodes to run only inside a schedule window that it defines. Should it use Systems Manager Maintenance Windows or State Manager?"
+back: "Maintenance Windows. It defines a schedule for potentially disruptive actions on nodes, such as patching or installing software. State Manager is the better fit for keeping nodes in a defined state for compliance."
 hint: null
 services: ["AWS Systems Manager"]
-sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html"]
+sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

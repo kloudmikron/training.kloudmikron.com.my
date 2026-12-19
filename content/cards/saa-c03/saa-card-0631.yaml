@@ -2,8 +2,8 @@ id: saa-card-0631
 deck: "SAA-C03/d3/Amazon FSx"
 bullet: "3.1.k3"
 type: basic
-front: "How does an Amazon FSx for Windows File Server Multi-AZ file system stay available?"
-back: "Its file servers run in two Availability Zones, a preferred one and a standby one, and data is replicated synchronously between the zones, so it can fail over to the standby."
+front: "A client's file share on Amazon FSx for Windows File Server must stay available if an Availability Zone fails. Should it deploy a Single-AZ file system or a Multi-AZ file system?"
+back: "Multi-AZ. File servers run in a preferred and a standby zone, data is replicated synchronously between the zones, and the file system fails over to the standby. A Single-AZ file system runs in one zone."
 hint: null
 services: ["Amazon FSx"]
 sources: ["https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html"]

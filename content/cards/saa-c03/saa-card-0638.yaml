@@ -2,15 +2,15 @@ id: saa-card-0638
 deck: "SAA-C03/d3/Amazon EBS"
 bullet: "3.1.s2"
 type: basic
-front: "What does Amazon EBS fast snapshot restore do?"
-back: "It creates volumes from a snapshot that are fully initialized at creation, so there is no first-access I/O latency and the volume delivers its full provisioned performance at once."
+front: "A client creates Amazon EBS volumes from snapshots, and each new volume must deliver its full performance at once. Should it use fast snapshot restore or read every block first to pre-warm the volume?"
+back: "Fast snapshot restore. Volumes created from a snapshot are fully initialized at creation, so there is no first-access latency. Reading every block first does the same job by hand and delays use of the volume."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-fast-snapshot-restore.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

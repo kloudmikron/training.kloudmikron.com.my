@@ -2,11 +2,11 @@ id: saa-card-0644
 deck: "SAA-C03/d3/Amazon SNS"
 bullet: "3.2.k3"
 type: basic
-front: "What is the main difference between Amazon SNS and Amazon SQS?"
-back: "SNS is publish/subscribe and pushes each message to all of its subscribers. SQS is a queue that holds messages until a consumer polls for them."
+front: "One order event must be pushed at once to an AWS Lambda function, an HTTPS endpoint and an email address, with no polling. Should the client use Amazon SNS or Amazon SQS?"
+back: "Amazon SNS. It is publish/subscribe and pushes each message to all subscribers, including Lambda, HTTP(S) endpoints and email. Amazon SQS holds messages in a queue until a consumer polls for them."
 hint: null
-services: ["Amazon SNS","Amazon SQS"]
-sources: ["https://docs.aws.amazon.com/sns/latest/dg/welcome.html"]
+services: ["Amazon SNS", "Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/sns/latest/dg/welcome.html", "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"]
 compares: []
 alternatives: []
 status: draft

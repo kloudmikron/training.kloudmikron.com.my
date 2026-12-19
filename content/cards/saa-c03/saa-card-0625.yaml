@@ -9,7 +9,7 @@ services: ["AWS Storage Gateway"]
 sources: ["https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

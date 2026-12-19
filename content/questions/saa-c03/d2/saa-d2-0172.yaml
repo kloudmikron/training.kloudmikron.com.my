@@ -22,7 +22,7 @@ correct:
   - "a"
 explanation: "Amazon Elastic File System (Amazon EFS) supports the Network File System version 4 (NFSv4.1 and NFSv4.0) protocol, so existing applications and tools work with it, and the application can use the file system mounted in the directory it already uses. A Regional file system stores data redundantly across multiple Availability Zones, so the files stay available when one zone is unavailable and a replacement instance can mount the same file system."
 whyWrong:
-  b: "This requires changing the application code, which the company said is not possible. Object storage also does not behave like a local directory for file system calls."
+  b: "This requires changing the application code, which the company said is not possible."
   c: "Restoring a snapshot into another zone is a manual step after each failure, and an EBS snapshot is a point-in-time copy, so changes since the last snapshot are lost."
   d: "Instance store is temporary block storage on disks attached to the host computer, and an hourly copy can lose up to an hour of changes. It also adds a script to maintain."
 sources:

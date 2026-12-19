@@ -2,15 +2,15 @@ id: saa-card-0646
 deck: "SAA-C03/d3/Amazon EC2 Auto Scaling"
 bullet: "3.2.k4"
 type: basic
-front: "What is a lifecycle hook on an Auto Scaling group used for?"
-back: "To pause an instance while it launches or terminates, so a custom action can run, such as installing software or copying logs. The instance waits until the action completes or the hook times out."
+front: "An Auto Scaling group must run a custom script on each new instance before the instance starts to receive traffic. Should it use a lifecycle hook or a warm pool?"
+back: "A lifecycle hook. It pauses an instance while it launches or terminates so a custom action can run, until the action completes or the hook times out. A warm pool keeps pre-initialized instances ready for faster scale-out."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
-sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html", "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

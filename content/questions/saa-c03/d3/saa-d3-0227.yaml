@@ -4,36 +4,37 @@ domain: "d3"
 task: "3.2"
 bullet: "3.2.k6"
 services:
-  - "Amazon EKS"
+  - "Amazon ECS"
   - "AWS Fargate"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs a web application on Amazon EKS that uses managed node groups. The operations team spends time patching and scaling the worker nodes. The team wants Kubernetes pods to run without managing any worker nodes. Which solution meets these requirements?"
+stem: "A company runs a nightly image-processing job as Amazon ECS tasks on AWS Fargate. The tasks are stateless and take their work from a queue. If a task stops, the work item returns to the queue and another task picks it up. The company wants to lower the compute cost of the job and does not want to manage Amazon EC2 instances. Which solution will meet these requirements MOST cost-effectively?"
 options:
   - id: "a"
-    text: "Create an AWS Fargate profile for the pods' namespace"
+    text: "Run the tasks with the Fargate Spot capacity provider"
   - id: "b"
-    text: "Move the node groups to larger Amazon EC2 instance types"
+    text: "Run the tasks on Amazon EC2 instances that the company registers to the ECS cluster"
   - id: "c"
-    text: "Add a Cluster Autoscaler to the managed node groups"
+    text: "Run the tasks with the Fargate capacity provider and allow only one task at a time"
   - id: "d"
-    text: "Move the pods to Amazon ECS on Amazon EC2 instances"
+    text: "Run the tasks with the Fargate capacity provider and double the CPU and memory of each task"
 correct:
   - "a"
-explanation: "With AWS Fargate on Amazon EKS, a Fargate profile selects the pods that run on Fargate. Each pod gets its own compute, so there are no worker nodes to provision, patch or scale."
+explanation: "Fargate Spot runs interruption-tolerant Amazon ECS tasks at a discounted rate compared with Fargate. Tasks run on spare capacity and can be interrupted with a two-minute warning, which this job tolerates because unfinished work returns to the queue. The company still manages no instances."
 whyWrong:
-  b: "Larger instances still need patching and scaling by the team."
-  c: "The autoscaler adds and removes nodes. The team would still manage the node groups and their AMIs."
-  d: "ECS on EC2 also has instances that the team has to patch and scale."
+  b: "Registering Amazon EC2 instances to the cluster means the company must patch and scale the instances, which it wants to avoid."
+  c: "Running one task at a time lowers the rate of work, but each task is charged at the same Fargate rate, so the cost for each item does not fall."
+  d: "Larger tasks are charged at a higher rate. They lower the total cost only if the job becomes much faster, which is not stated."
 sources:
-  - "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
 tags:
-  - "eks"
-  - "fargate"
-  - "serverless-containers"
+  - "ecs"
+  - "fargate-spot"
+  - "cost"
 compares: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-19"
