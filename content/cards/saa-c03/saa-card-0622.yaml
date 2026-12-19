@@ -1,0 +1,16 @@
+id: saa-card-0622
+deck: "SAA-C03/d2/AWS Storage Gateway"
+bullet: "2.2.s7"
+type: basic
+front: "Which protocols does an Amazon S3 File Gateway offer to on-premises applications?"
+back: "NFS and SMB file shares. The files are stored as objects in Amazon S3 and recent data is cached locally."
+hint: null
+services: ["AWS Storage Gateway"]
+sources: ["https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

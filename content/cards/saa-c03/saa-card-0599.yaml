@@ -1,0 +1,16 @@
+id: saa-card-0599
+deck: "SAA-C03/d2/Elastic Load Balancing"
+bullet: "2.2.k8"
+type: scenario
+front: "Web servers behind an Application Load Balancer log the load balancer's address as the source of every request. How can the application see the original client address?"
+back: "Read the X-Forwarded-For request header. The Application Load Balancer adds the IP address of the client to it before it sends the request to the target."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,39 @@
+id: "saa-d2-0264"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k1"
+services:
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a video-editing application on Amazon EC2 instances in us-west-2. Editors in one large metropolitan area, far from the Region, report lag when they work in the application. The company wants to run the compute for these editors close to them and keep using the same EC2 APIs and VPC. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Launch the instances in another Availability Zone of us-west-2"
+  - id: "b"
+    text: "Put an Amazon CloudFront distribution in front of the application"
+  - id: "c"
+    text: "Order an AWS Outposts rack and install it in the Region's data center"
+  - id: "d"
+    text: "Extend the VPC to an AWS Local Zone near the city and launch the editing instances there"
+correct:
+  - "d"
+explanation: "AWS Local Zones place compute, storage and other select resources close to large population centers. They are extensions of a Region, so the company keeps the same APIs and VPC and runs the instances near the editors."
+whyWrong:
+  a: "Every Availability Zone in a Region is in the same area, so it does not bring compute closer to the metropolitan area."
+  b: "CloudFront caches content at edge locations. It does not run the interactive editing instances near the users."
+  c: "An Outposts rack is installed at a site the company chooses. Putting it in the Region's data center does not bring compute closer to the editors."
+sources:
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+tags:
+  - "local-zones"
+  - "global-infrastructure"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

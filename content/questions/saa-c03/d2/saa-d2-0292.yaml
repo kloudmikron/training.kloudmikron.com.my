@@ -1,0 +1,42 @@
+id: "saa-d2-0292"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s3"
+services:
+  - "Amazon Aurora"
+  - "Amazon CloudWatch"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses an Aurora global database with a secondary cluster in another Region for disaster recovery. The business states that the secondary must never be more than 5 seconds behind the primary. The company wants an alarm that warns when the secondary is falling behind more than that. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Create a CloudWatch alarm on the CPUUtilization metric of the primary cluster at a threshold of 80 percent"
+  - id: "b"
+    text: "Create a CloudWatch alarm on the DatabaseConnections metric of the secondary cluster at a threshold of 500"
+  - id: "c"
+    text: "Create a CloudWatch alarm on the AuroraGlobalDBDataTransferBytes metric with a threshold of 5"
+  - id: "d"
+    text: "Create a CloudWatch alarm in the secondary Region on the AuroraGlobalDBProgressLag metric at 5,000 milliseconds"
+correct:
+  - "d"
+explanation: "AuroraGlobalDBProgressLag measures, in milliseconds, how far the secondary cluster's storage volume is behind the primary. It is available in the secondary Region and can drive an alarm tied to the business requirement."
+whyWrong:
+  a: "CPU use of the primary does not show how far the secondary storage is behind."
+  b: "The number of connections to the secondary is unrelated to its replication lag."
+  c: "This metric measures the amount of redo log data transferred, in bytes. It does not show how many seconds the secondary is behind."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMySQL.Monitoring.Metrics.html"
+tags:
+  - "aurora"
+  - "global-database"
+  - "cloudwatch"
+  - "rpo"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

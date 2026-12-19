@@ -1,0 +1,16 @@
+id: saa-card-0611
+deck: "SAA-C03/d2/Elastic Load Balancing"
+bullet: "2.2.s2"
+type: cloze
+front: "For a Network Load Balancer, cross-zone load balancing is turned {{c1::off}} by default, and for an Application Load Balancer it is always {{c2::on}}."
+back: "Off by default for a Network Load Balancer, so each node sends traffic only to targets in its own zone unless the setting is turned on. It is always on for an Application Load Balancer at the load balancer level."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html","https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

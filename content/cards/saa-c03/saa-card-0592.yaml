@@ -1,0 +1,16 @@
+id: saa-card-0592
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.k4"
+type: scenario
+front: "A client's disaster recovery plan needs the transaction logs of an Amazon RDS database in a second Region, not only the last snapshot. What should it turn on?"
+back: "Cross-Region replication of automated backups. RDS then copies the snapshots and the transaction logs to the second Region as soon as they are ready, so the data there is not limited to the last snapshot."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReplicateBackups.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

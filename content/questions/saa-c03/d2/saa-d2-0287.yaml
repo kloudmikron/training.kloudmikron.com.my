@@ -1,0 +1,41 @@
+id: "saa-d2-0287"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s1"
+services:
+  - "AWS CloudFormation"
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uses AWS Organizations and deploys the same security baseline template, which creates IAM roles and AWS Config rules, to its member accounts in two Regions. New accounts are added to a production organizational unit (OU) every week. The company wants every new account in the OU to get the baseline automatically. Which solution will meet this requirement with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Create an AWS CloudFormation StackSet with service-managed permissions and turn on automatic deployment for the OU"
+  - id: "b"
+    text: "Create a stack in each new account by hand with the template"
+  - id: "c"
+    text: "Create a StackSet with self-managed permissions and add each new account to the StackSet by hand"
+  - id: "d"
+    text: "Share the template through AWS Resource Access Manager"
+correct:
+  - "a"
+explanation: "A StackSet with service-managed permissions uses AWS Organizations to create the required IAM roles and can turn on automatic deployments, so new accounts in the target OU receive the stack instances without extra steps."
+whyWrong:
+  b: "This depends on someone remembering to do it for every new account and every Region."
+  c: "The company would create and maintain the administration and execution roles and add each account itself."
+  d: "AWS RAM shares resources such as subnets. It does not deploy a template to accounts."
+sources:
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html"
+tags:
+  - "cloudformation"
+  - "stacksets"
+  - "organizations"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

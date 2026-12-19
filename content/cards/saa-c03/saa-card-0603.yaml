@@ -1,0 +1,16 @@
+id: saa-card-0603
+deck: "SAA-C03/d2/Service Quotas"
+bullet: "2.2.k10"
+type: basic
+front: "Are most AWS service quotas global or Regional, and what does that mean for a standby environment in another Region?"
+back: "Most quotas apply per Region in an account. A quota that was raised in the primary Region does not apply to the standby Region, so the increase must be requested there too."
+hint: null
+services: ["Service Quotas"]
+sources: ["https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

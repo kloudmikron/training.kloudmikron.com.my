@@ -1,0 +1,16 @@
+id: saa-card-0595
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.k6"
+type: basic
+front: "How long do failovers of an Amazon RDS Multi-AZ DB cluster typically take, and what do they wait for?"
+back: "Typically under 35 seconds. Failover completes when the reader DB instances have applied the outstanding transactions from the failed writer, so replica lag affects the time."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts-failover.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

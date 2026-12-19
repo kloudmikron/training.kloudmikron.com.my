@@ -1,0 +1,16 @@
+id: saa-card-0612
+deck: "SAA-C03/d2/Amazon Aurora"
+bullet: "2.2.s2"
+type: basic
+front: "How fast is replication from the primary Region to a secondary Region in an Aurora global database?"
+back: "Typically under a second. Replication happens at the storage layer by dedicated infrastructure, so it has little effect on database performance."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

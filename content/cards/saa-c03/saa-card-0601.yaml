@@ -1,0 +1,16 @@
+id: saa-card-0601
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.k9"
+type: scenario
+front: "A client wants its RDS Proxy to use at most 70 percent of the database's maximum connections so that administrators can still connect directly. Which proxy setting does this?"
+back: "MaxConnectionsPercent, set to 70. It limits the connections that the proxy can open to the database as a percentage of the connections that the database allows."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connections.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

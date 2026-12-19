@@ -1,0 +1,16 @@
+id: saa-card-0610
+deck: "SAA-C03/d2/AWS Systems Manager"
+bullet: "2.2.s1"
+type: scenario
+front: "A client wants a documented, repeatable fix, such as restarting a service or resizing an instance, that can run on demand or be started by an alarm without manual steps. What should it use?"
+back: "AWS Systems Manager Automation, with a runbook that defines the steps. The runbook can be started manually, on a schedule, or by an event."
+hint: null
+services: ["AWS Systems Manager"]
+sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

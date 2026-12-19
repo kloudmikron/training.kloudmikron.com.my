@@ -1,0 +1,16 @@
+id: saa-card-0605
+deck: "SAA-C03/d2/Amazon S3"
+bullet: "2.2.k11"
+type: cloze
+front: "Amazon S3 Standard is designed for {{c1::99.999999999%}} (11 nines) durability of objects, and it stores data across a minimum of {{c2::three}} Availability Zones."
+back: "11 nines of durability, with data stored redundantly across at least three Availability Zones in the Region."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html","https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

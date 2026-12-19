@@ -1,0 +1,41 @@
+id: "saa-d2-0297"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s6"
+services:
+  - "Amazon Route 53"
+  - "Amazon DynamoDB"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's payment platform must tolerate the loss of a whole Region with almost no downtime and almost no data loss. The company is willing to pay for full capacity in two Regions at all times. Which disaster recovery strategy will meet these requirements?"
+options:
+  - id: "a"
+    text: "Pilot light, with the data replicated and the application servers switched off in the second Region"
+  - id: "b"
+    text: "Backup and restore, with backups copied to the second Region on a schedule"
+  - id: "c"
+    text: "Warm standby, with a small copy of the application running in the second Region"
+  - id: "d"
+    text: "Multi-site active/active, with the application running in both Regions and the data replicated between them"
+correct:
+  - "d"
+explanation: "In a multi-site active/active strategy, the workload runs in more than one Region and serves traffic at the same time. If one Region fails, the other already runs at full capacity, which gives the lowest recovery time and recovery point at the highest cost."
+whyWrong:
+  a: "Servers must be started and scaled up after a disaster, which takes longer than the company can accept."
+  b: "Recovery needs the infrastructure to be built and the data restored, which takes hours, and data written after the last backup is lost."
+  c: "Capacity must be scaled up before the standby can take full traffic, so recovery is not as fast as an active/active design."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+tags:
+  - "dr"
+  - "active-active"
+  - "multi-region"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

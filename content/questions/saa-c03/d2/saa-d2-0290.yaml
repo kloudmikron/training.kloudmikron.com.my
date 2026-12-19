@@ -1,0 +1,46 @@
+id: "saa-d2-0290"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s2"
+services:
+  - "Amazon Aurora"
+  - "Amazon Route 53"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs an Amazon Aurora MySQL database and a web tier in one Region. A new requirement says the application must be able to run in a second Region if the first one fails, with less than a few seconds of data loss. Which TWO actions will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Take a snapshot of the cluster each night and copy it to the second Region"
+  - id: "b"
+    text: "Add an Aurora Replica in another Availability Zone of the same Region"
+  - id: "c"
+    text: "Convert the database to an Aurora global database with a secondary cluster in the second Region"
+  - id: "d"
+    text: "Turn on Multi-AZ for the web tier Auto Scaling group only"
+  - id: "e"
+    text: "Create a Route 53 failover record set with health checks that sends traffic to the web tier in the second Region"
+correct:
+  - "c"
+  - "e"
+explanation: "Aurora Global Database replicates storage to secondary Regions with latency that is typically under a second. Route 53 failover routing, based on health checks, sends users to the second Region's endpoint when the first is unhealthy."
+whyWrong:
+  a: "A nightly snapshot can lose up to a day of data."
+  b: "This improves availability inside the Region but does not help if the Region fails."
+  d: "Spreading instances across Availability Zones does not help if the Region fails."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+tags:
+  - "aurora"
+  - "global-database"
+  - "route53"
+  - "multi-region"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -7,7 +7,7 @@ Each batch raises its topics' question and card targets to 5 and adds the missin
 | O | d1 | 1.1.k1 to 1.3.k1 (22) | 44 | drafted, awaiting Verity |
 | P | d1 | 1.3.k2 to 1.3.s7 (10) | 20 | drafted, awaiting Verity |
 | Q | d2 | 2.1.k1 to 2.1.s6 (22) | 44 | drafted, awaiting Verity |
-| R | d2 | 2.1.s7 to 2.2.s8 (21) | 42 | to do |
+| R | d2 | 2.1.s7 to 2.2.s8 (21) | 42 | drafted, pushed on content/batch-r |
 | S | d3 | 3.1.k1 to 3.2.s4 (15) | 44 | to do |
 | T | d3 | 3.3.k1 to 3.4.k2 (15) | 44 | to do |
 | U | d3 | 3.4.k3 to 3.5.s2 (15) | 42 | to do |

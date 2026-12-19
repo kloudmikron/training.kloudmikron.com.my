@@ -1,0 +1,16 @@
+id: saa-card-0607
+deck: "SAA-C03/d2/AWS X-Ray"
+bullet: "2.2.k12"
+type: basic
+front: "What does the AWS X-Ray service map show?"
+back: "A graph of the services and resources that an application uses, with nodes for each one and the response times and error rates of requests between them, so that slow or failing parts are easy to find."
+hint: null
+services: ["AWS X-Ray"]
+sources: ["https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

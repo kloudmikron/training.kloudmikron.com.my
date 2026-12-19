@@ -1,0 +1,40 @@
+id: "saa-d2-0279"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k9"
+services:
+  - "Amazon RDS"
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's application connects to an Amazon Aurora MySQL cluster through an RDS Proxy. The cluster has one writer and three readers. All traffic, including reporting queries, uses the proxy's default endpoint, so the readers are almost idle. The reports must keep using the proxy for connection pooling. Which solution will meet these requirements with the LEAST effort?"
+options:
+  - id: "a"
+    text: "Increase the maximum connections percentage of the proxy"
+  - id: "b"
+    text: "Create a read-only endpoint for the proxy and send the reporting queries to it"
+  - id: "c"
+    text: "Send the reporting queries to the cluster reader endpoint instead of the proxy"
+  - id: "d"
+    text: "Turn on Multi-AZ for the proxy"
+correct:
+  - "b"
+explanation: "A read-only endpoint of an RDS Proxy sends queries to the reader instances of the database, and the proxy still pools the connections. The default read/write endpoint sends traffic to the writer."
+whyWrong:
+  a: "This lets the proxy open more connections to the writer. The readers still get no reporting traffic."
+  c: "This spreads the reads across the readers, but the reports no longer use the proxy for connection pooling."
+  d: "A proxy already spans multiple Availability Zones, and this does not send queries to the readers."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-endpoints.html"
+tags:
+  - "rds-proxy"
+  - "read-only-endpoint"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

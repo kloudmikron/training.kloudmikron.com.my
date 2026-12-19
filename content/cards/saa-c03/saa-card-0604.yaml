@@ -1,0 +1,16 @@
+id: saa-card-0604
+deck: "SAA-C03/d2/Resilient architectures"
+bullet: "2.2.k10"
+type: basic
+front: "Which retry approach should clients use when an AWS API call is throttled?"
+back: "Retry with exponential backoff and jitter. Waiting longer after each failure, with a random delay added, spreads the retries so they do not arrive together."
+hint: null
+services: ["Service Quotas"]
+sources: ["https://docs.aws.amazon.com/general/latest/gr/api-retries.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

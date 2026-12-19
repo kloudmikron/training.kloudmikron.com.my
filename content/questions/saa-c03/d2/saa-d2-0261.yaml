@@ -1,0 +1,40 @@
+id: "saa-d2-0261"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s7"
+services:
+  - "Amazon ElastiCache"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs an online game and shows a live leaderboard of the top 100 players. Scores change constantly, and the leaderboard must be re-ranked and read in under a millisecond for many concurrent players. Which AWS service is purpose-built for this requirement?"
+options:
+  - id: "a"
+    text: "Amazon ElastiCache, using a sorted set data structure to keep players ranked by score"
+  - id: "b"
+    text: "Amazon RDS for MySQL, with a query that sorts the table by score on every request"
+  - id: "c"
+    text: "Amazon S3, with a score file per player that the application re-reads"
+  - id: "d"
+    text: "Amazon Athena, with a query over the scores stored in S3"
+correct:
+  - "a"
+explanation: "ElastiCache keeps data in memory and supports sorted sets, which rank members by score as they are updated. Gaming leaderboards are a common use case for it."
+whyWrong:
+  b: "Sorting a large table on each request adds latency and database load, and a relational database does not reach sub-millisecond reads."
+  c: "S3 is object storage with latency in the tens of milliseconds and has no way to rank items."
+  d: "Athena is built for ad hoc analysis of files and takes seconds to run a query."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+tags:
+  - "elasticache"
+  - "leaderboard"
+  - "purpose-built"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

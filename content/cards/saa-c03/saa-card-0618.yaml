@@ -1,0 +1,16 @@
+id: saa-card-0618
+deck: "SAA-C03/d2/Amazon Aurora"
+bullet: "2.2.s5"
+type: scenario
+front: "A client's Aurora MySQL cluster had a bad table change and it wants to rewind the cluster to a few minutes earlier without restoring from a backup. Which feature fits?"
+back: "Backtrack. It moves the cluster to a chosen earlier time in place and quickly, without creating a new cluster. It is available for Aurora MySQL."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Managing.Backtrack.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,41 @@
+id: "saa-d2-0282"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k10"
+services:
+  - "Service Quotas"
+  - "Amazon CloudWatch"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs workloads that approach the default quotas for several AWS services in a Region. The company wants to be notified automatically when usage of a quota reaches 80 percent so that it can request an increase before workloads are throttled. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Create Amazon CloudWatch alarms for the quotas from the Service Quotas console, with an Amazon SNS topic as the notification"
+  - id: "b"
+    text: "Write a scheduled AWS Lambda function that calls each service's describe API and compares the counts to the quota"
+  - id: "c"
+    text: "Turn on AWS CloudTrail Insights and send the findings to Amazon SNS"
+  - id: "d"
+    text: "Use AWS Cost Explorer to forecast usage of each resource"
+correct:
+  - "a"
+explanation: "Service Quotas can create CloudWatch alarms on the usage of supported quotas. An alarm can notify a team through Amazon SNS when usage passes a threshold, such as 80 percent of the quota."
+whyWrong:
+  b: "This requires custom code for each service and ongoing maintenance."
+  c: "CloudTrail Insights detects unusual API call volumes and error rates. It does not compare usage with a quota."
+  d: "Cost Explorer shows cost and usage data for billing, not usage against service quotas."
+sources:
+  - "https://docs.aws.amazon.com/servicequotas/latest/userguide/configure-cloudwatch.html"
+tags:
+  - "service-quotas"
+  - "cloudwatch"
+  - "alarms"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

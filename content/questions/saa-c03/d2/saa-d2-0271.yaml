@@ -1,0 +1,39 @@
+id: "saa-d2-0271"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k5"
+services:
+  - "Amazon SQS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company uses worker instances to process messages from an Amazon SQS standard queue. Each message takes up to 2 minutes to process. The queue uses the default visibility timeout, and some messages are processed twice by different workers while the first worker is still working on them. Which change will stop the duplicate processing?"
+options:
+  - id: "a"
+    text: "Set the delivery delay of the queue to 2 minutes for each new message"
+  - id: "b"
+    text: "Set the visibility timeout to longer than the longest processing time"
+  - id: "c"
+    text: "Reduce the message retention period of the queue to 1 hour"
+  - id: "d"
+    text: "Turn on long polling for the queue with a 20-second wait time"
+correct:
+  - "b"
+explanation: "When a consumer receives a message, the message stays in the queue but is hidden for the visibility timeout. The default is 30 seconds. If the worker has not deleted the message by then, it becomes visible and another worker receives it. A timeout longer than the processing time prevents this."
+whyWrong:
+  a: "A delivery delay postpones when a new message first becomes visible. It does not stop a message that is being processed from becoming visible again."
+  c: "Retention sets how long the queue keeps messages. It has no effect on whether a message that is being processed can be received again."
+  d: "Long polling reduces empty responses when workers poll. It does not change when an unprocessed message becomes visible again."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+tags:
+  - "sqs"
+  - "visibility-timeout"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

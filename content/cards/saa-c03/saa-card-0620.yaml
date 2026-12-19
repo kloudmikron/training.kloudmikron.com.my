@@ -1,0 +1,16 @@
+id: saa-card-0620
+deck: "SAA-C03/d2/Disaster recovery"
+bullet: "2.2.s6"
+type: scenario
+front: "A client's recovery Region runs a scaled-down but fully working copy of the application that can already handle some traffic, and it scales up in a disaster. Which strategy is this?"
+back: "Warm standby. A small version of the full environment is always running, so recovery is faster than pilot light, because the servers only have to scale up."
+hint: null
+services: ["Amazon EC2 Auto Scaling"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,16 @@
+id: saa-card-0615
+deck: "SAA-C03/d2/Amazon Aurora"
+bullet: "2.2.s4"
+type: cloze
+front: "An Aurora cluster volume keeps copies of the data across {{c1::three}} Availability Zones in a single Region, so it can tolerate the loss of a zone."
+back: "Three Availability Zones, with the data automatically replicated across them."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

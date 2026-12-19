@@ -944,3 +944,20 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch Q), ok 579.
   - Card adapter near-copy on the 44 new cards: reject 0, review 0, ok 44.
   - npm test: 198 passed in 16 files with --testTimeout=20000.
+
+## Batch R (issue #72) - d2 task 2.1 and 2.2, 2026-12-19
+- Scope: bullets 2.1.s7, 2.2.k1 to 2.2.k12 and 2.2.s1 to 2.2.s8 (21 bullets). Targets raised from 3 to 5 for questions and cards on these 21 rows. Nothing was cut to 4.
+- Added: 42 questions saa-d2-0261 to saa-d2-0302 and 42 cards saa-card-0583 to saa-card-0624, two of each per bullet. All status draft, author quill.
+- Mix: questions 8 easy / 24 medium / 10 hard (19% / 57% / 24%); 8 multi-answer (19%). This is below the 30% easy and 25% multi-answer aims. Cards: basic, cloze and scenario.
+- Source check: every item's key claims were tested by script against the wording of its cited AWS pages. This caught and fixed 4 claims the pages did not support (SQS standard queue ordering wording, RDS Multi-AZ cluster failover times, RDS automated backup retention range, Route 53 health check metric). The Multi-AZ cluster card now cites the failover page and says "typically under 35 seconds".
+- Giveaway check: the first draft had the correct option as the longest in 27 of 34 single-answer questions (published bank: 48%). Option lengths were rebalanced; it is now 21 of 34 (62%). Rewrote the Keyspaces question after a 0.52 similarity warning against saa-d3-0002, using an ElastiCache leaderboard decision instead.
+- Risks for Verity:
+  - Gateway Load Balancer, Local Zones and Aurora global database items rely on the cited pages only; no console test was done.
+  - saa-d2-0292 uses AuroraGlobalDBProgressLag as the lag alarm; the page gives it in milliseconds for the secondary Region.
+  - Correct option is still the longest in 62% of single-answer items, a little above the bank average.
+  - Published items on the same topics were checked for giveaways by reading titles and answers in the same bullets, not by a tool.
+- Checks:
+  - content:check (links on): 0 errors, 3 warnings (45 bullets under the question minimum, 62 under the card minimum, 18 with unequal counts).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch R), ok 621.
+  - Card adapter near-copy on the 42 new cards: reject 0, review 0, ok 42.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.

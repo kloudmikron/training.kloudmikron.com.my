@@ -1,0 +1,39 @@
+id: "saa-d2-0263"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k1"
+services:
+  - "Amazon Route 53"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs the same web application in us-east-1 and eu-west-1. Route 53 sends users in Africa and the Middle East to us-east-1. The company wants to send a larger share of those users to eu-west-1 and does not want to list each country separately. Which Route 53 configuration will meet these requirements?"
+options:
+  - id: "a"
+    text: "Geolocation routing records, with one record for each country in Africa and the Middle East that points to eu-west-1"
+  - id: "b"
+    text: "Latency routing records for both Regions, with a lower latency value on the eu-west-1 record"
+  - id: "c"
+    text: "Geoproximity routing records for both Regions, with a positive bias on the eu-west-1 record"
+  - id: "d"
+    text: "Weighted routing records for both Regions, with a higher weight on the eu-west-1 record"
+correct:
+  - "c"
+explanation: "Geoproximity routing sends traffic to the closest resource, based on the locations of the user and the resource. A bias value expands or shrinks the area that a resource serves, so a positive bias on eu-west-1 moves a larger share of nearby users to it."
+whyWrong:
+  a: "This needs a record for every country, which the company wants to avoid, and it moves all users in a listed country instead of a share."
+  b: "Latency routing answers with the Region that has the lowest measured latency. It has no setting that shifts traffic toward one Region."
+  d: "Weighted routing splits traffic by weight for all users and does not consider where each user is located."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html"
+tags:
+  - "route53"
+  - "geoproximity"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,16 @@
+id: saa-card-0602
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.k9"
+type: basic
+front: "What does the ConnectionBorrowTimeout setting of an RDS Proxy control?"
+back: "How long the proxy waits for a free database connection when it has reached its connection limit, before it returns a timeout error to the client."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connections.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,44 @@
+id: "saa-d2-0298"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s6"
+services:
+  - "Amazon RDS"
+  - "Amazon EC2"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company uses a pilot light disaster recovery strategy for a web application on Amazon EC2 and an Amazon RDS for PostgreSQL database. Which TWO preparations must be in place in the recovery Region before a disaster? (Select TWO.)"
+options:
+  - id: "a"
+    text: "A cross-Region read replica of the database that is kept up to date"
+  - id: "b"
+    text: "A full-size fleet of application servers that is running and serving requests"
+  - id: "c"
+    text: "A weekly manual snapshot of the database copied by an engineer"
+  - id: "d"
+    text: "An Amazon CloudFront distribution in front of the application"
+  - id: "e"
+    text: "The AMIs and a launch template for the application servers, ready to start instances"
+correct:
+  - "a"
+  - "e"
+explanation: "In a pilot light strategy, the data is replicated and kept live in the recovery Region, and the core infrastructure is in place but the application servers are off or minimal. The servers are started from ready AMIs and templates when a disaster happens."
+whyWrong:
+  b: "That is closer to a warm standby or an active/active design, and it costs more than the strategy needs."
+  c: "A weekly copy gives a recovery point that is up to a week old and relies on a manual step."
+  d: "CloudFront caches content at edge locations. It does not provide the data or servers for recovery."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+tags:
+  - "dr"
+  - "pilot-light"
+  - "rds"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

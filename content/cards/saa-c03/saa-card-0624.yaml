@@ -1,0 +1,16 @@
+id: saa-card-0624
+deck: "SAA-C03/d2/AWS analytics"
+bullet: "2.2.s8"
+type: scenario
+front: "A client wants to find the sentiment and key phrases in thousands of customer reviews without building a machine learning model. What should it use?"
+back: "Amazon Comprehend, a managed natural language processing service that analyzes text for sentiment, key phrases, entities and more."
+hint: null
+services: ["Amazon Comprehend"]
+sources: ["https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

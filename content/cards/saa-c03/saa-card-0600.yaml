@@ -1,0 +1,16 @@
+id: saa-card-0600
+deck: "SAA-C03/d2/Elastic Load Balancing"
+bullet: "2.2.k8"
+type: cloze
+front: "An Application Load Balancer routes at layer {{c1::7}} on HTTP and HTTPS requests, and a Network Load Balancer routes at layer {{c2::4}} on TCP, UDP and TLS connections."
+back: "Layer 7 for the Application Load Balancer and layer 4 for the Network Load Balancer."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

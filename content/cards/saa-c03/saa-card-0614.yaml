@@ -1,0 +1,16 @@
+id: saa-card-0614
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.2.s3"
+type: basic
+front: "Which SQS CloudWatch metric reports the age, in seconds, of the oldest unprocessed message in a queue?"
+back: "ApproximateAgeOfOldestMessage. It shows how long the longest-waiting message has been in the queue."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,16 @@
+id: saa-card-0598
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.2.k7"
+type: basic
+front: "Which version of an AWS Lambda function can still be changed, and what happens to a published version?"
+back: "Only the unpublished version, $LATEST, can be changed. After a function version is published, its code, runtime, memory and most other settings are immutable, so a change needs a new version."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

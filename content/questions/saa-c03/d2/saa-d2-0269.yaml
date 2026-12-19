@@ -1,0 +1,42 @@
+id: "saa-d2-0269"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k4"
+services:
+  - "AWS Backup"
+difficulty: 1
+type: "multi"
+caseStudyId: null
+stem: "A business owner says that the order system can be down for at most 2 hours after a disaster and can lose at most 10 minutes of orders. Which statements correctly describe these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "The recovery time objective (RTO) is 2 hours"
+  - id: "b"
+    text: "The recovery point objective (RPO) is 2 hours"
+  - id: "c"
+    text: "The recovery point objective (RPO) is 10 minutes"
+  - id: "d"
+    text: "The recovery time objective (RTO) is 10 minutes"
+  - id: "e"
+    text: "Both values are recovery time objectives (RTO)"
+correct:
+  - "a"
+  - "c"
+explanation: "The recovery time objective is the maximum acceptable delay between the interruption of service and its restoration. The recovery point objective is the maximum acceptable amount of time since the last data recovery point, which sets how much data can be lost."
+whyWrong:
+  b: "The RPO is the maximum acceptable data loss measured in time. The 2 hours is the acceptable downtime, which is the RTO."
+  d: "The RTO is the maximum acceptable time to restore service. The 10 minutes is the acceptable data loss, which is the RPO."
+  e: "Only the downtime limit is an RTO. The limit on lost orders is an RPO."
+sources:
+  - "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html"
+tags:
+  - "rto"
+  - "rpo"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

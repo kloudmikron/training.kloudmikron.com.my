@@ -1,0 +1,16 @@
+id: saa-card-0609
+deck: "SAA-C03/d2/AWS CloudFormation"
+bullet: "2.2.s1"
+type: basic
+front: "What does an AWS CloudFormation change set let a team do before it updates a stack?"
+back: "Preview how the proposed changes affect the running resources, for example which resources are modified or replaced, and then choose whether to run the change set."
+hint: null
+services: ["AWS CloudFormation"]
+sources: ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,45 @@
+id: "saa-d2-0302"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s8"
+services:
+  - "Amazon Athena"
+  - "AWS Glue"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company stores log files in Amazon S3. Analysts want to run ad hoc SQL queries on the files without managing servers, and want the table schemas to be discovered and cataloged automatically. Which TWO services will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Amazon EMR with a long-running cluster"
+  - id: "b"
+    text: "Amazon RDS for PostgreSQL with the files loaded into tables"
+  - id: "c"
+    text: "Amazon Athena"
+  - id: "d"
+    text: "AWS Glue crawlers with the AWS Glue Data Catalog"
+  - id: "e"
+    text: "Amazon ElastiCache for Valkey"
+correct:
+  - "c"
+  - "d"
+explanation: "Amazon Athena is a serverless query service that runs SQL directly on data in S3. An AWS Glue crawler can scan the data, infer the schema and store table definitions in the Glue Data Catalog for Athena to use."
+whyWrong:
+  a: "EMR requires the company to choose, size and manage a cluster."
+  b: "The files would have to be loaded into a database that must be managed and sized."
+  e: "ElastiCache is an in-memory cache and not a service for SQL queries on files in S3."
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+  - "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+tags:
+  - "athena"
+  - "glue"
+  - "analytics"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

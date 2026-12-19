@@ -1,0 +1,16 @@
+id: saa-card-0608
+deck: "SAA-C03/d2/Amazon CloudWatch"
+bullet: "2.2.k12"
+type: cloze
+front: "Basic monitoring of an Amazon EC2 instance sends metrics to CloudWatch every {{c1::5 minutes}}, and detailed monitoring sends them every {{c2::1 minute}}."
+back: "5 minutes for basic monitoring and 1 minute for detailed monitoring, which has an extra charge."
+hint: null
+services: ["Amazon CloudWatch","Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,41 @@
+id: "saa-d2-0293"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s4"
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on instances in an Auto Scaling group across two Availability Zones, behind an Application Load Balancer. Sometimes the application process on an instance stops responding while the instance itself keeps running. The load balancer marks the instance unhealthy, but the Auto Scaling group does not replace it. Which solution will remove this single point of failure?"
+options:
+  - id: "a"
+    text: "Turn on Elastic Load Balancing health checks for the Auto Scaling group"
+  - id: "b"
+    text: "Increase the health check grace period of the Auto Scaling group to 1 hour"
+  - id: "c"
+    text: "Add a lifecycle hook that runs when the instance is launched"
+  - id: "d"
+    text: "Turn on termination protection for the instances"
+correct:
+  - "a"
+explanation: "By default an Auto Scaling group uses Amazon EC2 status checks only, which do not show an application problem. With ELB health checks turned on, the group also replaces an instance that the load balancer reports as unhealthy."
+whyWrong:
+  b: "A longer grace period delays health checks after launch. It does not make the group use the load balancer's results."
+  c: "A launch hook pauses an instance during launch. It does not replace instances that are unhealthy later."
+  d: "This prevents manual termination. Instances that stop responding would stay in service."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+tags:
+  - "auto-scaling"
+  - "health-checks"
+  - "elb"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

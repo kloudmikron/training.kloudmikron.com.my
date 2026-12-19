@@ -1,0 +1,46 @@
+id: "saa-d2-0296"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s5"
+services:
+  - "Amazon EBS"
+  - "AWS Backup"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs many Amazon EC2 instances with Amazon EBS volumes. The company wants snapshots of the volumes to be created on a schedule and the old ones to be deleted after 30 days, without writing scripts. Which TWO solutions will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Turn on EBS encryption by default for the Region"
+  - id: "b"
+    text: "Create an Amazon Data Lifecycle Manager policy that targets the volumes by tag"
+  - id: "c"
+    text: "Turn on EBS Multi-Attach for the volumes"
+  - id: "d"
+    text: "Move the data to instance store volumes"
+  - id: "e"
+    text: "Create an AWS Backup plan with a schedule and a 30-day retention rule that assigns the volumes by tag"
+correct:
+  - "b"
+  - "e"
+explanation: "Amazon Data Lifecycle Manager automates the creation, retention and deletion of EBS snapshots. AWS Backup can protect EBS volumes with a backup plan that defines a schedule and a retention period."
+whyWrong:
+  a: "Encryption protects data at rest. It does not create or delete snapshots."
+  c: "Multi-Attach lets one volume attach to several instances. It does not create snapshots."
+  d: "Instance store data is lost when the instance stops or fails, so it cannot serve as a backup."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+tags:
+  - "ebs"
+  - "snapshots"
+  - "dlm"
+  - "aws-backup"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

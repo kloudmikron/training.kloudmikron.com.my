@@ -1,0 +1,43 @@
+id: "saa-d2-0283"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k11"
+services:
+  - "Amazon EBS"
+  - "Amazon EC2"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs a clustered application on Amazon EC2 instances that must read and write the same block storage volume at the same time. The company will use Amazon EBS Multi-Attach. Which TWO actions will meet the requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Create the volume as a General Purpose SSD (gp3) volume with Multi-Attach turned on"
+  - id: "b"
+    text: "Create the volume as a Provisioned IOPS SSD (io2) volume with Multi-Attach turned on"
+  - id: "c"
+    text: "Launch the instances in different Availability Zones of the Region"
+  - id: "d"
+    text: "Launch all of the instances in the same Availability Zone as the volume"
+  - id: "e"
+    text: "Create the volume as a Throughput Optimized HDD (st1) volume"
+correct:
+  - "b"
+  - "d"
+explanation: "Multi-Attach lets one Provisioned IOPS SSD volume attach to several Nitro-based instances in the same Availability Zone. The application must manage concurrent writes, for example with a cluster-aware file system."
+whyWrong:
+  a: "Multi-Attach is available for Provisioned IOPS SSD volumes, not for gp3 volumes."
+  c: "A volume exists in one Availability Zone and can be attached only to instances in that zone."
+  e: "st1 volumes do not support Multi-Attach."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+tags:
+  - "ebs"
+  - "multi-attach"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,16 @@
+id: saa-card-0590
+deck: "SAA-C03/d2/Amazon VPC"
+bullet: "2.2.k3"
+type: basic
+front: "What range of block sizes can you choose for the IPv4 CIDR block of a VPC?"
+back: "From a /16 netmask (65,536 addresses) to a /28 netmask (16 addresses)."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

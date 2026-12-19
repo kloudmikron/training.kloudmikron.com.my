@@ -1,0 +1,40 @@
+id: "saa-d2-0281"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k10"
+services:
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs many AWS Lambda functions in one Region of one account. During a traffic peak, a batch function uses most of the account's concurrency, and the function that processes customer payments is throttled. The company must make sure that the payment function can always run, and that the batch function cannot use all of the account's concurrency. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Configure provisioned concurrency for the batch function to keep its environments ready"
+  - id: "b"
+    text: "Increase the memory size of the payment function to give it more CPU power"
+  - id: "c"
+    text: "Send the payment requests through an Amazon SQS queue with a longer visibility timeout"
+  - id: "d"
+    text: "Configure reserved concurrency for the payment function so that it always has capacity"
+correct:
+  - "d"
+explanation: "Reserved concurrency guarantees a function a set number of concurrent executions and also caps the function at that number. The reserved amount is taken from the account's pool, so other functions cannot use it."
+whyWrong:
+  a: "Provisioned concurrency keeps execution environments initialized for the batch function. It does not limit that function's use of the account's concurrency."
+  b: "More memory changes the CPU power and cost of each invocation. It does not change how many invocations can run at the same time."
+  c: "A queue buffers requests but does not guarantee that the function has concurrency available when it needs it."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+tags:
+  - "lambda"
+  - "concurrency"
+  - "throttling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

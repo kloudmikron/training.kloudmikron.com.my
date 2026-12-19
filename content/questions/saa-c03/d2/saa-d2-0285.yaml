@@ -1,0 +1,40 @@
+id: "saa-d2-0285"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k12"
+services:
+  - "AWS X-Ray"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses AWS X-Ray to trace a checkout application. Support engineers want to find all traces for one customer tier, such as premium, by using a filter expression, and to add values to each trace that are not used for searching. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Record both values as metadata so that they can be searched"
+  - id: "b"
+    text: "Record both values as annotations so that they can be searched"
+  - id: "c"
+    text: "Record the customer tier as an annotation on the segments, and record the other values as metadata"
+  - id: "d"
+    text: "Write the customer tier to Amazon CloudWatch Logs and search the logs for the trace ID"
+correct:
+  - "c"
+explanation: "Annotations are simple key-value pairs that X-Ray indexes for use with filter expressions. Metadata holds additional data of any type, but it is not indexed and cannot be used to search for traces."
+whyWrong:
+  a: "Metadata is not indexed, so filter expressions cannot search it."
+  b: "Annotations are indexed for search, but the number of annotations on a trace is limited. They are meant for values used in filters."
+  d: "This adds a separate system and does not let the engineers filter traces in X-Ray."
+sources:
+  - "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+tags:
+  - "xray"
+  - "annotations"
+  - "metadata"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

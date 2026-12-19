@@ -1,0 +1,16 @@
+id: saa-card-0587
+deck: "SAA-C03/d2/Amazon Polly"
+bullet: "2.2.k2"
+type: scenario
+front: "A client's text-to-speech output mispronounces its product names and acronyms, and it does not want to change the source text. What should it use in Amazon Polly?"
+back: "A pronunciation lexicon. It maps words or acronyms to the pronunciation Polly should use, and Polly applies it when it synthesizes the text."
+hint: null
+services: ["Amazon Polly"]
+sources: ["https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

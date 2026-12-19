@@ -1,0 +1,16 @@
+id: saa-card-0591
+deck: "SAA-C03/d2/Disaster recovery"
+bullet: "2.2.k4"
+type: basic
+front: "Name the four disaster recovery strategies in the AWS Well-Architected disaster recovery guidance, from lowest cost and complexity to highest."
+back: "Backup and restore, pilot light, warm standby, and multi-site active/active. Cost and complexity rise along this list, and the recovery time and data loss shrink."
+hint: null
+services: ["AWS Backup"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

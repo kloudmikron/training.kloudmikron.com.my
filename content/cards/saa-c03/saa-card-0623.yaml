@@ -1,0 +1,16 @@
+id: saa-card-0623
+deck: "SAA-C03/d2/AWS analytics"
+bullet: "2.2.s8"
+type: scenario
+front: "A client wants to run standard SQL against files in Amazon S3 right away, with no infrastructure to set up and payment only for the queries it runs. What should it use?"
+back: "Amazon Athena. It is serverless and queries the data in place in S3 with standard SQL."
+hint: null
+services: ["Amazon Athena"]
+sources: ["https://docs.aws.amazon.com/athena/latest/ug/what-is.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null
