@@ -786,3 +786,6 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter on 0469: reject 0, review 0, ok 1. Score 0.117.
   - npm test: 197 passed.
 - Counts: 472 published questions and 472 published cards. 4.3.k6 is equal.
+
+## 2026-12-19 · Topic cap 5
+- `maxPerBullet` raised from 3 to 5 (decision 0024). Coverage targets unchanged.
