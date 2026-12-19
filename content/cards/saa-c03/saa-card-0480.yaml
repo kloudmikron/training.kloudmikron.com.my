@@ -1,0 +1,19 @@
+id: saa-card-0480
+deck: "SAA-C03/d1/AWS Regions"
+bullet: "1.1.k3"
+type: scenario
+front: "A client wants its application to stay available even if a whole AWS Region fails. What should it implement?"
+back: "A second AWS Region with the workload running or ready to start, and failover to it, for example with Amazon Route 53 health checks. Multi-Availability Zone alone does not cover a Region failure."
+hint: null
+services: ["AWS Regions", "Amazon Route 53"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html", "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"]
+compares: []
+alternatives:
+  - answer: "Backups copied to a second Region and restored when needed"
+    note: "Lowest cost, but recovery is slower and the service stays down until the restore finishes."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

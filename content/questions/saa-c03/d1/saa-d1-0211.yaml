@@ -1,0 +1,40 @@
+id: "saa-d1-0211"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k4"
+services:
+  - "Amazon Cognito"
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "An application authenticates users with an Amazon Cognito user pool. The application's API needs the user's department in the ID token as a custom claim. The department is stored in an internal HR service and not in the user pool. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Add the department as a custom attribute and ask users to type it at sign-up"
+  - id: "b"
+    text: "Configure a pre token generation Lambda trigger that looks up the department and adds the claim to the token"
+  - id: "c"
+    text: "Use a post confirmation Lambda trigger to write the department to the token"
+  - id: "d"
+    text: "Create an identity pool role for each department"
+correct:
+  - "b"
+explanation: "A pre token generation trigger runs before Cognito issues tokens. The function can look up the department in the HR service and add or change claims in the ID and access tokens, so the app gets current data without storing it in the pool."
+whyWrong:
+  a: "Users could type any value, so the claim cannot be trusted, and the data can become out of date."
+  c: "The post confirmation trigger runs after sign-up confirmation and cannot change the contents of tokens."
+  d: "Identity pool roles control AWS permissions. They do not add claims to the user pool's tokens."
+sources:
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html"
+tags:
+  - "pre-token-generation"
+  - "claims"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

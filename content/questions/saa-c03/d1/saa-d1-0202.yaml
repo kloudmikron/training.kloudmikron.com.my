@@ -1,0 +1,41 @@
+id: "saa-d1-0202"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s6"
+services:
+  - "AWS Directory Service"
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs Microsoft SQL Server on Amazon RDS. Employees are managed in an on-premises Active Directory. The employees must connect to the database with their Active Directory credentials by using Windows Authentication. The company wants AWS to manage the directory domain controllers. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an AD Connector directory and join the DB instance to it"
+  - id: "b"
+    text: "Create an AWS Managed Microsoft AD directory, set up a trust with the on-premises domain, and join the DB instance to the directory"
+  - id: "c"
+    text: "Create an IAM database authentication mapping for each employee"
+  - id: "d"
+    text: "Install SQL Server on Amazon EC2 and use SQL authentication with shared passwords"
+correct:
+  - "b"
+explanation: "Amazon RDS for SQL Server supports Windows Authentication through AWS Managed Microsoft AD. A trust relationship with the on-premises domain lets employees use their existing credentials, and AWS manages the domain controllers."
+whyWrong:
+  a: "AD Connector only proxies requests to the on-premises directory. RDS for SQL Server cannot be joined to an AD Connector directory."
+  c: "IAM database authentication is not available for SQL Server and does not use Active Directory credentials."
+  d: "This gives up the managed database and Windows Authentication, and shared passwords weaken security."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_SQLServerWinAuth.html"
+tags:
+  - "managed-ad"
+  - "rds"
+  - "windows-auth"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

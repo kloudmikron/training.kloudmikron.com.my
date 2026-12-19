@@ -1,0 +1,19 @@
+id: saa-card-0516
+deck: "SAA-C03/d1/AWS Site-to-Site VPN"
+bullet: "1.2.s4"
+type: scenario
+front: "A client's Site-to-Site virtual private network (VPN) over the internet is slow and unstable, and it wants better performance without buying Direct Connect. What can it turn on?"
+back: "An accelerated Site-to-Site virtual private network (VPN). Traffic enters the AWS global network at the nearest edge location through AWS Global Accelerator and travels on that network. It needs a transit gateway."
+hint: null
+services: ["AWS Site-to-Site VPN", "AWS Global Accelerator"]
+sources: ["https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html"]
+compares: []
+alternatives:
+  - answer: "A standard VPN with the lowest-latency Region chosen"
+    note: "No extra cost, but the traffic still crosses the public internet for the full distance."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

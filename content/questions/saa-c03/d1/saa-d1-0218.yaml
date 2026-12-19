@@ -1,0 +1,39 @@
+id: "saa-d1-0218"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s2"
+services:
+  - "Amazon VPC"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company's VPC has run out of free IPv4 addresses. The company needs to add more subnets for new workloads without moving existing resources or creating a new VPC. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Add a secondary IPv4 CIDR block to the VPC and create subnets in the new range"
+  - id: "b"
+    text: "Resize the primary CIDR block of the VPC to a larger range"
+  - id: "c"
+    text: "Create a second VPC and use the same CIDR block"
+  - id: "d"
+    text: "Delete the unused subnets and re-create them with a bigger range"
+correct:
+  - "a"
+explanation: "A VPC can have secondary IPv4 CIDR blocks added to it. New subnets can be created from the added range, and existing resources are not affected."
+whyWrong:
+  b: "The primary CIDR block of a VPC cannot be changed after the VPC is created."
+  c: "A VPC with the same CIDR block would overlap, which prevents peering and routing between the two VPCs."
+  d: "Subnet CIDR ranges cannot be changed, and deleting a subnet affects its resources. It also does not add address space."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"
+tags:
+  - "vpc-cidr"
+  - "secondary-cidr"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

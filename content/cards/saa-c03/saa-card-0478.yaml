@@ -1,0 +1,19 @@
+id: saa-card-0478
+deck: "SAA-C03/d1/AWS STS"
+bullet: "1.1.k2"
+type: scenario
+front: "A client has its own custom sign-in system that supports neither Security Assertion Markup Language (SAML) nor OpenID Connect (OIDC). After a user signs in, the system must give the user temporary AWS access. What should the client build?"
+back: "A custom identity broker. After it authenticates the user, it calls AWS Security Token Service (AWS STS) for temporary credentials, or builds a sign-in URL for the AWS Management Console."
+hint: null
+services: ["AWS STS", "IAM"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html"]
+compares: []
+alternatives:
+  - answer: "Change the sign-in system to a SAML 2.0 identity provider"
+    note: "No custom broker code, but the sign-in system has to be replaced or changed."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

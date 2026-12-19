@@ -1,0 +1,19 @@
+id: saa-card-0489
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s3"
+type: scenario
+front: "A client suspects a role's temporary credentials have leaked and wants them to stop working immediately, without deleting the role. What should it do?"
+back: "Use Revoke active sessions on the role in IAM. This attaches a policy that denies the role to any session issued before that moment. New sessions made after it work normally."
+hint: null
+services: ["IAM", "AWS STS"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html"]
+compares: []
+alternatives:
+  - answer: "Delete the role and create it again"
+    note: "Stops everything, but the role's ARN changes and every user and trust relationship must be set up again."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage_delete.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

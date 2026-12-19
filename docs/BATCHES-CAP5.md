@@ -4,7 +4,7 @@ Each batch raises its topics' question and card targets to 5 and adds the missin
 
 | Batch | Domain | Topics | New pairs | Status |
 |---|---|---|---|---|
-| O | d1 | 1.1.k1 to 1.3.k1 (22) | 44 | to do |
+| O | d1 | 1.1.k1 to 1.3.k1 (22) | 44 | drafted, awaiting Verity |
 | P | d1 | 1.3.k2 to 1.3.s7 (10) | 20 | to do |
 | Q | d2 | 2.1.k1 to 2.1.s6 (22) | 44 | to do |
 | R | d2 | 2.1.s7 to 2.2.s8 (21) | 42 | to do |

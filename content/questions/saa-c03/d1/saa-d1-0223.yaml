@@ -1,0 +1,41 @@
+id: "saa-d1-0223"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s4"
+services:
+  - "AWS Direct Connect"
+  - "AWS Site-to-Site VPN"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uses an AWS Direct Connect connection for production traffic to its VPC. If the connection fails, the traffic must switch to an encrypted path automatically, and the company wants the LOWEST cost for the backup. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Order a second Direct Connect connection from the same location"
+  - id: "b"
+    text: "Create an AWS Site-to-Site VPN connection to the same virtual private gateway and use BGP so that Direct Connect is preferred"
+  - id: "c"
+    text: "Copy the data to Amazon S3 every night and read it from there"
+  - id: "d"
+    text: "Create a Client VPN endpoint and have servers connect to it"
+correct:
+  - "b"
+explanation: "A Site-to-Site VPN over the internet is a low-cost backup that is encrypted. With BGP on both paths, AWS prefers Direct Connect routes, and the VPN takes over automatically if Direct Connect fails."
+whyWrong:
+  a: "A second connection from the same location costs more and does not protect against a failure at that location."
+  c: "Copying data nightly does not give a network path for live traffic and leaves data out of date."
+  d: "Client VPN is for individual users connecting to AWS, not for connecting a network."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+  - "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-plus-vpn-network-to-amazon.html"
+tags:
+  - "direct-connect"
+  - "vpn-backup"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,19 @@
+id: saa-card-0517
+deck: "SAA-C03/d1/AWS CloudTrail"
+bullet: "1.3.k1"
+type: scenario
+front: "A client wants to know who read objects in a specific S3 bucket, which is not recorded by default. What should it enable?"
+back: "CloudTrail data events for that S3 bucket. Management events are on by default, but object-level operations such as GetObject need data events and cost extra."
+hint: null
+services: ["AWS CloudTrail", "Amazon S3"]
+sources: ["https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"]
+compares: []
+alternatives:
+  - answer: "S3 server access logging"
+    note: "Cheaper and delivers logs to a bucket, but it is best effort and the records are not as reliable for audits."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

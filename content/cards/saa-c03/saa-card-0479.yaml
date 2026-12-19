@@ -1,0 +1,19 @@
+id: saa-card-0479
+deck: "SAA-C03/d1/AWS Outposts"
+bullet: "1.1.k3"
+type: scenario
+front: "A client's factory needs AWS compute and storage inside its own building, so machines get low-latency responses, and it wants the same AWS APIs and tools as in the Region. What should it use?"
+back: "AWS Outposts. AWS delivers, installs and manages racks of AWS infrastructure in the client's facility, and they work as an extension of the AWS Region."
+hint: null
+services: ["AWS Outposts"]
+sources: ["https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"]
+compares: []
+alternatives:
+  - answer: "An AWS Local Zone"
+    note: "No hardware to host and it is near a large city, but it is not inside the client's building."
+    source: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

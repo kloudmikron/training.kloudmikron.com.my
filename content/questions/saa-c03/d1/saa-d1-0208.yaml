@@ -1,0 +1,41 @@
+id: "saa-d1-0208"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k3"
+services:
+  - "Amazon VPC"
+  - "Amazon Athena"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A security team must identify which source IP addresses are being rejected when they try to connect to instances in a VPC. The team needs to keep the records for a year and query them with SQL. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Turn on VPC Flow Logs for the VPC and deliver them to Amazon S3, then query with Amazon Athena"
+  - id: "b"
+    text: "Run packet captures on each instance and save them to local disks"
+  - id: "c"
+    text: "Turn on Amazon GuardDuty and read its findings for rejected traffic"
+  - id: "d"
+    text: "Create a Network Firewall and log every rule match to Amazon S3"
+correct:
+  - "a"
+explanation: "VPC Flow Logs record accepted and rejected traffic with source and destination addresses, and can be delivered to S3. S3 holds the records cheaply for a year, and Athena queries them with SQL with no servers to manage."
+whyWrong:
+  b: "Captures on every instance need manual work, use local disk space and cannot be queried together with SQL."
+  c: "GuardDuty reports suspicious activity as findings. It does not keep a full record of rejected connections to query."
+  d: "This adds a firewall and its cost to the network just to get logs, and traffic rejected by security groups would not appear in the firewall logs."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+  - "https://docs.aws.amazon.com/athena/latest/ug/vpc-flow-logs.html"
+tags:
+  - "flow-logs"
+  - "athena"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

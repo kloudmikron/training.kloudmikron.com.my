@@ -1,0 +1,19 @@
+id: saa-card-0507
+deck: "SAA-C03/d1/AWS WAF"
+bullet: "1.2.k6"
+type: scenario
+front: "A client wants to analyse which requests its web access control list (web ACL) blocked and why, and keep the data for audits. What should it turn on?"
+back: "AWS WAF logging to Amazon CloudWatch Logs, Amazon S3 or Amazon Data Firehose. Each log record lists the request details, the rule that matched and the action taken."
+hint: null
+services: ["AWS WAF"]
+sources: ["https://docs.aws.amazon.com/waf/latest/developerguide/logging.html"]
+compares: []
+alternatives:
+  - answer: "Sampled requests in the WAF console"
+    note: "Free and already on, but it shows only a small sample for a short time and cannot be used for audits."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing-view-sample.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

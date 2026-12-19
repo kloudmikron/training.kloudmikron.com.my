@@ -1,0 +1,41 @@
+id: "saa-d1-0183"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k1"
+services:
+  - "AWS Organizations"
+  - "IAM"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs 50 accounts in AWS Organizations. The security team works in a dedicated security account, which is a member account. The team must manage IAM Access Analyzer for the whole organization from that account. Company policy allows only a few people to sign in to the management account. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Give each security engineer an IAM user in the management account that has the AdministratorAccess policy"
+  - id: "b"
+    text: "Create an IAM role in every member account that trusts the security account, and create one analyzer in each account"
+  - id: "c"
+    text: "Register the security account as the delegated administrator for IAM Access Analyzer from the management account"
+  - id: "d"
+    text: "Attach an SCP to the organization root that grants the security account permission to manage IAM Access Analyzer"
+correct:
+  - "c"
+explanation: "AWS Organizations lets the management account register a member account as a delegated administrator for a supported AWS service. IAM Access Analyzer supports this. The security account can then create and manage an analyzer for the whole organization, and the management account stays limited to the few people who need it."
+whyWrong:
+  a: "This gives broad administrator access in the management account to more people, which the company policy does not allow."
+  b: "This creates 50 separate analyzers and 50 cross-account roles to maintain, with no single organization-wide view, and the work grows with every new account."
+  d: "An SCP never grants permissions. It can only restrict them, so it cannot make the security account a manager for the organization."
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_delegated_admin.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-settings.html"
+tags:
+  - "delegated-administrator"
+  - "access-analyzer"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

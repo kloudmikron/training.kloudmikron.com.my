@@ -1,0 +1,39 @@
+id: "saa-d1-0217"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s1"
+services:
+  - "Amazon VPC"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company has several VPCs that host development workloads. A security policy says no resource in these VPCs may be reachable from or send traffic to the internet through an internet gateway. A few specific subnets are allowed internet access. The company wants one account-level control that stays in force even if developers add internet gateways or public IP addresses. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Turn on VPC Block Public Access in bidirectional mode and add exclusions for the allowed subnets"
+  - id: "b"
+    text: "Add a deny rule for 0.0.0.0/0 to the default network ACL of each VPC"
+  - id: "c"
+    text: "Remove the internet gateway from each VPC once a month by using a script"
+  - id: "d"
+    text: "Use security groups with no inbound rules for every resource"
+correct:
+  - "a"
+explanation: "VPC Block Public Access is an account-level setting for a Region that blocks traffic through internet gateways and egress-only internet gateways. You can add exclusions for specific VPCs or subnets, and developers cannot get around it by changing routes or adding gateways."
+whyWrong:
+  b: "New subnets and custom network ACLs would not use the default ACL, and developers could change them."
+  c: "A monthly script leaves gaps of weeks and removes the gateway from VPCs that are allowed internet access."
+  d: "Security groups with no inbound rules still allow outbound traffic by default, and developers can change them."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html"
+tags:
+  - "vpc-block-public-access"
+  - "guardrails"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

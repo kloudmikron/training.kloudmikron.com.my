@@ -1,0 +1,39 @@
+id: "saa-d1-0197"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s3"
+services:
+  - "IAM"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A developer must launch Amazon EC2 instances that use an existing instance profile with the role AppRole. The developer's IAM policy allows ec2:RunInstances on all resources. Launching the instance with the profile fails with an authorization error. Which additional change will allow the launch with the LEAST privilege?"
+options:
+  - id: "a"
+    text: "Add iam:PassRole for the ARN of AppRole to the developer's policy"
+  - id: "b"
+    text: "Add iam:* on all resources to the developer's policy"
+  - id: "c"
+    text: "Add sts:AssumeRole for AppRole to the developer's policy"
+  - id: "d"
+    text: "Add the AdministratorAccess managed policy to AppRole"
+correct:
+  - "a"
+explanation: "To start an instance with an instance profile, the caller needs iam:PassRole on the role in the profile. Scoping the permission to the ARN of AppRole means the developer cannot pass any other role."
+whyWrong:
+  b: "This grants every IAM action on every resource, which is far beyond what the task needs."
+  c: "The developer is not assuming the role. EC2 does, so sts:AssumeRole on the developer's side does nothing here."
+  d: "Adding permissions to the role itself does not fix the developer's missing permission, and administrator access is excessive."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+tags:
+  - "passrole"
+  - "instance-profile"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

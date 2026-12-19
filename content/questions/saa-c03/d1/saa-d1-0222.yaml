@@ -1,0 +1,40 @@
+id: "saa-d1-0222"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s4"
+services:
+  - "AWS Direct Connect"
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has one AWS Direct Connect connection and wants to reach private resources in 6 VPCs in 3 different Regions over it. The company wants to avoid creating a private virtual interface for each VPC. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a Direct Connect gateway, associate the virtual private gateways of the VPCs with it, and use a private virtual interface to the Direct Connect gateway"
+  - id: "b"
+    text: "Create a public virtual interface and reach each VPC through its public IP addresses"
+  - id: "c"
+    text: "Create a Site-to-Site VPN connection for each VPC"
+  - id: "d"
+    text: "Create a VPC peering connection from the on-premises network to each VPC"
+correct:
+  - "a"
+explanation: "A Direct Connect gateway lets one private virtual interface reach virtual private gateways or transit gateways of VPCs in any Region, across accounts. The company uses one interface for all 6 VPCs."
+whyWrong:
+  b: "A public virtual interface reaches AWS public services, not private resources in VPCs."
+  c: "Six VPN connections add cost and setup, and the traffic would no longer use the Direct Connect connection."
+  d: "VPC peering connects VPCs to each other. An on-premises network cannot be a peer."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways.html"
+tags:
+  - "direct-connect-gateway"
+  - "multi-region"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

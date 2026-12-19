@@ -1,0 +1,39 @@
+id: "saa-d1-0201"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s5"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A security policy requires that all requests to an Amazon S3 bucket use encryption in transit. Requests over plain HTTP must be rejected for all principals, including administrators who have full S3 permissions. The bucket holds regulated customer records. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Turn on default encryption with AWS KMS keys for the bucket"
+  - id: "b"
+    text: "Turn on S3 Versioning and MFA delete for the bucket"
+  - id: "c"
+    text: "Add a bucket policy statement that denies s3:* when the aws:SecureTransport condition key is false"
+  - id: "d"
+    text: "Add an S3 Lifecycle rule that deletes objects uploaded over HTTP"
+correct:
+  - "c"
+explanation: "A bucket policy with a Deny statement and the condition aws:SecureTransport set to false rejects any request that does not use TLS. The Deny applies to every principal, including those with allow permissions elsewhere."
+whyWrong:
+  a: "Default encryption protects objects at rest. It does not stop requests that use plain HTTP."
+  b: "Versioning and MFA delete protect against deletion and overwrites. They have no effect on whether requests use TLS."
+  d: "A lifecycle rule cannot see how an object was uploaded, and it acts after the data was already sent unencrypted."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+tags:
+  - "bucket-policy"
+  - "tls"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,40 @@
+id: "saa-d1-0216"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s1"
+services:
+  - "Amazon VPC"
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs application servers in private subnets with no public IP addresses. Administrators need to connect to the servers by SSH. The company does not want to run bastion hosts or open inbound ports from the internet. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Deploy a bastion host in a public subnet and give administrators its key pair"
+  - id: "b"
+    text: "Create an EC2 Instance Connect Endpoint in the VPC and connect through it"
+  - id: "c"
+    text: "Attach an Elastic IP address to each server and allow SSH from the office IP range"
+  - id: "d"
+    text: "Create a VPC peering connection to the administrators' home networks"
+correct:
+  - "b"
+explanation: "An EC2 Instance Connect Endpoint lets administrators reach instances in private subnets over SSH or RDP without a bastion host, a public IP address or an internet gateway. Access is controlled by IAM and security groups."
+whyWrong:
+  a: "A bastion host is a server to patch, secure and keep running, which the company wants to avoid."
+  c: "This exposes each server to the internet and needs public addresses, which is the reverse of the requirement."
+  d: "VPC peering joins two VPCs and cannot connect to home networks."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html"
+tags:
+  - "ec2-instance-connect"
+  - "private-subnet"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

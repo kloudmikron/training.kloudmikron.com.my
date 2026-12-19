@@ -1,0 +1,46 @@
+id: "saa-d1-0193"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s1"
+services:
+  - "AWS Config"
+  - "AWS Security Hub"
+  - "IAM"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A security team must find any account in an organization where the root user has no multi-factor authentication (MFA) device. The team also needs the results to appear in one place and each new account to be covered without manual work. Which TWO actions will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Use the IAM credential report in each account and compare the results by hand each week"
+  - id: "b"
+    text: "Turn on AWS Security Hub with the AWS Foundational Security Best Practices standard for the organization"
+  - id: "c"
+    text: "Deploy the root-account-mfa-enabled AWS Config managed rule with an organization conformance pack"
+  - id: "d"
+    text: "Attach an SCP that denies console sign-in unless MFA is present"
+  - id: "e"
+    text: "Create an IAM user group for administrators and require MFA for the group"
+correct:
+  - "b"
+  - "c"
+explanation: "Both Security Hub and AWS Config can evaluate whether the root user has MFA and cover new accounts automatically when deployed organization-wide. The root-account-mfa-enabled rule checks this setting, and Security Hub shows the result of its equivalent control in a single delegated-administrator view."
+whyWrong:
+  a: "The credential report is per account and needs manual work for every account, so it will not cover new accounts automatically."
+  d: "An SCP condition on MFA does not detect missing root MFA, and it does not apply to the management account's root user."
+  e: "A group policy affects IAM users only. It neither reports root user MFA nor scales to the accounts."
+sources:
+  - "https://docs.aws.amazon.com/config/latest/developerguide/root-account-mfa-enabled.html"
+  - "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-standards-fsbp.html"
+tags:
+  - "root-mfa"
+  - "config"
+  - "security-hub"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,40 @@
+id: "saa-d1-0190"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k5"
+services:
+  - "AWS Lambda"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company is moving a web application from Amazon EC2 instances to AWS Lambda functions. The security team is updating its duties under the AWS shared responsibility model. Which task will remain the company's responsibility after the move?"
+options:
+  - id: "a"
+    text: "Patching the host operating system of the servers that run the functions"
+  - id: "b"
+    text: "Applying security updates to the managed Lambda runtime that the functions use"
+  - id: "c"
+    text: "Writing the function code securely and granting the execution role only the permissions it needs"
+  - id: "d"
+    text: "Maintaining the physical network devices in the data centers that host the functions"
+correct:
+  - "c"
+explanation: "With Lambda, AWS manages the infrastructure, the operating system, the managed runtimes and the physical facilities. The company still owns its function code, its dependencies, and the IAM permissions of the function's execution role."
+whyWrong:
+  a: "AWS manages and patches the servers and operating system that run Lambda functions."
+  b: "AWS maintains and patches the managed runtimes. The company only chooses a supported runtime version."
+  d: "AWS is responsible for the physical data centers and their network devices."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+  - "https://aws.amazon.com/compliance/shared-responsibility-model/"
+tags:
+  - "shared-responsibility"
+  - "lambda"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

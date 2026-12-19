@@ -1,0 +1,19 @@
+id: saa-card-0513
+deck: "SAA-C03/d1/Amazon CloudFront"
+bullet: "1.2.s3"
+type: scenario
+front: "A client wants a form's credit card field to be encrypted at the edge so that only a specific back-end application can read it. What should it use?"
+back: "CloudFront field-level encryption. Chosen fields in a POST are encrypted with a public key at the edge, and only the application with the private key can decrypt them."
+hint: null
+services: ["Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/field-level-encryption.html"]
+compares: []
+alternatives:
+  - answer: "HTTPS only between viewers and CloudFront"
+    note: "Encrypts the whole request in transit, but each server in the path can read the field after decryption."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

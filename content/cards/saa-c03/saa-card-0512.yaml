@@ -1,0 +1,19 @@
+id: saa-card-0512
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.s2"
+type: scenario
+front: "A client's instances in a new subnet have public Internet Protocol (IP) addresses but cannot reach the internet. What is the most likely missing piece?"
+back: "A route for 0.0.0.0/0 to an internet gateway in the subnet's route table. A subnet is public only when its route table has this route, and the instance has a public IPv4 address."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"]
+compares: []
+alternatives:
+  - answer: "A NAT gateway in the subnet"
+    note: "Needed for private instances, but it does not fix instances that already have public addresses."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

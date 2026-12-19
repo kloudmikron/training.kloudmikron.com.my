@@ -789,3 +789,19 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
 
 ## 2026-12-19 · Topic cap 5
 - `maxPerBullet` raised from 3 to 5 (decision 0024). Coverage targets unchanged.
+
+## Batch O — 2026-12-19, quill
+
+- Scope: issue #72, plan docs/BATCHES-CAP5.md, branch content/batch-o. 22 topics (1.1.k1 to 1.3.k1), each raised from 3 to 5 questions and 5 cards.
+- Added 44 draft questions (saa-d1-0182 to saa-d1-0225) and 44 draft scenario cards (saa-card-0475 to saa-card-0518), 2 of each per topic. All status draft, author quill, written from AWS documentation. Every item and every card alternative has an AWS source link.
+- Coverage CSV: target_questions and target_cards set to 5 for all 22 topics (UTF-8 with BOM kept). No topic stopped at 4.
+- Mix: 44 questions, 39 single and 5 multi-answer. Difficulty 5 easy, 29 medium, 10 hard, and 5 of 44 are multi-answer, so the 30/50/20 and 75/25 mixes are not met in this batch alone; later batches should add easier and multi-answer items.
+- Each new question tests a decision different from the topic's existing questions. Giveaway check against same-topic items done by hand (content:check does not implement it).
+- Checks:
+  - content:check (links on): 0 errors, 2 warnings (published minimums, expected until Verity publishes).
+  - Independent link check of all 138 new URLs: HTTP 200.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, score 0.37, review band), ok 515.
+  - Card adapter near-copy on the 44 new cards: reject 0, review 0, ok 44.
+  - npm test: 198 passed.
+  - content:bundle: 472 published cards and 472 published questions (drafts are not bundled).
+- For Verity: review saa-d1-0222 (Direct Connect gateway) for similarity; fact-check the newer features cited (VPC Block Public Access, declarative policies, GuardDuty Malware Protection, ATP rule group, EC2 Instance Connect Endpoint).

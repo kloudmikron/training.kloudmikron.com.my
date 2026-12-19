@@ -1,0 +1,41 @@
+id: "saa-d1-0206"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k2"
+services:
+  - "Amazon VPC"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company created a gateway VPC endpoint for Amazon S3 in its VPC. Instances in a private subnet still cannot reach the bucket, and the endpoint policy allows full access. The instances have no route to the internet. What should a solutions architect do?"
+options:
+  - id: "a"
+    text: "Add an inbound rule for S3 in the instances' security group"
+  - id: "b"
+    text: "Associate the route table of the private subnet with the gateway endpoint"
+  - id: "c"
+    text: "Create an interface endpoint for S3 in the same subnet"
+  - id: "d"
+    text: "Attach an internet gateway to the VPC"
+correct:
+  - "b"
+explanation: "A gateway endpoint works through a route in route tables. The endpoint adds a route for the S3 prefix list to the route tables that are associated with it. If the private subnet's route table is not associated, traffic has no path to S3."
+whyWrong:
+  a: "Security groups are stateful, and the missing piece is a route, not inbound traffic."
+  c: "An interface endpoint also works, but it adds hourly cost and is not needed. The gateway endpoint only needs its route table association."
+  d: "An internet gateway gives public access, and the instances have no public route to use it, which the company does not want."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-s3.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpce-gateway.html"
+tags:
+  - "gateway-endpoint"
+  - "route-table"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

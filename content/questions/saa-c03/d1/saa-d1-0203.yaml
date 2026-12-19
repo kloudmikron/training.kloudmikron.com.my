@@ -1,0 +1,40 @@
+id: "saa-d1-0203"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s6"
+services:
+  - "AWS Directory Service"
+  - "Amazon EC2"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company has four AWS accounts. One account hosts an AWS Managed Microsoft AD directory. Windows instances in the other three accounts must join the same domain. The company wants the LEAST operational overhead and does not want to create a directory in each account. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a directory in each account and set up a trust between each pair of directories"
+  - id: "b"
+    text: "Share the directory with the other three accounts by using directory sharing"
+  - id: "c"
+    text: "Create AD Connector in each account and point it to the shared directory by using public IP addresses"
+  - id: "d"
+    text: "Copy the directory data to each account every night by using AWS Backup"
+correct:
+  - "b"
+explanation: "Directory sharing in AWS Directory Service lets one AWS Managed Microsoft AD directory be used by other accounts. The instances in the other accounts can join the single domain without any extra directory or trust."
+whyWrong:
+  a: "This creates four directories and six trusts to maintain, which is the overhead the company wants to avoid."
+  c: "AD Connector does not support this setup, and sending directory traffic over public IP addresses is not a secure option."
+  d: "AWS Backup does not copy a directory's data to new, live directories in other accounts."
+sources:
+  - "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_directory_sharing.html"
+tags:
+  - "directory-sharing"
+  - "managed-ad"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

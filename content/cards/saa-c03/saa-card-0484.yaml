@@ -1,0 +1,19 @@
+id: saa-card-0484
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.1.k5"
+type: scenario
+front: "A client wants none of its Amazon Simple Storage Service (Amazon S3) buckets to become public through a mistaken bucket policy or access control list (ACL). AWS secures the storage infrastructure. What must the client turn on?"
+back: "S3 Block Public Access at the account level. Configuring access to the data is the client's side of the shared responsibility model."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"]
+compares: []
+alternatives:
+  - answer: "S3 Block Public Access on each bucket"
+    note: "Same protection, but a new bucket is not covered until someone sets it."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

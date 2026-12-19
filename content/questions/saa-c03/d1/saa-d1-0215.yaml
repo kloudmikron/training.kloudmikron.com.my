@@ -1,0 +1,40 @@
+id: "saa-d1-0215"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k6"
+services:
+  - "AWS WAF"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a login page behind an Application Load Balancer. Attackers use lists of stolen usernames and passwords from other sites to try to take over accounts. The company wants to detect and block these attempts without changing the application code. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Use the AWS WAF Fraud Control account takeover prevention (ATP) managed rule group on the login path"
+  - id: "b"
+    text: "Use the AWS WAF SQL database managed rule group on the login path"
+  - id: "c"
+    text: "Turn on AWS Shield Standard for the load balancer"
+  - id: "d"
+    text: "Add a security group rule that allows only the company's office IP range"
+correct:
+  - "a"
+explanation: "The ATP managed rule group checks login requests against stolen-credential data and watches for credential stuffing, and it can block or challenge these requests. It needs no changes to the application code."
+whyWrong:
+  b: "The SQL database rule group detects SQL injection patterns. It does not detect the use of stolen credentials."
+  c: "Shield Standard protects against network and transport layer DDoS attacks. It does not inspect logins."
+  d: "This would block real customers from outside the office from signing in."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-atp.html"
+tags:
+  - "waf"
+  - "atp"
+  - "credential-stuffing"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

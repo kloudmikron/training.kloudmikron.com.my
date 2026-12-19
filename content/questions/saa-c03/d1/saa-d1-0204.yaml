@@ -1,0 +1,40 @@
+id: "saa-d1-0204"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k1"
+services:
+  - "AWS Lambda"
+  - "AWS Secrets Manager"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A Lambda function reads a database password from AWS Secrets Manager on every invocation. The function runs thousands of times a minute. The company wants to reduce the number of calls to Secrets Manager and the added latency, without changing how the secret is stored. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Add the AWS Parameters and Secrets Lambda Extension as a layer and have the function read the secret through its local cache"
+  - id: "b"
+    text: "Copy the secret into the function's environment variables in plain text at deployment"
+  - id: "c"
+    text: "Move the secret into a file in the deployment package of the function"
+  - id: "d"
+    text: "Increase the memory of the function so that it reads the secret faster"
+correct:
+  - "a"
+explanation: "The AWS Parameters and Secrets Lambda Extension keeps a local cache of secrets and parameters. The function calls a local HTTP endpoint, so most invocations do not call Secrets Manager. The secret stays in Secrets Manager and rotation still works after the cache time ends."
+whyWrong:
+  b: "Plain text values in environment variables are exposed to anyone who can view the function configuration, and they would not follow rotation."
+  c: "A secret in the deployment package is stored in code, is visible to anyone who can read the package and does not rotate."
+  d: "More memory does not change the number of calls to Secrets Manager or the network latency of each call."
+sources:
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html"
+tags:
+  - "lambda-extension"
+  - "caching"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,46 @@
+id: "saa-d1-0221"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s3"
+services:
+  - "AWS Certificate Manager (ACM)"
+  - "Amazon CloudFront"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company must serve a website over HTTPS through an Application Load Balancer in eu-west-1 and through an Amazon CloudFront distribution. The company wants public certificates that renew automatically and do not cost extra. Which TWO actions will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Request a public certificate in AWS Certificate Manager in eu-west-1 for the load balancer"
+  - id: "b"
+    text: "Request a public certificate in AWS Certificate Manager in us-east-1 for the CloudFront distribution"
+  - id: "c"
+    text: "Import a certificate from a third party into the load balancer and renew it every year by hand"
+  - id: "d"
+    text: "Create a self-signed certificate on an instance and upload it to CloudFront"
+  - id: "e"
+    text: "Request one certificate in eu-west-1 and use it on CloudFront"
+correct:
+  - "a"
+  - "b"
+explanation: "ACM public certificates are free for use with integrated services and renew automatically when validated by DNS. A certificate for an Application Load Balancer must be in the load balancer's Region, and a certificate for CloudFront must be in us-east-1."
+whyWrong:
+  c: "Imported certificates are not renewed by ACM, so the company would renew them by hand."
+  d: "Self-signed certificates are not trusted by browsers, and CloudFront does not accept them for viewers."
+  e: "CloudFront accepts ACM certificates only from us-east-1, so a certificate from eu-west-1 cannot be used."
+sources:
+  - "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html"
+  - "https://docs.aws.amazon.com/acm/latest/userguide/acm-renewal.html"
+tags:
+  - "acm"
+  - "tls"
+  - "cloudfront"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

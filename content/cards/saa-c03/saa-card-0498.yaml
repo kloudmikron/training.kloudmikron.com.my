@@ -1,0 +1,19 @@
+id: saa-card-0498
+deck: "SAA-C03/d1/AWS Secrets Manager"
+bullet: "1.2.k1"
+type: scenario
+front: "A client's AWS CloudFormation template creates a database and its application, and the template must pass a stored password without writing it in the template. What should it use?"
+back: "A dynamic reference to Secrets Manager, such as {{resolve:secretsmanager:MySecret:SecretString:password}}. CloudFormation fetches the value when it deploys, so the template holds no secret."
+hint: null
+services: ["AWS Secrets Manager", "AWS CloudFormation"]
+sources: ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html"]
+compares: []
+alternatives:
+  - answer: "A template parameter with NoEcho set to true"
+    note: "Hides the value in outputs and the console, but the user must type it at each deployment."
+    source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

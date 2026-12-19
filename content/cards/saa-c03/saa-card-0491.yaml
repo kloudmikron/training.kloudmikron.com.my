@@ -1,0 +1,19 @@
+id: saa-card-0491
+deck: "SAA-C03/d1/AWS Organizations"
+bullet: "1.1.s4"
+type: scenario
+front: "A client wants every resource in its organization to carry a CostCenter tag with approved values, and wants non-compliant tagging reported. What should it implement?"
+back: "A tag policy in AWS Organizations that defines the CostCenter key and its allowed values, attached to the organization root or an organizational unit (OU). Compliance is reported per account."
+hint: null
+services: ["AWS Organizations"]
+sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"]
+compares: []
+alternatives:
+  - answer: "An AWS Config rule that checks for the required-tags in each account"
+    note: "Gives a compliance view, but the rule must be deployed to every account and does not control the key's allowed values from one place."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

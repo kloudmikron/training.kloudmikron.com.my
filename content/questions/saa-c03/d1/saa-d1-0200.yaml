@@ -1,0 +1,41 @@
+id: "saa-d1-0200"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s5"
+services:
+  - "Amazon S3"
+  - "Amazon CloudFront"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company serves private files from an Amazon S3 bucket through an Amazon CloudFront distribution. Users must be able to get the files only through CloudFront, and direct requests to the bucket must be denied. The company wants to use the current recommended approach. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Make the bucket public and rely on the object names being hard to guess"
+  - id: "b"
+    text: "Create an origin access control (OAC) for the distribution and add a bucket policy that allows the cloudfront.amazonaws.com service principal for that distribution's ARN"
+  - id: "c"
+    text: "Add a bucket policy that allows the IP address ranges of every CloudFront edge location"
+  - id: "d"
+    text: "Create an IAM user for CloudFront and store its access keys in the distribution"
+correct:
+  - "b"
+explanation: "An origin access control lets CloudFront sign its requests to S3. The bucket policy allows the cloudfront.amazonaws.com service principal with an aws:SourceArn condition set to the distribution, so only that distribution can read the objects and the bucket stays private."
+whyWrong:
+  a: "A public bucket lets anyone read the files by URL. Hard-to-guess names are not access control."
+  c: "The edge IP ranges change and are shared by many customers' distributions, so this would allow other distributions to read the bucket too."
+  d: "CloudFront does not use IAM user access keys to reach an origin, and long-term keys would be a poor practice."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+tags:
+  - "oac"
+  - "bucket-policy"
+  - "cloudfront"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

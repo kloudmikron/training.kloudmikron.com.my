@@ -1,0 +1,41 @@
+id: "saa-d1-0192"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s1"
+services:
+  - "AWS Organizations"
+  - "IAM"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has 40 accounts in AWS Organizations. The security team must make sure nobody uses the root user of any member account for daily tasks. The company has already set up centralized root access management. Any action by the root user in a member account must be denied, and the management account is exempt. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Attach an SCP to the organization root that denies all actions when aws:PrincipalArn matches the root user ARN pattern of member accounts"
+  - id: "b"
+    text: "Enable an IAM password policy in every member account that blocks root user sign-in"
+  - id: "c"
+    text: "Delete the root user from each member account by using the IAM console"
+  - id: "d"
+    text: "Attach an IAM policy to the root user of each member account that denies all actions"
+correct:
+  - "a"
+explanation: "SCPs apply to the root user of member accounts. A deny SCP with a condition on aws:PrincipalArn that matches the root user ARN stops any root action in those accounts, and SCPs do not affect the management account."
+whyWrong:
+  b: "An IAM password policy applies to IAM users and does not block the root user."
+  c: "The root user of an account cannot be deleted."
+  d: "IAM policies cannot be attached to the root user, so the company cannot restrict it with an identity policy."
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_iam.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+tags:
+  - "scp"
+  - "root-user"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

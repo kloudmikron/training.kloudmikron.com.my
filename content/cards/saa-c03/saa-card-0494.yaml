@@ -1,0 +1,19 @@
+id: saa-card-0494
+deck: "SAA-C03/d1/AWS Secrets Manager"
+bullet: "1.1.s5"
+type: scenario
+front: "A client wants an application in another account to read a secret, and the secret is encrypted with a customer managed key. What must it set up?"
+back: "A resource policy on the secret that allows the other account, and a key policy on the customer managed KMS key that allows the same principal to decrypt. The AWS managed key cannot be shared across accounts."
+hint: null
+services: ["AWS Secrets Manager", "AWS KMS"]
+sources: ["https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html"]
+compares: []
+alternatives:
+  - answer: "A copy of the secret created in the other account"
+    note: "No cross-account policy, but the copy must be updated each time the secret changes."
+    source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,19 @@
+id: saa-card-0509
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.s1"
+type: scenario
+front: "A client's instance in one subnet cannot reach a database in another, and it does not know which security group, network access control list (network ACL) or route is the cause. What should it use to find out?"
+back: "VPC Reachability Analyzer. It analyses the configuration between a source and a destination and names the component that blocks the path, without sending any traffic."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html"]
+compares: []
+alternatives:
+  - answer: "Checking each security group, network ACL and route table by hand"
+    note: "No extra tool or cost, but it is slow and a rule is easy to miss."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

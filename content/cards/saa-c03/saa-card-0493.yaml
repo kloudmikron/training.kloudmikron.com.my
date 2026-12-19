@@ -1,0 +1,19 @@
+id: saa-card-0493
+deck: "SAA-C03/d1/Amazon ECR"
+bullet: "1.1.s5"
+type: scenario
+front: "A client wants a team in another account to pull container images from its Amazon Elastic Container Registry (Amazon ECR) repository, without creating users. What should it implement?"
+back: "A repository policy on the Amazon ECR repository that allows the other account's principals to pull images. The other account also needs an identity policy that allows the pull actions."
+hint: null
+services: ["Amazon ECR"]
+sources: ["https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html"]
+compares: []
+alternatives:
+  - answer: "Copy the images into the other account's repository with replication"
+    note: "No access across accounts is needed after the copy, but it stores a second copy and replication must be set up."
+    source: "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,40 @@
+id: "saa-d1-0225"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.k1"
+services:
+  - "AWS Config"
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has 30 accounts in AWS Organizations. The compliance team wants to see the AWS Config rule compliance status and resource inventory of all accounts and Regions in one place. The team wants to avoid signing in to each account. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Create an AWS Config aggregator for the organization in a central account"
+  - id: "b"
+    text: "Turn on AWS Config in each account and export the results to spreadsheets"
+  - id: "c"
+    text: "Create an AWS CloudTrail Lake event data store for the accounts"
+  - id: "d"
+    text: "Run an AWS Lambda function in each account that lists resources and sends them by email"
+correct:
+  - "a"
+explanation: "An AWS Config aggregator collects configuration and compliance data from the accounts of an organization and from multiple Regions into one account and Region. The compliance team uses a single view with no sign-ins to each account."
+whyWrong:
+  b: "Spreadsheets are manual work, are always out of date and cover accounts one at a time."
+  c: "CloudTrail Lake queries API activity events. It does not show rule compliance or resource inventory."
+  d: "This custom code must be written, deployed and kept up to date in every account, and does not show compliance."
+sources:
+  - "https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html"
+tags:
+  - "config"
+  - "aggregator"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

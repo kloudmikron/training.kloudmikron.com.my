@@ -1,0 +1,19 @@
+id: saa-card-0487
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s2"
+type: scenario
+front: "A client wants each user to read and write only the S3 prefix that matches their own user name, using one policy for all users. What should it implement?"
+back: "One identity policy that uses the policy variable ${aws:username} in the S3 resource Amazon Resource Name (ARN). IAM replaces the variable with each user's name when it evaluates the request."
+hint: null
+services: ["IAM", "Amazon S3"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html"]
+compares: []
+alternatives:
+  - answer: "A separate policy for each user with their prefix written in"
+    note: "No variables needed, but there are as many policies as users and each new user needs a new one."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

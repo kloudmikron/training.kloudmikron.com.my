@@ -1,0 +1,39 @@
+id: "saa-d1-0220"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s3"
+services:
+  - "Amazon CloudFront"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company sells video courses. The videos are stored in Amazon S3 and are delivered through Amazon CloudFront. Only users who have paid may watch a video, and each link must stop working after 24 hours. The company wants this without changing the player to send credentials. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Generate CloudFront signed URLs that have an expiry time for paying users"
+  - id: "b"
+    text: "Make the S3 bucket public and rotate the object names each day"
+  - id: "c"
+    text: "Turn on CloudFront geographic restrictions for the countries of paying users"
+  - id: "d"
+    text: "Attach an AWS WAF rate-based rule to the distribution"
+correct:
+  - "a"
+explanation: "CloudFront signed URLs include an expiry time and a signature that CloudFront checks, and the application creates them only for paying users. The link works without extra credentials from the player and stops working after 24 hours."
+whyWrong:
+  b: "A public bucket lets anyone with the name read the videos, and renaming objects every day is a lot of work."
+  c: "Geographic restrictions allow or block whole countries. They do not tell who has paid, and do not expire links."
+  d: "A rate-based rule limits how often an IP address makes requests. It does not check payment or expire links."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
+tags:
+  - "signed-urls"
+  - "cloudfront"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"
