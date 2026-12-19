@@ -12,8 +12,8 @@ alternatives:
   - answer: "Mount an Amazon EFS file system on the function"
     note: "A serverless file system that scales automatically and can hold data beyond one invocation, but it needs a file system and a mount configuration."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html"
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

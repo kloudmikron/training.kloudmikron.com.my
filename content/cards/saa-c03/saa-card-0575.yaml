@@ -12,8 +12,8 @@ alternatives:
   - answer: "A dead-letter queue on the function, using a standard SQS queue"
     note: "An older mechanism for failed events only. The message carries the event, with the error code and error message as attributes, but not the full invocation record."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

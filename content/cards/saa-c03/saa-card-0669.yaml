@@ -6,11 +6,11 @@ front: "A DynamoDB table must answer queries on an attribute that is not its par
 back: "A global secondary index. It can use a different partition key. A local secondary index shares the table's partition key."
 hint: null
 services: ["Amazon DynamoDB"]
-sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html", "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-20
-reviewedAt: null
+reviewedAt: "2026-12-20"

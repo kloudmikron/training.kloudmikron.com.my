@@ -32,9 +32,9 @@ tags:
   - "provisioned-iops"
   - "storage"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"

@@ -6,11 +6,11 @@ front: "Reports that read from an Amazon RDS for MySQL read replica sometimes sh
 back: "ReplicaLag. It shows how far the replica is behind its source, in seconds. ReadLatency measures how long reads take, not how stale the data is."
 hint: null
 services: ["Amazon RDS"]
-sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html", "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-metrics.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

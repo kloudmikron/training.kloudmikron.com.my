@@ -6,11 +6,11 @@ front: "Where should a stateless web tier keep user sessions: in each instance's
 back: "In a shared store. Any instance can then serve any user, and sessions survive instance replacement."
 hint: null
 services: ["Amazon ElastiCache"]
-sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"]
+sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html", "https://aws.amazon.com/caching/session-management/"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-20
-reviewedAt: null
+reviewedAt: "2026-12-20"

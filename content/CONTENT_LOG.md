@@ -1294,3 +1294,54 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: 660 candidates, reject 0, review 0, ok 660.
   - Card near-copy on the 38 S cards: reject 0, review 0, ok 38.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
+
+## Batch Q fixes and Batch T review - Verity, 2026-12-20
+
+- Scope: Quill's Batch Q fixes (7fbe880: questions saa-d2-0238 and 0242, plus 15 cards), Batch T questions saa-d3-0239 to 0282 (44) and Batch T cards saa-card-0663 to 0705 (43). All 78 cited URLs returned HTTP 200. The TOC-only pages are settled: rds-proxy.html states that the proxy connects to a standby while keeping application connections, and the CloudFront OAC page states the bucket policy for the cloudfront.amazonaws.com principal with a SourceArn condition.
+- Published, 41 items:
+  - Questions (26): d2-0238 and d3-0239, 0241 to 0249, 0253 to 0256, 0258, 0259, 0261, 0263, 0265, 0267, 0268, 0271, 0276, 0280, 0282.
+  - Batch Q cards (8): 0549, 0552, 0560, 0566, 0568, 0574, 0575, 0580.
+  - Batch T cards (7): 0667, 0669, 0684, 0688, 0696, 0698, 0699.
+- Source-only edits, with no text changed:
+  - 0549: the step-scaling alternative now cites as-scaling-simple-step.html, which covers scaling by the size of the alarm breach.
+  - 0568: added rds-metrics.html, which defines ReadLatency.
+  - 0667 and 0699: added creating-elasticache-cluster-with-RDS-settings.html, which covers ElastiCache with RDS for faster reads.
+  - 0669: added SecondaryIndexes.html, which says a local secondary index has the same partition key as the table.
+  - 0684: added https://aws.amazon.com/opensearch-service/faqs/, which mentions full-text search (what-is.html doesn't).
+  - 0688: added DynamoDB Introduction.html, which says DynamoDB doesn't support JOIN.
+  - 0698: added https://aws.amazon.com/caching/session-management/, which covers a centralized session store across web servers.
+- Batch Q items held (draft):
+  - d2-0242: Amazon S3 Files now mounts a general purpose bucket as a shared NFS file system on EC2 with POSIX permissions, so option d works and its whyWrong is false. Fix: replace option d with an option that is clearly wrong, such as instance store volumes, and rewrite whyWrong d.
+  - card 0562: Lambda Managed Instances allow up to 5,400 s for asynchronous invocations, so a 45-minute step can still fit. Fix: make the work longer than 90 minutes (for example, about 2 hours), or say "standard Lambda's 30-minute maximum".
+  - Duplicates of published cards: 0545 (0167, backoff with jitter), 0556 (0168 and 0289, deregistration delay), 0567 (0205, Aurora Replicas for reads and failover), 0570 (0330 and 0071, Express vs Standard), 0579 (0415, Fargate Spot) and 0581 (0185, memory optimized). Several came from my own rewrite directions in the Batch Q re-review. Fix: retire each card, or rewrite it on a decision the bank doesn't cover yet.
+- Batch T questions held (draft), with fixes:
+  - 0240: option d gives its own reason ("because DynamoDB already replicates..."), which gives the answer away. Fix: "Create a standard table with no extra replication configuration".
+  - 0250: duplicates d4-0134 (RCU math for strongly consistent reads of items over 4 KB). whyWrong a is wrong: 100 eventually consistent 4 KB reads need 50 RCUs. Fix: a new point, and correct whyWrong a.
+  - 0251: duplicates d2-0212 and d2-0168 (RDS Proxy during failover). The source is fine.
+  - 0252: duplicates d2-0012 and d2-0212 (Lambda connection storms → RDS Proxy).
+  - 0257: duplicates d4-0150 (Aurora Replicas with low lag on shared storage), and the answer has a "because..." giveaway.
+  - 0260: duplicates d2-0258 (Aurora Serverless v2 for spiky MySQL).
+  - 0262: the answer of published d2-0246 (watch ReplicaLag) gives this one away.
+  - 0264: duplicates d2-0177 (custom endpoint).
+  - 0266: duplicates d4-0007 (Redshift for billions of rows).
+  - 0269: duplicates d4-0150, d3-0175 and 0257 (Aurora PostgreSQL with shared storage).
+  - 0270: mirror of 0268 (BYOL vs License Included) in the same bullet. Fix: a different 3.3.s3 point.
+  - 0272: duplicates d3-0003 (Athena on S3 logs a few times a month).
+  - 0273: d2-0130 (DynamoDB plus OpenSearch for full-text search) gives it away. Also cite the OpenSearch FAQs, not what-is.html.
+  - 0274: duplicates d2-0125 (sessions in ElastiCache).
+  - 0275: the TTL half duplicates 0243, and the CloudFront half duplicates d2-0230 and 0277.
+  - 0277: duplicates d2-0230 (S3 site + CloudFront + OAC). The OAC source is fine.
+  - 0278: duplicates d2-0120 (Global Accelerator static IPs and Region failover).
+  - 0279: duplicates d2-0176 (cache policy). whyWrong a is false: price class does choose which edge locations serve the distribution.
+  - 0281: near-identical to d2-0131 (longest prefix match).
+  - Fix for each duplicate: rewrite on a 3.3 or 3.4 decision the bank doesn't test yet.
+- Batch T cards held (draft), 36:
+  - Definition clozes fail guide section 7 because the blank must hide the fitting feature's name inside a client-need sentence: 0663, 0666, 0668, 0670, 0671, 0673, 0674 (also hides a unit, ACUs), 0675, 0679, 0682, 0683, 0685, 0686, 0690, 0691, 0697, 0701, 0703 and 0705. Fix: recast each as "To <client need>, use {{c1::feature}}". Where the point is already in the bank (0675 vs 0558, 0686 vs d2-0177, 0705 vs d2-0131), pick a new decision.
+  - Recall basics that aren't asked as a choice between confusable options: 0665 (yes/no), 0672, 0677, 0678, 0680, 0681, 0687, 0689, 0693 and 0694. Fix: re-ask each as "<need>. A or B?". For example, 0680 becomes "DMS Serverless or a provisioned replication instance?".
+  - Duplicates of published cards: 0664 (0443 Multi-AZ, and its Aurora alternative is 0432), 0676 (0027 and 0558, RDS Proxy for Lambda connections), 0692 (0206, BYOL), 0695 (0030, 0124 and 0323, Neptune), 0700 (0129, CloudFront vs Global Accelerator), 0702 (0075, CloudFront Functions vs Lambda@Edge) and 0704 (0003 and 0134, network ACL stateless with deny rules). Fix: retire each card or move it to a new decision.
+- Checks (real output):
+  - content:bundle wrote 611 published cards and 655 published questions.
+  - content:check: questions 704 (published 655, draft 49), cards 705, bullets at published minimum 172/189, confusable groups 32/32, 0 errors, 4 warnings (17 bullets under the question minimum, 33 under the card minimum, 38 with mismatched counts, and 7 scenario cards without alternatives, all from earlier batches).
+  - content:nearcopy: 704 candidates, reject 0, review 0.
+  - Card near-copy on the 58 Batch Q and T cards: reject 0, review 0.
+  - npm test -- --testTimeout=20000: 16 files and 198 tests passed.

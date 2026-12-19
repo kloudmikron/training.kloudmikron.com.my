@@ -6,11 +6,11 @@ front: "A product search needs full-text queries with relevance ranking. Which f
 back: "OpenSearch Service. DynamoDB is built for key-based lookups, not full-text relevance search."
 hint: null
 services: ["Amazon OpenSearch Service", "Amazon DynamoDB"]
-sources: ["https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"]
+sources: ["https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html", "https://aws.amazon.com/opensearch-service/faqs/"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-20
-reviewedAt: null
+reviewedAt: "2026-12-20"

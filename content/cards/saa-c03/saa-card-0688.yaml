@@ -6,11 +6,11 @@ front: "An order system needs multi-table joins and foreign keys. Which fits: Am
 back: "Aurora, a relational database. DynamoDB is built for access by key and has no joins."
 hint: null
 services: ["Amazon Aurora", "Amazon DynamoDB"]
-sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html", "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-20
-reviewedAt: null
+reviewedAt: "2026-12-20"

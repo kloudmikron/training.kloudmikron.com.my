@@ -9,8 +9,8 @@ services: ["Amazon EKS"]
 sources: ["https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html", "https://docs.aws.amazon.com/eks/latest/best-practices/karpenter.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"
