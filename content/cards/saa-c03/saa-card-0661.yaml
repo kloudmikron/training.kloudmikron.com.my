@@ -1,0 +1,16 @@
+id: saa-card-0661
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.s4"
+type: cloze
+front: "The memory setting of an AWS Lambda function can be set from 128 MB up to {{c1::10,240 MB}}, and CPU power rises with it."
+back: "10,240 MB (10 GB). Lambda allocates CPU in proportion to memory."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

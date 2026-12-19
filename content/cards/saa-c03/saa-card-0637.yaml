@@ -1,0 +1,16 @@
+id: saa-card-0637
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.s2"
+type: basic
+front: "What is the largest size of a single object in Amazon S3?"
+back: "5 TB. A single PUT can upload up to 5 GB, so larger objects need multipart upload."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

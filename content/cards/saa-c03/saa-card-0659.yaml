@@ -1,0 +1,16 @@
+id: saa-card-0659
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.2.s3"
+type: cloze
+front: "AWS gives a {{c1::two-minute}} notice before it interrupts an Amazon EC2 Spot Instance."
+back: "Two minutes. The notice is available in the instance metadata and as an EventBridge event."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

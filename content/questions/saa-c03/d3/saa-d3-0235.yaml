@@ -1,0 +1,44 @@
+id: "saa-d3-0235"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s3"
+services:
+  - "Amazon EC2"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company wants to cut the cost of its compute by using Amazon EC2 Spot Instances. The company must pick the workloads that can handle an instance being interrupted at short notice. Which workloads are suited to Spot Instances? (Select TWO.)"
+options:
+  - id: "a"
+    text: "A single database server that has no standby and holds the only copy of the data"
+  - id: "b"
+    text: "A licensed application that is tied to one instance's identity and cannot be restarted elsewhere"
+  - id: "c"
+    text: "A fleet of stateless workers that process image-resize jobs from a queue"
+  - id: "d"
+    text: "A fault-tolerant batch analysis that saves its progress and can be restarted"
+  - id: "e"
+    text: "A payment gateway that must answer every request without any capacity gaps"
+correct:
+  - "c"
+  - "d"
+explanation: "Spot Instances use spare EC2 capacity at a discount, and AWS can reclaim them with a two-minute notice. They suit stateless, fault-tolerant and flexible workloads such as queue workers and restartable batch jobs."
+whyWrong:
+  a: "An interruption would stop the database, and the data on it could be lost."
+  b: "The application could not move to a new instance after an interruption."
+  e: "Spot capacity can be taken back, so the gateway could not promise steady capacity."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"
+tags:
+  - "ec2"
+  - "spot"
+  - "cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,16 @@
+id: saa-card-0647
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.k5"
+type: cloze
+front: "By default, an AWS account can run up to {{c1::1,000}} concurrent AWS Lambda executions per Region across all its functions."
+back: "1,000. The quota can be raised by request, and reserved concurrency sets a share for one function."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

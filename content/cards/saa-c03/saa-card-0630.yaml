@@ -1,0 +1,16 @@
+id: saa-card-0630
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.k2"
+type: scenario
+front: "A client wants a low-cost place to keep raw data files for later analysis by several services, with no capacity to plan. What storage should it choose?"
+back: "Amazon S3. It stores any amount of data as objects, and analytics services read from buckets directly."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

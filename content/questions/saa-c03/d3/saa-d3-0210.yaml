@@ -1,0 +1,40 @@
+id: "saa-d3-0210"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.s1"
+services:
+  - "Amazon EBS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company uses an Amazon EBS General Purpose SSD (gp2) volume of 200 GiB for a database. The database needs 6,000 IOPS, which the volume cannot deliver at that size. The company wants to meet the IOPS need without increasing the volume size and at the lowest cost. What should the company do?"
+options:
+  - id: "a"
+    text: "Change the volume type to io2 and provision 6,000 IOPS"
+  - id: "b"
+    text: "Increase the gp2 volume to a size that gives 6,000 IOPS"
+  - id: "c"
+    text: "Create a RAID 0 array of four 50 GiB st1 volumes"
+  - id: "d"
+    text: "Change the volume type to gp3 and provision 6,000 IOPS"
+correct:
+  - "d"
+explanation: "With gp3 volumes, IOPS and throughput are set independently of the volume size. A gp3 volume has a baseline of 3,000 IOPS, and the company can provision more for an additional fee."
+whyWrong:
+  a: "io2 can deliver the IOPS, but it costs more than gp3 for a requirement that gp3 can meet."
+  b: "gp2 IOPS depend on size, so the company would pay for storage capacity that it does not need."
+  c: "st1 is a throughput-optimized HDD volume type, and it does not give the IOPS that a database needs."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+tags:
+  - "ebs"
+  - "gp3"
+  - "iops"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

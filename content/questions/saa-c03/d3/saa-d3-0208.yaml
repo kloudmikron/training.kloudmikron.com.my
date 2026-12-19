@@ -1,0 +1,45 @@
+id: "saa-d3-0208"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k3"
+services:
+  - "Amazon EBS"
+  - "Amazon EC2"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs a database on an Amazon EC2 instance. The data lives on a separate Amazon EBS data volume. The company plans to replace the instance, and the data must still be available after the old instance is terminated. Which actions should a solutions architect take? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Attach the volume to the replacement instance in a different Availability Zone"
+  - id: "b"
+    text: "Turn off the delete on termination setting for the data volume"
+  - id: "c"
+    text: "Copy the database files to the instance store volume of the replacement instance"
+  - id: "d"
+    text: "Attach the volume to the replacement instance in the same Availability Zone"
+  - id: "e"
+    text: "Mount the volume on the replacement instance as an Amazon EFS file system"
+correct:
+  - "b"
+  - "d"
+explanation: "An EBS data volume is not deleted when its instance is terminated, unless delete on termination is turned on for that volume, and the setting can be changed. The volume can then be attached to another instance in the same Availability Zone."
+whyWrong:
+  a: "An EBS volume can be attached only to an instance in the same Availability Zone as the volume."
+  c: "Instance store data is lost when an instance stops or is terminated, so it would not protect the data."
+  e: "An EBS volume is block storage and cannot be mounted as an EFS file system."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-attaching-volume.html"
+tags:
+  - "ebs"
+  - "block-storage"
+  - "persistence"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

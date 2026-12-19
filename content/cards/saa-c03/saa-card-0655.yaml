@@ -1,0 +1,16 @@
+id: saa-card-0655
+deck: "SAA-C03/d3/Amazon EventBridge"
+bullet: "3.2.s1"
+type: scenario
+front: "A client wants services to react only to the events that match their own conditions, with a producer that does not know its consumers. What should it use?"
+back: "An Amazon EventBridge event bus with a rule and an event pattern for each consumer. Rules route matching events to their targets."
+hint: null
+services: ["Amazon EventBridge"]
+sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

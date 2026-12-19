@@ -1,0 +1,41 @@
+id: "saa-d3-0233"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s2"
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Amazon CloudWatch"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a batch application on an Auto Scaling group. When CPU utilization is slightly above 60 percent, the company wants to add 1 instance. When it is far above 80 percent, the company wants to add 4 instances at once. Which scaling policy type meets these requirements?"
+options:
+  - id: "a"
+    text: "Scheduled scaling with actions that run at fixed times of the day"
+  - id: "b"
+    text: "Step scaling with step adjustments set for each alarm range"
+  - id: "c"
+    text: "Predictive scaling in forecast and scale mode with a daily pattern"
+  - id: "d"
+    text: "Target tracking with a target value of 60 percent for average CPU"
+correct:
+  - "b"
+explanation: "Step scaling policies respond to a CloudWatch alarm with step adjustments, so the number of instances that are added or removed depends on how far the metric is from the alarm threshold."
+whyWrong:
+  a: "Scheduled scaling changes capacity at set times and does not react to the size of a metric breach."
+  c: "Predictive scaling forecasts load from history. It does not apply different steps to different metric levels."
+  d: "Target tracking keeps a metric near a target, and the company cannot set how many instances to add at each level."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+tags:
+  - "auto-scaling"
+  - "step-scaling"
+  - "cloudwatch"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

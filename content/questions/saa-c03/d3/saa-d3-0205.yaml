@@ -1,0 +1,40 @@
+id: "saa-d3-0205"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k2"
+services:
+  - "Amazon FSx"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company is moving a data set to AWS. Linux servers must read and write the data over NFS, and Windows servers must read and write the same files over SMB. The company wants a single managed file system for both and does not want to keep two copies of the data. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon EFS file system and mount it on both the Linux and the Windows servers"
+  - id: "b"
+    text: "Create an Amazon FSx for Windows File Server file system and mount its shares on the Linux servers"
+  - id: "c"
+    text: "Create an Amazon FSx for Lustre file system and export it to the Windows servers over SMB"
+  - id: "d"
+    text: "Create an Amazon FSx for NetApp ONTAP file system and give both server groups access to its volumes"
+correct:
+  - "d"
+explanation: "Amazon FSx for NetApp ONTAP supports the NFS, SMB and iSCSI protocols on the same file system. Linux and Windows clients can reach the same data, so only one copy is needed."
+whyWrong:
+  a: "EFS supports the NFS protocol for Linux clients, and Windows servers cannot use it over SMB."
+  b: "FSx for Windows File Server serves the SMB protocol, so the Linux servers could not use NFS to reach the data."
+  c: "FSx for Lustre serves Linux clients through the Lustre client and does not offer SMB shares."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+tags:
+  - "fsx"
+  - "ontap"
+  - "multi-protocol"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

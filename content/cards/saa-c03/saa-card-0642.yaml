@@ -1,0 +1,16 @@
+id: saa-card-0642
+deck: "SAA-C03/d3/AWS global infrastructure"
+bullet: "3.2.k2"
+type: cloze
+front: "Each AWS Region has at least {{c1::three}} Availability Zones."
+back: "Three. Availability Zones in a Region are physically separate and connected with low-latency links."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

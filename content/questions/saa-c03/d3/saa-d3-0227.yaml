@@ -1,0 +1,41 @@
+id: "saa-d3-0227"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k6"
+services:
+  - "Amazon EKS"
+  - "AWS Fargate"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on Amazon EKS that uses managed node groups. The operations team spends time patching and scaling the worker nodes. The team wants Kubernetes pods to run without managing any worker nodes. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an AWS Fargate profile for the pods' namespace"
+  - id: "b"
+    text: "Move the node groups to larger Amazon EC2 instance types"
+  - id: "c"
+    text: "Add a Cluster Autoscaler to the managed node groups"
+  - id: "d"
+    text: "Move the pods to Amazon ECS on Amazon EC2 instances"
+correct:
+  - "a"
+explanation: "With AWS Fargate on Amazon EKS, a Fargate profile selects the pods that run on Fargate. Each pod gets its own compute, so there are no worker nodes to provision, patch or scale."
+whyWrong:
+  b: "Larger instances still need patching and scaling by the team."
+  c: "The autoscaler adds and removes nodes. The team would still manage the node groups and their AMIs."
+  d: "ECS on EC2 also has instances that the team has to patch and scale."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
+tags:
+  - "eks"
+  - "fargate"
+  - "serverless-containers"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

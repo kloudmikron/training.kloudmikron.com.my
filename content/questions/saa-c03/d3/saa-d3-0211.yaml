@@ -1,0 +1,44 @@
+id: "saa-d3-0211"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.s1"
+services:
+  - "Amazon S3"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company in Singapore runs an application that uploads 6 GB video files over the internet to an Amazon S3 bucket in us-east-1. Uploads are slow, and a failed upload has to restart from the beginning. Which actions will improve upload speed and reliability? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Use multipart upload so that each part can be uploaded in parallel and retried alone"
+  - id: "b"
+    text: "Turn on S3 Versioning for the bucket"
+  - id: "c"
+    text: "Change the objects to the S3 Standard-IA storage class"
+  - id: "d"
+    text: "Turn on S3 Transfer Acceleration for the bucket and upload through its endpoint"
+  - id: "e"
+    text: "Create a second bucket in ap-southeast-1 and replicate each object back to us-east-1"
+correct:
+  - "a"
+  - "d"
+explanation: "Multipart upload splits a large object into parts that upload in parallel, and a failed part can be retried without restarting the whole upload. S3 Transfer Acceleration routes uploads to the nearest AWS edge location and then over the AWS network, which helps with long distances."
+whyWrong:
+  b: "Versioning keeps old object versions. It does not change upload speed or let a failed upload resume."
+  c: "A storage class affects cost and retrieval. It does not change how fast data uploads."
+  e: "The upload still has to finish before replication starts, and replication adds cost without making the first upload faster or resumable."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+tags:
+  - "s3"
+  - "multipart-upload"
+  - "transfer-acceleration"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,16 @@
+id: saa-card-0648
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.k5"
+type: cloze
+front: "An AWS Lambda function can mount an {{c1::Amazon EFS}} file system to share data between invocations and between functions."
+back: "Amazon EFS. The function must be connected to the VPC where the file system has a mount target."
+hint: null
+services: ["AWS Lambda","Amazon EFS"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem-efs.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

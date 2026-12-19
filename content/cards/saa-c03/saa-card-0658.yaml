@@ -1,0 +1,16 @@
+id: saa-card-0658
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.2.s3"
+type: basic
+front: "What does each of these EC2 instance family letters stand for: C, R, M and T?"
+back: "C: compute optimized. R: memory optimized. M: general purpose. T: burstable general purpose."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

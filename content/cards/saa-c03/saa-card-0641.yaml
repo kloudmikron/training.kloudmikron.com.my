@@ -1,0 +1,16 @@
+id: saa-card-0641
+deck: "SAA-C03/d3/AWS Local Zones"
+bullet: "3.2.k2"
+type: cloze
+front: "Before a client can create resources in an AWS Local Zone, it must {{c1::opt in}} to the Local Zone."
+back: "Opt in. After that it can create a subnet in the Local Zone and launch resources there."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/local-zones/latest/ug/getting-started.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

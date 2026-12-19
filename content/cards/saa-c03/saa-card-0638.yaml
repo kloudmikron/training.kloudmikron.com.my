@@ -1,0 +1,16 @@
+id: saa-card-0638
+deck: "SAA-C03/d3/Amazon EBS"
+bullet: "3.1.s2"
+type: basic
+front: "What is the maximum size of one Amazon EBS SSD volume, for example gp3 or io2?"
+back: "64 TiB. A larger data set needs several volumes or a different service."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

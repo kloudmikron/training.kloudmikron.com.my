@@ -1,0 +1,39 @@
+id: "saa-d3-0237"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s4"
+services:
+  - "AWS Lambda"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An AWS Lambda function reads a large file from Amazon S3 and runs an analysis that takes about 45 seconds. The function uses the default configuration and fails after 3 seconds with a timeout error. The company wants the function to finish its work. What should a solutions architect do?"
+options:
+  - id: "a"
+    text: "Increase the function's timeout setting above 45 seconds"
+  - id: "b"
+    text: "Increase the function's reserved concurrency to a higher number"
+  - id: "c"
+    text: "Add an Amazon SQS queue in front of the function to buffer events"
+  - id: "d"
+    text: "Turn on Lambda SnapStart for the function version"
+correct:
+  - "a"
+explanation: "The Lambda timeout is the longest time that one invocation can run before Lambda stops it. The default is 3 seconds, and it can be set to a higher value up to the maximum."
+whyWrong:
+  b: "Reserved concurrency limits how many copies run at once, and it does not change how long one invocation can run."
+  c: "A queue changes how events arrive. Each invocation still stops at the timeout."
+  d: "SnapStart shortens start-up time, and the function would still stop at the timeout."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+tags:
+  - "lambda"
+  - "timeout"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

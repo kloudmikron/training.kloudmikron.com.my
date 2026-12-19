@@ -1,0 +1,45 @@
+id: "saa-d3-0216"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k1"
+services:
+  - "Amazon EMR"
+  - "Amazon S3"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs a nightly Apache Spark job on an Amazon EMR cluster on Amazon EC2. The cluster runs all day, but the job needs it for only three hours. The job can be rerun if a node is lost. The company wants to cut the cost of the cluster without losing the job's input and output data. Which actions should a solutions architect take? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Run the primary node on a Spot Instance"
+  - id: "b"
+    text: "Keep the data only on HDFS and stop the instances after the job ends"
+  - id: "c"
+    text: "Run the task nodes on Spot Instances"
+  - id: "d"
+    text: "Add more core nodes on On-Demand Instances to finish faster"
+  - id: "e"
+    text: "Store the input and output data in Amazon S3 and terminate the cluster when the job ends"
+correct:
+  - "c"
+  - "e"
+explanation: "Task nodes run tasks but hold no HDFS data, so Spot Instances are a safe way to save money for them. Keeping the data in Amazon S3 separates storage from compute, so the cluster can be terminated after the job without losing data."
+whyWrong:
+  a: "The primary node manages the cluster, so a Spot interruption could end the whole cluster."
+  b: "HDFS storage on a cluster is ephemeral. The data is lost when the cluster is terminated."
+  d: "More On-Demand nodes raise the hourly cost, and the cluster would still run when the job is finished."
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-instances-guidelines.html"
+tags:
+  - "emr"
+  - "spot"
+  - "transient-cluster"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

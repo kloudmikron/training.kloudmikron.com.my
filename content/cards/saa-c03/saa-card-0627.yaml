@@ -1,0 +1,16 @@
+id: saa-card-0627
+deck: "SAA-C03/d3/AWS DataSync"
+bullet: "3.1.k1"
+type: scenario
+front: "A client must move data from an on-premises NFS server to Amazon EFS once, over a network link, and wants a managed service that handles scheduling, retries and data verification. What should it use?"
+back: "AWS DataSync. An agent on premises reads the NFS data, and a task copies it to the EFS file system with verification."
+hint: null
+services: ["AWS DataSync","Amazon EFS"]
+sources: ["https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

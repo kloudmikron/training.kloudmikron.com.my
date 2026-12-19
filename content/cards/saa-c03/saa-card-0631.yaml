@@ -1,0 +1,16 @@
+id: saa-card-0631
+deck: "SAA-C03/d3/Storage types"
+bullet: "3.1.k3"
+type: basic
+front: "Which AWS service is the main example of each storage type: object, file and block?"
+back: "Object: Amazon S3. File: Amazon EFS (and Amazon FSx). Block: Amazon EBS."
+hint: null
+services: ["Amazon S3","Amazon EFS","Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

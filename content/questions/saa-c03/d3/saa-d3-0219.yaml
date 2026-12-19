@@ -1,0 +1,40 @@
+id: "saa-d3-0219"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k3"
+services:
+  - "Amazon SQS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company has worker instances that poll an Amazon SQS standard queue. The queue is often empty, and most of the receive requests return no messages, which increases cost. The company wants to cut the number of empty responses without changing the workers' processing logic. What should a solutions architect do?"
+options:
+  - id: "a"
+    text: "Switch the queue to a FIFO queue that keeps messages in order"
+  - id: "b"
+    text: "Set the queue's receive message wait time to 20 seconds"
+  - id: "c"
+    text: "Set the queue's visibility timeout to 12 hours for all of its messages"
+  - id: "d"
+    text: "Turn on server-side encryption for the queue with an AWS KMS key"
+correct:
+  - "b"
+explanation: "With long polling, a receive request waits until a message arrives or the wait time ends, up to 20 seconds. This lowers the number of empty responses compared with short polling and reduces cost."
+whyWrong:
+  a: "A FIFO queue keeps message order. Its receive requests also return empty when there are no messages."
+  c: "The visibility timeout hides messages that are being processed. It does not change how many empty responses the workers receive."
+  d: "Encryption protects message data. It has no effect on empty responses."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+tags:
+  - "sqs"
+  - "long-polling"
+  - "cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

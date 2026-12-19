@@ -1,0 +1,16 @@
+id: saa-card-0634
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.s1"
+type: basic
+front: "How does Amazon S3 Transfer Acceleration speed up transfers over long distances?"
+back: "Data goes first to the nearest Amazon CloudFront edge location, then travels to the bucket over the AWS network."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

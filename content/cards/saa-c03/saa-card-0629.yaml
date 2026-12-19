@@ -1,0 +1,16 @@
+id: saa-card-0629
+deck: "SAA-C03/d3/Amazon FSx"
+bullet: "3.1.k2"
+type: cloze
+front: "Amazon FSx for OpenZFS gives Linux workloads managed file storage over {{c1::NFS}}, with snapshots and clones."
+back: "NFS. It is built on the OpenZFS file system."
+hint: null
+services: ["Amazon FSx"]
+sources: ["https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

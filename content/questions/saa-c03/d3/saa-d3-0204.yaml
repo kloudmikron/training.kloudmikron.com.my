@@ -1,0 +1,41 @@
+id: "saa-d3-0204"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k2"
+services:
+  - "Amazon S3"
+  - "Amazon Athena"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company collects log files and clickstream data from many applications. The company wants one central repository that holds any amount of data, charges only for the storage that is used, and can be queried in place by Amazon Athena and Amazon EMR. Which storage service should the company use?"
+options:
+  - id: "a"
+    text: "Amazon EBS General Purpose SSD volumes"
+  - id: "b"
+    text: "Amazon EC2 instance store volumes"
+  - id: "c"
+    text: "Amazon S3"
+  - id: "d"
+    text: "Amazon FSx for Windows File Server"
+correct:
+  - "c"
+explanation: "Amazon S3 is object storage with virtually unlimited capacity. Analytics services such as Athena and EMR read data directly from S3 buckets, and a bucket is a common base for a data lake."
+whyWrong:
+  a: "An EBS volume attaches to one instance in one Availability Zone and has a fixed size, so it does not suit a shared repository for analytics services."
+  b: "Instance store data is lost when the instance stops or fails, and the services could not query it in place."
+  d: "It provides SMB file shares with provisioned capacity. Athena queries data in S3 and not in file shares."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+tags:
+  - "s3"
+  - "data-lake"
+  - "use-cases"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

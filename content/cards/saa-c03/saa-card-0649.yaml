@@ -1,0 +1,16 @@
+id: saa-card-0649
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.k5"
+type: basic
+front: "What is the maximum payload size for a synchronous AWS Lambda invocation?"
+back: "6 MB for the request and 6 MB for the response. Larger data should go through a service such as Amazon S3."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,16 @@
+id: saa-card-0654
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.s1"
+type: cloze
+front: "Amazon SQS standard queues support a {{c1::nearly unlimited}} number of API calls per second, so producers and consumers can scale independently."
+back: "Nearly unlimited. FIFO queues have quotas on throughput."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

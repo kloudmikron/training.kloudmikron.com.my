@@ -1,0 +1,16 @@
+id: saa-card-0640
+deck: "SAA-C03/d3/Amazon EMR"
+bullet: "3.2.k1"
+type: scenario
+front: "A client wants to run Spark jobs on a schedule with no cluster to size or manage. Which option fits?"
+back: "Amazon EMR Serverless. The client submits jobs, and the service provides and scales the resources."
+hint: null
+services: ["Amazon EMR"]
+sources: ["https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

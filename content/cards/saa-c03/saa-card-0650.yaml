@@ -1,0 +1,16 @@
+id: saa-card-0650
+deck: "SAA-C03/d3/Amazon ECS"
+bullet: "3.2.k6"
+type: basic
+front: "How do Amazon ECS and Amazon EKS differ as container orchestrators?"
+back: "ECS is the AWS-native orchestrator with its own API and task definitions. EKS runs Kubernetes, so clients can use Kubernetes tools and manifests."
+hint: null
+services: ["Amazon ECS","Amazon EKS"]
+sources: ["https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

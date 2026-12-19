@@ -1,0 +1,16 @@
+id: saa-card-0660
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.2.s3"
+type: cloze
+front: "A spread placement group can have at most {{c1::seven}} running instances per Availability Zone, and each instance runs on separate hardware."
+back: "Seven per Availability Zone for each group."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

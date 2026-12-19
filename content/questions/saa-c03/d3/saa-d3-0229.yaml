@@ -1,0 +1,41 @@
+id: "saa-d3-0229"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s1"
+services:
+  - "Amazon EventBridge"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's order service must notify several other services when an order is placed. Each service needs only the events that match its own rules, such as orders over a certain value or from a certain country. The company wants to add new consumers later without changing the order service. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Have the order service call each consumer's API directly and skip the ones that do not match"
+  - id: "b"
+    text: "Write each event to an Amazon S3 bucket and have the consumers list the bucket on a schedule"
+  - id: "c"
+    text: "Send the events to an Amazon EventBridge event bus and create a rule with an event pattern for each consumer"
+  - id: "d"
+    text: "Send the events to an Amazon SQS standard queue that all consumers read from"
+correct:
+  - "c"
+explanation: "Amazon EventBridge receives events on an event bus, and rules with event patterns match the events and route them to targets. Producers and consumers are decoupled, and a new consumer needs only a new rule."
+whyWrong:
+  a: "The order service would know every consumer and would have to change when a consumer is added."
+  b: "Consumers would poll and sort through all the events themselves, which adds delay and code."
+  d: "Each message is read by one consumer, so the others would not see it, and a queue cannot filter events by content."
+sources:
+  - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+  - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html"
+tags:
+  - "eventbridge"
+  - "decoupling"
+  - "event-driven"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

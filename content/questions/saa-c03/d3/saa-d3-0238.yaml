@@ -1,0 +1,41 @@
+id: "saa-d3-0238"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s4"
+services:
+  - "AWS Lambda"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a stateless AWS Lambda function written in Python that has no native x86 libraries. The company wants to lower the function's cost for each invocation without changing its code. Which change meets this requirement?"
+options:
+  - id: "a"
+    text: "Change the function's runtime to a container image"
+  - id: "b"
+    text: "Change the function's architecture to arm64"
+  - id: "c"
+    text: "Increase the function's memory to the maximum"
+  - id: "d"
+    text: "Turn on provisioned concurrency for the function"
+correct:
+  - "b"
+explanation: "Lambda functions can run on x86_64 or on arm64, which uses AWS Graviton2 processors. For many workloads, arm64 gives better price performance and a lower duration price, and Python code without native x86 libraries needs no change."
+whyWrong:
+  a: "A container image changes how the function is packaged and does not lower the price of each invocation."
+  c: "More memory raises the price for each millisecond. It can only lower the total cost when the function becomes much faster."
+  d: "Provisioned concurrency adds a charge for the environments that are kept ready."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html"
+tags:
+  - "lambda"
+  - "arm64"
+  - "graviton"
+  - "cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

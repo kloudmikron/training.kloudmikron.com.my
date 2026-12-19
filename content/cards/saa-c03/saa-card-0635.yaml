@@ -1,0 +1,16 @@
+id: saa-card-0635
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.s1"
+type: scenario
+front: "A client's application downloads a very large object from Amazon S3 with one request and is slow. How can it raise the download speed?"
+back: "Fetch byte ranges of the object with parallel requests. Each request uses the Range header, and the application puts the parts together."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

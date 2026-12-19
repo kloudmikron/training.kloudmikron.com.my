@@ -1,0 +1,40 @@
+id: "saa-d3-0215"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k1"
+services:
+  - "Amazon EMR"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs Apache Spark jobs on a schedule. The jobs run for 20 minutes at a time, and the company does not want to choose, provision or manage clusters or instances. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "An Amazon EMR cluster on Amazon EC2 with instance fleets"
+  - id: "b"
+    text: "An AWS Batch compute environment with a job definition for Spark"
+  - id: "c"
+    text: "An Amazon EKS cluster running Spark pods on managed node groups"
+  - id: "d"
+    text: "Amazon EMR Serverless"
+correct:
+  - "d"
+explanation: "Amazon EMR Serverless runs open-source big data frameworks such as Spark without the need to configure, optimize, secure or operate clusters. The company submits jobs, and EMR Serverless provides and scales the resources that the jobs need."
+whyWrong:
+  a: "The company would still choose instance types, size the cluster and manage its life cycle."
+  b: "Batch runs containerized jobs on compute resources. It does not provide a managed Spark runtime."
+  c: "The company would manage the Kubernetes cluster and its worker nodes."
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html"
+tags:
+  - "emr-serverless"
+  - "spark"
+  - "serverless"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

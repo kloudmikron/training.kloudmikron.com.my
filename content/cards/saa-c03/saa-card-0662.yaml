@@ -1,0 +1,16 @@
+id: saa-card-0662
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.s4"
+type: basic
+front: "What is the default timeout of an AWS Lambda function?"
+back: "3 seconds. It can be increased up to the maximum, which is 30 minutes (1,800 seconds)."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

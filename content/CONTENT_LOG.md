@@ -961,3 +961,22 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch R), ok 621.
   - Card adapter near-copy on the 42 new cards: reject 0, review 0, ok 42.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
+
+## Batch S (issue #72) - d3 task 3.1 and 3.2, 2026-12-19
+- Scope: bullets 3.1.k1 to 3.1.k3, 3.1.s1, 3.1.s2, 3.2.k1 to 3.2.k6 and 3.2.s1 to 3.2.s4 (15 bullets). Targets raised to 5 for questions and cards on all 15 rows. Nothing was cut to 4.
+- Added: 38 questions saa-d3-0201 to saa-d3-0238 and 38 cards saa-card-0625 to saa-card-0662. All status draft, author quill. This is 38, not the 44 in the brief: 7 of the topics already had 3 published items, not 2, so filling to 5 needed fewer.
+- Mix: questions 12 easy / 18 medium / 8 hard (32% / 47% / 21%); 8 multi-answer (21%, a little under the 25% aim). Cards: basic, cloze and scenario.
+- Source check: key claims tested by script against the cited AWS pages (proof 0 problems); replaced 404 or stub URLs and trimmed unsupported claims. Scenario cards carry alternatives only where a page confirms them.
+- Giveaway check: correct option is the longest in 9 of 38 questions after rebalancing. Rewrote saa-d3-0205 as an FSx for NetApp ONTAP NFS+SMB question after a 0.52 near-copy score.
+- Risks for Verity:
+  - Page wording was checked by script, not read by a human.
+  - Scenario cards mostly have no alternatives (warning only).
+  - Local Zones and AZ cards use the service tag "Amazon EC2".
+  - Lambda maximum timeout is stated as 30 minutes (1,800 seconds).
+  - FSx File Gateway was deliberately avoided (closed to new customers).
+  - Published items on the same topics were checked for giveaways by reading, not by a tool.
+- Checks:
+  - content:check (links on): 0 errors, 3 warnings.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch S), ok 659.
+  - Card adapter near-copy on the 38 new cards: reject 0, review 0, ok 38.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.

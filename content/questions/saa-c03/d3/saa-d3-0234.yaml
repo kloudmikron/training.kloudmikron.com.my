@@ -1,0 +1,40 @@
+id: "saa-d3-0234"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s3"
+services:
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company wants to train a deep learning model on a large image data set. The training job runs for days and benefits from graphics processing units (GPUs) that run many operations in parallel. Which Amazon EC2 instance category should the company choose?"
+options:
+  - id: "a"
+    text: "Memory optimized instances"
+  - id: "b"
+    text: "Storage optimized instances"
+  - id: "c"
+    text: "Accelerated computing instances"
+  - id: "d"
+    text: "General purpose instances"
+correct:
+  - "c"
+explanation: "Accelerated computing instances use hardware accelerators such as GPUs to run workloads like machine learning training and graphics processing more efficiently than CPUs."
+whyWrong:
+  a: "These instances have a high ratio of memory to vCPU for in-memory databases, and they have no GPUs."
+  b: "These instances give high local disk throughput and IOPS, and they have no GPUs."
+  d: "These instances balance compute, memory and network, and they are not built for GPU workloads."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html"
+tags:
+  - "ec2"
+  - "instance-types"
+  - "gpu"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

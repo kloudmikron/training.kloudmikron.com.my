@@ -1,0 +1,44 @@
+id: "saa-d3-0203"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k1"
+services:
+  - "AWS Storage Gateway"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company has Windows users in a branch office who open shared files over SMB with their Active Directory credentials. The company wants these files stored as objects in Amazon S3, with the most recently used files available from local storage at the branch. A solutions architect has deployed an Amazon S3 File Gateway at the branch. Which actions should the architect take next? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Join the gateway to the company's Active Directory domain"
+  - id: "b"
+    text: "Create an Amazon EFS file system and add a mount target at the branch office"
+  - id: "c"
+    text: "Create an SMB file share on the gateway that is backed by the S3 bucket"
+  - id: "d"
+    text: "Install an AWS DataSync agent and start a task that runs continuously"
+  - id: "e"
+    text: "Configure iSCSI initiators on the users' computers to connect to the gateway"
+correct:
+  - "a"
+  - "c"
+explanation: "An S3 File Gateway can serve SMB file shares whose files are stored as objects in S3. For Active Directory authentication, the gateway joins the domain, and the architect then creates an SMB file share that maps to the bucket. The gateway keeps recently used data in its local cache."
+whyWrong:
+  b: "EFS uses NFS, and the files would not be stored as S3 objects."
+  d: "DataSync copies data between locations. It does not give users a local SMB share with a cache."
+  e: "iSCSI is used by a Volume Gateway. A file gateway serves file protocols and not block volumes."
+sources:
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/CreatingAnSMBFileShare.html"
+tags:
+  - "storage-gateway"
+  - "s3-file-gateway"
+  - "smb"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

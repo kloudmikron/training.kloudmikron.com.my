@@ -1,0 +1,16 @@
+id: saa-card-0633
+deck: "SAA-C03/d3/Amazon EBS"
+bullet: "3.1.s1"
+type: cloze
+front: "Amazon EBS gp3 volumes have a baseline of {{c1::3,000 IOPS}} and 125 MiB/s, whatever the volume size."
+back: "3,000 IOPS and 125 MiB/s. More IOPS and throughput can be provisioned separately from size."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

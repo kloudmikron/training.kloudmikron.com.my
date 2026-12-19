@@ -1,0 +1,16 @@
+id: saa-card-0653
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.s1"
+type: basic
+front: "How long does Amazon SQS keep a message by default, and what is the maximum retention?"
+back: "4 days by default. The retention period can be set from 1 minute up to 14 days."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

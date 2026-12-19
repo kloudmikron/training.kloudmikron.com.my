@@ -1,0 +1,42 @@
+id: "saa-d3-0228"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k6"
+services:
+  - "Amazon EKS"
+  - "IAM"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs many applications as pods on the same Amazon EKS cluster. One application reads from an Amazon S3 bucket, and another writes to an Amazon DynamoDB table. The company wants each application's pods to get only the permissions that they need and wants to avoid giving the permissions to every pod on a node. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Attach a policy with all of the permissions to the IAM role of the worker nodes"
+  - id: "b"
+    text: "Associate a separate IAM role with each application's Kubernetes service account"
+  - id: "c"
+    text: "Store one IAM user's access keys in a Kubernetes secret that all pods read"
+  - id: "d"
+    text: "Put each application in its own AWS account and share the cluster through AWS RAM"
+correct:
+  - "b"
+explanation: "EKS lets pods get their own IAM permissions through a Kubernetes service account, with IAM roles for service accounts or EKS Pod Identity. Each application then gets temporary credentials for only its own role."
+whyWrong:
+  a: "Every pod on a node can use the node role, so each application would get the permissions of all the others."
+  c: "Long-term keys in a shared secret give every application the same permissions and are harder to rotate."
+  d: "This is much more work, and the pods in the cluster would still need a way to get role credentials."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html"
+tags:
+  - "eks"
+  - "iam"
+  - "pod-identity"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

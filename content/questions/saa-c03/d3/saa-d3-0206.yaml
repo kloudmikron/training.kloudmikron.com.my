@@ -1,0 +1,40 @@
+id: "saa-d3-0206"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k2"
+services:
+  - "Amazon FSx"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs an NFS file server on premises that uses the ZFS file system. Linux applications need low-latency access to the data, and the operations team relies on ZFS snapshots and clones. The company wants to move the file server to AWS with the least change to the applications and no servers to manage. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon FSx for OpenZFS file system and mount it over NFS"
+  - id: "b"
+    text: "Create an Amazon FSx for Lustre scratch file system and copy the data into it"
+  - id: "c"
+    text: "Create an Amazon EFS file system with Max I/O performance mode and mount it over NFS"
+  - id: "d"
+    text: "Run a ZFS file server on an Amazon EC2 instance that uses Amazon EBS volumes"
+correct:
+  - "a"
+explanation: "Amazon FSx for OpenZFS is a fully managed file system that is built on the OpenZFS file system. It is accessed over NFS and supports snapshots and clones, so ZFS-based Linux workloads can move with little change."
+whyWrong:
+  b: "FSx for Lustre is built for high-performance computing workloads. It is not ZFS and has no ZFS snapshots or clones."
+  c: "EFS provides NFS access but is not ZFS, so the team could not keep using ZFS snapshots and clones."
+  d: "This works, but the company would manage the instance, the volumes and the file server software, which it wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html"
+tags:
+  - "fsx"
+  - "openzfs"
+  - "nfs"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,42 @@
+id: "saa-d3-0201"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k1"
+services:
+  - "AWS DataSync"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company has 40 TB of data on an on-premises NFS server. The company wants to copy the data to Amazon S3 over its AWS Direct Connect connection, repeat the copy every night, and confirm that the data arrives intact. The company wants to avoid writing and running its own transfer scripts. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Deploy a DataSync agent on premises and schedule a task from the NFS location to S3"
+  - id: "b"
+    text: "Deploy an AWS Storage Gateway Tape Gateway and copy the files to virtual tapes every night"
+  - id: "c"
+    text: "Mount the NFS share on an Amazon EC2 instance and run a script that calls aws s3 cp each night"
+  - id: "d"
+    text: "Create an Amazon EFS file system and mount the NFS server's export on the EFS mount targets"
+correct:
+  - "a"
+explanation: "AWS DataSync is a managed transfer service. An on-premises agent reads from the NFS location, and a task can run on a schedule and verify the data that it transferred."
+whyWrong:
+  b: "A Tape Gateway presents a virtual tape library to backup software. It is not a way to copy NFS files into S3 objects on a schedule."
+  c: "This works, but the company would write and operate the script and handle retries and verification itself, which it wants to avoid."
+  d: "EFS cannot pull data from an on-premises NFS server. It is a separate file system, and the data would still need a copy tool."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html"
+tags:
+  - "datasync"
+  - "hybrid"
+  - "migration"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

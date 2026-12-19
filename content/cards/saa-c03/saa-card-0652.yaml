@@ -1,0 +1,16 @@
+id: saa-card-0652
+deck: "SAA-C03/d3/Amazon ECR"
+bullet: "3.2.k6"
+type: cloze
+front: "Amazon {{c1::ECR}} (Elastic Container Registry) is the AWS service that stores and serves container images for Amazon ECS and Amazon EKS."
+back: "ECR, a managed registry that is compatible with Docker and OCI images."
+hint: null
+services: ["Amazon ECR"]
+sources: ["https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

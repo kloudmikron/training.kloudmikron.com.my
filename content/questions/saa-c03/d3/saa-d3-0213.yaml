@@ -1,0 +1,40 @@
+id: "saa-d3-0213"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.s2"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company expects its image archive to grow from 20 TB to several petabytes over the next three years. Applications read and write the images through an HTTP API, and the company does not want to re-architect the storage or move data between systems as the archive grows. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Store the images on Amazon EBS volumes and add volumes as the archive grows"
+  - id: "b"
+    text: "Store the images as objects in Amazon S3 buckets"
+  - id: "c"
+    text: "Store the images on instance store volumes with a bigger instance type"
+  - id: "d"
+    text: "Store the images on a single Amazon EBS io2 volume of the maximum size"
+correct:
+  - "b"
+explanation: "Amazon S3 has no limit on the total number of objects or the amount of data in a bucket, and applications access the data through an API. The storage grows with the data without any change by the company."
+whyWrong:
+  a: "A volume is attached to an instance, has a maximum size, and the company would manage the file systems and the data placement across volumes."
+  c: "Instance store capacity is limited by the instance type, and the data is lost when the instance stops."
+  d: "The volume has a maximum size and cannot be reached over an HTTP API. The archive would outgrow it."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+tags:
+  - "s3"
+  - "scalability"
+  - "object-storage"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

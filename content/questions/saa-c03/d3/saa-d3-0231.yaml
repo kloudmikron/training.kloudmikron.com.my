@@ -1,0 +1,45 @@
+id: "saa-d3-0231"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s1"
+services:
+  - "AWS Lambda"
+  - "Amazon SQS"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "An AWS Lambda function processes batches of messages from an Amazon SQS queue. One malformed message in a batch makes the function fail, so the whole batch becomes visible again and is retried. The same message keeps blocking the messages next to it. Which changes will stop one bad message from repeatedly blocking the others? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Increase the queue's message retention period to 14 days"
+  - id: "b"
+    text: "Configure the function's event source mapping to report batch item failures"
+  - id: "c"
+    text: "Set up a dead-letter queue on the source queue with a maximum receive count"
+  - id: "d"
+    text: "Change the queue to a FIFO queue and use one message group for all messages"
+  - id: "e"
+    text: "Increase the batch size to 1,000 messages"
+correct:
+  - "b"
+  - "c"
+explanation: "With partial batch responses, the function returns only the failed message IDs, so Lambda deletes the successful messages and retries only the bad one. A dead-letter queue with a maximum receive count moves a message that keeps failing out of the source queue."
+whyWrong:
+  a: "A longer retention keeps messages longer, including the bad one, and does not stop retries."
+  d: "In one message group, a failing message blocks the messages behind it, which makes the problem worse."
+  e: "A bigger batch means that one failure affects more messages, so it makes the problem worse."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+tags:
+  - "lambda"
+  - "sqs"
+  - "dead-letter-queue"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

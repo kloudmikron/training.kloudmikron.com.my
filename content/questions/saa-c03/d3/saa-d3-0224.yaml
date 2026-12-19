@@ -1,0 +1,40 @@
+id: "saa-d3-0224"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k5"
+services:
+  - "AWS Lambda"
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has a Lambda function that is invoked by Amazon API Gateway and writes to an Amazon RDS database. During traffic spikes, the function scales out so far that the database runs out of connections. The company wants to limit how many copies of the function run at the same time. What should a solutions architect do?"
+options:
+  - id: "a"
+    text: "Increase the function's timeout"
+  - id: "b"
+    text: "Turn on provisioned concurrency for the function"
+  - id: "c"
+    text: "Set reserved concurrency on the function"
+  - id: "d"
+    text: "Increase the function's memory setting"
+correct:
+  - "c"
+explanation: "Reserved concurrency sets the maximum number of concurrent instances for a function and also guarantees that capacity for it. Setting it to a value that the database can support protects the database from too many connections."
+whyWrong:
+  a: "A longer timeout allows each invocation to run longer. It does not limit how many run at once."
+  b: "Provisioned concurrency keeps execution environments ready, and the function can still scale above it."
+  d: "More memory gives the function more CPU. It does not limit concurrent invocations."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+tags:
+  - "lambda"
+  - "reserved-concurrency"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,40 @@
+id: "saa-d3-0232"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s2"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on an Auto Scaling group of Amazon EC2 instances. The company wants the group to add and remove instances automatically so that average CPU utilization stays near 50 percent. The company wants to avoid creating and tuning CloudWatch alarms itself. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create a target tracking policy for average CPU utilization with a target of 50"
+  - id: "b"
+    text: "Create a scheduled action that adds instances at the start of each business day"
+  - id: "c"
+    text: "Create a simple scaling policy and write a CloudWatch alarm for each threshold"
+  - id: "d"
+    text: "Set the desired capacity of the group to the largest expected number of instances"
+correct:
+  - "a"
+explanation: "A target tracking policy keeps a metric near a target value. Amazon EC2 Auto Scaling creates and manages the CloudWatch alarms that the policy needs, and it adds or removes instances as the metric moves."
+whyWrong:
+  b: "A schedule does not react to the actual CPU utilization, which can change at any time."
+  c: "This works, but the company would create and tune the alarms itself, which it wants to avoid."
+  d: "The group would stay at that size and would not follow the load, which wastes money."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+tags:
+  - "auto-scaling"
+  - "target-tracking"
+  - "cpu"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

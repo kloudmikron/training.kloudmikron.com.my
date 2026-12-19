@@ -1,0 +1,16 @@
+id: saa-card-0625
+deck: "SAA-C03/d3/AWS Storage Gateway"
+bullet: "3.1.k1"
+type: cloze
+front: "A Storage Gateway Volume Gateway presents block storage to on-premises applications over the {{c1::iSCSI}} protocol."
+back: "iSCSI. Volume Gateway volumes can run in cached or stored mode, and snapshots are kept as Amazon EBS snapshots."
+hint: null
+services: ["AWS Storage Gateway"]
+sources: ["https://docs.aws.amazon.com/storagegateway/latest/vgw/StorageGatewayConcepts.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

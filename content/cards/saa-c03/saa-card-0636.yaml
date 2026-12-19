@@ -1,0 +1,16 @@
+id: saa-card-0636
+deck: "SAA-C03/d3/Amazon EFS"
+bullet: "3.1.s2"
+type: cloze
+front: "Amazon EFS file systems can grow to {{c1::petabytes}} of data without any capacity planning."
+back: "Petabytes. The file system grows and shrinks automatically as files are added and removed."
+hint: null
+services: ["Amazon EFS"]
+sources: ["https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

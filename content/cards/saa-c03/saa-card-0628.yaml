@@ -1,0 +1,16 @@
+id: saa-card-0628
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.1.k2"
+type: basic
+front: "When is the data on an Amazon EC2 instance store volume lost?"
+back: "When the instance stops, hibernates or terminates, or when the underlying disk fails. The data survives an instance reboot."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null
