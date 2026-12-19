@@ -1,0 +1,39 @@
+id: "saa-d2-0268"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k3"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's VPC has a main route table with a route to an internet gateway. The company created public subnets and associated them with this route table. Later, engineers added database subnets and never associated them with any route table. A review finds that these database subnets now have a route to the internet. The company wants new subnets to be private unless they are explicitly made public. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Delete the internet gateway from the VPC and add a NAT gateway for the public subnets to use instead"
+  - id: "b"
+    text: "Turn off the auto-assign public IPv4 address setting on each new subnet and use only private addresses"
+  - id: "c"
+    text: "Create a network ACL for each database subnet that denies traffic to and from the internet gateway"
+  - id: "d"
+    text: "Move the internet gateway route to a custom route table used only by the public subnets"
+correct:
+  - "d"
+explanation: "A subnet that is not associated with a route table uses the main route table implicitly. If the main table has an internet gateway route, every such subnet is public. Keeping the main route table without that route, and using a custom route table for public subnets, makes new subnets private by default."
+whyWrong:
+  a: "Deleting the gateway removes internet access from the public subnets too, and a NAT gateway does not give public subnets inbound access."
+  b: "The route to the internet gateway stays in place, so an instance that is later given a public address can still be reached from the internet."
+  c: "This leaves the main route table open for every future subnet, so each new subnet needs another manual step to stay private."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html"
+tags:
+  - "route-tables"
+  - "main-route-table"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

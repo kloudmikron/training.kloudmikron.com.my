@@ -1,0 +1,19 @@
+id: saa-card-0620
+deck: "SAA-C03/d2/AWS Backup"
+bullet: "2.2.s6"
+type: scenario
+front: "A client's disaster recovery plan must keep its backups in a separate AWS account, so that a compromise of the production account cannot delete them. What should it set up?"
+back: "An AWS Backup copy rule that copies each backup to a vault in another account in the same organization. The copies are then outside the production account's control."
+hint: null
+services: ["AWS Backup"]
+sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"]
+compares: []
+alternatives:
+  - answer: "A logically air-gapped vault"
+    note: "A secondary AWS Backup vault type with additional security features, but it is a specialized vault that the client sets up and shares for restores."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

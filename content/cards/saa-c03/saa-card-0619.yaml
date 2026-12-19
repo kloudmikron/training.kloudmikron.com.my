@@ -1,0 +1,16 @@
+id: saa-card-0619
+deck: "SAA-C03/d2/Disaster recovery"
+bullet: "2.2.s6"
+type: cloze
+front: "From lowest cost and slowest recovery to highest cost and fastest recovery, the four disaster recovery strategies are: {{c1::backup and restore}}, {{c2::pilot light}}, {{c3::warm standby}} and {{c4::multi-site active/active}}."
+back: "Backup and restore, pilot light, warm standby, then multi-site active/active."
+hint: null
+services: ["AWS Backup"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-19"

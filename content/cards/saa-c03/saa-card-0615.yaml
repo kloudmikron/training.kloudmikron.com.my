@@ -1,0 +1,16 @@
+id: saa-card-0615
+deck: "SAA-C03/d2/Amazon Aurora"
+bullet: "2.2.s4"
+type: basic
+front: "A client adds Aurora Replicas in other Availability Zones. Does that make the data itself more durable, or does it improve something else?"
+back: "It improves availability, not durability. The cluster volume already keeps copies of the data across Availability Zones, and a replica in another zone gives failover a ready instance to promote."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html","https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

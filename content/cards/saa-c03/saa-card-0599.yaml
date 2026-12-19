@@ -1,0 +1,16 @@
+id: saa-card-0599
+deck: "SAA-C03/d2/Elastic Load Balancing"
+bullet: "2.2.k8"
+type: cloze
+front: "Behind an Application Load Balancer, an application finds the original client IP address in the {{c1::X-Forwarded-For}} request header."
+back: "The X-Forwarded-For header. The load balancer adds the client's IP address to it before it sends the request to the target. Otherwise the application sees only the load balancer's address."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

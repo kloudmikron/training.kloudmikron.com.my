@@ -1,0 +1,39 @@
+id: "saa-d2-0267"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k3"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has VPC A, VPC B and VPC C in one Region. The VPCs have non-overlapping CIDR blocks. There is a VPC peering connection between A and B and another between B and C, and the route tables point to them. Instances in VPC A cannot connect to instances in VPC C. Which solution will fix this?"
+options:
+  - id: "a"
+    text: "Add a route in VPC A for the VPC C CIDR block that targets the peering connection with VPC B, and no other change"
+  - id: "b"
+    text: "Add a route in VPC B for the VPC A CIDR block that targets the peering connection with VPC C, and no other change"
+  - id: "c"
+    text: "Create a peering connection between VPC A and VPC C and add routes for the peer CIDR block in both VPCs"
+  - id: "d"
+    text: "Edit the network ACL of the subnets in VPC B to allow all traffic between VPC A and VPC C"
+correct:
+  - "c"
+explanation: "A VPC peering connection is a one-to-one relationship, and transitive peering is not supported. VPC A and VPC C need their own peering connection, with routes to the peer CIDR block in each route table."
+whyWrong:
+  a: "Traffic that enters VPC B from a peer is not forwarded to another peer, because VPC peering does not support transitive routing."
+  b: "VPC B does not forward traffic between its two peers, so this route does not give A a path to C."
+  d: "Network ACLs filter traffic. They cannot make a VPC pass traffic from one peer to another."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+tags:
+  - "vpc-peering"
+  - "route-tables"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

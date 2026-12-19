@@ -1,0 +1,16 @@
+id: saa-card-0584
+deck: "SAA-C03/d2/Amazon Kinesis"
+bullet: "2.1.s7"
+type: basic
+front: "What does Amazon Data Firehose do, and which kinds of destination can it deliver to?"
+back: "It is a fully managed service that delivers real-time streaming data to destinations such as Amazon S3, Amazon Redshift, Amazon OpenSearch Service, Splunk and custom HTTP endpoints, with no consumer code to write."
+hint: null
+services: ["Amazon Kinesis"]
+sources: ["https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-19"

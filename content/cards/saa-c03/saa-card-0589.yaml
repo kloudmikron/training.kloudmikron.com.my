@@ -1,0 +1,16 @@
+id: saa-card-0589
+deck: "SAA-C03/d2/Amazon VPC"
+bullet: "2.2.k3"
+type: basic
+front: "Two VPCs both use the 10.0.0.0/16 range and must be connected. Can VPC peering do it, or must the client change something first?"
+back: "Peering cannot connect them. A VPC peering connection cannot be created between VPCs with matching or overlapping IPv4 or IPv6 CIDR blocks, so one VPC must be given a different CIDR block first."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

@@ -1,0 +1,16 @@
+id: saa-card-0605
+deck: "SAA-C03/d2/Amazon S3"
+bullet: "2.2.k11"
+type: cloze
+front: "To shift Amazon S3 request traffic between Regions away from a Regional disruption, a client uses {{c1::Multi-Region Access Point failover controls}}."
+back: "Multi-Region Access Point failover controls. They shift S3 data request traffic between Regions and redirect it away from a disruption within minutes."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

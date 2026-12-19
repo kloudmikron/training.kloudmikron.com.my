@@ -1,0 +1,16 @@
+id: saa-card-0600
+deck: "SAA-C03/d2/Elastic Load Balancing"
+bullet: "2.2.k8"
+type: cloze
+front: "To make the load balancer sign users in through Amazon Cognito or an OpenID Connect identity provider before it forwards requests, a client uses an authentication action on an {{c1::Application Load Balancer}}."
+back: "An Application Load Balancer. Its listener rules can authenticate users through an OpenID Connect-compliant identity provider or Amazon Cognito user pools, so the application does not handle the sign-in."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

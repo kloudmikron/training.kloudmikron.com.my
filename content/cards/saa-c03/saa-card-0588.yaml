@@ -1,0 +1,19 @@
+id: saa-card-0588
+deck: "SAA-C03/d2/Amazon Transcribe"
+bullet: "2.2.k2"
+type: scenario
+front: "A client's call transcripts often misspell its product names and technical terms. What is the quickest way to improve Amazon Transcribe's accuracy for these terms?"
+back: "A custom vocabulary. It is a list of the words and phrases, such as product names and acronyms, that Transcribe should recognize in addition to its standard vocabulary."
+hint: null
+services: ["Amazon Transcribe"]
+sources: ["https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html"]
+compares: []
+alternatives:
+  - answer: "A custom language model"
+    note: "It improves accuracy for a whole domain, but it needs a body of training text and more setup than a word list."
+    source: "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html"
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-19"

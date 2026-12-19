@@ -1,0 +1,16 @@
+id: saa-card-0596
+deck: "SAA-C03/d2/Amazon Route 53"
+bullet: "2.2.k6"
+type: basic
+front: "A client's website returns an HTTP success status even when its database is down, because it shows an error page. Which Amazon Route 53 health check option can detect this failure?"
+back: "String matching. Route 53 searches the start of the response body for a string that the client chooses, and treats the endpoint as unhealthy if it is missing. A status-code check alone would pass. It costs extra."
+hint: null
+services: ["Amazon Route 53"]
+sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

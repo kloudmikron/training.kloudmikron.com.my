@@ -1,0 +1,16 @@
+id: saa-card-0595
+deck: "SAA-C03/d2/Elastic Load Balancing"
+bullet: "2.2.k6"
+type: cloze
+front: "To give new targets time to warm up before an Application Load Balancer sends them a full share of requests, a client turns on {{c1::slow start mode}} on the target group."
+back: "Slow start mode. The load balancer increases the share of requests sent to a newly registered target over time, so a cold target is not overwhelmed."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

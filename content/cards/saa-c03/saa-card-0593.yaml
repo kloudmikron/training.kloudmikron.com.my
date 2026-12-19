@@ -1,0 +1,16 @@
+id: saa-card-0593
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.2.k5"
+type: basic
+front: "What delivery and ordering guarantees does an Amazon SQS standard queue give?"
+back: "At-least-once delivery, so a message can be delivered more than once, and best-effort ordering, so messages can arrive out of order. Consumers should handle duplicates."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-19"

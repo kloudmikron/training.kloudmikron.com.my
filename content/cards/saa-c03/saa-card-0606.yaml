@@ -1,0 +1,16 @@
+id: saa-card-0606
+deck: "SAA-C03/d2/Amazon EFS"
+bullet: "2.2.k11"
+type: basic
+front: "What is the difference in where data is stored between Amazon EFS Regional and One Zone file systems?"
+back: "A Regional file system stores data redundantly across multiple Availability Zones in a Region. A One Zone file system stores data in a single Availability Zone, so it costs less but is not resilient to the loss of that zone."
+hint: null
+services: ["Amazon EFS"]
+sources: ["https://docs.aws.amazon.com/efs/latest/ug/features.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-19"

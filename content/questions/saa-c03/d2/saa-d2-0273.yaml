@@ -1,0 +1,40 @@
+id: "saa-d2-0273"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k6"
+services:
+  - "Amazon ElastiCache"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's session cache runs on one Amazon ElastiCache for Valkey node in a single Availability Zone. The company needs the cache to recover on its own, without manual steps, if the node or its Availability Zone fails. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Add a second node in the same Availability Zone as a replica of the first node"
+  - id: "b"
+    text: "Take daily backups of the node and restore the latest one when it fails"
+  - id: "c"
+    text: "Change the node to a larger node type with more memory and CPU"
+  - id: "d"
+    text: "Add a replica in another Availability Zone and turn on automatic failover"
+correct:
+  - "d"
+explanation: "With Multi-AZ and automatic failover, ElastiCache promotes a read replica to primary if the primary fails. Placing the replica in a different Availability Zone also covers the loss of a zone."
+whyWrong:
+  a: "A replica in the same zone does not help if the whole zone fails, and the zone is a single point of failure."
+  b: "A restore is a manual step and it takes time to create a new node. Writes since the last backup would be lost."
+  c: "A larger node gives more memory and CPU. It does not replace the node when it or its zone fails."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html"
+tags:
+  - "elasticache"
+  - "multi-az"
+  - "failover"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

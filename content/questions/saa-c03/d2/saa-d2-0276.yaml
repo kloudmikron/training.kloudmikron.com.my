@@ -1,0 +1,41 @@
+id: "saa-d2-0276"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k7"
+services:
+  - "Amazon ECR"
+  - "Amazon ECS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company deploys containers to Amazon ECS from images in an Amazon ECR repository. A developer pushed a new image with the same tag as an image that was already tested, so a later deployment ran different code than the one that was tested. The company wants a tag to always refer to the same image. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Turn on image scanning on push for the repository"
+  - id: "b"
+    text: "Add a lifecycle policy that expires images that are older than 30 days"
+  - id: "c"
+    text: "Turn on tag immutability for the Amazon ECR repository"
+  - id: "d"
+    text: "Turn on cross-Region replication for the repository"
+correct:
+  - "c"
+explanation: "When tag immutability is on, a push that uses a tag that already exists in the repository is rejected. A tag then always points to the same image, which supports deploying the same artifact each time."
+whyWrong:
+  a: "Scanning finds software vulnerabilities in an image. It does not stop a tag from being reused."
+  b: "A lifecycle policy removes old images. It does not prevent a tag from pointing to a new image."
+  d: "Replication copies images to another Region. The tag can still be overwritten in the source repository."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html"
+tags:
+  - "ecr"
+  - "immutable-infrastructure"
+  - "tag-immutability"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

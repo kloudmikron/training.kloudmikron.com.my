@@ -9,10 +9,10 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company has 80 AWS accounts in one organization. Production accounts must be blocked from stopping or deleting AWS CloudTrail trails. Developer sandbox accounts must be blocked from creating resources outside two approved AWS Regions. Several new accounts of each kind are created every month, and the company wants each new account to get the right restrictions without extra steps after creation. Which solution will meet these requirements with the LEAST operational overhead?"
+stem: "A company has 80 AWS accounts in one organization. Production accounts must be blocked from stopping or deleting AWS CloudTrail trails. Developer sandbox accounts must be blocked from creating resources outside two approved AWS Regions. Several new accounts of each kind are created every month, and the company wants each new account to get the right restrictions without attaching policies to each account. Which solution will meet these requirements with the LEAST operational overhead?"
 options:
   - id: "a"
-    text: "Create a Production OU and a Sandbox OU, attach one SCP to each OU, and create new accounts directly in the matching OU"
+    text: "Create a Production OU and a Sandbox OU, attach one SCP to each OU, and move each new account into the matching OU"
   - id: "b"
     text: "Attach both SCPs to every account individually, and attach the right SCPs to each new account after it is created"
   - id: "c"
@@ -21,21 +21,22 @@ options:
     text: "Create an IAM permissions boundary for each kind of account and have each account's administrators apply it to their own IAM roles"
 correct:
   - "a"
-explanation: "Organizational units group accounts so that a policy attached to an OU applies to all accounts in it. Separate Production and Sandbox OUs, each with its own SCP, give every account the right guardrails as soon as it is created in or moved to the OU, and a change to a policy applies to the whole OU at once."
+explanation: "Organizational units group accounts so that a policy attached to an OU applies to all accounts in it. Separate Production and Sandbox OUs, each with its own SCP, give every account the right guardrails as soon as it is moved into the OU, and a change to a policy applies to the whole OU at once."
 whyWrong:
   b: "Attaching policies account by account works, but it takes 80 attachments now and another step for every new account, and a new account has no restrictions until someone attaches them."
   c: "A policy attached at the root is inherited by every account. The Region restriction would also apply to production accounts, and the CloudTrail restriction to sandbox accounts, so the two kinds of account cannot get different controls."
   d: "A permissions boundary applies to one IAM user or role and is managed inside each account. Administrators there could skip it or change it, so it does not give the organization one guardrail for every account."
 sources:
   - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_ous.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html"
   - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
 tags:
   - "organizational-units"
   - "scp"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"

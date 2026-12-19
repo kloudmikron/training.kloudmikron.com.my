@@ -945,6 +945,53 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 44 new cards: reject 0, review 0, ok 44.
   - npm test: 198 passed in 16 files with --testTimeout=20000.
 
+## Batch R (issue #72) - d2 task 2.1 and 2.2, 2026-12-19
+- Scope: bullets 2.1.s7, 2.2.k1 to 2.2.k12 and 2.2.s1 to 2.2.s8 (21 bullets). Targets raised from 3 to 5 for questions and cards on these 21 rows. Nothing was cut to 4.
+- Added: 42 questions saa-d2-0261 to saa-d2-0302 and 42 cards saa-card-0583 to saa-card-0624, two of each per bullet. All status draft, author quill.
+- Mix: questions 8 easy / 24 medium / 10 hard (19% / 57% / 24%); 8 multi-answer (19%). This is below the 30% easy and 25% multi-answer aims. Cards: basic, cloze and scenario.
+- Source check: every item's key claims were tested by script against the wording of its cited AWS pages. This caught and fixed 4 claims the pages did not support (SQS standard queue ordering wording, RDS Multi-AZ cluster failover times, RDS automated backup retention range, Route 53 health check metric). The Multi-AZ cluster card now cites the failover page and says "typically under 35 seconds".
+- Giveaway check: the first draft had the correct option as the longest in 27 of 34 single-answer questions (published bank: 48%). Option lengths were rebalanced; it is now 21 of 34 (62%). Rewrote the Keyspaces question after a 0.52 similarity warning against saa-d3-0002, using an ElastiCache leaderboard decision instead.
+- Risks for Verity:
+  - Gateway Load Balancer, Local Zones and Aurora global database items rely on the cited pages only; no console test was done.
+  - saa-d2-0292 uses AuroraGlobalDBProgressLag as the lag alarm; the page gives it in milliseconds for the secondary Region.
+  - Correct option is still the longest in 62% of single-answer items, a little above the bank average.
+  - Published items on the same topics were checked for giveaways by reading titles and answers in the same bullets, not by a tool.
+- Checks:
+  - content:check (links on): 0 errors, 3 warnings (45 bullets under the question minimum, 62 under the card minimum, 18 with unequal counts).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch R), ok 621.
+  - Card adapter near-copy on the 42 new cards: reject 0, review 0, ok 42.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+
+## Batch R review (issue #72) — 2026-12-19, verity
+- Second check of the 84 Batch R drafts (saa-d2-0261 to 0302, saa-card-0583 to 0624). I opened all cited AWS pages (HTTP 200) and checked each claim against the page wording.
+- Published: 38 questions, 8 cards (0584, 0588, 0593, 0598, 0602, 0606, 0617, 0619). Bank: 534 → 572 questions, 515 → 523 cards.
+- Small fixes made before publishing:
+  - 0264: added the source how-local-zones-work.html, because the cited what-is page does not mention the extension or the VPC. Shortened option d.
+  - 0286 whyWrong a: "users cannot install software" is false (layers and extensions). It now says Lambda creates the segments and sends them to X-Ray itself (services-xray.html).
+  - Correct option shortened where it was an obvious length tell: 0268 d, 0273 d, 0287 a, 0288 a, 0291 c, 0296 e. No meaning changed.
+- Questions held (draft), with fixes:
+  - 0261: duplicate of published saa-d2-0183 (ElastiCache sorted-set leaderboard). Rewrite on a different 2.1.s7 decision.
+  - 0274: stale. Route 53 now supports private endpoint health checks "from a health check source that you create in your VPC" (health-checks-types.html, health-checks-private-endpoints.html). Make the stem say standard health checkers, and make the explanation and whyWrong c say that standard health checkers run outside the VPC.
+  - 0285: option b (annotations for all values) is workable as written. Make the stem say the other values include objects and lists. Make whyWrong b say that annotations hold only simple values (up to 50 indexed per trace), while metadata holds any type but is not indexed (xray-concepts.html). The correct option c is also the longest (98 vs 86).
+  - 0293: duplicate of published saa-d2-0133 (ELB health checks for the Auto Scaling group). Rewrite on a different 2.2.s4 decision.
+- Cards held (draft), with fixes:
+  - Scenario cards without alternatives (decision 0018/0019, launch gate): 0583, 0586, 0587, 0589, 0592, 0594, 0597, 0599, 0601, 0610, 0613, 0616, 0618, 0621. Add at least one sourced alternative to each. Their facts were checked and match their pages.
+  - Figure or number recall (CONTENT_GUIDE section 7): 0585, 0590, 0595, 0596, 0600, 0605, 0608, 0612, 0615. Rewrite each as a scenario card with alternatives, and keep the figure on the back only where it decides the fit. 0612 also hints at 0290.
+  - 0611: the cloze hides off/on, not a name. Make it a basic card asked as a choice.
+  - 0591: duplicates 0619 (the four DR strategies in order). Rewrite on another 2.2.k4 decision.
+  - Duplicates of published cards: 0604 of 0167 (backoff with jitter), 0609 of 0248 (change set), 0620 of 0153 (warm standby), 0623 of 0333 (Athena), 0624 of 0244 (Comprehend). 0603 gives away published saa-d2-0117. Rewrite each on a different decision in the same bullet.
+  - Gives away a Batch R question: 0614 → 0291 (ApproximateAgeOfOldestMessage, which is also metric recall), 0622 → 0299 (S3 File Gateway NFS), 0623 → 0302, 0624 → 0301.
+  - 0607: X-Ray's "service map" is now the trace map (xray-console-servicemap.html), and the cited concepts page does not support "response times and error rates". Rename it, cite the trace map page, and rewrite it as a choice (it also overlaps published 0331).
+- Risks:
+  - Topic overlap between types remains, as in the published bank. 0294 and card 0322 (SQS buffer); 0297 and cards 0020 and 0367 (multi-site); 0290 and 0011 (Aurora global database); 0282 and 0117 (quota alarms); 0301 and 0004 and card 0244; 0302 and card 0333; 0606 and 0118 and 0206.
+  - 0264 option c (Outposts in the Region's data center) is a weak distractor.
+  - The 0277 GENEVE detail was not checked against the page wording. 0279 whyWrong d has no source but is true.
+  - Batch Q published number clozes and definition basics that conflict with guide section 7. The definition basics published here follow that precedent.
+- Checks:
+  - content:check (links on): 0 errors, 3 coverage warnings.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, still draft), ok 621.
+  - Card near-copy on the 42 cards: reject 0, review 0, ok 42.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
 ## Batch Q review (issue #72) - Verity, 2026-12-19
 - Result: 41 questions and 32 cards published (reviewer verity, reviewedAt 2026-12-19). Held as draft: 3 questions and 12 cards.
 - Reviewer edits:
@@ -1069,6 +1116,27 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - npm test -- --testTimeout=20000: 16 files, 198 tests passed.
 - Counts: published 535 questions and 534 cards (was 535 and 526).
 
+## Batch R and P holds fixed (issue #72) — 2026-12-20, quill
+- Scope: the 41 held items on content/batch-r, all still `status: draft`. Batch P: saa-d1-0198, saa-card-0512, saa-card-0529. Batch R questions: 0261, 0274, 0285, 0293. Batch R cards: the 34 Verity held (0583, 0585 to 0587, 0589 to 0592, 0594 to 0597, 0599 to 0601, 0603 to 0605, 0607 to 0616, 0618, 0620 to 0624, 0622).
+- Questions:
+  - 0198: option a now says "move each new account into the matching OU"; stem and explanation reworded to match; orgs_manage_accounts_create.html added as a source.
+  - 0261: moved off the ElastiCache leaderboard (published 0183) to Amazon Neptune and fraud-ring graph queries. Topic overlap remains with published card 0323 (social graph), a different scenario.
+  - 0274: stem and explanation say the standard Route 53 health checkers run outside the VPC; whyWrong c says the same.
+  - 0285: stem says the other values include objects and lists; whyWrong b says annotations are simple key-value pairs (up to 50 indexed per trace) and metadata is not indexed; correct option shortened so it is no longer the longest.
+  - 0293: moved off ELB health checks for the Auto Scaling group (published 0133) to an Application Load Balancer zonal shift (ARC), cited from the ELB and ARC pages.
+- Scenario cards that kept the scenario form and gained a sourced alternative: 0512 (rewritten as an internal Application Load Balancer; alternative internal Network Load Balancer), 0529 (IAM-uploaded certificate, as Verity specified), 0583 (Athena), 0586 (Global Accelerator traffic dial), 0587 (SSML phoneme tag), 0592 (cross-Region read replica), 0594 (Lambda SQS event source mapping), 0613 (step scaling), 0618 (point-in-time restore), 0621 (FSx for NetApp ONTAP), 0620 (logically air-gapped vault), 0622 (self-managed database on EC2), 0624 (AWS Glue). Fronts of 0586, 0587, 0592, 0594 and 0618 were loosened so the alternative solves them as written.
+- Cards converted to basic: 0585, 0589, 0590, 0591, 0596, 0603, 0604, 0607, 0614, 0615, 0623.
+- Cards converted to cloze (the blank hides a name, not a figure or on/off): 0595, 0597, 0599, 0600, 0601, 0605, 0608, 0609, 0610, 0611, 0612, 0616.
+- Number recall removed: 0585, 0590, 0595, 0596, 0600, 0605, 0608, 0612, 0615 now test a decision. The only figures left on a front are examples in a scenario (0586 "10 percent", 0591 "15 minutes", 0614 "1 percent").
+- Duplicates and giveaways replaced: 0591 (was the four DR strategies, duplicate of 0619), 0603 and 0604 (now quota versus reserved capacity, and S3 prefix request scaling), 0609 (CloudFormation rollback triggers), 0620 (cross-account backup copy), 0623 and 0624 (Kinesis Video Streams, EMR), 0614 and 0622 (percentile alarm, RDS Custom), 0607 (CloudWatch cross-account observability, replaces the X-Ray service map card). 0611 moved off NLB cross-zone because published 0064 covers it.
+- Out-of-scope service avoided: a Personalize card was rejected by content:check (out of scope for SAA-C03) and replaced with EMR. Services not on the coverage list (Elastic Disaster Recovery, MemoryDB, ARC) were dropped for the same reason.
+- Source check: every new page was opened (HTTP 200) and the key claim was found in its text, except these that rest on the page title or a nearby sentence only: Aurora global database write forwarding (read), CloudWatch percentile statistics (cloudwatch_concepts has a Percentiles section; the p99 wording was not found on that page), ALB slow start and least outstanding requests (named on the target group attributes page), RDS Custom (access to the operating system).
+- Not checked by tool: giveaway against published items was checked with keyword searches of the bank, not a tool.
+- Checks:
+  - content:bundle then content:check (links on): 0 errors, 4 warnings (8 bullets under the question minimum, 32 under the card minimum, 33 with unequal counts, and 2 published scenario cards without alternatives, saa-card-0579 and saa-card-0581, which are Batch Q cards I did not change).
+  - content:nearcopy: reject 0, review 0, ok 622.
+  - Card adapter near-copy on the 36 changed cards: reject 0, review 0, ok 36.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
 ## Batch Q re-review (issue #72) - Verity, 2026-12-20
 - Re-reviewed the 15 items Quill fixed in 3627c8a. I read the cited pages myself, including the new 0242 and 0246 pages.
 - Published (reviewer verity, 2026-12-20): saa-d2-0246; cards 0539, 0544, 0546, 0557, 0558, 0561, 0564, 0582.
@@ -1097,3 +1165,34 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
 - Counts: published 577 questions and 565 cards.
+## Batch R re-review (issue #72) - Verity, 2026-12-20
+- Re-reviewed the 41 items Quill fixed in 6802a72. I opened every cited page (all HTTP 200) and checked each claim against the page text, then searched the published bank for each item's answer.
+- Published (reviewer verity, 2026-12-20): saa-d1-0198, saa-d2-0274, 0285, 0293; cards 0529, 0585, 0586, 0587, 0589, 0590, 0591, 0592, 0595, 0597, 0599, 0601, 0603, 0604, 0605, 0607, 0608, 0609, 0612, 0614, 0615, 0616, 0618, 0622.
+- Source-only edits before publishing (wording unchanged):
+  - 0585: added aws-regions-availability-zones.html ("Each Region is designed to be isolated from the other Regions"); the cited pages did not say it.
+  - 0591: added the whitepaper's business-continuity-plan-bcp.html, which defines RTO and RPO; the cited page did not.
+  - 0615: added Concepts.AuroraHighAvailability.html (a reader takes over as primary at failover); StorageReliability.html covers only durability.
+  - 0622: the alternative's source was EC2 concepts.html, which says nothing about databases. Replaced with rds-custom.html, whose table shows that on EC2 the customer owns backups, high availability and patching.
+- Quill's flags: 0614 passes (cloudwatch_concepts.html: "If you monitor the average, this can hide anomalies", then percentiles). 0622 passes after the source swap. 0603 passes (servicequotas intro: quotas are maximum values; ec2-capacity-reservations.html: reserve capacity in a specific AZ). It complements published saa-d2-0117 and gives none of its options away. Its answer matches published card 0450 on a different decision (risk). 0261 is held (below).
+- Held as draft, each with its fix:
+  - saa-d2-0261: near-duplicate of published saa-d3-0121 (same stem: "detect fraud rings by finding accounts that share devices, addresses and phone numbers across several hops of connections" → Neptune). saa-d3-0107 and cards 0030, 0124 and 0323 also test Neptune for connected data. Fix: rewrite on a 2.1.s7 purpose-built service that no published item answers (not Neptune, OpenSearch, Polly, Textract or Transcribe). Amazon Keyspaces for an existing Apache Cassandra workload is open in 2.1.s7.
+  - card 0512: duplicate of published card 0162 (internal load balancer: "nodes have only private IP addresses, so only clients with access to the VPC"). Fix: rewrite on a 1.2.s2 decision not answered by d1-0126, 0149, 0161, 0218, 0219 or cards 0157, 0162, 0275, 0320, 0511.
+  - card 0583: gives away published saa-d3-0132 (complex joins for dashboards → Redshift) and saa-d4-0007. Fix: rewrite on another 2.1.s7 decision (see 0261, but not the same service).
+  - card 0594: duplicates published saa-d2-0179 (most receives empty, cost → long polling). Batch Q card 0560, which Quill is rewriting on batch-t, also aims at long polling. Fix: rewrite on a 2.2.k5 point that 0179, 0211 and 0271 don't answer.
+  - card 0596: typed basic but not asked as a choice. Facts are right (health-checks-creating-values.html: first 5,120 bytes; "an additional charge applies"). Fix: front ends "Should the health check rely on the HTTP status code, or use string matching?"
+  - card 0600: gives away published saa-d2-0233 and saa-d1-0113 (ALB authenticate-cognito action). Fix: rewrite on a 2.2.k8 point those don't answer.
+  - card 0610: gives away published saa-d2-0119 (same bullet 2.2.s1; option b is a Systems Manager Automation runbook), and the front's word "runbook" names it. Fix: rewrite on another 2.2.s1 point.
+  - card 0611: gives away published saa-d2-0147 and saa-d2-0278 (both → least outstanding requests). Fix: rewrite on another 2.2.s2 point.
+  - card 0613: gives away published saa-d2-0251 (backlog per instance, target tracking); d3-0012 and d3-0165 say the same. Fix: rewrite on another 2.2.s3 point (not Synthetics, d2-0158).
+  - card 0620: the alternative does not meet the front as written. The front requires backups "in a separate AWS account", but a logically air-gapped vault is created in the account and only shared through AWS RAM. Fix: front says "where a compromise of the production account cannot delete them" without the separate-account clause. The note says the vault has Vault Lock in compliance mode and can be shared through AWS RAM for restores from another account (logicallyairgappedvault.html).
+  - card 0621: duplicate of published card 0136 (SMB shares joined to Active Directory with no servers → FSx for Windows File Server). Fix: rewrite on another 2.2.s7 point.
+  - card 0623: gives away published saa-d3-0101 (camera video → Kinesis Video Streams). Fix: rewrite on another 2.2.s8 point.
+  - card 0624: duplicates published saa-d3-0147 (existing Spark and Hadoop jobs, less cluster management → Amazon EMR). Fix: rewrite on another 2.2.s8 point.
+- Session Manager banner: session-manager.html says "The Session Manager legacy page will be deprecated on December 31, 2026. Session Manager capabilities are now part of the Systems Manager unified console experience. You will still be able to start sessions, view history, and manage preferences." Only the legacy console page is going away, not Session Manager. No change is needed. For reference, the published items that cite it are saa-d1-0161 and cards 0131, 0461 and 0557.
+- Checks:
+  - content:bundle wrote 597 published cards and 619 published questions.
+  - content:check (links on): 0 errors, 4 warnings (3 bullets under the question minimum, 23 under the concept-card minimum, 22 with unequal counts, and 9 published Batch Q scenario cards with no alternatives, unchanged here).
+  - content:nearcopy: reject 0, review 0, ok 622.
+  - Card adapter near-copy on the 36 changed cards: reject 0, review 0, ok 36.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Counts: published 619 questions and 597 cards (was 615 and 573).

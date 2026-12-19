@@ -1,0 +1,16 @@
+id: saa-card-0590
+deck: "SAA-C03/d2/Amazon VPC"
+bullet: "2.2.k3"
+type: basic
+front: "A client has VPCs in two different AWS Regions that must communicate privately. Is VPC peering limited to one Region, or can it connect them?"
+back: "It can connect them. An inter-Region VPC peering connection links VPCs in different Regions, and VPCs in other AWS accounts can be peered too. Their CIDR blocks must still be different."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

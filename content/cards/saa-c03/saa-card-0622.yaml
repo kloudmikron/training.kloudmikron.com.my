@@ -1,0 +1,19 @@
+id: saa-card-0622
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.2.s7"
+type: scenario
+front: "A client's packaged application needs operating system and database environment access to customize its database, but the client still wants automated backups and managed failover. What should it use?"
+back: "Amazon RDS Custom. It lets the client access and customize the database environment and operating system, which suits legacy, custom and packaged applications, while RDS automates the management tasks."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"]
+compares: []
+alternatives:
+  - answer: "A self-managed database on Amazon EC2"
+    note: "Gives full control of the operating system and database, but the client builds and runs the backups, patching and failover itself."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

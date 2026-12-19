@@ -1,0 +1,19 @@
+id: saa-card-0624
+deck: "SAA-C03/d2/Amazon EMR"
+bullet: "2.2.s8"
+type: scenario
+front: "A client has existing Apache Spark jobs that analyze huge datasets, and it wants a managed platform for those frameworks without running its own servers by hand. What should it use?"
+back: "Amazon EMR, a managed cluster platform that runs big data frameworks such as Apache Hadoop and Apache Spark to process and analyze vast amounts of data."
+hint: null
+services: ["Amazon EMR"]
+sources: ["https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"]
+compares: []
+alternatives:
+  - answer: "AWS Glue Spark jobs"
+    note: "A serverless data integration service with an Apache Spark based ETL engine, so there is no cluster to run, but jobs run as Glue jobs rather than as an EMR cluster that the client controls."
+    source: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

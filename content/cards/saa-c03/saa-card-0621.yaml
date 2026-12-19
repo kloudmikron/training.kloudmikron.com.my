@@ -1,0 +1,19 @@
+id: saa-card-0621
+deck: "SAA-C03/d2/Amazon FSx"
+bullet: "2.2.s7"
+type: scenario
+front: "A client's legacy Windows application needs a shared file system that uses the SMB protocol and Active Directory permissions, and the client does not want to manage file servers. What should it use?"
+back: "Amazon FSx for Windows File Server, a fully managed Windows file system that supports the SMB protocol and Active Directory integration."
+hint: null
+services: ["Amazon FSx"]
+sources: ["https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"]
+compares: []
+alternatives:
+  - answer: "Amazon FSx for NetApp ONTAP"
+    note: "Also fully managed and offers SMB with Active Directory, plus NFS and iSCSI, but has more features and settings than a Windows-only file system needs."
+    source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

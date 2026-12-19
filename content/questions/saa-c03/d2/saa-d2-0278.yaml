@@ -1,0 +1,39 @@
+id: "saa-d2-0278"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k8"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a web service behind an Application Load Balancer. Request processing time varies from 50 milliseconds to 20 seconds. Round robin sends the same number of requests to each instance, and some instances are overloaded with slow requests while others are almost idle. The company wants to improve the distribution with the LEAST effort. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Change the routing algorithm of the target group to least outstanding requests"
+  - id: "b"
+    text: "Turn on sticky sessions for the target group"
+  - id: "c"
+    text: "Increase the deregistration delay of the target group"
+  - id: "d"
+    text: "Replace the Application Load Balancer with a Network Load Balancer"
+correct:
+  - "a"
+explanation: "With the least outstanding requests algorithm, the load balancer sends each new request to the target with the fewest requests in progress. This helps when requests take very different amounts of time. The algorithm is a target group setting."
+whyWrong:
+  b: "Stickiness sends a client to the same target, which can concentrate slow requests even more."
+  c: "The deregistration delay controls how long in-flight requests continue after a target is removed. It does not change how new requests are spread."
+  d: "This is a larger change, and a Network Load Balancer distributes connections and not requests by how busy each target is."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+tags:
+  - "alb"
+  - "routing-algorithm"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

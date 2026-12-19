@@ -1,0 +1,43 @@
+id: "saa-d2-0262"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s7"
+services:
+  - "Amazon MSK"
+  - "Amazon Kinesis"
+  - "Amazon SQS"
+  - "Amazon MQ"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs Apache Kafka on Amazon EC2 instances. Producers and consumers use Kafka client libraries, and topics keep events for seven days so that consumers can replay them. The company wants to stop managing the brokers and does not want to change the client applications. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon Kinesis data stream and rewrite the clients to use the Kinesis Producer Library and Kinesis Client Library"
+  - id: "b"
+    text: "Create an Amazon Managed Streaming for Apache Kafka (Amazon MSK) cluster and point the Kafka clients at its bootstrap brokers"
+  - id: "c"
+    text: "Create an Amazon SQS standard queue and have the clients send and receive messages through the SQS API"
+  - id: "d"
+    text: "Create an Amazon MQ for ActiveMQ broker and switch the clients to JMS"
+correct:
+  - "b"
+explanation: "Amazon MSK runs Apache Kafka as a managed service. Clients use the same Kafka APIs, so only the connection endpoints change, and AWS manages the brokers."
+whyWrong:
+  a: "Kinesis Data Streams uses its own APIs, so all producers and consumers would have to be rewritten."
+  c: "SQS removes a message once it is deleted, so consumers cannot replay events. The clients would also need new code."
+  d: "ActiveMQ is a message broker with a different protocol and client model. It is not Apache Kafka, so the clients would need to change."
+sources:
+  - "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+tags:
+  - "msk"
+  - "kafka"
+  - "purpose-built"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

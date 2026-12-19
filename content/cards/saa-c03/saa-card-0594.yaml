@@ -1,0 +1,19 @@
+id: saa-card-0594
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.2.k5"
+type: scenario
+front: "A client's consumers poll an Amazon Simple Queue Service (Amazon SQS) queue all day, and most receive requests return empty, which adds cost and load. What should the client change?"
+back: "Use long polling. SQS waits for a message to arrive before it answers, up to the wait time that the client sets, so there are fewer empty responses."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"]
+compares: []
+alternatives:
+  - answer: "An AWS Lambda function with an Amazon SQS event source mapping"
+    note: "Lambda polls the queue for the function, so the client runs no polling consumers, but the processing code must run as a Lambda function."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

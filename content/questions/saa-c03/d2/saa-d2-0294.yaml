@@ -1,0 +1,40 @@
+id: "saa-d2-0294"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s4"
+services:
+  - "Amazon SQS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company's web tier sends orders directly to a single processing server. When the server fails or is slow, orders are lost. The company wants the web tier to keep accepting orders when processing is down or slow. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Increase the instance size of the processing server so that it handles more orders at once"
+  - id: "b"
+    text: "Place an Amazon SQS queue between the web tier and the processing servers"
+  - id: "c"
+    text: "Add Elastic IP addresses to the web tier instances so that their addresses stay fixed"
+  - id: "d"
+    text: "Turn on detailed monitoring for the processing server to see its failures sooner"
+correct:
+  - "b"
+explanation: "A queue decouples the tiers. The web tier writes orders to the queue even when processing is down, and the processors read them when they are available, so the failure of one tier does not affect the other."
+whyWrong:
+  a: "A bigger server is still a single point of failure and the web tier still depends on it."
+  c: "This keeps the web tier's address stable. It does not buffer orders for the processing server."
+  d: "More frequent metrics help with visibility, but orders are still lost when the server fails."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+tags:
+  - "sqs"
+  - "decoupling"
+  - "spof"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

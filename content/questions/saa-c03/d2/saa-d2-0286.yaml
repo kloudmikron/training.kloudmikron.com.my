@@ -1,0 +1,41 @@
+id: "saa-d2-0286"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k12"
+services:
+  - "AWS X-Ray"
+  - "AWS Lambda"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company wants AWS X-Ray traces for an AWS Lambda function that processes orders. The company wants to make this change without changing the code of the function. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Install the X-Ray daemon on the Lambda execution environment"
+  - id: "b"
+    text: "Add a CloudWatch Logs subscription filter to the function's log group"
+  - id: "c"
+    text: "Turn on detailed monitoring for the function"
+  - id: "d"
+    text: "Turn on active tracing in the configuration of the Lambda function"
+correct:
+  - "d"
+explanation: "When active tracing is turned on for a Lambda function, Lambda samples invocations and sends trace data to X-Ray. The function's execution role needs permission to write traces."
+whyWrong:
+  a: "With active tracing, Lambda itself creates the trace segments and sends them to X-Ray, so there is no daemon to install or run."
+  b: "A subscription filter streams log events to a destination. It does not create traces."
+  c: "Detailed monitoring is an Amazon EC2 setting. It does not apply to Lambda functions."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html"
+tags:
+  - "xray"
+  - "lambda"
+  - "tracing"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

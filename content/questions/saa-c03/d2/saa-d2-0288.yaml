@@ -1,0 +1,45 @@
+id: "saa-d2-0288"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s1"
+services:
+  - "AWS CloudFormation"
+  - "AWS Config"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company manages production infrastructure with AWS CloudFormation. Engineers sometimes change resources by hand in the console. The company wants changes to go through stacks, and wants to be notified when a stack's resources no longer match the template. Which TWO actions will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Have the stacks use a CloudFormation service role, and give engineers only stack permissions"
+  - id: "b"
+    text: "Add a stack policy that denies all update actions on every resource"
+  - id: "c"
+    text: "Turn on termination protection for every stack"
+  - id: "d"
+    text: "Turn on the AWS Config managed rule cloudformation-stack-drift-detection-check for the stacks"
+  - id: "e"
+    text: "Set the DeletionPolicy of every resource to Retain"
+correct:
+  - "a"
+  - "d"
+explanation: "A service role lets CloudFormation make changes with its own permissions, so engineers can be limited to stack operations. The AWS Config rule checks stacks for drift and reports noncompliant stacks that can be sent as notifications."
+whyWrong:
+  b: "A stack policy applies only to stack updates. It does not stop direct changes through the console or notify anyone of them."
+  c: "Termination protection stops a stack from being deleted. It does not prevent or detect changes to resources."
+  e: "This keeps a resource when it is removed from a stack. It does not stop manual changes."
+sources:
+  - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/cloudformation-stack-drift-detection-check.html"
+tags:
+  - "cloudformation"
+  - "drift"
+  - "config"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

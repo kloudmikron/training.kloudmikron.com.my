@@ -1,0 +1,40 @@
+id: "saa-d2-0300"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s7"
+services:
+  - "Amazon EC2"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a legacy application on one Amazon EC2 instance. The application's license is tied to the MAC address of a network interface and cannot be changed. When the instance fails, the company must start a replacement instance that the license still accepts. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Assign an Elastic IP address to the instance and move that address to the replacement instance"
+  - id: "b"
+    text: "Use a secondary network interface for the application and attach it to the replacement"
+  - id: "c"
+    text: "Create an AMI of the instance and launch the replacement instance from that image"
+  - id: "d"
+    text: "Place the instance in a cluster placement group in the same Availability Zone"
+correct:
+  - "b"
+explanation: "A network interface keeps its attributes, including its MAC address and private IP addresses, when it is detached from one instance and attached to another in the same Availability Zone. A license tied to the interface's MAC address stays valid."
+whyWrong:
+  a: "An Elastic IP address is an IP address and does not carry the MAC address of an interface."
+  c: "A new instance gets a new network interface with a different MAC address."
+  d: "A placement group affects instance placement and network performance. It does not keep a MAC address."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html"
+tags:
+  - "eni"
+  - "legacy"
+  - "licensing"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

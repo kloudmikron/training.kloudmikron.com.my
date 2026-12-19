@@ -1,0 +1,16 @@
+id: saa-card-0623
+deck: "SAA-C03/d2/Amazon Kinesis"
+bullet: "2.2.s8"
+type: basic
+front: "A client's cameras must send live video to AWS, where applications process it in real time or later. Amazon Kinesis Data Streams or Amazon Kinesis Video Streams?"
+back: "Amazon Kinesis Video Streams. It is built to stream live video from devices to AWS, store it durably for a retention period, and let applications process it in real time or in batches."
+hint: null
+services: ["Amazon Kinesis"]
+sources: ["https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

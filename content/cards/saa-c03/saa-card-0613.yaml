@@ -1,0 +1,19 @@
+id: saa-card-0613
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
+bullet: "2.2.s3"
+type: scenario
+front: "A client's worker fleet processes jobs from an Amazon Simple Queue Service (Amazon SQS) queue. It wants the fleet to grow in proportion to the work waiting. Which scaling approach does AWS suggest?"
+back: "A target tracking policy on a backlog per instance metric: the number of messages in the queue divided by the number of running instances, with a target for the acceptable backlog per instance."
+hint: null
+services: ["Amazon EC2 Auto Scaling","Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"]
+compares: []
+alternatives:
+  - answer: "A step scaling policy driven by a CloudWatch alarm on the number of visible messages in the queue"
+    note: "Adds instances in steps as the backlog grows, but the client must define the alarm thresholds and the step sizes itself."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

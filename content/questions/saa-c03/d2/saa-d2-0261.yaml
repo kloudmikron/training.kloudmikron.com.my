@@ -1,0 +1,40 @@
+id: "saa-d2-0261"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s7"
+services:
+  - "Amazon Neptune"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A payments company wants to detect fraud rings by finding accounts that share devices, addresses and phone numbers across several hops of connections. The relationships change constantly, and the queries must return in milliseconds. Which AWS service is purpose-built for this workload?"
+options:
+  - id: "a"
+    text: "Amazon Neptune, a graph database that stores the accounts and their connections and traverses the relationships"
+  - id: "b"
+    text: "Amazon Redshift, with a table of connections that is joined to itself once for every hop"
+  - id: "c"
+    text: "Amazon DynamoDB, with one item per account that lists the identifiers of its connected accounts"
+  - id: "d"
+    text: "Amazon Athena, with queries over the connection records stored in Amazon S3"
+correct:
+  - "a"
+explanation: "Neptune is a fully managed graph database built for highly connected datasets. It stores relationships as first-class data and queries them with millisecond latency, which suits finding shared connections across several hops."
+whyWrong:
+  b: "A data warehouse is built for large analytic scans, and repeated self-joins for each additional hop become slow and costly, so it does not return in milliseconds."
+  c: "DynamoDB has fast key lookups, but every extra hop needs another request from the application, and it has no way to traverse relationships."
+  d: "Athena is built for ad hoc analysis of files and takes seconds to run a query."
+sources:
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+tags:
+  - "neptune"
+  - "graph"
+  - "purpose-built"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

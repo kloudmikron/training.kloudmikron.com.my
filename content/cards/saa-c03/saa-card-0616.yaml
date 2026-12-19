@@ -1,0 +1,16 @@
+id: saa-card-0616
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
+bullet: "2.2.s4"
+type: cloze
+front: "To launch a replacement Spot Instance proactively when an existing one is at elevated risk of interruption, a client turns on {{c1::Capacity Rebalancing}} for the Auto Scaling group."
+back: "Capacity Rebalancing. Auto Scaling receives the rebalance recommendation and tries to replace the at-risk Spot Instance before it is interrupted."
+hint: null
+services: ["Amazon EC2 Auto Scaling"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-capacity-rebalancing.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

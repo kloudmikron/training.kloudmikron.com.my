@@ -1,0 +1,16 @@
+id: saa-card-0607
+deck: "SAA-C03/d2/Amazon CloudWatch"
+bullet: "2.2.k12"
+type: basic
+front: "A client with several AWS accounts wants one central account to see the metrics, logs and traces of the others. Should it copy the data between accounts or link them with CloudWatch cross-account observability?"
+back: "Link them. A central monitoring account is linked to the source accounts and can view their metrics, logs and traces without copying the data or switching accounts."
+hint: null
+services: ["Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-19
+reviewedAt: "2026-12-20"

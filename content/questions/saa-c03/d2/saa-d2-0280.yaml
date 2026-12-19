@@ -1,0 +1,40 @@
+id: "saa-d2-0280"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k9"
+services:
+  - "Amazon RDS"
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "AWS Lambda functions connect to an Amazon RDS for PostgreSQL database through an RDS Proxy. After a release, database connections are almost as many as client connections, and the DatabaseConnectionsCurrentlySessionPinned metric is high. The release added a statement that sets a session variable at the start of every connection. Which solution will restore connection reuse?"
+options:
+  - id: "a"
+    text: "Increase the proxy's maximum connections percentage so that it can open more connections"
+  - id: "b"
+    text: "Create a read-only endpoint for the proxy and send all queries to it"
+  - id: "c"
+    text: "Remove the statements that change session state so that the proxy can reuse connections"
+  - id: "d"
+    text: "Turn off IAM authentication for the proxy and use database passwords instead"
+correct:
+  - "c"
+explanation: "RDS Proxy reuses a database connection at the end of each transaction only when requests do not depend on earlier state. For PostgreSQL, setting a variable pins the session to a connection. The CloudWatch metric DatabaseConnectionsCurrentlySessionPinned shows how often this happens."
+whyWrong:
+  a: "This allows more database connections but does not stop sessions from being pinned."
+  b: "A read-only endpoint spreads read traffic. Pinned sessions stay pinned on any endpoint."
+  d: "Authentication is not the reason the sessions stay pinned to a database connection."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html"
+tags:
+  - "rds-proxy"
+  - "pinning"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

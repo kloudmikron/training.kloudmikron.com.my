@@ -1,0 +1,41 @@
+id: "saa-d2-0289"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.s2"
+services:
+  - "Amazon DynamoDB"
+  - "Amazon Route 53"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a gaming application in two AWS Regions. Players in both Regions must be able to read and write their profile data in their nearest Region. If one Region fails, the other must continue to serve all requests without data loss for completed writes that were already replicated. Which database solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Amazon DynamoDB with on-demand backups copied to the second Region each night"
+  - id: "b"
+    text: "Amazon DynamoDB global tables with a replica table in each Region"
+  - id: "c"
+    text: "Amazon RDS for MySQL with a cross-Region read replica"
+  - id: "d"
+    text: "Amazon ElastiCache for Valkey in each Region with application code that copies keys"
+correct:
+  - "b"
+explanation: "DynamoDB global tables replicate data across Regions automatically. Each replica table can accept reads and writes, so the application can use the nearest Region and continue in the other if one Region becomes unavailable."
+whyWrong:
+  a: "Nightly copies create a recovery point that can be many hours old and the second Region cannot accept writes in the meantime."
+  c: "A read replica accepts reads only, so players in the second Region could not write to their nearest Region."
+  d: "This requires custom replication code and a cache is not a durable store for profile data."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+tags:
+  - "dynamodb"
+  - "global-tables"
+  - "multi-region"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

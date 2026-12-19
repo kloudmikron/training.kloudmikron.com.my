@@ -1,0 +1,39 @@
+id: "saa-d2-0266"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.2"
+bullet: "2.2.k2"
+services:
+  - "Amazon Rekognition"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A bank's mobile app asks new customers to upload a selfie and a photo of a government ID. The bank wants to check automatically that the face in the selfie is the same person as the face on the ID. The team has no machine learning experience. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Use Amazon Textract to extract the text from the ID and compare it with the selfie"
+  - id: "b"
+    text: "Call the Amazon Rekognition face comparison API with the selfie and the ID photo"
+  - id: "c"
+    text: "Build and train a face-matching model in Amazon SageMaker AI and host it on an endpoint"
+  - id: "d"
+    text: "Use Amazon Comprehend to detect the entities in the selfie and in the ID photo, then compare the results"
+correct:
+  - "b"
+explanation: "Amazon Rekognition can compare a face in a source image with faces in a target image and return a similarity score. It is a managed API, so no model has to be built or trained."
+whyWrong:
+  a: "Textract reads text and forms from documents. It does not compare faces."
+  c: "This works, but it needs training data, a model and an endpoint to manage. A managed API does the same job without that effort."
+  d: "Comprehend analyzes text. It cannot read faces in images."
+sources:
+  - "https://docs.aws.amazon.com/rekognition/latest/dg/faces-comparefaces.html"
+tags:
+  - "rekognition"
+  - "compare-faces"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"
