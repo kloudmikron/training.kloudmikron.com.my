@@ -2,16 +2,19 @@ id: saa-card-0513
 deck: "SAA-C03/d1/Amazon CloudFront"
 bullet: "1.2.s3"
 type: scenario
-front: "A client wants a form's credit card field to be encrypted at the edge so that only a specific back-end application can read it. What should it use?"
-back: "CloudFront field-level encryption. Chosen fields in a POST are encrypted with a public key at the edge, and only the application with the private key can decrypt them."
+front: "A client's internet-facing Application Load Balancer sits behind Amazon CloudFront, and the client wants it to accept requests only from CloudFront. What should it implement?"
+back: "Allow only the AWS-managed prefix list for CloudFront in the load balancer's security group. Only CloudFront origin-facing addresses can then connect to the load balancer."
 hint: null
-services: ["Amazon CloudFront"]
-sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/field-level-encryption.html"]
+services: ["Amazon CloudFront", "Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"]
 compares: []
 alternatives:
-  - answer: "HTTPS only between viewers and CloudFront"
-    note: "Encrypts the whole request in transit, but each server in the path can read the field after decryption."
-    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https.html"
+  - answer: "A secret custom header that CloudFront adds, with a listener rule that forwards only requests carrying it"
+    note: "Checks each request rather than the source address, but the header value must be kept secret and rotated."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+  - answer: "An internal Application Load Balancer in private subnets used as a CloudFront VPC origin"
+    note: "The load balancer has no public endpoint at all, but it needs a VPC origin and a private-subnet design."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
 status: draft
 author: quill
 reviewer: null

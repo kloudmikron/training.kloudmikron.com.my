@@ -5,32 +5,32 @@ task: "1.2"
 bullet: "1.2.s4"
 services:
   - "AWS Direct Connect"
-  - "Amazon VPC"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company has one AWS Direct Connect connection and wants to reach private resources in 6 VPCs in 3 different Regions over it. The company wants to avoid creating a private virtual interface for each VPC. Which solution will meet these requirements?"
+stem: "A payment processor connects its data center to its VPCs with AWS Direct Connect. The connection must keep working if one router fails, if one connection fails, or if an entire Direct Connect location goes offline. Which solution will meet these requirements?"
 options:
   - id: "a"
-    text: "Create a Direct Connect gateway, associate the virtual private gateways of the VPCs with it, and use a private virtual interface to the Direct Connect gateway"
+    text: "Order two dedicated connections that end on separate devices at one Direct Connect location"
   - id: "b"
-    text: "Create a public virtual interface and reach each VPC through its public IP addresses"
+    text: "Order dedicated connections that end on separate devices at two different Direct Connect locations"
   - id: "c"
-    text: "Create a Site-to-Site VPN connection for each VPC"
+    text: "Replace the existing connection with one dedicated connection that has a higher port speed"
   - id: "d"
-    text: "Create a VPC peering connection from the on-premises network to each VPC"
+    text: "Bundle several connections at one Direct Connect location into a link aggregation group (LAG)"
 correct:
-  - "a"
-explanation: "A Direct Connect gateway lets one private virtual interface reach virtual private gateways or transit gateways of VPCs in any Region, across accounts. The company uses one interface for all 6 VPCs."
+  - "b"
+explanation: "Maximum resiliency in the Direct Connect Resiliency Toolkit uses separate connections that end on separate devices in more than one location. It protects against device, connection and complete location failures."
 whyWrong:
-  b: "A public virtual interface reaches AWS public services, not private resources in VPCs."
-  c: "Six VPN connections add cost and setup, and the traffic would no longer use the Direct Connect connection."
-  d: "VPC peering connects VPCs to each other. An on-premises network cannot be a peer."
+  a: "Two devices at one location survive a device or connection failure, but not the loss of that whole location."
+  c: "A faster port is still a single connection and a single device. Its failure takes down the connectivity."
+  d: "All connections in a LAG end at the same Direct Connect endpoint. A LAG adds bandwidth, not protection from a device or location failure."
 sources:
-  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
 tags:
-  - "direct-connect-gateway"
-  - "multi-region"
+  - "direct-connect"
+  - "resiliency"
 compares: []
 status: "draft"
 author: "quill"

@@ -3,15 +3,15 @@ deck: "SAA-C03/d1/IAM"
 bullet: "1.1.s1"
 type: scenario
 front: "A client wants its administrators to sign in with a method that resists phishing attacks. Which type of multi-factor authentication (MFA) device should it choose?"
-back: "A Fast Identity Online 2 (FIDO2) passkey or security key. The device checks the website's address before answering, so a fake sign-in page cannot capture the response. An app code can still be typed into a fake page."
+back: "A Fast Identity Online 2 (FIDO2) passkey stored in a built-in or synced authenticator. The passkey checks the website's address before answering, so a fake sign-in page cannot capture the response. An app code can still be typed into a fake page."
 hint: null
 services: ["IAM"]
-sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html"]
 compares: []
 alternatives:
-  - answer: "A virtual authenticator app that gives one-time codes"
-    note: "Cheap and quick to set up, but a user can be tricked into typing the code into a fake page."
-    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html"
+  - answer: "A hardware FIDO2 security key (a device-bound passkey)"
+    note: "Also phishing-resistant, and the credential stays on the key, but each administrator needs a physical key bought and kept safe."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html"
 status: draft
 author: quill
 reviewer: null

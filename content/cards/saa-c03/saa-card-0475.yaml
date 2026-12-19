@@ -9,9 +9,9 @@ services: ["AWS Organizations"]
 sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html"]
 compares: []
 alternatives:
-  - answer: "IAM policies in each member account that deny organizations:LeaveOrganization"
-    note: "Needs no organization-level policy, but administrators of each account can edit or remove their own policies."
-    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+  - answer: "The same SCP attached directly to each member account"
+    note: "Same protection, but the policy must be attached again for every new account instead of being inherited from the root or OU."
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_policies_attach.html"
 status: draft
 author: quill
 reviewer: null

@@ -2,15 +2,15 @@ id: saa-card-0492
 deck: "SAA-C03/d1/AWS Organizations"
 bullet: "1.1.s4"
 type: scenario
-front: "A client wants to keep the default service control policy (SCP) that allows everything and only add a few explicit blocks for risky actions. Which SCP strategy is that?"
-back: "A deny list. The FullAWSAccess policy stays attached and extra policies deny specific actions. The alternative, an allow list, removes FullAWSAccess and allows only named services."
+front: "A client wants to block a few risky actions in all its accounts, ideally while every other service stays usable with little upkeep as AWS adds new ones. Which service control policy (SCP) strategy fits?"
+back: "A deny list. The FullAWSAccess policy stays attached and extra SCPs deny the specific actions. New services work with no change, because only the named actions are blocked."
 hint: null
 services: ["AWS Organizations"]
 sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"]
 compares: []
 alternatives:
-  - answer: "An allow list that removes FullAWSAccess and allows named services"
-    note: "Tightest control, but every service the teams need must be allowed by name or it is blocked."
+  - answer: "An allow list that removes FullAWSAccess and allows only named services"
+    note: "Blocks the risky actions by never allowing them, with the tightest control, but every service the teams need must be allowed by name and kept up to date."
     source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
 status: draft
 author: quill

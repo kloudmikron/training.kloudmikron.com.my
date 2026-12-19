@@ -2,16 +2,16 @@ id: saa-card-0518
 deck: "SAA-C03/d1/AWS Lake Formation"
 bullet: "1.3.k1"
 type: scenario
-front: "A client's analysts query a data lake with Amazon Athena, and some must not see a few columns that hold personal data. What should it implement?"
-back: "AWS Lake Formation column-level permissions on the table. Lake Formation grants access to chosen columns, and Athena queries respect the grant, so the analysts see only what is allowed."
+front: "A client wants a partner AWS account to query some tables of its data lake with Amazon Athena, without copying any data. What should it implement?"
+back: "AWS Lake Formation cross-account grants. The client grants Lake Formation permissions on the tables to the partner account, and Lake Formation shares them through AWS Resource Access Manager (AWS RAM). The partner then grants them on to its own users."
 hint: null
 services: ["AWS Lake Formation", "Amazon Athena"]
-sources: ["https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html"]
+sources: ["https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html"]
 compares: []
 alternatives:
-  - answer: "Separate copies of the data without the personal columns"
-    note: "Works with plain S3 permissions, but there are two copies to keep in sync and the storage cost grows."
-    source: "https://docs.aws.amazon.com/athena/latest/ug/security-iam-athena.html"
+  - answer: "A cross-account IAM role in the client's account with Amazon S3 and AWS Glue permissions, which the partner assumes"
+    note: "Needs no Lake Formation setup, but the partner's queries run under the client's role, and access is controlled in IAM and S3 policies instead of table grants."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
 status: draft
 author: quill
 reviewer: null

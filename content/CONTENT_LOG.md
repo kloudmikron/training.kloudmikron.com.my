@@ -869,3 +869,13 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 44 cards, regenerated after the edits: reject 0, review 0, ok 44.
   - npm test: 198 passed. The first two runs each had a timeout in tests/worker/exams.test.ts ("scores all-or-nothing", 5000 ms limit). That test takes 3.9–4.6 s on both this bundle and the base bundle, so the timeout is from timing, not content.
 - Counts: published 514 questions and 503 cards (was 472 and 472).
+
+## Batch O rework (2026-12-19, quill)
+
+- Reworked the 15 items Verity held; all stay draft (reviewer null), ids and createdAt kept.
+- saa-d1-0222: new item on Direct Connect maximum resiliency (separate devices at two locations; LAG, one-location pair and faster port as distractors). Near-copy now 0.28, ok.
+- saa-d1-0198: new item on 1.1.s4, centralized root access management (delete member-account root credentials, short-term privileged session for root-only tasks). Sources: id_root-enable-root-access, id_root-user, id_root-user-privileged-task.
+- Cards with a new alternative: 0475 (SCP attached per account), 0486 (hardware FIDO2 key; back now says passkey), 0489 (edit the role's policies or add an explicit deny), 0507 (back now S3 + Athena; alternatives CloudWatch Logs and Firehose), 0500 (network ACL on the endpoint subnet).
+- Cards rewritten on a decision that has a workable alternative: 0490 (AWS Config service-linked role vs custom role), 0491 (tag policy for approved values; alternative AWS Config required-tags, which also finds missing tags; back says tag policies skip untagged resources), 0492 (deny list vs allow list, front no longer asks for a definition), 0502 (front allows an inline appliance; alternative Gateway Load Balancer), 0512 (Session Manager; alternative EC2 Instance Connect Endpoint), 0513 (CloudFront to ALB: prefix list; alternatives secret header, VPC origin), 0515 (CloudHub; alternative Transit Gateway VPN attachments), 0518 (Lake Formation cross-account grants; alternative cross-account IAM role).
+- Risks: 0515's alternative rests on tgw-route-tables.html (VPN attachments associate and propagate), which does not say outright that office-to-office routing works. 0512 now overlaps d1-0216 (EC2 Instance Connect Endpoint) as an alternative. 0502's alternative is inline, so it is only valid because the front says "ideally".
+- Checks: content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 516 (d1-0222 0.28, d1-0198 0.24); card adapter near-copy on 13 changed cards reject 0, review 0, ok 13; npm test 16 files, 198 tests passed.
