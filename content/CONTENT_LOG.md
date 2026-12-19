@@ -982,3 +982,89 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
 - Risks for Verity: new URLs in 0242 (ebs-volumes-multi.html) and 0246 (USER_MySQL.Replication.ReadReplicas.html) pass the link check, but the page wording needs a human read.
+## Batch P card fixes (issue #72) — 2026-12-19, quill
+
+- Scope: branch content/batch-p, the 8 cards Verity held (saa-card-0519, 0522, 0526, 0528, 0529, 0531, 0535, 0538). All stay status draft.
+- 0519: alternative is now RDS automated backups (backup window, retention up to 35 days); the back no longer leans on saa-d1-0226.
+- 0522: alternative is a bucket policy that denies deletes to everyone except the administrator role (no retention period).
+- 0526: alternative is an EventBridge rule that starts a Lambda function which starts the runbook; the back now names the runbook as the direct EventBridge target.
+- 0528: reframed as an auditor scenario ("LEAST effort, what should it do?"), answer is to do nothing; alternative is default encryption with SSE-KMS.
+- 0529: no alternative that ends TLS at a Network Load Balancer and differs from the answer was found, so alternatives are now empty (as saa-card-0469).
+- 0531: front now asks how to make sure the key policy lets CloudTrail use the key; alternative is creating the key from the CloudTrail console.
+- 0535: alternative is an IAM policy on each team's role scoped to its prefix.
+- 0538: alternative is the Config rule plus an EventBridge rule on its compliance change event; back says "by default" for the 45/30-day timing.
+- Checks: content:bundle done; content:check (links on) 0 errors, 3 warnings (published minimums); content:nearcopy reject 0, review 1 (saa-d1-0222, held Batch O item), ok 535; card adapter near-copy on the 8 cards reject 0, review 0, ok 8; npm test 198 passed (run with --testTimeout=20000, the default 5 s timed out once in tests/worker/exams.test.ts).
+
+## Batch O rework (2026-12-19, quill)
+
+- Reworked the 15 items Verity held; all stay draft (reviewer null), ids and createdAt kept.
+- saa-d1-0222: new item on Direct Connect maximum resiliency (separate devices at two locations; LAG, one-location pair and faster port as distractors). Near-copy now 0.28, ok.
+- saa-d1-0198: new item on 1.1.s4, centralized root access management (delete member-account root credentials, short-term privileged session for root-only tasks). Sources: id_root-enable-root-access, id_root-user, id_root-user-privileged-task.
+- Cards with a new alternative: 0475 (SCP attached per account), 0486 (hardware FIDO2 key; back now says passkey), 0489 (edit the role's policies or add an explicit deny), 0507 (back now S3 + Athena; alternatives CloudWatch Logs and Firehose), 0500 (network ACL on the endpoint subnet).
+- Cards rewritten on a decision that has a workable alternative: 0490 (AWS Config service-linked role vs custom role), 0491 (tag policy for approved values; alternative AWS Config required-tags, which also finds missing tags; back says tag policies skip untagged resources), 0492 (deny list vs allow list, front no longer asks for a definition), 0502 (front allows an inline appliance; alternative Gateway Load Balancer), 0512 (Session Manager; alternative EC2 Instance Connect Endpoint), 0513 (CloudFront to ALB: prefix list; alternatives secret header, VPC origin), 0515 (CloudHub; alternative Transit Gateway VPN attachments), 0518 (Lake Formation cross-account grants; alternative cross-account IAM role).
+- Risks: 0515's alternative rests on tgw-route-tables.html (VPN attachments associate and propagate), which does not say outright that office-to-office routing works. 0512 now overlaps d1-0216 (EC2 Instance Connect Endpoint) as an alternative. 0502's alternative is inline, so it is only valid because the front says "ideally".
+- Checks: content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 516 (d1-0222 0.28, d1-0198 0.24); card adapter near-copy on 13 changed cards reject 0, review 0, ok 13; npm test 16 files, 198 tests passed.
+
+## Batch O rework review (2026-12-19, verity)
+
+- Re-reviewed the 15 items from Quill's rework (37d69ae). Opened every cited AWS page (all HTTP 200). Published 1 question and 11 cards; held 1 question and 2 cards as draft.
+- Published: saa-d1-0222, cards 0475, 0486, 0489, 0491, 0492, 0500, 0502, 0507, 0513, 0515, 0518.
+- Sources changed (claims unchanged):
+  - 0475: orgs_manage_policies_scps_examples.html now only points to the GitHub examples and no longer shows LeaveOrganization. Replaced with orgs_best-practices_mgmt-acct.html ("attach an SCP at the root ... that denies the organizations:LeaveOrganization").
+  - 0486: added id_credentials_mfa.html ("phishing-resistant MFA such as passkeys and security keys"). The FIDO page alone does not say phishing-resistant.
+  - 0491: added tag-policies-orgs-evaluating-org-wide-compliance.html (compliance report across accounts).
+  - 0500: added create-interface-endpoint.html (the security group "must allow inbound HTTPS traffic").
+  - 0515: the alternative now cites how-transit-gateways-work.html. Its centralized-router example has VPN attachments associated with and propagating to the default route table, "therefore, all attachments can route packets to each other". tgw-route-tables.html did not say this.
+  - 0518: added regranting-shared-resources.html (the grantee's data lake administrator grants the shared resource to principals in its own account).
+- Flagged items:
+  - 0515: resolved by the source above.
+  - 0502: accepted. A Gateway Load Balancer fully meets the hard need (deep packet inspection of every packet, introduction.html). It misses only the "ideally" preference, which its note states. This matches the accepted "ideally" pattern (0476, 0479 and others).
+  - 0512: held (below).
+- Held as draft (3). Each fix is for Quill:
+  - saa-d1-0198 (1.1.s4): duplicates published saa-d1-0124. Both have the same scenario (remove long-term root credentials from member accounts, keep root-only tasks), the same answer (centralized root access), and the same SCP and Secrets Manager rotation distractors. Fix: rewrite from scratch on a 1.1.s4 decision the bank does not yet answer. These are already taken: Region SCP (0002), RCP (0135), Control Tower (0173), declarative policy (0199), root access (0124, 0192), delegated administrator (0183) and organization trail (0114). For example, an OU structure that separates production and sandbox accounts so each gets different SCPs.
+  - saa-card-0490 (1.1.s3): the alternative, a custom role that the client creates and maintains, fails the hard requirement in the front ("wants AWS to define and maintain ... with no policy for the client to write"). Fix: change the front to "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?" Keep the back and the alternative, which are supported by using-service-linked-roles.html ("only AWS Config can assume its roles") and iamrole-permissions.html.
+  - saa-card-0512 (1.2.s2): a same-topic giveaway, for three reasons:
+    - The front paraphrases published saa-d1-0216's stem (private subnets, no public IPs, no inbound SSH), and the alternative names its answer (EC2 Instance Connect Endpoint).
+    - The back ("Session Manager ... sessions can be logged") is published saa-d1-0161's answer.
+    - The note's "no session logging of its own" is not on connect-using-eice.html.
+    - Fix: rewrite on another 1.2.s2 subnet-segmentation decision with no Session Manager or EC2 Instance Connect Endpoint, not answered by d1-0126, 0149, 0161, 0218 or 0219 or by cards 0157, 0275, 0320 or 0511. For example, an internal load balancer in private subnets for an internal-only tier, with a sourced, workable alternative.
+- Risks:
+  - d1-0222 tests Direct Connect resiliency under 1.2.s4 ("securing external connections"). The fit is loose, but it follows d1-0223 (Direct Connect failover to VPN).
+  - 0486 back's "checks the website's address" (origin binding) is true of FIDO2 but not stated on the cited AWS pages.
+  - 0507 and 0515 cost comparisons are not sourced.
+- Checks:
+  - content:check (links on, after content:bundle): 0 errors, 3 warnings. Of 189 bullets, 1 is under the question minimum, 2 are under the concept-card minimum, and 3 have unequal counts.
+  - content:nearcopy: reject 0, review 0, ok 516 (d1-0222 0.281, d1-0198 0.241).
+  - Card adapter near-copy on the 13 changed cards (.local/tmp/cardnc13): reject 0, review 0, ok 13.
+  - npm test: 16 files, 198 tests passed (26.4 s).
+- Counts: published 515 questions and 514 cards (was 514 and 503).
+
+## Batch O final fixes (issue #72) — 2026-12-19, quill
+
+- Merged origin/content/batch-o (Verity's 4c0b24c) into content/batch-p. CONTENT_LOG conflict kept both entries; the generated bundles were rebuilt with content:bundle. The 3 items below stay draft and ship with Batch P.
+- saa-d1-0198 (1.1.s4): rewritten from scratch. New decision: Production and Sandbox OUs, each with its own SCP, so new accounts get the right guardrails when created in the OU. Distractors: per-account attachment, both SCPs at the root, IAM permissions boundaries. Sources: orgs_manage_ous.html ("attach a policy-based control to an OU, and all accounts within the OU automatically inherit the policy"), orgs_manage_policies_scps.html. Not answered by 0002, 0114, 0124, 0135, 0173, 0183, 0192, 0199.
+- saa-card-0490 (1.1.s3): front changed as Verity asked; back and alternative unchanged.
+- saa-card-0512 (1.2.s2): rewritten on a different decision: a database tier with no internet path in either direction, so private subnets with no internet gateway route and no NAT gateway route; alternative is a NAT gateway route with outbound security group rules (vpc-nat-gateway.html). Sources: configure-subnets.html ("a private subnet has no direct route to an internet gateway; resources need a NAT device to reach the internet"). No Session Manager or EC2 Instance Connect Endpoint. The pages do not spell out "route table with only the local route", so the card does not say that.
+- Checks: content:bundle done; content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 536; card adapter near-copy on cards 0490 and 0512 reject 0, review 0, ok 2; npm test --testTimeout=20000 16 files, 198 tests passed.
+
+## Batch P re-review (issue #72) — 2026-12-19, verity
+
+- Re-reviewed the 8 cards from 5e1c6fa and the 3 Batch O items from af118b6. Opened every cited AWS page (all HTTP 200). Published 8 cards; held 1 question and 2 cards as draft.
+- Published (reviewer verity, reviewedAt 2026-12-19): cards 0490, 0519, 0522, 0526, 0528, 0531, 0535, 0538.
+- Edits (meaning unchanged):
+  - 0519: added creating-a-backup-plan.html (backup frequency and retention in a rule) and USER_WorkingWithAutomatedBackups.BackupRetention.html ("between 0 and 35 days"); neither fact was on the cited pages.
+  - 0531: back "cannot create a trail that uses the key" changed to "cannot deliver log files encrypted with the key". The page says "the KMS key policy is not correctly configured for CloudTrail, CloudTrail cannot deliver logs".
+  - 0535: added example-walkthroughs-managing-access-example2.html for the alternative's claim that cross-account teams still need the bucket policy.
+- Quill's notes:
+  - 0538: accepted. The alternative is event-driven (Config Rules Compliance Change in monitor-config-with-cloudwatchevents.html), and its note says it fires on a compliance change, not daily.
+  - 0529: held. The 0469 precedent does not hold: 0469 was published with an alternative (6c0c598), and checks.ts makes a published scenario card with no alternatives a launch error. CONTENT_GUIDE section 7 requires alternatives on scenario cards.
+- Held as draft (3). Each fix is for Quill:
+  - saa-card-0529 (1.3.s3): no alternative. Fix: add "A TLS listener with a server certificate uploaded to IAM". Note: works the same, but the certificate is not renewed by ACM and its key size is not checked when attached. Source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html ("import the certificate into ACM or upload the certificate to AWS Identity and Access Management (IAM)"; "the certificate key size and algorithm are not validated").
+  - saa-d1-0198 (1.1.s4): option a, the correct answer, says "create new accounts directly in the matching OU". orgs_manage_accounts_create.html says "Member accounts in an organization can only be created in the root of an organization. After you create a member account ... you can move it between OUs." Fix: option a "... attach one SCP to each OU, and move each new account into the matching OU"; stem "without extra steps after creation" changed to "without attaching policies to each account"; explanation "as soon as it is created in or moved to the OU" changed to "as soon as it is moved into the OU". Cite orgs_manage_accounts_create.html.
+  - saa-card-0512 (1.2.s2): still a same-topic giveaway. The back (private subnets with no internet gateway or NAT route) is the answer of published saa-d1-0126 (option b, "private subnets with no internet route") and the database part of saa-d1-0149's answer (isolated subnets). The alternative (NAT gateway plus security groups) rules out 0149 option c. Fix: rewrite on a 1.2.s2 decision not answered by d1-0126, 0149, 0161, 0218 or 0219 or cards 0157, 0275, 0320 or 0511, for example an internal (not internet-facing) Application Load Balancer in private subnets for an internal-only tier.
+- Checks:
+  - content:check (links on, after content:bundle): 0 errors, 3 warnings (1 bullet under the question minimum, 2 under the concept-card minimum, 3 with unequal counts).
+  - content:nearcopy: reject 0, review 0, ok 536.
+  - Card adapter near-copy on the 10 cards: reject 0, review 0, ok 10.
+  - npm test -- --testTimeout=20000: 16 files, 198 tests passed.
+- Counts: published 535 questions and 534 cards (was 535 and 526).

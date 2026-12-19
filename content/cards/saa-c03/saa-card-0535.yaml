@@ -6,14 +6,14 @@ front: "A client's shared Amazon S3 bucket is used by many teams, and each team 
 back: "S3 access points, one for each team. Each access point has its own policy, so the access of one team is managed apart from the bucket policy and from the other teams."
 hint: null
 services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html"]
 compares: []
 alternatives:
-  - answer: "One bucket policy with a statement for each team"
-    note: "Works at first, but every change edits the same large policy for all teams."
-    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
-status: draft
+  - answer: "An IAM policy on each team's role that allows only that team's prefix"
+    note: "Each team's access is kept in its own policy, so no single bucket policy grows, but the policies are spread over many roles and cross-account teams still need the bucket policy."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

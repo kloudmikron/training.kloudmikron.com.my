@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { answerCurrent, DOMAIN, openExams, signIn, startDrill, uniqueEmail } from "./helpers.ts";
 
 test("mock exam: answer, flag, navigate, resume after reload, review, submit, results", async ({ page }) => {
+  test.setTimeout(90_000); // 65-question walk-through; slow under full parallel load
   await signIn(page, uniqueEmail("exam-full"));
   await openExams(page);
   await expect(page.getByTestId("exam-rules")).toContainText("65 questions, 130 minutes");

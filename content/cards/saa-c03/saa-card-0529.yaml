@@ -8,10 +8,7 @@ hint: null
 services: ["Elastic Load Balancing (ELB)", "AWS Certificate Manager (ACM)"]
 sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html"]
 compares: []
-alternatives:
-  - answer: "A TCP listener on port 443"
-    note: "Passes the encrypted traffic through, so each target must hold the certificate and do the decryption itself."
-    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null
