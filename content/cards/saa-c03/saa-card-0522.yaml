@@ -12,8 +12,8 @@ alternatives:
   - answer: "A bucket policy that denies deletes to everyone except the administrator role"
     note: "Blocks s3:DeleteObject and s3:DeleteObjectVersion for other users while the administrators can still delete, but it has no retention period, so the protection does not end after one year and is not tied to the age of each object."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

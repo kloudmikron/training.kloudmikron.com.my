@@ -12058,6 +12058,29 @@
    ]
   },
   {
+   "id": "saa-card-0490",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Config",
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?",
+   "back": "The AWS Config service-linked role. It is predefined by AWS Config with the permissions the service needs, and only AWS Config can assume it, so the client writes no trust or permissions policy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/using-service-linked-roles.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A custom IAM role that the client creates for AWS Config",
+     "note": "Allowed for the configuration recorder, and the client can tailor permissions, but it must keep the trust policy and permissions correct.",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/iamrole-permissions.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0491",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12679,6 +12702,31 @@
    ]
   },
   {
+   "id": "saa-card-0519",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Backup",
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon RDS database needs recovery points on a fixed schedule that are kept for a set time and then removed on their own. What should it implement?",
+   "back": "An AWS Backup plan with a backup rule that has a schedule and a retention setting, with the database assigned to it. AWS Backup creates the recovery points on schedule and deletes them when the retention ends.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html",
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "RDS automated backups",
+     "note": "Takes a daily backup in a backup window the client chooses and keeps it for a retention period of up to 35 days, then removes it on its own. It works for this database, but it covers RDS only and has no central plan across other services.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0520",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12721,6 +12769,28 @@
      "answer": "An AWS Lambda function that scans objects with a regular expression",
      "note": "Finds the IDs, but the client must write, run and maintain the scanning code and its schedule.",
      "source": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0522",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants objects in Amazon S3 protected from deletion for one year, but a small group of administrators must still be able to remove objects early when needed. What should it implement?",
+   "back": "S3 Object Lock in governance mode with a one-year retention period. Users who have the s3:BypassGovernanceRetention permission can override the lock, and everyone else cannot delete or overwrite the object version.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A bucket policy that denies deletes to everyone except the administrator role",
+     "note": "Blocks s3:DeleteObject and s3:DeleteObjectVersion for other users while the administrators can still delete, but it has no retention period, so the protection does not end after one year and is not tied to the age of each object.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
     }
    ]
   },
@@ -12793,6 +12863,30 @@
    ]
   },
   {
+   "id": "saa-card-0526",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Security Hub",
+    "Amazon EventBridge",
+    "AWS Systems Manager"
+   ],
+   "type": "scenario",
+   "front": "A client wants an AWS Systems Manager Automation runbook to start by itself when AWS Security Hub CSPM reports a specific failed control. What should it set up?",
+   "back": "An Amazon EventBridge rule that matches the Security Hub CSPM finding for that control and has the Systems Manager Automation runbook as its target. Security Hub CSPM sends findings to EventBridge, so the fix starts automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-integration-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An EventBridge rule that starts an AWS Lambda function, which then starts the Automation runbook",
+     "note": "Also starts automatically on the same finding, but the client must write and maintain the function code to call the runbook, when EventBridge can target the runbook directly.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0527",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12815,6 +12909,28 @@
    ]
   },
   {
+   "id": "saa-card-0528",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's auditor finds an Amazon S3 bucket with no encryption settings of its own. The client wants every new object encrypted at rest with the LEAST effort. What should it do?",
+   "back": "Nothing. Amazon S3 applies server-side encryption with Amazon S3 managed keys (SSE-S3) as the base level of encryption for every new object, so no setting is needed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Set the bucket default encryption to SSE-KMS",
+     "note": "Also encrypts every new object at rest, and suits a client that needs its own key, key policy control and AWS KMS logging, but it takes a key and a setting to manage and adds AWS KMS requests, so it is more effort.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0530",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12833,6 +12949,29 @@
      "answer": "A CloudFront viewer protocol policy that redirects HTTP to HTTPS",
      "note": "Works when the site is served through Amazon CloudFront, but it adds a distribution that the client may not otherwise need.",
      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0531",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS",
+    "AWS CloudTrail"
+   ],
+   "type": "scenario",
+   "front": "A client wants to encrypt AWS CloudTrail log files with its own AWS KMS key. How should it make sure the key policy lets CloudTrail use the key?",
+   "back": "A statement that allows the cloudtrail.amazonaws.com service principal to use kms:GenerateDataKey*. Without it, CloudTrail cannot deliver log files encrypted with the key.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Create the key from the CloudTrail console when setting up the trail",
+     "note": "The console adds the required KMS key policy statements for the key it creates, so it works without writing the policy, but the client has less say in the key policy design than when it writes the statements itself.",
+     "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html"
     }
    ]
   },
@@ -12903,6 +13042,29 @@
    ]
   },
   {
+   "id": "saa-card-0535",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's shared Amazon S3 bucket is used by many teams, and each team must reach only its own prefix. The single bucket policy has become too large to manage. What should it implement?",
+   "back": "S3 access points, one for each team. Each access point has its own policy, so the access of one team is managed apart from the bucket policy and from the other teams.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An IAM policy on each team's role that allows only that team's prefix",
+     "note": "Each team's access is kept in its own policy, so no single bucket policy grows, but the policies are spread over many roles and cross-account teams still need the bucket policy.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0536",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12943,6 +13105,30 @@
      "answer": "Update the key ID in each application",
      "note": "Reaches the same result, but every application must be changed and deployed again.",
      "source": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0538",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Certificate Manager (ACM)",
+    "Amazon EventBridge",
+    "Amazon SNS"
+   ],
+   "type": "scenario",
+   "front": "A client wants its operations team to be told before its AWS Certificate Manager (ACM) certificates expire, using events and no polling. What should it set up?",
+   "back": "An Amazon EventBridge rule on the ACM Certificate Approaching Expiration event that sends to an Amazon SNS topic. ACM sends this event daily, by default starting 45 days before expiry for imported and private certificates and 30 days before for public ones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "The AWS Config rule acm-certificate-expiration-check with an EventBridge rule on its compliance change event",
+     "note": "Flags certificates that expire within a set number of days, and the EventBridge rule can send each change to an SNS topic, but it needs AWS Config recording and notifies when compliance changes, not daily.",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/monitor-config-with-cloudwatchevents.html"
     }
    ]
   }

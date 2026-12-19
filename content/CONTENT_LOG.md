@@ -993,3 +993,25 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
 - saa-card-0490 (1.1.s3): front changed as Verity asked; back and alternative unchanged.
 - saa-card-0512 (1.2.s2): rewritten on a different decision: a database tier with no internet path in either direction, so private subnets with no internet gateway route and no NAT gateway route; alternative is a NAT gateway route with outbound security group rules (vpc-nat-gateway.html). Sources: configure-subnets.html ("a private subnet has no direct route to an internet gateway; resources need a NAT device to reach the internet"). No Session Manager or EC2 Instance Connect Endpoint. The pages do not spell out "route table with only the local route", so the card does not say that.
 - Checks: content:bundle done; content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 536; card adapter near-copy on cards 0490 and 0512 reject 0, review 0, ok 2; npm test --testTimeout=20000 16 files, 198 tests passed.
+
+## Batch P re-review (issue #72) — 2026-12-19, verity
+
+- Re-reviewed the 8 cards from 5e1c6fa and the 3 Batch O items from af118b6. Opened every cited AWS page (all HTTP 200). Published 8 cards; held 1 question and 2 cards as draft.
+- Published (reviewer verity, reviewedAt 2026-12-19): cards 0490, 0519, 0522, 0526, 0528, 0531, 0535, 0538.
+- Edits (meaning unchanged):
+  - 0519: added creating-a-backup-plan.html (backup frequency and retention in a rule) and USER_WorkingWithAutomatedBackups.BackupRetention.html ("between 0 and 35 days"); neither fact was on the cited pages.
+  - 0531: back "cannot create a trail that uses the key" changed to "cannot deliver log files encrypted with the key". The page says "the KMS key policy is not correctly configured for CloudTrail, CloudTrail cannot deliver logs".
+  - 0535: added example-walkthroughs-managing-access-example2.html for the alternative's claim that cross-account teams still need the bucket policy.
+- Quill's notes:
+  - 0538: accepted. The alternative is event-driven (Config Rules Compliance Change in monitor-config-with-cloudwatchevents.html), and its note says it fires on a compliance change, not daily.
+  - 0529: held. The 0469 precedent does not hold: 0469 was published with an alternative (6c0c598), and checks.ts makes a published scenario card with no alternatives a launch error. CONTENT_GUIDE section 7 requires alternatives on scenario cards.
+- Held as draft (3). Each fix is for Quill:
+  - saa-card-0529 (1.3.s3): no alternative. Fix: add "A TLS listener with a server certificate uploaded to IAM". Note: works the same, but the certificate is not renewed by ACM and its key size is not checked when attached. Source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html ("import the certificate into ACM or upload the certificate to AWS Identity and Access Management (IAM)"; "the certificate key size and algorithm are not validated").
+  - saa-d1-0198 (1.1.s4): option a, the correct answer, says "create new accounts directly in the matching OU". orgs_manage_accounts_create.html says "Member accounts in an organization can only be created in the root of an organization. After you create a member account ... you can move it between OUs." Fix: option a "... attach one SCP to each OU, and move each new account into the matching OU"; stem "without extra steps after creation" changed to "without attaching policies to each account"; explanation "as soon as it is created in or moved to the OU" changed to "as soon as it is moved into the OU". Cite orgs_manage_accounts_create.html.
+  - saa-card-0512 (1.2.s2): still a same-topic giveaway. The back (private subnets with no internet gateway or NAT route) is the answer of published saa-d1-0126 (option b, "private subnets with no internet route") and the database part of saa-d1-0149's answer (isolated subnets). The alternative (NAT gateway plus security groups) rules out 0149 option c. Fix: rewrite on a 1.2.s2 decision not answered by d1-0126, 0149, 0161, 0218 or 0219 or cards 0157, 0275, 0320 or 0511, for example an internal (not internet-facing) Application Load Balancer in private subnets for an internal-only tier.
+- Checks:
+  - content:check (links on, after content:bundle): 0 errors, 3 warnings (1 bullet under the question minimum, 2 under the concept-card minimum, 3 with unequal counts).
+  - content:nearcopy: reject 0, review 0, ok 536.
+  - Card adapter near-copy on the 10 cards: reject 0, review 0, ok 10.
+  - npm test -- --testTimeout=20000: 16 files, 198 tests passed.
+- Counts: published 535 questions and 534 cards (was 535 and 526).

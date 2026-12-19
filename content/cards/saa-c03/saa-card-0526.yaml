@@ -12,8 +12,8 @@ alternatives:
   - answer: "An EventBridge rule that starts an AWS Lambda function, which then starts the Automation runbook"
     note: "Also starts automatically on the same finding, but the client must write and maintain the function code to call the runbook, when EventBridge can target the runbook directly."
     source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

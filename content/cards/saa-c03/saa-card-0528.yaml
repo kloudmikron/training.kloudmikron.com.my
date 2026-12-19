@@ -12,8 +12,8 @@ alternatives:
   - answer: "Set the bucket default encryption to SSE-KMS"
     note: "Also encrypts every new object at rest, and suits a client that needs its own key, key policy control and AWS KMS logging, but it takes a key and a setting to manage and adds AWS KMS requests, so it is more effort."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

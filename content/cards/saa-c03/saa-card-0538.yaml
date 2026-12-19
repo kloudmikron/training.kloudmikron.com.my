@@ -12,8 +12,8 @@ alternatives:
   - answer: "The AWS Config rule acm-certificate-expiration-check with an EventBridge rule on its compliance change event"
     note: "Flags certificates that expire within a set number of days, and the EventBridge rule can send each change to an SNS topic, but it needs AWS Config recording and notifies when compliance changes, not daily."
     source: "https://docs.aws.amazon.com/config/latest/developerguide/monitor-config-with-cloudwatchevents.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19
