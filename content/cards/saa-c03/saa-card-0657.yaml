@@ -2,8 +2,8 @@ id: saa-card-0657
 deck: "SAA-C03/d3/Amazon EC2 Auto Scaling"
 bullet: "3.2.s2"
 type: basic
-front: "What does instance scale-in protection do on an Auto Scaling group?"
-back: "It stops the group from terminating a protected instance when the group scales in."
+front: "An Auto Scaling group must not terminate one specific instance when the group scales in. Should the client turn on instance scale-in protection or Amazon EC2 termination protection?"
+back: "Instance scale-in protection. It stops the group from terminating a protected instance when it scales in. EC2 termination protection does not prevent Auto Scaling from terminating an instance."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
 sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"]

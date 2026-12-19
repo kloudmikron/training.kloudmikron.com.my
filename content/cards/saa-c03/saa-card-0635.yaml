@@ -2,8 +2,8 @@ id: saa-card-0635
 deck: "SAA-C03/d3/Amazon S3"
 bullet: "3.1.s1"
 type: basic
-front: "Which Amazon S3 technique lets an application download one large object faster?"
-back: "Byte-range fetches. The application requests parts of the object in parallel with the Range header, then puts the parts together."
+front: "An application must download one very large Amazon S3 object faster. Should it use byte-range fetches or multipart upload?"
+back: "Byte-range fetches. The application requests parts of the object in parallel with the Range header and puts the parts together. Multipart upload speeds up writing an object to S3, not reading it."
 hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html"]

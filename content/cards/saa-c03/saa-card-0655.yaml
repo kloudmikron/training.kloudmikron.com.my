@@ -9,7 +9,7 @@ services: ["Amazon EventBridge"]
 sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus-perms.html"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

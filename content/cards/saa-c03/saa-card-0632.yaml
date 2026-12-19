@@ -1,9 +1,9 @@
 id: saa-card-0632
 deck: "SAA-C03/d3/Amazon EFS"
 bullet: "3.1.k3"
-type: cloze
-front: "An Amazon EFS file system can have one mount target in each {{c1::Availability Zone}}."
-back: "Availability Zone. Instances in that zone mount the file system through the mount target."
+type: basic
+front: "Instances in three Availability Zones must mount the same Amazon EFS file system. Does the client create one mount target in each Availability Zone, or one mount target for the whole Region?"
+back: "One mount target in each Availability Zone. Instances in a zone mount the file system through the mount target in that zone."
 hint: null
 services: ["Amazon EFS"]
 sources: ["https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html"]

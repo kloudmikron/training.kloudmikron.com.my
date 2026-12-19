@@ -2,8 +2,8 @@ id: saa-card-0626
 deck: "SAA-C03/d3/AWS DataSync"
 bullet: "3.1.k1"
 type: basic
-front: "How does AWS DataSync help make sure that transferred data is complete?"
-back: "A task can verify the data that it transferred, by comparing the destination with the source after the transfer. The check can cover all data or only the data that was transferred."
+front: "A client's AWS DataSync task copies data to Amazon S3, and the client wants the task to check only the data it moved, not the whole destination. Should it choose to verify only the transferred data, or to verify all data?"
+back: "Verify only transferred data, the recommended option. DataSync compares checksums of the data it moved. Verify all data checks the entire source and destination, so choose it only when the client needs a full comparison."
 hint: null
 services: ["AWS DataSync"]
 sources: ["https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html"]

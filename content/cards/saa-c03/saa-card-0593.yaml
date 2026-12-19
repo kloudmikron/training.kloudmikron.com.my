@@ -2,15 +2,15 @@ id: saa-card-0593
 deck: "SAA-C03/d2/Amazon SQS"
 bullet: "2.2.k5"
 type: basic
-front: "What delivery and ordering guarantees does an Amazon SQS standard queue give?"
-back: "At-least-once delivery, so a message can be delivered more than once, and best-effort ordering, so messages can arrive out of order. Consumers should handle duplicates."
+front: "A client's consumers sometimes receive the same message twice from an Amazon SQS standard queue. Is this a malfunction, or part of what a standard queue guarantees?"
+back: "It is expected. Standard queues ensure at-least-once delivery, so a message can arrive more than once and occasionally out of order. Consumers should handle duplicates. A FIFO queue is the choice when that is not acceptable."
 hint: null
 services: ["Amazon SQS"]
-sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html", "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html"]
 compares: []
 alternatives: []
-status: "published"
+status: draft
 author: quill
-reviewer: "verity"
+reviewer: null
 createdAt: 2026-12-19
-reviewedAt: "2026-12-19"
+reviewedAt: null

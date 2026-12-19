@@ -2,8 +2,8 @@ id: saa-card-0642
 deck: "SAA-C03/d3/AWS global infrastructure"
 bullet: "3.2.k2"
 type: basic
-front: "Why does a client spread a workload across several Availability Zones in a Region?"
-back: "Each Availability Zone is one or more discrete data centers with redundant power, networking and connectivity in separate facilities, so a failure in one zone need not stop the workload."
+front: "A client must keep a workload running if one data center fails, and does not want Cross-Region complexity. Should it spread the workload across several Availability Zones or across several Regions?"
+back: "Several Availability Zones in one Region. Each zone is one or more discrete data centers with redundant power, networking and connectivity in separate facilities, so one zone can fail without stopping the workload."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"]

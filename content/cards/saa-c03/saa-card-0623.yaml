@@ -1,12 +1,12 @@
 id: saa-card-0623
-deck: "SAA-C03/d2/Amazon Kinesis"
+deck: "SAA-C03/d2/Amazon Rekognition"
 bullet: "2.2.s8"
 type: basic
-front: "A client's cameras must send live video to AWS, where applications process it in real time or later. Amazon Kinesis Data Streams or Amazon Kinesis Video Streams?"
-back: "Amazon Kinesis Video Streams. It is built to stream live video from devices to AWS, store it durably for a retention period, and let applications process it in real time or in batches."
+front: "A client's traffic camera images must be searched for car license plate numbers. Should it use Amazon Rekognition or Amazon Textract?"
+back: "Amazon Rekognition. It detects text in images and converts it to machine-readable text, for example license plates. Textract is built to extract text, handwriting, forms and tables from scanned documents."
 hint: null
-services: ["Amazon Kinesis"]
-sources: ["https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html"]
+services: ["Amazon Rekognition", "Amazon Textract"]
+sources: ["https://docs.aws.amazon.com/rekognition/latest/dg/text-detection.html", "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"]
 compares: []
 alternatives: []
 status: draft

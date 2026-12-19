@@ -5,34 +5,34 @@ task: "3.2"
 bullet: "3.2.s3"
 services:
   - "Amazon EC2"
-difficulty: 1
+difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company wants to train a deep learning model on a large image data set. The training job runs for days and benefits from graphics processing units (GPUs) that run many operations in parallel. Which Amazon EC2 instance category should the company choose?"
+stem: "A company will run a two-week sales event. The event needs 200 instances of one instance type in a single Availability Zone. In the past, the company could not launch enough instances on demand in that zone at peak times. The company must be sure that the capacity is available when the event starts and does not want a commitment that lasts beyond the event. Which solution meets these requirements?"
 options:
   - id: "a"
-    text: "Memory optimized instances"
+    text: "Create On-Demand Capacity Reservations in the Availability Zone, and cancel them after the event"
   - id: "b"
-    text: "Storage optimized instances"
+    text: "Purchase Regional Reserved Instances with a three-year term for the instance type"
   - id: "c"
-    text: "Accelerated computing instances"
+    text: "Purchase a Compute Savings Plan that covers the expected hourly spend"
   - id: "d"
-    text: "General purpose instances"
+    text: "Request Spot Instances of the instance type in the Availability Zone for the event"
 correct:
-  - "c"
-explanation: "Accelerated computing instances use hardware accelerators such as GPUs to run workloads like machine learning training and graphics processing more efficiently than CPUs."
+  - "a"
+explanation: "A Capacity Reservation reserves compute capacity for EC2 instances in a specific Availability Zone for any duration. A reservation for immediate use has no term commitment, and the company can cancel it after the event to stop incurring charges."
 whyWrong:
-  a: "These instances have a high ratio of memory to vCPU for in-memory databases, and they have no GPUs."
-  b: "These instances give high local disk throughput and IOPS, and they have no GPUs."
-  d: "These instances balance compute, memory and network, and they are not built for GPU workloads."
+  b: "A Regional Reserved Instance gives a billing discount but does not reserve capacity in a zone, and the three-year term is a long commitment."
+  c: "A Savings Plan lowers the price of usage that the company commits to. It does not reserve capacity."
+  d: "Spot Instances run on spare capacity and can be interrupted, so the company cannot be sure the capacity is there for the whole event."
 sources:
-  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html"
 tags:
   - "ec2"
-  - "instance-types"
-  - "gpu"
+  - "capacity-reservation"
 compares: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-19"

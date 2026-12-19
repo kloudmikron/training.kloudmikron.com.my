@@ -2,11 +2,11 @@ id: saa-card-0630
 deck: "SAA-C03/d3/Amazon S3"
 bullet: "3.1.k2"
 type: basic
-front: "What does Amazon S3 Storage Lens give a client?"
-back: "Organization-wide visibility into object storage usage and activity, with recommendations to optimize storage costs and protect data."
+front: "A client wants one view of storage usage and activity across all accounts in its AWS Organizations organization, with recommendations. Should it use Amazon S3 Storage Lens or S3 Inventory?"
+back: "S3 Storage Lens. It gives organization-wide visibility into object storage usage and activity, with recommendations to optimize cost and protect data. S3 Inventory lists the objects in a bucket and their metadata."
 hint: null
 services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html"]
 compares: []
 alternatives: []
 status: draft

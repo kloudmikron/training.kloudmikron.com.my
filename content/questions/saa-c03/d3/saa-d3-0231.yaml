@@ -6,36 +6,33 @@ bullet: "3.2.s1"
 services:
   - "AWS Lambda"
   - "Amazon SQS"
-difficulty: 3
-type: "multi"
+difficulty: 2
+type: "single"
 caseStudyId: null
-stem: "An AWS Lambda function processes batches of messages from an Amazon SQS queue. One malformed message in a batch makes the function fail, so the whole batch becomes visible again and is retried. The same message keeps blocking the messages next to it. Which changes will stop one bad message from repeatedly blocking the others? (Select TWO.)"
+stem: "A company's order service sends every order event to an Amazon SQS queue. An AWS Lambda function reads the queue, but the function has to process only the events whose body has the field type set to refund. All other messages are not needed and can be discarded. Today the function starts for every message and exits early for most of them, which raises cost. Which solution will meet these requirements with the LEAST change to the architecture?"
 options:
   - id: "a"
-    text: "Increase the queue's message retention period to 14 days"
+    text: "Add filter criteria to the event source mapping that match the refund events"
   - id: "b"
-    text: "Configure the function's event source mapping to report batch item failures"
+    text: "Add an early check to the function code that returns at once for other events"
   - id: "c"
-    text: "Set up a dead-letter queue on the source queue with a maximum receive count"
+    text: "Reduce the reserved concurrency of the function so that it starts less often"
   - id: "d"
-    text: "Change the queue to a FIFO queue and use one message group for all messages"
-  - id: "e"
-    text: "Increase the batch size to 1,000 messages"
+    text: "Create a second queue and a second function that forward only the refund events to the first function"
 correct:
-  - "b"
-  - "c"
-explanation: "With partial batch responses, the function returns only the failed message IDs, so Lambda deletes the successful messages and retries only the bad one. A dead-letter queue with a maximum receive count moves a message that keeps failing out of the source queue."
+  - "a"
+explanation: "Event filtering controls which messages from a queue Lambda sends to the function. For Amazon SQS, Lambda removes a message that does not satisfy the filter criteria from the queue, and the function is not invoked for it. A filter is a setting on the event source mapping, so the architecture does not change."
 whyWrong:
-  a: "A longer retention keeps messages longer, including the bad one, and does not stop retries."
-  d: "In one message group, a failing message blocks the messages behind it, which makes the problem worse."
-  e: "A bigger batch means that one failure affects more messages, so it makes the problem worse."
+  b: "The function would still be invoked for every message, and the company would still pay for those invocations. This is the current behavior."
+  c: "Lower concurrency would throttle the refund events and the others alike, and does not decide which messages start the function."
+  d: "This adds a queue and a function to maintain to do what a filter on the event source mapping does without extra components."
 sources:
-  - "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
-  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
 tags:
   - "lambda"
   - "sqs"
-  - "dead-letter-queue"
+  - "event-filtering"
 compares: []
 status: "draft"
 author: "quill"

@@ -2,7 +2,7 @@ id: saa-card-0659
 deck: "SAA-C03/d3/Amazon EC2"
 bullet: "3.2.s3"
 type: cloze
-front: "The {{c1::price-capacity-optimized}} allocation strategy for Spot Instances requests them from the pools least likely to be interrupted soon, then picks the lowest-priced of those pools."
+front: "A client wants its Spot Instances to come from the pools least likely to be interrupted soon, and then to pick the lowest-priced of those pools. It uses the {{c1::price-capacity-optimized}} allocation strategy."
 back: "Price-capacity-optimized, the recommended Spot allocation strategy."
 hint: null
 services: ["Amazon EC2"]

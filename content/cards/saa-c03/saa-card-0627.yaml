@@ -2,8 +2,8 @@ id: saa-card-0627
 deck: "SAA-C03/d3/Amazon EFS"
 bullet: "3.1.k1"
 type: basic
-front: "What is an Amazon EFS access point?"
-back: "An application-specific entry point into an EFS file system. It can enforce a user identity and a root directory for every request made through it."
+front: "Several applications share one Amazon EFS file system, and each must see only its own directory as its root, with its own user identity. Should the client use EFS access points, or an AWS Identity and Access Management (IAM) policy alone?"
+back: "EFS access points. An access point enforces a user identity and a root directory for every request made through it. Combine it with IAM policies to require that an application uses a specific access point."
 hint: null
 services: ["Amazon EFS"]
 sources: ["https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html"]

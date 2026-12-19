@@ -1,12 +1,12 @@
 id: saa-card-0611
-deck: "SAA-C03/d2/Elastic Load Balancing"
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
 bullet: "2.2.s2"
-type: cloze
-front: "To send each new request to the target that has the fewest requests in progress, a client sets the target group of an Application Load Balancer to use the {{c1::least outstanding requests}} routing algorithm."
-back: "The least outstanding requests algorithm. The default is round robin. Least outstanding requests suits requests that take different amounts of time to complete."
+type: basic
+front: "A client runs one stateless instance and wants it replaced automatically even if its whole Availability Zone fails. Should it use EC2 automatic instance recovery or an Auto Scaling group that spans several zones?"
+back: "An Auto Scaling group across several zones. It replaces an unhealthy instance and can launch the new one in another zone. A recovered instance keeps the same Availability Zone, so it does not help in a zone failure."
 hint: null
-services: ["Elastic Load Balancing (ELB)"]
-sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"]
+services: ["Amazon EC2 Auto Scaling", "Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html", "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html", "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"]
 compares: []
 alternatives: []
 status: draft
