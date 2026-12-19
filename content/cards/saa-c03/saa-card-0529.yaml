@@ -12,8 +12,8 @@ alternatives:
   - answer: "A TLS listener with a server certificate uploaded to AWS Identity and Access Management (IAM)"
     note: "Works the same, but ACM does not renew the certificate, and the key size is not checked when it is attached."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html"
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

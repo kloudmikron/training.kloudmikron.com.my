@@ -12,8 +12,8 @@ alternatives:
   - answer: "AWS Global Accelerator with a traffic dial on each Regional endpoint group"
     note: "Sets the percentage of traffic sent to each Region at the network layer instead of through DNS answers, but it adds an accelerator to set up and pay for."
     source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html"
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

@@ -6,11 +6,11 @@ front: "A client's data in one Region must also exist in a second Region. Does A
 back: "The client must set it up. A Region is an isolated geographic area, and Amazon S3 copies objects to another Region only when replication is configured, for example with Cross-Region Replication."
 hint: null
 services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html","https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html","https://aws.amazon.com/about-aws/global-infrastructure/regions_az/","https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"
