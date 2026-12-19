@@ -1,0 +1,40 @@
+id: "saa-d2-0254"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s3"
+services:
+  - "Amazon SNS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company wants to notify a partner's HTTPS endpoint each time a new invoice is created. The partner will not poll an AWS service, and the company wants failed deliveries to be retried by the service without custom code. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Publish each invoice to an Amazon SNS topic and subscribe the partner's HTTPS endpoint to it"
+  - id: "b"
+    text: "Publish each invoice to an Amazon SQS queue and give the partner access to read it"
+  - id: "c"
+    text: "Invoke an AWS Lambda function that calls the partner endpoint, and retry it in the application"
+  - id: "d"
+    text: "Write each invoice to an Amazon S3 bucket and share a presigned URL with the partner"
+correct:
+  - "a"
+explanation: "An SNS topic can push messages to an HTTPS endpoint and retry failed deliveries under a delivery policy. The partner only receives requests and does not poll."
+whyWrong:
+  b: "A queue holds messages until a consumer reads them, so the partner would have to poll it with AWS access."
+  c: "A function with its own retry logic is custom code that the company must write and run, which the requirement avoids."
+  d: "A presigned URL lets someone download a stored object. It does not push a notification, and the partner would need to check for new files."
+sources:
+  - "https://docs.aws.amazon.com/sns/latest/dg/sns-http-https-endpoint-as-subscriber.html"
+tags:
+  - "sns"
+  - "https"
+  - "push"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

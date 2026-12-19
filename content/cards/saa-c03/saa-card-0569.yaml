@@ -1,0 +1,19 @@
+id: saa-card-0569
+deck: "SAA-C03/d2/AWS Step Functions"
+bullet: "2.1.k16"
+type: scenario
+front: "A client's AWS Step Functions workflow must continue down one of three paths, depending on the value of the order amount in its input. Which state type should it use?"
+back: "A Choice state. It checks rules on the input, such as numeric comparisons, and moves to the matching next state."
+hint: null
+services: ["AWS Step Functions"]
+sources: ["https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"]
+compares: []
+alternatives:
+  - answer: "A Lambda function that reads the amount and returns the next step name"
+    note: "Works, but the client writes and runs code for a decision that a Choice state makes without a function."
+    source: "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

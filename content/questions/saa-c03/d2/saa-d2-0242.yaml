@@ -1,0 +1,40 @@
+id: "saa-d2-0242"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k13"
+services:
+  - "Amazon EC2"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a clustered Linux application on two Amazon EC2 instances in the same Availability Zone. The application uses a cluster-aware file system and needs both instances to read and write the same block device at the same time. The company wants the LEAST operational overhead. Which storage should the company use?"
+options:
+  - id: "a"
+    text: "An Amazon EBS Provisioned IOPS SSD (io2) volume with Multi-Attach enabled"
+  - id: "b"
+    text: "An Amazon EBS General Purpose SSD (gp3) volume attached to both instances"
+  - id: "c"
+    text: "An Amazon S3 bucket mounted on both instances as a file system"
+  - id: "d"
+    text: "An Amazon EFS file system with the Max I/O performance mode"
+correct:
+  - "a"
+explanation: "Amazon EBS Multi-Attach lets one Provisioned IOPS SSD (io1 or io2) volume attach to several Nitro-based instances in the same Availability Zone. Each instance gets block-level access, and the application's cluster-aware file system coordinates the writes."
+whyWrong:
+  b: "A gp3 volume cannot be attached to more than one instance, because Multi-Attach works only on Provisioned IOPS SSD volumes."
+  c: "S3 is object storage. Mounting it as a file system does not give the shared block device that the application needs."
+  d: "EFS is a network file system and not a block device, so the cluster-aware file system could not be placed on it."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+tags:
+  - "ebs"
+  - "multi-attach"
+  - "block-storage"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

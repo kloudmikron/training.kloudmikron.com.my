@@ -1,0 +1,41 @@
+id: "saa-d2-0248"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k16"
+services:
+  - "AWS Step Functions"
+  - "AWS Lambda"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A workflow runs an AWS Lambda function that calls a partner API. The API fails with temporary errors a few times each day. The company wants the workflow to retry the call up to three times with a growing delay, and then send a failure notification if it still fails. How should this be built with the LEAST code?"
+options:
+  - id: "a"
+    text: "Run the workflow on a fixed schedule until it succeeds"
+  - id: "b"
+    text: "Add Retry and Catch fields to the task state in AWS Step Functions"
+  - id: "c"
+    text: "Set the Lambda function's maximum retry attempts to 3 for synchronous calls"
+  - id: "d"
+    text: "Add a try and catch block with a sleep loop in the Lambda function"
+correct:
+  - "b"
+explanation: "Step Functions task states can declare a Retry field with the number of attempts and a backoff rate, and a Catch field that moves to another state, such as one that publishes to an SNS topic, when retries run out."
+whyWrong:
+  a: "A fixed schedule re-runs the whole workflow instead of retrying one step, and it gives no failure path."
+  c: "Lambda's retry settings apply to asynchronous invocations. A workflow calls the function synchronously, so those settings are not used."
+  d: "Waiting inside the function wastes billed run time and needs custom code, and the function can hit its time limit."
+sources:
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+tags:
+  - "step-functions"
+  - "error-handling"
+  - "retry"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

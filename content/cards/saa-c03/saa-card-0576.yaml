@@ -1,0 +1,19 @@
+id: saa-card-0576
+deck: "SAA-C03/d2/Amazon EventBridge"
+bullet: "2.1.s3"
+type: scenario
+front: "A client wants an Amazon EventBridge rule to call a third-party HTTP API for each matching event, with authentication and a limit on the call rate. What should it use as the target?"
+back: "An EventBridge API destination, with a connection that stores the credentials and an invocation rate limit."
+hint: null
+services: ["Amazon EventBridge"]
+sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html"]
+compares: []
+alternatives:
+  - answer: "An AWS Lambda function that calls the API"
+    note: "Works, but the client writes the code and the rate limiting itself."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

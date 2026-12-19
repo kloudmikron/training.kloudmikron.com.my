@@ -1,0 +1,40 @@
+id: "saa-d2-0241"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k13"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores millions of product images. The images are written once, read over HTTP by a web application and a mobile app, and must be highly durable. The company wants the LOWEST storage cost and no capacity to manage. Which storage type should a solutions architect choose?"
+options:
+  - id: "a"
+    text: "File storage with an Amazon EFS file system"
+  - id: "b"
+    text: "Object storage with Amazon S3"
+  - id: "c"
+    text: "Block storage with Amazon EBS volumes attached to an instance"
+  - id: "d"
+    text: "Instance store volumes on the web servers"
+correct:
+  - "b"
+explanation: "Amazon S3 is object storage with high durability, no capacity planning and low cost per gigabyte, and it serves objects over HTTP. This fits write-once, read-many images."
+whyWrong:
+  a: "EFS provides shared file storage over NFS at a higher price per gigabyte than S3. The images do not need file system semantics."
+  c: "EBS volumes attach to instances and have a provisioned size that the company must manage and pay for in full. They are a block device, not an HTTP store."
+  d: "Instance store data is lost when the instance stops or fails, so it cannot hold durable images."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+tags:
+  - "storage-types"
+  - "s3"
+  - "object-storage"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

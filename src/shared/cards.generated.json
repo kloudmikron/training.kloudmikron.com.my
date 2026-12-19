@@ -13131,6 +13131,641 @@
      "source": "https://docs.aws.amazon.com/config/latest/developerguide/monitor-config-with-cloudwatchevents.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0539",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client's REST API on Amazon API Gateway receives many malformed requests that are missing required parameters or send invalid JSON. It wants these rejected before the backend is called. What should it enable?",
+   "back": "Request validation on the API methods, with required parameters and a JSON schema for the body. API Gateway returns a 400 error for an invalid request and does not call the backend.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0540",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client's API users are all in the same AWS Region as the API. Which Amazon API Gateway endpoint type fits best?",
+   "back": "A Regional endpoint. It is built for clients in the same Region and does not route requests through the CloudFront edge network.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An edge-optimized endpoint",
+     "note": "Works, but requests enter through a CloudFront edge location, which suits geographically spread clients and adds a hop for nearby ones.",
+     "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0541",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Secrets Manager"
+   ],
+   "type": "scenario",
+   "front": "A client runs an application active in two Regions and needs the same database secret available in the second Region for disaster recovery, with updates copied across automatically. What should it use?",
+   "back": "AWS Secrets Manager multi-Region secrets. A primary secret is replicated to the chosen Regions, and its changes, including rotation, flow to the replicas.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A scheduled AWS Lambda function that copies the secret to a second-Region secret",
+     "note": "Works, but the client must write, run and monitor the copy code, which a replica handles automatically.",
+     "source": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0542",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "scenario",
+   "front": "A client wants every file that a partner uploads through AWS Transfer Family to be tagged and copied to another S3 prefix as soon as the upload completes, with no servers to run. What should it set up?",
+   "back": "A Transfer Family managed workflow with copy and tag steps, attached to the server. The workflow runs on each completed upload.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon S3 event notification that invokes an AWS Lambda function",
+     "note": "Works, but the client must write the function, while a managed workflow has copy and tag steps built in.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0543",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "scenario",
+   "front": "A client's application loads items into an Amazon ElastiCache cache only when they are read, and it sometimes serves data that is out of date. How can it limit how stale the cached data gets?",
+   "back": "Add a time to live (TTL) to each cache entry. When the TTL ends, the entry expires and the next read loads fresh data from the database.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Update the cache on every write to the database (write-through)",
+     "note": "Keeps the cache fresh, but it stores data that may never be read and adds work to every write.",
+     "source": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0544",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A client wants its origin to tell Amazon CloudFront how long each response may stay cached, without changing the distribution for every file type. What should the origin send?",
+   "back": "A Cache-Control header, such as max-age or s-maxage, or an Expires header. CloudFront uses it with the minimum, maximum and default TTL of the cache policy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0546",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS",
+    "AWS Systems Manager"
+   ],
+   "type": "scenario",
+   "front": "A client wants to run the same container image in development and production on Amazon ECS, with environment-specific, non-secret settings kept outside the image. What should it use?",
+   "back": "AWS Systems Manager Parameter Store parameters for each environment, referenced in the task definition. The task gets the values at start, and the image does not change.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-ssm-paramstore.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Plain environment variables in a task definition for each environment",
+     "note": "Works, but the values are written into the task definition itself, so a changed value needs a new task definition revision. With Parameter Store the task definition holds only a reference.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0547",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon EventBridge rule sends events to a target that expects a small JSON document, but the events are large with many extra fields. How can the rule change what the target receives?",
+   "back": "An input transformer on the target. It picks values from the event with JSON paths and builds the document that is delivered to the target.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Lambda function between the rule and the target that reshapes the event",
+     "note": "Works, but the client writes and runs code that a rule setting does the same job for.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0548",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "scenario",
+   "front": "A client's events are produced in one AWS account, and the processing runs in another. It wants the events delivered across accounts without custom code. What should it set up?",
+   "back": "A rule in the source account with the event bus of the other account as its target, and a resource-based policy on that bus that allows the source account to send events.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Lambda function in the source account that calls PutEvents on the other account's bus",
+     "note": "Works, but the client must write and run the forwarding code, and the target bus still needs a policy that allows it.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0550",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "A client must replace all instances of an Auto Scaling group with ones built from a new AMI, a few at a time, so that capacity stays available. What should it start?",
+   "back": "An instance refresh. It replaces instances in batches and keeps the minimum healthy percentage that the client sets.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A new Auto Scaling group with the new AMI, then switch the load balancer to it",
+     "note": "Works, but the client builds a second group and moves traffic itself, which an instance refresh does in place.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0551",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A client wants Amazon CloudFront to refuse viewers from certain countries, and it needs the simplest setting. What should it use?",
+   "back": "CloudFront geographic restrictions, with an allow list or a block list of countries. The distribution returns a 403 error to viewers in the blocked countries.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS WAF web ACL with a geographic match rule on the distribution",
+     "note": "Works, and it can return a custom response, but it adds a web ACL to set up and a cost for its rules and requests.",
+     "source": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0553",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECR"
+   ],
+   "type": "scenario",
+   "front": "A client pushes images to Amazon ECR in one Region, and the same images must be available in a second Region and in another account without manual copying. What should it configure?",
+   "back": "Amazon ECR private image replication on the registry, with rules for the destination Regions and accounts. New pushes are copied automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A pipeline step that pulls the image and pushes it to the second registry",
+     "note": "Works, but the client builds and maintains the copy step, which replication handles on its own.",
+     "source": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0554",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECR"
+   ],
+   "type": "scenario",
+   "front": "A client's builds pull base images from a public registry that limits pulls, and it wants those images cached in its own Amazon ECR registry automatically. What should it create?",
+   "back": "An ECR pull through cache rule for the upstream registry. The first pull creates a private repository and caches the image, and ECR keeps it up to date.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A script that pulls each public image by hand and pushes it to a private repository",
+     "note": "Works, but someone must run and update the script for every image and version.",
+     "source": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0555",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client must send all traffic in its VPC through a third-party virtual firewall appliance for inspection. What should it use?",
+   "back": "A Gateway Load Balancer with the appliances as targets, reached through Gateway Load Balancer endpoints. It passes traffic through the appliances and spreads it across them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Route table entries that point at the network interface of one firewall instance",
+     "note": "Works, but one instance is a single point of failure, with no health checks or distribution across appliances.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0557",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Systems Manager",
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A client's administrators need a shell on EC2 instances in a private subnet, with no inbound ports open, no key pairs to manage and a log of each session. What should it use?",
+   "back": "AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0558",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's application tier opens so many connections that its Amazon RDS database runs short of connections during spikes. The client wants a managed way to pool and share them. What should it add?",
+   "back": "Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0559",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's application sends each message to a standard Amazon SQS queue, and consumers must not see any message until 90 seconds after it is sent. What should it set?",
+   "back": "A delay queue, with the DelaySeconds queue setting at 90. Each new message stays invisible to consumers for that time. The maximum delay is 900 seconds.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A message timer on each message",
+     "note": "Works on standard queues, but the application sets the delay on every send instead of the queue doing it once.",
+     "source": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0561",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A client has twenty AWS Lambda functions that all use the same large third-party library and shared helper code. It wants to avoid packaging them into every function. What should it use?",
+   "back": "A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0563",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client's database needs about 100,000 input/output operations per second (IOPS) from a single Amazon EBS volume, with consistently low latency. Which volume type should it use?",
+   "back": "Provisioned IOPS SSD io2 Block Express. It supports far more IOPS per volume than gp3, which is limited to 80,000 IOPS.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Several gp3 volumes striped together with RAID 0",
+     "note": "Works by adding the IOPS of the volumes, but it needs striping set up, and a failed volume loses the whole set.",
+     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0564",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon FSx"
+   ],
+   "type": "scenario",
+   "front": "A client has Windows and Linux servers that must share the same data, with the Windows servers using SMB and the Linux servers using NFS. What should it use?",
+   "back": "Amazon FSx for NetApp ONTAP. It supports NFS, SMB and iSCSI on the same file system.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0565",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS"
+   ],
+   "type": "scenario",
+   "front": "A client wants an Amazon ECS service to roll back automatically when a new task definition revision fails to reach a steady state. What should it turn on?",
+   "back": "The deployment circuit breaker with rollback. If new tasks keep failing to start, ECS stops the deployment and returns to the last completed one.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Blue/green deployments with AWS CodeDeploy and alarm-based rollback",
+     "note": "Works, but it adds a CodeDeploy application, a second target group and alarms to set up.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0569",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "scenario",
+   "front": "A client's AWS Step Functions workflow must continue down one of three paths, depending on the value of the order amount in its input. Which state type should it use?",
+   "back": "A Choice state. It checks rules on the input, such as numeric comparisons, and moves to the matching next state.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Lambda function that reads the amount and returns the next step name",
+     "note": "Works, but the client writes and runs code for a decision that a Choice state makes without a function.",
+     "source": "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0571",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda",
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's AWS Lambda function reads batches of messages from an Amazon SQS queue. When one message in a batch fails, the whole batch returns to the queue and good messages are processed again. How can it retry only the failed messages?",
+   "back": "Turn on partial batch responses (ReportBatchItemFailures) on the event source mapping, and return the IDs of the failed messages from the function.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Set the batch size to 1",
+     "note": "Works, but each invocation handles one message, which raises the number of invocations and the cost.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0572",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "scenario",
+   "front": "A client's order process spans several microservices, and if a later step fails, the earlier steps must be undone. How should it design this?",
+   "back": "A saga that runs compensating actions for the completed steps, orchestrated by AWS Step Functions. If one step fails, the workflow calls the steps that undo the earlier ones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A saga with choreography, where each service listens for events and undoes its own work",
+     "note": "Works, but the flow is spread over the services, so it is harder to see and change than one workflow.",
+     "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0573",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling",
+    "Amazon CloudWatch"
+   ],
+   "type": "scenario",
+   "front": "A client wants its Auto Scaling group to add more instances when a CloudWatch alarm is far above its threshold than when it is barely above it. What should it use?",
+   "back": "A step scaling policy. Each step has a range of alarm breach sizes, and each range adds or removes a different number of instances.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Simple scaling policies, each with its own alarm and adjustment",
+     "note": "Works, but a policy waits for its cooldown before the next one acts, so the group reacts more slowly to a big breach.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0576",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "scenario",
+   "front": "A client wants an Amazon EventBridge rule to call a third-party HTTP API for each matching event, with authentication and a limit on the call rate. What should it use as the target?",
+   "back": "An EventBridge API destination, with a connection that stores the credentials and an invocation rate limit.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Lambda function that calls the API",
+     "note": "Works, but the client writes the code and the rate limiting itself.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0577",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS",
+    "AWS Fargate"
+   ],
+   "type": "scenario",
+   "front": "A client's containers need GPUs to run machine learning inference. Where should it run them?",
+   "back": "On Amazon ECS with the EC2 launch type and GPU-enabled instances. AWS Fargate does not support GPUs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html",
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-tasks-services.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon EKS with GPU-enabled worker nodes",
+     "note": "Works, but the client takes on running a Kubernetes cluster when it does not already use one.",
+     "source": "https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0578",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A client already packages a short, event-driven function as a container image of about 5 GB, and it wants to avoid running any cluster. What should it use?",
+   "back": "AWS Lambda with a container image. Lambda supports container images up to 10 GB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon ECS task on AWS Fargate for each event",
+     "note": "Works, but each event starts a task, which starts slower and costs more for short work.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0579",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Fargate",
+    "Amazon ECS"
+   ],
+   "type": "scenario",
+   "front": "A client runs fault-tolerant, containerized batch tasks that can be interrupted and restarted. It wants the lowest-cost serverless compute for them. What should it use?",
+   "back": "AWS Fargate Spot as the capacity provider for the ECS tasks. It uses spare capacity at a discount, and a task can be stopped with a two-minute warning.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0581",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A client runs an in-memory database that needs a much higher ratio of memory to vCPU than general purpose instances give. Which Amazon EC2 instance family fits best?",
+   "back": "Memory optimized instances, such as the R and X families. They have a high ratio of memory to vCPU.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0582",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's application makes many small, frequent requests to Amazon S3 and needs consistent single-digit millisecond latency. Which S3 storage class should it use?",
+   "back": "S3 Express One Zone. It stores data in one Availability Zone in a directory bucket and is built for single-digit millisecond access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html"
+   ],
+   "alternatives": []
   }
  ]
 }

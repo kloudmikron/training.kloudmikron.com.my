@@ -1,0 +1,41 @@
+id: "saa-d2-0253"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s3"
+services:
+  - "Amazon Kinesis"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company collects clickstream events from a website. Three independent teams each need to read the same events in order for each user, and each team must be able to re-read the last 24 hours of events after a bug fix. The company wants to decouple the producers from the teams' applications. Which service should the company use?"
+options:
+  - id: "a"
+    text: "An Amazon SQS FIFO queue that all three applications read"
+  - id: "b"
+    text: "An Amazon SNS topic that sends each event to the three applications"
+  - id: "c"
+    text: "An Amazon SQS standard queue that all three applications read"
+  - id: "d"
+    text: "Amazon Kinesis Data Streams, with each team's application as a separate consumer"
+correct:
+  - "d"
+explanation: "Kinesis Data Streams keeps records for a configurable period and lets many consumers read the same records independently, in order within a shard. Each consumer tracks its own position, so a team can read the stream again."
+whyWrong:
+  a: "A FIFO queue keeps order but also removes a message once it is processed, and the consumers would share the messages instead of each reading all of them."
+  b: "SNS pushes each event to its subscribers and does not store it, so a team cannot read past events again."
+  c: "In a standard queue, a message that one consumer processes is deleted, so the other teams would not receive it, and it has no replay."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+tags:
+  - "kinesis"
+  - "streaming"
+  - "decoupling"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

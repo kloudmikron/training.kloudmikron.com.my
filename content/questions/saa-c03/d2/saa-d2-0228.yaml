@@ -1,0 +1,41 @@
+id: "saa-d2-0228"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k6"
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer. The group uses subnets in only one Availability Zone, and an outage in that zone would stop the application. Which change adds fault tolerance with the LEAST change to the application?"
+options:
+  - id: "a"
+    text: "Add subnets in a second Availability Zone to the Auto Scaling group and to the load balancer"
+  - id: "b"
+    text: "Replace the instances with a larger instance type"
+  - id: "c"
+    text: "Raise the maximum size of the Auto Scaling group"
+  - id: "d"
+    text: "Place the instances in a cluster placement group"
+correct:
+  - "a"
+explanation: "An Auto Scaling group that spans subnets in several Availability Zones launches instances across them and keeps them balanced, and the load balancer sends traffic to healthy targets in each zone. If one zone fails, the instances in the other zone keep serving requests."
+whyWrong:
+  b: "A larger instance type adds capacity to each instance. All instances still run in one Availability Zone."
+  c: "A higher maximum size allows more instances, but they would still launch in the same Availability Zone."
+  d: "A cluster placement group packs instances close together in one zone for low latency. It increases the risk from a zone failure."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+tags:
+  - "auto-scaling"
+  - "multi-az"
+  - "high-availability"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,41 @@
+id: "saa-d2-0221"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k3"
+services:
+  - "Amazon CloudFront"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company serves product images through an Amazon CloudFront distribution with a default time to live (TTL) of 24 hours. A wrong logo was published at the path /images/logo.png, and the company replaced the file in the origin. Viewers still receive the old logo from edge locations. What should a solutions architect do to stop serving the old file right away?"
+options:
+  - id: "a"
+    text: "Delete the distribution and create a new one with the same origin"
+  - id: "b"
+    text: "Enable versioning on the Amazon S3 origin bucket"
+  - id: "c"
+    text: "Lower the minimum TTL in the cache policy to 0 seconds"
+  - id: "d"
+    text: "Create an invalidation for the path /images/logo.png"
+correct:
+  - "d"
+explanation: "An invalidation removes objects from the edge caches before they expire, so the next request gets the new file from the origin. Invalidating a single path is the quickest way to replace one cached object."
+whyWrong:
+  a: "Creating a new distribution is disruptive and changes the domain name that the application uses. A single invalidation does the job."
+  b: "Versioning keeps old versions of objects in the bucket. It does not clear copies that edge locations already hold."
+  c: "Changing a TTL affects how long new copies are cached. Objects that are already in an edge cache are not removed when the setting changes."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html"
+tags:
+  - "cloudfront"
+  - "invalidation"
+  - "cache"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

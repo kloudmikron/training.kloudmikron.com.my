@@ -1,0 +1,19 @@
+id: saa-card-0565
+deck: "SAA-C03/d2/Amazon ECS"
+bullet: "2.1.k14"
+type: scenario
+front: "A client wants an Amazon ECS service to roll back automatically when a new task definition revision fails to reach a steady state. What should it turn on?"
+back: "The deployment circuit breaker with rollback. If new tasks keep failing to start, ECS stops the deployment and returns to the last completed one."
+hint: null
+services: ["Amazon ECS"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"]
+compares: []
+alternatives:
+  - answer: "Blue/green deployments with AWS CodeDeploy and alarm-based rollback"
+    note: "Works, but it adds a CodeDeploy application, a second target group and alarms to set up."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

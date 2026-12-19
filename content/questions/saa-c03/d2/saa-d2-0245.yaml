@@ -1,0 +1,40 @@
+id: "saa-d2-0245"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k15"
+services:
+  - "Amazon RDS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs Amazon RDS for PostgreSQL as a Multi-AZ DB instance deployment. The standby cannot serve reads, and failovers take about a minute. The company wants to serve read traffic from replicas in other Availability Zones and shorten failovers, without moving to another engine. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Migrate to a Multi-AZ DB cluster deployment and send reads to the reader endpoint"
+  - id: "b"
+    text: "Add a cross-Region read replica and send reads to it"
+  - id: "c"
+    text: "Migrate the database to Amazon DynamoDB"
+  - id: "d"
+    text: "Increase the DB instance class of the primary"
+correct:
+  - "a"
+explanation: "A Multi-AZ DB cluster has one writer and two readable standby instances in different Availability Zones. The reader endpoint serves read traffic, and failover is typically faster than for a Multi-AZ DB instance deployment."
+whyWrong:
+  b: "A cross-Region replica gives read capacity in another Region and adds replication delay. It does not shorten failover within the Region."
+  c: "DynamoDB is a different engine and would need the application to be rewritten."
+  d: "A larger instance adds capacity to the primary, but the standby still cannot serve reads and failover time is unchanged."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+tags:
+  - "rds"
+  - "multi-az-db-cluster"
+  - "read-replicas"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

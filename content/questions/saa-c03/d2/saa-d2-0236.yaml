@@ -1,0 +1,45 @@
+id: "saa-d2-0236"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k10"
+services:
+  - "Amazon RDS"
+  - "Amazon VPC"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company is deploying the database tier of a three-tier application on Amazon RDS for MySQL. The database must not be reachable from the internet, and it must fail over automatically to another Availability Zone. Which TWO actions meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Deploy the DB instance as a Multi-AZ DB instance deployment"
+  - id: "b"
+    text: "Create a DB subnet group that uses private subnets in at least two Availability Zones"
+  - id: "c"
+    text: "Create a read replica in the same Availability Zone as the primary"
+  - id: "d"
+    text: "Place the DB instance in a public subnet and restrict it with a security group"
+  - id: "e"
+    text: "Take manual snapshots every hour and restore them after a failure"
+correct:
+  - "a"
+  - "b"
+explanation: "A DB subnet group of private subnets in two or more Availability Zones keeps the database off the internet and gives RDS places to put the standby. A Multi-AZ deployment keeps a synchronous standby in another zone and fails over to it automatically."
+whyWrong:
+  c: "A read replica in the same zone does not protect against a zone failure, and it is not promoted automatically."
+  d: "A public subnet can route traffic from the internet. The requirement is that the database is not reachable from there."
+  e: "Restoring a snapshot is a manual recovery that takes much longer than an automatic failover."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"
+tags:
+  - "multi-tier"
+  - "rds"
+  - "multi-az"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

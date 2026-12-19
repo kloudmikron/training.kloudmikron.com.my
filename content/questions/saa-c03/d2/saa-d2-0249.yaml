@@ -1,0 +1,47 @@
+id: "saa-d2-0249"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s1"
+services:
+  - "Amazon S3"
+  - "Amazon SQS"
+  - "AWS Lambda"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A photo-sharing application lets users upload pictures to an Amazon S3 bucket. Each new picture needs a thumbnail, but users must not wait for it, and a burst of uploads must not lose any thumbnail request. Which TWO components should a solutions architect use to build an event-driven design? (Select TWO.)"
+options:
+  - id: "a"
+    text: "An Amazon SNS topic that sends an email for every new object"
+  - id: "b"
+    text: "An AWS Lambda function that reads the queue and creates the thumbnail"
+  - id: "c"
+    text: "An S3 event notification that sends each new-object event to an Amazon SQS queue"
+  - id: "d"
+    text: "Code in the upload request handler that creates the thumbnail before it responds"
+  - id: "e"
+    text: "An EC2 instance that lists the bucket every hour with a cron job"
+correct:
+  - "b"
+  - "c"
+explanation: "S3 can publish an event for each new object to an SQS queue, which stores the requests during bursts. A Lambda function reading the queue creates the thumbnails asynchronously, so uploads finish without waiting."
+whyWrong:
+  a: "An email notification tells a person about an upload. It does not create a thumbnail."
+  d: "Creating the thumbnail in the request handler makes users wait for the work, which the design should avoid."
+  e: "An hourly listing delays thumbnails by up to an hour, needs a server, and has to track which objects were already handled."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+tags:
+  - "event-driven"
+  - "s3-events"
+  - "sqs"
+  - "lambda"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

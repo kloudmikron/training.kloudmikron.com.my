@@ -1,0 +1,41 @@
+id: "saa-d2-0255"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s4"
+services:
+  - "Amazon ECS"
+  - "AWS Fargate"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has a long-running Java application that depends on specific native libraries and operating system settings. The company wants to run several copies on AWS with the fewest code changes, to deploy the same package in other environments, and to avoid managing servers. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Convert the application into AWS Lambda functions behind Amazon API Gateway"
+  - id: "b"
+    text: "Run it on one Amazon EC2 instance and install the libraries by hand"
+  - id: "c"
+    text: "Run it as AWS Glue jobs"
+  - id: "d"
+    text: "Package the application and its libraries in a container image and run it as an Amazon ECS service on AWS Fargate"
+correct:
+  - "d"
+explanation: "A container image carries the application with its libraries and settings, so the same package runs in every environment, and Fargate removes the servers. This fits an application that cannot be broken up easily."
+whyWrong:
+  a: "Converting to functions needs a large rewrite, and functions have a maximum timeout that suits a long-running service poorly."
+  b: "A hand-built instance is a server to manage and patch, it is a single copy, and the setup is hard to repeat in other environments."
+  c: "AWS Glue runs data integration jobs. It does not run a long-running Java service."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+tags:
+  - "containers"
+  - "fargate"
+  - "ecs"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

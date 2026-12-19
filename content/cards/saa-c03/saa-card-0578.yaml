@@ -1,0 +1,19 @@
+id: saa-card-0578
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.s4"
+type: scenario
+front: "A client already packages a short, event-driven function as a container image of about 5 GB, and it wants to avoid running any cluster. What should it use?"
+back: "AWS Lambda with a container image. Lambda supports container images up to 10 GB."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/images-create.html"]
+compares: []
+alternatives:
+  - answer: "An Amazon ECS task on AWS Fargate for each event"
+    note: "Works, but each event starts a task, which starts slower and costs more for short work."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

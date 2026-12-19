@@ -1,0 +1,41 @@
+id: "saa-d2-0222"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k3"
+services:
+  - "Amazon ElastiCache"
+  - "Amazon RDS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses an Amazon ElastiCache cluster in front of Amazon RDS. When a cache node fails, the keys on that node are lost and the database is overloaded until the cache fills again. The company wants the cache to keep serving data when a node fails, with the replica in another Availability Zone. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Place Amazon DynamoDB Accelerator (DAX) in front of the Amazon RDS database"
+  - id: "b"
+    text: "Use an ElastiCache for Valkey replication group with replicas in other Availability Zones and Multi-AZ automatic failover"
+  - id: "c"
+    text: "Add more nodes to the existing ElastiCache for Memcached cluster"
+  - id: "d"
+    text: "Turn on caching for the Amazon RDS database in the instance settings"
+correct:
+  - "b"
+explanation: "Valkey and Redis OSS replication groups keep copies of the data on replicas, and with Multi-AZ and automatic failover a replica in another Availability Zone is promoted when the primary fails. The cache keeps its data and the database is not flooded."
+whyWrong:
+  a: "DAX is a cache for Amazon DynamoDB only. It cannot sit in front of Amazon RDS."
+  c: "Memcached nodes do not replicate their data. Adding nodes spreads keys across more nodes, but the keys on a failed node are still lost."
+  d: "Amazon RDS has no instance setting that creates a separate cache with failover. The company needs a cache service."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html"
+tags:
+  - "elasticache"
+  - "multi-az"
+  - "failover"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

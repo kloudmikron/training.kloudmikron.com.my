@@ -1,0 +1,19 @@
+id: saa-card-0542
+deck: "SAA-C03/d2/AWS Transfer Family"
+bullet: "2.1.k2"
+type: scenario
+front: "A client wants every file that a partner uploads through AWS Transfer Family to be tagged and copied to another S3 prefix as soon as the upload completes, with no servers to run. What should it set up?"
+back: "A Transfer Family managed workflow with copy and tag steps, attached to the server. The workflow runs on each completed upload."
+hint: null
+services: ["AWS Transfer Family"]
+sources: ["https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html"]
+compares: []
+alternatives:
+  - answer: "An Amazon S3 event notification that invokes an AWS Lambda function"
+    note: "Works, but the client must write the function, while a managed workflow has copy and tag steps built in."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

@@ -1,0 +1,40 @@
+id: "saa-d2-0237"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k11"
+services:
+  - "Amazon SQS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company processes orders from an Amazon SQS queue. A software bug made the consumer fail on 5,000 messages, and the messages moved to the queue's dead-letter queue after the maximum receives. The bug is fixed. The company wants to reprocess the messages with the LEAST operational effort. What should it do?"
+options:
+  - id: "a"
+    text: "Set the visibility timeout of the dead-letter queue to 0 seconds"
+  - id: "b"
+    text: "Increase the message retention period of the source queue"
+  - id: "c"
+    text: "Start a dead-letter queue redrive to move the messages back to the source queue"
+  - id: "d"
+    text: "Write a script that receives each message from the dead-letter queue and sends it again"
+correct:
+  - "c"
+explanation: "Amazon SQS has a built-in dead-letter queue redrive that moves messages from the dead-letter queue back to the source queue, or to another queue. No code is needed."
+whyWrong:
+  a: "The visibility timeout controls how long a received message is hidden from other consumers. It does not send messages to another queue."
+  b: "Retention controls how long messages stay in the source queue. It does not move messages out of the dead-letter queue."
+  d: "A script works, but the company would write, run and monitor the code, which the built-in redrive makes unnecessary."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html"
+tags:
+  - "sqs"
+  - "dead-letter-queue"
+  - "redrive"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

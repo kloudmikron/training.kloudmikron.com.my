@@ -1,0 +1,16 @@
+id: saa-card-0566
+deck: "SAA-C03/d2/Amazon EKS"
+bullet: "2.1.k14"
+type: scenario
+front: "A client's pods on an Amazon EKS cluster stay pending because the nodes are full. It wants nodes added automatically, sized to fit the waiting pods. What should it use?"
+back: "Karpenter. It watches for pending pods and launches nodes of the size and type that fit them."
+hint: null
+services: ["Amazon EKS"]
+sources: ["https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

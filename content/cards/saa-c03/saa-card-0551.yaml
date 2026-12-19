@@ -1,0 +1,19 @@
+id: saa-card-0551
+deck: "SAA-C03/d2/Amazon CloudFront"
+bullet: "2.1.k7"
+type: scenario
+front: "A client wants Amazon CloudFront to refuse viewers from certain countries, and it needs the simplest setting. What should it use?"
+back: "CloudFront geographic restrictions, with an allow list or a block list of countries. The distribution returns a 403 error to viewers in the blocked countries."
+hint: null
+services: ["Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html"]
+compares: []
+alternatives:
+  - answer: "An AWS WAF web ACL with a geographic match rule on the distribution"
+    note: "Works, and it can return a custom response, but it adds a web ACL to set up and a cost for its rules and requests."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

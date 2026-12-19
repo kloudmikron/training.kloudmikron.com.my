@@ -1,0 +1,40 @@
+id: "saa-d2-0258"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s5"
+services:
+  - "Amazon Aurora Serverless"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's application uses a MySQL-compatible database. The load is high at certain hours and very low for the rest of the day, and the company does not want to resize instances or pay for peak capacity all day. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Amazon DynamoDB with provisioned capacity"
+  - id: "b"
+    text: "Amazon Aurora Serverless v2, which adjusts its capacity automatically within the minimum and maximum limits"
+  - id: "c"
+    text: "An Amazon Aurora provisioned cluster on the largest instance class"
+  - id: "d"
+    text: "An Amazon RDS for MySQL instance with a read replica"
+correct:
+  - "b"
+explanation: "Aurora Serverless v2 scales database capacity up and down in small steps with the load, within the limits that the company sets. It keeps MySQL compatibility, so the application does not change."
+whyWrong:
+  a: "DynamoDB is not MySQL compatible, so the application would need a rewrite."
+  c: "The largest provisioned instance is billed at the peak size all day, which is the cost the company wants to avoid."
+  d: "RDS for MySQL has a fixed instance size. A read replica adds read capacity but not automatic scaling of the writer."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+tags:
+  - "aurora"
+  - "serverless"
+  - "scaling"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

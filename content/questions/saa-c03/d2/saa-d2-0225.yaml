@@ -1,0 +1,42 @@
+id: "saa-d2-0225"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k5"
+services:
+  - "Amazon EventBridge"
+  - "AWS Lambda"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company must invoke an AWS Lambda function every day at 02:00 in the America/New_York time zone, and the schedule must follow daylight saving time changes. The company wants a managed service with no servers to run. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon SQS delay queue that delivers a message to the function"
+  - id: "b"
+    text: "Create an Amazon SNS topic and publish to it with a timer in the application"
+  - id: "c"
+    text: "Create an Amazon EventBridge Scheduler schedule with the America/New_York time zone that targets the function"
+  - id: "d"
+    text: "Run a cron job on an Amazon EC2 instance that invokes the function"
+correct:
+  - "c"
+explanation: "EventBridge Scheduler is a serverless scheduler that supports recurring schedules in a chosen time zone and can invoke many AWS targets, including Lambda. It follows daylight saving time changes for the zone."
+whyWrong:
+  a: "A delay queue holds a message for at most 15 minutes. It cannot schedule an invocation for a time of day."
+  b: "SNS delivers messages that something else publishes. It has no scheduling feature, and the application would need its own timer."
+  d: "A cron job on an instance means the company runs and patches a server, which the requirement rules out."
+sources:
+  - "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html"
+  - "https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html"
+tags:
+  - "eventbridge"
+  - "scheduler"
+  - "lambda"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

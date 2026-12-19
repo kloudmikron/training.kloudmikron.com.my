@@ -1,0 +1,19 @@
+id: saa-card-0553
+deck: "SAA-C03/d2/Amazon ECR"
+bullet: "2.1.k8"
+type: scenario
+front: "A client pushes images to Amazon ECR in one Region, and the same images must be available in a second Region and in another account without manual copying. What should it configure?"
+back: "Amazon ECR private image replication on the registry, with rules for the destination Regions and accounts. New pushes are copied automatically."
+hint: null
+services: ["Amazon ECR"]
+sources: ["https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"]
+compares: []
+alternatives:
+  - answer: "A pipeline step that pulls the image and pushes it to the second registry"
+    note: "Works, but the client builds and maintains the copy step, which replication handles on its own."
+    source: "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

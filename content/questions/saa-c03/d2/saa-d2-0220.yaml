@@ -1,0 +1,44 @@
+id: "saa-d2-0220"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k2"
+services:
+  - "AWS Transfer Family"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs a Secure Shell File Transfer Protocol (SFTP) server with AWS Transfer Family to receive files in Amazon S3. Each business partner allows traffic only to fixed IP addresses, and the company must accept connections only from the partners' address ranges. Which TWO actions meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Use a public endpoint and ask partners to allow the AWS published address ranges"
+  - id: "b"
+    text: "Use a public endpoint and add a source IP condition to the IAM role of each user"
+  - id: "c"
+    text: "Host the server endpoint in a VPC as an internet-facing endpoint with Elastic IP addresses attached"
+  - id: "d"
+    text: "Attach a security group to the endpoint that allows inbound traffic only from the partners' address ranges"
+  - id: "e"
+    text: "Use a VPC endpoint that is internal only and give the partners private IP addresses"
+correct:
+  - "c"
+  - "d"
+explanation: "A Transfer Family server hosted in a VPC can be made internet-facing with Elastic IP addresses, which gives the partners fixed addresses to allow. A security group on the VPC endpoint then limits who can connect, which a public endpoint cannot do."
+whyWrong:
+  a: "Allowing the published AWS ranges does not give the partners fixed addresses for this server, and it would not limit who can connect."
+  b: "The IAM role of a user controls what the user can do after signing in. It cannot restrict which source addresses may connect to the SFTP server."
+  e: "An internal-only endpoint is reachable only from inside the VPC or from connected networks. Partners on the internet could not reach it."
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html"
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-sftp.html"
+tags:
+  - "transfer-family"
+  - "vpc-endpoint"
+  - "elastic-ip"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

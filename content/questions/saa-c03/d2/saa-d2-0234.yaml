@@ -1,0 +1,40 @@
+id: "saa-d2-0234"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k9"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a Network Load Balancer that receives TCP traffic and has cross-zone load balancing turned off. Two EC2 instances are registered in Availability Zone A and eight in Availability Zone B. The two instances in Zone A are overloaded while those in Zone B have spare capacity. The company must keep the Network Load Balancer. Which change evens out the load?"
+options:
+  - id: "a"
+    text: "Turn on cross-zone load balancing for the Network Load Balancer"
+  - id: "b"
+    text: "Register the instances by IP address instead of by instance ID"
+  - id: "c"
+    text: "Increase the deregistration delay of the target group"
+  - id: "d"
+    text: "Turn on sticky sessions on the target group"
+correct:
+  - "a"
+explanation: "With cross-zone load balancing off, each load balancer node sends traffic only to targets in its own zone, so each zone gets about the same share of traffic whatever its target count. Turning it on spreads requests across all registered targets in all zones."
+whyWrong:
+  b: "The way targets are registered does not change how each zone's node splits traffic. Cross-zone setting does."
+  c: "The deregistration delay sets how long a target that is being removed keeps its in-flight connections. It does not affect distribution."
+  d: "Sticky sessions bind a client to one target. They do not change how traffic is split between zones."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+tags:
+  - "nlb"
+  - "cross-zone"
+  - "load-balancing"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

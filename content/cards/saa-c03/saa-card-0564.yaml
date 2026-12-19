@@ -1,0 +1,16 @@
+id: saa-card-0564
+deck: "SAA-C03/d2/Amazon FSx"
+bullet: "2.1.k13"
+type: scenario
+front: "A client has Windows and Linux servers that must share the same data, with the Windows servers using SMB and the Linux servers using NFS. What should it use?"
+back: "Amazon FSx for NetApp ONTAP. It supports NFS, SMB and iSCSI on the same file system."
+hint: null
+services: ["Amazon FSx"]
+sources: ["https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"]
+compares: []
+alternatives: []
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-20

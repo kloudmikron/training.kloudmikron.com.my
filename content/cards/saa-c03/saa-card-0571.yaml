@@ -1,0 +1,19 @@
+id: saa-card-0571
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.s1"
+type: scenario
+front: "A client's AWS Lambda function reads batches of messages from an Amazon SQS queue. When one message in a batch fails, the whole batch returns to the queue and good messages are processed again. How can it retry only the failed messages?"
+back: "Turn on partial batch responses (ReportBatchItemFailures) on the event source mapping, and return the IDs of the failed messages from the function."
+hint: null
+services: ["AWS Lambda", "Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"]
+compares: []
+alternatives:
+  - answer: "Set the batch size to 1"
+    note: "Works, but each invocation handles one message, which raises the number of invocations and the cost."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

@@ -1,0 +1,40 @@
+id: "saa-d2-0223"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k4"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company is splitting a monolith into microservices. The new orders, inventory and billing services all read and write the same tables in one Amazon RDS database. A schema change by one team keeps breaking the other services. Which design change follows microservices principles and removes this coupling?"
+options:
+  - id: "a"
+    text: "Give each microservice its own data store and let other services get its data through its API or events"
+  - id: "b"
+    text: "Create a database view for each service on the shared database"
+  - id: "c"
+    text: "Add a read replica for each microservice and keep one shared schema"
+  - id: "d"
+    text: "Move all tables into one larger DB instance class with more connections"
+correct:
+  - "a"
+explanation: "Microservices are loosely coupled when each service owns its data and exposes it only through an interface, so one team can change its schema without breaking the others. Decentralized data management is a core principle of the approach."
+whyWrong:
+  b: "Views hide some columns, but the services still depend on the shared database, and a change to the underlying tables can break them."
+  c: "Read replicas copy the same shared schema, so a schema change still reaches every service. They spread read load but do not remove the coupling."
+  d: "A larger instance gives more capacity. All services still depend on the same tables and the same schema."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html"
+tags:
+  - "microservices"
+  - "data-ownership"
+  - "decoupling"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

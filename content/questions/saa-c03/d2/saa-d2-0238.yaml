@@ -1,0 +1,41 @@
+id: "saa-d2-0238"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k11"
+services:
+  - "Amazon MQ"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company migrated an application that uses Java Message Service (JMS) to an Amazon MQ for ActiveMQ single-instance broker. The company wants the messaging layer to keep running if an Availability Zone fails, with no change to the application code. A short maintenance window is acceptable. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Change the deployment mode of the existing broker to active/standby"
+  - id: "b"
+    text: "Create a new active/standby broker and give the clients its failover connection URL"
+  - id: "c"
+    text: "Create two single-instance brokers in different zones and use Route 53 weighted records"
+  - id: "d"
+    text: "Rewrite the application to send messages to Amazon SQS queues"
+correct:
+  - "b"
+explanation: "The deployment mode of an Amazon MQ broker is chosen when the broker is created and cannot be changed later. An active/standby ActiveMQ broker runs a standby in a second Availability Zone and takes over if the active broker or its zone fails. Clients keep the same JMS API and use the failover transport URL, which lists both broker endpoints."
+whyWrong:
+  a: "The deployment mode cannot be changed on an existing broker, so the company has to create a new broker."
+  c: "Two separate brokers do not share messages, so messages held in one broker would be unreachable or inconsistent when traffic moves."
+  d: "Moving to SQS requires code changes and a different messaging API, which the company wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-broker-architecture.html"
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/active-standby-broker-deployment.html"
+tags:
+  - "amazon-mq"
+  - "activemq"
+  - "high-availability"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

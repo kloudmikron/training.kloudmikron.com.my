@@ -1,0 +1,41 @@
+id: "saa-d2-0247"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k16"
+services:
+  - "AWS Step Functions"
+  - "Amazon S3"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company stores 2 million small log files in an Amazon S3 bucket. A workflow must run a processing step on each file, many files at once, and track the overall result. The company wants a serverless service with the LEAST custom code to list and fan out the work. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "An AWS Lambda function that lists the bucket and starts the processing function for each file"
+  - id: "b"
+    text: "An AWS Step Functions Standard workflow that uses a Distributed Map state with the S3 bucket as its item source"
+  - id: "c"
+    text: "An Amazon SQS queue that receives one message for each file from a script on an EC2 instance"
+  - id: "d"
+    text: "A Step Functions Express workflow with a Parallel state that has one branch for each file"
+correct:
+  - "b"
+explanation: "A Distributed Map state reads items directly from an S3 bucket and runs a child workflow for each item with high concurrency, and it reports the combined result. It fits large-scale parallel processing with little code."
+whyWrong:
+  a: "A Lambda function that lists and fans out would take custom code, and it could hit the function timeout on a large bucket."
+  c: "A script on an instance adds a server and custom code, and the queue offers no overall workflow status."
+  d: "A Parallel state runs a fixed set of branches that are defined in the workflow, so it cannot fan out over millions of items that are read at run time."
+sources:
+  - "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html"
+tags:
+  - "step-functions"
+  - "distributed-map"
+  - "parallel-processing"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

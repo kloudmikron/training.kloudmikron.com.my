@@ -1,0 +1,41 @@
+id: "saa-d2-0244"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k14"
+services:
+  - "Amazon EKS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs several workloads on an Amazon EKS cluster. Pods of one deployment must read from one Amazon S3 bucket, and pods of another deployment must write to a different bucket. Neither deployment may use the permissions of the other, or of the worker nodes. Which solution follows the principle of least privilege?"
+options:
+  - id: "a"
+    text: "Create one IAM role with both policies and let all pods assume it"
+  - id: "b"
+    text: "Create an IAM role for each service account and associate it with the pods by using EKS Pod Identity or IAM roles for service accounts"
+  - id: "c"
+    text: "Attach both S3 policies to the IAM role of the worker nodes"
+  - id: "d"
+    text: "Store IAM user access keys in Kubernetes secrets that the pods read"
+correct:
+  - "b"
+explanation: "EKS Pod Identity and IAM roles for service accounts give each Kubernetes service account its own IAM role, and the pods that use that service account get only that role's permissions."
+whyWrong:
+  a: "One role with both policies gives every pod that can assume it access to both buckets."
+  c: "A node role is shared by every pod on the node, so each pod gets both sets of permissions."
+  d: "Long-lived access keys in secrets are hard to rotate and are exposed to anyone who can read the secret. They also do not separate the deployments."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html"
+  - "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"
+tags:
+  - "eks"
+  - "pod-identity"
+  - "least-privilege"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

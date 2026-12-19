@@ -1,0 +1,16 @@
+id: saa-card-0580
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.s5"
+type: cloze
+front: "The ephemeral storage (/tmp) of an AWS Lambda function can be configured from 512 MB up to {{c1::10,240 MB}}."
+back: "10,240 MB (10 GB). The storage is temporary and is not shared between execution environments."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

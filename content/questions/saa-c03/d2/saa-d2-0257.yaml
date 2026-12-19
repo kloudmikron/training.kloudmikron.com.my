@@ -1,0 +1,47 @@
+id: "saa-d2-0257"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s5"
+services:
+  - "Amazon S3"
+  - "Amazon CloudFront"
+  - "Amazon API Gateway"
+  - "AWS Lambda"
+difficulty: 1
+type: "multi"
+caseStudyId: null
+stem: "A company is building a website with a single-page front end and an API. The company wants a serverless solution that charges nothing for compute when no one is using it. Which TWO components should the company use? (Select TWO.)"
+options:
+  - id: "a"
+    text: "A Multi-AZ Amazon RDS database that the API calls"
+  - id: "b"
+    text: "An Application Load Balancer with Amazon ECS tasks on EC2 instances"
+  - id: "c"
+    text: "An Auto Scaling group of EC2 instances that run a web server"
+  - id: "d"
+    text: "Amazon API Gateway with AWS Lambda for the API"
+  - id: "e"
+    text: "Amazon S3 with Amazon CloudFront for the front end"
+correct:
+  - "d"
+  - "e"
+explanation: "S3 with CloudFront serves static front-end files without servers, and API Gateway with Lambda runs the API code only when requests arrive. Both are serverless and charge by use."
+whyWrong:
+  a: "An RDS instance is a provisioned database that is billed while idle. It is not a serverless component."
+  b: "ECS tasks on EC2 need instances that the company manages and that run while idle."
+  c: "EC2 instances run and are billed while idle, and the company must manage them."
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GettingStarted.SimpleDistribution.html"
+tags:
+  - "serverless"
+  - "static-hosting"
+  - "api"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

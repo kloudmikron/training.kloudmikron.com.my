@@ -929,6 +929,59 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - npm test: 198 passed in 16 files on the first run (5 s default timeout, since the 20 s change is not on this branch yet).
 - Counts: published 534 questions and 515 cards (was 514 and 503).
 
+## Batch Q (issue #72) - d2 task 2.1, 2026-12-19
+- Scope: bullets 2.1.k1 to 2.1.k16 and 2.1.s1 to 2.1.s6 (22 bullets). Targets raised from 3 to 5 for questions and cards on these 22 rows (2.1.s7 stays at 3).
+- Added: 44 questions saa-d2-0217 to saa-d2-0260 and 44 cards saa-card-0539 to saa-card-0582, two of each per bullet. All status draft, author quill. Nothing was cut to 4.
+- Mix: questions 13 easy / 20 medium / 11 hard (30% / 45% / 25%); 9 multi-answer (20%). Cards: basic, cloze and scenario; scenario cards carry alternatives only where an AWS page confirms the alternative meets the front.
+- Card fronts re-read against their alternatives: two scenario cards (Fargate Spot, memory optimized EC2) had their alternatives removed, because the alternative did not meet "lowest cost" and "much higher memory ratio".
+- Sources: AWS docs only; every item has at least one URL.
+- Risks for Verity:
+  - Transfer Family: claim that public endpoints cannot use security groups, and VPC internet-facing endpoints use Elastic IPs.
+  - Several doc URLs were written from recall; content:check with links on passes, but page wording still needs a human read.
+  - Published items on the same topics were checked for giveaways by reading titles and answers in the same bullets, not by a tool.
+- Checks:
+  - content:check (links on): 0 errors, 3 warnings (24 bullets under the question minimum, 41 under the card minimum, 18 with unequal counts).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch Q), ok 579.
+  - Card adapter near-copy on the 44 new cards: reject 0, review 0, ok 44.
+  - npm test: 198 passed in 16 files with --testTimeout=20000.
+
+## Batch Q review (issue #72) - Verity, 2026-12-19
+- Result: 41 questions and 32 cards published (reviewer verity, reviewedAt 2026-12-19). Held as draft: 3 questions and 12 cards.
+- Reviewer edits:
+  - Wording: saa-d2-0217 whyWrong a (REST APIs also have JWT and Lambda authorizers), saa-d2-0245 ("Migrate to"), saa-card-0549 (cooldown applies to simple scaling), saa-card-0563 (gp3 maximum is 80,000 IOPS), saa-card-0574 (300 s default in the console, 0 in the CLI and SDK).
+  - Lambda timeout: saa-d2-0247, 0255 and 0256 no longer say 15 minutes. The Lambda timeout page now gives 1,800 s (30 minutes).
+  - Sources added or replaced: saa-d2-0220 (create-server-sftp: public endpoints cannot use security groups), 0225 (Scheduler schedule types), 0227 (RDS storage autoscaling page), 0240 (Lambda VPC, no public IP), 0250 and 0257 (the whitepaper redirects to the Serverless Lens, so it is replaced with API Gateway, DynamoDB and CloudFront pages), 0253 (Kinesis extended retention), saa-card-0552 (Lambda@Edge, us-east-1), saa-card-0577 (Fargate gpu not valid).
+- Held, with fix:
+  - saa-d2-0238: an Amazon MQ broker's deployment mode cannot be changed (UpdateBroker has no deploymentMode), and the cited page redirects to the guide root. Clients also need the failover URL. Fix: create a new active/standby broker and update the clients' failover URL; cite amazon-mq-broker-architecture.html.
+  - saa-d2-0242: same test point as published saa-d2-0129 (instance store for scratch data). Fix: rewrite to a different 2.1.k13 point.
+  - saa-d2-0246: same test point as published saa-d2-0114 (Aurora reader endpoint). Fix: rewrite to a different 2.1.k15 point.
+  - Cards whose alternative fails the front, per its own note (fix: replace or remove the alternative): 0539, 0544, 0545, 0557, 0558, 0561, 0564, 0566, 0575 (a DLQ gets the event only, without response details), 0582 (FSx for Lustre is not an S3 storage class, and the source redirects).
+  - saa-card-0546: the note's drawback (a task definition per environment) also applies to Parameter Store. Fix: correct the contrast or the front.
+  - saa-card-0562: the cloze says 15 minutes. Fix: 30 minutes (1,800 s).
+- Risks: published saa-d2-0132 and a few others still say 15 minutes for Lambda. Close overlaps accepted: 0248/0201, 0228/0126, 0225/0163, 0235/0186, 0220/card-0017, card-0570/card-0071 and 0330, card-0560/0179. 0250's answer hints at 0257's option d.
+- Checks:
+  - content:check (links on): 0 errors, 4 warnings (5 bullets under the question minimum, 28 under the card minimum, 28 with unequal counts, and scenario cards 0579 and 0581 have no alternatives, which Quill removed on purpose).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O), ok 579.
+  - Card adapter near-copy on the 44 Batch Q cards: reject 0, review 0, ok 44.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Counts: published 575 questions and 547 cards (was 534 and 515).
+
+## Batch Q fixes (issue #72) - Quill, 2026-12-19
+- Fixed the 15 held items. All still status draft.
+- Questions:
+  - saa-d2-0238: now says the deployment mode cannot be changed. The answer is a new active/standby broker with the failover URL for the clients. Cites amazon-mq-broker-architecture.html.
+  - saa-d2-0242: moved off instance store to EBS Multi-Attach (io2, same Availability Zone, cluster-aware file system).
+  - saa-d2-0246: moved off the Aurora reader endpoint to asynchronous replication and ReplicaLag on an RDS for MySQL read replica.
+- Cards:
+  - Alternatives removed (no AWS page confirms they meet the front): 0539, 0544, 0545, 0557, 0558, 0561, 0564, 0566, 0575, 0582.
+  - 0546: the alternative's drawback now says the value is written into the task definition, so a change needs a new revision, while Parameter Store keeps only a reference.
+  - 0562: cloze and back now say 30 minutes (1,800 seconds).
+- Checks:
+  - content:bundle then content:check (links on): 0 errors, 4 warnings (same as Verity's).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O), ok 579.
+  - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Risks for Verity: new URLs in 0242 (ebs-volumes-multi.html) and 0246 (USER_MySQL.Replication.ReadReplicas.html) pass the link check, but the page wording needs a human read.
 ## Batch P card fixes (issue #72) — 2026-12-19, quill
 
 - Scope: branch content/batch-p, the 8 cards Verity held (saa-card-0519, 0522, 0526, 0528, 0529, 0531, 0535, 0538). All stay status draft.
@@ -1015,3 +1068,32 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 10 cards: reject 0, review 0, ok 10.
   - npm test -- --testTimeout=20000: 16 files, 198 tests passed.
 - Counts: published 535 questions and 534 cards (was 535 and 526).
+
+## Batch Q re-review (issue #72) - Verity, 2026-12-20
+- Re-reviewed the 15 items Quill fixed in 3627c8a. I read the cited pages myself, including the new 0242 and 0246 pages.
+- Published (reviewer verity, 2026-12-20): saa-d2-0246; cards 0539, 0544, 0546, 0557, 0558, 0561, 0564, 0582.
+- Held as draft, each with its fix:
+  - saa-d2-0238: the cited active-standby-broker-deployment.html now redirects to the guide's welcome page, and no developer guide page says the deployment mode can't be changed. Fix: replace that source with amazon-mq-broker-architecture.html, best-practices-activemq.html (Failover Transport) and api-reference/brokers-broker-id.html (UpdateBrokerInput has no deploymentMode).
+  - saa-d2-0242: tests the same point as published saa-d4-0200 (two instances in one AZ, a shared block volume, io2 Multi-Attach). Fix: rewrite to a 2.1.k13 point the bank doesn't cover yet.
+  - card 0545: the cited retry-backoff.html doesn't explain jitter. Fix: add https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ as a source, or drop jitter from the back.
+  - card 0566: autoscaling.html doesn't say Karpenter reacts to pending pods. Fix: add https://docs.aws.amazon.com/eks/latest/best-practices/karpenter.html as a source.
+  - card 0575: invocation-async.html doesn't say the record holds the event and error details. Fix: add https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html and say the queue must be a standard queue.
+  - card 0562: a number cloze, which breaks guide section 7, though 30 minutes (1,800 s) is now correct per configuration-timeout.html. Fix: rewrite as a scenario (work longer than Lambda's maximum runs on AWS Step Functions or AWS Fargate), with the limit on the back only.
+- Set back to draft because they break guide section 7 (no figure recall, and basic cards must be a choice between confusable options):
+  - 0549: a number cloze (cooldown 300 s). Fix: rewrite as a scenario where the cooldown decides between simple and step or target tracking scaling.
+  - 0552: a recall card (which Region holds Lambda@Edge). Fix: rewrite as a scenario: logic at CloudFront edge → Lambda@Edge vs CloudFront Functions.
+  - 0556: a figure recall (deregistration delay 300 s). Fix: rewrite as a scenario: in-flight requests drop on scale-in → raise or tune deregistration delay.
+  - 0560: a figure recall (long polling 20 s). Fix: rewrite as a scenario: many empty receives and high cost → long polling.
+  - 0567: a number cloze (15 Aurora Replicas). Fix: rewrite as a scenario where read scaling decides Aurora Replicas vs RDS read replicas.
+  - 0568: a definition recall (which metric). Fix: rewrite as a scenario: readers see stale data → alarm on ReplicaLag.
+  - 0570: a number cloze (Express 5 min, Standard 1 year). Fix: rewrite as a basic choice: high-volume short work vs long auditable work → Express or Standard.
+  - 0574: a definition plus default recall (grace period 300 s). Fix: rewrite as a scenario: booting instances replaced as unhealthy → set the health check grace period.
+  - 0580: a number cloze (/tmp up to 10,240 MB). Fix: rewrite as a scenario: function needs several GB of scratch space → raise ephemeral storage.
+- On Lambda timeout: Bryan checked the published bank and found no wrong 15-minute claim, so nothing changes there.
+- Checks:
+  - content:bundle wrote 565 published cards and 577 published questions.
+  - content:check (links on): 0 errors, 4 warnings. 3 are coverage warnings. The fourth lists 9 published scenario cards with no alternatives (0539, 0544, 0557, 0558, 0561, 0564, 0579, 0581, 0582), all left that way on purpose.
+  - content:nearcopy: reject 0, review 0, ok 580.
+  - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Counts: published 577 questions and 565 cards.

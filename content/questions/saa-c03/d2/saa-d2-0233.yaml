@@ -1,0 +1,41 @@
+id: "saa-d2-0233"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k9"
+services:
+  - "Elastic Load Balancing (ELB)"
+  - "Amazon Cognito"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company hosts a web application behind an Application Load Balancer. The company wants users to sign in through an Amazon Cognito user pool before any request reaches the application, and it does not want to add sign-in code to the application. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Attach an AWS WAF web ACL to the load balancer that blocks requests without a cookie"
+  - id: "b"
+    text: "Change the load balancer to a Network Load Balancer with a TLS listener"
+  - id: "c"
+    text: "Add an authenticate-cognito action to the HTTPS listener rule, followed by a forward action to the target group"
+  - id: "d"
+    text: "Add a redirect action to the HTTP listener that sends users to the Cognito sign-in page"
+correct:
+  - "c"
+explanation: "An Application Load Balancer can authenticate users with Amazon Cognito or an OIDC provider as a listener rule action. Unauthenticated users are sent to sign in, and only authenticated requests are forwarded to the targets."
+whyWrong:
+  a: "A web ACL can match a cookie, but it cannot check that the cookie is a valid session or run a sign-in flow."
+  b: "A Network Load Balancer works at the connection level and has no authentication action."
+  d: "A redirect action sends every request to the sign-in page, including requests from users who are already signed in. It does not handle the session."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html"
+tags:
+  - "alb"
+  - "authentication"
+  - "cognito"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,46 @@
+id: "saa-d2-0251"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s2"
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Amazon SQS"
+  - "Amazon CloudWatch"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs worker instances in an Auto Scaling group that process messages from an Amazon SQS queue. The workers use little CPU while they wait for slow downstream calls, so scaling on CPU does not follow the backlog. The company wants the instance count to follow the number of waiting messages. Which TWO actions meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Create a target tracking scaling policy on the average CPU utilization of the group"
+  - id: "b"
+    text: "Create scheduled actions that change the group size at fixed hours"
+  - id: "c"
+    text: "Create a target tracking scaling policy that keeps this metric at the number of messages one instance can process in the acceptable delay"
+  - id: "d"
+    text: "Publish a custom Amazon CloudWatch metric for the backlog per instance, which is the queue length divided by the running instances"
+  - id: "e"
+    text: "Create a predictive scaling policy that uses the average CPU utilization of the group"
+correct:
+  - "c"
+  - "d"
+explanation: "Scaling on a backlog-per-instance metric ties capacity to the work waiting in the queue. A target tracking policy then adds or removes instances to keep that metric at the target value."
+whyWrong:
+  a: "CPU stays low while the workers wait on downstream calls, so a CPU policy would not add instances when the queue grows."
+  b: "Fixed-time actions do not follow a backlog that varies without a schedule."
+  e: "A predictive policy forecasts from past CPU load, which does not reflect the queue backlog."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+tags:
+  - "auto-scaling"
+  - "sqs"
+  - "target-tracking"
+  - "custom-metrics"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

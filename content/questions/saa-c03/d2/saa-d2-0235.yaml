@@ -1,0 +1,42 @@
+id: "saa-d2-0235"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k10"
+services:
+  - "Amazon S3"
+  - "Amazon CloudFront"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a three-tier web application. The web servers in the first tier spend much of their capacity serving images, style sheets and scripts. The company wants to reduce the load on the web tier at the LOWEST cost. What should a solutions architect do?"
+options:
+  - id: "a"
+    text: "Add an in-memory cache between the application tier and the database"
+  - id: "b"
+    text: "Add a read replica to the database tier"
+  - id: "c"
+    text: "Move the static files to Amazon S3 and serve them through Amazon CloudFront"
+  - id: "d"
+    text: "Place the web servers on larger instances"
+correct:
+  - "c"
+explanation: "Static files do not need a server to run code. Amazon S3 stores them cheaply, and CloudFront caches them near viewers, so the web tier only serves dynamic requests."
+whyWrong:
+  a: "A cache in front of the database helps database reads. It does not take static file requests off the web servers."
+  b: "A read replica reduces reads on the database tier. The load in question is on the web servers."
+  d: "Larger instances raise cost and still serve every file from the web tier."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GettingStarted.SimpleDistribution.html"
+tags:
+  - "multi-tier"
+  - "static-content"
+  - "cloudfront"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

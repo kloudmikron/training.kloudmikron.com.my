@@ -1,0 +1,42 @@
+id: "saa-d2-0224"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k4"
+services:
+  - "Amazon EC2 Auto Scaling"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A web application runs on Amazon EC2 instances in an Auto Scaling group. Users upload profile photos, which the application saves on each instance's local volume. When the group scales in, users report that their photos disappear. Which change makes the application stateless?"
+options:
+  - id: "a"
+    text: "Turn on sticky sessions on the load balancer"
+  - id: "b"
+    text: "Turn on instance scale-in protection for every instance in the group"
+  - id: "c"
+    text: "Store the uploaded photos in Amazon S3 and save only the object keys in the application's database"
+  - id: "d"
+    text: "Use larger instances so that the group scales in less often"
+correct:
+  - "c"
+explanation: "A stateless instance keeps no data that must outlive it. Moving the photos to Amazon S3 lets any instance be added or removed without losing user data."
+whyWrong:
+  a: "Sticky sessions send a user to the same instance. The photos still live only on that instance and are lost when it is removed."
+  b: "Scale-in protection keeps instances running, which defeats scaling in. The photos would still be lost when an instance fails or is replaced."
+  d: "Bigger instances reduce how often the group scales in, but the photos stay on the instance and are lost when it is replaced."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"
+tags:
+  - "stateless"
+  - "s3"
+  - "auto-scaling"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

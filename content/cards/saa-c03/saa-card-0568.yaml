@@ -1,0 +1,16 @@
+id: saa-card-0568
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.1.k15"
+type: basic
+front: "Which Amazon CloudWatch metric shows how far an Amazon RDS for MySQL read replica is behind its source DB instance?"
+back: "ReplicaLag. It is measured in seconds, and an alarm on it warns when reads may return old data."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null
