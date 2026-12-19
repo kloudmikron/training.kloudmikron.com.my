@@ -740,3 +740,26 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
 - Counts: published 472 questions and 470 cards.
 - Batch N follow-up (2026-12-19): Verity held saa-card-0462 and saa-card-0469. 0462 rewritten on Region choice for data residency (SCP with aws:RequestedRegion), no longer overlaps saa-d3-0195 or its options; 0469 lost its "larger DB instance class" alternative (it did not keep connections free for administrators), alternatives now empty. Both draft. Checks re-run, see commit.
 - Second follow-up (2026-12-19): saa-card-0469 now has a sourced alternative, a per-user connection limit (MySQL max_user_connections, Aurora MySQL parameter reference), because scenario cards need one. Still draft.
+
+## Batch N follow-up review (issue #68) — 2026-12-19, verity
+
+- Scope: 2 cards that Quill rewrote, saa-card-0462 and saa-card-0469. All cited pages fetched with HTTP 200 and read, plus 4 more AWS pages searched for 0469.
+- Published (1): saa-card-0462 (3.2.k2, data residency), with reviewer verity and reviewedAt 2026-12-19. No giveaway: the 3.2.k2 questions (d3-0001, d3-0104, d3-0195) are about edge services, not Region choice or SCPs.
+  - Fixes to fit the sources:
+    - The AWS Regions page doesn't say "Regions are isolated and data isn't replicated out unless you choose". It says a Region's geography "is the specific physical location of its infrastructure", which helps meet regulatory requirements. The back now says that.
+    - The SCP examples page now has no examples (it points to a GitHub repo). That source was replaced with the SCPs page ("central control over the maximum available permissions") and the IAM condition keys page (aws:RequestedRegion "control which Regions can be requested").
+    - The back now names the aws:RequestedRegion condition.
+    - The alternative's note now uses the condition keys page: an SCP restricts IAM users and roles in member accounts, "including the member account's root user".
+- Held (1): saa-card-0469 (4.3.k6).
+  - The new alternative (MySQL max_user_connections) would work, but no AWS page states how it behaves.
+  - The Aurora MySQL parameter reference only lists max_user_connections as modifiable. The RDS for MySQL parameters page lists no parameters. A re:Post article names it and points to the MySQL website.
+  - The schema allows only AWS sources, and dropping the alternative triggers the decision-0018 "no alternatives" warning (an error under --launch).
+  - Fix: use an alternative whose admin-headroom effect an AWS page states, with that page as its source.
+- Risk: aws:RequestedRegion controls which endpoint is called, not the impact of the operation; the condition keys page notes that some services have cross-Region impacts. The card's claim doesn't go beyond this.
+- Checks (final):
+  - content:bundle: 471 cards, 472 questions.
+  - content:check: 0 errors, 2 warnings (4.3.k6 is one card short).
+  - content:nearcopy: reject 0, review 0, ok 472.
+  - Card adapter on 0462 and 0469: reject 0, review 0, ok 2. Top score 0.138.
+  - npm test: 197 passed.
+- Counts: 472 published questions and 471 published cards.
