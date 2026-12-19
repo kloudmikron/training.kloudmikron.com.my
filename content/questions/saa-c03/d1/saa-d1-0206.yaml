@@ -25,17 +25,17 @@ explanation: "A gateway endpoint works through a route in route tables. The endp
 whyWrong:
   a: "Security groups are stateful, and the missing piece is a route, not inbound traffic."
   c: "An interface endpoint also works, but it adds hourly cost and is not needed. The gateway endpoint only needs its route table association."
-  d: "An internet gateway gives public access, and the instances have no public route to use it, which the company does not want."
+  d: "An internet gateway adds no route from the private subnet's route table, so it does not give the instances a path to the endpoint or the bucket."
 sources:
-  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-s3.html"
-  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpce-gateway.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
 tags:
   - "gateway-endpoint"
   - "route-table"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

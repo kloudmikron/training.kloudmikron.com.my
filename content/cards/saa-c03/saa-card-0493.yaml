@@ -12,8 +12,8 @@ alternatives:
   - answer: "Copy the images into the other account's repository with replication"
     note: "No access across accounts is needed after the copy, but it stores a second copy and replication must be set up."
     source: "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

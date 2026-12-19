@@ -2,7 +2,7 @@ id: saa-card-0511
 deck: "SAA-C03/d1/AWS Transit Gateway"
 bullet: "1.2.s2"
 type: scenario
-front: "A client has 20 VPCs in one Region that must all reach each other, and peering every pair is too much to manage. What should it implement?"
+front: "A client has 20 VPCs in one Region that must all reach each other, ideally with few connections to manage. What should it implement?"
 back: "AWS Transit Gateway with each VPC attached. It works as a regional hub, so each VPC needs one attachment instead of a peering connection to every other VPC."
 hint: null
 services: ["AWS Transit Gateway", "Amazon VPC"]
@@ -12,8 +12,8 @@ alternatives:
   - answer: "VPC peering between every pair of VPCs"
     note: "No hub to pay for, but 20 VPCs need 190 connections and peering is not transitive."
     source: "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

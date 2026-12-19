@@ -12,8 +12,8 @@ alternatives:
   - answer: "A standard VPN with the lowest-latency Region chosen"
     note: "No extra cost, but the traffic still crosses the public internet for the full distance."
     source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

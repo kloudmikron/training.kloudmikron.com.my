@@ -21,7 +21,7 @@ options:
     text: "Create a second secret in us-west-2 and update it by hand after each rotation"
 correct:
   - "b"
-explanation: "Secrets Manager can replicate a secret to other Regions. The replica is kept in sync, including when the primary secret rotates, so the DR environment always has the current value with no code to run."
+explanation: "Secrets Manager can replicate a secret to other Regions. The replica is kept in sync, including when the primary secret rotates, so the disaster recovery (DR) environment always has the current value with no code to run."
 whyWrong:
   a: "This needs code to write, schedule and monitor, and the copy can be out of date until the next run."
   c: "Storing a secret value in S3 puts a credential in an object store, and it adds a manual export step."
@@ -33,9 +33,9 @@ tags:
   - "replication"
   - "dr"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -9,7 +9,7 @@ services:
 difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "An application authenticates users with an Amazon Cognito user pool. The application's API needs the user's department in the ID token as a custom claim. The department is stored in an internal HR service and not in the user pool. Which solution will meet these requirements?"
+stem: "An application authenticates users with an Amazon Cognito user pool. The application's API needs the user's department in the ID token as a custom claim. The department is stored in an internal human resources (HR) service and not in the user pool. Which solution will meet these requirements?"
 options:
   - id: "a"
     text: "Add the department as a custom attribute and ask users to type it at sign-up"
@@ -32,9 +32,9 @@ tags:
   - "pre-token-generation"
   - "claims"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -2,18 +2,18 @@ id: saa-card-0477
 deck: "SAA-C03/d1/AWS IAM Identity Center"
 bullet: "1.1.k2"
 type: scenario
-front: "A client uses IAM Identity Center with its built-in user directory and wants every workforce user to prove a second factor at each sign-in. What should it configure?"
+front: "A client uses IAM Identity Center and wants every workforce user to prove a second factor at each sign-in. What should it configure?"
 back: "The multi-factor authentication (MFA) settings in IAM Identity Center, set to require MFA every time users sign in. Users can register an authenticator app, a security key or a built-in authenticator."
 hint: null
 services: ["AWS IAM Identity Center"]
-sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa.html"]
+sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-mfa.html"]
 compares: []
 alternatives:
   - answer: "An external identity provider that enforces multi-factor authentication (MFA), set as the identity source"
-    note: "MFA moves to that provider and its own setup, and the built-in directory is no longer the identity source."
+    note: "MFA moves to that provider and its own setup, and IAM Identity Center no longer holds the users."
     source: "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

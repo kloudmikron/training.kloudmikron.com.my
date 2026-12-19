@@ -10,10 +10,10 @@ sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-
 compares: []
 alternatives:
   - answer: "S3 Block Public Access on each bucket"
-    note: "Same protection, but a new bucket is not covered until someone sets it."
+    note: "Same protection, but it is set bucket by bucket, so anyone allowed to change a bucket's setting can turn it off for that bucket."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

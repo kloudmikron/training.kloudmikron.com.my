@@ -12,8 +12,8 @@ alternatives:
   - answer: "Checking each security group, network ACL and route table by hand"
     note: "No extra tool or cost, but it is slow and a rule is easy to miss."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

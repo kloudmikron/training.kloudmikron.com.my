@@ -9,14 +9,14 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs an online game on Amazon EC2 instances with Elastic IP addresses. The game uses UDP. The company expects large DDoS attacks, wants help from AWS experts during an attack, and wants protection against charges from usage spikes caused by an attack. Which solution will meet these requirements?"
+stem: "A company runs an online game on Amazon EC2 instances with Elastic IP addresses. The game uses User Datagram Protocol (UDP). The company expects large distributed denial of service (DDoS) attacks, wants help from AWS experts during an attack, and wants protection against charges from usage spikes caused by an attack. Which solution will meet these requirements?"
 options:
   - id: "a"
     text: "Rely on AWS Shield Standard that is on by default"
   - id: "b"
     text: "Subscribe to AWS Shield Advanced and protect the Elastic IP addresses"
   - id: "c"
-    text: "Attach an AWS WAF web ACL to the instances"
+    text: "Attach an AWS WAF web access control list (web ACL) to the instances"
   - id: "d"
     text: "Add a network ACL rule that blocks all UDP traffic"
 correct:
@@ -32,9 +32,9 @@ tags:
   - "shield-advanced"
   - "ddos"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

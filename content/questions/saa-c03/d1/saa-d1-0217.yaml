@@ -22,7 +22,7 @@ correct:
   - "a"
 explanation: "VPC Block Public Access is an account-level setting for a Region that blocks traffic through internet gateways and egress-only internet gateways. You can add exclusions for specific VPCs or subnets, and developers cannot get around it by changing routes or adding gateways."
 whyWrong:
-  b: "New subnets and custom network ACLs would not use the default ACL, and developers could change them."
+  b: "Subnets can be given custom network ACLs that do not have the rule, developers can edit the ACLs, and the rule would also block the subnets that are allowed internet access."
   c: "A monthly script leaves gaps of weeks and removes the gateway from VPCs that are allowed internet access."
   d: "Security groups with no inbound rules still allow outbound traffic by default, and developers can change them."
 sources:
@@ -31,9 +31,9 @@ tags:
   - "vpc-block-public-access"
   - "guardrails"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

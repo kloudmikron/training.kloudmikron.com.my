@@ -9,7 +9,7 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs application servers in private subnets with no public IP addresses. Administrators need to connect to the servers by SSH. The company does not want to run bastion hosts or open inbound ports from the internet. Which solution will meet these requirements with the LEAST operational overhead?"
+stem: "A company runs application servers in private subnets with no public IP addresses. Administrators need to connect to the servers by Secure Shell (SSH). The company does not want to run bastion hosts or open inbound ports from the internet. Which solution will meet these requirements with the LEAST operational overhead?"
 options:
   - id: "a"
     text: "Deploy a bastion host in a public subnet and give administrators its key pair"
@@ -21,20 +21,21 @@ options:
     text: "Create a VPC peering connection to the administrators' home networks"
 correct:
   - "b"
-explanation: "An EC2 Instance Connect Endpoint lets administrators reach instances in private subnets over SSH or RDP without a bastion host, a public IP address or an internet gateway. Access is controlled by IAM and security groups."
+explanation: "An EC2 Instance Connect Endpoint lets administrators reach instances in private subnets over Secure Shell (SSH) or Remote Desktop Protocol (RDP) without a bastion host, a public IP address or an internet gateway. Access is controlled by IAM and security groups."
 whyWrong:
   a: "A bastion host is a server to patch, secure and keep running, which the company wants to avoid."
   c: "This exposes each server to the internet and needs public addresses, which is the reverse of the requirement."
   d: "VPC peering joins two VPCs and cannot connect to home networks."
 sources:
   - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-using-eice.html"
 tags:
   - "ec2-instance-connect"
   - "private-subnet"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

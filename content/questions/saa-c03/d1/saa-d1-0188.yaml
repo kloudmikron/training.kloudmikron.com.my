@@ -26,15 +26,17 @@ whyWrong:
   b: "A credential report covers users in a single account and shows credential last-used dates only. It does not cover unused role permissions, and it needs manual work in 60 accounts."
   d: "This rule covers unused passwords for IAM users only. It does not find unused roles, access keys or permissions, and the company must deploy it in every account."
 sources:
-  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-unused-access.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-create-unused.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-remediate.html"
 tags:
   - "access-analyzer"
   - "unused-access"
   - "least-privilege"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"
