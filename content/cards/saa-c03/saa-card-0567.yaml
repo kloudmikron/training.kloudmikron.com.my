@@ -9,8 +9,8 @@ services: ["Amazon Aurora"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"]
 compares: []
 alternatives: []
-status: published
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-19
-reviewedAt: 2026-12-19
+reviewedAt: null
