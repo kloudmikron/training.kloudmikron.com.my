@@ -1,12 +1,12 @@
 id: saa-card-0585
 deck: "SAA-C03/d2/AWS global infrastructure"
 bullet: "2.2.k1"
-type: cloze
-front: "Each AWS Region consists of a minimum of {{c1::three}} isolated and physically separate Availability Zones within a geographic area."
-back: "Three. Placing a workload in several of them protects it from the loss of one zone."
+type: basic
+front: "A client's data in one Region must also exist in a second Region. Does AWS copy it there automatically, or must the client set up replication?"
+back: "The client must set it up. A Region is an isolated geographic area, and Amazon S3 copies objects to another Region only when replication is configured, for example with Cross-Region Replication."
 hint: null
-services: ["Amazon EC2"]
-sources: ["https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"]
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html","https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"]
 compares: []
 alternatives: []
 status: draft

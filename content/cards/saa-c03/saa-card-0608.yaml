@@ -2,11 +2,11 @@ id: saa-card-0608
 deck: "SAA-C03/d2/Amazon CloudWatch"
 bullet: "2.2.k12"
 type: cloze
-front: "Basic monitoring of an Amazon EC2 instance sends metrics to CloudWatch every {{c1::5 minutes}}, and detailed monitoring sends them every {{c2::1 minute}}."
-back: "5 minutes for basic monitoring and 1 minute for detailed monitoring, which has an extra charge."
+front: "To raise an alarm when an error pattern appears in application logs, a client creates a {{c1::metric filter}} on the log group that turns matching log events into a CloudWatch metric."
+back: "A metric filter. It defines the terms and patterns to look for in log data and turns matches into a metric, which can be graphed or used for an alarm."
 hint: null
-services: ["Amazon CloudWatch","Amazon EC2"]
-sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html"]
+services: ["Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"]
 compares: []
 alternatives: []
 status: draft

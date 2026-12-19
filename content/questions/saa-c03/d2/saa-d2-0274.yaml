@@ -9,7 +9,7 @@ services:
 difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "A company runs its primary application on Amazon EC2 instances in private subnets, behind an internal load balancer, in one Region. A standby copy runs in another Region. The company uses Route 53 failover records and wants traffic to move to the standby when the primary becomes unhealthy. A health check on the instances' private IP address always reports unhealthy. The instances must not get public IP addresses. Which solution will meet these requirements?"
+stem: "A company runs its primary application on Amazon EC2 instances in private subnets, behind an internal load balancer, in one Region. A standby copy runs in another Region. The company uses Route 53 failover records and wants traffic to move to the standby when the primary becomes unhealthy. A standard Route 53 health check on the instances' private IP address always reports unhealthy. The instances must not get public IP addresses. Which solution will meet these requirements?"
 options:
   - id: "a"
     text: "Create a CloudWatch alarm on a metric for the primary's health and a Route 53 health check that monitors the alarm"
@@ -21,10 +21,10 @@ options:
     text: "Create a calculated health check that combines the endpoint health check with itself"
 correct:
   - "a"
-explanation: "Route 53 health checkers are outside the VPC and cannot reach resources that have only private IP addresses. A health check can instead monitor the data stream of a CloudWatch alarm, which can be based on a metric from a resource inside the VPC."
+explanation: "The standard Route 53 health checkers run outside the VPC and cannot reach resources that have only private IP addresses. A health check can instead monitor the data stream of a CloudWatch alarm, which can be based on a metric from a resource inside the VPC."
 whyWrong:
   b: "This exposes the instances to the internet, which the company does not allow."
-  c: "Route 53 health checkers are outside the VPC, so they cannot reach a private IP address however the check is tuned."
+  c: "The standard health checkers run outside the VPC, so they cannot reach a private IP address however the check is tuned."
   d: "A calculated health check only combines the results of other health checks, so it is still based on the private endpoint that cannot be reached."
 sources:
   - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-private-hosted-zones.html"

@@ -4,34 +4,34 @@ domain: "d2"
 task: "2.2"
 bullet: "2.2.s4"
 services:
-  - "Amazon EC2 Auto Scaling"
   - "Elastic Load Balancing (ELB)"
-difficulty: 2
+difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "A company runs a web application on instances in an Auto Scaling group across two Availability Zones, behind an Application Load Balancer. Sometimes the application process on an instance stops responding while the instance itself keeps running. The load balancer marks the instance unhealthy, but the Auto Scaling group does not replace it. Which solution will remove this single point of failure?"
+stem: "A company runs a web application behind an Application Load Balancer across three Availability Zones. During an event, one Availability Zone had impaired networking, and some requests that reached it failed while most health checks still passed. The company wants to move traffic away from one zone with a single action, and later return it, without deregistering targets or changing the Auto Scaling group. Which solution will meet these requirements with the LEAST operational overhead?"
 options:
   - id: "a"
-    text: "Turn on Elastic Load Balancing health checks for the Auto Scaling group"
+    text: "Start a zonal shift for the load balancer away from the impaired Availability Zone, and cancel it when the zone recovers"
   - id: "b"
-    text: "Increase the health check grace period of the Auto Scaling group to 1 hour"
+    text: "Deregister every target in the impaired zone from the target group, and register them again after the zone recovers"
   - id: "c"
-    text: "Add a lifecycle hook that runs when the instance is launched"
+    text: "Turn off cross-zone load balancing so that each zone serves only its own targets"
   - id: "d"
-    text: "Turn on termination protection for the instances"
+    text: "Change the Auto Scaling group to use only the two healthy Availability Zones"
 correct:
   - "a"
-explanation: "By default an Auto Scaling group uses Amazon EC2 status checks only, which do not show an application problem. With ELB health checks turned on, the group also replaces an instance that the load balancer reports as unhealthy."
+explanation: "Zonal shift, a feature of Amazon Application Recovery Controller, shifts traffic away from an impaired Availability Zone with a single action on the load balancer. The shift is temporary and can be cancelled, so the targets and the Auto Scaling group stay as they are."
 whyWrong:
-  b: "A longer grace period delays health checks after launch. It does not make the group use the load balancer's results."
-  c: "A launch hook pauses an instance during launch. It does not replace instances that are unhealthy later."
-  d: "This prevents manual termination. Instances that stop responding would stay in service."
+  b: "This would remove the targets one by one in each target group and register them again later, which is many manual changes instead of a single action, and it changes the target groups."
+  c: "Turning off cross-zone load balancing keeps each node sending requests to its own zone's targets, so requests that reach the impaired zone still fail."
+  d: "This changes the Auto Scaling group, which the company does not want, and it terminates the instances in that zone instead of only moving traffic away."
 sources:
-  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/zonal-shift.html"
+  - "https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html"
 tags:
-  - "auto-scaling"
-  - "health-checks"
-  - "elb"
+  - "zonal-shift"
+  - "alb"
+  - "availability-zone"
 compares: []
 status: "draft"
 author: "quill"

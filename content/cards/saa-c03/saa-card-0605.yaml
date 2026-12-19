@@ -2,11 +2,11 @@ id: saa-card-0605
 deck: "SAA-C03/d2/Amazon S3"
 bullet: "2.2.k11"
 type: cloze
-front: "Amazon S3 Standard is designed for {{c1::99.999999999%}} (11 nines) durability of objects, and it stores data across a minimum of {{c2::three}} Availability Zones."
-back: "11 nines of durability, with data stored redundantly across at least three Availability Zones in the Region."
+front: "To shift Amazon S3 request traffic between Regions away from a Regional disruption, a client uses {{c1::Multi-Region Access Point failover controls}}."
+back: "Multi-Region Access Point failover controls. They shift S3 data request traffic between Regions and redirect it away from a disruption within minutes."
 hint: null
 services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html","https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html"]
 compares: []
 alternatives: []
 status: draft

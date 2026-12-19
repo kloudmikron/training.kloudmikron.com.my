@@ -1,12 +1,12 @@
 id: saa-card-0607
-deck: "SAA-C03/d2/AWS X-Ray"
+deck: "SAA-C03/d2/Amazon CloudWatch"
 bullet: "2.2.k12"
 type: basic
-front: "What does the AWS X-Ray service map show?"
-back: "A graph of the services and resources that an application uses, with nodes for each one and the response times and error rates of requests between them, so that slow or failing parts are easy to find."
+front: "A client with several AWS accounts wants one central account to see the metrics, logs and traces of the others. Should it copy the data between accounts or link them with CloudWatch cross-account observability?"
+back: "Link them. A central monitoring account is linked to the source accounts and can view their metrics, logs and traces without copying the data or switching accounts."
 hint: null
-services: ["AWS X-Ray"]
-sources: ["https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"]
+services: ["Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html"]
 compares: []
 alternatives: []
 status: draft

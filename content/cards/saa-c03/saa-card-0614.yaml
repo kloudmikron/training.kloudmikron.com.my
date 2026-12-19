@@ -1,12 +1,12 @@
 id: saa-card-0614
-deck: "SAA-C03/d2/Amazon SQS"
+deck: "SAA-C03/d2/Amazon CloudWatch"
 bullet: "2.2.s3"
 type: basic
-front: "Which SQS CloudWatch metric reports the age, in seconds, of the oldest unprocessed message in a queue?"
-back: "ApproximateAgeOfOldestMessage. It shows how long the longest-waiting message has been in the queue."
+front: "A client's alarm on average response time never fires, yet 1 percent of its users see very slow pages. Should the alarm use the average statistic or a percentile statistic?"
+back: "A percentile statistic, such as the 99th percentile. An average hides a slow tail, while a high percentile shows the response time that the slowest users experience."
 hint: null
-services: ["Amazon SQS"]
-sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"]
+services: ["Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html"]
 compares: []
 alternatives: []
 status: draft

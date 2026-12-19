@@ -1,12 +1,12 @@
 id: saa-card-0612
 deck: "SAA-C03/d2/Amazon Aurora"
 bullet: "2.2.s2"
-type: basic
-front: "How fast is replication from the primary Region to a secondary Region in an Aurora global database?"
-back: "Typically under a second. Replication happens at the storage layer by dedicated infrastructure, so it has little effect on database performance."
+type: cloze
+front: "Applications connected to a secondary Region of an Amazon Aurora global database can send writes without their own routing logic by using {{c1::write forwarding}}."
+back: "Write forwarding. The secondary cluster forwards the write statements to the primary cluster, which runs them, and Aurora then replicates the changes to all secondary clusters."
 hint: null
 services: ["Amazon Aurora"]
-sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-write-forwarding.html"]
 compares: []
 alternatives: []
 status: draft
