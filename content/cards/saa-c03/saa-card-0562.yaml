@@ -2,8 +2,8 @@ id: saa-card-0562
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.k12"
 type: cloze
-front: "The maximum run time of one AWS Lambda invocation is {{c1::15 minutes}}. Work that takes longer needs another service, such as AWS Fargate or AWS Step Functions."
-back: "15 minutes (900 seconds). The timeout can be set from 1 second up to this limit."
+front: "The maximum run time of one AWS Lambda invocation is {{c1::30 minutes}}. Work that takes longer needs another service, such as AWS Fargate or AWS Step Functions."
+back: "30 minutes (1,800 seconds). The timeout can be set from 1 second up to this limit."
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"]

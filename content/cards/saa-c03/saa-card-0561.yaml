@@ -8,10 +8,7 @@ hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"]
 compares: []
-alternatives:
-  - answer: "Include the library in each function's deployment package"
-    note: "Works, but every function carries its own copy that must be rebuilt and redeployed on every change."
-    source: "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

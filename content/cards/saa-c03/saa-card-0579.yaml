@@ -9,8 +9,8 @@ services: ["AWS Fargate", "Amazon ECS"]
 sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"]
 compares: []
 alternatives: []
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

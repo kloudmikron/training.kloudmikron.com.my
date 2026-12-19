@@ -8,10 +8,7 @@ hint: null
 services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html"]
 compares: []
-alternatives:
-  - answer: "Amazon FSx for Lustre linked to the S3 bucket"
-    note: "Works, with low-latency file access to the data, but it adds a file system to run and pay for."
-    source: "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

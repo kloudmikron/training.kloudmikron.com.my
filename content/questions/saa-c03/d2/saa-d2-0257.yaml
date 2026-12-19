@@ -32,15 +32,16 @@ whyWrong:
   b: "ECS tasks on EC2 need instances that the company manages and that run while idle."
   c: "EC2 instances run and are billed while idle, and the company must manage them."
 sources:
-  - "https://docs.aws.amazon.com/whitepapers/latest/serverless-multi-tier-architectures-api-gateway-lambda/introduction.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GettingStarted.SimpleDistribution.html"
 tags:
   - "serverless"
   - "static-hosting"
   - "api"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

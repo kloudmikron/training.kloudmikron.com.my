@@ -8,29 +8,29 @@ services:
 difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "A company runs a video rendering job on Amazon EC2 instances. The job writes large scratch files that are read back many times while the job runs, and the files can be discarded when the job ends. The company wants the HIGHEST storage performance at the lowest cost. Which storage should the instances use?"
+stem: "A company runs a clustered Linux application on two Amazon EC2 instances in the same Availability Zone. The application uses a cluster-aware file system and needs both instances to read and write the same block device at the same time. The company wants the LEAST operational overhead. Which storage should the company use?"
 options:
   - id: "a"
-    text: "An Amazon S3 bucket that the job reads through the AWS SDK"
+    text: "An Amazon EBS Provisioned IOPS SSD (io2) volume with Multi-Attach enabled"
   - id: "b"
-    text: "Amazon EBS io2 Block Express volumes"
+    text: "An Amazon EBS General Purpose SSD (gp3) volume attached to both instances"
   - id: "c"
-    text: "An Amazon EFS file system in Max I/O mode"
+    text: "An Amazon S3 bucket mounted on both instances as a file system"
   - id: "d"
-    text: "Instance store volumes that are local to the instances"
+    text: "An Amazon EFS file system with the Max I/O performance mode"
 correct:
-  - "d"
-explanation: "Instance store volumes are physically attached to the host and give very high I/O at no extra charge with the instance. The data lasts only while the instance runs, which suits scratch data that can be discarded."
+  - "a"
+explanation: "Amazon EBS Multi-Attach lets one Provisioned IOPS SSD (io1 or io2) volume attach to several Nitro-based instances in the same Availability Zone. Each instance gets block-level access, and the application's cluster-aware file system coordinates the writes."
 whyWrong:
-  a: "S3 requests have higher latency than local disks, and the job would pay for requests and storage for temporary files."
-  b: "io2 Block Express gives high performance and durable data, but it is billed separately. The scratch files do not need to be durable."
-  c: "EFS is a network file system with higher latency than local disks and a separate charge for the storage."
+  b: "A gp3 volume cannot be attached to more than one instance, because Multi-Attach works only on Provisioned IOPS SSD volumes."
+  c: "S3 is object storage. Mounting it as a file system does not give the shared block device that the application needs."
+  d: "EFS is a network file system and not a block device, so the cluster-aware file system could not be placed on it."
 sources:
-  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
 tags:
-  - "instance-store"
+  - "ebs"
+  - "multi-attach"
   - "block-storage"
-  - "performance"
 compares: []
 status: "draft"
 author: "quill"

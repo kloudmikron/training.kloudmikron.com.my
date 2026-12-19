@@ -4,33 +4,33 @@ domain: "d2"
 task: "2.1"
 bullet: "2.1.k15"
 services:
-  - "Amazon Aurora"
-difficulty: 1
+  - "Amazon RDS"
+difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs a reporting application on an Amazon Aurora PostgreSQL cluster that has one writer and three Aurora Replicas. The application opens connections to the writer endpoint for both reads and writes, so the replicas are not used. What should the company change to use the replicas?"
+stem: "A company runs Amazon RDS for MySQL with one read replica. The application sends all reads to the replica. Users sometimes save a record and do not see it when the page reloads a moment later, but the record appears a few seconds after that. What should a solutions architect recommend?"
 options:
   - id: "a"
-    text: "Create a CNAME record that points to the first replica"
+    text: "Send reads that must show a just-saved change to the primary DB instance and watch the ReplicaLag metric"
   - id: "b"
-    text: "Send the read-only queries to the cluster endpoint of the writer"
+    text: "Convert the read replica to synchronous replication so that it never falls behind"
   - id: "c"
-    text: "Turn on Multi-AZ for the Aurora cluster"
+    text: "Enable Multi-AZ on the read replica so that it receives changes faster"
   - id: "d"
-    text: "Send the read-only queries to the cluster reader endpoint"
+    text: "Add a second read replica in another Region to share the read traffic"
 correct:
-  - "d"
-explanation: "The Aurora reader endpoint load balances connections across the Aurora Replicas of the cluster. Pointing read-only queries at it uses the replicas without naming each one."
+  - "a"
+explanation: "RDS for MySQL read replicas receive changes from the primary with asynchronous replication, so a replica can be a short time behind. Reads that must see a change immediately belong on the primary, and ReplicaLag shows how far behind the replica is."
 whyWrong:
-  a: "A record that names one replica would send all reads to one instance, and it would fail to follow a replica that is replaced or promoted."
-  b: "The writer endpoint always connects to the writer instance, so read queries would still run on it."
-  c: "Aurora already stores data in several Availability Zones. This setting does not route read queries to replicas."
+  b: "Read replicas in RDS for MySQL use asynchronous replication, and the company cannot change them to synchronous."
+  c: "Multi-AZ on a replica adds a standby for availability. It does not make changes reach the replica faster."
+  d: "Another replica adds read capacity, but each replica still replicates asynchronously and can show old data."
 sources:
-  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MySQL.Replication.ReadReplicas.html"
 tags:
-  - "aurora"
-  - "reader-endpoint"
   - "read-replicas"
+  - "replica-lag"
+  - "rds"
 compares: []
 status: "draft"
 author: "quill"

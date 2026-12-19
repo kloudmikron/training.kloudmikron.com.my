@@ -12,8 +12,8 @@ alternatives:
   - answer: "An Amazon S3 event notification that invokes an AWS Lambda function"
     note: "Works, but the client must write the function, while a managed workflow has copy and tag steps built in."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

@@ -11720,6 +11720,28 @@
    ]
   },
   {
+   "id": "saa-card-0475",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client wants to make sure the administrators of its member accounts cannot take their accounts out of the organization. What should it implement?",
+   "back": "A service control policy (SCP) that denies the organizations:LeaveOrganization action, attached to the organization root or to an organizational unit (OU). SCPs limit what users and roles in member accounts can do.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "The same SCP attached directly to each member account",
+     "note": "Same protection, but the policy must be attached again for every new account instead of being inherited from the root or OU.",
+     "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_policies_attach.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0476",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -11945,6 +11967,29 @@
    ]
   },
   {
+   "id": "saa-card-0486",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client wants its administrators to sign in with a method that resists phishing attacks. Which type of multi-factor authentication (MFA) device should it choose?",
+   "back": "A Fast Identity Online 2 (FIDO2) passkey stored in a built-in or synced authenticator. The passkey checks the website's address before answering, so a fake sign-in page cannot capture the response. An app code can still be typed into a fake page.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A hardware FIDO2 security key (a device-bound passkey)",
+     "note": "Also phishing-resistant, and the credential stays on the key, but each administrator needs a physical key bought and kept safe.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0487",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -11986,6 +12031,97 @@
      "answer": "A customer managed policy written by the client",
      "note": "Fits exactly, but the client must write it and update it when billing permissions change.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0489",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM",
+    "AWS STS"
+   ],
+   "type": "scenario",
+   "front": "A client suspects a role's temporary credentials have leaked and wants them to stop working immediately, without deleting the role. What should it do?",
+   "back": "Use Revoke active sessions on the role in IAM. This attaches a policy that denies the role to any session issued before that moment. New sessions made after it work normally.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Edit the role's identity-based policies to remove its permissions, or add an explicit deny",
+     "note": "Stops the leaked credentials, but it also blocks legitimate new sessions until the permissions are restored, and a resource-based policy that allows the role needs its own explicit deny.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0490",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Config",
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?",
+   "back": "The AWS Config service-linked role. It is predefined by AWS Config with the permissions the service needs, and only AWS Config can assume it, so the client writes no trust or permissions policy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/using-service-linked-roles.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A custom IAM role that the client creates for AWS Config",
+     "note": "Allowed for the configuration recorder, and the client can tailor permissions, but it must keep the trust policy and permissions correct.",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/iamrole-permissions.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0491",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client wants every CostCenter tag in its organization to use only approved values, with non-compliant values reported per account. What should it implement?",
+   "back": "A tag policy in AWS Organizations that defines the CostCenter key and its allowed values, attached to the organization root or an organizational unit (OU). Tag policies do not evaluate resources that have no tags, so a missing CostCenter tag needs a separate check.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html",
+    "https://docs.aws.amazon.com/tag-editor/latest/userguide/tag-policies-orgs-evaluating-org-wide-compliance.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Config required-tags rule that lists the approved CostCenter values",
+     "note": "Also finds resources that lack the tag, but it only reports and does not prevent incorrect tags, and it must be deployed to every account (for example with an organization conformance pack).",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0492",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client wants to block a few risky actions in all its accounts, ideally while every other service stays usable with little upkeep as AWS adds new ones. Which service control policy (SCP) strategy fits?",
+   "back": "A deny list. The FullAWSAccess policy stays attached and extra SCPs deny the specific actions. New services work with no change, because only the named actions are blocked.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An allow list that removes FullAWSAccess and allows only named services",
+     "note": "Blocks the risky actions by never allowing them, with the tightest control, but every service the teams need must be allowed by name and kept up to date.",
+     "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
     }
    ]
   },
@@ -12147,6 +12283,30 @@
    ]
   },
   {
+   "id": "saa-card-0500",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS PrivateLink",
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client wants to limit which instances in a VPC can use an interface endpoint for a service. What should it use?",
+   "back": "A security group attached to the interface endpoint. Its inbound rules choose which sources can reach the endpoint's network interfaces on port 443.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/interface-endpoints.html",
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A network ACL on the endpoint's subnet that allows port 443 only from the approved instances' subnets",
+     "note": "Works because the endpoint network interfaces sit in that subnet, but it filters by subnet range, is stateless, and cannot name individual instances.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0501",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12166,6 +12326,28 @@
      "answer": "A network ACL that blocks the addresses of those domains",
      "note": "No new service, but the addresses change and the rule blocks only by IP address, not by name.",
      "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0502",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client wants a security appliance to run deep packet inspection on an instance's network traffic, ideally without the appliance sitting in the live traffic path. What should it use?",
+   "back": "VPC Traffic Mirroring. It copies traffic from the instance's elastic network interface to a target, such as a Network Load Balancer or another interface, for out-of-band analysis.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Gateway Load Balancer that sends the traffic through the appliance fleet",
+     "note": "Gives the appliance every packet and scales it, but the appliance sits in the live traffic path, so its failure or delay affects the workload.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
     }
    ]
   },
@@ -12260,6 +12442,34 @@
    ]
   },
   {
+   "id": "saa-card-0507",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS WAF",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants to analyse which requests its web access control list (web ACL) blocked and why, and keep the data for audits. What should it turn on?",
+   "back": "AWS WAF logging to Amazon S3, then query the logs with Amazon Athena. Each log record lists the request details, the rule that matched and the action taken, and S3 keeps them cheaply for audits.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/logging-s3.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS WAF logging to Amazon CloudWatch Logs, searched with CloudWatch Logs Insights",
+     "note": "Quick to search and set up, with a retention setting for audits, but long retention costs more than S3.",
+     "source": "https://docs.aws.amazon.com/waf/latest/developerguide/logging-cw-logs.html"
+    },
+    {
+     "answer": "AWS WAF logging through Amazon Data Firehose to a security analytics tool",
+     "note": "Streams records to a tool the team already uses, but it adds a delivery stream and the tool to manage.",
+     "source": "https://docs.aws.amazon.com/waf/latest/developerguide/logging-kinesis.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0508",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12350,6 +12560,34 @@
    ]
   },
   {
+   "id": "saa-card-0513",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon CloudFront",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client's internet-facing Application Load Balancer sits behind Amazon CloudFront, and the client wants it to accept requests only from CloudFront. What should it implement?",
+   "back": "Allow only the AWS-managed prefix list for CloudFront in the load balancer's security group. Only CloudFront origin-facing addresses can then connect to the load balancer.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A secret custom header that CloudFront adds, with a listener rule that forwards only requests carrying it",
+     "note": "Checks each request rather than the source address, but the header value must be kept secret and rotated.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+    },
+    {
+     "answer": "An internal Application Load Balancer in private subnets used as a CloudFront VPC origin",
+     "note": "The load balancer has no public endpoint at all, but it needs a VPC origin and a private-subnet design.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0514",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12368,6 +12606,28 @@
      "answer": "Store the password in an encrypted file and update it manually",
      "note": "Cheap and simple, but rotation is a manual job and the application must be redeployed.",
      "source": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0515",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Site-to-Site VPN"
+   ],
+   "type": "scenario",
+   "front": "A client has several branch offices that each have a virtual private network (VPN) connection to AWS, and wants the offices to reach each other through AWS as well. What should it implement?",
+   "back": "AWS VPN CloudHub. Several customer gateways connect to one virtual private gateway, each with its own Border Gateway Protocol (BGP) autonomous system number, and the offices route to each other through the gateway.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPN_CloudHub.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A VPN attachment per office on a transit gateway, with the attachments associated with and propagating to a shared transit gateway route table",
+     "note": "Scales to many offices and also connects VPCs, but a transit gateway adds hourly and data processing charges.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
     }
    ]
   },
@@ -12418,6 +12678,55 @@
    ]
   },
   {
+   "id": "saa-card-0518",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Lake Formation",
+    "Amazon Athena"
+   ],
+   "type": "scenario",
+   "front": "A client wants a partner AWS account to query some tables of its data lake with Amazon Athena, without copying any data. What should it implement?",
+   "back": "AWS Lake Formation cross-account grants. The client grants Lake Formation permissions on the tables to the partner account, and Lake Formation shares them through AWS Resource Access Manager (AWS RAM). The partner then grants them on to its own users.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html",
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/regranting-shared-resources.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A cross-account IAM role in the client's account with Amazon S3 and AWS Glue permissions, which the partner assumes",
+     "note": "Needs no Lake Formation setup, but the partner's queries run under the client's role, and access is controlled in IAM and S3 policies instead of table grants.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0519",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Backup",
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon RDS database needs recovery points on a fixed schedule that are kept for a set time and then removed on their own. What should it implement?",
+   "back": "An AWS Backup plan with a backup rule that has a schedule and a retention setting, with the database assigned to it. AWS Backup creates the recovery points on schedule and deletes them when the retention ends.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html",
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "RDS automated backups",
+     "note": "Takes a daily backup in a backup window the client chooses and keeps it for a retention period of up to 35 days, then removes it on its own. It works for this database, but it covers RDS only and has no central plan across other services.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0520",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12460,6 +12769,28 @@
      "answer": "An AWS Lambda function that scans objects with a regular expression",
      "note": "Finds the IDs, but the client must write, run and maintain the scanning code and its schedule.",
      "source": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0522",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants objects in Amazon S3 protected from deletion for one year, but a small group of administrators must still be able to remove objects early when needed. What should it implement?",
+   "back": "S3 Object Lock in governance mode with a one-year retention period. Users who have the s3:BypassGovernanceRetention permission can override the lock, and everyone else cannot delete or overwrite the object version.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A bucket policy that denies deletes to everyone except the administrator role",
+     "note": "Blocks s3:DeleteObject and s3:DeleteObjectVersion for other users while the administrators can still delete, but it has no retention period, so the protection does not end after one year and is not tied to the age of each object.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
     }
    ]
   },
@@ -12532,6 +12863,30 @@
    ]
   },
   {
+   "id": "saa-card-0526",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Security Hub",
+    "Amazon EventBridge",
+    "AWS Systems Manager"
+   ],
+   "type": "scenario",
+   "front": "A client wants an AWS Systems Manager Automation runbook to start by itself when AWS Security Hub CSPM reports a specific failed control. What should it set up?",
+   "back": "An Amazon EventBridge rule that matches the Security Hub CSPM finding for that control and has the Systems Manager Automation runbook as its target. Security Hub CSPM sends findings to EventBridge, so the fix starts automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-integration-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An EventBridge rule that starts an AWS Lambda function, which then starts the Automation runbook",
+     "note": "Also starts automatically on the same finding, but the client must write and maintain the function code to call the runbook, when EventBridge can target the runbook directly.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0527",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12554,6 +12909,28 @@
    ]
   },
   {
+   "id": "saa-card-0528",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's auditor finds an Amazon S3 bucket with no encryption settings of its own. The client wants every new object encrypted at rest with the LEAST effort. What should it do?",
+   "back": "Nothing. Amazon S3 applies server-side encryption with Amazon S3 managed keys (SSE-S3) as the base level of encryption for every new object, so no setting is needed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Set the bucket default encryption to SSE-KMS",
+     "note": "Also encrypts every new object at rest, and suits a client that needs its own key, key policy control and AWS KMS logging, but it takes a key and a setting to manage and adds AWS KMS requests, so it is more effort.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0530",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12572,6 +12949,29 @@
      "answer": "A CloudFront viewer protocol policy that redirects HTTP to HTTPS",
      "note": "Works when the site is served through Amazon CloudFront, but it adds a distribution that the client may not otherwise need.",
      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0531",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS",
+    "AWS CloudTrail"
+   ],
+   "type": "scenario",
+   "front": "A client wants to encrypt AWS CloudTrail log files with its own AWS KMS key. How should it make sure the key policy lets CloudTrail use the key?",
+   "back": "A statement that allows the cloudtrail.amazonaws.com service principal to use kms:GenerateDataKey*. Without it, CloudTrail cannot deliver log files encrypted with the key.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Create the key from the CloudTrail console when setting up the trail",
+     "note": "The console adds the required KMS key policy statements for the key it creates, so it works without writing the policy, but the client has less say in the key policy design than when it writes the statements itself.",
+     "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html"
     }
    ]
   },
@@ -12642,6 +13042,29 @@
    ]
   },
   {
+   "id": "saa-card-0535",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's shared Amazon S3 bucket is used by many teams, and each team must reach only its own prefix. The single bucket policy has become too large to manage. What should it implement?",
+   "back": "S3 access points, one for each team. Each access point has its own policy, so the access of one team is managed apart from the bucket policy and from the other teams.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An IAM policy on each team's role that allows only that team's prefix",
+     "note": "Each team's access is kept in its own policy, so no single bucket policy grows, but the policies are spread over many roles and cross-account teams still need the bucket policy.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0536",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12684,6 +13107,675 @@
      "source": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0538",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Certificate Manager (ACM)",
+    "Amazon EventBridge",
+    "Amazon SNS"
+   ],
+   "type": "scenario",
+   "front": "A client wants its operations team to be told before its AWS Certificate Manager (ACM) certificates expire, using events and no polling. What should it set up?",
+   "back": "An Amazon EventBridge rule on the ACM Certificate Approaching Expiration event that sends to an Amazon SNS topic. ACM sends this event daily, by default starting 45 days before expiry for imported and private certificates and 30 days before for public ones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "The AWS Config rule acm-certificate-expiration-check with an EventBridge rule on its compliance change event",
+     "note": "Flags certificates that expire within a set number of days, and the EventBridge rule can send each change to an SNS topic, but it needs AWS Config recording and notifies when compliance changes, not daily.",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/monitor-config-with-cloudwatchevents.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0540",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client's API users are all in the same AWS Region as the API. Which Amazon API Gateway endpoint type fits best?",
+   "back": "A Regional endpoint. It is built for clients in the same Region and does not route requests through the CloudFront edge network.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An edge-optimized endpoint",
+     "note": "Works, but requests enter through a CloudFront edge location, which suits geographically spread clients and adds a hop for nearby ones.",
+     "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0541",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Secrets Manager"
+   ],
+   "type": "scenario",
+   "front": "A client runs an application active in two Regions and needs the same database secret available in the second Region for disaster recovery, with updates copied across automatically. What should it use?",
+   "back": "AWS Secrets Manager multi-Region secrets. A primary secret is replicated to the chosen Regions, and its changes, including rotation, flow to the replicas.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A scheduled AWS Lambda function that copies the secret to a second-Region secret",
+     "note": "Works, but the client must write, run and monitor the copy code, which a replica handles automatically.",
+     "source": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0542",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "scenario",
+   "front": "A client wants every file that a partner uploads through AWS Transfer Family to be tagged and copied to another S3 prefix as soon as the upload completes, with no servers to run. What should it set up?",
+   "back": "A Transfer Family managed workflow with copy and tag steps, attached to the server. The workflow runs on each completed upload.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon S3 event notification that invokes an AWS Lambda function",
+     "note": "Works, but the client must write the function, while a managed workflow has copy and tag steps built in.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0543",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "scenario",
+   "front": "A client's application loads items into an Amazon ElastiCache cache only when they are read, and it sometimes serves data that is out of date. How can it limit how stale the cached data gets?",
+   "back": "Add a time to live (TTL) to each cache entry. When the TTL ends, the entry expires and the next read loads fresh data from the database.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Update the cache on every write to the database (write-through)",
+     "note": "Keeps the cache fresh, but it stores data that may never be read and adds work to every write.",
+     "source": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0547",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon EventBridge rule sends events to a target that expects a small JSON document, but the events are large with many extra fields. How can the rule change what the target receives?",
+   "back": "An input transformer on the target. It picks values from the event with JSON paths and builds the document that is delivered to the target.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Lambda function between the rule and the target that reshapes the event",
+     "note": "Works, but the client writes and runs code that a rule setting does the same job for.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0548",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "scenario",
+   "front": "A client's events are produced in one AWS account, and the processing runs in another. It wants the events delivered across accounts without custom code. What should it set up?",
+   "back": "A rule in the source account with the event bus of the other account as its target, and a resource-based policy on that bus that allows the source account to send events.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Lambda function in the source account that calls PutEvents on the other account's bus",
+     "note": "Works, but the client must write and run the forwarding code, and the target bus still needs a policy that allows it.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0549",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "cloze",
+   "front": "The default cooldown period of an Amazon EC2 Auto Scaling group is {{c1::300}} seconds. It stops a simple scaling policy from launching or ending more instances before the effect of the last action shows.",
+   "back": "300 seconds (5 minutes). The cooldown applies to simple scaling policies. Manual scaling does not wait for it unless a CLI or SDK call asks to honor it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0550",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "A client must replace all instances of an Auto Scaling group with ones built from a new AMI, a few at a time, so that capacity stays available. What should it start?",
+   "back": "An instance refresh. It replaces instances in batches and keeps the minimum healthy percentage that the client sets.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A new Auto Scaling group with the new AMI, then switch the load balancer to it",
+     "note": "Works, but the client builds a second group and moves traffic itself, which an instance refresh does in place.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0551",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A client wants Amazon CloudFront to refuse viewers from certain countries, and it needs the simplest setting. What should it use?",
+   "back": "CloudFront geographic restrictions, with an allow list or a block list of countries. The distribution returns a 403 error to viewers in the blocked countries.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/georestrictions.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS WAF web ACL with a geographic match rule on the distribution",
+     "note": "Works, and it can return a custom response, but it adds a web ACL to set up and a cost for its rules and requests.",
+     "source": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0552",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudFront",
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "In which AWS Region must you create a Lambda@Edge function for Amazon CloudFront?",
+   "back": "US East (N. Virginia), us-east-1. CloudFront replicates the function to edge locations around the world.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-add-triggers.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-how-it-works-tutorial.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0553",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECR"
+   ],
+   "type": "scenario",
+   "front": "A client pushes images to Amazon ECR in one Region, and the same images must be available in a second Region and in another account without manual copying. What should it configure?",
+   "back": "Amazon ECR private image replication on the registry, with rules for the destination Regions and accounts. New pushes are copied automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A pipeline step that pulls the image and pushes it to the second registry",
+     "note": "Works, but the client builds and maintains the copy step, which replication handles on its own.",
+     "source": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0554",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECR"
+   ],
+   "type": "scenario",
+   "front": "A client's builds pull base images from a public registry that limits pulls, and it wants those images cached in its own Amazon ECR registry automatically. What should it create?",
+   "back": "An ECR pull through cache rule for the upstream registry. The first pull creates a private repository and caches the image, and ECR keeps it up to date.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A script that pulls each public image by hand and pushes it to a private repository",
+     "note": "Works, but someone must run and update the script for every image and version.",
+     "source": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0555",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client must send all traffic in its VPC through a third-party virtual firewall appliance for inspection. What should it use?",
+   "back": "A Gateway Load Balancer with the appliances as targets, reached through Gateway Load Balancer endpoints. It passes traffic through the appliances and spreads it across them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Route table entries that point at the network interface of one firewall instance",
+     "note": "Works, but one instance is a single point of failure, with no health checks or distribution across appliances.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0556",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "What is the default deregistration delay of an Elastic Load Balancing target group, and what does it do?",
+   "back": "300 seconds. A target that is being deregistered stays in the draining state so in-flight requests can finish before the load balancer stops sending it traffic.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0559",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's application sends each message to a standard Amazon SQS queue, and consumers must not see any message until 90 seconds after it is sent. What should it set?",
+   "back": "A delay queue, with the DelaySeconds queue setting at 90. Each new message stays invisible to consumers for that time. The maximum delay is 900 seconds.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A message timer on each message",
+     "note": "Works on standard queues, but the application sets the delay on every send instead of the queue doing it once.",
+     "source": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0560",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "basic",
+   "front": "What is the maximum wait time for Amazon SQS long polling?",
+   "back": "20 seconds. Setting ReceiveMessageWaitTimeSeconds above 0 turns on long polling and cuts empty responses.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0563",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "scenario",
+   "front": "A client's database needs about 100,000 input/output operations per second (IOPS) from a single Amazon EBS volume, with consistently low latency. Which volume type should it use?",
+   "back": "Provisioned IOPS SSD io2 Block Express. It supports far more IOPS per volume than gp3, which is limited to 80,000 IOPS.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Several gp3 volumes striped together with RAID 0",
+     "note": "Works by adding the IOPS of the volumes, but it needs striping set up, and a failed volume loses the whole set.",
+     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0565",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS"
+   ],
+   "type": "scenario",
+   "front": "A client wants an Amazon ECS service to roll back automatically when a new task definition revision fails to reach a steady state. What should it turn on?",
+   "back": "The deployment circuit breaker with rollback. If new tasks keep failing to start, ECS stops the deployment and returns to the last completed one.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Blue/green deployments with AWS CodeDeploy and alarm-based rollback",
+     "note": "Works, but it adds a CodeDeploy application, a second target group and alarms to set up.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0567",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "cloze",
+   "front": "An Amazon Aurora DB cluster can have up to {{c1::15}} Aurora Replicas in addition to its writer instance.",
+   "back": "15 Aurora Replicas, spread across Availability Zones in the Region. They share the cluster storage volume with the writer.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0568",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "Which Amazon CloudWatch metric shows how far an Amazon RDS for MySQL read replica is behind its source DB instance?",
+   "back": "ReplicaLag. It is measured in seconds, and an alarm on it warns when reads may return old data.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0569",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "scenario",
+   "front": "A client's AWS Step Functions workflow must continue down one of three paths, depending on the value of the order amount in its input. Which state type should it use?",
+   "back": "A Choice state. It checks rules on the input, such as numeric comparisons, and moves to the matching next state.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Lambda function that reads the amount and returns the next step name",
+     "note": "Works, but the client writes and runs code for a decision that a Choice state makes without a function.",
+     "source": "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0570",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "cloze",
+   "front": "An AWS Step Functions Express workflow can run for at most {{c1::five minutes}}, while a Standard workflow can run for up to {{c2::one year}}.",
+   "back": "Five minutes for Express and one year for Standard. Express fits high-volume, short work and Standard fits long-running, auditable work.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0571",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda",
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's AWS Lambda function reads batches of messages from an Amazon SQS queue. When one message in a batch fails, the whole batch returns to the queue and good messages are processed again. How can it retry only the failed messages?",
+   "back": "Turn on partial batch responses (ReportBatchItemFailures) on the event source mapping, and return the IDs of the failed messages from the function.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Set the batch size to 1",
+     "note": "Works, but each invocation handles one message, which raises the number of invocations and the cost.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0572",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "type": "scenario",
+   "front": "A client's order process spans several microservices, and if a later step fails, the earlier steps must be undone. How should it design this?",
+   "back": "A saga that runs compensating actions for the completed steps, orchestrated by AWS Step Functions. If one step fails, the workflow calls the steps that undo the earlier ones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A saga with choreography, where each service listens for events and undoes its own work",
+     "note": "Works, but the flow is spread over the services, so it is harder to see and change than one workflow.",
+     "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0573",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling",
+    "Amazon CloudWatch"
+   ],
+   "type": "scenario",
+   "front": "A client wants its Auto Scaling group to add more instances when a CloudWatch alarm is far above its threshold than when it is barely above it. What should it use?",
+   "back": "A step scaling policy. Each step has a range of alarm breach sizes, and each range adds or removes a different number of instances.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Simple scaling policies, each with its own alarm and adjustment",
+     "note": "Works, but a policy waits for its cooldown before the next one acts, so the group reacts more slowly to a big breach.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0574",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "What does the health check grace period of an Amazon EC2 Auto Scaling group do, and what is its default?",
+   "back": "It gives a new instance time to start before Auto Scaling checks its health, so that an instance still booting is not replaced. The default is 300 seconds in the console and 0 seconds (off) with the AWS CLI or an SDK.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0576",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "type": "scenario",
+   "front": "A client wants an Amazon EventBridge rule to call a third-party HTTP API for each matching event, with authentication and a limit on the call rate. What should it use as the target?",
+   "back": "An EventBridge API destination, with a connection that stores the credentials and an invocation rate limit.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Lambda function that calls the API",
+     "note": "Works, but the client writes the code and the rate limiting itself.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0577",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS",
+    "AWS Fargate"
+   ],
+   "type": "scenario",
+   "front": "A client's containers need GPUs to run machine learning inference. Where should it run them?",
+   "back": "On Amazon ECS with the EC2 launch type and GPU-enabled instances. AWS Fargate does not support GPUs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html",
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-tasks-services.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon EKS with GPU-enabled worker nodes",
+     "note": "Works, but the client takes on running a Kubernetes cluster when it does not already use one.",
+     "source": "https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0578",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A client already packages a short, event-driven function as a container image of about 5 GB, and it wants to avoid running any cluster. What should it use?",
+   "back": "AWS Lambda with a container image. Lambda supports container images up to 10 GB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An Amazon ECS task on AWS Fargate for each event",
+     "note": "Works, but each event starts a task, which starts slower and costs more for short work.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0579",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Fargate",
+    "Amazon ECS"
+   ],
+   "type": "scenario",
+   "front": "A client runs fault-tolerant, containerized batch tasks that can be interrupted and restarted. It wants the lowest-cost serverless compute for them. What should it use?",
+   "back": "AWS Fargate Spot as the capacity provider for the ECS tasks. It uses spare capacity at a discount, and a task can be stopped with a two-minute warning.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0580",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "cloze",
+   "front": "The ephemeral storage (/tmp) of an AWS Lambda function can be configured from 512 MB up to {{c1::10,240 MB}}.",
+   "back": "10,240 MB (10 GB). The storage is temporary and is not shared between execution environments.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0581",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A client runs an in-memory database that needs a much higher ratio of memory to vCPU than general purpose instances give. Which Amazon EC2 instance family fits best?",
+   "back": "Memory optimized instances, such as the R and X families. They have a high ratio of memory to vCPU.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+   ],
+   "alternatives": []
   },
   {
    "id": "saa-card-0584",

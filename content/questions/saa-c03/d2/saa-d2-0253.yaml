@@ -27,14 +27,15 @@ whyWrong:
   c: "In a standard queue, a message that one consumer processes is deleted, so the other teams would not receive it, and it has no replay."
 sources:
   - "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
 tags:
   - "kinesis"
   - "streaming"
   - "decoupling"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

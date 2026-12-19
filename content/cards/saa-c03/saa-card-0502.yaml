@@ -2,18 +2,18 @@ id: saa-card-0502
 deck: "SAA-C03/d1/Amazon VPC"
 bullet: "1.2.k3"
 type: scenario
-front: "A client wants to send a copy of an instance's network traffic to a security appliance for deep inspection without changing the live traffic. What should it use?"
+front: "A client wants a security appliance to run deep packet inspection on an instance's network traffic, ideally without the appliance sitting in the live traffic path. What should it use?"
 back: "VPC Traffic Mirroring. It copies traffic from the instance's elastic network interface to a target, such as a Network Load Balancer or another interface, for out-of-band analysis."
 hint: null
 services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html"]
 compares: []
 alternatives:
-  - answer: "VPC Flow Logs"
-    note: "Easy to turn on and cheap, but it records metadata only and has no packet content."
-    source: "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
-status: draft
+  - answer: "A Gateway Load Balancer that sends the traffic through the appliance fleet"
+    note: "Gives the appliance every packet and scales it, but the appliance sits in the live traffic path, so its failure or delay affects the workload."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

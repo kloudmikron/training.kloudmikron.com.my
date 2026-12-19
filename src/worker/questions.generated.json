@@ -5966,6 +5966,48 @@
    ]
   },
   {
+   "id": "saa-d1-0222",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "single",
+   "stem": "A payment processor connects its data center to its VPCs with AWS Direct Connect. The connection must keep working if one router fails, if one connection fails, or if an entire Direct Connect location goes offline. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Order two dedicated connections that end on separate devices at one Direct Connect location"
+    },
+    {
+     "id": "b",
+     "text": "Order dedicated connections that end on separate devices at two different Direct Connect locations"
+    },
+    {
+     "id": "c",
+     "text": "Replace the existing connection with one dedicated connection that has a higher port speed"
+    },
+    {
+     "id": "d",
+     "text": "Bundle several connections at one Direct Connect location into a link aggregation group (LAG)"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Maximum resiliency in the Direct Connect Resiliency Toolkit uses separate connections that end on separate devices in more than one location. It protects against device, connection and complete location failures.",
+   "whyWrong": {
+    "a": "Two devices at one location survive a device or connection failure, but not the loss of that whole location.",
+    "c": "A faster port is still a single connection and a single device. Its failure takes down the connectivity.",
+    "d": "All connections in a LAG end at the same Direct Connect endpoint. A LAG adds bandwidth, not protection from a device or location failure."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
+   ]
+  },
+  {
    "id": "saa-d1-0223",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12618,6 +12660,1775 @@
     "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html",
     "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
     "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0217",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon API Gateway",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company is building a serverless backend. Amazon API Gateway must proxy every request to an AWS Lambda function and validate JSON Web Tokens (JWTs) issued by an OpenID Connect (OIDC) provider. The company does not need API keys, usage plans or request caching, and it wants the LOWEST cost and latency. Which API type should the company create?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A REST API with caching enabled and a Lambda authorizer"
+    },
+    {
+     "id": "b",
+     "text": "An HTTP API with a JWT authorizer"
+    },
+    {
+     "id": "c",
+     "text": "A WebSocket API with a $connect route"
+    },
+    {
+     "id": "d",
+     "text": "A REST API with usage plans and API keys"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "HTTP APIs are designed for low-latency, cost-effective integrations with AWS Lambda and HTTP backends, and they support JWT authorizers. REST APIs add features such as usage plans, API keys and caching, which this company does not need and pays more for.",
+   "whyWrong": {
+    "a": "Caching is a REST API feature that the company does not need, and REST APIs cost more per request than HTTP APIs. A Lambda authorizer is custom code, while a built-in JWT authorizer can check the OIDC tokens.",
+    "c": "A WebSocket API keeps a two-way connection open for real-time messaging. The company needs ordinary request and response calls.",
+    "d": "A REST API with usage plans and API keys costs more per request. The company does not need those features, so it would pay for unused capability."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0218",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon API Gateway",
+    "AWS Lambda"
+   ],
+   "type": "multi",
+   "stem": "A single-page application at https://app.example.com calls a REST API on Amazon API Gateway that uses a Lambda proxy integration. The API returns HTTP 200 when tested with a command-line client, but the browser blocks the responses with a cross-origin resource sharing (CORS) error. Which TWO actions should a solutions architect take? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Change the API endpoint type from Regional to edge-optimized"
+    },
+    {
+     "id": "b",
+     "text": "Attach a resource policy to the API that allows requests from app.example.com"
+    },
+    {
+     "id": "c",
+     "text": "Return the Access-Control-Allow-Origin header from the Lambda function in its response"
+    },
+    {
+     "id": "d",
+     "text": "Enable CORS on the API resource so that it answers the browser's preflight OPTIONS request"
+    },
+    {
+     "id": "e",
+     "text": "Add an AWS WAF web ACL that allows the origin https://app.example.com"
+    }
+   ],
+   "correct": [
+    "c",
+    "d"
+   ],
+   "explanation": "Browsers send a preflight OPTIONS request and expect CORS headers in the response. Enabling CORS on the resource handles the preflight, and with a Lambda proxy integration the function itself must return the Access-Control-Allow-Origin header on the actual response.",
+   "whyWrong": {
+    "a": "The endpoint type decides how requests are routed to the API. It does not add CORS headers to responses.",
+    "b": "A resource policy controls which callers can invoke the API, such as by IAM principal or source IP address. It does not add the CORS headers that the browser checks.",
+    "e": "A web ACL filters requests by rules. It does not add the CORS headers that the browser needs in the response."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0219",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "AWS Secrets Manager",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company stores the API key for a third-party software as a service (SaaS) product in AWS Secrets Manager. Security policy requires the key to rotate every 30 days. Secrets Manager has no built-in rotation support for this product. Which solution rotates the key with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Write an AWS Lambda rotation function that creates a new key in the SaaS product, and attach it to the secret with a 30-day rotation schedule"
+    },
+    {
+     "id": "b",
+     "text": "Turn on automatic key rotation for the AWS KMS key that encrypts the secret"
+    },
+    {
+     "id": "c",
+     "text": "Store the key as an AWS Systems Manager Parameter Store SecureString and turn on automatic rotation"
+    },
+    {
+     "id": "d",
+     "text": "Use the managed rotation that Secrets Manager provides for Amazon RDS databases"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "For a secret type without a managed rotation template, Secrets Manager can call a Lambda rotation function that the company writes. The function creates the new credential in the SaaS product, stores it in the secret and tests it, and Secrets Manager runs it on the schedule.",
+   "whyWrong": {
+    "b": "Rotating a KMS key changes the key material that protects the secret. It does not change the API key value that the SaaS product accepts.",
+    "c": "Parameter Store has no built-in rotation feature, so the company would have to build a scheduler and the rotation logic itself.",
+    "d": "The managed rotation for Amazon RDS changes database passwords. It cannot create a new key in a third-party SaaS product."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0220",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "multi",
+   "stem": "A company runs a Secure Shell File Transfer Protocol (SFTP) server with AWS Transfer Family to receive files in Amazon S3. Each business partner allows traffic only to fixed IP addresses, and the company must accept connections only from the partners' address ranges. Which TWO actions meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use a public endpoint and ask partners to allow the AWS published address ranges"
+    },
+    {
+     "id": "b",
+     "text": "Use a public endpoint and add a source IP condition to the IAM role of each user"
+    },
+    {
+     "id": "c",
+     "text": "Host the server endpoint in a VPC as an internet-facing endpoint with Elastic IP addresses attached"
+    },
+    {
+     "id": "d",
+     "text": "Attach a security group to the endpoint that allows inbound traffic only from the partners' address ranges"
+    },
+    {
+     "id": "e",
+     "text": "Use a VPC endpoint that is internal only and give the partners private IP addresses"
+    }
+   ],
+   "correct": [
+    "c",
+    "d"
+   ],
+   "explanation": "A Transfer Family server hosted in a VPC can be made internet-facing with Elastic IP addresses, which gives the partners fixed addresses to allow. A security group on the VPC endpoint then limits who can connect, which a public endpoint cannot do.",
+   "whyWrong": {
+    "a": "Allowing the published AWS ranges does not give the partners fixed addresses for this server, and it would not limit who can connect.",
+    "b": "The IAM role of a user controls what the user can do after signing in. It cannot restrict which source addresses may connect to the SFTP server.",
+    "e": "An internal-only endpoint is reachable only from inside the VPC or from connected networks. Partners on the internet could not reach it."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html",
+    "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-sftp.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0221",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon CloudFront",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company serves product images through an Amazon CloudFront distribution with a default time to live (TTL) of 24 hours. A wrong logo was published at the path /images/logo.png, and the company replaced the file in the origin. Viewers still receive the old logo from edge locations. What should a solutions architect do to stop serving the old file right away?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Delete the distribution and create a new one with the same origin"
+    },
+    {
+     "id": "b",
+     "text": "Enable versioning on the Amazon S3 origin bucket"
+    },
+    {
+     "id": "c",
+     "text": "Lower the minimum TTL in the cache policy to 0 seconds"
+    },
+    {
+     "id": "d",
+     "text": "Create an invalidation for the path /images/logo.png"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "An invalidation removes objects from the edge caches before they expire, so the next request gets the new file from the origin. Invalidating a single path is the quickest way to replace one cached object.",
+   "whyWrong": {
+    "a": "Creating a new distribution is disruptive and changes the domain name that the application uses. A single invalidation does the job.",
+    "b": "Versioning keeps old versions of objects in the bucket. It does not clear copies that edge locations already hold.",
+    "c": "Changing a TTL affects how long new copies are cached. Objects that are already in an edge cache are not removed when the setting changes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0222",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon ElastiCache",
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company uses an Amazon ElastiCache cluster in front of Amazon RDS. When a cache node fails, the keys on that node are lost and the database is overloaded until the cache fills again. The company wants the cache to keep serving data when a node fails, with the replica in another Availability Zone. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Place Amazon DynamoDB Accelerator (DAX) in front of the Amazon RDS database"
+    },
+    {
+     "id": "b",
+     "text": "Use an ElastiCache for Valkey replication group with replicas in other Availability Zones and Multi-AZ automatic failover"
+    },
+    {
+     "id": "c",
+     "text": "Add more nodes to the existing ElastiCache for Memcached cluster"
+    },
+    {
+     "id": "d",
+     "text": "Turn on caching for the Amazon RDS database in the instance settings"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Valkey and Redis OSS replication groups keep copies of the data on replicas, and with Multi-AZ and automatic failover a replica in another Availability Zone is promoted when the primary fails. The cache keeps its data and the database is not flooded.",
+   "whyWrong": {
+    "a": "DAX is a cache for Amazon DynamoDB only. It cannot sit in front of Amazon RDS.",
+    "c": "Memcached nodes do not replicate their data. Adding nodes spreads keys across more nodes, but the keys on a failed node are still lost.",
+    "d": "Amazon RDS has no instance setting that creates a separate cache with failover. The company needs a cache service."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0223",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company is splitting a monolith into microservices. The new orders, inventory and billing services all read and write the same tables in one Amazon RDS database. A schema change by one team keeps breaking the other services. Which design change follows microservices principles and removes this coupling?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Give each microservice its own data store and let other services get its data through its API or events"
+    },
+    {
+     "id": "b",
+     "text": "Create a database view for each service on the shared database"
+    },
+    {
+     "id": "c",
+     "text": "Add a read replica for each microservice and keep one shared schema"
+    },
+    {
+     "id": "d",
+     "text": "Move all tables into one larger DB instance class with more connections"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Microservices are loosely coupled when each service owns its data and exposes it only through an interface, so one team can change its schema without breaking the others. Decentralized data management is a core principle of the approach.",
+   "whyWrong": {
+    "b": "Views hide some columns, but the services still depend on the shared database, and a change to the underlying tables can break them.",
+    "c": "Read replicas copy the same shared schema, so a schema change still reaches every service. They spread read load but do not remove the coupling.",
+    "d": "A larger instance gives more capacity. All services still depend on the same tables and the same schema."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0224",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EC2 Auto Scaling",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A web application runs on Amazon EC2 instances in an Auto Scaling group. Users upload profile photos, which the application saves on each instance's local volume. When the group scales in, users report that their photos disappear. Which change makes the application stateless?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on sticky sessions on the load balancer"
+    },
+    {
+     "id": "b",
+     "text": "Turn on instance scale-in protection for every instance in the group"
+    },
+    {
+     "id": "c",
+     "text": "Store the uploaded photos in Amazon S3 and save only the object keys in the application's database"
+    },
+    {
+     "id": "d",
+     "text": "Use larger instances so that the group scales in less often"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "A stateless instance keeps no data that must outlive it. Moving the photos to Amazon S3 lets any instance be added or removed without losing user data.",
+   "whyWrong": {
+    "a": "Sticky sessions send a user to the same instance. The photos still live only on that instance and are lost when it is removed.",
+    "b": "Scale-in protection keeps instances running, which defeats scaling in. The photos would still be lost when an instance fails or is replaced.",
+    "d": "Bigger instances reduce how often the group scales in, but the photos stay on the instance and are lost when it is replaced."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0225",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EventBridge",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company must invoke an AWS Lambda function every day at 02:00 in the America/New_York time zone, and the schedule must follow daylight saving time changes. The company wants a managed service with no servers to run. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon SQS delay queue that delivers a message to the function"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon SNS topic and publish to it with a timer in the application"
+    },
+    {
+     "id": "c",
+     "text": "Create an Amazon EventBridge Scheduler schedule with the America/New_York time zone that targets the function"
+    },
+    {
+     "id": "d",
+     "text": "Run a cron job on an Amazon EC2 instance that invokes the function"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "EventBridge Scheduler is a serverless scheduler that supports recurring schedules in a chosen time zone and can invoke many AWS targets, including Lambda. It follows daylight saving time changes for the zone.",
+   "whyWrong": {
+    "a": "A delay queue holds a message for at most 15 minutes. It cannot schedule an invocation for a time of day.",
+    "b": "SNS delivers messages that something else publishes. It has no scheduling feature, and the application would need its own timer.",
+    "d": "A cron job on an instance means the company runs and patches a server, which the requirement rules out."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html",
+    "https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0226",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EventBridge",
+    "AWS Lambda"
+   ],
+   "type": "multi",
+   "stem": "A company uses a software as a service (SaaS) help desk product that supports Amazon EventBridge partner event sources. The company wants an AWS Lambda function to run whenever a ticket is created in the product, with no polling and no code to receive webhooks. Which TWO actions meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon SQS queue and schedule a function to poll the product"
+    },
+    {
+     "id": "b",
+     "text": "Publish the ticket events to an SNS topic that the SaaS product subscribes to"
+    },
+    {
+     "id": "c",
+     "text": "Create a rule on that event bus that matches new tickets and targets the Lambda function"
+    },
+    {
+     "id": "d",
+     "text": "Create an API destination that calls the SaaS product when a ticket is created"
+    },
+    {
+     "id": "e",
+     "text": "Associate the partner event source with an event bus in the company's account"
+    }
+   ],
+   "correct": [
+    "c",
+    "e"
+   ],
+   "explanation": "A partner event source delivers events from the SaaS product to the company's account. Associating it with an event bus makes the events available, and a rule with a Lambda target runs the function for each matching event.",
+   "whyWrong": {
+    "a": "Polling is what the company wants to avoid, and a scheduled function would also add delay and cost.",
+    "b": "The SaaS product would have to be built to subscribe to an SNS topic. A partner event source already delivers its events to EventBridge.",
+    "d": "An API destination sends events from EventBridge out to an HTTP endpoint. The company needs events to come in from the product."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0227",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs a database on Amazon RDS for PostgreSQL. The data grows by an unpredictable amount each week, and the database has twice run out of storage. The company wants storage to increase automatically with the LEAST operational effort. What should a solutions architect do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Move the database to a larger DB instance class"
+    },
+    {
+     "id": "b",
+     "text": "Create a CloudWatch alarm that notifies an engineer to increase the storage by hand"
+    },
+    {
+     "id": "c",
+     "text": "Turn on storage autoscaling and set a maximum storage threshold for the DB instance"
+    },
+    {
+     "id": "d",
+     "text": "Schedule a monthly snapshot restore onto a DB instance with a larger volume"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "RDS storage autoscaling increases allocated storage automatically when free space runs low, up to the maximum threshold that the company sets. This scales the volume without downtime and without manual work.",
+   "whyWrong": {
+    "a": "A larger DB instance class adds CPU and memory. It does not increase the allocated storage.",
+    "b": "An alarm only alerts a person. The storage change is still manual, which is the effort the company wants to avoid.",
+    "d": "Restoring a snapshot onto a bigger volume takes planned work and a switch of the endpoint. It does not respond to growth on its own."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0228",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EC2 Auto Scaling",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs a web application on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer. The group uses subnets in only one Availability Zone, and an outage in that zone would stop the application. Which change adds fault tolerance with the LEAST change to the application?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add subnets in a second Availability Zone to the Auto Scaling group and to the load balancer"
+    },
+    {
+     "id": "b",
+     "text": "Replace the instances with a larger instance type"
+    },
+    {
+     "id": "c",
+     "text": "Raise the maximum size of the Auto Scaling group"
+    },
+    {
+     "id": "d",
+     "text": "Place the instances in a cluster placement group"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An Auto Scaling group that spans subnets in several Availability Zones launches instances across them and keeps them balanced, and the load balancer sends traffic to healthy targets in each zone. If one zone fails, the instances in the other zone keep serving requests.",
+   "whyWrong": {
+    "b": "A larger instance type adds capacity to each instance. All instances still run in one Availability Zone.",
+    "c": "A higher maximum size allows more instances, but they would still launch in the same Availability Zone.",
+    "d": "A cluster placement group packs instances close together in one zone for low latency. It increases the risk from a zone failure."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0229",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "single",
+   "stem": "A company serves its website through Amazon CloudFront. Requests for URLs that start with /old-shop/ must be redirected to /shop/ at the edge before they reach the origin. The redirect logic is a few lines of JavaScript with no calls to other services, and the traffic is very high. Which solution has the LOWEST cost and latency?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS WAF rule that rewrites the path"
+    },
+    {
+     "id": "b",
+     "text": "Write a CloudFront Function that runs on the viewer request event and returns a redirect response"
+    },
+    {
+     "id": "c",
+     "text": "Add a listener rule on the origin Application Load Balancer that redirects the path"
+    },
+    {
+     "id": "d",
+     "text": "Write a Lambda@Edge function that runs on the origin request event"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "CloudFront Functions run in the CloudFront edge locations at sub-millisecond start times and are built for lightweight tasks such as URL rewrites and redirects on viewer events. They cost less than Lambda@Edge for this kind of logic.",
+   "whyWrong": {
+    "a": "AWS WAF can allow, block or count requests. It does not rewrite paths or issue redirects.",
+    "c": "A rule on the load balancer redirects at the origin, so every request travels to the origin first. The requirement is to redirect at the edge.",
+    "d": "Lambda@Edge on the origin request runs only on a cache miss, with higher cost and latency. The redirect should happen on the viewer request at the edge."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0230",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon CloudFront",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company hosts static website files in an Amazon S3 bucket and serves them through Amazon CloudFront. The company wants viewers to reach the files only through CloudFront and not by using the S3 URL directly. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on S3 Block Public Access and leave the distribution as it is"
+    },
+    {
+     "id": "b",
+     "text": "Turn on S3 Transfer Acceleration and use the accelerated endpoint as the origin"
+    },
+    {
+     "id": "c",
+     "text": "Keep the bucket private, add an origin access control (OAC) to the distribution, and allow the CloudFront service principal in the bucket policy"
+    },
+    {
+     "id": "d",
+     "text": "Make the bucket public and add an AWS WAF web ACL to the distribution"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Origin access control lets CloudFront sign its requests to the private bucket, and the bucket policy allows only the CloudFront service principal for that distribution. Direct requests to the S3 URL are denied.",
+   "whyWrong": {
+    "a": "Block Public Access without an origin access control also blocks the requests from CloudFront, so the site would stop working.",
+    "b": "Transfer Acceleration speeds up uploads and downloads over long distances. It does not limit who can read the bucket.",
+    "d": "A public bucket can still be read directly at its S3 URL. A web ACL on the distribution does not protect the bucket itself."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0231",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon ECR",
+    "Amazon Inspector"
+   ],
+   "type": "single",
+   "stem": "A company builds container images and stores them in Amazon ECR private repositories. Security policy requires that every image is scanned for software vulnerabilities when it is pushed, and that images already in the repository are rescanned automatically when new vulnerabilities are published. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on enhanced scanning for the registry, which uses Amazon Inspector for continuous scanning"
+    },
+    {
+     "id": "b",
+     "text": "Turn on Amazon Macie for the account"
+    },
+    {
+     "id": "c",
+     "text": "Turn on Amazon GuardDuty for the account"
+    },
+    {
+     "id": "d",
+     "text": "Turn on basic scanning with scan on push for each repository"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Enhanced scanning in Amazon ECR integrates with Amazon Inspector. It scans on push and continues to scan images already in the registry, so new vulnerabilities are found without another push.",
+   "whyWrong": {
+    "b": "Macie finds sensitive data in Amazon S3. It does not scan container images.",
+    "c": "GuardDuty detects threats such as unusual API activity and malicious behavior. It does not scan images for software vulnerabilities.",
+    "d": "Basic scanning with scan on push checks an image when it is pushed or when a scan is started manually. It does not rescan on its own when new vulnerabilities are published."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0232",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon ECS",
+    "Amazon ECR",
+    "AWS Fargate"
+   ],
+   "type": "multi",
+   "stem": "A company runs Amazon ECS tasks on AWS Fargate in private subnets that have no route to the internet, and security policy does not allow NAT gateways. The VPC already has a gateway endpoint for Amazon S3. New tasks fail with an error that they cannot pull their images from a private Amazon ECR repository. Which TWO actions fix the problem? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Attach an internet gateway to the VPC and add a route to it in the private subnets"
+    },
+    {
+     "id": "b",
+     "text": "Create an interface VPC endpoint for AWS Key Management Service (AWS KMS)"
+    },
+    {
+     "id": "c",
+     "text": "Create a gateway VPC endpoint for Amazon DynamoDB"
+    },
+    {
+     "id": "d",
+     "text": "Create an interface VPC endpoint for com.amazonaws.region.ecr.api"
+    },
+    {
+     "id": "e",
+     "text": "Create an interface VPC endpoint for com.amazonaws.region.ecr.dkr"
+    }
+   ],
+   "correct": [
+    "d",
+    "e"
+   ],
+   "explanation": "To pull images without internet access, the tasks need interface endpoints for the ECR API and for the Docker registry (ecr.dkr), and a gateway endpoint for Amazon S3, which stores the image layers. The S3 endpoint already exists, so the two ECR endpoints are missing.",
+   "whyWrong": {
+    "a": "An internet gateway and route would give the private subnets a path to the internet, which the company's security policy does not allow.",
+    "b": "An AWS KMS endpoint gives private access to AWS KMS. It is not needed to pull images from Amazon ECR.",
+    "c": "A DynamoDB gateway endpoint gives private access to DynamoDB. Image pulls do not use it."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0233",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "Amazon Cognito"
+   ],
+   "type": "single",
+   "stem": "A company hosts a web application behind an Application Load Balancer. The company wants users to sign in through an Amazon Cognito user pool before any request reaches the application, and it does not want to add sign-in code to the application. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Attach an AWS WAF web ACL to the load balancer that blocks requests without a cookie"
+    },
+    {
+     "id": "b",
+     "text": "Change the load balancer to a Network Load Balancer with a TLS listener"
+    },
+    {
+     "id": "c",
+     "text": "Add an authenticate-cognito action to the HTTPS listener rule, followed by a forward action to the target group"
+    },
+    {
+     "id": "d",
+     "text": "Add a redirect action to the HTTP listener that sends users to the Cognito sign-in page"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "An Application Load Balancer can authenticate users with Amazon Cognito or an OIDC provider as a listener rule action. Unauthenticated users are sent to sign in, and only authenticated requests are forwarded to the targets.",
+   "whyWrong": {
+    "a": "A web ACL can match a cookie, but it cannot check that the cookie is a valid session or run a sign-in flow.",
+    "b": "A Network Load Balancer works at the connection level and has no authentication action.",
+    "d": "A redirect action sends every request to the sign-in page, including requests from users who are already signed in. It does not handle the session."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0234",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs a Network Load Balancer that receives TCP traffic and has cross-zone load balancing turned off. Two EC2 instances are registered in Availability Zone A and eight in Availability Zone B. The two instances in Zone A are overloaded while those in Zone B have spare capacity. The company must keep the Network Load Balancer. Which change evens out the load?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on cross-zone load balancing for the Network Load Balancer"
+    },
+    {
+     "id": "b",
+     "text": "Register the instances by IP address instead of by instance ID"
+    },
+    {
+     "id": "c",
+     "text": "Increase the deregistration delay of the target group"
+    },
+    {
+     "id": "d",
+     "text": "Turn on sticky sessions on the target group"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "With cross-zone load balancing off, each load balancer node sends traffic only to targets in its own zone, so each zone gets about the same share of traffic whatever its target count. Turning it on spreads requests across all registered targets in all zones.",
+   "whyWrong": {
+    "b": "The way targets are registered does not change how each zone's node splits traffic. Cross-zone setting does.",
+    "c": "The deregistration delay sets how long a target that is being removed keeps its in-flight connections. It does not affect distribution.",
+    "d": "Sticky sessions bind a client to one target. They do not change how traffic is split between zones."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0235",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon S3",
+    "Amazon CloudFront"
+   ],
+   "type": "single",
+   "stem": "A company runs a three-tier web application. The web servers in the first tier spend much of their capacity serving images, style sheets and scripts. The company wants to reduce the load on the web tier at the LOWEST cost. What should a solutions architect do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add an in-memory cache between the application tier and the database"
+    },
+    {
+     "id": "b",
+     "text": "Add a read replica to the database tier"
+    },
+    {
+     "id": "c",
+     "text": "Move the static files to Amazon S3 and serve them through Amazon CloudFront"
+    },
+    {
+     "id": "d",
+     "text": "Place the web servers on larger instances"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Static files do not need a server to run code. Amazon S3 stores them cheaply, and CloudFront caches them near viewers, so the web tier only serves dynamic requests.",
+   "whyWrong": {
+    "a": "A cache in front of the database helps database reads. It does not take static file requests off the web servers.",
+    "b": "A read replica reduces reads on the database tier. The load in question is on the web servers.",
+    "d": "Larger instances raise cost and still serve every file from the web tier."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GettingStarted.SimpleDistribution.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0236",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon RDS",
+    "Amazon VPC"
+   ],
+   "type": "multi",
+   "stem": "A company is deploying the database tier of a three-tier application on Amazon RDS for MySQL. The database must not be reachable from the internet, and it must fail over automatically to another Availability Zone. Which TWO actions meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deploy the DB instance as a Multi-AZ DB instance deployment"
+    },
+    {
+     "id": "b",
+     "text": "Create a DB subnet group that uses private subnets in at least two Availability Zones"
+    },
+    {
+     "id": "c",
+     "text": "Create a read replica in the same Availability Zone as the primary"
+    },
+    {
+     "id": "d",
+     "text": "Place the DB instance in a public subnet and restrict it with a security group"
+    },
+    {
+     "id": "e",
+     "text": "Take manual snapshots every hour and restore them after a failure"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "A DB subnet group of private subnets in two or more Availability Zones keeps the database off the internet and gives RDS places to put the standby. A Multi-AZ deployment keeps a synchronous standby in another zone and fails over to it automatically.",
+   "whyWrong": {
+    "c": "A read replica in the same zone does not protect against a zone failure, and it is not promoted automatically.",
+    "d": "A public subnet can route traffic from the internet. The requirement is that the database is not reachable from there.",
+    "e": "Restoring a snapshot is a manual recovery that takes much longer than an automatic failover."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0237",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "A company processes orders from an Amazon SQS queue. A software bug made the consumer fail on 5,000 messages, and the messages moved to the queue's dead-letter queue after the maximum receives. The bug is fixed. The company wants to reprocess the messages with the LEAST operational effort. What should it do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set the visibility timeout of the dead-letter queue to 0 seconds"
+    },
+    {
+     "id": "b",
+     "text": "Increase the message retention period of the source queue"
+    },
+    {
+     "id": "c",
+     "text": "Start a dead-letter queue redrive to move the messages back to the source queue"
+    },
+    {
+     "id": "d",
+     "text": "Write a script that receives each message from the dead-letter queue and sends it again"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Amazon SQS has a built-in dead-letter queue redrive that moves messages from the dead-letter queue back to the source queue, or to another queue. No code is needed.",
+   "whyWrong": {
+    "a": "The visibility timeout controls how long a received message is hidden from other consumers. It does not send messages to another queue.",
+    "b": "Retention controls how long messages stay in the source queue. It does not move messages out of the dead-letter queue.",
+    "d": "A script works, but the company would write, run and monitor the code, which the built-in redrive makes unnecessary."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0239",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company runs a CPU-intensive image resize function on AWS Lambda. Each invocation takes close to the function's timeout. The company wants invocations to finish faster and cannot change the function code. What should the company do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increase the reserved concurrency of the function"
+    },
+    {
+     "id": "b",
+     "text": "Turn on provisioned concurrency for the function"
+    },
+    {
+     "id": "c",
+     "text": "Increase the memory setting of the function, which also increases its CPU power"
+    },
+    {
+     "id": "d",
+     "text": "Attach the function to a VPC"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Lambda allocates CPU power in proportion to the memory that is configured. Raising the memory gives a CPU-bound function more compute, so it finishes faster without code changes.",
+   "whyWrong": {
+    "a": "Reserved concurrency limits or guarantees how many invocations run at once. It does not make a single invocation faster.",
+    "b": "Provisioned concurrency keeps execution environments ready to avoid cold starts. It does not speed up the processing itself.",
+    "d": "Attaching a function to a VPC gives access to VPC resources. It adds no CPU power."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0240",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "AWS Lambda",
+    "Amazon VPC"
+   ],
+   "type": "multi",
+   "stem": "An AWS Lambda function must read from an Amazon RDS database in private subnets and also call a third-party API on the internet. The function is configured with the VPC's public subnets, and its calls to the API time out. Which TWO actions fix the problem? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add an interface VPC endpoint for AWS Lambda"
+    },
+    {
+     "id": "b",
+     "text": "Create a second internet gateway and attach it to the VPC"
+    },
+    {
+     "id": "c",
+     "text": "Add a route from the private subnets to a NAT gateway in a public subnet"
+    },
+    {
+     "id": "d",
+     "text": "Assign a public IP address to the function"
+    },
+    {
+     "id": "e",
+     "text": "Configure the function to use private subnets"
+    }
+   ],
+   "correct": [
+    "c",
+    "e"
+   ],
+   "explanation": "A function in a VPC does not get a public IP address, so reaching the internet takes a NAT gateway in a public subnet and a route to it from the function's private subnets. The function can still reach the database in the private subnets.",
+   "whyWrong": {
+    "a": "An endpoint for Lambda lets resources in a VPC call the Lambda API privately. It does not give the function a path to a third-party API.",
+    "b": "A VPC can have only one internet gateway, and a function would still have no public IP address to use it.",
+    "d": "A Lambda function in a VPC cannot receive a public IP address, so assigning one is not possible."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0241",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores millions of product images. The images are written once, read over HTTP by a web application and a mobile app, and must be highly durable. The company wants the LOWEST storage cost and no capacity to manage. Which storage type should a solutions architect choose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "File storage with an Amazon EFS file system"
+    },
+    {
+     "id": "b",
+     "text": "Object storage with Amazon S3"
+    },
+    {
+     "id": "c",
+     "text": "Block storage with Amazon EBS volumes attached to an instance"
+    },
+    {
+     "id": "d",
+     "text": "Instance store volumes on the web servers"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Amazon S3 is object storage with high durability, no capacity planning and low cost per gigabyte, and it serves objects over HTTP. This fits write-once, read-many images.",
+   "whyWrong": {
+    "a": "EFS provides shared file storage over NFS at a higher price per gigabyte than S3. The images do not need file system semantics.",
+    "c": "EBS volumes attach to instances and have a provisioned size that the company must manage and pay for in full. They are a block device, not an HTTP store.",
+    "d": "Instance store data is lost when the instance stops or fails, so it cannot hold durable images."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0243",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon ECS",
+    "AWS Fargate"
+   ],
+   "type": "single",
+   "stem": "A company runs microservices as Amazon ECS tasks on AWS Fargate. Security policy requires a separate security group for each microservice so that the network rules apply to the task itself. Which task setting meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use the bridge network mode and attach a security group to the host"
+    },
+    {
+     "id": "b",
+     "text": "Use the host network mode and open the ports in the instance security group"
+    },
+    {
+     "id": "c",
+     "text": "Use the none network mode and attach the security group to the cluster"
+    },
+    {
+     "id": "d",
+     "text": "Use the awsvpc network mode, so that each task gets its own elastic network interface and security group"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "In awsvpc mode, each task has its own elastic network interface, with its own private IP address and security group. AWS Fargate tasks use this mode.",
+   "whyWrong": {
+    "a": "In bridge mode, tasks share the network of the host, so one security group covers all of them.",
+    "b": "Host mode uses the network of the instance, so the instance's security group applies to all tasks on it.",
+    "c": "The none mode gives a task no external network connectivity, so the services could not communicate."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking-awsvpc.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0244",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EKS"
+   ],
+   "type": "single",
+   "stem": "A company runs several workloads on an Amazon EKS cluster. Pods of one deployment must read from one Amazon S3 bucket, and pods of another deployment must write to a different bucket. Neither deployment may use the permissions of the other, or of the worker nodes. Which solution follows the principle of least privilege?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create one IAM role with both policies and let all pods assume it"
+    },
+    {
+     "id": "b",
+     "text": "Create an IAM role for each service account and associate it with the pods by using EKS Pod Identity or IAM roles for service accounts"
+    },
+    {
+     "id": "c",
+     "text": "Attach both S3 policies to the IAM role of the worker nodes"
+    },
+    {
+     "id": "d",
+     "text": "Store IAM user access keys in Kubernetes secrets that the pods read"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "EKS Pod Identity and IAM roles for service accounts give each Kubernetes service account its own IAM role, and the pods that use that service account get only that role's permissions.",
+   "whyWrong": {
+    "a": "One role with both policies gives every pod that can assume it access to both buckets.",
+    "c": "A node role is shared by every pod on the node, so each pod gets both sets of permissions.",
+    "d": "Long-lived access keys in secrets are hard to rotate and are exposed to anyone who can read the secret. They also do not separate the deployments."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html",
+    "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0245",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs Amazon RDS for PostgreSQL as a Multi-AZ DB instance deployment. The standby cannot serve reads, and failovers take about a minute. The company wants to serve read traffic from replicas in other Availability Zones and shorten failovers, without moving to another engine. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Migrate to a Multi-AZ DB cluster deployment and send reads to the reader endpoint"
+    },
+    {
+     "id": "b",
+     "text": "Add a cross-Region read replica and send reads to it"
+    },
+    {
+     "id": "c",
+     "text": "Migrate the database to Amazon DynamoDB"
+    },
+    {
+     "id": "d",
+     "text": "Increase the DB instance class of the primary"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A Multi-AZ DB cluster has one writer and two readable standby instances in different Availability Zones. The reader endpoint serves read traffic, and failover is typically faster than for a Multi-AZ DB instance deployment.",
+   "whyWrong": {
+    "b": "A cross-Region replica gives read capacity in another Region and adds replication delay. It does not shorten failover within the Region.",
+    "c": "DynamoDB is a different engine and would need the application to be rewritten.",
+    "d": "A larger instance adds capacity to the primary, but the standby still cannot serve reads and failover time is unchanged."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0247",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "AWS Step Functions",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores 2 million small log files in an Amazon S3 bucket. A workflow must run a processing step on each file, many files at once, and track the overall result. The company wants a serverless service with the LEAST custom code to list and fan out the work. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An AWS Lambda function that lists the bucket and starts the processing function for each file"
+    },
+    {
+     "id": "b",
+     "text": "An AWS Step Functions Standard workflow that uses a Distributed Map state with the S3 bucket as its item source"
+    },
+    {
+     "id": "c",
+     "text": "An Amazon SQS queue that receives one message for each file from a script on an EC2 instance"
+    },
+    {
+     "id": "d",
+     "text": "A Step Functions Express workflow with a Parallel state that has one branch for each file"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A Distributed Map state reads items directly from an S3 bucket and runs a child workflow for each item with high concurrency, and it reports the combined result. It fits large-scale parallel processing with little code.",
+   "whyWrong": {
+    "a": "A Lambda function that lists and fans out would take custom code, and it could hit the function timeout on a large bucket.",
+    "c": "A script on an instance adds a server and custom code, and the queue offers no overall workflow status.",
+    "d": "A Parallel state runs a fixed set of branches that are defined in the workflow, so it cannot fan out over millions of items that are read at run time."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0248",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "AWS Step Functions",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A workflow runs an AWS Lambda function that calls a partner API. The API fails with temporary errors a few times each day. The company wants the workflow to retry the call up to three times with a growing delay, and then send a failure notification if it still fails. How should this be built with the LEAST code?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run the workflow on a fixed schedule until it succeeds"
+    },
+    {
+     "id": "b",
+     "text": "Add Retry and Catch fields to the task state in AWS Step Functions"
+    },
+    {
+     "id": "c",
+     "text": "Set the Lambda function's maximum retry attempts to 3 for synchronous calls"
+    },
+    {
+     "id": "d",
+     "text": "Add a try and catch block with a sleep loop in the Lambda function"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Step Functions task states can declare a Retry field with the number of attempts and a backoff rate, and a Catch field that moves to another state, such as one that publishes to an SNS topic, when retries run out.",
+   "whyWrong": {
+    "a": "A fixed schedule re-runs the whole workflow instead of retrying one step, and it gives no failure path.",
+    "c": "Lambda's retry settings apply to asynchronous invocations. A workflow calls the function synchronously, so those settings are not used.",
+    "d": "Waiting inside the function wastes billed run time and needs custom code, and the function can hit its time limit."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0249",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon S3",
+    "Amazon SQS",
+    "AWS Lambda"
+   ],
+   "type": "multi",
+   "stem": "A photo-sharing application lets users upload pictures to an Amazon S3 bucket. Each new picture needs a thumbnail, but users must not wait for it, and a burst of uploads must not lose any thumbnail request. Which TWO components should a solutions architect use to build an event-driven design? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "An Amazon SNS topic that sends an email for every new object"
+    },
+    {
+     "id": "b",
+     "text": "An AWS Lambda function that reads the queue and creates the thumbnail"
+    },
+    {
+     "id": "c",
+     "text": "An S3 event notification that sends each new-object event to an Amazon SQS queue"
+    },
+    {
+     "id": "d",
+     "text": "Code in the upload request handler that creates the thumbnail before it responds"
+    },
+    {
+     "id": "e",
+     "text": "An EC2 instance that lists the bucket every hour with a cron job"
+    }
+   ],
+   "correct": [
+    "b",
+    "c"
+   ],
+   "explanation": "S3 can publish an event for each new object to an SQS queue, which stores the requests during bursts. A Lambda function reading the queue creates the thumbnails asynchronously, so uploads finish without waiting.",
+   "whyWrong": {
+    "a": "An email notification tells a person about an upload. It does not create a thumbnail.",
+    "d": "Creating the thumbnail in the request handler makes users wait for the work, which the design should avoid.",
+    "e": "An hourly listing delays thumbnails by up to an hour, needs a server, and has to track which objects were already handled."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0250",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon API Gateway",
+    "AWS Lambda",
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A startup is building the backend of a mobile app. Traffic is unpredictable and the app is idle for long periods. The startup wants a three-tier design with the LEAST operational overhead and no charge for idle compute. Which architecture meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "One large Amazon EC2 instance that runs the web server, the application and the database"
+    },
+    {
+     "id": "b",
+     "text": "Amazon API Gateway for the API, AWS Lambda for the logic and Amazon DynamoDB in on-demand mode for the data"
+    },
+    {
+     "id": "c",
+     "text": "An Application Load Balancer, an Auto Scaling group of EC2 instances and a Multi-AZ Amazon RDS database"
+    },
+    {
+     "id": "d",
+     "text": "An Application Load Balancer with Amazon ECS tasks on EC2 instances and an Amazon Aurora cluster"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "API Gateway, Lambda and DynamoDB on-demand are managed services that scale with requests and charge for use. With no traffic there is no compute charge, and there are no servers to patch.",
+   "whyWrong": {
+    "a": "One instance for all tiers is a single point of failure, has to be sized for the peak and costs the same when idle.",
+    "c": "EC2 instances and an RDS database run and cost money while idle, and the company must patch and scale the instances.",
+    "d": "ECS tasks on EC2 instances need a cluster of instances that the company manages, and an Aurora cluster has a cost while idle."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadWriteCapacityMode.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0251",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EC2 Auto Scaling",
+    "Amazon SQS",
+    "Amazon CloudWatch"
+   ],
+   "type": "multi",
+   "stem": "A company runs worker instances in an Auto Scaling group that process messages from an Amazon SQS queue. The workers use little CPU while they wait for slow downstream calls, so scaling on CPU does not follow the backlog. The company wants the instance count to follow the number of waiting messages. Which TWO actions meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a target tracking scaling policy on the average CPU utilization of the group"
+    },
+    {
+     "id": "b",
+     "text": "Create scheduled actions that change the group size at fixed hours"
+    },
+    {
+     "id": "c",
+     "text": "Create a target tracking scaling policy that keeps this metric at the number of messages one instance can process in the acceptable delay"
+    },
+    {
+     "id": "d",
+     "text": "Publish a custom Amazon CloudWatch metric for the backlog per instance, which is the queue length divided by the running instances"
+    },
+    {
+     "id": "e",
+     "text": "Create a predictive scaling policy that uses the average CPU utilization of the group"
+    }
+   ],
+   "correct": [
+    "c",
+    "d"
+   ],
+   "explanation": "Scaling on a backlog-per-instance metric ties capacity to the work waiting in the queue. A target tracking policy then adds or removes instances to keep that metric at the target value.",
+   "whyWrong": {
+    "a": "CPU stays low while the workers wait on downstream calls, so a CPU policy would not add instances when the queue grows.",
+    "b": "Fixed-time actions do not follow a backlog that varies without a schedule.",
+    "e": "A predictive policy forecasts from past CPU load, which does not reflect the queue backlog."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0252",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company runs a new application on Amazon DynamoDB. Traffic is hard to predict and changes from a few requests per minute to thousands per second. The company does not want to plan or adjust capacity. Which choice meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use on-demand capacity mode for the table"
+    },
+    {
+     "id": "b",
+     "text": "Use provisioned capacity mode with a fixed number of read and write capacity units"
+    },
+    {
+     "id": "c",
+     "text": "Use provisioned capacity mode and update the capacity units by hand each week"
+    },
+    {
+     "id": "d",
+     "text": "Use provisioned capacity mode with reserved capacity"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "On-demand capacity mode serves requests without capacity planning and charges per request, so it follows unpredictable traffic without any scaling setup.",
+   "whyWrong": {
+    "b": "Fixed capacity units throttle requests when traffic goes above the setting and waste money when it is below.",
+    "c": "Weekly manual changes cannot follow traffic that changes within minutes, and they are the planning work the company wants to avoid.",
+    "d": "Reserved capacity lowers the price of steady, predictable provisioned capacity. It does not adjust for unpredictable traffic."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadWriteCapacityMode.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0253",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "A company collects clickstream events from a website. Three independent teams each need to read the same events in order for each user, and each team must be able to re-read the last 24 hours of events after a bug fix. The company wants to decouple the producers from the teams' applications. Which service should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An Amazon SQS FIFO queue that all three applications read"
+    },
+    {
+     "id": "b",
+     "text": "An Amazon SNS topic that sends each event to the three applications"
+    },
+    {
+     "id": "c",
+     "text": "An Amazon SQS standard queue that all three applications read"
+    },
+    {
+     "id": "d",
+     "text": "Amazon Kinesis Data Streams, with each team's application as a separate consumer"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Kinesis Data Streams keeps records for a configurable period and lets many consumers read the same records independently, in order within a shard. Each consumer tracks its own position, so a team can read the stream again.",
+   "whyWrong": {
+    "a": "A FIFO queue keeps order but also removes a message once it is processed, and the consumers would share the messages instead of each reading all of them.",
+    "b": "SNS pushes each event to its subscribers and does not store it, so a team cannot read past events again.",
+    "c": "In a standard queue, a message that one consumer processes is deleted, so the other teams would not receive it, and it has no replay."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0254",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon SNS"
+   ],
+   "type": "single",
+   "stem": "A company wants to notify a partner's HTTPS endpoint each time a new invoice is created. The partner will not poll an AWS service, and the company wants failed deliveries to be retried by the service without custom code. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Publish each invoice to an Amazon SNS topic and subscribe the partner's HTTPS endpoint to it"
+    },
+    {
+     "id": "b",
+     "text": "Publish each invoice to an Amazon SQS queue and give the partner access to read it"
+    },
+    {
+     "id": "c",
+     "text": "Invoke an AWS Lambda function that calls the partner endpoint, and retry it in the application"
+    },
+    {
+     "id": "d",
+     "text": "Write each invoice to an Amazon S3 bucket and share a presigned URL with the partner"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An SNS topic can push messages to an HTTPS endpoint and retry failed deliveries under a delivery policy. The partner only receives requests and does not poll.",
+   "whyWrong": {
+    "b": "A queue holds messages until a consumer reads them, so the partner would have to poll it with AWS access.",
+    "c": "A function with its own retry logic is custom code that the company must write and run, which the requirement avoids.",
+    "d": "A presigned URL lets someone download a stored object. It does not push a notification, and the partner would need to check for new files."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/sns/latest/dg/sns-http-https-endpoint-as-subscriber.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0255",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon ECS",
+    "AWS Fargate"
+   ],
+   "type": "single",
+   "stem": "A company has a long-running Java application that depends on specific native libraries and operating system settings. The company wants to run several copies on AWS with the fewest code changes, to deploy the same package in other environments, and to avoid managing servers. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Convert the application into AWS Lambda functions behind Amazon API Gateway"
+    },
+    {
+     "id": "b",
+     "text": "Run it on one Amazon EC2 instance and install the libraries by hand"
+    },
+    {
+     "id": "c",
+     "text": "Run it as AWS Glue jobs"
+    },
+    {
+     "id": "d",
+     "text": "Package the application and its libraries in a container image and run it as an Amazon ECS service on AWS Fargate"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "A container image carries the application with its libraries and settings, so the same package runs in every environment, and Fargate removes the servers. This fits an application that cannot be broken up easily.",
+   "whyWrong": {
+    "a": "Converting to functions needs a large rewrite, and functions have a maximum timeout that suits a long-running service poorly.",
+    "b": "A hand-built instance is a server to manage and patch, it is a single copy, and the setup is hard to repeat in other environments.",
+    "c": "AWS Glue runs data integration jobs. It does not run a long-running Java service."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0256",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "AWS Batch",
+    "AWS Fargate"
+   ],
+   "type": "single",
+   "stem": "A company has a container image that processes a single file. About 20,000 files arrive each night, and each job runs for up to two hours. Jobs must be queued and run in parallel until all files are done, and the company does not want to manage a cluster. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run an Amazon ECS service on Fargate with a desired count of 20,000 tasks"
+    },
+    {
+     "id": "b",
+     "text": "Start an AWS Step Functions Express workflow for each file"
+    },
+    {
+     "id": "c",
+     "text": "Submit the jobs to AWS Batch with a job queue and a compute environment that uses AWS Fargate"
+    },
+    {
+     "id": "d",
+     "text": "Invoke an AWS Lambda function for each file"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "AWS Batch queues containerized jobs, schedules them on the compute environment and runs them until they finish. With Fargate as the compute environment, there are no servers to manage.",
+   "whyWrong": {
+    "a": "A service keeps a set number of tasks running and restarts tasks that stop. It does not queue jobs or run them to completion.",
+    "b": "An Express workflow runs for at most five minutes, so it cannot hold a two-hour job.",
+    "d": "A Lambda invocation runs for at most 30 minutes, which is shorter than the two-hour jobs."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0257",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon S3",
+    "Amazon CloudFront",
+    "Amazon API Gateway",
+    "AWS Lambda"
+   ],
+   "type": "multi",
+   "stem": "A company is building a website with a single-page front end and an API. The company wants a serverless solution that charges nothing for compute when no one is using it. Which TWO components should the company use? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A Multi-AZ Amazon RDS database that the API calls"
+    },
+    {
+     "id": "b",
+     "text": "An Application Load Balancer with Amazon ECS tasks on EC2 instances"
+    },
+    {
+     "id": "c",
+     "text": "An Auto Scaling group of EC2 instances that run a web server"
+    },
+    {
+     "id": "d",
+     "text": "Amazon API Gateway with AWS Lambda for the API"
+    },
+    {
+     "id": "e",
+     "text": "Amazon S3 with Amazon CloudFront for the front end"
+    }
+   ],
+   "correct": [
+    "d",
+    "e"
+   ],
+   "explanation": "S3 with CloudFront serves static front-end files without servers, and API Gateway with Lambda runs the API code only when requests arrive. Both are serverless and charge by use.",
+   "whyWrong": {
+    "a": "An RDS instance is a provisioned database that is billed while idle. It is not a serverless component.",
+    "b": "ECS tasks on EC2 need instances that the company manages and that run while idle.",
+    "c": "EC2 instances run and are billed while idle, and the company must manage them."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GettingStarted.SimpleDistribution.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0258",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon Aurora Serverless"
+   ],
+   "type": "single",
+   "stem": "A company's application uses a MySQL-compatible database. The load is high at certain hours and very low for the rest of the day, and the company does not want to resize instances or pay for peak capacity all day. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon DynamoDB with provisioned capacity"
+    },
+    {
+     "id": "b",
+     "text": "Amazon Aurora Serverless v2, which adjusts its capacity automatically within the minimum and maximum limits"
+    },
+    {
+     "id": "c",
+     "text": "An Amazon Aurora provisioned cluster on the largest instance class"
+    },
+    {
+     "id": "d",
+     "text": "An Amazon RDS for MySQL instance with a read replica"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Aurora Serverless v2 scales database capacity up and down in small steps with the load, within the limits that the company sets. It keeps MySQL compatibility, so the application does not change.",
+   "whyWrong": {
+    "a": "DynamoDB is not MySQL compatible, so the application would need a rewrite.",
+    "c": "The largest provisioned instance is billed at the peak size all day, which is the cost the company wants to avoid.",
+    "d": "RDS for MySQL has a fixed instance size. A read replica adds read capacity but not automatic scaling of the writer."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0259",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "A company runs a MySQL-compatible application in us-east-1, and users in Europe need low-latency local reads. The company also wants a secondary Region ready to be promoted if us-east-1 is lost. Replication between Regions must typically lag by less than one second. Which database solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon Aurora Global Database with a secondary cluster in a European Region"
+    },
+    {
+     "id": "b",
+     "text": "Amazon RDS for MySQL with a cross-Region read replica"
+    },
+    {
+     "id": "c",
+     "text": "Copy a snapshot of the database to Europe once a day"
+    },
+    {
+     "id": "d",
+     "text": "Amazon DynamoDB global tables"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Aurora Global Database replicates at the storage layer to secondary Regions, with typical lag of under a second, and the secondary cluster serves local reads. It can be promoted if the primary Region fails.",
+   "whyWrong": {
+    "b": "A cross-Region RDS read replica replicates through the database engine, so lag grows with load, and promotion is manual.",
+    "c": "A daily snapshot copy leaves a recovery point up to a day old and cannot serve reads.",
+    "d": "DynamoDB is not MySQL compatible, so the application would need a rewrite."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0260",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs a batch job that encodes video files. The job is CPU bound, uses little memory, and does not store data locally. The company wants the instance family with the BEST price for the compute performance. Which instance family should the company choose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Storage optimized instances, such as the I family"
+    },
+    {
+     "id": "b",
+     "text": "General purpose burstable instances, such as the T family"
+    },
+    {
+     "id": "c",
+     "text": "Compute optimized instances, such as the C family"
+    },
+    {
+     "id": "d",
+     "text": "Memory optimized instances, such as the R family"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Compute optimized instances give a high ratio of vCPU to memory and suit CPU-bound work such as video encoding. A memory-light job does not pay for memory it does not use.",
+   "whyWrong": {
+    "a": "Storage optimized instances add fast local storage for high I/O. The job does not store data locally.",
+    "b": "Burstable instances give a baseline of CPU and spend credits to burst. A job that is CPU bound for hours would run out of credits.",
+    "d": "Memory optimized instances have a high ratio of memory to vCPU. This job would pay for memory that it does not use."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
    ]
   },
   {

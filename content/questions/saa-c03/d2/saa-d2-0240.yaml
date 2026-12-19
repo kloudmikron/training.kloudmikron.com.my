@@ -31,14 +31,15 @@ whyWrong:
   d: "A Lambda function in a VPC cannot receive a public IP address, so assigning one is not possible."
 sources:
   - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
 tags:
   - "lambda"
   - "vpc"
   - "nat-gateway"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

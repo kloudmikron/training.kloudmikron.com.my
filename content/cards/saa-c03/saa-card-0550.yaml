@@ -12,8 +12,8 @@ alternatives:
   - answer: "A new Auto Scaling group with the new AMI, then switch the load balancer to it"
     note: "Works, but the client builds a second group and moves traffic itself, which an instance refresh does in place."
     source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

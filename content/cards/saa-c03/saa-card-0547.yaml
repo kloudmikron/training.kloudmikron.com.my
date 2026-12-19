@@ -12,8 +12,8 @@ alternatives:
   - answer: "An AWS Lambda function between the rule and the target that reshapes the event"
     note: "Works, but the client writes and runs code that a rule setting does the same job for."
     source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19
