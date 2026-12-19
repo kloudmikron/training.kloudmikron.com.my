@@ -8,10 +8,7 @@ hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"]
 compares: []
-alternatives:
-  - answer: "Connection pooling in the application code"
-    note: "Works, but each application has to implement and tune it, and pools in many instances add up."
-    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

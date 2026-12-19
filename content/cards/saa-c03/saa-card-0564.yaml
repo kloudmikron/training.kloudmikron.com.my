@@ -8,10 +8,7 @@ hint: null
 services: ["Amazon FSx"]
 sources: ["https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"]
 compares: []
-alternatives:
-  - answer: "Amazon FSx for Windows File Server for SMB and Amazon EFS for NFS, with a copy job"
-    note: "Works with two file systems, but the data must be copied between them, so it is not one shared copy."
-    source: "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

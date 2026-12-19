@@ -8,10 +8,7 @@ hint: null
 services: ["Amazon CloudFront"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"]
 compares: []
-alternatives:
-  - answer: "A longer default TTL in the cache policy"
-    note: "Works, but it applies to every object without its own caching header, so one value covers all file types."
-    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

@@ -8,10 +8,7 @@ hint: null
 services: ["Amazon API Gateway"]
 sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"]
 compares: []
-alternatives:
-  - answer: "Validation code inside the backend AWS Lambda function"
-    note: "Works, but every bad request still invokes and bills the function before it is rejected."
-    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

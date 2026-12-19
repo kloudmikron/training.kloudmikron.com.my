@@ -965,3 +965,20 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 44 Batch Q cards: reject 0, review 0, ok 44.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
 - Counts: published 575 questions and 547 cards (was 534 and 515).
+
+## Batch Q fixes (issue #72) - Quill, 2026-12-19
+- Fixed the 15 held items. All still status draft.
+- Questions:
+  - saa-d2-0238: now says the deployment mode cannot be changed. The answer is a new active/standby broker with the failover URL for the clients. Cites amazon-mq-broker-architecture.html.
+  - saa-d2-0242: moved off instance store to EBS Multi-Attach (io2, same Availability Zone, cluster-aware file system).
+  - saa-d2-0246: moved off the Aurora reader endpoint to asynchronous replication and ReplicaLag on an RDS for MySQL read replica.
+- Cards:
+  - Alternatives removed (no AWS page confirms they meet the front): 0539, 0544, 0545, 0557, 0558, 0561, 0564, 0566, 0575, 0582.
+  - 0546: the alternative's drawback now says the value is written into the task definition, so a change needs a new revision, while Parameter Store keeps only a reference.
+  - 0562: cloze and back now say 30 minutes (1,800 seconds).
+- Checks:
+  - content:bundle then content:check (links on): 0 errors, 4 warnings (same as Verity's).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O), ok 579.
+  - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Risks for Verity: new URLs in 0242 (ebs-volumes-multi.html) and 0246 (USER_MySQL.Replication.ReadReplicas.html) pass the link check, but the page wording needs a human read.
