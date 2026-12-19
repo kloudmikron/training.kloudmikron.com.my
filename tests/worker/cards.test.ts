@@ -30,7 +30,7 @@ describe("flash cards", () => {
   it("a new user sees every published card as new and nothing due", async () => {
     const cookie = await h.signIn("cards-new@example.com");
     const o = (await h.call("/api/cards/overview?tz=Asia/Kuala_Lumpur", { cookie })).json;
-    expect(o.settings).toEqual({ newPerDay: 20, timeZone: "Asia/Kuala_Lumpur" });
+    expect(o.settings).toEqual({ newPerDay: 20, timeZone: "Asia/Kuala_Lumpur", excludedServices: [] });
     expect(o.exams[0].all).toMatchObject({ deck: "SAA-C03", total, new: total, due: 0, mastered: 0, skipped: 0 });
     expect(o.exams[0].domains.map((d: { id: string }) => d.id)).toEqual(["d1", "d2", "d3", "d4"]);
     expect(o.exams[0].domains.reduce((n: number, d: { total: number }) => n + d.total, 0)).toBe(total);
@@ -180,6 +180,34 @@ describe("flash cards", () => {
     expect((await h.call("/api/cards/settings", { method: "PUT", body: { newPerDay: 1000 }, cookie })).status).toBe(400);
     expect((await h.call("/api/cards/settings", { method: "PUT", body: { timeZone: "Mars/Olympus" }, cookie })).status).toBe(400);
     expect((await h.call("/api/cards/settings", { method: "PUT", body: { timeZone: "Europe/London" }, cookie })).json.settings.timeZone).toBe("Europe/London");
+  });
+
+  it("leaves cards of excluded services out of study and counts (decision 0025)", async () => {
+    const cookie = await h.signIn("cards-exclude@example.com");
+    const before = (await h.call("/api/cards/overview", { cookie })).json;
+    const all = before.exams[0].all.total as number;
+    const s3 = before.exams[0].services.find((s: { name: string }) => s.name === "Amazon S3");
+    expect(s3.total).toBeGreaterThan(0);
+
+    expect((await h.call("/api/cards/settings", { method: "PUT", body: { excludedServices: ["Not A Service"] }, cookie })).status).toBe(400);
+    const saved = await h.call("/api/cards/settings", { method: "PUT", body: { excludedServices: ["Amazon S3", "Amazon S3"], newPerDay: 200 }, cookie });
+    expect(saved.json.settings.excludedServices).toEqual(["Amazon S3"]);
+
+    const after = (await h.call("/api/cards/overview", { cookie })).json;
+    expect(after.settings.excludedServices).toEqual(["Amazon S3"]);
+    expect(after.exams[0].all.total).toBe(all - s3.total);
+    expect(after.exams[0].services.find((s: { name: string }) => s.name === "Amazon S3").total).toBe(s3.total); // the list still shows it
+
+    const r = await h.call("/api/cards/session", { body: { deck: "SAA-C03" }, cookie });
+    expect(r.json.session.total).toBe(Math.min(200, all - s3.total));
+    let next = r.json.session;
+    for (let i = 0; i < 5 && next?.current; i++) {
+      expect(next.current.card.services).not.toContain("Amazon S3");
+      next = (await h.call("/api/cards/review", { body: { sessionId: next.id, cardId: next.current.card.id, rating: 3 }, cookie })).json.session;
+    }
+
+    await h.call("/api/cards/settings", { method: "PUT", body: { excludedServices: [] }, cookie });
+    expect((await h.call("/api/cards/overview", { cookie })).json.exams[0].all.total).toBe(all);
   });
 
   it("reports streak and 30-day retention from the review log", async () => {

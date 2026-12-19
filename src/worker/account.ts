@@ -23,7 +23,7 @@ export const accountRoutes = new Hono<AppEnv>()
       .prepare("SELECT created_at, expires_at FROM sessions WHERE user_id = ?1 ORDER BY created_at")
       .all<{ created_at: number; expires_at: number }>();
     const scoped = forUser(db, user.id);
-    const settings = await scoped.prepare("SELECT new_per_day, time_zone, updated_at FROM user_settings WHERE user_id = ?1").first<{ new_per_day: number; time_zone: string; updated_at: number }>();
+    const settings = await scoped.prepare("SELECT new_per_day, time_zone, excluded_services, updated_at FROM user_settings WHERE user_id = ?1").first<{ new_per_day: number; time_zone: string; excluded_services: string; updated_at: number }>();
     const cards = await scoped
       .prepare("SELECT card_id, due, state, stability, reps, lapses, suspended, first_reviewed_at, updated_at FROM card_states WHERE user_id = ?1 ORDER BY card_id")
       .all<{ card_id: string; due: number; state: number; stability: number; reps: number; lapses: number; suspended: number; first_reviewed_at: number | null; updated_at: number }>();
@@ -49,7 +49,7 @@ export const accountRoutes = new Hono<AppEnv>()
       },
       sessions: sessions.results.map((s) => ({ createdAt: iso(s.created_at), expiresAt: iso(s.expires_at) })),
       flashCards: {
-        settings: settings ? { newPerDay: settings.new_per_day, timeZone: settings.time_zone, updatedAt: iso(settings.updated_at) } : null,
+        settings: settings ? { newPerDay: settings.new_per_day, timeZone: settings.time_zone, excludedServices: JSON.parse(settings.excluded_services) as string[], updatedAt: iso(settings.updated_at) } : null,
         cards: cards.results.map((r) => ({
           cardId: r.card_id,
           due: iso(r.due),

@@ -15,12 +15,13 @@ for (const width of [320, 390]) {
   test(`home screens fit a ${width}px phone with everything unfolded`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await signIn(page, uniqueEmail("layout"));
-    for (const name of ["Study one topic", "Study one service"]) await page.getByText(name, { exact: true }).click();
-    await expect(page.getByLabel("Service")).toBeVisible();
+    await expect(page.getByTestId("today")).toBeVisible();
     expect(await overflowing(page)).toEqual([]);
 
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
     await expect(page.getByLabel("New cards per day")).toBeVisible();
+    await page.getByTestId("card-services").locator("summary").click();
+    await expect(page.getByRole("checkbox", { name: "Amazon S3", exact: true })).toBeVisible();
     expect(await overflowing(page)).toEqual([]);
 
     await openExams(page);
