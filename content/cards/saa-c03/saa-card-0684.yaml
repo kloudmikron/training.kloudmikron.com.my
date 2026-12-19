@@ -1,0 +1,16 @@
+id: saa-card-0684
+deck: "SAA-C03/d3/Amazon OpenSearch Service"
+bullet: "3.3.k8"
+type: basic
+front: "A product search needs full-text queries with relevance ranking. Which fits: Amazon OpenSearch Service or Amazon DynamoDB?"
+back: "OpenSearch Service. DynamoDB is built for key-based lookups, not full-text relevance search."
+hint: null
+services: ["Amazon OpenSearch Service", "Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

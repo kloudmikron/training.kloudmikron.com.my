@@ -13719,39 +13719,6 @@
    ]
   },
   {
-   "id": "saa-card-0579",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "AWS Fargate",
-    "Amazon ECS"
-   ],
-   "type": "scenario",
-   "front": "A client runs fault-tolerant, containerized batch tasks that can be interrupted and restarted. It wants the lowest-cost serverless compute for them. What should it use?",
-   "back": "AWS Fargate Spot as the capacity provider for the ECS tasks. It uses spare capacity at a discount, and a task can be stopped with a two-minute warning.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
-   ],
-   "alternatives": []
-  },
-  {
-   "id": "saa-card-0581",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon EC2"
-   ],
-   "type": "scenario",
-   "front": "A client runs an in-memory database that needs a much higher ratio of memory to vCPU than general purpose instances give. Which Amazon EC2 instance family fits best?",
-   "back": "Memory optimized instances, such as the R and X families. They have a high ratio of memory to vCPU.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
-   ],
-   "alternatives": []
-  },
-  {
    "id": "saa-card-0582",
    "exam": "SAA-C03",
    "domain": "d2",

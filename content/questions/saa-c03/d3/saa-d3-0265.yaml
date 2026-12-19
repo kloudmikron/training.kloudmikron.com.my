@@ -1,0 +1,45 @@
+id: "saa-d3-0265"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s2"
+services:
+  - "Amazon Aurora"
+  - "Amazon ElastiCache"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "An online store is designing its data layer. Orders must be stored with multi-table transactions and joins to customers and products. Shopping sessions must be read in under a millisecond and should expire automatically after inactivity. Which combination of choices meets these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Store orders in Amazon DynamoDB and join them to customers in application code"
+  - id: "b"
+    text: "Store sessions in Amazon Neptune and traverse them with graph queries"
+  - id: "c"
+    text: "Store orders in Amazon Redshift to get fast transactions"
+  - id: "d"
+    text: "Store orders in Amazon Aurora, a relational database with ACID transactions"
+  - id: "e"
+    text: "Store sessions in Amazon ElastiCache with a time-to-live on each key"
+correct:
+  - "d"
+  - "e"
+explanation: "Orders need relational structure and transactions, which fit Aurora. Sessions are simple key lookups that need very low latency and automatic expiry, which an in-memory store such as ElastiCache with TTL provides."
+whyWrong:
+  a: "This moves the joins and consistency work into the application, and the requirement calls for relational joins."
+  b: "Neptune is a graph database. Sessions are simple key lookups and do not need graph traversal."
+  c: "Redshift is a data warehouse for analytic queries, not a transactional order system."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+tags:
+  - "database-design"
+  - "aurora"
+  - "elasticache"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

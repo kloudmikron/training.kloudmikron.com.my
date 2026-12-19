@@ -1,0 +1,16 @@
+id: saa-card-0667
+deck: "SAA-C03/d3/Amazon ElastiCache"
+bullet: "3.3.k2"
+type: basic
+front: "Which can cache the results of a query on Amazon RDS: Amazon ElastiCache or DynamoDB Accelerator (DAX)?"
+back: "ElastiCache. DAX is built only for Amazon DynamoDB tables."
+hint: null
+services: ["Amazon ElastiCache", "Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html", "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

@@ -1,0 +1,44 @@
+id: "saa-d3-0241"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k1"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs Amazon RDS for PostgreSQL in the Europe (Ireland) Region. The database must continue automatically if one Availability Zone fails. The company also needs a recovery option if the whole Region becomes unavailable, and it accepts a manual promotion step for that case. Which combination of actions meets these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Create a read replica in the same Availability Zone as the primary instance"
+  - id: "b"
+    text: "Convert the instance to a Multi-AZ DB instance deployment"
+  - id: "c"
+    text: "Create a cross-Region read replica in a second AWS Region that can be promoted"
+  - id: "d"
+    text: "Increase the automated backup retention period"
+  - id: "e"
+    text: "Turn on storage autoscaling for the instance"
+correct:
+  - "b"
+  - "c"
+explanation: "A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically. A cross-Region read replica holds an asynchronous copy in a second Region and can be promoted to a standalone instance if the Region is lost."
+whyWrong:
+  a: "A replica in the same zone fails with the primary during a zone outage, and it is not an automatic failover target."
+  d: "A longer retention period keeps more restore points but does not provide a running copy in another zone or Region."
+  e: "Storage autoscaling adds disk space when it runs low. It does not add any failure protection."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+tags:
+  - "rds"
+  - "multi-az"
+  - "cross-region-replica"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

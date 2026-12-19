@@ -1,0 +1,16 @@
+id: saa-card-0691
+deck: "SAA-C03/d3/Amazon Aurora"
+bullet: "3.3.s3"
+type: cloze
+front: "Amazon Aurora is a relational engine that is compatible with {{c1::MySQL and PostgreSQL}}."
+back: "MySQL and PostgreSQL. Existing drivers and tools keep working."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

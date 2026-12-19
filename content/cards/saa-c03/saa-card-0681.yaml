@@ -1,0 +1,16 @@
+id: saa-card-0681
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.k7"
+type: basic
+front: "What happens to an RDS read replica when you promote it?"
+back: "It becomes a standalone DB instance, and replication from the source stops."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Promote.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

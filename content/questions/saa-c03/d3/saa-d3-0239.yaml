@@ -1,0 +1,41 @@
+id: "saa-d3-0239"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k1"
+services:
+  - "Amazon RDS"
+  - "AWS Regions"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company must keep all customer records inside Germany to meet a data residency policy. The records are stored in an Amazon Relational Database Service (Amazon RDS) for PostgreSQL database, and all users are in Germany. The company will not copy backups or replicas outside Germany. Which approach meets these requirements?"
+options:
+  - id: "a"
+    text: "Create the DB instance in the Europe (Frankfurt) Region and keep its snapshots and replicas in that Region"
+  - id: "b"
+    text: "Create the DB instance in the US East (N. Virginia) Region and put Amazon CloudFront in front of the application"
+  - id: "c"
+    text: "Create the DB instance in the Europe (Ireland) Region and turn on a Multi-AZ deployment"
+  - id: "d"
+    text: "Create the DB instance in any Region and encrypt the storage with an AWS KMS key"
+correct:
+  - "a"
+explanation: "Each AWS Region is a separate geographic area, and an RDS resource is created in the Region that you choose. Data leaves that Region only if you configure it, for example with cross-Region snapshot copies or replicas. Choosing the Frankfurt Region keeps the data in Germany."
+whyWrong:
+  b: "The data would be stored in the United States. CloudFront caches content at edge locations and does not change where the database lives."
+  c: "Multi-AZ keeps the data inside one Region, but that Region is in Ireland, not Germany."
+  d: "Encryption protects data at rest. It does not control the geographic location where the data is stored."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html"
+tags:
+  - "rds"
+  - "regions"
+  - "data-residency"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,40 @@
+id: "saa-d3-0254"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k6"
+services:
+  - "AWS DMS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a self-managed PostgreSQL database on premises and wants to migrate it to Amazon RDS for PostgreSQL. The source and target use the same engine. The company wants a simple, serverless migration that uses native database tools and needs no replication instance to manage. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Use AWS DMS Schema Conversion to convert the schema first"
+  - id: "b"
+    text: "Use an AWS Snowball Edge device to ship the database files"
+  - id: "c"
+    text: "Use AWS DMS homogeneous data migrations with a migration project"
+  - id: "d"
+    text: "Create an Amazon EC2 instance, install PostgreSQL there and run a replication tool"
+correct:
+  - "c"
+explanation: "DMS homogeneous data migrations move a self-managed database to its Amazon RDS equivalent using native database tools. They are serverless, so AWS DMS scales the resources for the migration."
+whyWrong:
+  a: "Schema conversion is for different engines. A like-to-like move does not need conversion."
+  b: "Moving files does not restore them into RDS, and a device shipment is slow for a database move."
+  d: "This leaves the company managing a database server and a custom replication process."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/data-migrations.html"
+tags:
+  - "dms"
+  - "homogeneous"
+  - "postgresql"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

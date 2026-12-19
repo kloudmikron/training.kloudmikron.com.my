@@ -1,0 +1,40 @@
+id: "saa-d3-0267"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s2"
+services:
+  - "Amazon DynamoDB"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company stores user sessions in an Amazon DynamoDB table. Each session item must be removed automatically 24 hours after it is created, and the company does not want to use write capacity or run a scheduled cleanup job to delete the items. Which feature meets these requirements?"
+options:
+  - id: "a"
+    text: "Turn on DynamoDB Streams and delete the expired items with a Lambda function that the team writes and schedules"
+  - id: "b"
+    text: "Enable Time to Live (TTL) on the table and store an expiration timestamp in an attribute"
+  - id: "c"
+    text: "Create a global secondary index on the creation time"
+  - id: "d"
+    text: "Turn on point-in-time recovery for the table"
+correct:
+  - "b"
+explanation: "With TTL, DynamoDB deletes items after the time stored in a designated attribute, within a few days of expiry, without consuming write throughput."
+whyWrong:
+  a: "This works only with code that you write, and every delete consumes write capacity."
+  c: "An index lets you find old items, but it does not delete them."
+  d: "Point-in-time recovery restores a table to an earlier state and does not remove items."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+tags:
+  - "dynamodb"
+  - "ttl"
+  - "sessions"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

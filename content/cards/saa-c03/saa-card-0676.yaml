@@ -1,0 +1,19 @@
+id: saa-card-0676
+deck: "SAA-C03/d3/Amazon Aurora"
+bullet: "3.3.k5"
+type: scenario
+front: "A client's AWS Lambda functions open so many connections that an Amazon Aurora cluster runs out of them. What should it implement?"
+back: "Amazon RDS Proxy. It pools and shares connections, so the functions do not open one database connection each."
+hint: null
+services: ["Amazon Aurora", "Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"]
+compares: []
+alternatives:
+  - answer: "The RDS Data API on the Aurora cluster"
+    note: "Functions call an HTTPS endpoint, so no persistent database connections are opened."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

@@ -2,8 +2,8 @@ id: saa-card-0560
 deck: "SAA-C03/d2/Amazon SQS"
 bullet: "2.1.k11"
 type: basic
-front: "What is the maximum wait time for Amazon SQS long polling?"
-back: "20 seconds. Setting ReceiveMessageWaitTimeSeconds above 0 turns on long polling and cuts empty responses."
+front: "A client's consumers poll an Amazon SQS queue in a tight loop and mostly get empty responses, which raises cost. Which polling mode reduces empty responses: short polling or long polling?"
+back: "Long polling. ReceiveMessage waits until a message arrives or the wait time ends, so far fewer empty responses are returned and cost can drop."
 hint: null
 services: ["Amazon SQS"]
 sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"]

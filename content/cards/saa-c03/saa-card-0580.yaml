@@ -1,14 +1,17 @@
 id: saa-card-0580
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.s5"
-type: cloze
-front: "The ephemeral storage (/tmp) of an AWS Lambda function can be configured from 512 MB up to {{c1::10,240 MB}}."
-back: "10,240 MB (10 GB). The storage is temporary and is not shared between execution environments."
+type: scenario
+front: "A client's AWS Lambda function processes large files and needs several gigabytes of scratch space, more than the default /tmp provides. What should it do?"
+back: "Raise the function's ephemeral storage setting. /tmp is temporary storage that belongs to one execution environment and can be configured to the size the job needs."
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"]
 compares: []
-alternatives: []
+alternatives:
+  - answer: "Mount an Amazon EFS file system on the function"
+    note: "A serverless file system that scales automatically and can hold data beyond one invocation, but it needs a file system and a mount configuration."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html"
 status: draft
 author: quill
 reviewer: null

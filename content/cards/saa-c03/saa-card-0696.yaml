@@ -1,0 +1,16 @@
+id: saa-card-0696
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.s4"
+type: basic
+front: "An app does key lookups with spiky traffic and no joins. Which fits better: Amazon DynamoDB or a fixed-size relational instance?"
+back: "DynamoDB. It scales for key-based access, and on-demand mode follows spiky traffic."
+hint: null
+services: ["Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html", "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

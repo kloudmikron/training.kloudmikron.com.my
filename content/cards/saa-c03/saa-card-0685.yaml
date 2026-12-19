@@ -1,0 +1,16 @@
+id: saa-card-0685
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.s1"
+type: cloze
+front: "The {{c1::ReplicaLag}} Amazon CloudWatch metric shows how far an RDS read replica is behind its source."
+back: "ReplicaLag. Alarm on it when reports need fresh data."
+hint: null
+services: ["Amazon RDS", "Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

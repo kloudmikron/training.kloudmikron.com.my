@@ -1,0 +1,41 @@
+id: "saa-d3-0246"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k3"
+services:
+  - "Amazon DynamoDB"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An Amazon DynamoDB table stores orders with the customer ID as the partition key. A new feature must list all orders in a given status across all customers, and developers are using a Scan operation with a filter. The table is large, and the scans use a lot of read capacity. Which change MOST efficiently supports this access pattern?"
+options:
+  - id: "a"
+    text: "Increase the table's provisioned read capacity units"
+  - id: "b"
+    text: "Run the Scan with a larger page size"
+  - id: "c"
+    text: "Create a global secondary index that uses the order status as its partition key"
+  - id: "d"
+    text: "Add a local secondary index with the order status as the sort key and keep the customer ID as the partition key"
+correct:
+  - "c"
+explanation: "A Scan reads every item in the table. A global secondary index gives the table a second key structure with a different partition key, so a Query on status reads only the matching items."
+whyWrong:
+  a: "More capacity pays for the same full-table scans and does not make them efficient."
+  b: "A larger page size still reads every item in the table. Scan always processes the full table or index."
+  d: "A local secondary index shares the table's partition key, so it still needs the customer ID to query."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+tags:
+  - "dynamodb"
+  - "gsi"
+  - "scan"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

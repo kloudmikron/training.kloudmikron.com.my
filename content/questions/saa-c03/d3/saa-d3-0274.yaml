@@ -1,0 +1,41 @@
+id: "saa-d3-0274"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s5"
+services:
+  - "Amazon ElastiCache"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A web application runs on several Amazon EC2 instances behind an Application Load Balancer. Each instance keeps user sessions in local memory, so users are signed out when an instance is replaced during scaling. The company wants stateless web servers with fast session reads. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Turn on sticky sessions on the load balancer only"
+  - id: "b"
+    text: "Store the sessions on an Amazon EBS volume that is attached to each instance"
+  - id: "c"
+    text: "Store the sessions in Amazon ElastiCache so that every instance reads the same session store"
+  - id: "d"
+    text: "Increase the memory of each instance"
+correct:
+  - "c"
+explanation: "Keeping session data in a shared in-memory store removes state from the web servers. Any instance can serve any request, and sessions survive when instances are replaced."
+whyWrong:
+  a: "Stickiness routes a user to one instance, but the sessions are lost when that instance is replaced."
+  b: "Each instance would have its own copy and the sessions would not be shared."
+  d: "More memory per instance does not share sessions between instances or keep them after a replacement."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+tags:
+  - "elasticache"
+  - "sessions"
+  - "stateless"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

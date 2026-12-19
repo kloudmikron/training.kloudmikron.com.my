@@ -1,0 +1,42 @@
+id: "saa-d3-0243"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k2"
+services:
+  - "Amazon ElastiCache"
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A reporting page runs an expensive aggregation query against an Amazon RDS for MySQL database. The same result is shown to all users, and results that are a few minutes old are acceptable. The query slows the database during busy hours. Which solution reduces the load with the LEAST change to the database?"
+options:
+  - id: "a"
+    text: "Place Amazon DynamoDB Accelerator (DAX) in front of the RDS instance"
+  - id: "b"
+    text: "Cache the query result in Amazon ElastiCache with a time-to-live (TTL) and have the application read the cache first"
+  - id: "c"
+    text: "Add an RDS read replica and send the same aggregation query to it"
+  - id: "d"
+    text: "Move the aggregation query into an AWS Lambda function that runs the query again for every request that arrives"
+correct:
+  - "b"
+explanation: "Storing a computed result in ElastiCache lets many requests read it from memory, and a TTL limits how old it can become. DAX is specific to DynamoDB, and a replica still executes the query each time."
+whyWrong:
+  a: "DAX works only with DynamoDB tables and cannot cache queries sent to RDS."
+  c: "A read replica moves the load to another instance, but the expensive query still runs on every request."
+  d: "Running the same query from Lambda does not reduce the work done by the database."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+tags:
+  - "elasticache"
+  - "cache-aside"
+  - "ttl"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

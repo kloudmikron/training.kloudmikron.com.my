@@ -1,0 +1,40 @@
+id: "saa-d3-0258"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k7"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has an encrypted Amazon RDS for MySQL DB instance in one Region. An engineer tries to create a read replica in a second Region and the creation fails because no encryption key is set for the replica. What must the engineer provide to create the encrypted cross-Region read replica?"
+options:
+  - id: "a"
+    text: "The AWS KMS key that encrypts the source instance, used in the destination Region"
+  - id: "b"
+    text: "An IAM role that the replica assumes to read from the source"
+  - id: "c"
+    text: "An AWS KMS key that is in the destination Region"
+  - id: "d"
+    text: "A DB snapshot of the source that is already shared with the destination Region"
+correct:
+  - "c"
+explanation: "A cross-Region read replica of an encrypted source must be encrypted too. Because KMS keys are Regional, you choose a KMS key in the destination Region for the replica."
+whyWrong:
+  a: "A KMS key belongs to one Region, so the source Region's key cannot encrypt the replica in the destination Region."
+  b: "Replication does not use an IAM role in this way, and a role does not supply a key."
+  d: "A snapshot is not a replacement for the encryption key setting on the replica."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+tags:
+  - "rds"
+  - "kms"
+  - "cross-region-replica"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1199,3 +1199,22 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
 - Counts: published 577 questions and 565 cards.
+
+## Batch Q fixes (issue #72) - 2026-12-20, quill
+- Scope: the 15 items Verity held in the Batch Q re-review plus published cards 0579 and 0581. All are `status: draft`.
+- Questions: saa-d2-0238 (sources replaced with the broker architecture, ActiveMQ best practices and UpdateBrokerInput pages) and saa-d2-0242 (rewritten to a 2.1.k13 point not covered by saa-d4-0200).
+- Cards: 0545 (jitter source added), 0549, 0552, 0556, 0560, 0567, 0568, 0570, 0574, 0580 (rewritten as scenarios or basic choices, figures on the back only), 0562 (rewritten as a scenario), 0566 and 0575 (sources added; 0575 says the queue must be a standard queue), 0579 and 0581 (set back to draft).
+- Not done: no Verity review yet.
+
+## Batch T (issue #72) - d3 task 3.3 and 3.4, 2026-12-20, quill
+- Scope: topics 3.3.k1 to 3.3.k8, 3.3.s1 to 3.3.s5, 3.4.k1, 3.4.k2. All 15 topics now hold 5 questions and 5 cards (5/5).
+- New questions: saa-d3-0239 to 0282 (44; 35 single, 9 multi). Difficulty 11 easy / 22 medium / 11 hard. The correct option is the longest in 16 of 44.
+- New cards: saa-card-0663 to 0705 (43). Scenario cards with sourced alternatives: 0664, 0676. All `status: draft`.
+- Removed unverifiable claims (SQL Server Agent, DAX node count, replica instance class, Multi-AZ DNS wording). Only pages that returned 200 and held the claim are cited.
+- Not verified: Several cited pages render only a table of contents through a plain fetch, so some claims (RDS Proxy failover, CloudFront OAC) rest on documented behaviour I know, not on page text I read.
+- Checks:
+  - content:bundle wrote 571 published cards and 615 published questions.
+  - content:check (links on): 0 errors, 4 warnings (3 coverage warnings; 7 published scenario cards without alternatives).
+  - content:nearcopy: reject 0, review 0, ok 704.
+  - Card near-copy (58 adapted: 43 new plus 15 changed): reject 0, review 0, ok 58.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.

@@ -1,0 +1,16 @@
+id: saa-card-0694
+deck: "SAA-C03/d3/Amazon Athena"
+bullet: "3.3.s4"
+type: basic
+front: "Which service runs SQL directly on data in Amazon S3 with no servers to manage and pricing per query?"
+back: "Amazon Athena."
+hint: null
+services: ["Amazon Athena", "Amazon S3"]
+sources: ["https://docs.aws.amazon.com/athena/latest/ug/what-is.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

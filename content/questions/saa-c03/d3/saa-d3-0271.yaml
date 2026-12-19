@@ -1,0 +1,41 @@
+id: "saa-d3-0271"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s4"
+services:
+  - "Amazon Aurora"
+  - "Amazon DynamoDB"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A finance team needs a database for ledger reports. The data has many related tables with foreign keys, and analysts run ad hoc SQL queries that join five or more tables. The data set is a few terabytes. Which database type is the BEST fit?"
+options:
+  - id: "a"
+    text: "A key-value database such as Amazon DynamoDB"
+  - id: "b"
+    text: "A relational database such as Amazon Aurora"
+  - id: "c"
+    text: "An in-memory cache such as Amazon ElastiCache"
+  - id: "d"
+    text: "A graph database such as Amazon Neptune"
+correct:
+  - "b"
+explanation: "Related tables, foreign keys and ad hoc SQL joins describe a relational workload. Aurora is a managed relational database that supports these needs."
+whyWrong:
+  a: "DynamoDB is built for access by key and does not support joins across tables."
+  c: "A cache does not enforce foreign keys and is not the primary store for several terabytes of ledger data."
+  d: "A graph database is for relationship traversal, not for foreign-key tables and ad hoc SQL."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+tags:
+  - "database-type"
+  - "relational"
+  - "aurora"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

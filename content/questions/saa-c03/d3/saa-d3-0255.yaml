@@ -1,0 +1,40 @@
+id: "saa-d3-0255"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k6"
+services:
+  - "AWS DMS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company must replicate a database to Amazon Aurora for a project. The data volume changes widely from week to week, and the team does not want to estimate, provision or patch DMS replication instances. The team wants to pay only for the capacity that is used. Which option meets these requirements?"
+options:
+  - id: "a"
+    text: "Use AWS DMS Serverless, which provisions and scales the replication capacity"
+  - id: "b"
+    text: "Use a DMS replication instance sized for the largest expected load"
+  - id: "c"
+    text: "Use DMS replication instances in several Regions"
+  - id: "d"
+    text: "Use an Amazon EC2 Auto Scaling group that runs a custom replication script that the team writes and patches"
+correct:
+  - "a"
+explanation: "DMS Serverless removes replication instance tasks such as capacity estimation, provisioning, cost optimization and patching, and it scales automatically with a pay-for-use model."
+whyWrong:
+  b: "A fixed instance wastes money in light weeks and the team must size and patch it."
+  c: "Several instances add management work and cost and do not remove capacity planning."
+  d: "This puts the build and operation of the replication tool on the team."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Serverless.html"
+tags:
+  - "dms"
+  - "serverless"
+  - "capacity"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

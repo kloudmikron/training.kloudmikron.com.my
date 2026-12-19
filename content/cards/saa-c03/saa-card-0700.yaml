@@ -1,0 +1,16 @@
+id: saa-card-0700
+deck: "SAA-C03/d3/Amazon CloudFront"
+bullet: "3.4.k1"
+type: basic
+front: "Amazon CloudFront or AWS Global Accelerator: which caches content at edge locations?"
+back: "CloudFront. Global Accelerator does not cache. It gives static IP addresses and routes traffic to healthy endpoints."
+hint: null
+services: ["Amazon CloudFront", "AWS Global Accelerator"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html", "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

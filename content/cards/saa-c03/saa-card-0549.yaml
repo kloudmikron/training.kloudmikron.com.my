@@ -1,14 +1,17 @@
 id: saa-card-0549
 deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
 bullet: "2.1.k6"
-type: cloze
-front: "The default cooldown period of an Amazon EC2 Auto Scaling group is {{c1::300}} seconds. It stops a simple scaling policy from launching or ending more instances before the effect of the last action shows."
-back: "300 seconds (5 minutes). The cooldown applies to simple scaling policies. Manual scaling does not wait for it unless a CLI or SDK call asks to honor it."
+type: scenario
+front: "A client's Auto Scaling group uses a simple scaling policy and waits on a cooldown after every action, so it reacts slowly to load. It wants the group size to follow the load more closely. What should it use?"
+back: "A target tracking scaling policy. It resizes the group in proportion to the metric and is recommended over simple scaling with cooldowns."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
 sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"]
 compares: []
-alternatives: []
+alternatives:
+  - answer: "A step scaling policy"
+    note: "You set the steps yourself, so it scales by the size of the alarm breach, but it needs more tuning than target tracking."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"
 status: draft
 author: quill
 reviewer: null

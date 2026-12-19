@@ -1,0 +1,41 @@
+id: "saa-d3-0245"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k3"
+services:
+  - "Amazon DynamoDB"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company collects telemetry from many thousands of devices. The workload is write-intensive, and each record is read later by its device ID and timestamp. The application needs single-digit millisecond response times, has no joins, and must absorb a large and growing write rate without the team managing servers. Which database should the company use?"
+options:
+  - id: "a"
+    text: "Amazon RDS for MySQL on a single large DB instance"
+  - id: "b"
+    text: "Amazon Redshift, with the data loaded as it arrives"
+  - id: "c"
+    text: "Amazon DynamoDB, with the device ID as the partition key and the timestamp as the sort key"
+  - id: "d"
+    text: "Amazon ElastiCache for Memcached, with devices writing to the cache"
+correct:
+  - "c"
+explanation: "A key-value access pattern with a very high write rate and key-based reads fits DynamoDB, which spreads data over partitions and scales without server management. The partition key and sort key match how the records are read."
+whyWrong:
+  a: "A single relational instance has a write ceiling set by one instance, and the workload does not use joins."
+  b: "Redshift is a data warehouse for analytic queries. It is not designed for a high rate of small single-record writes."
+  d: "Memcached keeps data only in memory with no persistence, so the telemetry could be lost."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+tags:
+  - "dynamodb"
+  - "write-intensive"
+  - "access-pattern"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

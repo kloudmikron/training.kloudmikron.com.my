@@ -1,0 +1,40 @@
+id: "saa-d3-0248"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k4"
+services:
+  - "Amazon RDS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs an online transaction processing (OLTP) application on Amazon RDS for PostgreSQL. The workload is I/O-intensive, and the company needs low latency and consistent I/O performance that does not vary with burst credits. Which storage configuration should the company choose for the DB instance?"
+options:
+  - id: "a"
+    text: "Provisioned IOPS SSD storage with the IOPS value set for the workload"
+  - id: "b"
+    text: "General Purpose SSD storage with the smallest allocated size"
+  - id: "c"
+    text: "Magnetic storage with a larger allocated size"
+  - id: "d"
+    text: "General Purpose SSD storage with storage autoscaling turned on and a larger allocated size"
+correct:
+  - "a"
+explanation: "Provisioned IOPS storage is built for I/O-intensive workloads that need low latency and consistent throughput, such as OLTP databases in production. You set the IOPS value to match the planned load."
+whyWrong:
+  b: "A small General Purpose volume may not give the steady I/O rate that this workload requires."
+  c: "Magnetic storage is a legacy option and is not suited to low-latency OLTP."
+  d: "Autoscaling adds capacity when space runs low. It does not provide a guaranteed I/O rate."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html"
+tags:
+  - "rds"
+  - "provisioned-iops"
+  - "storage"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

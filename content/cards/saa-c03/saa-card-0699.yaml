@@ -1,0 +1,16 @@
+id: saa-card-0699
+deck: "SAA-C03/d3/Amazon ElastiCache"
+bullet: "3.3.s5"
+type: basic
+front: "Which caches static images near viewers, and which caches expensive database query results: CloudFront or ElastiCache?"
+back: "CloudFront caches content at edge locations. ElastiCache caches query results in memory for the application."
+hint: null
+services: ["Amazon CloudFront", "Amazon ElastiCache"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html", "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

@@ -1,0 +1,48 @@
+id: "saa-d3-0261"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k8"
+services:
+  - "Amazon Neptune"
+  - "Amazon Keyspaces"
+  - "Amazon DocumentDB"
+  - "Amazon ElastiCache"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A data architect is classifying managed AWS databases for a design review of a new platform. The team must match each database service to the type of data and workload that it was built for, so that every application component uses the right database. Which TWO statements about database types and services are correct? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Amazon Neptune is a graph database for highly connected data"
+  - id: "b"
+    text: "Amazon DocumentDB is a relational database that is optimized for table joins"
+  - id: "c"
+    text: "Amazon Keyspaces is a managed database that is compatible with Apache Cassandra"
+  - id: "d"
+    text: "Amazon ElastiCache is a ledger database that keeps an immutable history of changes"
+  - id: "e"
+    text: "Amazon DynamoDB is a graph database for traversing relationships"
+correct:
+  - "a"
+  - "c"
+explanation: "Neptune stores and queries relationships in graph form. Keyspaces is a managed service that is compatible with Apache Cassandra. DocumentDB is a document database, ElastiCache is an in-memory store, and DynamoDB is a key-value and document database."
+whyWrong:
+  b: "DocumentDB is a document database that is compatible with MongoDB, not a relational database."
+  d: "ElastiCache is an in-memory data store used for caching and fast access, not a ledger."
+  e: "DynamoDB is a key-value and document database. Neptune is the graph database."
+sources:
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+tags:
+  - "database-types"
+  - "neptune"
+  - "keyspaces"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

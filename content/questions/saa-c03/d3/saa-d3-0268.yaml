@@ -1,0 +1,40 @@
+id: "saa-d3-0268"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s3"
+services:
+  - "Amazon RDS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company's vendor application requires an Oracle database. The company owns no Oracle licenses and wants a managed database in which the license cost is included in the hourly price of the DB instance. The company also wants to keep operations simple and to avoid buying separate licenses from the vendor. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Amazon RDS for Oracle, using the Bring Your Own License model"
+  - id: "b"
+    text: "Amazon Aurora PostgreSQL, using the Oracle compatibility mode"
+  - id: "c"
+    text: "Amazon RDS for Oracle, using the License Included model"
+  - id: "d"
+    text: "Amazon DynamoDB, using a table for each Oracle schema"
+correct:
+  - "c"
+explanation: "RDS for Oracle offers two licensing options: License Included and Bring Your Own License. With License Included, the license cost is part of the instance price."
+whyWrong:
+  a: "This model requires the company to hold its own licenses, which it does not."
+  b: "Aurora PostgreSQL does not run Oracle databases, and the vendor application requires Oracle."
+  d: "DynamoDB is not relational and would not run an application written for Oracle."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"
+tags:
+  - "rds"
+  - "oracle"
+  - "licensing"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

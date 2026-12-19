@@ -1,0 +1,40 @@
+id: "saa-d3-0244"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k2"
+services:
+  - "Amazon ElastiCache"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "An application uses an Amazon ElastiCache for Redis OSS replication group with cluster mode disabled. Adding read replicas helped read traffic, but the single primary node is now at its write limit during sales events. The company wants to increase write throughput without changing the data model. Which change should the company make?"
+options:
+  - id: "a"
+    text: "Add more read replicas to the existing replication group"
+  - id: "b"
+    text: "Turn on Multi-AZ automatic failover for the group"
+  - id: "c"
+    text: "Change the cache engine to Memcached with the same node count"
+  - id: "d"
+    text: "Create a cluster with cluster mode enabled and spread the keys across several shards"
+correct:
+  - "d"
+explanation: "With cluster mode disabled, a replication group has one shard and therefore one primary node for writes. With cluster mode enabled, data is partitioned across several shards, each with its own primary, so write throughput grows with the number of shards."
+whyWrong:
+  a: "Replicas serve reads only. All writes still go to the single primary node."
+  b: "Failover improves availability. It does not add write capacity."
+  c: "Memcached does not provide replication, and the change would be a larger rewrite than adding shards."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Replication.html"
+tags:
+  - "elasticache"
+  - "cluster-mode"
+  - "shards"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,45 @@
+id: "saa-d3-0247"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k3"
+services:
+  - "Amazon Aurora"
+  - "Amazon ElastiCache"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "An application on Amazon Aurora MySQL is read-intensive. About 90 percent of requests are reads, and a small set of product rows accounts for most of them. The writer instance is at high CPU, and the writes are modest. The company wants to lower the load on the writer and keep reads fast. Which combination of actions meets these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Add Aurora Replicas and send read-only queries to the reader endpoint"
+  - id: "b"
+    text: "Add an Amazon ElastiCache cache that the application checks before it queries the database"
+  - id: "c"
+    text: "Increase the writer instance size and keep all reads on the writer"
+  - id: "d"
+    text: "Convert the application to write every read result back to the database"
+  - id: "e"
+    text: "Create an Amazon DynamoDB global table and copy the product rows into it"
+correct:
+  - "a"
+  - "b"
+explanation: "For a read-heavy workload, Aurora Replicas take read traffic away from the writer, and the reader endpoint spreads connections across them. A cache serves the few hot rows from memory, so those requests do not reach the database at all."
+whyWrong:
+  c: "This raises cost and leaves the read traffic on the writer, which does not match a read-heavy pattern."
+  d: "Writing read results adds write load, and the writer is the instance that is already busy."
+  e: "This adds a second data store and a synchronization problem for rows that Aurora and a cache already handle."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+tags:
+  - "aurora"
+  - "read-replicas"
+  - "cache"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

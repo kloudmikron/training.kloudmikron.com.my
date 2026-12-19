@@ -1,0 +1,16 @@
+id: saa-card-0704
+deck: "SAA-C03/d3/Amazon VPC"
+bullet: "3.4.k2"
+type: basic
+front: "Security group or network ACL: which is stateless and can hold deny rules?"
+back: "Network ACL. Security groups are stateful and have allow rules only."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html", "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

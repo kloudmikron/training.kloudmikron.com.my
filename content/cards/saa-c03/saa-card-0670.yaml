@@ -1,0 +1,16 @@
+id: saa-card-0670
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k3"
+type: cloze
+front: "A DynamoDB {{c1::Scan}} reads every item in a table or index, so a Query on a key is preferred for known access patterns."
+back: "Scan. It reads the whole table or index and uses capacity for every item."
+hint: null
+services: ["Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

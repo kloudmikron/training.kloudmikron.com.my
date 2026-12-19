@@ -1,0 +1,16 @@
+id: saa-card-0688
+deck: "SAA-C03/d3/Amazon Aurora"
+bullet: "3.3.s2"
+type: basic
+front: "An order system needs multi-table joins and foreign keys. Which fits: Amazon Aurora or Amazon DynamoDB?"
+back: "Aurora, a relational database. DynamoDB is built for access by key and has no joins."
+hint: null
+services: ["Amazon Aurora", "Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

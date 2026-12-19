@@ -20,14 +20,15 @@ options:
     text: "Rewrite the application to send messages to Amazon SQS queues"
 correct:
   - "b"
-explanation: "The deployment mode of an Amazon MQ broker is chosen when the broker is created and cannot be changed later. An active/standby ActiveMQ broker runs a standby in a second Availability Zone and takes over if the active broker or its zone fails. Clients keep the same JMS API and use the failover transport URL, which lists both broker endpoints."
+explanation: "An active/standby ActiveMQ broker is a redundant pair of brokers in two Availability Zones, so the standby takes over if the active broker or its zone fails. The update-broker request has no deployment mode setting, so a single-instance broker cannot be converted and the company has to create a new broker. Clients keep the JMS API and connect through the failover transport, which lists both endpoints."
 whyWrong:
-  a: "The deployment mode cannot be changed on an existing broker, so the company has to create a new broker."
+  a: "The update-broker request has no deployment mode setting, so an existing single-instance broker cannot be changed to active/standby."
   c: "Two separate brokers do not share messages, so messages held in one broker would be unreachable or inconsistent when traffic moves."
   d: "Moving to SQS requires code changes and a different messaging API, which the company wants to avoid."
 sources:
   - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-broker-architecture.html"
-  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/active-standby-broker-deployment.html"
+  - "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/best-practices-activemq.html"
+  - "https://docs.aws.amazon.com/amazon-mq/latest/api-reference/brokers-broker-id.html"
 tags:
   - "amazon-mq"
   - "activemq"
