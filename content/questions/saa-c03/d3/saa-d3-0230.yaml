@@ -5,35 +5,34 @@ task: "3.2"
 bullet: "3.2.s1"
 services:
   - "Amazon Kinesis"
-difficulty: 2
+difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "A company's website sends clickstream events at a rate that changes sharply during the day. Three independent applications must each read every event, and one of them must be able to re-read events from the past 24 hours after a bug fix. The company wants the producers and the consumers to scale independently. Which solution meets these requirements?"
+stem: "Five applications read records from the same Amazon Kinesis data stream with the GetRecords API. Because they share the read throughput of each shard, the applications are throttled and records reach them late. Each application must receive the records with low delay and with its own read throughput. The company does not want to change how producers write to the stream. Which solution meets these requirements?"
 options:
   - id: "a"
-    text: "Write the events to an Amazon SQS standard queue and have each application receive from it"
+    text: "Register each application as an enhanced fan-out consumer of the stream"
   - id: "b"
-    text: "Write the events to an Amazon SNS topic and have each application subscribe with an HTTPS endpoint"
+    text: "Increase the data retention period of the stream"
   - id: "c"
-    text: "Write the events to an Amazon DynamoDB table and have each application scan the table"
+    text: "Switch the stream to on-demand capacity mode"
   - id: "d"
-    text: "Write the events to an Amazon Kinesis data stream and have each application read from the stream"
+    text: "Add an Amazon SQS queue for each application and have one application copy the records into the queues"
 correct:
-  - "d"
-explanation: "Kinesis Data Streams stores events in order for a retention period, 24 hours by default. Several consumers can read the same stream independently and can read again from an earlier point."
+  - "a"
+explanation: "A consumer that uses enhanced fan-out is registered on the stream and receives its own read throughput from each shard, independently of other consumers. Kinesis Data Streams pushes the records to it, so consumers do not contend with each other or poll."
 whyWrong:
-  a: "A message is processed by one consumer and is removed after it is deleted, so the other applications would miss events and none could re-read them."
-  b: "SNS does not store events, so an application could not re-read the past 24 hours."
-  c: "Scans of a growing table are slow and costly, and the applications would have to track what they have read."
+  b: "Retention controls how long records stay in the stream. It does not change the read throughput that consumers share."
+  c: "On-demand mode manages stream capacity for the producers' write traffic. Consumers that do not use enhanced fan-out still share the read throughput of each shard."
+  d: "This adds a copying step and queues to run, and one application must carry all of the reading load. It does not give each application its own read throughput from the stream."
 sources:
-  - "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
-  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/shared-throughput-consumers.html"
 tags:
   - "kinesis"
-  - "streaming"
-  - "decoupling"
+  - "enhanced-fan-out"
 compares: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-19"

@@ -17,7 +17,7 @@ correct: [a]
 explanation: "Amazon EFS supports the NFS protocol, so applications and tools work with it, and it is accessible across multiple instances. Regional file systems store data redundantly across multiple Availability Zones, which provides continuous availability even when an Availability Zone is unavailable."
 whyWrong:
   b: "An EBS volume is block storage that you attach to an instance, and it is not a Regional file system. The page lists Multi-Attach only for Provisioned IOPS SSD volumes, not General Purpose SSD."
-  c: "Amazon S3 is an object storage service, not a block device or a file system. The stem requires standard Linux file system semantics."
+  c: "Amazon S3 is an object storage service, not a block device, so instances cannot attach a bucket as local block storage."
   d: "Instance store provides temporary block-level storage from disks physically attached to the host computer. It is not a shared file system that all instances can read and write at once."
 sources:
   - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"

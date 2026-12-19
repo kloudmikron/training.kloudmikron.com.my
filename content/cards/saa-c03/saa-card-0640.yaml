@@ -9,7 +9,7 @@ services: ["Amazon EMR"]
 sources: ["https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

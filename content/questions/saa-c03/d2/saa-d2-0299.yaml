@@ -24,9 +24,10 @@ explanation: "An S3 File Gateway exposes S3 buckets as NFS and SMB file shares, 
 whyWrong:
   b: "The application cannot be changed."
   c: "A Volume Gateway presents block storage over iSCSI and not an NFS file share."
-  d: "S3 does not offer an NFS endpoint. A gateway is needed to give file protocol access to S3."
+  d: "S3 Files can mount S3 data as a file system only on AWS compute such as Amazon EC2, AWS Lambda, Amazon EKS and Amazon ECS, not on an on-premises server, and it keeps no local cache in the data center. A gateway is needed for on-premises file access to S3."
 sources:
   - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html"
 tags:
   - "storage-gateway"
   - "legacy"

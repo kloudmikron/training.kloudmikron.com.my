@@ -1,18 +1,15 @@
 id: saa-card-0583
-deck: "SAA-C03/d2/Amazon Redshift"
+deck: "SAA-C03/d2/Internet of Things"
 bullet: "2.1.s7"
-type: scenario
-front: "A client's analysts run complex SQL joins and aggregations over petabytes of structured data from many sources, and business intelligence dashboards need fast results. Which purpose-built service should it use?"
-back: "Amazon Redshift, a managed, petabyte-scale data warehouse that runs SQL analytics on structured and semi-structured data."
+type: basic
+front: "A client's field devices must publish telemetry over MQTT and connect with device certificates that the client manages. Should it use AWS IoT Core or Amazon Kinesis Data Streams for the device connection?"
+back: "AWS IoT Core. Its message broker supports devices that use MQTT, and the client manages device certificates, rules and policies in the service. Kinesis Data Streams collects records from producers that write to it through its API."
 hint: null
-services: ["Amazon Redshift"]
-sources: ["https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"]
+services: ["Internet of Things"]
+sources: ["https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html", "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"]
 compares: []
-alternatives:
-  - answer: "Amazon Athena queries over the data in Amazon Simple Storage Service (Amazon S3)"
-    note: "Runs standard SQL directly on files in S3 with nothing to provision, but it queries the files in place instead of loading them into a data warehouse."
-    source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
-status: draft
+alternatives: []
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

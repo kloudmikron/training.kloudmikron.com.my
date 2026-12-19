@@ -4,35 +4,37 @@ domain: "d2"
 task: "2.1"
 bullet: "2.1.s7"
 services:
-  - "Amazon Neptune"
-difficulty: 2
+  - "Media Services"
+difficulty: 1
 type: "single"
 caseStudyId: null
-stem: "A payments company wants to detect fraud rings by finding accounts that share devices, addresses and phone numbers across several hops of connections. The relationships change constantly, and the queries must return in milliseconds. Which AWS service is purpose-built for this workload?"
+stem: "A media company receives thousands of video files from content creators each day. The company must convert every file into several formats and bitrates so that the videos play on phones, tablets and smart TVs. The volume changes from day to day, and the company does not want to run or scale its own encoding servers. Which AWS service is purpose-built for this workload?"
 options:
   - id: "a"
-    text: "Amazon Neptune, a graph database that stores the accounts and their connections and traverses the relationships"
+    text: "AWS Elemental MediaConvert, which runs transcoding jobs on the video files and writes the output formats"
   - id: "b"
-    text: "Amazon Redshift, with a table of connections that is joined to itself once for every hop"
+    text: "Amazon Kinesis Video Streams, which ingests the video files and converts them into the formats that viewers need"
   - id: "c"
-    text: "Amazon DynamoDB, with one item per account that lists the identifiers of its connected accounts"
+    text: "A fleet of Amazon EC2 instances that runs open-source encoding software and scales with the number of files"
   - id: "d"
-    text: "Amazon Athena, with queries over the connection records stored in Amazon S3"
+    text: "Amazon Rekognition, which analyzes each video file and writes new copies in the formats that viewers need"
 correct:
   - "a"
-explanation: "Neptune is a fully managed graph database built for highly connected datasets. It stores relationships as first-class data and queries them with millisecond latency, which suits finding shared connections across several hops."
+explanation: "AWS Elemental MediaConvert is a file-based video processing service. Each job converts an input file into one or more output files, and presets supply common encoding settings. The company submits jobs and does not provision or scale any encoding servers."
 whyWrong:
-  b: "A data warehouse is built for large analytic scans, and repeated self-joins for each additional hop become slow and costly, so it does not return in milliseconds."
-  c: "DynamoDB has fast key lookups, but every extra hop needs another request from the application, and it has no way to traverse relationships."
-  d: "Athena is built for ad hoc analysis of files and takes seconds to run a query."
+  b: "Kinesis Video Streams ingests, stores and streams video from connected devices so that applications can process it. It is not a service that converts files into delivery formats."
+  c: "This could transcode the files, but the company would have to build, patch and scale the encoding fleet itself, which it wants to avoid."
+  d: "Rekognition analyzes images and videos to find objects, faces and text. It does not convert video files into other formats or bitrates."
 sources:
-  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html"
+  - "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html"
+  - "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
 tags:
-  - "neptune"
-  - "graph"
+  - "mediaconvert"
+  - "video"
   - "purpose-built"
 compares: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-19"

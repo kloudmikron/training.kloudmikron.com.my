@@ -5,34 +5,35 @@ task: "3.2"
 bullet: "3.2.s2"
 services:
   - "Amazon EC2 Auto Scaling"
-difficulty: 1
+difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "A company runs a web application on an Auto Scaling group of Amazon EC2 instances. The company wants the group to add and remove instances automatically so that average CPU utilization stays near 50 percent. The company wants to avoid creating and tuning CloudWatch alarms itself. Which solution meets these requirements?"
+stem: "A web application runs on an Auto Scaling group with a target tracking policy on average CPU utilization. A new instance runs at high CPU for about 6 minutes while it loads data and starts its services, and only then serves traffic. During every scale-out, the group adds more instances than needed, and the extra instances are later removed. Which solution will fix this behavior?"
 options:
   - id: "a"
-    text: "Create a target tracking policy for average CPU utilization with a target of 50"
+    text: "Set the default instance warmup of the group to a time that matches the start-up period"
   - id: "b"
-    text: "Create a scheduled action that adds instances at the start of each business day"
+    text: "Raise the target value of the policy to a higher CPU utilization"
   - id: "c"
-    text: "Create a simple scaling policy and write a CloudWatch alarm for each threshold"
+    text: "Raise the maximum capacity of the group so that it can add more instances"
   - id: "d"
-    text: "Set the desired capacity of the group to the largest expected number of instances"
+    text: "Raise the health check grace period of the group to match the start-up period"
 correct:
   - "a"
-explanation: "A target tracking policy keeps a metric near a target value. Amazon EC2 Auto Scaling creates and manages the CloudWatch alarms that the policy needs, and it adds or removes instances as the metric moves."
+explanation: "While an instance is warming up, dynamic scaling does not count its usage toward the policy's metric and treats it as part of the group's capacity when it decides how many instances to add. Setting the default instance warmup to the start-up time stops the busy new instances from triggering extra scale-out."
 whyWrong:
-  b: "A schedule does not react to the actual CPU utilization, which can change at any time."
-  c: "This works, but the company would create and tune the alarms itself, which it wants to avoid."
-  d: "The group would stay at that size and would not follow the load, which wastes money."
+  b: "A higher target makes the group scale out later and less often for every instance. It leaves the cause, the busy start-up period being counted, in place."
+  c: "A higher maximum allows even more instances to be added during the start-up period, which would make the over-scaling worse."
+  d: "The health check grace period delays health checks on new instances so that they are not replaced while they start. It does not change how dynamic scaling counts the instances."
 sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html"
   - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
 tags:
   - "auto-scaling"
+  - "instance-warmup"
   - "target-tracking"
-  - "cpu"
 compares: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-19"

@@ -8,7 +8,10 @@ hint: null
 services: ["Amazon CloudFront"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"]
 compares: []
-alternatives: []
+alternatives:
+  - answer: "Minimum, maximum and default TTL on the cache behavior"
+    note: "Sets one cache duration for all files that match a path pattern in CloudFront, with no origin headers, but not a duration for each file."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
 status: published
 author: quill
 reviewer: verity

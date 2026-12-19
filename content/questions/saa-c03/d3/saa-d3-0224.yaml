@@ -5,36 +5,38 @@ task: "3.2"
 bullet: "3.2.k5"
 services:
   - "AWS Lambda"
-  - "Amazon RDS"
-difficulty: 2
+  - "Amazon SQS"
+difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "A company has a Lambda function that is invoked by Amazon API Gateway and writes to an Amazon RDS database. During traffic spikes, the function scales out so far that the database runs out of connections. The company wants to limit how many copies of the function run at the same time. What should a solutions architect do?"
+stem: "One AWS Lambda function reads messages from two Amazon SQS queues, an orders queue and a reporting queue. When a large backlog builds in the reporting queue, its invocations use most of the account's concurrency and order messages wait. The company must limit the concurrent invocations that the reporting queue can cause, must not slow the orders queue, and wants to keep a single function. Which solution meets these requirements?"
 options:
   - id: "a"
-    text: "Increase the function's timeout"
+    text: "Set the maximum concurrency on the event source mapping for the reporting queue"
   - id: "b"
-    text: "Turn on provisioned concurrency for the function"
+    text: "Set the reserved concurrency of the function to a low value"
   - id: "c"
-    text: "Set reserved concurrency on the function"
+    text: "Turn on provisioned concurrency for the function"
   - id: "d"
-    text: "Increase the function's memory setting"
+    text: "Reduce the batch size on the event source mapping for the reporting queue"
 correct:
-  - "c"
-explanation: "Reserved concurrency sets the maximum number of concurrent instances for a function and also guarantees that capacity for it. Setting it to a value that the database can support protects the database from too many connections."
+  - "a"
+explanation: "Maximum concurrency is an event source-level setting for Amazon SQS. When several queues are mapped to one function, each mapping can have its own limit, which stops one queue from using all of the function's concurrency or of the account's quota."
 whyWrong:
-  a: "A longer timeout allows each invocation to run longer. It does not limit how many run at once."
-  b: "Provisioned concurrency keeps execution environments ready, and the function can still scale above it."
-  d: "More memory gives the function more CPU. It does not limit concurrent invocations."
+  b: "Reserved concurrency is a limit for the whole function, so the orders queue would be capped too, and its messages would be throttled along with the reporting messages."
+  c: "Provisioned concurrency keeps execution environments initialized to reduce start-up time. It does not cap how many invocations a queue causes."
+  d: "A smaller batch carries fewer messages for each invocation, so the same backlog is processed with more invocations, which does not limit concurrency."
 sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html"
   - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
 tags:
   - "lambda"
-  - "reserved-concurrency"
+  - "sqs"
+  - "maximum-concurrency"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"

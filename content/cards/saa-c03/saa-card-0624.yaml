@@ -12,7 +12,7 @@ alternatives:
   - answer: "AWS Glue Spark jobs"
     note: "A serverless data integration service with an Apache Spark based ETL engine, so there is no cluster to run, but jobs run as Glue jobs rather than as an EMR cluster that the client controls."
     source: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

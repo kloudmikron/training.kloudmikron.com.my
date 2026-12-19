@@ -2,15 +2,15 @@ id: saa-card-0653
 deck: "SAA-C03/d3/Amazon SQS"
 bullet: "3.2.s1"
 type: basic
-front: "How can a client protect the contents of the messages stored in an Amazon SQS queue?"
-back: "Turn on server-side encryption for the queue, using either SQS-managed keys (SSE-SQS) or a key in AWS Key Management Service (SSE-KMS)."
+front: "A client must encrypt the messages stored in an Amazon SQS queue and wants to manage the encryption key in AWS Key Management Service. Should it use SSE-SQS or SSE-KMS?"
+back: "SSE-KMS, which uses a key managed in AWS KMS. SSE-SQS uses keys that Amazon SQS manages, and the client does not handle them. Both encrypt messages as soon as SQS receives them."
 hint: null
 services: ["Amazon SQS"]
 sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

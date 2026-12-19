@@ -8622,7 +8622,7 @@
    ],
    "explanation": "Amazon EFS is a shared file system that many Linux instances mount over NFS at the same time, across Availability Zones in a Region. Every instance sees the same files through a normal file system path, which is what the application needs.",
    "whyWrong": {
-    "a": "S3 is object storage reached over HTTP through its API, not a mounted file system path, so the application would have to change.",
+    "a": "This option reads and writes through the S3 API instead of a file system path, so the application would have to change.",
     "b": "FSx for Windows File Server is built for Windows workloads over SMB with Active Directory. For Linux instances using NFS, EFS is the native shared file system.",
     "c": "An EBS volume is block storage attached to one instance in one Availability Zone. Separate volumes would hold separate copies, not one shared set of files."
    },
@@ -10813,7 +10813,7 @@
    ],
    "explanation": "Amazon Elastic File System (Amazon EFS) supports the Network File System version 4 (NFSv4.1 and NFSv4.0) protocol, so existing applications and tools work with it, and the application can use the file system mounted in the directory it already uses. A Regional file system stores data redundantly across multiple Availability Zones, so the files stay available when one zone is unavailable and a replacement instance can mount the same file system.",
    "whyWrong": {
-    "b": "This requires changing the application code, which the company said is not possible. Object storage also does not behave like a local directory for file system calls.",
+    "b": "This requires changing the application code, which the company said is not possible.",
     "c": "Restoring a snapshot into another zone is a manual step after each failure, and an EBS snapshot is a point-in-time copy, so changes since the last snapshot are lost.",
     "d": "Instance store is temporary block storage on disks attached to the host computer, and an hourly copy can lose up to an hour of changes. It also adds a script to maintain."
    },
@@ -16170,10 +16170,11 @@
    "whyWrong": {
     "b": "The application cannot be changed.",
     "c": "A Volume Gateway presents block storage over iSCSI and not an NFS file share.",
-    "d": "S3 does not offer an NFS endpoint. A gateway is needed to give file protocol access to S3."
+    "d": "S3 Files can mount S3 data as a file system only on AWS compute such as Amazon EC2, AWS Lambda, Amazon EKS and Amazon ECS, not on an on-premises server, and it keeps no local cache in the data center. A gateway is needed for on-premises file access to S3."
    },
    "sources": [
-    "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+    "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html"
    ]
   },
   {
@@ -16808,7 +16809,7 @@
    "explanation": "Amazon EFS supports the NFS protocol, so applications and tools work with it, and it is accessible across multiple instances. Regional file systems store data redundantly across multiple Availability Zones, which provides continuous availability even when an Availability Zone is unavailable.",
    "whyWrong": {
     "b": "An EBS volume is block storage that you attach to an instance, and it is not a Regional file system. The page lists Multi-Attach only for Provisioned IOPS SSD volumes, not General Purpose SSD.",
-    "c": "Amazon S3 is an object storage service, not a block device or a file system. The stem requires standard Linux file system semantics.",
+    "c": "Amazon S3 is an object storage service, not a block device, so instances cannot attach a bucket as local block storage.",
     "d": "Instance store provides temporary block-level storage from disks physically attached to the host computer. It is not a shared file system that all instances can read and write at once."
    },
    "sources": [
@@ -21258,6 +21259,50 @@
    ]
   },
   {
+   "id": "saa-d3-0201",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.1",
+   "services": [
+    "AWS DataSync"
+   ],
+   "type": "single",
+   "stem": "A company keeps reference data in an Amazon S3 bucket in us-east-1. Every night, the data must be copied to an Amazon EFS file system in eu-west-1 in the same AWS account, so that Linux workloads in that Region can read it as files. The company wants the solution with the LEAST operational overhead and does not want to deploy or maintain virtual machines for the transfer. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS DataSync task that uses the S3 bucket as the source location and the EFS file system as the destination, and run it on a nightly schedule"
+    },
+    {
+     "id": "b",
+     "text": "Deploy a DataSync agent on an Amazon EC2 instance in each Region, create a task that uses both agents, and run it on a nightly schedule"
+    },
+    {
+     "id": "c",
+     "text": "Deploy an Amazon S3 File Gateway in us-east-1, mount it on an instance, and copy the files to the EFS file system with a nightly cron job"
+    },
+    {
+     "id": "d",
+     "text": "Create an S3 replication rule on the bucket that uses the EFS file system in eu-west-1 as the replication destination"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS DataSync can copy data between AWS storage services, including Amazon S3 and Amazon EFS, and a task can run on a schedule. When both locations are AWS storage services in the same account, the transfer needs no agent, even across Regions, so the company has no virtual machine to run.",
+   "whyWrong": {
+    "b": "An agent is a virtual machine appliance that is needed only for storage that the client or another cloud provider manages. A transfer between S3 and EFS in one account needs none, so this adds machines to maintain.",
+    "c": "This could move the files, but the company would run a gateway, an instance and a cron job, which is more to operate than a scheduled DataSync task.",
+    "d": "S3 replication copies objects from a bucket to another S3 bucket. An Amazon EFS file system cannot be a replication destination."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+   ]
+  },
+  {
    "id": "saa-d3-0203",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -21519,6 +21564,49 @@
    ]
   },
   {
+   "id": "saa-d3-0220",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "An order application sends all of its messages to one Amazon SQS standard queue. Most messages must be available to consumers at once. Messages for scheduled follow-ups must stay hidden from consumers for 10 minutes after they are sent. The company wants to change the application as little as possible. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set a delay of 10 minutes on each follow-up message when the application sends it"
+    },
+    {
+     "id": "b",
+     "text": "Set the queue's delivery delay to 10 minutes so that all new messages stay hidden"
+    },
+    {
+     "id": "c",
+     "text": "Set the queue's visibility timeout to 10 minutes so that consumers receive the messages later"
+    },
+    {
+     "id": "d",
+     "text": "Convert the queue to a FIFO queue and set a delay of 10 minutes on each follow-up message"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A message timer sets an initial invisibility period for one message when it is added to the queue. Messages that are sent without a timer are available at once, so only the follow-ups wait.",
+   "whyWrong": {
+    "b": "A delay on the queue applies to every message that is added to it, so the messages that must be processed at once would also be hidden for 10 minutes.",
+    "c": "The visibility timeout starts after a consumer receives a message and hides it from other consumers during processing. It does not delay the first delivery.",
+    "d": "FIFO queues do not support timers on individual messages. They support a delay only for the whole queue."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   ]
+  },
+  {
    "id": "saa-d3-0221",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -21599,6 +21687,92 @@
    },
    "sources": [
     "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0224",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "AWS Lambda",
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "One AWS Lambda function reads messages from two Amazon SQS queues, an orders queue and a reporting queue. When a large backlog builds in the reporting queue, its invocations use most of the account's concurrency and order messages wait. The company must limit the concurrent invocations that the reporting queue can cause, must not slow the orders queue, and wants to keep a single function. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set the maximum concurrency on the event source mapping for the reporting queue"
+    },
+    {
+     "id": "b",
+     "text": "Set the reserved concurrency of the function to a low value"
+    },
+    {
+     "id": "c",
+     "text": "Turn on provisioned concurrency for the function"
+    },
+    {
+     "id": "d",
+     "text": "Reduce the batch size on the event source mapping for the reporting queue"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Maximum concurrency is an event source-level setting for Amazon SQS. When several queues are mapped to one function, each mapping can have its own limit, which stops one queue from using all of the function's concurrency or of the account's quota.",
+   "whyWrong": {
+    "b": "Reserved concurrency is a limit for the whole function, so the orders queue would be capped too, and its messages would be throttled along with the reporting messages.",
+    "c": "Provisioned concurrency keeps execution environments initialized to reduce start-up time. It does not cap how many invocations a queue causes.",
+    "d": "A smaller batch carries fewer messages for each invocation, so the same backlog is processed with more invocations, which does not limit concurrency."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0231",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "AWS Lambda",
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "A company's order service sends every order event to an Amazon SQS queue. An AWS Lambda function reads the queue, but the function has to process only the events whose body has the field type set to refund. All other messages are not needed and can be discarded. Today the function starts for every message and exits early for most of them, which raises cost. Which solution will meet these requirements with the LEAST change to the architecture?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add filter criteria to the event source mapping that match the refund events"
+    },
+    {
+     "id": "b",
+     "text": "Add an early check to the function code that returns at once for other events"
+    },
+    {
+     "id": "c",
+     "text": "Reduce the reserved concurrency of the function so that it starts less often"
+    },
+    {
+     "id": "d",
+     "text": "Create a second queue and a second function that forward only the refund events to the first function"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Event filtering controls which messages from a queue Lambda sends to the function. For Amazon SQS, Lambda removes a message that does not satisfy the filter criteria from the queue, and the function is not invoked for it. A filter is a setting on the event source mapping, so the architecture does not change.",
+   "whyWrong": {
+    "b": "The function would still be invoked for every message, and the company would still pay for those invocations. This is the current behavior.",
+    "c": "Lower concurrency would throttle the refund events and the others alike, and does not decide which messages start the function.",
+    "d": "This adds a queue and a function to maintain to do what a filter on the event source mapping does without extra components."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
    ]
   },
   {
@@ -25025,7 +25199,7 @@
    "explanation": "Amazon EFS is a shared NFS file system that instances in several Availability Zones can mount at the same path. Lifecycle management moves files that are not accessed for a set time into the EFS Infrequent Access storage class, which is cost-optimized for data that is accessed only a few times each quarter, while the files stay in the same file system.",
    "whyWrong": {
     "a": "An EBS volume lives in one Availability Zone and can attach only to instances in that zone, so it cannot serve instances spread across three zones.",
-    "b": "Amazon S3 is an object storage service, not a shared POSIX file system, so the application would need to change to use it.",
+    "b": "This option changes the application to download files through the AWS SDK, so users would no longer reach the files through the same mount path.",
     "c": "Separate volumes with nightly copies give no shared file system, leave files out of date during the day and add copy jobs to maintain."
    },
    "sources": [

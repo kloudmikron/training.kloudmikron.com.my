@@ -2,18 +2,18 @@ id: saa-card-0594
 deck: "SAA-C03/d2/Amazon SQS"
 bullet: "2.2.k5"
 type: scenario
-front: "A client's consumers poll an Amazon Simple Queue Service (Amazon SQS) queue all day, and most receive requests return empty, which adds cost and load. What should the client change?"
-back: "Use long polling. SQS waits for a message to arrive before it answers, up to the wait time that the client sets, so there are fewer empty responses."
+front: "A client's producers must send message payloads through an Amazon Simple Queue Service (Amazon SQS) queue, but some payloads are larger than the maximum message size that SQS allows. What pattern should it use?"
+back: "The Amazon SQS Extended Client Library for Java. It stores the payload in Amazon Simple Storage Service (Amazon S3) and sends a message that holds a reference to the stored object."
 hint: null
 services: ["Amazon SQS"]
-sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-s3-messages.html"]
 compares: []
 alternatives:
-  - answer: "An AWS Lambda function with an Amazon SQS event source mapping"
-    note: "Lambda polls the queue for the function, so the client runs no polling consumers, but the processing code must run as a Lambda function."
-    source: "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
-status: draft
+  - answer: "Producers upload the large object to Amazon S3, and an S3 event notification puts a message in the queue"
+    note: "No library is needed and it works in any language, but producers and consumers must be changed to write to and read from S3."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

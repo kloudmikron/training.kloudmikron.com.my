@@ -4,35 +4,36 @@ domain: "d3"
 task: "3.1"
 bullet: "3.1.s1"
 services:
-  - "Amazon EBS"
-difficulty: 2
+  - "Amazon S3"
+difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "A company runs a log-processing application on Amazon EC2. The application reads and writes very large files sequentially, and the data is accessed frequently. The company wants the LOWEST storage cost that still delivers high throughput. Which Amazon EBS volume type should the company use?"
+stem: "A company trains machine learning models on a cluster of Amazon EC2 instances in one Availability Zone. The training job sends a very large number of small requests to read objects, and request latency limits how fast the job runs. The company can recreate the data from another copy if it is lost, and wants to keep using the Amazon S3 API. Which solution will give the LOWEST request latency?"
 options:
   - id: "a"
-    text: "Cold HDD (sc1)"
+    text: "Store the objects in an S3 Express One Zone directory bucket in the same Availability Zone as the instances"
   - id: "b"
-    text: "General Purpose SSD (gp3)"
+    text: "Store the objects in an S3 One Zone-IA bucket in the same Region as the instances"
   - id: "c"
-    text: "Throughput Optimized HDD (st1)"
+    text: "Store the objects in an S3 Standard bucket and turn on S3 Transfer Acceleration for the bucket"
   - id: "d"
-    text: "Provisioned IOPS SSD (io2)"
+    text: "Store the objects in an S3 Intelligent-Tiering bucket and keep them in the Frequent Access tier"
 correct:
-  - "c"
-explanation: "st1 volumes are low-cost HDD volumes for frequently accessed, throughput-intensive workloads with large sequential I/O, such as log processing and big data."
+  - "a"
+explanation: "S3 Express One Zone is a single-zone storage class that is purpose-built to deliver consistent, single-digit millisecond data access for latency-sensitive applications. It uses directory buckets, which the instances can reach through the S3 API, and placing the bucket in the same zone as the compute keeps requests close."
 whyWrong:
-  a: "sc1 has the lowest cost but is meant for infrequently accessed data and gives lower throughput than st1."
-  b: "gp3 gives good throughput but costs more per GB than HDD volumes, and this workload does not need SSD latency."
-  d: "io2 is designed for latency-sensitive workloads with high IOPS, and it costs far more than a throughput workload needs."
+  b: "S3 One Zone-IA stores infrequently accessed data in one zone at a lower storage price. It is not built for the lowest request latency."
+  c: "Transfer Acceleration speeds up transfers between a client and a bucket over long distances. The instances are already in the same Region as the bucket, and it does not lower request latency for small objects."
+  d: "The Frequent Access tier has the same performance as S3 Standard. It is built to change storage costs as access patterns change, not to lower request latency."
 sources:
-  - "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-high-performance.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
 tags:
-  - "ebs"
-  - "st1"
-  - "throughput"
+  - "s3"
+  - "express-one-zone"
+  - "latency"
 compares: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-19"

@@ -33,7 +33,7 @@ tags:
   - "step-scaling"
   - "cloudwatch"
 compares: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-19"

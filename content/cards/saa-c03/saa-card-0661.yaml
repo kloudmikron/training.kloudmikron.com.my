@@ -9,7 +9,7 @@ services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

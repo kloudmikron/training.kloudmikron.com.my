@@ -9,7 +9,7 @@ services: ["Amazon EFS"]
 sources: ["https://docs.aws.amazon.com/efs/latest/ug/performance.html"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

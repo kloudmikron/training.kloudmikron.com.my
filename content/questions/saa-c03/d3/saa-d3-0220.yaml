@@ -8,32 +8,35 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "An application sends a message to an Amazon SQS queue when a customer cancels an order. The processing service must not see the message until 10 minutes have passed, so that customers can undo a cancellation. Which solution meets this requirement with the LEAST development effort?"
+stem: "An order application sends all of its messages to one Amazon SQS standard queue. Most messages must be available to consumers at once. Messages for scheduled follow-ups must stay hidden from consumers for 10 minutes after they are sent. The company wants to change the application as little as possible. Which solution meets these requirements?"
 options:
   - id: "a"
-    text: "Set the queue's message retention period to 10 minutes"
+    text: "Set a delay of 10 minutes on each follow-up message when the application sends it"
   - id: "b"
-    text: "Set the queue's receive wait time to 10 minutes"
+    text: "Set the queue's delivery delay to 10 minutes so that all new messages stay hidden"
   - id: "c"
-    text: "Set a delay of 10 minutes on the queue"
+    text: "Set the queue's visibility timeout to 10 minutes so that consumers receive the messages later"
   - id: "d"
-    text: "Create a second queue and move messages to the first queue after 10 minutes with a script"
+    text: "Convert the queue to a FIFO queue and set a delay of 10 minutes on each follow-up message"
 correct:
-  - "c"
-explanation: "A delay queue postpones the delivery of new messages to consumers. The delay can be set on the queue from 0 seconds up to 15 minutes, and a message stays invisible for that time."
+  - "a"
+explanation: "A message timer sets an initial invisibility period for one message when it is added to the queue. Messages that are sent without a timer are available at once, so only the follow-ups wait."
 whyWrong:
-  a: "The retention period controls how long a message is kept before it is deleted. It does not hide the message."
-  b: "The receive wait time is for long polling, and its maximum is 20 seconds."
-  d: "This works, but it adds a second queue and custom code, which is more work than a delay setting."
+  b: "A delay on the queue applies to every message that is added to it, so the messages that must be processed at once would also be hidden for 10 minutes."
+  c: "The visibility timeout starts after a consumer receives a message and hides it from other consumers during processing. It does not delay the first delivery."
+  d: "FIFO queues do not support timers on individual messages. They support a delay only for the whole queue."
 sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html"
   - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
 tags:
   - "sqs"
-  - "delay-queue"
+  - "message-timer"
+  - "delay"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"
