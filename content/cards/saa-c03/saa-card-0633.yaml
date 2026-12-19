@@ -2,8 +2,8 @@ id: saa-card-0633
 deck: "SAA-C03/d3/Amazon EBS"
 bullet: "3.1.s1"
 type: cloze
-front: "Amazon EBS gp3 volumes have a baseline of {{c1::3,000 IOPS}} and 125 MiB/s, whatever the volume size."
-back: "3,000 IOPS and 125 MiB/s. More IOPS and throughput can be provisioned separately from size."
+front: "With Amazon EBS {{c1::gp3}} volumes, a client can provision input/output operations per second (IOPS) and throughput independently of the volume size."
+back: "gp3. The baseline performance does not depend on size, and extra IOPS and throughput are paid for separately."
 hint: null
 services: ["Amazon EBS"]
 sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"]

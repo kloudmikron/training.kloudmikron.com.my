@@ -2,11 +2,11 @@ id: saa-card-0637
 deck: "SAA-C03/d3/Amazon S3"
 bullet: "3.1.s2"
 type: basic
-front: "What is the largest size of a single object in Amazon S3?"
-back: "5 TB. A single PUT can upload up to 5 GB, so larger objects need multipart upload."
+front: "What does Amazon S3 Inventory give a client for a bucket?"
+back: "Scheduled output files, daily or weekly, in CSV, ORC or Parquet format, that list the objects and their metadata."
 hint: null
 services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html"]
 compares: []
 alternatives: []
 status: draft

@@ -1,12 +1,12 @@
 id: saa-card-0642
 deck: "SAA-C03/d3/AWS global infrastructure"
 bullet: "3.2.k2"
-type: cloze
-front: "Each AWS Region has at least {{c1::three}} Availability Zones."
-back: "Three. Availability Zones in a Region are physically separate and connected with low-latency links."
+type: basic
+front: "Why does a client spread a workload across several Availability Zones in a Region?"
+back: "Each Availability Zone is one or more discrete data centers with redundant power, networking and connectivity in separate facilities, so a failure in one zone need not stop the workload."
 hint: null
 services: ["Amazon EC2"]
-sources: ["https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"]
 compares: []
 alternatives: []
 status: draft

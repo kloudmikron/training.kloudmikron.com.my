@@ -2,8 +2,8 @@ id: saa-card-0662
 deck: "SAA-C03/d3/AWS Lambda"
 bullet: "3.2.s4"
 type: basic
-front: "What is the default timeout of an AWS Lambda function?"
-back: "3 seconds. It can be increased up to the maximum, which is 30 minutes (1,800 seconds)."
+front: "Which AWS Lambda setting stops an invocation that runs for too long?"
+back: "The function timeout. If a function is cut off before its work finishes, raise the timeout, within the service maximum."
 hint: null
 services: ["AWS Lambda"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"]
