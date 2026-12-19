@@ -17,7 +17,7 @@ options:
   - id: "c"
     text: "Change the node to a larger node type with more memory and CPU"
   - id: "d"
-    text: "Create a replication group with a replica in another Availability Zone and turn on automatic failover"
+    text: "Add a replica in another Availability Zone and turn on automatic failover"
 correct:
   - "d"
 explanation: "With Multi-AZ and automatic failover, ElastiCache promotes a read replica to primary if the primary fails. Placing the replica in a different Availability Zone also covers the loss of a zone."
@@ -32,9 +32,9 @@ tags:
   - "multi-az"
   - "failover"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

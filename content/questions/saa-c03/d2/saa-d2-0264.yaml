@@ -17,7 +17,7 @@ options:
   - id: "c"
     text: "Order an AWS Outposts rack and install it in the Region's data center"
   - id: "d"
-    text: "Extend the VPC to an AWS Local Zone near the city and launch the editing instances there"
+    text: "Extend the VPC to a Local Zone near the city and run the instances there"
 correct:
   - "d"
 explanation: "AWS Local Zones place compute, storage and other select resources close to large population centers. They are extensions of a Region, so the company keeps the same APIs and VPC and runs the instances near the editors."
@@ -27,13 +27,14 @@ whyWrong:
   c: "An Outposts rack is installed at a site the company chooses. Putting it in the Region's data center does not bring compute closer to the editors."
 sources:
   - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html"
 tags:
   - "local-zones"
   - "global-infrastructure"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -9,7 +9,7 @@ services: ["Amazon Polly"]
 sources: ["https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"]
 compares: []
 alternatives: []
-status: draft
+status: "draft"
 author: quill
 reviewer: null
 createdAt: 2026-12-19

@@ -16,7 +16,7 @@ options:
   - id: "b"
     text: "Create a CloudWatch alarm on the SentMessageSize metric with a threshold of 300"
   - id: "c"
-    text: "Create a CloudWatch alarm on the ApproximateAgeOfOldestMessage metric with a threshold of 300 seconds"
+    text: "Create a CloudWatch alarm on the ApproximateAgeOfOldestMessage metric at 300 seconds"
   - id: "d"
     text: "Set the queue's message retention period to 5 minutes"
 correct:
@@ -33,9 +33,9 @@ tags:
   - "cloudwatch"
   - "metrics"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

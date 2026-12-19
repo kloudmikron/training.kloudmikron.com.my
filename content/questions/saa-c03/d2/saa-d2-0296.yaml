@@ -20,7 +20,7 @@ options:
   - id: "d"
     text: "Move the data to instance store volumes"
   - id: "e"
-    text: "Create an AWS Backup plan with a schedule and a 30-day retention rule that assigns the volumes by tag"
+    text: "Create an AWS Backup plan with 30-day retention that assigns the volumes by tag"
 correct:
   - "b"
   - "e"
@@ -38,9 +38,9 @@ tags:
   - "dlm"
   - "aws-backup"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

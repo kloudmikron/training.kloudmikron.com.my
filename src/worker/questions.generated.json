@@ -12621,6 +12621,1634 @@
    ]
   },
   {
+   "id": "saa-d2-0262",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon MSK",
+    "Amazon Kinesis",
+    "Amazon SQS",
+    "Amazon MQ"
+   ],
+   "type": "single",
+   "stem": "A company runs Apache Kafka on Amazon EC2 instances. Producers and consumers use Kafka client libraries, and topics keep events for seven days so that consumers can replay them. The company wants to stop managing the brokers and does not want to change the client applications. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon Kinesis data stream and rewrite the clients to use the Kinesis Producer Library and Kinesis Client Library"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon Managed Streaming for Apache Kafka (Amazon MSK) cluster and point the Kafka clients at its bootstrap brokers"
+    },
+    {
+     "id": "c",
+     "text": "Create an Amazon SQS standard queue and have the clients send and receive messages through the SQS API"
+    },
+    {
+     "id": "d",
+     "text": "Create an Amazon MQ for ActiveMQ broker and switch the clients to JMS"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Amazon MSK runs Apache Kafka as a managed service. Clients use the same Kafka APIs, so only the connection endpoints change, and AWS manages the brokers.",
+   "whyWrong": {
+    "a": "Kinesis Data Streams uses its own APIs, so all producers and consumers would have to be rewritten.",
+    "c": "SQS removes a message once it is deleted, so consumers cannot replay events. The clients would also need new code.",
+    "d": "ActiveMQ is a message broker with a different protocol and client model. It is not Apache Kafka, so the clients would need to change."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0263",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "single",
+   "stem": "A company runs the same web application in us-east-1 and eu-west-1. Route 53 sends users in Africa and the Middle East to us-east-1. The company wants to send a larger share of those users to eu-west-1 and does not want to list each country separately. Which Route 53 configuration will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Geolocation routing records, with one record for each country in Africa and the Middle East that points to eu-west-1"
+    },
+    {
+     "id": "b",
+     "text": "Latency routing records for both Regions, with a lower latency value on the eu-west-1 record"
+    },
+    {
+     "id": "c",
+     "text": "Geoproximity routing records for both Regions, with a positive bias on the eu-west-1 record"
+    },
+    {
+     "id": "d",
+     "text": "Weighted routing records for both Regions, with a higher weight on the eu-west-1 record"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Geoproximity routing sends traffic to the closest resource, based on the locations of the user and the resource. A bias value expands or shrinks the area that a resource serves, so a positive bias on eu-west-1 moves a larger share of nearby users to it.",
+   "whyWrong": {
+    "a": "This needs a record for every country, which the company wants to avoid, and it moves all users in a listed country instead of a share.",
+    "b": "Latency routing answers with the Region that has the lowest measured latency. It has no setting that shifts traffic toward one Region.",
+    "d": "Weighted routing splits traffic by weight for all users and does not consider where each user is located."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0264",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs a video-editing application on Amazon EC2 instances in us-west-2. Editors in one large metropolitan area, far from the Region, report lag when they work in the application. The company wants to run the compute for these editors close to them and keep using the same EC2 APIs and VPC. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Launch the instances in another Availability Zone of us-west-2"
+    },
+    {
+     "id": "b",
+     "text": "Put an Amazon CloudFront distribution in front of the application"
+    },
+    {
+     "id": "c",
+     "text": "Order an AWS Outposts rack and install it in the Region's data center"
+    },
+    {
+     "id": "d",
+     "text": "Extend the VPC to a Local Zone near the city and run the instances there"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "AWS Local Zones place compute, storage and other select resources close to large population centers. They are extensions of a Region, so the company keeps the same APIs and VPC and runs the instances near the editors.",
+   "whyWrong": {
+    "a": "Every Availability Zone in a Region is in the same area, so it does not bring compute closer to the metropolitan area.",
+    "b": "CloudFront caches content at edge locations. It does not run the interactive editing instances near the users.",
+    "c": "An Outposts rack is installed at a site the company chooses. Putting it in the Region's data center does not bring compute closer to the editors."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html",
+    "https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0265",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Transcribe"
+   ],
+   "type": "single",
+   "stem": "A company stores recordings of customer support calls in Amazon S3. Quality reviewers need text transcripts of the calls, but customer names and account numbers must not appear in the transcripts. The company does not want to write its own text-processing code. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start Amazon Transcribe batch jobs for the recordings with content redaction for personally identifiable information turned on"
+    },
+    {
+     "id": "b",
+     "text": "Start Amazon Transcribe batch jobs without redaction and run an AWS Lambda function with regular expressions over each transcript"
+    },
+    {
+     "id": "c",
+     "text": "Use Amazon Textract to extract the text from the audio files and remove the sensitive values"
+    },
+    {
+     "id": "d",
+     "text": "Create an Amazon Lex bot that listens to the recordings and returns only the allowed words"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon Transcribe can redact personally identifiable information in the transcript of a job. The transcript shows the redacted values as placeholders, so there is no code to run afterward.",
+   "whyWrong": {
+    "b": "Regular expressions are custom code that the company would have to write and maintain, and they miss names and spoken numbers that do not follow a pattern.",
+    "c": "Textract extracts text from images and documents. It does not process audio.",
+    "d": "Lex builds conversational bots for interactions. It is not a way to produce redacted transcripts of stored recordings."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/transcribe/latest/dg/content-redaction.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0266",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Rekognition"
+   ],
+   "type": "single",
+   "stem": "A bank's mobile app asks new customers to upload a selfie and a photo of a government ID. The bank wants to check automatically that the face in the selfie is the same person as the face on the ID. The team has no machine learning experience. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use Amazon Textract to extract the text from the ID and compare it with the selfie"
+    },
+    {
+     "id": "b",
+     "text": "Call the Amazon Rekognition face comparison API with the selfie and the ID photo"
+    },
+    {
+     "id": "c",
+     "text": "Build and train a face-matching model in Amazon SageMaker AI and host it on an endpoint"
+    },
+    {
+     "id": "d",
+     "text": "Use Amazon Comprehend to detect the entities in the selfie and in the ID photo, then compare the results"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Amazon Rekognition can compare a face in a source image with faces in a target image and return a similarity score. It is a managed API, so no model has to be built or trained.",
+   "whyWrong": {
+    "a": "Textract reads text and forms from documents. It does not compare faces.",
+    "c": "This works, but it needs training data, a model and an endpoint to manage. A managed API does the same job without that effort.",
+    "d": "Comprehend analyzes text. It cannot read faces in images."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/rekognition/latest/dg/faces-comparefaces.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0267",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "single",
+   "stem": "A company has VPC A, VPC B and VPC C in one Region. The VPCs have non-overlapping CIDR blocks. There is a VPC peering connection between A and B and another between B and C, and the route tables point to them. Instances in VPC A cannot connect to instances in VPC C. Which solution will fix this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add a route in VPC A for the VPC C CIDR block that targets the peering connection with VPC B, and no other change"
+    },
+    {
+     "id": "b",
+     "text": "Add a route in VPC B for the VPC A CIDR block that targets the peering connection with VPC C, and no other change"
+    },
+    {
+     "id": "c",
+     "text": "Create a peering connection between VPC A and VPC C and add routes for the peer CIDR block in both VPCs"
+    },
+    {
+     "id": "d",
+     "text": "Edit the network ACL of the subnets in VPC B to allow all traffic between VPC A and VPC C"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "A VPC peering connection is a one-to-one relationship, and transitive peering is not supported. VPC A and VPC C need their own peering connection, with routes to the peer CIDR block in each route table.",
+   "whyWrong": {
+    "a": "Traffic that enters VPC B from a peer is not forwarded to another peer, because VPC peering does not support transitive routing.",
+    "b": "VPC B does not forward traffic between its two peers, so this route does not give A a path to C.",
+    "d": "Network ACLs filter traffic. They cannot make a VPC pass traffic from one peer to another."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0268",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "single",
+   "stem": "A company's VPC has a main route table with a route to an internet gateway. The company created public subnets and associated them with this route table. Later, engineers added database subnets and never associated them with any route table. A review finds that these database subnets now have a route to the internet. The company wants new subnets to be private unless they are explicitly made public. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Delete the internet gateway from the VPC and add a NAT gateway for the public subnets to use instead"
+    },
+    {
+     "id": "b",
+     "text": "Turn off the auto-assign public IPv4 address setting on each new subnet and use only private addresses"
+    },
+    {
+     "id": "c",
+     "text": "Create a network ACL for each database subnet that denies traffic to and from the internet gateway"
+    },
+    {
+     "id": "d",
+     "text": "Move the internet gateway route to a custom route table used only by the public subnets"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "A subnet that is not associated with a route table uses the main route table implicitly. If the main table has an internet gateway route, every such subnet is public. Keeping the main route table without that route, and using a custom route table for public subnets, makes new subnets private by default.",
+   "whyWrong": {
+    "a": "Deleting the gateway removes internet access from the public subnets too, and a NAT gateway does not give public subnets inbound access.",
+    "b": "The route to the internet gateway stays in place, so an instance that is later given a public address can still be reached from the internet.",
+    "c": "This leaves the main route table open for every future subnet, so each new subnet needs another manual step to stay private."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0269",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "multi",
+   "stem": "A business owner says that the order system can be down for at most 2 hours after a disaster and can lose at most 10 minutes of orders. Which statements correctly describe these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "The recovery time objective (RTO) is 2 hours"
+    },
+    {
+     "id": "b",
+     "text": "The recovery point objective (RPO) is 2 hours"
+    },
+    {
+     "id": "c",
+     "text": "The recovery point objective (RPO) is 10 minutes"
+    },
+    {
+     "id": "d",
+     "text": "The recovery time objective (RTO) is 10 minutes"
+    },
+    {
+     "id": "e",
+     "text": "Both values are recovery time objectives (RTO)"
+    }
+   ],
+   "correct": [
+    "a",
+    "c"
+   ],
+   "explanation": "The recovery time objective is the maximum acceptable delay between the interruption of service and its restoration. The recovery point objective is the maximum acceptable amount of time since the last data recovery point, which sets how much data can be lost.",
+   "whyWrong": {
+    "b": "The RPO is the maximum acceptable data loss measured in time. The 2 hours is the acceptable downtime, which is the RTO.",
+    "d": "The RTO is the maximum acceptable time to restore service. The 10 minutes is the acceptable data loss, which is the RPO.",
+    "e": "Only the downtime limit is an RTO. The limit on lost orders is an RPO."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0270",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS Backup",
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company backs up its production databases with AWS Backup in the production account. The security team wants a copy of every backup in a separate account in the same organization. If the production account is compromised or its backups are deleted, the company must still be able to restore. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a backup vault in the separate account and add a copy rule to the production backup plan that targets it"
+    },
+    {
+     "id": "b",
+     "text": "Take manual snapshots of the databases in the production account each week and keep them there"
+    },
+    {
+     "id": "c",
+     "text": "Turn on AWS Backup Vault Lock in the production account's backup vault with a minimum retention"
+    },
+    {
+     "id": "d",
+     "text": "Write an AWS Lambda function that exports each backup to an Amazon S3 bucket in the production account"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Backup can copy backups to a vault in another account in the same AWS Organizations organization. A copy rule in the backup plan makes this automatic, and the separate account keeps the copies if the source account is lost.",
+   "whyWrong": {
+    "b": "Snapshots in the same account are lost if that account is compromised, and manual steps add work.",
+    "c": "Vault Lock stops backups from being deleted before their retention ends, but the backups stay in the production account. It does not give a copy in a separate account.",
+    "d": "The bucket is still in the production account, and the company would have to build and maintain the export."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0271",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "A company uses worker instances to process messages from an Amazon SQS standard queue. Each message takes up to 2 minutes to process. The queue uses the default visibility timeout, and some messages are processed twice by different workers while the first worker is still working on them. Which change will stop the duplicate processing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set the delivery delay of the queue to 2 minutes for each new message"
+    },
+    {
+     "id": "b",
+     "text": "Set the visibility timeout to longer than the longest processing time"
+    },
+    {
+     "id": "c",
+     "text": "Reduce the message retention period of the queue to 1 hour"
+    },
+    {
+     "id": "d",
+     "text": "Turn on long polling for the queue with a 20-second wait time"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "When a consumer receives a message, the message stays in the queue but is hidden for the visibility timeout. The default is 30 seconds. If the worker has not deleted the message by then, it becomes visible and another worker receives it. A timeout longer than the processing time prevents this.",
+   "whyWrong": {
+    "a": "A delivery delay postpones when a new message first becomes visible. It does not stop a message that is being processed from becoming visible again.",
+    "c": "Retention sets how long the queue keeps messages. It has no effect on whether a message that is being processed can be received again.",
+    "d": "Long polling reduces empty responses when workers poll. It does not change when an unprocessed message becomes visible again."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0272",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS Step Functions",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company's order process calls three microservices in order: reserve inventory, charge the payment, and schedule shipping. Each service has its own database. If a later step fails, the company must undo the earlier steps, for example by releasing the reserved inventory. The company wants the failure handling to be visible and the undo steps to run reliably. Which solution will meet these requirements with the LEAST custom coordination code?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wrap all three calls in one AWS Lambda function and use try and catch blocks to undo the earlier calls"
+    },
+    {
+     "id": "b",
+     "text": "Use a single Amazon DynamoDB transaction to update the three services' databases together as one unit"
+    },
+    {
+     "id": "c",
+     "text": "Create an AWS Step Functions state machine that calls each service and uses Catch to run compensating tasks for completed steps"
+    },
+    {
+     "id": "d",
+     "text": "Place the three steps in an Amazon SQS FIFO queue so that a failed step reverses the earlier ones in order"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "In the saga pattern, each local transaction has a compensating action that undoes it. AWS Step Functions can orchestrate the steps, catch errors and run the compensating tasks, and shows each execution step by step.",
+   "whyWrong": {
+    "a": "One function must stay running through all calls, can reach its timeout midway, and holds the whole undo logic in custom code.",
+    "b": "A DynamoDB transaction works only across DynamoDB tables in one Region. It cannot span separate services that have their own databases.",
+    "d": "A queue keeps messages in order, but it has no way to run an undo action for steps that already succeeded."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0273",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "single",
+   "stem": "A company's session cache runs on one Amazon ElastiCache for Valkey node in a single Availability Zone. The company needs the cache to recover on its own, without manual steps, if the node or its Availability Zone fails. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add a second node in the same Availability Zone as a replica of the first node"
+    },
+    {
+     "id": "b",
+     "text": "Take daily backups of the node and restore the latest one when it fails"
+    },
+    {
+     "id": "c",
+     "text": "Change the node to a larger node type with more memory and CPU"
+    },
+    {
+     "id": "d",
+     "text": "Add a replica in another Availability Zone and turn on automatic failover"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "With Multi-AZ and automatic failover, ElastiCache promotes a read replica to primary if the primary fails. Placing the replica in a different Availability Zone also covers the loss of a zone.",
+   "whyWrong": {
+    "a": "A replica in the same zone does not help if the whole zone fails, and the zone is a single point of failure.",
+    "b": "A restore is a manual step and it takes time to create a new node. Writes since the last backup would be lost.",
+    "c": "A larger node gives more memory and CPU. It does not replace the node when it or its zone fails."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0275",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS CloudFormation",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "single",
+   "stem": "A company manages a web tier Auto Scaling group with AWS CloudFormation. When the template changes the AMI, the company wants CloudFormation to build a new Auto Scaling group with new instances and delete the old group only after the new one succeeds. If the update fails, the old group must remain. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add the AutoScalingRollingUpdate update policy to the group, with a minimum number of instances in service"
+    },
+    {
+     "id": "b",
+     "text": "Add the AutoScalingReplacingUpdate update policy to the Auto Scaling group resource, with WillReplace set to true"
+    },
+    {
+     "id": "c",
+     "text": "Use cfn-hup on each instance to apply the new packages when the template changes"
+    },
+    {
+     "id": "d",
+     "text": "Set the DeletionPolicy of the Auto Scaling group to Retain"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "With AutoScalingReplacingUpdate and WillReplace set to true, CloudFormation creates a new Auto Scaling group with new instances. The old group is kept until the new group is created successfully, and it is retained if the update fails.",
+   "whyWrong": {
+    "a": "A rolling update replaces instances in batches inside the existing Auto Scaling group, so it does not create a new group.",
+    "c": "This changes running instances in place and does not replace them with new ones.",
+    "d": "This keeps the group when the stack is deleted. It does not create a replacement group during an update."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-updatepolicy.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0276",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon ECR",
+    "Amazon ECS"
+   ],
+   "type": "single",
+   "stem": "A company deploys containers to Amazon ECS from images in an Amazon ECR repository. A developer pushed a new image with the same tag as an image that was already tested, so a later deployment ran different code than the one that was tested. The company wants a tag to always refer to the same image. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on image scanning on push for the repository"
+    },
+    {
+     "id": "b",
+     "text": "Add a lifecycle policy that expires images that are older than 30 days"
+    },
+    {
+     "id": "c",
+     "text": "Turn on tag immutability for the Amazon ECR repository"
+    },
+    {
+     "id": "d",
+     "text": "Turn on cross-Region replication for the repository"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "When tag immutability is on, a push that uses a tag that already exists in the repository is rejected. A tag then always points to the same image, which supports deploying the same artifact each time.",
+   "whyWrong": {
+    "a": "Scanning finds software vulnerabilities in an image. It does not stop a tag from being reused.",
+    "b": "A lifecycle policy removes old images. It does not prevent a tag from pointing to a new image.",
+    "d": "Replication copies images to another Region. The tag can still be overwritten in the source repository."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0277",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company must inspect all IP traffic that enters its VPC with third-party virtual firewall appliances that run on Amazon EC2 instances. The company wants to scale the appliances horizontally and have traffic pass through them without changing the applications. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deploy an Application Load Balancer and register the appliances as targets of a listener rule"
+    },
+    {
+     "id": "b",
+     "text": "Create Route 53 weighted records that point to the addresses of the appliances"
+    },
+    {
+     "id": "c",
+     "text": "Deploy a Network Load Balancer and have each application connect to its endpoint"
+    },
+    {
+     "id": "d",
+     "text": "Deploy a Gateway Load Balancer in front of the appliances and use Gateway Load Balancer endpoints"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "A Gateway Load Balancer distributes traffic to a fleet of virtual appliances, such as firewalls. It exchanges traffic with the appliances by using the GENEVE protocol and uses Gateway Load Balancer endpoints to receive traffic from other VPCs or subnets.",
+   "whyWrong": {
+    "a": "An Application Load Balancer works with HTTP and HTTPS requests. It cannot pass all IP traffic through an inline appliance.",
+    "b": "DNS records send clients to an address. They do not place inline appliances in the path of the VPC's traffic.",
+    "c": "A Network Load Balancer forwards TCP and UDP connections to applications. It is not built to send all traffic through inline appliances transparently."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0278",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs a web service behind an Application Load Balancer. Request processing time varies from 50 milliseconds to 20 seconds. Round robin sends the same number of requests to each instance, and some instances are overloaded with slow requests while others are almost idle. The company wants to improve the distribution with the LEAST effort. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Change the routing algorithm of the target group to least outstanding requests"
+    },
+    {
+     "id": "b",
+     "text": "Turn on sticky sessions for the target group"
+    },
+    {
+     "id": "c",
+     "text": "Increase the deregistration delay of the target group"
+    },
+    {
+     "id": "d",
+     "text": "Replace the Application Load Balancer with a Network Load Balancer"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "With the least outstanding requests algorithm, the load balancer sends each new request to the target with the fewest requests in progress. This helps when requests take very different amounts of time. The algorithm is a target group setting.",
+   "whyWrong": {
+    "b": "Stickiness sends a client to the same target, which can concentrate slow requests even more.",
+    "c": "The deregistration delay controls how long in-flight requests continue after a target is removed. It does not change how new requests are spread.",
+    "d": "This is a larger change, and a Network Load Balancer distributes connections and not requests by how busy each target is."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0279",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon RDS",
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "A company's application connects to an Amazon Aurora MySQL cluster through an RDS Proxy. The cluster has one writer and three readers. All traffic, including reporting queries, uses the proxy's default endpoint, so the readers are almost idle. The reports must keep using the proxy for connection pooling. Which solution will meet these requirements with the LEAST effort?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increase the maximum connections percentage of the proxy"
+    },
+    {
+     "id": "b",
+     "text": "Create a read-only endpoint for the proxy and send the reporting queries to it"
+    },
+    {
+     "id": "c",
+     "text": "Send the reporting queries to the cluster reader endpoint instead of the proxy"
+    },
+    {
+     "id": "d",
+     "text": "Turn on Multi-AZ for the proxy"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A read-only endpoint of an RDS Proxy sends queries to the reader instances of the database, and the proxy still pools the connections. The default read/write endpoint sends traffic to the writer.",
+   "whyWrong": {
+    "a": "This lets the proxy open more connections to the writer. The readers still get no reporting traffic.",
+    "c": "This spreads the reads across the readers, but the reports no longer use the proxy for connection pooling.",
+    "d": "A proxy already spans multiple Availability Zones, and this does not send queries to the readers."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-endpoints.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0280",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon RDS",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "AWS Lambda functions connect to an Amazon RDS for PostgreSQL database through an RDS Proxy. After a release, database connections are almost as many as client connections, and the DatabaseConnectionsCurrentlySessionPinned metric is high. The release added a statement that sets a session variable at the start of every connection. Which solution will restore connection reuse?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increase the proxy's maximum connections percentage so that it can open more connections"
+    },
+    {
+     "id": "b",
+     "text": "Create a read-only endpoint for the proxy and send all queries to it"
+    },
+    {
+     "id": "c",
+     "text": "Remove the statements that change session state so that the proxy can reuse connections"
+    },
+    {
+     "id": "d",
+     "text": "Turn off IAM authentication for the proxy and use database passwords instead"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "RDS Proxy reuses a database connection at the end of each transaction only when requests do not depend on earlier state. For PostgreSQL, setting a variable pins the session to a connection. The CloudWatch metric DatabaseConnectionsCurrentlySessionPinned shows how often this happens.",
+   "whyWrong": {
+    "a": "This allows more database connections but does not stop sessions from being pinned.",
+    "b": "A read-only endpoint spreads read traffic. Pinned sessions stay pinned on any endpoint.",
+    "d": "Authentication is not the reason the sessions stay pinned to a database connection."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0281",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company runs many AWS Lambda functions in one Region of one account. During a traffic peak, a batch function uses most of the account's concurrency, and the function that processes customer payments is throttled. The company must make sure that the payment function can always run, and that the batch function cannot use all of the account's concurrency. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Configure provisioned concurrency for the batch function to keep its environments ready"
+    },
+    {
+     "id": "b",
+     "text": "Increase the memory size of the payment function to give it more CPU power"
+    },
+    {
+     "id": "c",
+     "text": "Send the payment requests through an Amazon SQS queue with a longer visibility timeout"
+    },
+    {
+     "id": "d",
+     "text": "Configure reserved concurrency for the payment function so that it always has capacity"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Reserved concurrency guarantees a function a set number of concurrent executions and also caps the function at that number. The reserved amount is taken from the account's pool, so other functions cannot use it.",
+   "whyWrong": {
+    "a": "Provisioned concurrency keeps execution environments initialized for the batch function. It does not limit that function's use of the account's concurrency.",
+    "b": "More memory changes the CPU power and cost of each invocation. It does not change how many invocations can run at the same time.",
+    "c": "A queue buffers requests but does not guarantee that the function has concurrency available when it needs it."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0282",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Service Quotas",
+    "Amazon CloudWatch"
+   ],
+   "type": "single",
+   "stem": "A company runs workloads that approach the default quotas for several AWS services in a Region. The company wants to be notified automatically when usage of a quota reaches 80 percent so that it can request an increase before workloads are throttled. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create Amazon CloudWatch alarms for the quotas from the Service Quotas console, with an Amazon SNS topic as the notification"
+    },
+    {
+     "id": "b",
+     "text": "Write a scheduled AWS Lambda function that calls each service's describe API and compares the counts to the quota"
+    },
+    {
+     "id": "c",
+     "text": "Turn on AWS CloudTrail Insights and send the findings to Amazon SNS"
+    },
+    {
+     "id": "d",
+     "text": "Use AWS Cost Explorer to forecast usage of each resource"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Service Quotas can create CloudWatch alarms on the usage of supported quotas. An alarm can notify a team through Amazon SNS when usage passes a threshold, such as 80 percent of the quota.",
+   "whyWrong": {
+    "b": "This requires custom code for each service and ongoing maintenance.",
+    "c": "CloudTrail Insights detects unusual API call volumes and error rates. It does not compare usage with a quota.",
+    "d": "Cost Explorer shows cost and usage data for billing, not usage against service quotas."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/servicequotas/latest/userguide/configure-cloudwatch.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0283",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon EBS",
+    "Amazon EC2"
+   ],
+   "type": "multi",
+   "stem": "A company runs a clustered application on Amazon EC2 instances that must read and write the same block storage volume at the same time. The company will use Amazon EBS Multi-Attach. Which TWO actions will meet the requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create the volume as a General Purpose SSD (gp3) volume with Multi-Attach turned on"
+    },
+    {
+     "id": "b",
+     "text": "Create the volume as a Provisioned IOPS SSD (io2) volume with Multi-Attach turned on"
+    },
+    {
+     "id": "c",
+     "text": "Launch the instances in different Availability Zones of the Region"
+    },
+    {
+     "id": "d",
+     "text": "Launch all of the instances in the same Availability Zone as the volume"
+    },
+    {
+     "id": "e",
+     "text": "Create the volume as a Throughput Optimized HDD (st1) volume"
+    }
+   ],
+   "correct": [
+    "b",
+    "d"
+   ],
+   "explanation": "Multi-Attach lets one Provisioned IOPS SSD volume attach to several Nitro-based instances in the same Availability Zone. The application must manage concurrent writes, for example with a cluster-aware file system.",
+   "whyWrong": {
+    "a": "Multi-Attach is available for Provisioned IOPS SSD volumes, not for gp3 volumes.",
+    "c": "A volume exists in one Availability Zone and can be attached only to instances in that zone.",
+    "e": "st1 volumes do not support Multi-Attach."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0284",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "single",
+   "stem": "A company stores shared content for a web application in an Amazon EFS file system in one Region. The company needs a copy of the file system in a second Region that stays current automatically, and wants to avoid writing and running copy scripts. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mount both file systems on an instance and run rsync on a schedule"
+    },
+    {
+     "id": "b",
+     "text": "Turn on Amazon EFS Replication to a file system in the second Region"
+    },
+    {
+     "id": "c",
+     "text": "Move the files to an EFS One Zone file system"
+    },
+    {
+     "id": "d",
+     "text": "Turn on Lifecycle management to the Infrequent Access storage class"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "EFS Replication creates a replica of a file system in another Region or in the same Region, and keeps the replica updated automatically as the source changes.",
+   "whyWrong": {
+    "a": "This needs an instance and a script to be kept running and monitored.",
+    "c": "One Zone keeps data in a single Availability Zone, so it does not create a copy in another Region.",
+    "d": "Lifecycle management moves cold files to a cheaper class in the same file system. It does not copy files to another Region."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/efs-replication.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0286",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS X-Ray",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company wants AWS X-Ray traces for an AWS Lambda function that processes orders. The company wants to make this change without changing the code of the function. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Install the X-Ray daemon on the Lambda execution environment"
+    },
+    {
+     "id": "b",
+     "text": "Add a CloudWatch Logs subscription filter to the function's log group"
+    },
+    {
+     "id": "c",
+     "text": "Turn on detailed monitoring for the function"
+    },
+    {
+     "id": "d",
+     "text": "Turn on active tracing in the configuration of the Lambda function"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "When active tracing is turned on for a Lambda function, Lambda samples invocations and sends trace data to X-Ray. The function's execution role needs permission to write traces.",
+   "whyWrong": {
+    "a": "With active tracing, Lambda itself creates the trace segments and sends them to X-Ray, so there is no daemon to install or run.",
+    "b": "A subscription filter streams log events to a destination. It does not create traces.",
+    "c": "Detailed monitoring is an Amazon EC2 setting. It does not apply to Lambda functions."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0287",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS CloudFormation",
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company uses AWS Organizations and deploys the same security baseline template, which creates IAM roles and AWS Config rules, to its member accounts in two Regions. New accounts are added to a production organizational unit (OU) every week. The company wants every new account in the OU to get the baseline automatically. Which solution will meet this requirement with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a StackSet with service-managed permissions and automatic deployment for the OU"
+    },
+    {
+     "id": "b",
+     "text": "Create a stack in each new account by hand with the template"
+    },
+    {
+     "id": "c",
+     "text": "Create a StackSet with self-managed permissions and add each new account to the StackSet by hand"
+    },
+    {
+     "id": "d",
+     "text": "Share the template through AWS Resource Access Manager"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A StackSet with service-managed permissions uses AWS Organizations to create the required IAM roles and can turn on automatic deployments, so new accounts in the target OU receive the stack instances without extra steps.",
+   "whyWrong": {
+    "b": "This depends on someone remembering to do it for every new account and every Region.",
+    "c": "The company would create and maintain the administration and execution roles and add each account itself.",
+    "d": "AWS RAM shares resources such as subnets. It does not deploy a template to accounts."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0288",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS CloudFormation",
+    "AWS Config"
+   ],
+   "type": "multi",
+   "stem": "A company manages production infrastructure with AWS CloudFormation. Engineers sometimes change resources by hand in the console. The company wants changes to go through stacks, and wants to be notified when a stack's resources no longer match the template. Which TWO actions will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Have the stacks use a CloudFormation service role, and give engineers only stack permissions"
+    },
+    {
+     "id": "b",
+     "text": "Add a stack policy that denies all update actions on every resource"
+    },
+    {
+     "id": "c",
+     "text": "Turn on termination protection for every stack"
+    },
+    {
+     "id": "d",
+     "text": "Turn on the AWS Config managed rule cloudformation-stack-drift-detection-check for the stacks"
+    },
+    {
+     "id": "e",
+     "text": "Set the DeletionPolicy of every resource to Retain"
+    }
+   ],
+   "correct": [
+    "a",
+    "d"
+   ],
+   "explanation": "A service role lets CloudFormation make changes with its own permissions, so engineers can be limited to stack operations. The AWS Config rule checks stacks for drift and reports noncompliant stacks that can be sent as notifications.",
+   "whyWrong": {
+    "b": "A stack policy applies only to stack updates. It does not stop direct changes through the console or notify anyone of them.",
+    "c": "Termination protection stops a stack from being deleted. It does not prevent or detect changes to resources.",
+    "e": "This keeps a resource when it is removed from a stack. It does not stop manual changes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html",
+    "https://docs.aws.amazon.com/config/latest/developerguide/cloudformation-stack-drift-detection-check.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0289",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon DynamoDB",
+    "Amazon Route 53"
+   ],
+   "type": "single",
+   "stem": "A company runs a gaming application in two AWS Regions. Players in both Regions must be able to read and write their profile data in their nearest Region. If one Region fails, the other must continue to serve all requests without data loss for completed writes that were already replicated. Which database solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon DynamoDB with on-demand backups copied to the second Region each night"
+    },
+    {
+     "id": "b",
+     "text": "Amazon DynamoDB global tables with a replica table in each Region"
+    },
+    {
+     "id": "c",
+     "text": "Amazon RDS for MySQL with a cross-Region read replica"
+    },
+    {
+     "id": "d",
+     "text": "Amazon ElastiCache for Valkey in each Region with application code that copies keys"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "DynamoDB global tables replicate data across Regions automatically. Each replica table can accept reads and writes, so the application can use the nearest Region and continue in the other if one Region becomes unavailable.",
+   "whyWrong": {
+    "a": "Nightly copies create a recovery point that can be many hours old and the second Region cannot accept writes in the meantime.",
+    "c": "A read replica accepts reads only, so players in the second Region could not write to their nearest Region.",
+    "d": "This requires custom replication code and a cache is not a durable store for profile data."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0290",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Aurora",
+    "Amazon Route 53"
+   ],
+   "type": "multi",
+   "stem": "A company runs an Amazon Aurora MySQL database and a web tier in one Region. A new requirement says the application must be able to run in a second Region if the first one fails, with less than a few seconds of data loss. Which TWO actions will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Take a snapshot of the cluster each night and copy it to the second Region"
+    },
+    {
+     "id": "b",
+     "text": "Add an Aurora Replica in another Availability Zone of the same Region"
+    },
+    {
+     "id": "c",
+     "text": "Convert the database to an Aurora global database with a secondary cluster in the second Region"
+    },
+    {
+     "id": "d",
+     "text": "Turn on Multi-AZ for the web tier Auto Scaling group only"
+    },
+    {
+     "id": "e",
+     "text": "Create a Route 53 failover record set with health checks that sends traffic to the web tier in the second Region"
+    }
+   ],
+   "correct": [
+    "c",
+    "e"
+   ],
+   "explanation": "Aurora Global Database replicates storage to secondary Regions with latency that is typically under a second. Route 53 failover routing, based on health checks, sends users to the second Region's endpoint when the first is unhealthy.",
+   "whyWrong": {
+    "a": "A nightly snapshot can lose up to a day of data.",
+    "b": "This improves availability inside the Region but does not help if the Region fails.",
+    "d": "Spreading instances across Availability Zones does not help if the Region fails."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0291",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon SQS",
+    "Amazon CloudWatch"
+   ],
+   "type": "single",
+   "stem": "A company's order-processing system reads orders from an Amazon SQS queue. A business requirement says that no order may wait in the queue longer than 5 minutes before processing starts. The operations team wants to be alerted when the requirement is at risk. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a CloudWatch alarm on the NumberOfMessagesSent metric with a threshold of 300"
+    },
+    {
+     "id": "b",
+     "text": "Create a CloudWatch alarm on the SentMessageSize metric with a threshold of 300"
+    },
+    {
+     "id": "c",
+     "text": "Create a CloudWatch alarm on the ApproximateAgeOfOldestMessage metric at 300 seconds"
+    },
+    {
+     "id": "d",
+     "text": "Set the queue's message retention period to 5 minutes"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "ApproximateAgeOfOldestMessage reports the age, in seconds, of the oldest unprocessed message in the queue. An alarm on it ties the monitoring to the business requirement for waiting time.",
+   "whyWrong": {
+    "a": "This counts messages that are added to the queue and does not show how long any message has waited.",
+    "b": "This shows the size of sent messages, which has no link to waiting time.",
+    "d": "This deletes messages that are older than 5 minutes, so orders would be lost."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0292",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Aurora",
+    "Amazon CloudWatch"
+   ],
+   "type": "single",
+   "stem": "A company uses an Aurora global database with a secondary cluster in another Region for disaster recovery. The business states that the secondary must never be more than 5 seconds behind the primary. The company wants an alarm that warns when the secondary is falling behind more than that. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a CloudWatch alarm on the CPUUtilization metric of the primary cluster at a threshold of 80 percent"
+    },
+    {
+     "id": "b",
+     "text": "Create a CloudWatch alarm on the DatabaseConnections metric of the secondary cluster at a threshold of 500"
+    },
+    {
+     "id": "c",
+     "text": "Create a CloudWatch alarm on the AuroraGlobalDBDataTransferBytes metric with a threshold of 5"
+    },
+    {
+     "id": "d",
+     "text": "Create a CloudWatch alarm in the secondary Region on the AuroraGlobalDBProgressLag metric at 5,000 milliseconds"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "AuroraGlobalDBProgressLag measures, in milliseconds, how far the secondary cluster's storage volume is behind the primary. It is available in the secondary Region and can drive an alarm tied to the business requirement.",
+   "whyWrong": {
+    "a": "CPU use of the primary does not show how far the secondary storage is behind.",
+    "b": "The number of connections to the secondary is unrelated to its replication lag.",
+    "c": "This metric measures the amount of redo log data transferred, in bytes. It does not show how many seconds the secondary is behind."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMySQL.Monitoring.Metrics.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0294",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "single",
+   "stem": "A company's web tier sends orders directly to a single processing server. When the server fails or is slow, orders are lost. The company wants the web tier to keep accepting orders when processing is down or slow. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increase the instance size of the processing server so that it handles more orders at once"
+    },
+    {
+     "id": "b",
+     "text": "Place an Amazon SQS queue between the web tier and the processing servers"
+    },
+    {
+     "id": "c",
+     "text": "Add Elastic IP addresses to the web tier instances so that their addresses stay fixed"
+    },
+    {
+     "id": "d",
+     "text": "Turn on detailed monitoring for the processing server to see its failures sooner"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A queue decouples the tiers. The web tier writes orders to the queue even when processing is down, and the processors read them when they are available, so the failure of one tier does not affect the other.",
+   "whyWrong": {
+    "a": "A bigger server is still a single point of failure and the web tier still depends on it.",
+    "c": "This keeps the web tier's address stable. It does not buffer orders for the processing server.",
+    "d": "More frequent metrics help with visibility, but orders are still lost when the server fails."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0295",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company's Amazon DynamoDB table holds customer orders. An engineer ran a faulty script that overwrote items in the table 20 minutes ago. The company must restore the table to its state just before the script ran, with no more than a few minutes of data loss, and wants to be able to do this for any time in the past two weeks. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Take an on-demand backup of the table each night and restore the latest one"
+    },
+    {
+     "id": "b",
+     "text": "Turn on DynamoDB Streams and keep the stream records for two weeks"
+    },
+    {
+     "id": "c",
+     "text": "Turn on point-in-time recovery and restore the table to a time before the script ran"
+    },
+    {
+     "id": "d",
+     "text": "Turn on DynamoDB Accelerator (DAX) for the table to cache its items"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Point-in-time recovery continuously backs up a table and lets you restore it to any second within the recovery period, which can be set up to 35 days. A restore creates a new table.",
+   "whyWrong": {
+    "a": "A nightly backup can be up to a day old, so the restore would lose many hours of orders.",
+    "b": "A stream holds change records for 24 hours and cannot restore a table by itself.",
+    "d": "DAX is an in-memory cache for reads. It does not keep earlier versions of items."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0296",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon EBS",
+    "AWS Backup"
+   ],
+   "type": "multi",
+   "stem": "A company runs many Amazon EC2 instances with Amazon EBS volumes. The company wants snapshots of the volumes to be created on a schedule and the old ones to be deleted after 30 days, without writing scripts. Which TWO solutions will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on EBS encryption by default for the Region"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon Data Lifecycle Manager policy that targets the volumes by tag"
+    },
+    {
+     "id": "c",
+     "text": "Turn on EBS Multi-Attach for the volumes"
+    },
+    {
+     "id": "d",
+     "text": "Move the data to instance store volumes"
+    },
+    {
+     "id": "e",
+     "text": "Create an AWS Backup plan with 30-day retention that assigns the volumes by tag"
+    }
+   ],
+   "correct": [
+    "b",
+    "e"
+   ],
+   "explanation": "Amazon Data Lifecycle Manager automates the creation, retention and deletion of EBS snapshots. AWS Backup can protect EBS volumes with a backup plan that defines a schedule and a retention period.",
+   "whyWrong": {
+    "a": "Encryption protects data at rest. It does not create or delete snapshots.",
+    "c": "Multi-Attach lets one volume attach to several instances. It does not create snapshots.",
+    "d": "Instance store data is lost when the instance stops or fails, so it cannot serve as a backup."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html",
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0297",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Route 53",
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company's payment platform must tolerate the loss of a whole Region with almost no downtime and almost no data loss. The company is willing to pay for full capacity in two Regions at all times. Which disaster recovery strategy will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pilot light, with the data replicated and the application servers switched off in the second Region"
+    },
+    {
+     "id": "b",
+     "text": "Backup and restore, with backups copied to the second Region on a schedule"
+    },
+    {
+     "id": "c",
+     "text": "Warm standby, with a small copy of the application running in the second Region"
+    },
+    {
+     "id": "d",
+     "text": "Multi-site active/active, with the application running in both Regions and the data replicated between them"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "In a multi-site active/active strategy, the workload runs in more than one Region and serves traffic at the same time. If one Region fails, the other already runs at full capacity, which gives the lowest recovery time and recovery point at the highest cost.",
+   "whyWrong": {
+    "a": "Servers must be started and scaled up after a disaster, which takes longer than the company can accept.",
+    "b": "Recovery needs the infrastructure to be built and the data restored, which takes hours, and data written after the last backup is lost.",
+    "c": "Capacity must be scaled up before the standby can take full traffic, so recovery is not as fast as an active/active design."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0298",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon RDS",
+    "Amazon EC2"
+   ],
+   "type": "multi",
+   "stem": "A company uses a pilot light disaster recovery strategy for a web application on Amazon EC2 and an Amazon RDS for PostgreSQL database. Which TWO preparations must be in place in the recovery Region before a disaster? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A cross-Region read replica of the database that is kept up to date"
+    },
+    {
+     "id": "b",
+     "text": "A full-size fleet of application servers that is running and serving requests"
+    },
+    {
+     "id": "c",
+     "text": "A weekly manual snapshot of the database copied by an engineer"
+    },
+    {
+     "id": "d",
+     "text": "An Amazon CloudFront distribution in front of the application"
+    },
+    {
+     "id": "e",
+     "text": "The AMIs and a launch template for the application servers, ready to start instances"
+    }
+   ],
+   "correct": [
+    "a",
+    "e"
+   ],
+   "explanation": "In a pilot light strategy, the data is replicated and kept live in the recovery Region, and the core infrastructure is in place but the application servers are off or minimal. The servers are started from ready AMIs and templates when a disaster happens.",
+   "whyWrong": {
+    "b": "That is closer to a warm standby or an active/active design, and it costs more than the strategy needs.",
+    "c": "A weekly copy gives a recovery point that is up to a week old and relies on a manual step.",
+    "d": "CloudFront caches content at edge locations. It does not provide the data or servers for recovery."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0299",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS Storage Gateway"
+   ],
+   "type": "single",
+   "stem": "A company has a legacy application in its data center that writes files to a network share by using NFS. The application cannot be changed. The company wants the files to be stored durably in Amazon S3 while the application keeps using its NFS share, and wants recently used files to be cached locally. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deploy an Amazon S3 File Gateway on premises and have the application mount its NFS file share"
+    },
+    {
+     "id": "b",
+     "text": "Rewrite the application to use the Amazon S3 API"
+    },
+    {
+     "id": "c",
+     "text": "Deploy a Volume Gateway in cached volume mode and have the application mount it over NFS"
+    },
+    {
+     "id": "d",
+     "text": "Mount an Amazon S3 bucket directly on the application server over NFS"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An S3 File Gateway exposes S3 buckets as NFS and SMB file shares, so applications that use file protocols can store objects in S3 without changes. The gateway caches recently used data locally.",
+   "whyWrong": {
+    "b": "The application cannot be changed.",
+    "c": "A Volume Gateway presents block storage over iSCSI and not an NFS file share.",
+    "d": "S3 does not offer an NFS endpoint. A gateway is needed to give file protocol access to S3."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0300",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs a legacy application on one Amazon EC2 instance. The application's license is tied to the MAC address of a network interface and cannot be changed. When the instance fails, the company must start a replacement instance that the license still accepts. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Assign an Elastic IP address to the instance and move that address to the replacement instance"
+    },
+    {
+     "id": "b",
+     "text": "Use a secondary network interface for the application and attach it to the replacement"
+    },
+    {
+     "id": "c",
+     "text": "Create an AMI of the instance and launch the replacement instance from that image"
+    },
+    {
+     "id": "d",
+     "text": "Place the instance in a cluster placement group in the same Availability Zone"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A network interface keeps its attributes, including its MAC address and private IP addresses, when it is detached from one instance and attached to another in the same Availability Zone. A license tied to the interface's MAC address stays valid.",
+   "whyWrong": {
+    "a": "An Elastic IP address is an IP address and does not carry the MAC address of an interface.",
+    "c": "A new instance gets a new network interface with a different MAC address.",
+    "d": "A placement group affects instance placement and network performance. It does not keep a MAC address."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0301",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Textract",
+    "Amazon Comprehend"
+   ],
+   "type": "multi",
+   "stem": "A company receives thousands of scanned invoices and customer emails each day. The company wants to extract text, form fields and tables from the invoices, and to detect whether the sentiment in each email is positive or negative. The company wants to avoid training its own models. Which TWO services will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon Transcribe"
+    },
+    {
+     "id": "b",
+     "text": "Amazon Textract"
+    },
+    {
+     "id": "c",
+     "text": "Amazon Comprehend"
+    },
+    {
+     "id": "d",
+     "text": "Amazon Polly"
+    },
+    {
+     "id": "e",
+     "text": "Amazon Lex"
+    }
+   ],
+   "correct": [
+    "b",
+    "c"
+   ],
+   "explanation": "Amazon Textract extracts printed text, handwriting, forms and tables from scanned documents. Amazon Comprehend uses natural language processing to find insights in text, including sentiment.",
+   "whyWrong": {
+    "a": "Transcribe converts speech in audio to text. The invoices and emails are not audio.",
+    "d": "Polly converts text to speech. It does not extract data or analyze sentiment.",
+    "e": "Lex builds conversational interfaces such as chatbots. It does not extract data from documents."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+    "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0302",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Athena",
+    "AWS Glue"
+   ],
+   "type": "multi",
+   "stem": "A company stores log files in Amazon S3. Analysts want to run ad hoc SQL queries on the files without managing servers, and want the table schemas to be discovered and cataloged automatically. Which TWO services will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon EMR with a long-running cluster"
+    },
+    {
+     "id": "b",
+     "text": "Amazon RDS for PostgreSQL with the files loaded into tables"
+    },
+    {
+     "id": "c",
+     "text": "Amazon Athena"
+    },
+    {
+     "id": "d",
+     "text": "AWS Glue crawlers with the AWS Glue Data Catalog"
+    },
+    {
+     "id": "e",
+     "text": "Amazon ElastiCache for Valkey"
+    }
+   ],
+   "correct": [
+    "c",
+    "d"
+   ],
+   "explanation": "Amazon Athena is a serverless query service that runs SQL directly on data in S3. An AWS Glue crawler can scan the data, infer the schema and store table definitions in the Glue Data Catalog for Athena to use.",
+   "whyWrong": {
+    "a": "EMR requires the company to choose, size and manage a cluster.",
+    "b": "The files would have to be loaded into a database that must be managed and sized.",
+    "e": "ElastiCache is an in-memory cache and not a service for SQL queries on files in S3."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+    "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+   ]
+  },
+  {
    "id": "saa-d3-0001",
    "exam": "SAA-C03",
    "domain": "d3",

@@ -12684,6 +12684,141 @@
      "source": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0584",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "basic",
+   "front": "What does Amazon Data Firehose do, and which kinds of destination can it deliver to?",
+   "back": "It is a fully managed service that delivers real-time streaming data to destinations such as Amazon S3, Amazon Redshift, Amazon OpenSearch Service, Splunk and custom HTTP endpoints, with no consumer code to write.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0588",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Transcribe"
+   ],
+   "type": "scenario",
+   "front": "A client's call transcripts often misspell its product names and technical terms. What is the quickest way to improve Amazon Transcribe's accuracy for these terms?",
+   "back": "A custom vocabulary. It is a list of the words and phrases, such as product names and acronyms, that Transcribe should recognize in addition to its standard vocabulary.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A custom language model",
+     "note": "It improves accuracy for a whole domain, but it needs a body of training text and more setup than a word list.",
+     "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0593",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "basic",
+   "front": "What delivery and ordering guarantees does an Amazon SQS standard queue give?",
+   "back": "At-least-once delivery, so a message can be delivered more than once, and best-effort ordering, so messages can arrive out of order. Consumers should handle duplicates.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0598",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "Which version of an AWS Lambda function can still be changed, and what happens to a published version?",
+   "back": "Only the unpublished version, $LATEST, can be changed. After a function version is published, its code, runtime, memory and most other settings are immutable, so a change needs a new version.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0602",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "What does the ConnectionBorrowTimeout setting of an RDS Proxy control?",
+   "back": "How long the proxy waits for a free database connection when it has reached its connection limit, before it returns a timeout error to the client.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connections.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0606",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "basic",
+   "front": "What is the difference in where data is stored between Amazon EFS Regional and One Zone file systems?",
+   "back": "A Regional file system stores data redundantly across multiple Availability Zones in a Region. A One Zone file system stores data in a single Availability Zone, so it costs less but is not resilient to the loss of that zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0617",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "cloze",
+   "front": "When an RDS DB instance is deleted, its automated backups are deleted with it unless the {{c1::Retain automated backups}} option is chosen. A point-in-time restore always creates a {{c2::new}} DB instance.",
+   "back": "Choose Retain automated backups to keep them for the full retention period after the DB instance is deleted. A restore creates a new DB instance and does not change the source.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0619",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "cloze",
+   "front": "From lowest cost and slowest recovery to highest cost and fastest recovery, the four disaster recovery strategies are: {{c1::backup and restore}}, {{c2::pilot light}}, {{c3::warm standby}} and {{c4::multi-site active/active}}.",
+   "back": "Backup and restore, pilot light, warm standby, then multi-site active/active.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   ],
+   "alternatives": []
   }
  ]
 }

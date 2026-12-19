@@ -17,7 +17,7 @@ options:
   - id: "c"
     text: "Create a network ACL for each database subnet that denies traffic to and from the internet gateway"
   - id: "d"
-    text: "Move the internet gateway route from the main route table to a custom route table that is associated only with the public subnets"
+    text: "Move the internet gateway route to a custom route table used only by the public subnets"
 correct:
   - "d"
 explanation: "A subnet that is not associated with a route table uses the main route table implicitly. If the main table has an internet gateway route, every such subnet is public. Keeping the main route table without that route, and using a custom route table for public subnets, makes new subnets private by default."
@@ -31,9 +31,9 @@ tags:
   - "route-tables"
   - "main-route-table"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

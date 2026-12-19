@@ -9,7 +9,7 @@ services: ["Amazon FSx"]
 sources: ["https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"]
 compares: []
 alternatives: []
-status: draft
+status: "draft"
 author: quill
 reviewer: null
 createdAt: 2026-12-19

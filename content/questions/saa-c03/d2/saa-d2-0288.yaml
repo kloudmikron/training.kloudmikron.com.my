@@ -12,7 +12,7 @@ caseStudyId: null
 stem: "A company manages production infrastructure with AWS CloudFormation. Engineers sometimes change resources by hand in the console. The company wants changes to go through stacks, and wants to be notified when a stack's resources no longer match the template. Which TWO actions will meet these requirements? (Select TWO.)"
 options:
   - id: "a"
-    text: "Give engineers permission to run stack operations only, and have the stacks use a CloudFormation service role that holds the permissions for the resources"
+    text: "Have the stacks use a CloudFormation service role, and give engineers only stack permissions"
   - id: "b"
     text: "Add a stack policy that denies all update actions on every resource"
   - id: "c"
@@ -37,9 +37,9 @@ tags:
   - "drift"
   - "config"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

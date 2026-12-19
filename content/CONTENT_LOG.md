@@ -961,3 +961,34 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch R), ok 621.
   - Card adapter near-copy on the 42 new cards: reject 0, review 0, ok 42.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
+
+## Batch R review (issue #72) — 2026-12-19, verity
+- Second check of the 84 Batch R drafts (saa-d2-0261 to 0302, saa-card-0583 to 0624). I opened all cited AWS pages (HTTP 200) and checked each claim against the page wording.
+- Published: 38 questions, 8 cards (0584, 0588, 0593, 0598, 0602, 0606, 0617, 0619). Bank: 534 → 572 questions, 515 → 523 cards.
+- Small fixes made before publishing:
+  - 0264: added the source how-local-zones-work.html, because the cited what-is page does not mention the extension or the VPC. Shortened option d.
+  - 0286 whyWrong a: "users cannot install software" is false (layers and extensions). It now says Lambda creates the segments and sends them to X-Ray itself (services-xray.html).
+  - Correct option shortened where it was an obvious length tell: 0268 d, 0273 d, 0287 a, 0288 a, 0291 c, 0296 e. No meaning changed.
+- Questions held (draft), with fixes:
+  - 0261: duplicate of published saa-d2-0183 (ElastiCache sorted-set leaderboard). Rewrite on a different 2.1.s7 decision.
+  - 0274: stale. Route 53 now supports private endpoint health checks "from a health check source that you create in your VPC" (health-checks-types.html, health-checks-private-endpoints.html). Make the stem say standard health checkers, and make the explanation and whyWrong c say that standard health checkers run outside the VPC.
+  - 0285: option b (annotations for all values) is workable as written. Make the stem say the other values include objects and lists. Make whyWrong b say that annotations hold only simple values (up to 50 indexed per trace), while metadata holds any type but is not indexed (xray-concepts.html). The correct option c is also the longest (98 vs 86).
+  - 0293: duplicate of published saa-d2-0133 (ELB health checks for the Auto Scaling group). Rewrite on a different 2.2.s4 decision.
+- Cards held (draft), with fixes:
+  - Scenario cards without alternatives (decision 0018/0019, launch gate): 0583, 0586, 0587, 0589, 0592, 0594, 0597, 0599, 0601, 0610, 0613, 0616, 0618, 0621. Add at least one sourced alternative to each. Their facts were checked and match their pages.
+  - Figure or number recall (CONTENT_GUIDE section 7): 0585, 0590, 0595, 0596, 0600, 0605, 0608, 0612, 0615. Rewrite each as a scenario card with alternatives, and keep the figure on the back only where it decides the fit. 0612 also hints at 0290.
+  - 0611: the cloze hides off/on, not a name. Make it a basic card asked as a choice.
+  - 0591: duplicates 0619 (the four DR strategies in order). Rewrite on another 2.2.k4 decision.
+  - Duplicates of published cards: 0604 of 0167 (backoff with jitter), 0609 of 0248 (change set), 0620 of 0153 (warm standby), 0623 of 0333 (Athena), 0624 of 0244 (Comprehend). 0603 gives away published saa-d2-0117. Rewrite each on a different decision in the same bullet.
+  - Gives away a Batch R question: 0614 → 0291 (ApproximateAgeOfOldestMessage, which is also metric recall), 0622 → 0299 (S3 File Gateway NFS), 0623 → 0302, 0624 → 0301.
+  - 0607: X-Ray's "service map" is now the trace map (xray-console-servicemap.html), and the cited concepts page does not support "response times and error rates". Rename it, cite the trace map page, and rewrite it as a choice (it also overlaps published 0331).
+- Risks:
+  - Topic overlap between types remains, as in the published bank. 0294 and card 0322 (SQS buffer); 0297 and cards 0020 and 0367 (multi-site); 0290 and 0011 (Aurora global database); 0282 and 0117 (quota alarms); 0301 and 0004 and card 0244; 0302 and card 0333; 0606 and 0118 and 0206.
+  - 0264 option c (Outposts in the Region's data center) is a weak distractor.
+  - The 0277 GENEVE detail was not checked against the page wording. 0279 whyWrong d has no source but is true.
+  - Batch Q published number clozes and definition basics that conflict with guide section 7. The definition basics published here follow that precedent.
+- Checks:
+  - content:check (links on): 0 errors, 3 coverage warnings.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, still draft), ok 621.
+  - Card near-copy on the 42 cards: reject 0, review 0, ok 42.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
