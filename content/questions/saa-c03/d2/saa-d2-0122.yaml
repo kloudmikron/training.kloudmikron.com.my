@@ -16,7 +16,7 @@ options:
 correct: [d]
 explanation: "Amazon EFS is a shared file system that many Linux instances mount over NFS at the same time, across Availability Zones in a Region. Every instance sees the same files through a normal file system path, which is what the application needs."
 whyWrong:
-  a: "S3 is object storage reached over HTTP through its API, not a mounted file system path, so the application would have to change."
+  a: "This option reads and writes through the S3 API instead of a file system path, so the application would have to change."
   b: "FSx for Windows File Server is built for Windows workloads over SMB with Active Directory. For Linux instances using NFS, EFS is the native shared file system."
   c: "An EBS volume is block storage attached to one instance in one Availability Zone. Separate volumes would hold separate copies, not one shared set of files."
 sources:

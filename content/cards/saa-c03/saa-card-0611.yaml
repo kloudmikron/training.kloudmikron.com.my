@@ -9,8 +9,8 @@ services: ["Amazon EC2 Auto Scaling", "Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html", "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html", "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

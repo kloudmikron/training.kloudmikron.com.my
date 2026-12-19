@@ -1354,3 +1354,51 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: 704 candidates, reject 0, review 0.
   - Card near-copy on the 58 Batch Q and T cards: reject 0, review 0.
   - npm test -- --testTimeout=20000: 16 files and 198 tests passed.
+
+## Batch S rewrites review, S3 Files sweep and alternatives (issue #72) - Verity, 2026-12-20
+
+Second check of Quill's commits cbf9ee6 and 8aae608: 5 questions and 36 cards (the S rewrites plus the fixed R holds). Every cited page was opened (all HTTP 200). Each item was checked for its answer and back against the page wording, its sources and alternatives, the CONTENT_GUIDE section 7 front format, and duplicates or giveaways against the whole published bank. Near-copy: 0 reject, 0 review (questions and cards).
+
+Published (31): saa-d3-0201, 0220, 0224, 0231; saa-card-0593, 0594, 0596, 0610, 0611, 0613, 0620, 0623, 0626, 0627, 0628, 0629, 0630, 0632, 0633, 0635, 0637, 0638, 0641, 0646, 0647, 0653, 0654, 0656, 0657, 0659, 0662.
+
+Small fixes made on publish:
+- saa-d3-0201: added datasync task-scheduling.html, which backs "a task can run on a schedule".
+- saa-card-0593, saa-card-0654: FIFO-queues.html redirects to the SQS guide index, so it was replaced with sqs-fifo-queues.html (ordering, exactly-once processing, limited TPS).
+- saa-card-0635: added mpuoverview.html (parts uploaded in parallel), which backs the multipart upload contrast.
+- saa-card-0628: removed "Use Amazon EBS for data that must survive a stop". It gave away saa-d2-0148.
+- saa-card-0656: the back said memory and disk space are "not reported by default", which no cited page says. It now says the default EC2 metrics cover CPU, disk, network and status checks but not memory. Added viewing_metrics_with_cloudwatch.html, whose default instance metric list has no memory metric.
+
+Held as draft (10), with the fix needed:
+- saa-d3-0238: published saa-card-0113 gives the answer away (same premise: no x86-only dependencies, better price performance, no code change, so arm64). Rewrite to test a different Lambda performance decision, or change saa-card-0113. Content checks pass. If it is rewritten, cite the Graviton2 Lambda blog for "interpreted languages such as Node.js and Python" and aws.amazon.com/lambda/pricing for "price depends on the amount of memory you allocate".
+- saa-card-0512: duplicates published saa-card-0318 (a security group as the source for a tier whose instances change). Pick another 1.2.s2 decision.
+- saa-card-0600: gives away saa-d4-0153 (one ALB, host-header rules per host name). Pick another 2.2.k8 decision.
+- saa-card-0631: gives away saa-d2-0182 (FSx for Windows Multi-AZ when an AZ fails). Pick another 3.1.k3 decision.
+- saa-card-0639: duplicates published saa-card-0387 and gives away saa-d3-0182 (AWS Batch provisions compute for submitted jobs). Pick another 3.2.k1 decision.
+- saa-card-0642: gives away saa-d4-0206 (several AZs in one Region when one data center fails). Pick another 3.2.k2 decision.
+- saa-card-0644: gives away saa-d2-0254 (SNS push to an HTTPS endpoint, no polling). Pick another 3.2.k3 decision.
+- saa-card-0651: gives away saa-d2-0187 (an ECS service keeps the desired count, replaces failed tasks, sits behind a load balancer). Pick another 3.2.k6 decision.
+- saa-card-0652: gives away saa-d2-0001 and saa-d2-0197 (ECR as the managed private image registry). Pick another 3.2.k6 decision.
+- saa-card-0658: duplicates published saa-card-0185 and gives away saa-d4-0169 (memory optimized for in-memory work). The card also cites instance-types.html twice. Pick another 3.2.s3 decision.
+
+Card counts after this review, against targets: 1.2.s2 4/5, 2.2.k8 4/5, 3.2.k1 3/4 and 3.2.k3 3/4 are short until the holds are replaced. 3.1.k2 5/4, 3.1.s1 4/2, 3.1.s2 4/2, 3.2.s1 4/3 and 3.2.s2 5/3 are over target. Question and card targets are equal for every topic in the coverage CSV.
+
+S3 Files sweep (s3-files.html: a shared file system over S3 data, built on Amazon EFS, mountable on Amazon EC2, AWS Lambda, Amazon EKS and Amazon ECS). Searched all published items for S3 with mount, file system, NFS, POSIX, File Gateway and Mountpoint. Five reasons were no longer correct and were reworded. All five stay published:
+- saa-d2-0122 whyWrong a: now says the option uses the S3 API instead of a file system path. It no longer says S3 is "not a mounted file system path".
+- saa-d2-0172 whyWrong b: removed "Object storage also does not behave like a local directory for file system calls".
+- saa-d2-0299 whyWrong d: "S3 does not offer an NFS endpoint" is replaced. S3 Files mounts only on AWS compute, not on an on-premises server, and keeps no local cache, so a gateway is still needed on premises. Added s3-files.html as a source.
+- saa-d3-0011 whyWrong c: now "not a block device" only. The words "or a file system" were removed.
+- saa-d4-0141 whyWrong b: now says the option changes the application to use the SDK and loses the mount path. It no longer says S3 is "not a shared POSIX file system".
+The rest are unchanged. On-premises File Gateway items (d2-0299 answer, d3-0108, d3-0128, d3-0146, d3-0162, d3-0203, d4-0106, d4-0128, d4-0179, cards 0095, 0109, 0302, 0422) stay correct because S3 Files does not mount on premises. Reasons tied to the option's own wording (d2-0148 block device, d2-0165 and d4-0104 SMB, d2-0215 "update the application", d2-0129) stay correct. The Mountpoint notes on cards 0135 and 0414 describe Mountpoint, not S3 Files, and stay correct. d2-0210 and d3-0208 were already checked by Bryan.
+
+Empty alternatives on published scenario cards:
+- saa-card-0544: added "Minimum, maximum and default TTL on the cache behavior" (Expiration.html: change the cache duration for all files that match a path pattern).
+- No workable alternative, confirmed:
+  - saa-card-0539: validating in the backend still calls the backend.
+  - saa-card-0557: EC2 Instance Connect Endpoint needs inbound SSH from the endpoint, so the instance would have an inbound port open.
+  - saa-card-0558: an application-side pool is not managed.
+  - saa-card-0561: the cited page names no other Lambda feature that shares code across functions without packaging it into each one.
+  - saa-card-0564: only FSx for NetApp ONTAP serves NFS and SMB on one file system.
+  - saa-card-0582: no other S3 storage class targets single-digit millisecond latency.
+- content:check still warns on these 6 cards. Under --launch that is an error, so it needs a decision.
+
+Checks: content:bundle (659 questions, 637 cards), content:check 0 errors 6 warnings, content:nearcopy 0 reject, npm test 198 passed.

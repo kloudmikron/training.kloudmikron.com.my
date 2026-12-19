@@ -6,11 +6,11 @@ front: "A client's consumers sometimes receive the same message twice from an Am
 back: "It is expected. Standard queues ensure at-least-once delivery, so a message can arrive more than once and occasionally out of order. Consumers should handle duplicates. A FIFO queue is the choice when that is not acceptable."
 hint: null
 services: ["Amazon SQS"]
-sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html", "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html", "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

@@ -6,11 +6,11 @@ front: "An application must download one very large Amazon S3 object faster. Sho
 back: "Byte-range fetches. The application requests parts of the object in parallel with the Range header and puts the parts together. Multipart upload speeds up writing an object to S3, not reading it."
 hint: null
 services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

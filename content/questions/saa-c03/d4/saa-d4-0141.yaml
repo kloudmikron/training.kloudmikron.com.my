@@ -17,7 +17,7 @@ correct: [d]
 explanation: "Amazon EFS is a shared NFS file system that instances in several Availability Zones can mount at the same path. Lifecycle management moves files that are not accessed for a set time into the EFS Infrequent Access storage class, which is cost-optimized for data that is accessed only a few times each quarter, while the files stay in the same file system."
 whyWrong:
   a: "An EBS volume lives in one Availability Zone and can attach only to instances in that zone, so it cannot serve instances spread across three zones."
-  b: "Amazon S3 is an object storage service, not a shared POSIX file system, so the application would need to change to use it."
+  b: "This option changes the application to download files through the AWS SDK, so users would no longer reach the files through the same mount path."
   c: "Separate volumes with nightly copies give no shared file system, leave files out of date during the day and add copy jobs to maintain."
 sources:
   - "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"

@@ -13273,7 +13273,13 @@
    "sources": [
     "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
    ],
-   "alternatives": []
+   "alternatives": [
+    {
+     "answer": "Minimum, maximum and default TTL on the cache behavior",
+     "note": "Sets one cache duration for all files that match a path pattern in CloudFront, with no origin headers, but not a duration for each file.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+    }
+   ]
   },
   {
    "id": "saa-card-0546",
@@ -14080,6 +14086,45 @@
    ]
   },
   {
+   "id": "saa-card-0593",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "basic",
+   "front": "A client's consumers sometimes receive the same message twice from an Amazon SQS standard queue. Is this a malfunction, or part of what a standard queue guarantees?",
+   "back": "It is expected. Standard queues ensure at-least-once delivery, so a message can arrive more than once and occasionally out of order. Consumers should handle duplicates. A FIFO queue is the choice when that is not acceptable.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0594",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client's producers must send message payloads through an Amazon Simple Queue Service (Amazon SQS) queue, but some payloads are larger than the maximum message size that SQS allows. What pattern should it use?",
+   "back": "The Amazon SQS Extended Client Library for Java. It stores the payload in Amazon Simple Storage Service (Amazon S3) and sends a message that holds a reference to the stored object.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-s3-messages.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Producers upload the large object to Amazon S3, and an S3 event notification puts a message in the queue",
+     "note": "No library is needed and it works in any language, but producers and consumers must be changed to write to and read from S3.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0595",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -14092,6 +14137,22 @@
    "hint": null,
    "sources": [
     "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0596",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "A client's website returns an HTTP success status even when its database is down, because it shows an error page. Should the Amazon Route 53 health check rely on the HTTP status code, or use string matching?",
+   "back": "String matching. Route 53 searches the start of the response body for a string that the client chooses, and treats the endpoint as unhealthy if it is missing. A status-code check alone would pass. It costs extra.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html"
    ],
    "alternatives": []
   },
@@ -14290,6 +14351,41 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0610",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Systems Manager"
+   ],
+   "type": "basic",
+   "front": "A client needs patching and software installs on its managed nodes to run only inside a schedule window that it defines. Should it use Systems Manager Maintenance Windows or State Manager?",
+   "back": "Maintenance Windows. It defines a schedule for potentially disruptive actions on nodes, such as patching or installing software. State Manager is the better fit for keeping nodes in a defined state for compliance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0611",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling",
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client runs one stateless instance and wants it replaced automatically even if its whole Availability Zone fails. Should it use EC2 automatic instance recovery or an Auto Scaling group that spans several zones?",
+   "back": "An Auto Scaling group across several zones. It replaces an unhealthy instance and can launch the new one in another zone. A recovered instance keeps the same Availability Zone, so it does not help in a zone failure.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0612",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -14302,6 +14398,23 @@
    "hint": null,
    "sources": [
     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-write-forwarding.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0613",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda",
+    "Amazon CloudWatch"
+   ],
+   "type": "basic",
+   "front": "A client's AWS Lambda function reads from an Amazon Kinesis data stream, and the client wants an alarm when the function falls behind the incoming records. Should the alarm use the Duration metric or IteratorAge?",
+   "back": "IteratorAge. It is the age of the last record in the event: the time between when the stream receives the record and when Lambda sends the event to the function. A rising value means the function is falling behind.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html"
    ],
    "alternatives": []
   },
@@ -14410,6 +14523,28 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0620",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "scenario",
+   "front": "A client's disaster recovery plan must keep backups where a compromise of the production account cannot delete them. What should it set up?",
+   "back": "An AWS Backup copy rule that copies each backup to a vault in another account in the same organization. The copies are then outside the production account's control.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A logically air-gapped vault",
+     "note": "A specialized secondary vault with Vault Lock in compliance mode. It can be shared through AWS Resource Access Manager (AWS RAM) so backups can be restored from another account.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0622",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -14432,6 +14567,235 @@
    ]
   },
   {
+   "id": "saa-card-0623",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Rekognition",
+    "Amazon Textract"
+   ],
+   "type": "basic",
+   "front": "A client's traffic camera images must be searched for car license plate numbers. Should it use Amazon Rekognition or Amazon Textract?",
+   "back": "Amazon Rekognition. It detects text in images and converts it to machine-readable text, for example license plates. Textract is built to extract text, handwriting, forms and tables from scanned documents.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/rekognition/latest/dg/text-detection.html",
+    "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0626",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS DataSync"
+   ],
+   "type": "basic",
+   "front": "A client's AWS DataSync task copies data to Amazon S3, and the client wants the task to check only the data it moved, not the whole destination. Should it choose to verify only the transferred data, or to verify all data?",
+   "back": "Verify only transferred data, the recommended option. DataSync compares checksums of the data it moved. Verify all data checks the entire source and destination, so choose it only when the client needs a full comparison.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0627",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "basic",
+   "front": "Several applications share one Amazon EFS file system, and each must see only its own directory as its root, with its own user identity. Should the client use EFS access points, or an AWS Identity and Access Management (IAM) policy alone?",
+   "back": "EFS access points. An access point enforces a user identity and a root directory for every request made through it. Combine it with IAM policies to require that an application uses a specific access point.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0628",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client stores scratch data on an Amazon EC2 instance store volume. Will the data still be there after the instance is rebooted, after it is stopped, or after both?",
+   "back": "After a reboot only. Instance store data is lost when the instance stops, hibernates or terminates, or when the underlying disk fails.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0629",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's application writes a new object to Amazon S3 and reads it back at once. Must the application add a wait and retry logic for eventual consistency, or does S3 return the latest data?",
+   "back": "No wait is needed. S3 gives strong read-after-write consistency for object PUT and DELETE requests, in all AWS Regions. After a successful write or delete, a read returns the latest version.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0630",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client wants one view of storage usage and activity across all accounts in its AWS Organizations organization, with recommendations. Should it use Amazon S3 Storage Lens or S3 Inventory?",
+   "back": "S3 Storage Lens. It gives organization-wide visibility into object storage usage and activity, with recommendations to optimize cost and protect data. S3 Inventory lists the objects in a bucket and their metadata.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0632",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "basic",
+   "front": "Instances in three Availability Zones must mount the same Amazon EFS file system. Does the client create one mount target in each Availability Zone, or one mount target for the whole Region?",
+   "back": "One mount target in each Availability Zone. Instances in a zone mount the file system through the mount target in that zone.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0633",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client must apply one operation to a list of billions of Amazon S3 objects and needs progress tracking and a completion report. Should it use S3 Batch Operations or write its own script?",
+   "back": "S3 Batch Operations. It performs one operation on a list of objects that the client specifies, at very large scale. It tracks progress, sends notifications and stores a completion report, so the client writes no tracking code.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0635",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "An application must download one very large Amazon S3 object faster. Should it use byte-range fetches or multipart upload?",
+   "back": "Byte-range fetches. The application requests parts of the object in parallel with the Range header and puts the parts together. Multipart upload speeds up writing an object to S3, not reading it.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0637",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client wants a scheduled report that lists the objects in an Amazon S3 bucket with their metadata, without calling the List API itself. Should it use S3 Inventory or List calls?",
+   "back": "S3 Inventory. It writes scheduled output files, daily or weekly, in CSV, ORC or Apache Parquet format, that list the objects and their metadata. The client then reads files instead of listing the bucket.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0638",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "basic",
+   "front": "A client creates Amazon EBS volumes from snapshots, and each new volume must deliver its full performance at once. Should it use fast snapshot restore or read every block first to pre-warm the volume?",
+   "back": "Fast snapshot restore. Volumes created from a snapshot are fully initialized at creation, so there is no first-access latency. Reading every block first does the same job by hand and delays use of the volume.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-fast-snapshot-restore.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0641",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client wants to launch resources in an AWS Local Zone near its users. Is the Local Zone available by default, or must the client opt in first?",
+   "back": "The client must opt in to the Local Zone first, for example in the AWS Global View console. Then it can create a subnet in the Local Zone and launch resources there.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/local-zones/latest/ug/getting-started.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0646",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "An Auto Scaling group must run a custom script on each new instance before the instance starts to receive traffic. Should it use a lifecycle hook or a warm pool?",
+   "back": "A lifecycle hook. It pauses an instance while it launches or terminates so a custom action can run, until the action completes or the hook times out. A warm pool keeps pre-initialized instances ready for faster scale-out.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0647",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "cloze",
+   "front": "A client's AWS Lambda function must read from an Amazon DynamoDB table. The client attaches that permission to the function's {{c1::execution role}}.",
+   "back": "Execution role, an AWS Identity and Access Management (IAM) role that the function assumes when it runs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0648",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -14445,6 +14809,106 @@
    "hint": null,
    "sources": [
     "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem-efs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0653",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "basic",
+   "front": "A client must encrypt the messages stored in an Amazon SQS queue and wants to manage the encryption key in AWS Key Management Service. Should it use SSE-SQS or SSE-KMS?",
+   "back": "SSE-KMS, which uses a key managed in AWS KMS. SSE-SQS uses keys that Amazon SQS manages, and the client does not handle them. Both encrypt messages as soon as SQS receives them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0654",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "basic",
+   "front": "A client's producers and consumers must call an Amazon SQS queue at a rate that is nearly unlimited, scaling independently. Should it choose a standard queue or a FIFO queue?",
+   "back": "A standard queue. It supports a nearly unlimited number of API calls per second. FIFO queues have quotas on throughput in exchange for ordering and exactly-once processing.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0656",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon CloudWatch",
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client wants memory use of its Amazon EC2 instances in Amazon CloudWatch. Do the default EC2 metrics include memory, or must it install the CloudWatch agent?",
+   "back": "It must install the CloudWatch agent. The metrics that Amazon EC2 sends by default cover CPU, disk, network and status checks but not memory, so the agent collects memory use on the instance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0657",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "An Auto Scaling group must not terminate one specific instance when the group scales in. Should the client turn on instance scale-in protection or Amazon EC2 termination protection?",
+   "back": "Instance scale-in protection. It stops the group from terminating a protected instance when it scales in. EC2 termination protection does not prevent Auto Scaling from terminating an instance.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0659",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "cloze",
+   "front": "A client wants its Spot Instances to come from the pools least likely to be interrupted soon, and then to pick the lowest-priced of those pools. It uses the {{c1::price-capacity-optimized}} allocation strategy.",
+   "back": "Price-capacity-optimized, the recommended Spot allocation strategy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-allocation-strategy.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0662",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda",
+    "Amazon CloudWatch"
+   ],
+   "type": "basic",
+   "front": "A client wants the logs of its AWS Lambda function in Amazon CloudWatch Logs. Does Lambda send them there by default, or must the client set up a log agent?",
+   "back": "Lambda sends them by default, to a log group named after the function, if the execution role has the needed permissions. No agent is needed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html"
    ],
    "alternatives": []
   },

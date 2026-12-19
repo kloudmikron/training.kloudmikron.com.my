@@ -12,8 +12,8 @@ alternatives:
   - answer: "Producers upload the large object to Amazon S3, and an S3 event notification puts a message in the queue"
     note: "No library is needed and it works in any language, but producers and consumers must be changed to write to and read from S3."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

@@ -9,8 +9,8 @@ services: ["Amazon Route 53"]
 sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

@@ -3,14 +3,14 @@ deck: "SAA-C03/d3/Amazon CloudWatch"
 bullet: "3.2.s2"
 type: basic
 front: "A client wants memory use of its Amazon EC2 instances in Amazon CloudWatch. Do the default EC2 metrics include memory, or must it install the CloudWatch agent?"
-back: "It must install the CloudWatch agent. Memory and disk space usage are not reported by default, so the agent collects them on the instance."
+back: "It must install the CloudWatch agent. The metrics that Amazon EC2 sends by default cover CPU, disk, network and status checks but not memory, so the agent collects memory use on the instance."
 hint: null
 services: ["Amazon CloudWatch", "Amazon EC2"]
-sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html", "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

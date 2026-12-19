@@ -3,14 +3,14 @@ deck: "SAA-C03/d3/Amazon EC2"
 bullet: "3.1.k2"
 type: basic
 front: "A client stores scratch data on an Amazon EC2 instance store volume. Will the data still be there after the instance is rebooted, after it is stopped, or after both?"
-back: "After a reboot only. Instance store data is lost when the instance stops, hibernates or terminates, or when the underlying disk fails. Use Amazon EBS for data that must survive a stop."
+back: "After a reboot only. Instance store data is lost when the instance stops, hibernates or terminates, or when the underlying disk fails."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"
