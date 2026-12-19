@@ -1,0 +1,19 @@
+id: saa-card-0506
+deck: "SAA-C03/d1/Amazon Inspector"
+bullet: "1.2.k5"
+type: scenario
+front: "A client wants to know whether the code dependencies in its Lambda functions have known vulnerabilities, with scanning that starts on its own. What should it turn on?"
+back: "Amazon Inspector Lambda standard scanning. It finds package vulnerabilities in function code and layers and rescans when functions or new vulnerability data change."
+hint: null
+services: ["Amazon Inspector", "AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/inspector/latest/user/scanning-lambda.html"]
+compares: []
+alternatives:
+  - answer: "A scan job in the build pipeline using an open source tool"
+    note: "Checks code before deployment, but the client maintains the tool and it does not rescan deployed functions."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

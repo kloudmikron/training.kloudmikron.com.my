@@ -1,0 +1,19 @@
+id: saa-card-0495
+deck: "SAA-C03/d1/AWS IAM Identity Center"
+bullet: "1.1.s6"
+type: scenario
+front: "A client's external identity provider holds all its users and groups, and it wants new and removed users to appear in IAM Identity Center, ideally without manual entry. What should it enable?"
+back: "Automatic provisioning with System for Cross-domain Identity Management (SCIM). The identity provider pushes user and group changes to IAM Identity Center, so there is no manual user entry."
+hint: null
+services: ["AWS IAM Identity Center"]
+sources: ["https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html"]
+compares: []
+alternatives:
+  - answer: "Manual creation of each user in IAM Identity Center"
+    note: "No setup needed, but every joiner and leaver must be changed by hand and may be missed."
+    source: "https://docs.aws.amazon.com/singlesignon/latest/userguide/addusers.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

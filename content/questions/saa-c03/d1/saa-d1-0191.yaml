@@ -1,0 +1,45 @@
+id: "saa-d1-0191"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k5"
+services:
+  - "AWS Fargate"
+  - "Amazon ECS"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs containers on Amazon ECS with self-managed Amazon EC2 hosts and plans to move to AWS Fargate. The security team is updating its duties under the AWS shared responsibility model. Which TWO duties will stay with the company after the move? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Patching the operating system of the hosts that run the containers"
+  - id: "b"
+    text: "Keeping the container images free of known vulnerabilities"
+  - id: "c"
+    text: "Configuring the IAM roles and security groups that the tasks use"
+  - id: "d"
+    text: "Updating the container runtime on the underlying hosts"
+  - id: "e"
+    text: "Replacing the failed hardware that runs the tasks"
+correct:
+  - "b"
+  - "c"
+explanation: "With Fargate, AWS manages the compute infrastructure, including the host operating system and container runtime. The company is still responsible for the contents of its container images, including application dependencies, and for the IAM roles, network settings and security groups of its tasks."
+whyWrong:
+  a: "With Fargate there are no hosts for the company to patch. AWS manages the host operating system."
+  d: "AWS manages the container runtime on the infrastructure that runs Fargate tasks."
+  e: "AWS is responsible for the hardware, and this was already true for the physical servers under the earlier setup."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-fargate.html"
+  - "https://aws.amazon.com/compliance/shared-responsibility-model/"
+tags:
+  - "shared-responsibility"
+  - "fargate"
+  - "containers"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

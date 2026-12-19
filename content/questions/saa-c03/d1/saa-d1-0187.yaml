@@ -1,0 +1,42 @@
+id: "saa-d1-0187"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k3"
+services:
+  - "Amazon EBS"
+  - "Availability Zones"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a database on an Amazon EC2 instance in the us-east-1a Availability Zone. The data is on an Amazon EBS volume. The company must start a replacement instance in us-east-1b that uses the same data, and the data must stay on Amazon EBS. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Detach the volume and attach it to the replacement instance in us-east-1b"
+  - id: "b"
+    text: "Create a snapshot of the volume, create a new volume from the snapshot in us-east-1b, and attach it to the replacement instance"
+  - id: "c"
+    text: "Turn on EBS Multi-Attach for the volume and attach it to instances in both Availability Zones"
+  - id: "d"
+    text: "Create an Amazon EFS file system, copy the data to it, and mount it on the replacement instance"
+correct:
+  - "b"
+explanation: "An EBS volume lives in a single Availability Zone and can attach only to instances in that zone. To use the data in another zone, create a snapshot, create a new volume from the snapshot in the target zone, and attach it. The data stays on EBS."
+whyWrong:
+  a: "An EBS volume can attach only to an instance in the same Availability Zone, so the attachment to an instance in us-east-1b fails."
+  c: "Multi-Attach lets one volume attach to several instances, but only to instances in the same Availability Zone as the volume."
+  d: "This moves the data to Amazon EFS, but the data must stay on Amazon EBS."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-snapshot.html"
+tags:
+  - "ebs"
+  - "availability-zone"
+  - "snapshot"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

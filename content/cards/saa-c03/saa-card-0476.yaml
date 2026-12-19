@@ -1,0 +1,19 @@
+id: saa-card-0476
+deck: "SAA-C03/d1/AWS Organizations"
+bullet: "1.1.k1"
+type: scenario
+front: "A client wants every account in an organizational unit (OU) to back up resources that carry a certain tag on the same schedule, ideally enforced by a central team. What should it implement?"
+back: "An AWS Organizations backup policy attached to the organizational unit (OU). It applies the same AWS Backup plan to the matching resources in every account under that OU, including accounts added later."
+hint: null
+services: ["AWS Organizations", "AWS Backup"]
+sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html"]
+compares: []
+alternatives:
+  - answer: "An AWS Backup plan created separately in each account"
+    note: "No organization policy needed, but each account's administrators must keep the plans consistent."
+    source: "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

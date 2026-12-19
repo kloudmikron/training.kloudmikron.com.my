@@ -1,0 +1,19 @@
+id: saa-card-0510
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.s1"
+type: scenario
+front: "A client wants to find resources in its VPCs that can be reached from the internet by mistake. What should it use?"
+back: "Network Access Analyzer. It checks network access paths against a scope the client defines, such as paths from an internet gateway to resources, and lists each path that is found."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html"]
+compares: []
+alternatives:
+  - answer: "A review of the security group rules in each account"
+    note: "Simple, but it checks only one layer of the configuration and misses routes and network ACLs."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

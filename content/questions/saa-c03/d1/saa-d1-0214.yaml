@@ -1,0 +1,40 @@
+id: "saa-d1-0214"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k6"
+services:
+  - "AWS Shield"
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an online game on Amazon EC2 instances with Elastic IP addresses. The game uses User Datagram Protocol (UDP). The company expects large distributed denial of service (DDoS) attacks, wants help from AWS experts during an attack, and wants protection against charges from usage spikes caused by an attack. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Rely on AWS Shield Standard that is on by default"
+  - id: "b"
+    text: "Subscribe to AWS Shield Advanced and protect the Elastic IP addresses"
+  - id: "c"
+    text: "Attach an AWS WAF web access control list (web ACL) to the instances"
+  - id: "d"
+    text: "Add a network ACL rule that blocks all UDP traffic"
+correct:
+  - "b"
+explanation: "Shield Advanced can protect Elastic IP addresses, gives access to the Shield Response Team, and offers cost protection for scaling charges during an attack. It also gives detection and mitigation for network and transport layer attacks."
+whyWrong:
+  a: "Shield Standard protects automatically, but it does not include expert help or cost protection."
+  c: "AWS WAF works with application-layer resources such as Application Load Balancers and CloudFront, and cannot be attached to instances or filter UDP game traffic."
+  d: "Blocking all UDP would stop the game, which also uses UDP."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+tags:
+  - "shield-advanced"
+  - "ddos"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

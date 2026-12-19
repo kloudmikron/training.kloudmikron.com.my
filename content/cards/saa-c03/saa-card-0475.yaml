@@ -1,0 +1,19 @@
+id: saa-card-0475
+deck: "SAA-C03/d1/AWS Organizations"
+bullet: "1.1.k1"
+type: scenario
+front: "A client wants to make sure the administrators of its member accounts cannot take their accounts out of the organization. What should it implement?"
+back: "A service control policy (SCP) that denies the organizations:LeaveOrganization action, attached to the organization root or to an organizational unit (OU). SCPs limit what users and roles in member accounts can do."
+hint: null
+services: ["AWS Organizations"]
+sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html"]
+compares: []
+alternatives:
+  - answer: "The same SCP attached directly to each member account"
+    note: "Same protection, but the policy must be attached again for every new account instead of being inherited from the root or OU."
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_policies_attach.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

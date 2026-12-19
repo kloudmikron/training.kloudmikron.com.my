@@ -1,0 +1,44 @@
+id: "saa-d1-0207"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k2"
+services:
+  - "Amazon VPC"
+  - "AWS PrivateLink"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company created an interface VPC endpoint for AWS Secrets Manager. The application's SDK still resolves the Secrets Manager endpoint name to public IP addresses, and the traffic leaves through a NAT gateway. The application must use the endpoint without any code changes. Which TWO actions will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Turn on private DNS for the interface endpoint"
+  - id: "b"
+    text: "Create a separate DNS record in a public hosted zone for the endpoint"
+  - id: "c"
+    text: "Turn on DNS resolution and DNS hostnames for the VPC"
+  - id: "d"
+    text: "Add a route for the Secrets Manager prefix list to the route table"
+  - id: "e"
+    text: "Replace the interface endpoint with a gateway endpoint"
+correct:
+  - "a"
+  - "c"
+explanation: "With private DNS on, the standard service name resolves to the private IP addresses of the endpoint's network interfaces. This needs DNS resolution and DNS hostnames turned on for the VPC, so the app uses the endpoint with no code change."
+whyWrong:
+  b: "A public hosted zone is reachable from the internet and cannot make the service name resolve to private addresses inside the VPC."
+  d: "Interface endpoints use network interfaces and DNS, not route table entries. Prefix list routes belong to gateway endpoints."
+  e: "Secrets Manager is not available through a gateway endpoint. Only Amazon S3 and Amazon DynamoDB are."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html"
+tags:
+  - "interface-endpoint"
+  - "private-dns"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

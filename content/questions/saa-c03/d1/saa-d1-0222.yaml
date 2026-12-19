@@ -1,0 +1,40 @@
+id: "saa-d1-0222"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s4"
+services:
+  - "AWS Direct Connect"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A payment processor connects its data center to its VPCs with AWS Direct Connect. The connection must keep working if one router fails, if one connection fails, or if an entire Direct Connect location goes offline. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Order two dedicated connections that end on separate devices at one Direct Connect location"
+  - id: "b"
+    text: "Order dedicated connections that end on separate devices at two different Direct Connect locations"
+  - id: "c"
+    text: "Replace the existing connection with one dedicated connection that has a higher port speed"
+  - id: "d"
+    text: "Bundle several connections at one Direct Connect location into a link aggregation group (LAG)"
+correct:
+  - "b"
+explanation: "Maximum resiliency in the Direct Connect Resiliency Toolkit uses separate connections that end on separate devices in more than one location. It protects against device, connection and complete location failures."
+whyWrong:
+  a: "Two devices at one location survive a device or connection failure, but not the loss of that whole location."
+  c: "A faster port is still a single connection and a single device. Its failure takes down the connectivity."
+  d: "All connections in a LAG end at the same Direct Connect endpoint. A LAG adds bandwidth, not protection from a device or location failure."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
+tags:
+  - "direct-connect"
+  - "resiliency"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,19 @@
+id: saa-card-0505
+deck: "SAA-C03/d1/Amazon GuardDuty"
+bullet: "1.2.k5"
+type: scenario
+front: "A client wants to detect unusual activity such as an instance contacting a known bad address, ideally without installing agents or turning on logs itself. What should it use?"
+back: "Amazon GuardDuty. It analyses CloudTrail events, VPC Flow Logs and Domain Name System (DNS) logs from its own independent data streams, so the client does not need to enable or store those logs for the service."
+hint: null
+services: ["Amazon GuardDuty"]
+sources: ["https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html"]
+compares: []
+alternatives:
+  - answer: "Custom queries over VPC Flow Logs in Amazon Athena"
+    note: "Full control over the rules, but the client must turn on, store and query the logs and write the detections."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/vpc-flow-logs.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

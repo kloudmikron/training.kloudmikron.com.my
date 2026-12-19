@@ -1,0 +1,42 @@
+id: "saa-d1-0184"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k2"
+services:
+  - "AWS IAM Identity Center"
+  - "AWS STS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses IAM Identity Center with an external identity provider. Employees belong to 25 departments, and each department's resources carry a Department tag. Employees must reach only resources whose Department tag matches their own department. Employees change departments often. The company does not want to create and maintain a permission set for each department. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create 25 permission sets that each allow access to resources with one Department tag value, and reassign users when they move"
+  - id: "b"
+    text: "Create an IAM user for each employee in every account and tag each user with the employee's department"
+  - id: "c"
+    text: "Create an Amazon Cognito identity pool that maps each department claim to a separate IAM role in every account"
+  - id: "d"
+    text: "Turn on attributes for access control, map the department attribute, and use one permission set that compares the principal's Department tag with the resource tag"
+correct:
+  - "d"
+explanation: "Attribute-based access control (ABAC) in IAM Identity Center passes user attributes from the identity provider as session tags. One permission set can then use a condition that compares aws:PrincipalTag/Department with the resource's Department tag. When an employee moves, the identity provider attribute changes and no permission set needs an edit."
+whyWrong:
+  a: "This needs 25 permission sets and a reassignment for every move, which is the maintenance the company wants to avoid."
+  b: "This creates long-term IAM users in every account, which defeats single sign-on and adds the most administration."
+  c: "Amazon Cognito identity pools serve application users, not workforce access to AWS accounts, and 25 role mappings per account is still per-department maintenance."
+sources:
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/abac.html"
+  - "https://docs.aws.amazon.com/singlesignon/latest/userguide/attributesforaccesscontrol.html"
+tags:
+  - "abac"
+  - "identity-center"
+  - "tags"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,42 @@
+id: "saa-d1-0188"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k4"
+services:
+  - "IAM"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A security team must find IAM roles, users and access keys in all 60 accounts of an organization that have permissions or credentials unused for 90 days. The team wants all findings in one place, with recommendations for removing unused permissions. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Create an external access analyzer in IAM Access Analyzer with the organization as the zone of trust"
+  - id: "b"
+    text: "Download an IAM credential report in every account each month and compare the last-used dates by hand"
+  - id: "c"
+    text: "Create an unused access analyzer for the organization in IAM Access Analyzer from the management or delegated administrator account"
+  - id: "d"
+    text: "Deploy an AWS Config rule in every account that checks IAM users for unused passwords"
+correct:
+  - "c"
+explanation: "An unused access analyzer in IAM Access Analyzer reviews roles, users, access keys and passwords across the accounts in an organization. It reports unused access based on a tracking period, such as 90 days, and recommends removing unused permissions. All findings appear in one place."
+whyWrong:
+  a: "An external access analyzer finds resources that are shared outside the zone of trust. It does not report unused permissions or credentials."
+  b: "A credential report covers users in a single account and shows credential last-used dates only. It does not cover unused role permissions, and it needs manual work in 60 accounts."
+  d: "This rule covers unused passwords for IAM users only. It does not find unused roles, access keys or permissions, and the company must deploy it in every account."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-create-unused.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-remediate.html"
+tags:
+  - "access-analyzer"
+  - "unused-access"
+  - "least-privilege"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

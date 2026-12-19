@@ -1,0 +1,39 @@
+id: "saa-d1-0224"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.k1"
+services:
+  - "AWS CloudTrail"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company must show auditors that its AWS CloudTrail log files have not been changed or deleted after delivery to Amazon S3. The company wants a method that CloudTrail provides. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Turn on log file integrity validation for the trail and validate the digest files"
+  - id: "b"
+    text: "Turn on S3 Transfer Acceleration on the log bucket"
+  - id: "c"
+    text: "Turn on Amazon CloudWatch Logs delivery for the trail"
+  - id: "d"
+    text: "Create a second trail that delivers to the same bucket"
+correct:
+  - "a"
+explanation: "CloudTrail log file integrity validation creates digest files that contain hashes of the log files, signed by CloudTrail. The company can validate the files with the AWS CLI to show that they were not modified, deleted or forged."
+whyWrong:
+  b: "Transfer Acceleration speeds up uploads. It has no relation to proving that logs were unchanged."
+  c: "CloudWatch Logs delivery lets the company monitor events, but it does not prove the files in S3 are unchanged."
+  d: "A second trail only duplicates logs and adds events cost. It does not show tampering."
+sources:
+  - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html"
+tags:
+  - "cloudtrail"
+  - "integrity"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

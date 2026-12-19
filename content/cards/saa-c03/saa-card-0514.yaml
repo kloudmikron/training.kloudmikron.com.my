@@ -1,0 +1,19 @@
+id: saa-card-0514
+deck: "SAA-C03/d1/AWS Secrets Manager"
+bullet: "1.2.s3"
+type: scenario
+front: "A client's application keeps a database password in its source code, and the client wants to remove it and rotate it on a schedule. What should it implement?"
+back: "Move the password to AWS Secrets Manager and turn on automatic rotation. The application fetches the current value at run time, so a rotation needs no code change."
+hint: null
+services: ["AWS Secrets Manager"]
+sources: ["https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"]
+compares: []
+alternatives:
+  - answer: "Store the password in an encrypted file and update it manually"
+    note: "Cheap and simple, but rotation is a manual job and the application must be redeployed."
+    source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

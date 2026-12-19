@@ -1,0 +1,41 @@
+id: "saa-d1-0194"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s2"
+services:
+  - "IAM"
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An IAM user in a member account has an identity policy that allows s3:DeleteBucket. The organization has an SCP that allows only Amazon EC2 and Amazon RDS actions. The user tries to delete an empty bucket and gets an access denied error. What is the reason?"
+options:
+  - id: "a"
+    text: "The identity policy must also be attached to a role before the user can delete a bucket"
+  - id: "b"
+    text: "The SCP does not allow Amazon S3 actions, so the effective permissions do not include s3:DeleteBucket"
+  - id: "c"
+    text: "An SCP replaces the identity policy, so the user's permissions come only from the SCP"
+  - id: "d"
+    text: "The root user must approve the deletion of any bucket"
+correct:
+  - "b"
+explanation: "The effective permissions of a principal are the intersection of what its identity policies allow and what the SCPs allow. Because the SCP allows only EC2 and RDS actions, the S3 action is not allowed even though the identity policy permits it."
+whyWrong:
+  a: "An identity policy attached directly to a user is enough. No role is needed."
+  c: "SCPs do not replace identity policies or grant permissions. They only set the maximum permissions."
+  d: "No approval from the root user is needed to delete a bucket."
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+tags:
+  - "scp"
+  - "policy-evaluation"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

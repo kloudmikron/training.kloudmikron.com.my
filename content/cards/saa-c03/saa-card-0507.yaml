@@ -1,0 +1,22 @@
+id: saa-card-0507
+deck: "SAA-C03/d1/AWS WAF"
+bullet: "1.2.k6"
+type: scenario
+front: "A client wants to analyse which requests its web access control list (web ACL) blocked and why, and keep the data for audits. What should it turn on?"
+back: "AWS WAF logging to Amazon S3, then query the logs with Amazon Athena. Each log record lists the request details, the rule that matched and the action taken, and S3 keeps them cheaply for audits."
+hint: null
+services: ["AWS WAF", "Amazon S3"]
+sources: ["https://docs.aws.amazon.com/waf/latest/developerguide/logging-s3.html"]
+compares: []
+alternatives:
+  - answer: "AWS WAF logging to Amazon CloudWatch Logs, searched with CloudWatch Logs Insights"
+    note: "Quick to search and set up, with a retention setting for audits, but long retention costs more than S3."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/logging-cw-logs.html"
+  - answer: "AWS WAF logging through Amazon Data Firehose to a security analytics tool"
+    note: "Streams records to a tool the team already uses, but it adds a delivery stream and the tool to manage."
+    source: "https://docs.aws.amazon.com/waf/latest/developerguide/logging-kinesis.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

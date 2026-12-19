@@ -1,0 +1,43 @@
+id: "saa-d1-0198"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s4"
+services:
+  - "AWS Organizations"
+  - "IAM"
+  - "AWS STS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company has 200 member accounts in AWS Organizations. Each account has root user credentials that nobody uses, and the security team wants to remove them so that they cannot be stolen. Occasionally a root-only task, such as unlocking a bucket policy that denies all access, must still be done in one account. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Enable centralized root access management in IAM, delete the root credentials of the member accounts, and perform root-only tasks with a short-lived root session from the management account or the delegated administrator"
+  - id: "b"
+    text: "Sign in as the root user of each member account, delete its credentials, and recover them through the account's email address when a root-only task comes up"
+  - id: "c"
+    text: "Attach an SCP that denies all actions by the root user in the member accounts, and remove the SCP when a root-only task comes up"
+  - id: "d"
+    text: "Rotate the root user passwords of the member accounts every 90 days and store them in AWS Secrets Manager"
+correct:
+  - "a"
+explanation: "Centralized root access management lets the management account or a delegated administrator delete root user credentials from member accounts and then take a short-lived privileged session (sts:AssumeRoot) for specific root-only tasks. New accounts created in Organizations have no root credentials by default."
+whyWrong:
+  b: "This is manual work in 200 accounts, and recovering root credentials by email brings back the long-term credentials that the company wants to remove."
+  c: "An SCP restricts what the root user can do, but the credentials still exist and can be stolen. Removing the SCP to do a task also lifts the control for every account it covers."
+  d: "Long-term root credentials still exist and must be stored and rotated in each account. This keeps the risk instead of removing it."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-enable-root-access.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html"
+tags:
+  - "root-user"
+  - "centralized-root-access"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

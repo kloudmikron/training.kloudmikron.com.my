@@ -1,0 +1,43 @@
+id: "saa-d1-0209"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k3"
+services:
+  - "Amazon VPC"
+  - "AWS Transit Gateway"
+  - "AWS Network Firewall"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company has 12 VPCs that are attached to an AWS Transit Gateway. The company must inspect all traffic that goes between the VPCs and from the VPCs to the internet. The company wants one set of firewall rules and does not want to deploy a firewall in every VPC. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Deploy AWS Network Firewall in each of the 12 VPCs and copy the rules"
+  - id: "b"
+    text: "Create an inspection VPC with AWS Network Firewall and route the traffic of the attached VPCs through it by using the Transit Gateway route tables"
+  - id: "c"
+    text: "Add a network ACL to each VPC that blocks known malicious addresses"
+  - id: "d"
+    text: "Create VPC peering connections from each VPC to a VPC that has a firewall instance"
+correct:
+  - "b"
+explanation: "A central inspection VPC with a Network Firewall endpoint, attached to the Transit Gateway, receives traffic from the other VPCs through the gateway's route tables. The company manages one firewall policy for all VPC-to-VPC and internet-bound traffic."
+whyWrong:
+  a: "This needs 12 firewalls and 12 copies of the rules, which the company wants to avoid."
+  c: "Network ACLs filter by address and port per subnet and do not inspect traffic content or share rules across VPCs."
+  d: "VPC peering does not allow traffic to pass through a peer VPC to another network, so traffic cannot be forced through the firewall."
+sources:
+  - "https://docs.aws.amazon.com/network-firewall/latest/developerguide/arch-igw-ngw.html"
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+tags:
+  - "network-firewall"
+  - "transit-gateway"
+  - "inspection"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,41 @@
+id: "saa-d1-0210"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k4"
+services:
+  - "Amazon Cognito"
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company is moving a mobile app to Amazon Cognito user pools. The app has two million users in an existing database. The company does not want to make users reset passwords. Which solution will meet these requirements with the LEAST disruption to users?"
+options:
+  - id: "a"
+    text: "Export all users and passwords to a file and import them with the user import job"
+  - id: "b"
+    text: "Configure a user migration Lambda trigger that checks the old database when a user first signs in and creates the user in the pool"
+  - id: "c"
+    text: "Ask every user to sign up again with their email address"
+  - id: "d"
+    text: "Create an identity pool and map the old database users to the guest role"
+correct:
+  - "b"
+explanation: "The user migration Lambda trigger runs when a user signs in and is not found in the pool. The function checks the old database, and if the credentials are right, Cognito creates the user with the password. Users move over as they sign in, without a reset."
+whyWrong:
+  a: "Passwords cannot be exported in plain form, and an imported user must reset the password at first sign-in."
+  c: "Asking two million users to sign up again is disruptive and loses their existing profiles."
+  d: "Identity pools issue AWS credentials. They do not store users or passwords and guest access has no user identity."
+sources:
+  - "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-import-using-lambda.html"
+tags:
+  - "user-pools"
+  - "migration"
+  - "lambda-trigger"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

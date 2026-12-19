@@ -789,3 +789,127 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
 
 ## 2026-12-19 · Topic cap 5
 - `maxPerBullet` raised from 3 to 5 (decision 0024). Coverage targets unchanged.
+
+## Batch O — 2026-12-19, quill
+
+- Scope: issue #72, plan docs/BATCHES-CAP5.md, branch content/batch-o. 22 topics (1.1.k1 to 1.3.k1), each raised from 3 to 5 questions and 5 cards.
+- Added 44 draft questions (saa-d1-0182 to saa-d1-0225) and 44 draft scenario cards (saa-card-0475 to saa-card-0518), 2 of each per topic. All status draft, author quill, written from AWS documentation. Every item and every card alternative has an AWS source link.
+- Coverage CSV: target_questions and target_cards set to 5 for all 22 topics (UTF-8 with BOM kept). No topic stopped at 4.
+- Mix: 44 questions, 39 single and 5 multi-answer. Difficulty 5 easy, 29 medium, 10 hard, and 5 of 44 are multi-answer, so the 30/50/20 and 75/25 mixes are not met in this batch alone; later batches should add easier and multi-answer items.
+- Each new question tests a decision different from the topic's existing questions. Giveaway check against same-topic items done by hand (content:check does not implement it).
+- Checks:
+  - content:check (links on): 0 errors, 2 warnings (published minimums, expected until Verity publishes).
+  - Independent link check of all 138 new URLs: HTTP 200.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, score 0.37, review band), ok 515.
+  - Card adapter near-copy on the 44 new cards: reject 0, review 0, ok 44.
+  - npm test: 198 passed.
+  - content:bundle: 472 published cards and 472 published questions (drafts are not bundled).
+- For Verity: review saa-d1-0222 (Direct Connect gateway) for similarity; fact-check the newer features cited (VPC Block Public Access, declarative policies, GuardDuty Malware Protection, ATP rule group, EC2 Instance Connect Endpoint).
+
+## Batch O review (issue #72) — 2026-12-19, verity
+
+- Scope: 44 questions (saa-d1-0182..0225) and 44 cards (saa-card-0475..0518) on 22 d1 topics, 1.1.k1 to 1.3.k1. Every cited AWS page was fetched and checked against the item's claims, including the replacement pages below.
+- Published (73, reviewer verity, reviewedAt 2026-12-19):
+  - 42 questions: all except d1-0198 and d1-0222.
+  - 31 cards: 0476–0485, 0487, 0488, 0493–0499, 0501, 0503–0506, 0508–0511, 0514, 0516, 0517.
+- Held as draft (15). Each fix is for Quill:
+  - saa-d1-0222 (1.2.s4): near-copy review band, score 0.37 (counts as rejected, decision 0001). Fix: too close to legacy item, rewrite from scratch.
+  - saa-d1-0198 (1.1.s4): published saa-card-0002 (an SCP so that no one can turn off CloudTrail) gives the answer away, and its cited SCP example page now redirects to the guide root. Fix: rewrite on a different 1.1.s4 decision. If CloudTrail stays, cite Control Tower mandatory-controls.html. aws:PrincipalARN was corrected to aws:PrincipalArn.
+  - saa-card-0475 (1.1.k1): the alternative (IAM policies in each member account that deny LeaveOrganization) can be removed by that account's administrators, so it does not meet the front. Fix: use a workable alternative, such as the SCP attached to each account directly, citing orgs_manage_policies_scps_attach.html.
+  - saa-card-0486 (1.1.s1): a virtual authenticator app is not phishing-resistant, so it does not meet the front. Fix: make it a basic card, or use a phishing-resistant alternative.
+  - saa-card-0489 (1.1.s3): the alternative deletes the role, which the front rules out. id_roles_manage_delete.html does not support the note's "ARN changes". Fix: replace the alternative, for example a deny-all policy on the role, and source the note.
+  - saa-card-0490 (1.1.s3): Elastic Load Balancing uses only a service-linked role, so "a service role the client creates" does not work, and the front is a definition. Fix: rewrite it as a basic card, or use a service that accepts both role types.
+  - saa-card-0491 (1.1.s4): tag policies do not evaluate untagged resources ("Untagged resources ... aren't evaluated"). The back therefore does not ensure that every resource carries CostCenter. The note's claim that the Config rule cannot check values is also wrong (required-tags takes values). Fix: reword the front to standardising values, or change the answer, and correct the note.
+  - saa-card-0492 (1.1.s4): the front is a definition, and the allow-list alternative contradicts "keep the default". Fix: make it a basic card, or use a workable alternative.
+  - saa-card-0500 (1.2.k2): by its own note, the endpoint policy alternative does not control which instances can use the endpoint. Fix: replace the alternative.
+  - saa-card-0502 (1.2.k3): VPC Flow Logs hold no packet content, so the alternative fails the front. Fix: replace the alternative.
+  - saa-card-0507 (1.2.k6): by its own note, sampled requests cannot be used for audits. Fix: replace the alternative.
+  - saa-card-0512 (1.2.s2): by its own note, a NAT gateway does not fix the problem. Fix: replace the alternative.
+  - saa-card-0513 (1.2.s3): HTTPS between viewers and CloudFront only does not meet the front. Fix: replace the alternative.
+  - saa-card-0515 (1.2.s4): a VPN between each pair of offices does not go through AWS, and VPN_CloudHub.html and VPC_VPN.html do not support it. Fix: use Transit Gateway VPN attachments, or another sourced alternative.
+  - saa-card-0518 (1.3.k1): gives away published saa-d1-0158 (Lake Formation column filters). Fix: rewrite on another 1.3.k1 decision.
+- Flagged features checked:
+  - VPC Block Public Access: bidirectional and ingress-only modes, with exclusions (security-vpc-bpa.html).
+  - Declarative policies: Snapshot Block Public Access and Image Block Public Access are EC2 declarative attributes (orgs_manage_policies_ec2_syntax.html, added to d1-0199).
+  - GuardDuty Malware Protection: a GuardDuty-initiated scan runs an "agentless malware scan" on the attached EBS volumes when a finding invokes it (gdu-initiated-malware-scan.html, added to d1-0212).
+  - WAF account takeover prevention (ATP): "checks email and password combinations against its stolen credential database" (waf-atp.html).
+  - EC2 Instance Connect Endpoint: no bastion host and no public IP address are needed, and access uses IAM and security groups; it "supports SSH or RDP" (connect-using-eice.html, added to d1-0216).
+- Sources replaced (each old page redirected to its guide root):
+  - d1-0188: create-unused, plus what-is-access-analyzer and access-analyzer-findings-remediate (for "recommend policies to remove").
+  - d1-0192: orgs_manage_policies_scps.html ("including the member account's root user").
+  - d1-0223: vpn-route-priority.html (Direct Connect BGP routes are preferred over VPN routes).
+  - card-0477: enable-mfa.html.
+  - card-0497: sysman-paramstore-hierarchies.html.
+  - card-0510: what-is-network-access-analyzer.html.
+  - Other changes: added orgs_manage_accounts_create-cross-account-role.html to d1-0182 (AdministratorAccess). Moved card-0496's alternative to directoryservice launching_instance.html. Updated twelve redirected URLs to their current pages.
+- Edits (no answers or options changed in meaning):
+  - Acronyms written in full: SAML (0185), DR (0205), HR (0211), DDoS, UDP and web ACL (0214), DDoS (0215), SSH and RDP (0216), ACM in the explanation (0221), BGP (0223), AWS KMS (card 0494).
+  - d1-0206, why-wrong d: now says an internet gateway adds no route from the private subnet.
+  - d1-0217, why-wrong b: the old text was false (new subnets do use the default ACL). It now says custom ACLs, edits, and that the rule blocks the allowed subnets.
+  - Card fronts softened so every alternative stays workable:
+    - 0476 "ideally enforced by a central team"
+    - 0479 "ideally inside its own building"
+    - 0480 "recover ... ideally with little downtime"
+    - 0495 "ideally without manual entry"
+    - 0501 "stop its VPCs from reaching"
+    - 0505 "ideally without installing agents"
+    - 0508 "What should it implement?"
+    - 0511 "ideally with few connections to manage"
+  - card-0477: dropped "with its built-in user directory", which pointed at d1-0185.
+  - card-0483: trimmed the shared-responsibility clause that mirrored d1-0133.
+  - card-0484: the alternative note no longer claims that new buckets lack Block Public Access, since new buckets don't allow public access by default.
+- Risks:
+  - The bank uses common acronyms (IAM, VPC, IP, DNS, ARN) bare, by precedent. Only less common ones were expanded.
+  - Some alternatives name a question's answer, accepted by precedent (for example 0505's Flow Logs and Athena).
+  - Identity Center cards mildly hint at d1-0185.
+  - d1-0196 why-wrong b relies on Block Public Access for DynamoDB resource policies.
+- Checks:
+  - content:check (links on): 0 errors, 3 warnings. 2 bullets are under the question minimum, 11 under the concept-card minimum, and 10 have unequal question and card counts.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, 0.37, held), ok 515.
+  - Card adapter near-copy on the 44 cards, regenerated after the edits: reject 0, review 0, ok 44.
+  - npm test: 198 passed. The first two runs each had a timeout in tests/worker/exams.test.ts ("scores all-or-nothing", 5000 ms limit). That test takes 3.9–4.6 s on both this bundle and the base bundle, so the timeout is from timing, not content.
+- Counts: published 514 questions and 503 cards (was 472 and 472).
+
+## Batch O rework (2026-12-19, quill)
+
+- Reworked the 15 items Verity held; all stay draft (reviewer null), ids and createdAt kept.
+- saa-d1-0222: new item on Direct Connect maximum resiliency (separate devices at two locations; LAG, one-location pair and faster port as distractors). Near-copy now 0.28, ok.
+- saa-d1-0198: new item on 1.1.s4, centralized root access management (delete member-account root credentials, short-term privileged session for root-only tasks). Sources: id_root-enable-root-access, id_root-user, id_root-user-privileged-task.
+- Cards with a new alternative: 0475 (SCP attached per account), 0486 (hardware FIDO2 key; back now says passkey), 0489 (edit the role's policies or add an explicit deny), 0507 (back now S3 + Athena; alternatives CloudWatch Logs and Firehose), 0500 (network ACL on the endpoint subnet).
+- Cards rewritten on a decision that has a workable alternative: 0490 (AWS Config service-linked role vs custom role), 0491 (tag policy for approved values; alternative AWS Config required-tags, which also finds missing tags; back says tag policies skip untagged resources), 0492 (deny list vs allow list, front no longer asks for a definition), 0502 (front allows an inline appliance; alternative Gateway Load Balancer), 0512 (Session Manager; alternative EC2 Instance Connect Endpoint), 0513 (CloudFront to ALB: prefix list; alternatives secret header, VPC origin), 0515 (CloudHub; alternative Transit Gateway VPN attachments), 0518 (Lake Formation cross-account grants; alternative cross-account IAM role).
+- Risks: 0515's alternative rests on tgw-route-tables.html (VPN attachments associate and propagate), which does not say outright that office-to-office routing works. 0512 now overlaps d1-0216 (EC2 Instance Connect Endpoint) as an alternative. 0502's alternative is inline, so it is only valid because the front says "ideally".
+- Checks: content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 516 (d1-0222 0.28, d1-0198 0.24); card adapter near-copy on 13 changed cards reject 0, review 0, ok 13; npm test 16 files, 198 tests passed.
+
+## Batch O rework review (2026-12-19, verity)
+
+- Re-reviewed the 15 items from Quill's rework (37d69ae). Opened every cited AWS page (all HTTP 200). Published 1 question and 11 cards; held 1 question and 2 cards as draft.
+- Published: saa-d1-0222, cards 0475, 0486, 0489, 0491, 0492, 0500, 0502, 0507, 0513, 0515, 0518.
+- Sources changed (claims unchanged):
+  - 0475: orgs_manage_policies_scps_examples.html now only points to the GitHub examples and no longer shows LeaveOrganization. Replaced with orgs_best-practices_mgmt-acct.html ("attach an SCP at the root ... that denies the organizations:LeaveOrganization").
+  - 0486: added id_credentials_mfa.html ("phishing-resistant MFA such as passkeys and security keys"). The FIDO page alone does not say phishing-resistant.
+  - 0491: added tag-policies-orgs-evaluating-org-wide-compliance.html (compliance report across accounts).
+  - 0500: added create-interface-endpoint.html (the security group "must allow inbound HTTPS traffic").
+  - 0515: the alternative now cites how-transit-gateways-work.html. Its centralized-router example has VPN attachments associated with and propagating to the default route table, "therefore, all attachments can route packets to each other". tgw-route-tables.html did not say this.
+  - 0518: added regranting-shared-resources.html (the grantee's data lake administrator grants the shared resource to principals in its own account).
+- Flagged items:
+  - 0515: resolved by the source above.
+  - 0502: accepted. A Gateway Load Balancer fully meets the hard need (deep packet inspection of every packet, introduction.html). It misses only the "ideally" preference, which its note states. This matches the accepted "ideally" pattern (0476, 0479 and others).
+  - 0512: held (below).
+- Held as draft (3). Each fix is for Quill:
+  - saa-d1-0198 (1.1.s4): duplicates published saa-d1-0124. Both have the same scenario (remove long-term root credentials from member accounts, keep root-only tasks), the same answer (centralized root access), and the same SCP and Secrets Manager rotation distractors. Fix: rewrite from scratch on a 1.1.s4 decision the bank does not yet answer. These are already taken: Region SCP (0002), RCP (0135), Control Tower (0173), declarative policy (0199), root access (0124, 0192), delegated administrator (0183) and organization trail (0114). For example, an OU structure that separates production and sandbox accounts so each gets different SCPs.
+  - saa-card-0490 (1.1.s3): the alternative, a custom role that the client creates and maintains, fails the hard requirement in the front ("wants AWS to define and maintain ... with no policy for the client to write"). Fix: change the front to "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?" Keep the back and the alternative, which are supported by using-service-linked-roles.html ("only AWS Config can assume its roles") and iamrole-permissions.html.
+  - saa-card-0512 (1.2.s2): a same-topic giveaway, for three reasons:
+    - The front paraphrases published saa-d1-0216's stem (private subnets, no public IPs, no inbound SSH), and the alternative names its answer (EC2 Instance Connect Endpoint).
+    - The back ("Session Manager ... sessions can be logged") is published saa-d1-0161's answer.
+    - The note's "no session logging of its own" is not on connect-using-eice.html.
+    - Fix: rewrite on another 1.2.s2 subnet-segmentation decision with no Session Manager or EC2 Instance Connect Endpoint, not answered by d1-0126, 0149, 0161, 0218 or 0219 or by cards 0157, 0275, 0320 or 0511. For example, an internal load balancer in private subnets for an internal-only tier, with a sourced, workable alternative.
+- Risks:
+  - d1-0222 tests Direct Connect resiliency under 1.2.s4 ("securing external connections"). The fit is loose, but it follows d1-0223 (Direct Connect failover to VPN).
+  - 0486 back's "checks the website's address" (origin binding) is true of FIDO2 but not stated on the cited AWS pages.
+  - 0507 and 0515 cost comparisons are not sourced.
+- Checks:
+  - content:check (links on, after content:bundle): 0 errors, 3 warnings. Of 189 bullets, 1 is under the question minimum, 2 are under the concept-card minimum, and 3 have unequal counts.
+  - content:nearcopy: reject 0, review 0, ok 516 (d1-0222 0.281, d1-0198 0.241).
+  - Card adapter near-copy on the 13 changed cards (.local/tmp/cardnc13): reject 0, review 0, ok 13.
+  - npm test: 16 files, 198 tests passed (26.4 s).
+- Counts: published 515 questions and 514 cards (was 514 and 503).

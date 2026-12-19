@@ -1,0 +1,19 @@
+id: saa-card-0481
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.k4"
+type: scenario
+front: "A client wants its IAM users to call Amazon Simple Storage Service (Amazon S3) only from the corporate network's public Internet Protocol (IP) address range. What should it add to the users' IAM policy?"
+back: "A Condition element with the aws:SourceIp condition key set to the corporate range. It does not apply to requests that come through a virtual private cloud (VPC) endpoint, which use aws:SourceVpce or aws:SourceVpc instead."
+hint: null
+services: ["IAM", "Amazon S3"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"]
+compares: []
+alternatives:
+  - answer: "A bucket policy condition on aws:SourceVpce, when users reach the bucket through a virtual private cloud (VPC) endpoint"
+    note: "Works for traffic over an endpoint, such as from an office connected with AWS Direct Connect, but needs the endpoint set up."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

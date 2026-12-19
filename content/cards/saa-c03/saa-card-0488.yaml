@@ -1,0 +1,19 @@
+id: saa-card-0488
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.s2"
+type: scenario
+front: "A finance team needs access to billing information only, and the client wants the least effort to give it. What should it implement?"
+back: "An AWS managed policy for the job function, such as the Billing policy, attached to the finance team's group. AWS keeps these policies up to date as services change."
+hint: null
+services: ["IAM"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions.html"]
+compares: []
+alternatives:
+  - answer: "A customer managed policy written by the client"
+    note: "Fits exactly, but the client must write it and update it when billing permissions change."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

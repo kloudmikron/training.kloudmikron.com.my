@@ -11718,6 +11718,965 @@
      "source": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0475",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client wants to make sure the administrators of its member accounts cannot take their accounts out of the organization. What should it implement?",
+   "back": "A service control policy (SCP) that denies the organizations:LeaveOrganization action, attached to the organization root or to an organizational unit (OU). SCPs limit what users and roles in member accounts can do.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "The same SCP attached directly to each member account",
+     "note": "Same protection, but the policy must be attached again for every new account instead of being inherited from the root or OU.",
+     "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_policies_attach.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0476",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations",
+    "AWS Backup"
+   ],
+   "type": "scenario",
+   "front": "A client wants every account in an organizational unit (OU) to back up resources that carry a certain tag on the same schedule, ideally enforced by a central team. What should it implement?",
+   "back": "An AWS Organizations backup policy attached to the organizational unit (OU). It applies the same AWS Backup plan to the matching resources in every account under that OU, including accounts added later.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Backup plan created separately in each account",
+     "note": "No organization policy needed, but each account's administrators must keep the plans consistent.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0477",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS IAM Identity Center"
+   ],
+   "type": "scenario",
+   "front": "A client uses IAM Identity Center and wants every workforce user to prove a second factor at each sign-in. What should it configure?",
+   "back": "The multi-factor authentication (MFA) settings in IAM Identity Center, set to require MFA every time users sign in. Users can register an authenticator app, a security key or a built-in authenticator.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-mfa.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An external identity provider that enforces multi-factor authentication (MFA), set as the identity source",
+     "note": "MFA moves to that provider and its own setup, and IAM Identity Center no longer holds the users.",
+     "source": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0478",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS STS",
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client has its own custom sign-in system that supports neither Security Assertion Markup Language (SAML) nor OpenID Connect (OIDC). After a user signs in, the system must give the user temporary AWS access. What should the client build?",
+   "back": "A custom identity broker. After it authenticates the user, it calls AWS Security Token Service (AWS STS) for temporary credentials, or builds a sign-in URL for the AWS Management Console.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Change the sign-in system to a SAML 2.0 identity provider",
+     "note": "No custom broker code, but the sign-in system has to be replaced or changed.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0479",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Outposts"
+   ],
+   "type": "scenario",
+   "front": "A client's factory needs AWS compute and storage ideally inside its own building, so machines get low-latency responses, and it wants the same AWS APIs and tools as in the Region. What should it use?",
+   "back": "AWS Outposts. AWS delivers, installs and manages racks of AWS infrastructure in the client's facility, and they work as an extension of the AWS Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Local Zone",
+     "note": "No hardware to host and it is near a large city, but it is not inside the client's building.",
+     "source": "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0480",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Regions",
+    "Amazon Route 53"
+   ],
+   "type": "scenario",
+   "front": "A client wants its application to recover if a whole AWS Region fails, ideally with little downtime. What should it implement?",
+   "back": "A second AWS Region with the workload running or ready to start, and failover to it, for example with Amazon Route 53 health checks. Multi-Availability Zone alone does not cover a Region failure.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Backups copied to a second Region and restored when needed",
+     "note": "Lowest cost, but recovery is slower and the service stays down until the restore finishes.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0481",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants its IAM users to call Amazon Simple Storage Service (Amazon S3) only from the corporate network's public Internet Protocol (IP) address range. What should it add to the users' IAM policy?",
+   "back": "A Condition element with the aws:SourceIp condition key set to the corporate range. It does not apply to requests that come through a virtual private cloud (VPC) endpoint, which use aws:SourceVpce or aws:SourceVpc instead.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A bucket policy condition on aws:SourceVpce, when users reach the bucket through a virtual private cloud (VPC) endpoint",
+     "note": "Works for traffic over an endpoint, such as from an office connected with AWS Direct Connect, but needs the endpoint set up.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0482",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A new team needs working access to AWS quickly, and its exact permissions are not known yet. What does AWS recommend?",
+   "back": "Start with AWS managed policies for job functions, then narrow to customer managed policies that grant only the services and actions the team actually uses, as the team's needs become clear.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Write custom least-privilege policies from the start",
+     "note": "Tightest result, but you must know the exact actions and resources in advance, and it takes longer.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0483",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "scenario",
+   "front": "A client wants to run a database while taking on the least responsibility for host and database software patching. Which option best fits?",
+   "back": "A fully managed serverless database such as Amazon DynamoDB. AWS operates the hosts and the database software.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon Relational Database Service (Amazon RDS)",
+     "note": "AWS patches the host and the engine, but the client picks the instance size and the maintenance window.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0484",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants none of its Amazon Simple Storage Service (Amazon S3) buckets to become public through a mistaken bucket policy or access control list (ACL). AWS secures the storage infrastructure. What must the client turn on?",
+   "back": "S3 Block Public Access at the account level. Configuring access to the data is the client's side of the shared responsibility model.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "S3 Block Public Access on each bucket",
+     "note": "Same protection, but it is set bucket by bucket, so anyone allowed to change a bucket's setting can turn it off for that bucket.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0485",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client's application uses an IAM user access key, and the client wants to replace it without any downtime. What should it implement?",
+   "back": "Create a second access key, update the application to use it, check that the old key is no longer used, then deactivate and delete the old key. An IAM user can have two access keys at the same time.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An IAM role assumed by the application",
+     "note": "No keys to rotate at all, but the application must run where it can use a role, such as on AWS compute.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0486",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client wants its administrators to sign in with a method that resists phishing attacks. Which type of multi-factor authentication (MFA) device should it choose?",
+   "back": "A Fast Identity Online 2 (FIDO2) passkey stored in a built-in or synced authenticator. The passkey checks the website's address before answering, so a fake sign-in page cannot capture the response. An app code can still be typed into a fake page.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A hardware FIDO2 security key (a device-bound passkey)",
+     "note": "Also phishing-resistant, and the credential stays on the key, but each administrator needs a physical key bought and kept safe.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0487",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants each user to read and write only the S3 prefix that matches their own user name, using one policy for all users. What should it implement?",
+   "back": "One identity policy that uses the policy variable ${aws:username} in the S3 resource Amazon Resource Name (ARN). IAM replaces the variable with each user's name when it evaluates the request.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A separate policy for each user with their prefix written in",
+     "note": "No variables needed, but there are as many policies as users and each new user needs a new one.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0488",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A finance team needs access to billing information only, and the client wants the least effort to give it. What should it implement?",
+   "back": "An AWS managed policy for the job function, such as the Billing policy, attached to the finance team's group. AWS keeps these policies up to date as services change.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A customer managed policy written by the client",
+     "note": "Fits exactly, but the client must write it and update it when billing permissions change.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0489",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "IAM",
+    "AWS STS"
+   ],
+   "type": "scenario",
+   "front": "A client suspects a role's temporary credentials have leaked and wants them to stop working immediately, without deleting the role. What should it do?",
+   "back": "Use Revoke active sessions on the role in IAM. This attaches a policy that denies the role to any session issued before that moment. New sessions made after it work normally.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Edit the role's identity-based policies to remove its permissions, or add an explicit deny",
+     "note": "Stops the leaked credentials, but it also blocks legitimate new sessions until the permissions are restored, and a resource-based policy that allows the role needs its own explicit deny.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0491",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client wants every CostCenter tag in its organization to use only approved values, with non-compliant values reported per account. What should it implement?",
+   "back": "A tag policy in AWS Organizations that defines the CostCenter key and its allowed values, attached to the organization root or an organizational unit (OU). Tag policies do not evaluate resources that have no tags, so a missing CostCenter tag needs a separate check.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html",
+    "https://docs.aws.amazon.com/tag-editor/latest/userguide/tag-policies-orgs-evaluating-org-wide-compliance.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Config required-tags rule that lists the approved CostCenter values",
+     "note": "Also finds resources that lack the tag, but it only reports and does not prevent incorrect tags, and it must be deployed to every account (for example with an organization conformance pack).",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0492",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "scenario",
+   "front": "A client wants to block a few risky actions in all its accounts, ideally while every other service stays usable with little upkeep as AWS adds new ones. Which service control policy (SCP) strategy fits?",
+   "back": "A deny list. The FullAWSAccess policy stays attached and extra SCPs deny the specific actions. New services work with no change, because only the named actions are blocked.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An allow list that removes FullAWSAccess and allows only named services",
+     "note": "Blocks the risky actions by never allowing them, with the tightest control, but every service the teams need must be allowed by name and kept up to date.",
+     "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0493",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon ECR"
+   ],
+   "type": "scenario",
+   "front": "A client wants a team in another account to pull container images from its Amazon Elastic Container Registry (Amazon ECR) repository, without creating users. What should it implement?",
+   "back": "A repository policy on the Amazon ECR repository that allows the other account's principals to pull images. The other account also needs an identity policy that allows the pull actions.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Copy the images into the other account's repository with replication",
+     "note": "No access across accounts is needed after the copy, but it stores a second copy and replication must be set up.",
+     "source": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0494",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Secrets Manager",
+    "AWS KMS"
+   ],
+   "type": "scenario",
+   "front": "A client wants an application in another account to read a secret, and the secret is encrypted with a customer managed key. What must it set up?",
+   "back": "A resource policy on the secret that allows the other account, and a key policy on the customer managed AWS Key Management Service (AWS KMS) key that allows the same principal to decrypt. The AWS managed key cannot be shared across accounts.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A copy of the secret created in the other account",
+     "note": "No cross-account policy, but the copy must be updated each time the secret changes.",
+     "source": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0495",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS IAM Identity Center"
+   ],
+   "type": "scenario",
+   "front": "A client's external identity provider holds all its users and groups, and it wants new and removed users to appear in IAM Identity Center, ideally without manual entry. What should it enable?",
+   "back": "Automatic provisioning with System for Cross-domain Identity Management (SCIM). The identity provider pushes user and group changes to IAM Identity Center, so there is no manual user entry.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Manual creation of each user in IAM Identity Center",
+     "note": "No setup needed, but every joiner and leaver must be changed by hand and may be missed.",
+     "source": "https://docs.aws.amazon.com/singlesignon/latest/userguide/addusers.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0496",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon FSx",
+    "AWS Directory Service"
+   ],
+   "type": "scenario",
+   "front": "A client's Windows users need shared file storage over Server Message Block (SMB) that honours their Active Directory permissions. What should it implement?",
+   "back": "Amazon FSx for Windows File Server joined to AWS Managed Microsoft Active Directory (AD) or to the client's own Active Directory. Users and permissions come from the directory.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/aws-ad-integration-fsxW.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Windows file server on Amazon EC2 joined to the domain",
+     "note": "Familiar and fully controllable, but the client patches, backs up and sizes the server itself.",
+     "source": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/launching_instance.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0497",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Systems Manager"
+   ],
+   "type": "scenario",
+   "front": "A client wants one application's parameters under a path so it can allow the application's role to read only that path. What should it implement?",
+   "back": "Hierarchical Parameter Store names such as /app1/prod/db-url, and an IAM policy that allows ssm:GetParametersByPath on /app1/prod/*. The role can then read only parameters under that path.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-hierarchies.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Flat parameter names with an IAM policy that lists every name",
+     "note": "Works for a few parameters, but the policy must change whenever a parameter is added.",
+     "source": "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-setting-up.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0498",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Secrets Manager",
+    "AWS CloudFormation"
+   ],
+   "type": "scenario",
+   "front": "A client's AWS CloudFormation template creates a database and its application, and the template must pass a stored password without writing it in the template. What should it use?",
+   "back": "A dynamic reference to Secrets Manager, such as {{resolve:secretsmanager:MySecret:SecretString:password}}. CloudFormation fetches the value when it deploys, so the template holds no secret.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A template parameter with NoEcho set to true",
+     "note": "Hides the value in outputs and the console, but the user must type it at each deployment.",
+     "source": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0499",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client's instances in a private subnet use Internet Protocol version 6 (IPv6) and must start connections to the internet, but the internet must not start connections to them. What should it implement?",
+   "back": "An egress-only internet gateway, with a route for ::/0 to it in the private subnet's route table. A network address translation (NAT) gateway is for IPv4 only.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An internet gateway with security group rules that block inbound",
+     "note": "Simple to set up, but the instances become reachable from the internet if a rule is wrong.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0500",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS PrivateLink",
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client wants to limit which instances in a VPC can use an interface endpoint for a service. What should it use?",
+   "back": "A security group attached to the interface endpoint. Its inbound rules choose which sources can reach the endpoint's network interfaces on port 443.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/interface-endpoints.html",
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A network ACL on the endpoint's subnet that allows port 443 only from the approved instances' subnets",
+     "note": "Works because the endpoint network interfaces sit in that subnet, but it filters by subnet range, is stateless, and cannot name individual instances.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0501",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Route 53",
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client wants to stop its VPCs from reaching domains known to be malicious. What should it implement?",
+   "back": "Amazon Route 53 Resolver DNS Firewall with rule groups that block or alert on listed domains, associated with the VPCs. It filters outbound Domain Name System (DNS) queries that go through the Route 53 Resolver.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A network ACL that blocks the addresses of those domains",
+     "note": "No new service, but the addresses change and the rule blocks only by IP address, not by name.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0502",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client wants a security appliance to run deep packet inspection on an instance's network traffic, ideally without the appliance sitting in the live traffic path. What should it use?",
+   "back": "VPC Traffic Mirroring. It copies traffic from the instance's elastic network interface to a target, such as a Network Load Balancer or another interface, for out-of-band analysis.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Gateway Load Balancer that sends the traffic through the appliance fleet",
+     "note": "Gives the appliance every packet and scales it, but the appliance sits in the live traffic path, so its failure or delay affects the workload.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0503",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Cognito",
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client's Representational State Transfer (REST) application programming interface (API) on Amazon API Gateway must accept calls only from users signed in through an Amazon Cognito user pool. What should it configure?",
+   "back": "A Cognito user pool authorizer on the API Gateway REST API. The client app sends the ID or access token, and API Gateway validates it before the request reaches the backend.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A Lambda authorizer that validates the token in code",
+     "note": "Handles any token format, but the client writes and runs the validation function.",
+     "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0504",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Cognito"
+   ],
+   "type": "scenario",
+   "front": "A client wants to put its users into groups such as admins and readers in a Cognito user pool, and let its app see the group in the token. What should it use?",
+   "back": "User pool groups. Cognito adds the cognito:groups claim to the tokens, so the app can allow or deny actions by group. A group can also carry an IAM role.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A custom attribute for the role of each user",
+     "note": "Simple to add, but the app must trust the value and users can edit it if write access is allowed.",
+     "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0505",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon GuardDuty"
+   ],
+   "type": "scenario",
+   "front": "A client wants to detect unusual activity such as an instance contacting a known bad address, ideally without installing agents or turning on logs itself. What should it use?",
+   "back": "Amazon GuardDuty. It analyses CloudTrail events, VPC Flow Logs and Domain Name System (DNS) logs from its own independent data streams, so the client does not need to enable or store those logs for the service.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Custom queries over VPC Flow Logs in Amazon Athena",
+     "note": "Full control over the rules, but the client must turn on, store and query the logs and write the detections.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/vpc-flow-logs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0506",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Inspector",
+    "AWS Lambda"
+   ],
+   "type": "scenario",
+   "front": "A client wants to know whether the code dependencies in its Lambda functions have known vulnerabilities, with scanning that starts on its own. What should it turn on?",
+   "back": "Amazon Inspector Lambda standard scanning. It finds package vulnerabilities in function code and layers and rescans when functions or new vulnerability data change.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/inspector/latest/user/scanning-lambda.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A scan job in the build pipeline using an open source tool",
+     "note": "Checks code before deployment, but the client maintains the tool and it does not rescan deployed functions.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0507",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS WAF",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants to analyse which requests its web access control list (web ACL) blocked and why, and keep the data for audits. What should it turn on?",
+   "back": "AWS WAF logging to Amazon S3, then query the logs with Amazon Athena. Each log record lists the request details, the rule that matched and the action taken, and S3 keeps them cheaply for audits.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/logging-s3.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS WAF logging to Amazon CloudWatch Logs, searched with CloudWatch Logs Insights",
+     "note": "Quick to search and set up, with a retention setting for audits, but long retention costs more than S3.",
+     "source": "https://docs.aws.amazon.com/waf/latest/developerguide/logging-cw-logs.html"
+    },
+    {
+     "answer": "AWS WAF logging through Amazon Data Firehose to a security analytics tool",
+     "note": "Streams records to a tool the team already uses, but it adds a delivery stream and the tool to manage.",
+     "source": "https://docs.aws.amazon.com/waf/latest/developerguide/logging-kinesis.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0508",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS WAF",
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client wants to protect an Amazon API Gateway REST application programming interface (API) from common web exploits. What should it implement?",
+   "back": "Associate a web access control list (web ACL) with the API Gateway stage. AWS WAF also supports Application Load Balancers, CloudFront distributions, AWS AppSync, Amazon Cognito user pools and AWS App Runner.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Code in the backend that checks each request",
+     "note": "No new service, but each backend must carry the checks and the requests still use backend capacity.",
+     "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/security.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0509",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client's instance in one subnet cannot reach a database in another, and it does not know which security group, network access control list (network ACL) or route is the cause. What should it use to find out?",
+   "back": "VPC Reachability Analyzer. It analyses the configuration between a source and a destination and names the component that blocks the path, without sending any traffic.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Checking each security group, network ACL and route table by hand",
+     "note": "No extra tool or cost, but it is slow and a rule is easy to miss.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0510",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client wants to find resources in its VPCs that can be reached from the internet by mistake. What should it use?",
+   "back": "Network Access Analyzer. It checks network access paths against a scope the client defines, such as paths from an internet gateway to resources, and lists each path that is found.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A review of the security group rules in each account",
+     "note": "Simple, but it checks only one layer of the configuration and misses routes and network ACLs.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0511",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Transit Gateway",
+    "Amazon VPC"
+   ],
+   "type": "scenario",
+   "front": "A client has 20 VPCs in one Region that must all reach each other, ideally with few connections to manage. What should it implement?",
+   "back": "AWS Transit Gateway with each VPC attached. It works as a regional hub, so each VPC needs one attachment instead of a peering connection to every other VPC.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "VPC peering between every pair of VPCs",
+     "note": "No hub to pay for, but 20 VPCs need 190 connections and peering is not transitive.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0513",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon CloudFront",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client's internet-facing Application Load Balancer sits behind Amazon CloudFront, and the client wants it to accept requests only from CloudFront. What should it implement?",
+   "back": "Allow only the AWS-managed prefix list for CloudFront in the load balancer's security group. Only CloudFront origin-facing addresses can then connect to the load balancer.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A secret custom header that CloudFront adds, with a listener rule that forwards only requests carrying it",
+     "note": "Checks each request rather than the source address, but the header value must be kept secret and rotated.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+    },
+    {
+     "answer": "An internal Application Load Balancer in private subnets used as a CloudFront VPC origin",
+     "note": "The load balancer has no public endpoint at all, but it needs a VPC origin and a private-subnet design.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0514",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Secrets Manager"
+   ],
+   "type": "scenario",
+   "front": "A client's application keeps a database password in its source code, and the client wants to remove it and rotate it on a schedule. What should it implement?",
+   "back": "Move the password to AWS Secrets Manager and turn on automatic rotation. The application fetches the current value at run time, so a rotation needs no code change.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Store the password in an encrypted file and update it manually",
+     "note": "Cheap and simple, but rotation is a manual job and the application must be redeployed.",
+     "source": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0515",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Site-to-Site VPN"
+   ],
+   "type": "scenario",
+   "front": "A client has several branch offices that each have a virtual private network (VPN) connection to AWS, and wants the offices to reach each other through AWS as well. What should it implement?",
+   "back": "AWS VPN CloudHub. Several customer gateways connect to one virtual private gateway, each with its own Border Gateway Protocol (BGP) autonomous system number, and the offices route to each other through the gateway.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPN_CloudHub.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A VPN attachment per office on a transit gateway, with the attachments associated with and propagating to a shared transit gateway route table",
+     "note": "Scales to many offices and also connects VPCs, but a transit gateway adds hourly and data processing charges.",
+     "source": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0516",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Site-to-Site VPN",
+    "AWS Global Accelerator"
+   ],
+   "type": "scenario",
+   "front": "A client's Site-to-Site virtual private network (VPN) over the internet is slow and unstable, and it wants better performance without buying Direct Connect. What can it turn on?",
+   "back": "An accelerated Site-to-Site virtual private network (VPN). Traffic enters the AWS global network at the nearest edge location through AWS Global Accelerator and travels on that network. It needs a transit gateway.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A standard VPN with the lowest-latency Region chosen",
+     "note": "No extra cost, but the traffic still crosses the public internet for the full distance.",
+     "source": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0517",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS CloudTrail",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants to know who read objects in a specific S3 bucket, which is not recorded by default. What should it enable?",
+   "back": "CloudTrail data events for that S3 bucket. Management events are on by default, but object-level operations such as GetObject need data events and cost extra.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "S3 server access logging",
+     "note": "Cheaper and delivers logs to a bucket, but it is best effort and the records are not as reliable for audits.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0518",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Lake Formation",
+    "Amazon Athena"
+   ],
+   "type": "scenario",
+   "front": "A client wants a partner AWS account to query some tables of its data lake with Amazon Athena, without copying any data. What should it implement?",
+   "back": "AWS Lake Formation cross-account grants. The client grants Lake Formation permissions on the tables to the partner account, and Lake Formation shares them through AWS Resource Access Manager (AWS RAM). The partner then grants them on to its own users.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html",
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/regranting-shared-resources.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A cross-account IAM role in the client's account with Amazon S3 and AWS Glue permissions, which the partner assumes",
+     "note": "Needs no Lake Formation setup, but the partner's queries run under the client's role, and access is controlled in IAM and S3 policies instead of table grants.",
+     "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+    }
+   ]
   }
  ]
 }

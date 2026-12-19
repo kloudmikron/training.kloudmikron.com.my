@@ -1,0 +1,19 @@
+id: saa-card-0512
+deck: "SAA-C03/d1/AWS Systems Manager"
+bullet: "1.2.s2"
+type: scenario
+front: "A client's engineers need a shell on instances in private subnets that have no public IP addresses, and the client does not want to open inbound SSH ports. What should it implement?"
+back: "AWS Systems Manager Session Manager. Access is controlled by IAM, sessions can be logged, and no inbound port or bastion host is needed. The instances need the SSM Agent and a route to Systems Manager, such as VPC endpoints."
+hint: null
+services: ["AWS Systems Manager", "Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"]
+compares: []
+alternatives:
+  - answer: "An Amazon EC2 Instance Connect Endpoint in the VPC"
+    note: "Needs no agent and no public IP, and uses IAM and security groups, but it covers SSH and RDP connections only and has no session logging of its own."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-using-eice.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

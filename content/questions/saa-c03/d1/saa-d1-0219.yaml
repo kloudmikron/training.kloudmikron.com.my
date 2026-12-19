@@ -1,0 +1,40 @@
+id: "saa-d1-0219"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.s2"
+services:
+  - "Amazon VPC"
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company is deploying an Amazon RDS for MySQL Multi-AZ DB instance in a VPC. The VPC has three private subnets, all in the same Availability Zone. The deployment fails. Which change will fix the problem?"
+options:
+  - id: "a"
+    text: "Add subnets in at least two different Availability Zones to the DB subnet group"
+  - id: "b"
+    text: "Attach an internet gateway to the VPC"
+  - id: "c"
+    text: "Move the DB instance into a public subnet"
+  - id: "d"
+    text: "Add a NAT gateway to each private subnet"
+correct:
+  - "a"
+explanation: "A DB subnet group for Multi-AZ must have subnets in at least two Availability Zones, so RDS can place the standby in a different zone. All the existing subnets are in one zone, so the deployment fails."
+whyWrong:
+  b: "RDS does not need an internet gateway, and a database should not be exposed to the internet."
+  c: "A public subnet does not add a second Availability Zone, and it would increase exposure."
+  d: "NAT gateways give outbound access. They do not change the number of Availability Zones in the subnet group."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"
+tags:
+  - "db-subnet-group"
+  - "multi-az"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

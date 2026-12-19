@@ -1,0 +1,41 @@
+id: "saa-d1-0205"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.2"
+bullet: "1.2.k1"
+services:
+  - "AWS Secrets Manager"
+  - "AWS Regions"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores database credentials in AWS Secrets Manager in us-east-1. The company is building a disaster recovery environment in us-west-2. The application there must use the same credentials, and rotation in the primary Region must update the copy automatically. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Run a scheduled Lambda function that copies the secret to us-west-2 every night"
+  - id: "b"
+    text: "Replicate the secret to us-west-2 by using Secrets Manager multi-Region secret replication"
+  - id: "c"
+    text: "Export the secret value to an Amazon S3 bucket and enable cross-Region replication"
+  - id: "d"
+    text: "Create a second secret in us-west-2 and update it by hand after each rotation"
+correct:
+  - "b"
+explanation: "Secrets Manager can replicate a secret to other Regions. The replica is kept in sync, including when the primary secret rotates, so the disaster recovery (DR) environment always has the current value with no code to run."
+whyWrong:
+  a: "This needs code to write, schedule and monitor, and the copy can be out of date until the next run."
+  c: "Storing a secret value in S3 puts a credential in an object store, and it adds a manual export step."
+  d: "Manual updates are error-prone and can leave the DR credentials out of date after a rotation."
+sources:
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"
+tags:
+  - "secrets-manager"
+  - "replication"
+  - "dr"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

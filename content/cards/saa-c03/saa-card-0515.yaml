@@ -1,0 +1,19 @@
+id: saa-card-0515
+deck: "SAA-C03/d1/AWS Site-to-Site VPN"
+bullet: "1.2.s4"
+type: scenario
+front: "A client has several branch offices that each have a virtual private network (VPN) connection to AWS, and wants the offices to reach each other through AWS as well. What should it implement?"
+back: "AWS VPN CloudHub. Several customer gateways connect to one virtual private gateway, each with its own Border Gateway Protocol (BGP) autonomous system number, and the offices route to each other through the gateway."
+hint: null
+services: ["AWS Site-to-Site VPN"]
+sources: ["https://docs.aws.amazon.com/vpn/latest/s2svpn/VPN_CloudHub.html"]
+compares: []
+alternatives:
+  - answer: "A VPN attachment per office on a transit gateway, with the attachments associated with and propagating to a shared transit gateway route table"
+    note: "Scales to many offices and also connects VPCs, but a transit gateway adds hourly and data processing charges."
+    source: "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

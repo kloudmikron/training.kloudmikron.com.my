@@ -1,0 +1,19 @@
+id: saa-card-0503
+deck: "SAA-C03/d1/Amazon Cognito"
+bullet: "1.2.k4"
+type: scenario
+front: "A client's Representational State Transfer (REST) application programming interface (API) on Amazon API Gateway must accept calls only from users signed in through an Amazon Cognito user pool. What should it configure?"
+back: "A Cognito user pool authorizer on the API Gateway REST API. The client app sends the ID or access token, and API Gateway validates it before the request reaches the backend."
+hint: null
+services: ["Amazon Cognito", "Amazon API Gateway"]
+sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html"]
+compares: []
+alternatives:
+  - answer: "A Lambda authorizer that validates the token in code"
+    note: "Handles any token format, but the client writes and runs the validation function."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

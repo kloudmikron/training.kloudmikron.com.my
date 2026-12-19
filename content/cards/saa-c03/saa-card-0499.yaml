@@ -1,0 +1,19 @@
+id: saa-card-0499
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.k2"
+type: scenario
+front: "A client's instances in a private subnet use Internet Protocol version 6 (IPv6) and must start connections to the internet, but the internet must not start connections to them. What should it implement?"
+back: "An egress-only internet gateway, with a route for ::/0 to it in the private subnet's route table. A network address translation (NAT) gateway is for IPv4 only."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"]
+compares: []
+alternatives:
+  - answer: "An internet gateway with security group rules that block inbound"
+    note: "Simple to set up, but the instances become reachable from the internet if a rule is wrong."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

@@ -1,0 +1,43 @@
+id: "saa-d1-0196"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s3"
+services:
+  - "IAM"
+  - "AWS STS"
+  - "AWS Lambda"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A Lambda function in account A must write items to an Amazon DynamoDB table in account B. The function runs in a private subnet and is invoked by Amazon EventBridge every minute. The company wants the function to use temporary credentials and no long-term access keys. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an IAM user in account B, store its access keys in the function's environment variables, and use them to call DynamoDB"
+  - id: "b"
+    text: "Make the DynamoDB table public so that any account can write to it"
+  - id: "c"
+    text: "Create a role in account B with the DynamoDB permissions and a trust policy for the function's execution role, and have the function assume it by using AWS STS"
+  - id: "d"
+    text: "Copy the table to account A each hour and write to the copy"
+correct:
+  - "c"
+explanation: "The function's execution role calls sts:AssumeRole on a role in account B. The role's trust policy names the execution role as a trusted principal, and its permissions policy allows the DynamoDB actions. The function then uses temporary credentials, so no long-term keys exist."
+whyWrong:
+  a: "This stores long-term access keys in environment variables, which the company wants to avoid."
+  b: "DynamoDB tables cannot be made public like this, and an open table would be insecure."
+  d: "Copying the table does not let the function write to the original table, and the data would be out of date."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+tags:
+  - "cross-account"
+  - "sts"
+  - "assume-role"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

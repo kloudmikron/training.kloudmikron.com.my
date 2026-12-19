@@ -1,0 +1,41 @@
+id: "saa-d1-0199"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.s4"
+services:
+  - "AWS Organizations"
+  - "Amazon EC2"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company wants to make sure that no account in its organization can make an Amazon EBS snapshot or Amazon Machine Image (AMI) public. The company wants the setting enforced by the service itself, and it wants new accounts included. The company does not want to write policy statements for each API call. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an SCP that denies ec2:ModifySnapshotAttribute and ec2:ModifyImageAttribute"
+  - id: "b"
+    text: "Create a declarative policy that turns on block public access for EBS snapshots and AMIs, and attach it to the organization root"
+  - id: "c"
+    text: "Create an AWS Config rule in each account and run an AWS Lambda function to make public items private"
+  - id: "d"
+    text: "Create a tag policy that requires a Public tag with the value false"
+correct:
+  - "b"
+explanation: "Declarative policies in AWS Organizations set the desired state of a service's baseline configuration, such as block public access for snapshots or AMIs. The service enforces the setting across the accounts, including new ones, even when the service adds new APIs."
+whyWrong:
+  a: "This blocks all changes to these attributes, including legitimate private sharing, and it is a list of API calls the company must keep up to date."
+  c: "This detects and fixes after the item is already public, and the company must build and run the rule and function in every account."
+  d: "Tag policies enforce tag keys and values. They do not change whether a snapshot or an AMI is public."
+sources:
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative_policies.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ec2_syntax.html"
+tags:
+  - "declarative-policy"
+  - "block-public-access"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

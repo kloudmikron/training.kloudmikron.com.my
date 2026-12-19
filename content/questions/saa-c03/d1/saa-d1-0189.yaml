@@ -1,0 +1,42 @@
+id: "saa-d1-0189"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k4"
+services:
+  - "IAM"
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "An application on an Amazon EC2 instance reads objects from an Amazon S3 bucket. A developer stored the access keys of an IAM user in a file on the instance. A security review requires the application to follow AWS best practices for credentials. Which solution will meet this requirement?"
+options:
+  - id: "a"
+    text: "Encrypt the file that holds the access keys by using AWS KMS and decrypt it when the application starts"
+  - id: "b"
+    text: "Move the access keys into environment variables and rotate them manually every 90 days"
+  - id: "c"
+    text: "Add the access keys to the instance user data so that the application loads them at launch"
+  - id: "d"
+    text: "Create an IAM role with the required S3 permissions and attach it to the instance through an instance profile"
+correct:
+  - "d"
+explanation: "An IAM role attached through an instance profile gives the application temporary credentials that AWS rotates automatically. The application needs no stored long-term keys, and the role's policy can grant only the S3 permissions the application needs."
+whyWrong:
+  a: "The keys are still long-term credentials that the company must store, protect and rotate, and the application has to be able to decrypt them."
+  b: "The keys remain long-term credentials, and manual rotation is error-prone. Environment variables are easy to expose."
+  c: "User data is readable by anyone who can access the instance metadata, and the keys remain long-term credentials."
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+tags:
+  - "iam-roles"
+  - "instance-profile"
+  - "credentials"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

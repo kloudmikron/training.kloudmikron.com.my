@@ -1,0 +1,19 @@
+id: saa-card-0501
+deck: "SAA-C03/d1/Amazon Route 53"
+bullet: "1.2.k3"
+type: scenario
+front: "A client wants to stop its VPCs from reaching domains known to be malicious. What should it implement?"
+back: "Amazon Route 53 Resolver DNS Firewall with rule groups that block or alert on listed domains, associated with the VPCs. It filters outbound Domain Name System (DNS) queries that go through the Route 53 Resolver."
+hint: null
+services: ["Amazon Route 53", "Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html"]
+compares: []
+alternatives:
+  - answer: "A network ACL that blocks the addresses of those domains"
+    note: "No new service, but the addresses change and the rule blocks only by IP address, not by name."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

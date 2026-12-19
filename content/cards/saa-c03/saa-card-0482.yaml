@@ -1,0 +1,19 @@
+id: saa-card-0482
+deck: "SAA-C03/d1/IAM"
+bullet: "1.1.k4"
+type: scenario
+front: "A new team needs working access to AWS quickly, and its exact permissions are not known yet. What does AWS recommend?"
+back: "Start with AWS managed policies for job functions, then narrow to customer managed policies that grant only the services and actions the team actually uses, as the team's needs become clear."
+hint: null
+services: ["IAM"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"]
+compares: []
+alternatives:
+  - answer: "Write custom least-privilege policies from the start"
+    note: "Tightest result, but you must know the exact actions and resources in advance, and it takes longer."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

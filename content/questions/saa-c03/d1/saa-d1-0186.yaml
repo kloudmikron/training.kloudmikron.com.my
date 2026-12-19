@@ -1,0 +1,41 @@
+id: "saa-d1-0186"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.1"
+bullet: "1.1.k3"
+services:
+  - "AWS Wavelength"
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company is building a mobile gaming app for users on one telecommunications carrier's 5G network. The game servers run on Amazon EC2 instances and must respond to devices with single-digit millisecond latency. Traffic from the devices must reach the servers without leaving the carrier's network. The company wants to keep using the same AWS APIs and tools. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Run the instances in several Availability Zones of the nearest AWS Region and put Amazon CloudFront in front of them"
+  - id: "b"
+    text: "Run the instances in an AWS Local Zone in the nearest large city"
+  - id: "c"
+    text: "Run the instances in an AWS Wavelength Zone that is embedded in the carrier's network"
+  - id: "d"
+    text: "Install AWS Outposts racks in the company's data center and run the instances there"
+correct:
+  - "c"
+explanation: "AWS Wavelength Zones embed AWS compute and storage inside telecommunications providers' data centers at the edge of the 5G network. Traffic from 5G devices can reach the application without leaving the carrier's network, and the company uses the same EC2 APIs and tools."
+whyWrong:
+  a: "Traffic still travels from the carrier's network over the internet to the Region, so the latency target is not met. CloudFront caching also does not help dynamic game traffic."
+  b: "A Local Zone is close to a city, but device traffic still leaves the carrier network to reach it. It does not sit inside the carrier's network."
+  d: "Outposts runs AWS infrastructure in the company's own data center, which is not on the carrier's network, so it does not give the latency path that 5G devices need."
+sources:
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+tags:
+  - "wavelength"
+  - "edge"
+  - "latency"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

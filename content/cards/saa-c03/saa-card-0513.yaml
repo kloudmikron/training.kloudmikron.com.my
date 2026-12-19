@@ -1,0 +1,22 @@
+id: saa-card-0513
+deck: "SAA-C03/d1/Amazon CloudFront"
+bullet: "1.2.s3"
+type: scenario
+front: "A client's internet-facing Application Load Balancer sits behind Amazon CloudFront, and the client wants it to accept requests only from CloudFront. What should it implement?"
+back: "Allow only the AWS-managed prefix list for CloudFront in the load balancer's security group. Only CloudFront origin-facing addresses can then connect to the load balancer."
+hint: null
+services: ["Amazon CloudFront", "Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"]
+compares: []
+alternatives:
+  - answer: "A secret custom header that CloudFront adds, with a listener rule that forwards only requests carrying it"
+    note: "Checks each request rather than the source address, but the header value must be kept secret and rotated."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+  - answer: "An internal Application Load Balancer in private subnets used as a CloudFront VPC origin"
+    note: "The load balancer has no public endpoint at all, but it needs a VPC origin and a private-subnet design."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19
