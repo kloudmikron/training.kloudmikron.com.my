@@ -1,0 +1,41 @@
+id: "saa-d3-0253"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k5"
+services:
+  - "Amazon Aurora"
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon Aurora PostgreSQL cluster. Infrequent AWS Lambda functions run simple SQL statements against it. The team does not want to manage database connections, drivers or connection pools in the functions, and it wants the functions to call the database over HTTPS with credentials kept in AWS Secrets Manager. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Enable the RDS Data API on the Aurora cluster and call it from the functions"
+  - id: "b"
+    text: "Create an Amazon RDS Proxy and have each function open a pooled connection through a database driver"
+  - id: "c"
+    text: "Create a cross-Region read replica and connect to it from the functions"
+  - id: "d"
+    text: "Place Amazon ElastiCache between the functions and the cluster"
+correct:
+  - "a"
+explanation: "The RDS Data API gives Aurora a secure HTTP endpoint. It does not need a persistent connection, and it uses credentials stored in AWS Secrets Manager, so functions can run SQL without managing connections."
+whyWrong:
+  b: "A proxy still gives the functions database connections and drivers to manage, instead of an HTTPS call."
+  c: "A replica does not remove the need for connections or drivers."
+  d: "A cache does not provide an HTTPS interface to run SQL statements against Aurora."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html"
+tags:
+  - "aurora"
+  - "data-api"
+  - "lambda"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

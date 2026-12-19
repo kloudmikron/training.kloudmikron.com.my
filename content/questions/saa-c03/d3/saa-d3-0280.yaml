@@ -1,0 +1,43 @@
+id: "saa-d3-0280"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k2"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A VPC has public and private subnets. Application servers in a private subnet must download operating system patches from the internet, but the internet must not be able to start connections to them. Which combination of actions meets these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Add a route for 0.0.0.0/0 to an internet gateway in the private subnet's route table"
+  - id: "b"
+    text: "Create a NAT gateway in a public subnet"
+  - id: "c"
+    text: "Assign a public IP address to each application server"
+  - id: "d"
+    text: "Add a route for 0.0.0.0/0 to the NAT gateway in the private subnet's route table"
+  - id: "e"
+    text: "Create a NAT gateway in the private subnet"
+correct:
+  - "b"
+  - "d"
+explanation: "A public NAT gateway sits in a public subnet and sends traffic from the private subnet to the internet gateway. The private subnet's route table points internet-bound traffic to the NAT gateway, and instances cannot receive unsolicited inbound connections."
+whyWrong:
+  a: "This would make the subnet public, and the servers could receive connections that start on the internet."
+  c: "This exposes the servers and is not how a private subnet gets outbound-only access."
+  e: "A public NAT gateway must be in a public subnet so that its traffic reaches the internet gateway."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+tags:
+  - "vpc"
+  - "nat-gateway"
+  - "subnets"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

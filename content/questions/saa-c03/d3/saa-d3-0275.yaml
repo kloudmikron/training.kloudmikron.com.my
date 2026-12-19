@@ -1,0 +1,46 @@
+id: "saa-d3-0275"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s5"
+services:
+  - "Amazon CloudFront"
+  - "Amazon ElastiCache"
+  - "Amazon Aurora"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "An online store has two slow areas. Product images in an Amazon S3 bucket are downloaded by shoppers around the world. Personalized recommendations come from an expensive query against Amazon Aurora PostgreSQL, and the result for a shopper can be reused for a few minutes. Which combination of actions integrates caching for both areas? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Serve the images through an Amazon CloudFront distribution"
+  - id: "b"
+    text: "Use Amazon DynamoDB Accelerator (DAX) to cache the Aurora query results"
+  - id: "c"
+    text: "Add Aurora Replicas so that shoppers download images from them"
+  - id: "d"
+    text: "Use S3 Transfer Acceleration to cache the recommendation results"
+  - id: "e"
+    text: "Cache the recommendation results in Amazon ElastiCache with a short TTL"
+correct:
+  - "a"
+  - "e"
+explanation: "CloudFront caches static content such as images at edge locations close to shoppers. A cache-aside pattern with ElastiCache keeps the results of an expensive query in memory for a short time."
+whyWrong:
+  b: "DAX caches DynamoDB reads and cannot sit in front of Aurora."
+  c: "Aurora is a database and not a store for image files, and replicas do not cache images."
+  d: "Transfer Acceleration speeds up transfers to S3. It does not cache query results."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+tags:
+  - "caching"
+  - "cloudfront"
+  - "elasticache"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

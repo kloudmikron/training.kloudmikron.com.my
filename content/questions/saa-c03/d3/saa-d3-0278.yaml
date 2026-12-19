@@ -1,0 +1,42 @@
+id: "saa-d3-0278"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k1"
+services:
+  - "AWS Global Accelerator"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company serves an HTTP API from Application Load Balancers in two Regions. Customers' firewalls allow only fixed IP addresses, so the company needs a small set of static addresses that does not change. The company also wants traffic to move quickly to the other Region when one Region's endpoints are unhealthy. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon CloudFront distribution with the two load balancers as origins and a custom domain name"
+  - id: "b"
+    text: "Create an AWS Global Accelerator accelerator with the two load balancers as endpoints"
+  - id: "c"
+    text: "Create an Amazon Route 53 weighted record for each load balancer"
+  - id: "d"
+    text: "Assign an Elastic IP address to each load balancer"
+correct:
+  - "b"
+explanation: "Global Accelerator provides static IP addresses that act as a fixed entry point, and it routes traffic to healthy endpoints in the closest Region based on health and weights."
+whyWrong:
+  a: "CloudFront endpoints use changing addresses and cannot provide fixed IP addresses for a firewall allow list."
+  c: "DNS answers change with the load balancers' addresses, and failover depends on DNS caching."
+  d: "Application Load Balancers do not support Elastic IP addresses, and this would not fail over between Regions."
+sources:
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html"
+tags:
+  - "global-accelerator"
+  - "static-ip"
+  - "multi-region"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

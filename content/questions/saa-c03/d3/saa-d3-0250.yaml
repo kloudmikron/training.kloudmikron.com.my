@@ -1,0 +1,40 @@
+id: "saa-d3-0250"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k4"
+services:
+  - "Amazon DynamoDB"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A table in provisioned capacity mode stores items that are 8 KB each. The application performs 100 strongly consistent reads per second, each on one item. The company wants to provision enough read capacity for this load and no more. How many read capacity units (RCUs) should the company provision?"
+options:
+  - id: "a"
+    text: "100 RCUs"
+  - id: "b"
+    text: "400 RCUs"
+  - id: "c"
+    text: "800 RCUs"
+  - id: "d"
+    text: "200 RCUs"
+correct:
+  - "d"
+explanation: "One RCU is one strongly consistent read per second for an item up to 4 KB. An 8 KB item needs two RCUs for each read (8 KB divided by 4 KB). At 100 reads per second, 100 times 2 equals 200 RCUs."
+whyWrong:
+  a: "This would suit eventually consistent reads of items up to 4 KB, or half of the need here. Each 8 KB strongly consistent read uses two RCUs."
+  b: "This doubles the need. Each strongly consistent read uses one RCU for each 4 KB, rounded up, which is two for an 8 KB item."
+  c: "This is four times the need and would pay for unused capacity."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+tags:
+  - "dynamodb"
+  - "rcu"
+  - "capacity-planning"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

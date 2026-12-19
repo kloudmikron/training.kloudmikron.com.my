@@ -1,14 +1,17 @@
 id: saa-card-0562
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.k12"
-type: cloze
-front: "The maximum run time of one AWS Lambda invocation is {{c1::30 minutes}}. Work that takes longer needs another service, such as AWS Fargate or AWS Step Functions."
-back: "30 minutes (1,800 seconds). The timeout can be set from 1 second up to this limit."
+type: scenario
+front: "A client's processing step takes about 45 minutes for each item, which is longer than an AWS Lambda function can run. It wants to keep avoiding servers to manage. What should it use?"
+back: "AWS Fargate. It runs the step as a container task with no servers to manage, and Lambda's maximum timeout is 30 minutes (1,800 seconds)."
 hint: null
-services: ["AWS Lambda"]
-sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"]
+services: ["AWS Fargate", "AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html", "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"]
 compares: []
-alternatives: []
+alternatives:
+  - answer: "An AWS Step Functions Standard workflow that splits the work into steps"
+    note: "Standard workflows can run for up to one year, but every Lambda step must still finish within the Lambda timeout, so the work has to be divided."
+    source: "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
 status: draft
 author: quill
 reviewer: null

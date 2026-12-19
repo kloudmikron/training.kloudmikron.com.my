@@ -1,0 +1,42 @@
+id: "saa-d3-0269"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s3"
+services:
+  - "Amazon Aurora"
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a PostgreSQL application on Amazon RDS for PostgreSQL. As read traffic grows, the company wants replicas that share the same storage as the writer with little replica lag, storage that grows automatically, and a quick promotion of a replica if the writer fails. The company wants to keep PostgreSQL compatibility. Which engine choice meets these requirements?"
+options:
+  - id: "a"
+    text: "Amazon RDS for MySQL, with read replicas"
+  - id: "b"
+    text: "Amazon RDS for PostgreSQL, with a larger instance class"
+  - id: "c"
+    text: "Amazon DocumentDB, with a larger cluster"
+  - id: "d"
+    text: "Amazon Aurora PostgreSQL-Compatible Edition, with Aurora Replicas in the cluster"
+correct:
+  - "d"
+explanation: "Aurora PostgreSQL keeps PostgreSQL compatibility while the cluster volume is shared by the writer and all Aurora Replicas. The volume grows automatically, and a replica can be promoted if the writer fails."
+whyWrong:
+  a: "This changes the engine and the application, and RDS replicas keep their own copies of the data."
+  b: "A larger instance does not change how replicas receive data or add shared storage."
+  c: "DocumentDB is compatible with MongoDB and not PostgreSQL."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+tags:
+  - "aurora"
+  - "postgresql"
+  - "engine-choice"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

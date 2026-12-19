@@ -1,0 +1,40 @@
+id: "saa-d3-0281"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k2"
+services:
+  - "Amazon VPC"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A route table in a VPC has these routes: 10.0.0.0/16 local, 10.1.0.0/16 to a transit gateway, and 10.1.5.0/24 to a VPC peering connection. A server in the VPC sends a packet to 10.1.5.20. A network engineer wants to know which target the packet uses. Which target is correct?"
+options:
+  - id: "a"
+    text: "The VPC peering connection, because the 10.1.5.0/24 route is the most specific match"
+  - id: "b"
+    text: "The transit gateway, because it covers the whole 10.1.0.0/16 range"
+  - id: "c"
+    text: "The local route, because the packet stays inside the VPC"
+  - id: "d"
+    text: "Both targets, because AWS splits the traffic between the matching routes that overlap in the table"
+correct:
+  - "a"
+explanation: "AWS uses the most specific route that matches the destination, called the longest prefix match. The 10.1.5.0/24 route is more specific than 10.1.0.0/16, so the peering connection is used."
+whyWrong:
+  b: "A broader route is used only when no more specific route matches the destination."
+  c: "The local route covers only the VPC's own CIDR block, 10.0.0.0/16, and not 10.1.5.20."
+  d: "A route table uses one target for a destination. It does not split traffic between routes that overlap."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html"
+tags:
+  - "vpc"
+  - "routing"
+  - "longest-prefix"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

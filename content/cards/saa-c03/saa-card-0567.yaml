@@ -1,12 +1,12 @@
 id: saa-card-0567
 deck: "SAA-C03/d2/Amazon Aurora"
 bullet: "2.1.k15"
-type: cloze
-front: "An Amazon Aurora DB cluster can have up to {{c1::15}} Aurora Replicas in addition to its writer instance."
-back: "15 Aurora Replicas, spread across Availability Zones in the Region. They share the cluster storage volume with the writer."
+type: basic
+front: "A client's reporting reads must scale out with little replication work, and a replica should be able to take over if the writer fails. Which fits: Aurora Replicas or Amazon RDS for MySQL read replicas?"
+back: "Aurora Replicas. They share the cluster volume with the writer, so little copying is needed, and they can be promoted as failover targets. RDS read replicas are updated by asynchronous replication."
 hint: null
-services: ["Amazon Aurora"]
-sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"]
+services: ["Amazon Aurora", "Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html", "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"]
 compares: []
 alternatives: []
 status: draft

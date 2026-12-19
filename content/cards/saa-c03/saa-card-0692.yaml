@@ -1,0 +1,16 @@
+id: saa-card-0692
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.s3"
+type: basic
+front: "A company already owns eligible Oracle licenses. Which RDS for Oracle model avoids paying twice: License Included or BYOL?"
+back: "Bring Your Own License (BYOL). License Included builds the license cost into the instance price."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

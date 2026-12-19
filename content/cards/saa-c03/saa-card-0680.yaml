@@ -1,0 +1,16 @@
+id: saa-card-0680
+deck: "SAA-C03/d3/AWS DMS"
+bullet: "3.3.k6"
+type: basic
+front: "Which DMS option removes replication instance sizing and patching for a migration with an unpredictable load?"
+back: "DMS Serverless. It provisions and scales replication capacity automatically and bills for what is used."
+hint: null
+services: ["AWS DMS"]
+sources: ["https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Serverless.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

@@ -1,0 +1,42 @@
+id: "saa-d3-0252"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k5"
+services:
+  - "AWS Lambda"
+  - "Amazon RDS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs many short-lived AWS Lambda functions that each open a connection to an Amazon RDS for PostgreSQL database. During traffic spikes the database reaches its connection limit. The team also wants the functions to authenticate with AWS Identity and Access Management (IAM) instead of storing database passwords in code. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Increase the memory setting of each Lambda function"
+  - id: "b"
+    text: "Use Amazon RDS Proxy, and let the functions connect to the proxy by using IAM authentication"
+  - id: "c"
+    text: "Add an Amazon CloudFront distribution in front of the database"
+  - id: "d"
+    text: "Move the database to a larger DB instance class and keep the passwords in environment variables"
+correct:
+  - "b"
+explanation: "RDS Proxy pools and shares connections, which suits many short-lived Lambda connections. It also lets applications use IAM authentication to the proxy, while the proxy uses credentials from AWS Secrets Manager to reach the database."
+whyWrong:
+  a: "Function memory does not change how many database connections the functions open."
+  c: "CloudFront is a content delivery network and does not pool database connections."
+  d: "A larger instance raises the limit but does not pool connections, and passwords stay in function configuration."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+tags:
+  - "rds-proxy"
+  - "lambda"
+  - "iam-auth"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

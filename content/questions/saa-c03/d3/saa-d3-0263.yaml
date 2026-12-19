@@ -1,0 +1,40 @@
+id: "saa-d3-0263"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s1"
+services:
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An Aurora MySQL cluster has a writer and two Aurora Replicas. One replica is a large instance that runs heavy reports, and the other is small. If the writer fails, the company wants Aurora to promote the large replica, because the small one could not handle the write load. What should the company do?"
+options:
+  - id: "a"
+    text: "Set the large replica's failover priority to a higher priority than the small replica's"
+  - id: "b"
+    text: "Delete the small replica so that only one replica remains"
+  - id: "c"
+    text: "Create a custom endpoint that contains only the large replica"
+  - id: "d"
+    text: "Change the DB cluster parameter group to use a larger buffer pool on the smaller replica"
+correct:
+  - "a"
+explanation: "Each Aurora Replica has a failover priority, from 0 as the highest to 15 as the lowest. After a failure, Aurora promotes the replica with the highest priority, and you can change the priority at any time."
+whyWrong:
+  b: "This removes a replica and its read capacity, and it still does not state which instance is preferred in the future."
+  c: "A custom endpoint decides where connections go. It does not decide which replica becomes the writer."
+  d: "Parameter settings do not choose the failover target."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+tags:
+  - "aurora"
+  - "failover-priority"
+  - "replicas"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

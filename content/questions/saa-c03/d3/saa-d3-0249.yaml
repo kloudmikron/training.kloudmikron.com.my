@@ -1,0 +1,41 @@
+id: "saa-d3-0249"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k4"
+services:
+  - "Amazon DynamoDB"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon DynamoDB table in provisioned capacity mode. Traffic follows a steady pattern that rises every weekday morning and falls overnight. Fixed capacity set for the daily peak wastes money overnight, and the company wants to stay in provisioned mode. Which solution meets these requirements MOST cost-effectively?"
+options:
+  - id: "a"
+    text: "Turn on DynamoDB auto scaling so that provisioned capacity follows a target utilization"
+  - id: "b"
+    text: "Switch the table to on-demand capacity mode"
+  - id: "c"
+    text: "Raise the provisioned capacity to double the daily peak"
+  - id: "d"
+    text: "Add a DynamoDB Accelerator (DAX) cluster in front of the table"
+correct:
+  - "a"
+explanation: "DynamoDB auto scaling adjusts provisioned read and write capacity up and down to keep utilization near a target value, so a predictable daily pattern is followed without paying for the peak all day."
+whyWrong:
+  b: "On-demand mode charges for each request and is aimed at unpredictable traffic. The company wants to stay in provisioned mode."
+  c: "This adds more unused capacity overnight and raises cost."
+  d: "DAX lowers read latency but does not change how write capacity is provisioned, and it adds its own cost."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+tags:
+  - "dynamodb"
+  - "auto-scaling"
+  - "provisioned"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

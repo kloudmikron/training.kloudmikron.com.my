@@ -1,16 +1,16 @@
 id: saa-card-0566
 deck: "SAA-C03/d2/Amazon EKS"
 bullet: "2.1.k14"
-type: scenario
-front: "A client's pods on an Amazon EKS cluster stay pending because the nodes are full. It wants nodes added automatically, sized to fit the waiting pods. What should it use?"
-back: "Karpenter. It watches for pending pods and launches nodes of the size and type that fit them."
+type: basic
+front: "A client's pods on an Amazon EKS cluster stay pending because the nodes are full, and it wants nodes sized to fit the waiting pods. Which fits: Karpenter or the Kubernetes Cluster Autoscaler with fixed node groups?"
+back: "Karpenter. It watches for unschedulable pods and provisions nodes whose size and type fit them, without many custom node groups."
 hint: null
 services: ["Amazon EKS"]
-sources: ["https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html"]
+sources: ["https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html", "https://docs.aws.amazon.com/eks/latest/best-practices/karpenter.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

@@ -1,0 +1,40 @@
+id: "saa-d3-0264"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s1"
+services:
+  - "Amazon Aurora"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "An Aurora MySQL cluster has a writer and five Aurora Replicas of different sizes. Two large replicas must serve a business intelligence tool, and the other replicas must serve a customer-facing application. The two workloads must not compete for the same instances, and the applications should not need instance names. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Give both applications the cluster reader endpoint"
+  - id: "b"
+    text: "Give both applications the cluster endpoint"
+  - id: "c"
+    text: "Create two custom endpoints, each containing one group of replicas, and give each application its own endpoint"
+  - id: "d"
+    text: "Give each application the instance endpoint of one replica"
+correct:
+  - "c"
+explanation: "A custom endpoint maps connections to a chosen subset of DB instances. For clusters with instances of different capacities, separate custom endpoints keep each workload on its own group, and the application uses one endpoint name for each group."
+whyWrong:
+  a: "The reader endpoint spreads connections across all replicas, so the two workloads would mix."
+  b: "The cluster endpoint points to the writer, which is not what read-only workloads should use."
+  d: "Instance endpoints tie an application to single instances, and a failure of that instance breaks the application."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+tags:
+  - "aurora"
+  - "custom-endpoint"
+  - "read-scaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -2,15 +2,15 @@ id: saa-card-0552
 deck: "SAA-C03/d2/Amazon CloudFront"
 bullet: "2.1.k7"
 type: basic
-front: "In which AWS Region must you create a Lambda@Edge function for Amazon CloudFront?"
-back: "US East (N. Virginia), us-east-1. CloudFront replicates the function to edge locations around the world."
+front: "A client must run code at the edge that reads the HTTP request body and calls an external API. Which fits: CloudFront Functions or Lambda@Edge?"
+back: "Lambda@Edge. CloudFront Functions suit lightweight work such as header changes and cannot read the request body, while Lambda@Edge can use libraries and make more network calls."
 hint: null
 services: ["Amazon CloudFront", "AWS Lambda"]
-sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-add-triggers.html", "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-how-it-works-tutorial.html"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

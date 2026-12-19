@@ -13615,6 +13615,49 @@
    ]
   },
   {
+   "id": "saa-d2-0238",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon MQ"
+   ],
+   "type": "single",
+   "stem": "A company migrated an application that uses Java Message Service (JMS) to an Amazon MQ for ActiveMQ single-instance broker. The company wants the messaging layer to keep running if an Availability Zone fails, with no change to the application code. A short maintenance window is acceptable. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Change the deployment mode of the existing broker to active/standby"
+    },
+    {
+     "id": "b",
+     "text": "Create a new active/standby broker and give the clients its failover connection URL"
+    },
+    {
+     "id": "c",
+     "text": "Create two single-instance brokers in different zones and use Route 53 weighted records"
+    },
+    {
+     "id": "d",
+     "text": "Rewrite the application to send messages to Amazon SQS queues"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "An active/standby ActiveMQ broker is a redundant pair of brokers in two Availability Zones, so the standby takes over if the active broker or its zone fails. The update-broker request has no deployment mode setting, so a single-instance broker cannot be converted and the company has to create a new broker. Clients keep the JMS API and connect through the failover transport, which lists both endpoints.",
+   "whyWrong": {
+    "a": "The update-broker request has no deployment mode setting, so an existing single-instance broker cannot be changed to active/standby.",
+    "c": "Two separate brokers do not share messages, so messages held in one broker would be unreachable or inconsistent when traffic moves.",
+    "d": "Moving to SQS requires code changes and a different messaging API, which the company wants to avoid."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-broker-architecture.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/best-practices-activemq.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/api-reference/brokers-broker-id.html"
+   ]
+  },
+  {
    "id": "saa-d2-0239",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -21638,6 +21681,1088 @@
    },
    "sources": [
     "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0239",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon RDS",
+    "AWS Regions"
+   ],
+   "type": "single",
+   "stem": "A company must keep all customer records inside Germany to meet a data residency policy. The records are stored in an Amazon Relational Database Service (Amazon RDS) for PostgreSQL database, and all users are in Germany. The company will not copy backups or replicas outside Germany. Which approach meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create the DB instance in the Europe (Frankfurt) Region and keep its snapshots and replicas in that Region"
+    },
+    {
+     "id": "b",
+     "text": "Create the DB instance in the US East (N. Virginia) Region and put Amazon CloudFront in front of the application"
+    },
+    {
+     "id": "c",
+     "text": "Create the DB instance in the Europe (Ireland) Region and turn on a Multi-AZ deployment"
+    },
+    {
+     "id": "d",
+     "text": "Create the DB instance in any Region and encrypt the storage with an AWS KMS key"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Each AWS Region is a separate geographic area, and an RDS resource is created in the Region that you choose. Data leaves that Region only if you configure it, for example with cross-Region snapshot copies or replicas. Choosing the Frankfurt Region keeps the data in Germany.",
+   "whyWrong": {
+    "b": "The data would be stored in the United States. CloudFront caches content at edge locations and does not change where the database lives.",
+    "c": "Multi-AZ keeps the data inside one Region, but that Region is in Ireland, not Germany.",
+    "d": "Encryption protects data at rest. It does not control the geographic location where the data is stored."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0241",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "multi",
+   "stem": "A company runs Amazon RDS for PostgreSQL in the Europe (Ireland) Region. The database must continue automatically if one Availability Zone fails. The company also needs a recovery option if the whole Region becomes unavailable, and it accepts a manual promotion step for that case. Which combination of actions meets these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a read replica in the same Availability Zone as the primary instance"
+    },
+    {
+     "id": "b",
+     "text": "Convert the instance to a Multi-AZ DB instance deployment"
+    },
+    {
+     "id": "c",
+     "text": "Create a cross-Region read replica in a second AWS Region that can be promoted"
+    },
+    {
+     "id": "d",
+     "text": "Increase the automated backup retention period"
+    },
+    {
+     "id": "e",
+     "text": "Turn on storage autoscaling for the instance"
+    }
+   ],
+   "correct": [
+    "b",
+    "c"
+   ],
+   "explanation": "A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically. A cross-Region read replica holds an asynchronous copy in a second Region and can be promoted to a standalone instance if the Region is lost.",
+   "whyWrong": {
+    "a": "A replica in the same zone fails with the primary during a zone outage, and it is not an automatic failover target.",
+    "d": "A longer retention period keeps more restore points but does not provide a running copy in another zone or Region.",
+    "e": "Storage autoscaling adds disk space when it runs low. It does not add any failure protection."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0242",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "single",
+   "stem": "A web application stores user sessions in a cache. The company needs the cache to replicate data to a second node and to fail over automatically if the primary node fails, so that users stay signed in. The cache must also support sorted sets for ranking. Which Amazon ElastiCache engine meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon ElastiCache for Memcached, using several nodes in the cluster"
+    },
+    {
+     "id": "b",
+     "text": "Amazon ElastiCache for Redis OSS, using a replication group with automatic failover turned on"
+    },
+    {
+     "id": "c",
+     "text": "Amazon ElastiCache for Memcached, using a larger node type"
+    },
+    {
+     "id": "d",
+     "text": "Amazon DynamoDB Accelerator (DAX), using a multi-node cluster"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Redis OSS supports replication, automatic failover and data types such as sorted sets. Memcached does not support replication or automatic failover. Both are in the ElastiCache engine comparison.",
+   "whyWrong": {
+    "a": "Memcached has no replication or automatic failover, and it does not provide sorted sets.",
+    "c": "A larger node adds capacity only. The engine still has no replication, failover or sorted sets.",
+    "d": "DAX is a cache for DynamoDB tables only and is not a general session store with sorted sets."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0243",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon ElastiCache",
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A reporting page runs an expensive aggregation query against an Amazon RDS for MySQL database. The same result is shown to all users, and results that are a few minutes old are acceptable. The query slows the database during busy hours. Which solution reduces the load with the LEAST change to the database?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Place Amazon DynamoDB Accelerator (DAX) in front of the RDS instance"
+    },
+    {
+     "id": "b",
+     "text": "Cache the query result in Amazon ElastiCache with a time-to-live (TTL) and have the application read the cache first"
+    },
+    {
+     "id": "c",
+     "text": "Add an RDS read replica and send the same aggregation query to it"
+    },
+    {
+     "id": "d",
+     "text": "Move the aggregation query into an AWS Lambda function that runs the query again for every request that arrives"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Storing a computed result in ElastiCache lets many requests read it from memory, and a TTL limits how old it can become. DAX is specific to DynamoDB, and a replica still executes the query each time.",
+   "whyWrong": {
+    "a": "DAX works only with DynamoDB tables and cannot cache queries sent to RDS.",
+    "c": "A read replica moves the load to another instance, but the expensive query still runs on every request.",
+    "d": "Running the same query from Lambda does not reduce the work done by the database."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0244",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "single",
+   "stem": "An application uses an Amazon ElastiCache for Redis OSS replication group with cluster mode disabled. Adding read replicas helped read traffic, but the single primary node is now at its write limit during sales events. The company wants to increase write throughput without changing the data model. Which change should the company make?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add more read replicas to the existing replication group"
+    },
+    {
+     "id": "b",
+     "text": "Turn on Multi-AZ automatic failover for the group"
+    },
+    {
+     "id": "c",
+     "text": "Change the cache engine to Memcached with the same node count"
+    },
+    {
+     "id": "d",
+     "text": "Create a cluster with cluster mode enabled and spread the keys across several shards"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "With cluster mode disabled, a replication group has one shard and therefore one primary node for writes. With cluster mode enabled, data is partitioned across several shards, each with its own primary, so write throughput grows with the number of shards.",
+   "whyWrong": {
+    "a": "Replicas serve reads only. All writes still go to the single primary node.",
+    "b": "Failover improves availability. It does not add write capacity.",
+    "c": "Memcached does not provide replication, and the change would be a larger rewrite than adding shards."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Replication.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0245",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company collects telemetry from many thousands of devices. The workload is write-intensive, and each record is read later by its device ID and timestamp. The application needs single-digit millisecond response times, has no joins, and must absorb a large and growing write rate without the team managing servers. Which database should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon RDS for MySQL on a single large DB instance"
+    },
+    {
+     "id": "b",
+     "text": "Amazon Redshift, with the data loaded as it arrives"
+    },
+    {
+     "id": "c",
+     "text": "Amazon DynamoDB, with the device ID as the partition key and the timestamp as the sort key"
+    },
+    {
+     "id": "d",
+     "text": "Amazon ElastiCache for Memcached, with devices writing to the cache"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "A key-value access pattern with a very high write rate and key-based reads fits DynamoDB, which spreads data over partitions and scales without server management. The partition key and sort key match how the records are read.",
+   "whyWrong": {
+    "a": "A single relational instance has a write ceiling set by one instance, and the workload does not use joins.",
+    "b": "Redshift is a data warehouse for analytic queries. It is not designed for a high rate of small single-record writes.",
+    "d": "Memcached keeps data only in memory with no persistence, so the telemetry could be lost."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0246",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "An Amazon DynamoDB table stores orders with the customer ID as the partition key. A new feature must list all orders in a given status across all customers, and developers are using a Scan operation with a filter. The table is large, and the scans use a lot of read capacity. Which change MOST efficiently supports this access pattern?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increase the table's provisioned read capacity units"
+    },
+    {
+     "id": "b",
+     "text": "Run the Scan with a larger page size"
+    },
+    {
+     "id": "c",
+     "text": "Create a global secondary index that uses the order status as its partition key"
+    },
+    {
+     "id": "d",
+     "text": "Add a local secondary index with the order status as the sort key and keep the customer ID as the partition key"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "A Scan reads every item in the table. A global secondary index gives the table a second key structure with a different partition key, so a Query on status reads only the matching items.",
+   "whyWrong": {
+    "a": "More capacity pays for the same full-table scans and does not make them efficient.",
+    "b": "A larger page size still reads every item in the table. Scan always processes the full table or index.",
+    "d": "A local secondary index shares the table's partition key, so it still needs the customer ID to query."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0247",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon Aurora",
+    "Amazon ElastiCache"
+   ],
+   "type": "multi",
+   "stem": "An application on Amazon Aurora MySQL is read-intensive. About 90 percent of requests are reads, and a small set of product rows accounts for most of them. The writer instance is at high CPU, and the writes are modest. The company wants to lower the load on the writer and keep reads fast. Which combination of actions meets these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add Aurora Replicas and send read-only queries to the reader endpoint"
+    },
+    {
+     "id": "b",
+     "text": "Add an Amazon ElastiCache cache that the application checks before it queries the database"
+    },
+    {
+     "id": "c",
+     "text": "Increase the writer instance size and keep all reads on the writer"
+    },
+    {
+     "id": "d",
+     "text": "Convert the application to write every read result back to the database"
+    },
+    {
+     "id": "e",
+     "text": "Create an Amazon DynamoDB global table and copy the product rows into it"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "For a read-heavy workload, Aurora Replicas take read traffic away from the writer, and the reader endpoint spreads connections across them. A cache serves the few hot rows from memory, so those requests do not reach the database at all.",
+   "whyWrong": {
+    "c": "This raises cost and leaves the read traffic on the writer, which does not match a read-heavy pattern.",
+    "d": "Writing read results adds write load, and the writer is the instance that is already busy.",
+    "e": "This adds a second data store and a synchronization problem for rows that Aurora and a cache already handle."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html",
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0248",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs an online transaction processing (OLTP) application on Amazon RDS for PostgreSQL. The workload is I/O-intensive, and the company needs low latency and consistent I/O performance that does not vary with burst credits. Which storage configuration should the company choose for the DB instance?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Provisioned IOPS SSD storage with the IOPS value set for the workload"
+    },
+    {
+     "id": "b",
+     "text": "General Purpose SSD storage with the smallest allocated size"
+    },
+    {
+     "id": "c",
+     "text": "Magnetic storage with a larger allocated size"
+    },
+    {
+     "id": "d",
+     "text": "General Purpose SSD storage with storage autoscaling turned on and a larger allocated size"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Provisioned IOPS storage is built for I/O-intensive workloads that need low latency and consistent throughput, such as OLTP databases in production. You set the IOPS value to match the planned load.",
+   "whyWrong": {
+    "b": "A small General Purpose volume may not give the steady I/O rate that this workload requires.",
+    "c": "Magnetic storage is a legacy option and is not suited to low-latency OLTP.",
+    "d": "Autoscaling adds capacity when space runs low. It does not provide a guaranteed I/O rate."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0249",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company runs an Amazon DynamoDB table in provisioned capacity mode. Traffic follows a steady pattern that rises every weekday morning and falls overnight. Fixed capacity set for the daily peak wastes money overnight, and the company wants to stay in provisioned mode. Which solution meets these requirements MOST cost-effectively?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on DynamoDB auto scaling so that provisioned capacity follows a target utilization"
+    },
+    {
+     "id": "b",
+     "text": "Switch the table to on-demand capacity mode"
+    },
+    {
+     "id": "c",
+     "text": "Raise the provisioned capacity to double the daily peak"
+    },
+    {
+     "id": "d",
+     "text": "Add a DynamoDB Accelerator (DAX) cluster in front of the table"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "DynamoDB auto scaling adjusts provisioned read and write capacity up and down to keep utilization near a target value, so a predictable daily pattern is followed without paying for the peak all day.",
+   "whyWrong": {
+    "b": "On-demand mode charges for each request and is aimed at unpredictable traffic. The company wants to stay in provisioned mode.",
+    "c": "This adds more unused capacity overnight and raises cost.",
+    "d": "DAX lowers read latency but does not change how write capacity is provisioned, and it adds its own cost."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0253",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon Aurora",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company runs an Amazon Aurora PostgreSQL cluster. Infrequent AWS Lambda functions run simple SQL statements against it. The team does not want to manage database connections, drivers or connection pools in the functions, and it wants the functions to call the database over HTTPS with credentials kept in AWS Secrets Manager. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enable the RDS Data API on the Aurora cluster and call it from the functions"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon RDS Proxy and have each function open a pooled connection through a database driver"
+    },
+    {
+     "id": "c",
+     "text": "Create a cross-Region read replica and connect to it from the functions"
+    },
+    {
+     "id": "d",
+     "text": "Place Amazon ElastiCache between the functions and the cluster"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The RDS Data API gives Aurora a secure HTTP endpoint. It does not need a persistent connection, and it uses credentials stored in AWS Secrets Manager, so functions can run SQL without managing connections.",
+   "whyWrong": {
+    "b": "A proxy still gives the functions database connections and drivers to manage, instead of an HTTPS call.",
+    "c": "A replica does not remove the need for connections or drivers.",
+    "d": "A cache does not provide an HTTPS interface to run SQL statements against Aurora."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0254",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "AWS DMS"
+   ],
+   "type": "single",
+   "stem": "A company runs a self-managed PostgreSQL database on premises and wants to migrate it to Amazon RDS for PostgreSQL. The source and target use the same engine. The company wants a simple, serverless migration that uses native database tools and needs no replication instance to manage. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use AWS DMS Schema Conversion to convert the schema first"
+    },
+    {
+     "id": "b",
+     "text": "Use an AWS Snowball Edge device to ship the database files"
+    },
+    {
+     "id": "c",
+     "text": "Use AWS DMS homogeneous data migrations with a migration project"
+    },
+    {
+     "id": "d",
+     "text": "Create an Amazon EC2 instance, install PostgreSQL there and run a replication tool"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "DMS homogeneous data migrations move a self-managed database to its Amazon RDS equivalent using native database tools. They are serverless, so AWS DMS scales the resources for the migration.",
+   "whyWrong": {
+    "a": "Schema conversion is for different engines. A like-to-like move does not need conversion.",
+    "b": "Moving files does not restore them into RDS, and a device shipment is slow for a database move.",
+    "d": "This leaves the company managing a database server and a custom replication process."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/data-migrations.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0255",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "AWS DMS"
+   ],
+   "type": "single",
+   "stem": "A company must replicate a database to Amazon Aurora for a project. The data volume changes widely from week to week, and the team does not want to estimate, provision or patch DMS replication instances. The team wants to pay only for the capacity that is used. Which option meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use AWS DMS Serverless, which provisions and scales the replication capacity"
+    },
+    {
+     "id": "b",
+     "text": "Use a DMS replication instance sized for the largest expected load"
+    },
+    {
+     "id": "c",
+     "text": "Use DMS replication instances in several Regions"
+    },
+    {
+     "id": "d",
+     "text": "Use an Amazon EC2 Auto Scaling group that runs a custom replication script that the team writes and patches"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "DMS Serverless removes replication instance tasks such as capacity estimation, provisioning, cost optimization and patching, and it scales automatically with a pay-for-use model.",
+   "whyWrong": {
+    "b": "A fixed instance wastes money in light weeks and the team must size and patch it.",
+    "c": "Several instances add management work and cost and do not remove capacity planning.",
+    "d": "This puts the build and operation of the replication tool on the team."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Serverless.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0256",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "AWS DMS"
+   ],
+   "type": "single",
+   "stem": "A company is moving a production database to Amazon Aurora with AWS DMS. An auditor requires proof that every row in each target table matches the source, and the company wants this check done as part of the migration task, including for ongoing changes. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enable DMS data validation on the replication task and review the validation results"
+    },
+    {
+     "id": "b",
+     "text": "Compare the row counts of the tables by hand after the cutover"
+    },
+    {
+     "id": "c",
+     "text": "Turn on Multi-AZ for the replication instance"
+    },
+    {
+     "id": "d",
+     "text": "Create an Amazon Aurora read replica of the target cluster and compare its data to the primary cluster"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "DMS data validation compares each source row with the matching target row and reports mismatches. For a task with change data capture, it also checks the incremental changes as they are applied.",
+   "whyWrong": {
+    "b": "A count check cannot show that the contents of each row match, and it is not part of the task.",
+    "c": "Multi-AZ improves availability of the replication instance and does not compare data.",
+    "d": "The replica copies the target, so it cannot show whether the target matches the source."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0258",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company has an encrypted Amazon RDS for MySQL DB instance in one Region. An engineer tries to create a read replica in a second Region and the creation fails because no encryption key is set for the replica. What must the engineer provide to create the encrypted cross-Region read replica?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The AWS KMS key that encrypts the source instance, used in the destination Region"
+    },
+    {
+     "id": "b",
+     "text": "An IAM role that the replica assumes to read from the source"
+    },
+    {
+     "id": "c",
+     "text": "An AWS KMS key that is in the destination Region"
+    },
+    {
+     "id": "d",
+     "text": "A DB snapshot of the source that is already shared with the destination Region"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "A cross-Region read replica of an encrypted source must be encrypted too. Because KMS keys are Regional, you choose a KMS key in the destination Region for the replica.",
+   "whyWrong": {
+    "a": "A KMS key belongs to one Region, so the source Region's key cannot encrypt the replica in the destination Region.",
+    "b": "Replication does not use an IAM role in this way, and a role does not supply a key.",
+    "d": "A snapshot is not a replacement for the encryption key setting on the replica."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0259",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "A company runs an Aurora global database with the primary cluster in us-east-1 and a secondary cluster in eu-west-1. The European application mostly reads, but it also runs occasional writes. The team does not want to add code that sends writes to a separate primary endpoint in another Region. What should the company do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Promote the secondary cluster to a standalone cluster"
+    },
+    {
+     "id": "b",
+     "text": "Create an RDS Proxy in us-east-1 and connect the European application to it over the internet"
+    },
+    {
+     "id": "c",
+     "text": "Add an Aurora Replica to the secondary cluster"
+    },
+    {
+     "id": "d",
+     "text": "Turn on write forwarding for the secondary cluster and connect the European application to it"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "A secondary cluster in a global database is read-only. With write forwarding, an application that is connected to a secondary cluster can run write statements, and Aurora forwards them to the primary cluster, which reduces the number of endpoints to manage.",
+   "whyWrong": {
+    "a": "Promotion detaches the cluster from the global database, and the two clusters would diverge.",
+    "b": "A proxy there adds cross-Region distance for all traffic and does not give reads local to Europe.",
+    "c": "A replica in the secondary cluster is read-only and cannot accept writes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-write-forwarding.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0261",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon Neptune",
+    "Amazon Keyspaces",
+    "Amazon DocumentDB",
+    "Amazon ElastiCache"
+   ],
+   "type": "multi",
+   "stem": "A data architect is classifying managed AWS databases for a design review of a new platform. The team must match each database service to the type of data and workload that it was built for, so that every application component uses the right database. Which TWO statements about database types and services are correct? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon Neptune is a graph database for highly connected data"
+    },
+    {
+     "id": "b",
+     "text": "Amazon DocumentDB is a relational database that is optimized for table joins"
+    },
+    {
+     "id": "c",
+     "text": "Amazon Keyspaces is a managed database that is compatible with Apache Cassandra"
+    },
+    {
+     "id": "d",
+     "text": "Amazon ElastiCache is a ledger database that keeps an immutable history of changes"
+    },
+    {
+     "id": "e",
+     "text": "Amazon DynamoDB is a graph database for traversing relationships"
+    }
+   ],
+   "correct": [
+    "a",
+    "c"
+   ],
+   "explanation": "Neptune stores and queries relationships in graph form. Keyspaces is a managed service that is compatible with Apache Cassandra. DocumentDB is a document database, ElastiCache is an in-memory store, and DynamoDB is a key-value and document database.",
+   "whyWrong": {
+    "b": "DocumentDB is a document database that is compatible with MongoDB, not a relational database.",
+    "d": "ElastiCache is an in-memory data store used for caching and fast access, not a ledger.",
+    "e": "DynamoDB is a key-value and document database. Neptune is the graph database."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
+    "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html",
+    "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0263",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "An Aurora MySQL cluster has a writer and two Aurora Replicas. One replica is a large instance that runs heavy reports, and the other is small. If the writer fails, the company wants Aurora to promote the large replica, because the small one could not handle the write load. What should the company do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set the large replica's failover priority to a higher priority than the small replica's"
+    },
+    {
+     "id": "b",
+     "text": "Delete the small replica so that only one replica remains"
+    },
+    {
+     "id": "c",
+     "text": "Create a custom endpoint that contains only the large replica"
+    },
+    {
+     "id": "d",
+     "text": "Change the DB cluster parameter group to use a larger buffer pool on the smaller replica"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Each Aurora Replica has a failover priority, from 0 as the highest to 15 as the lowest. After a failure, Aurora promotes the replica with the highest priority, and you can change the priority at any time.",
+   "whyWrong": {
+    "b": "This removes a replica and its read capacity, and it still does not state which instance is preferred in the future.",
+    "c": "A custom endpoint decides where connections go. It does not decide which replica becomes the writer.",
+    "d": "Parameter settings do not choose the failover target."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0265",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon Aurora",
+    "Amazon ElastiCache"
+   ],
+   "type": "multi",
+   "stem": "An online store is designing its data layer. Orders must be stored with multi-table transactions and joins to customers and products. Shopping sessions must be read in under a millisecond and should expire automatically after inactivity. Which combination of choices meets these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Store orders in Amazon DynamoDB and join them to customers in application code"
+    },
+    {
+     "id": "b",
+     "text": "Store sessions in Amazon Neptune and traverse them with graph queries"
+    },
+    {
+     "id": "c",
+     "text": "Store orders in Amazon Redshift to get fast transactions"
+    },
+    {
+     "id": "d",
+     "text": "Store orders in Amazon Aurora, a relational database with ACID transactions"
+    },
+    {
+     "id": "e",
+     "text": "Store sessions in Amazon ElastiCache with a time-to-live on each key"
+    }
+   ],
+   "correct": [
+    "d",
+    "e"
+   ],
+   "explanation": "Orders need relational structure and transactions, which fit Aurora. Sessions are simple key lookups that need very low latency and automatic expiry, which an in-memory store such as ElastiCache with TTL provides.",
+   "whyWrong": {
+    "a": "This moves the joins and consistency work into the application, and the requirement calls for relational joins.",
+    "b": "Neptune is a graph database. Sessions are simple key lookups and do not need graph traversal.",
+    "c": "Redshift is a data warehouse for analytic queries, not a transactional order system."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0267",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company stores user sessions in an Amazon DynamoDB table. Each session item must be removed automatically 24 hours after it is created, and the company does not want to use write capacity or run a scheduled cleanup job to delete the items. Which feature meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on DynamoDB Streams and delete the expired items with a Lambda function that the team writes and schedules"
+    },
+    {
+     "id": "b",
+     "text": "Enable Time to Live (TTL) on the table and store an expiration timestamp in an attribute"
+    },
+    {
+     "id": "c",
+     "text": "Create a global secondary index on the creation time"
+    },
+    {
+     "id": "d",
+     "text": "Turn on point-in-time recovery for the table"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "With TTL, DynamoDB deletes items after the time stored in a designated attribute, within a few days of expiry, without consuming write throughput.",
+   "whyWrong": {
+    "a": "This works only with code that you write, and every delete consumes write capacity.",
+    "c": "An index lets you find old items, but it does not delete them.",
+    "d": "Point-in-time recovery restores a table to an earlier state and does not remove items."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0268",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company's vendor application requires an Oracle database. The company owns no Oracle licenses and wants a managed database in which the license cost is included in the hourly price of the DB instance. The company also wants to keep operations simple and to avoid buying separate licenses from the vendor. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon RDS for Oracle, using the Bring Your Own License model"
+    },
+    {
+     "id": "b",
+     "text": "Amazon Aurora PostgreSQL, using the Oracle compatibility mode"
+    },
+    {
+     "id": "c",
+     "text": "Amazon RDS for Oracle, using the License Included model"
+    },
+    {
+     "id": "d",
+     "text": "Amazon DynamoDB, using a table for each Oracle schema"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "RDS for Oracle offers two licensing options: License Included and Bring Your Own License. With License Included, the license cost is part of the instance price.",
+   "whyWrong": {
+    "a": "This model requires the company to hold its own licenses, which it does not.",
+    "b": "Aurora PostgreSQL does not run Oracle databases, and the vendor application requires Oracle.",
+    "d": "DynamoDB is not relational and would not run an application written for Oracle."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0271",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon Aurora",
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A finance team needs a database for ledger reports. The data has many related tables with foreign keys, and analysts run ad hoc SQL queries that join five or more tables. The data set is a few terabytes. Which database type is the BEST fit?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A key-value database such as Amazon DynamoDB"
+    },
+    {
+     "id": "b",
+     "text": "A relational database such as Amazon Aurora"
+    },
+    {
+     "id": "c",
+     "text": "An in-memory cache such as Amazon ElastiCache"
+    },
+    {
+     "id": "d",
+     "text": "A graph database such as Amazon Neptune"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Related tables, foreign keys and ad hoc SQL joins describe a relational workload. Aurora is a managed relational database that supports these needs.",
+   "whyWrong": {
+    "a": "DynamoDB is built for access by key and does not support joins across tables.",
+    "c": "A cache does not enforce foreign keys and is not the primary store for several terabytes of ledger data.",
+    "d": "A graph database is for relationship traversal, not for foreign-key tables and ad hoc SQL."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0276",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "AWS Lambda",
+    "Amazon ElastiCache",
+    "Amazon VPC"
+   ],
+   "type": "multi",
+   "stem": "An AWS Lambda function must read cached data from an Amazon ElastiCache cluster that runs in private subnets of a VPC. The function and the cluster are in the same account and Region. The function times out when it tries to connect. Which combination of actions fixes the connection? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Assign a public IP address to the Lambda function"
+    },
+    {
+     "id": "b",
+     "text": "Increase the function timeout to the maximum value"
+    },
+    {
+     "id": "c",
+     "text": "Configure the function with the VPC's private subnets and a security group"
+    },
+    {
+     "id": "d",
+     "text": "Move the cache cluster to a public subnet and open its port to the internet"
+    },
+    {
+     "id": "e",
+     "text": "Allow inbound traffic on the cache port from the function's security group in the cluster's security group"
+    }
+   ],
+   "correct": [
+    "c",
+    "e"
+   ],
+   "explanation": "A function reaches private VPC resources when it is configured with subnets and security groups in that VPC. The cluster's security group must also allow inbound traffic on the cache port from the function's security group.",
+   "whyWrong": {
+    "a": "Lambda functions do not get a public IP address to reach private resources in this way.",
+    "b": "A longer timeout waits longer for a connection that cannot be made.",
+    "d": "This exposes the cache to the internet and is not needed when the function is attached to the VPC."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0280",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "multi",
+   "stem": "A VPC has public and private subnets. Application servers in a private subnet must download operating system patches from the internet, but the internet must not be able to start connections to them. Which combination of actions meets these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add a route for 0.0.0.0/0 to an internet gateway in the private subnet's route table"
+    },
+    {
+     "id": "b",
+     "text": "Create a NAT gateway in a public subnet"
+    },
+    {
+     "id": "c",
+     "text": "Assign a public IP address to each application server"
+    },
+    {
+     "id": "d",
+     "text": "Add a route for 0.0.0.0/0 to the NAT gateway in the private subnet's route table"
+    },
+    {
+     "id": "e",
+     "text": "Create a NAT gateway in the private subnet"
+    }
+   ],
+   "correct": [
+    "b",
+    "d"
+   ],
+   "explanation": "A public NAT gateway sits in a public subnet and sends traffic from the private subnet to the internet gateway. The private subnet's route table points internet-bound traffic to the NAT gateway, and instances cannot receive unsolicited inbound connections.",
+   "whyWrong": {
+    "a": "This would make the subnet public, and the servers could receive connections that start on the internet.",
+    "c": "This exposes the servers and is not how a private subnet gets outbound-only access.",
+    "e": "A public NAT gateway must be in a public subnet so that its traffic reaches the internet gateway."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0282",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "multi",
+   "stem": "A company runs a web tier in a public subnet. A network ACL on the subnet must allow HTTPS requests from the internet and must let the servers answer them. The company also needs to block one malicious IP address range. Which actions meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add an inbound allow rule for TCP port 443 and an outbound allow rule for the ephemeral ports"
+    },
+    {
+     "id": "b",
+     "text": "Add only an inbound allow rule for TCP port 443 because responses are allowed automatically"
+    },
+    {
+     "id": "c",
+     "text": "Add a deny rule to the instances' security groups for the malicious range"
+    },
+    {
+     "id": "d",
+     "text": "Add a deny rule for the malicious range with a lower rule number than the allow rule"
+    },
+    {
+     "id": "e",
+     "text": "Add the deny rule with a higher rule number than the allow rule"
+    }
+   ],
+   "correct": [
+    "a",
+    "d"
+   ],
+   "explanation": "Network ACLs are stateless, so both the request and the response traffic need rules. Rules are evaluated from the lowest number, so a deny rule for the malicious range must come before the broader allow rule.",
+   "whyWrong": {
+    "b": "Network ACLs are stateless, so responses to allowed inbound traffic are not allowed automatically.",
+    "c": "Security groups have allow rules only and cannot hold deny rules.",
+    "e": "Rules are evaluated in order from the lowest number, so the allow rule would match first and the deny rule would not be reached."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-basics.html"
    ]
   },
   {

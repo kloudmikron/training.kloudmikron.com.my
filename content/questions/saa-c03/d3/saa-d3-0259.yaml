@@ -1,0 +1,40 @@
+id: "saa-d3-0259"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k7"
+services:
+  - "Amazon Aurora"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs an Aurora global database with the primary cluster in us-east-1 and a secondary cluster in eu-west-1. The European application mostly reads, but it also runs occasional writes. The team does not want to add code that sends writes to a separate primary endpoint in another Region. What should the company do?"
+options:
+  - id: "a"
+    text: "Promote the secondary cluster to a standalone cluster"
+  - id: "b"
+    text: "Create an RDS Proxy in us-east-1 and connect the European application to it over the internet"
+  - id: "c"
+    text: "Add an Aurora Replica to the secondary cluster"
+  - id: "d"
+    text: "Turn on write forwarding for the secondary cluster and connect the European application to it"
+correct:
+  - "d"
+explanation: "A secondary cluster in a global database is read-only. With write forwarding, an application that is connected to a secondary cluster can run write statements, and Aurora forwards them to the primary cluster, which reduces the number of endpoints to manage."
+whyWrong:
+  a: "Promotion detaches the cluster from the global database, and the two clusters would diverge."
+  b: "A proxy there adds cross-Region distance for all traffic and does not give reads local to Europe."
+  c: "A replica in the secondary cluster is read-only and cannot accept writes."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-write-forwarding.html"
+tags:
+  - "aurora"
+  - "global-database"
+  - "write-forwarding"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

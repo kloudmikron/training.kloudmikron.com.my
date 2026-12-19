@@ -1,0 +1,41 @@
+id: "saa-d3-0260"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k8"
+services:
+  - "Amazon Aurora Serverless"
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A software company runs a MySQL-compatible database for a new analytics feature. Usage is hard to predict: the load is quiet for hours and then rises sharply. The company wants a relational database that adjusts capacity in fine steps without the team resizing instances. Which database option meets these requirements?"
+options:
+  - id: "a"
+    text: "Amazon RDS for MySQL on a fixed DB instance class"
+  - id: "b"
+    text: "Amazon Aurora Serverless v2, with a minimum and maximum capacity range"
+  - id: "c"
+    text: "Amazon DynamoDB in provisioned capacity mode"
+  - id: "d"
+    text: "Amazon ElastiCache for Redis OSS as the primary database"
+correct:
+  - "b"
+explanation: "Aurora Serverless v2 scales database capacity up and down within a range that you set. Capacity is measured in Aurora capacity units, and the engine stays compatible with MySQL."
+whyWrong:
+  a: "A fixed class must be resized by hand and cannot follow the load."
+  c: "DynamoDB is not relational and is not MySQL-compatible, so the application would be rewritten."
+  d: "ElastiCache is an in-memory store and not a MySQL-compatible relational database."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+tags:
+  - "aurora-serverless"
+  - "capacity"
+  - "relational"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,12 +1,12 @@
 id: saa-card-0545
 deck: "SAA-C03/d2/Microservices"
 bullet: "2.1.k4"
-type: scenario
-front: "A client's microservice gets occasional throttling and transient errors when it calls another service. How should its callers retry so that many clients do not all retry at the same moment?"
-back: "Retry with exponential backoff and jitter. The wait grows after each failure, and a random offset spreads the retries out."
+type: basic
+front: "A client's callers retry throttled requests at fixed intervals, and the retries from many clients land at the same moment and overload the service again. Which retry approach spreads them out: fixed-interval retries or exponential backoff with jitter?"
+back: "Exponential backoff with jitter. The wait grows after each failure, and a random offset spreads the retries so clients that failed together do not retry together."
 hint: null
 services: ["Amazon API Gateway"]
-sources: ["https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html"]
+sources: ["https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html", "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"]
 compares: []
 alternatives: []
 status: draft

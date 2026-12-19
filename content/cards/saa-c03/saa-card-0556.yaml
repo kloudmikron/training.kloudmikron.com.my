@@ -2,8 +2,8 @@ id: saa-card-0556
 deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.1.k9"
 type: basic
-front: "What is the default deregistration delay of an Elastic Load Balancing target group, and what does it do?"
-back: "300 seconds. A target that is being deregistered stays in the draining state so in-flight requests can finish before the load balancer stops sending it traffic."
+front: "Requests that are still being served get cut off when a target is removed from an Application Load Balancer target group during scale-in. Which setting gives them time to finish: the deregistration delay or the Auto Scaling health check grace period?"
+back: "The deregistration delay. The target stays in the draining state while in-flight requests complete. The grace period only affects health checks of new instances."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
 sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"]

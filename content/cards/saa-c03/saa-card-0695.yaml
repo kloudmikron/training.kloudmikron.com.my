@@ -1,0 +1,16 @@
+id: saa-card-0695
+deck: "SAA-C03/d3/Amazon Neptune"
+bullet: "3.3.s4"
+type: basic
+front: "Amazon Neptune or Amazon Keyspaces: which is the graph database?"
+back: "Neptune. Keyspaces is a wide-column, Cassandra-compatible database."
+hint: null
+services: ["Amazon Neptune", "Amazon Keyspaces"]
+sources: ["https://docs.aws.amazon.com/neptune/latest/userguide/intro.html", "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

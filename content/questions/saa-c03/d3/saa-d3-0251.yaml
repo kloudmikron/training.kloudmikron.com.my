@@ -1,0 +1,40 @@
+id: "saa-d3-0251"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k5"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon RDS for MySQL Multi-AZ DB instance. When a failover occurs, the application's connections drop and the application takes a long time to reconnect, which causes errors for users. The company wants to reduce the impact of failovers on the application with the LEAST code change. What should the company do?"
+options:
+  - id: "a"
+    text: "Increase the size of the primary DB instance"
+  - id: "b"
+    text: "Create an Amazon RDS Proxy for the instance and point the application at the proxy endpoint"
+  - id: "c"
+    text: "Add a read replica and send all connections to it"
+  - id: "d"
+    text: "Turn off Multi-AZ so that no failover occurs"
+correct:
+  - "b"
+explanation: "RDS Proxy sits between the application and the database, keeps a pool of connections and reconnects to the new primary after a failover. The application keeps its connections to the proxy, so errors are reduced without changing code beyond the endpoint name."
+whyWrong:
+  a: "A larger instance does not change how connections are handled when a failover happens."
+  c: "A replica is for reads, and it does not replace the connection handling during a failover of the primary."
+  d: "Without Multi-AZ, a failure of the instance becomes an outage that lasts until the instance is recovered."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+tags:
+  - "rds-proxy"
+  - "failover"
+  - "connections"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,16 @@
+id: saa-card-0686
+deck: "SAA-C03/d3/Amazon Aurora"
+bullet: "3.3.s1"
+type: cloze
+front: "An Aurora {{c1::custom endpoint}} routes connections to a chosen subset of the DB instances in a cluster."
+back: "Custom endpoint. It separates workloads that use instances of different sizes."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

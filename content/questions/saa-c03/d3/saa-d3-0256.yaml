@@ -1,0 +1,40 @@
+id: "saa-d3-0256"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k6"
+services:
+  - "AWS DMS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company is moving a production database to Amazon Aurora with AWS DMS. An auditor requires proof that every row in each target table matches the source, and the company wants this check done as part of the migration task, including for ongoing changes. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Enable DMS data validation on the replication task and review the validation results"
+  - id: "b"
+    text: "Compare the row counts of the tables by hand after the cutover"
+  - id: "c"
+    text: "Turn on Multi-AZ for the replication instance"
+  - id: "d"
+    text: "Create an Amazon Aurora read replica of the target cluster and compare its data to the primary cluster"
+correct:
+  - "a"
+explanation: "DMS data validation compares each source row with the matching target row and reports mismatches. For a task with change data capture, it also checks the incremental changes as they are applied."
+whyWrong:
+  b: "A count check cannot show that the contents of each row match, and it is not part of the task."
+  c: "Multi-AZ improves availability of the replication instance and does not compare data."
+  d: "The replica copies the target, so it cannot show whether the target matches the source."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html"
+tags:
+  - "dms"
+  - "data-validation"
+  - "migration"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

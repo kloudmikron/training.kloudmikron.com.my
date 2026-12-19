@@ -1,0 +1,16 @@
+id: saa-card-0675
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.k5"
+type: cloze
+front: "{{c1::Amazon RDS Proxy}} pools and shares database connections so that many short-lived clients do not exhaust the database."
+back: "RDS Proxy. It also helps applications ride through failovers."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null
