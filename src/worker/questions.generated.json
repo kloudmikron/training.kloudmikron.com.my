@@ -4985,6 +4985,50 @@
    ]
   },
   {
+   "id": "saa-d1-0198",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Organizations",
+    "IAM"
+   ],
+   "type": "single",
+   "stem": "A company has 80 AWS accounts in one organization. Production accounts must be blocked from stopping or deleting AWS CloudTrail trails. Developer sandbox accounts must be blocked from creating resources outside two approved AWS Regions. Several new accounts of each kind are created every month, and the company wants each new account to get the right restrictions without attaching policies to each account. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a Production OU and a Sandbox OU, attach one SCP to each OU, and move each new account into the matching OU"
+    },
+    {
+     "id": "b",
+     "text": "Attach both SCPs to every account individually, and attach the right SCPs to each new account after it is created"
+    },
+    {
+     "id": "c",
+     "text": "Attach both SCPs to the organization root, so that every account has the same restrictions"
+    },
+    {
+     "id": "d",
+     "text": "Create an IAM permissions boundary for each kind of account and have each account's administrators apply it to their own IAM roles"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Organizational units group accounts so that a policy attached to an OU applies to all accounts in it. Separate Production and Sandbox OUs, each with its own SCP, give every account the right guardrails as soon as it is moved into the OU, and a change to a policy applies to the whole OU at once.",
+   "whyWrong": {
+    "b": "Attaching policies account by account works, but it takes 80 attachments now and another step for every new account, and a new account has no restrictions until someone attaches them.",
+    "c": "A policy attached at the root is inherited by every account. The Region restriction would also apply to production accounts, and the CloudTrail restriction to sandbox accounts, so the two kinds of account cannot get different controls.",
+    "d": "A permissions boundary applies to one IAM user or role and is managed inside each account. Administrators there could skip it or change it, so it does not give the organization one guardrail for every account."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_ous.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+   ]
+  },
+  {
    "id": "saa-d1-0199",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -14976,6 +15020,49 @@
    ]
   },
   {
+   "id": "saa-d2-0274",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Route 53",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs its primary application on Amazon EC2 instances in private subnets, behind an internal load balancer, in one Region. A standby copy runs in another Region. The company uses Route 53 failover records and wants traffic to move to the standby when the primary becomes unhealthy. A standard Route 53 health check on the instances' private IP address always reports unhealthy. The instances must not get public IP addresses. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a CloudWatch alarm on a metric for the primary's health and a Route 53 health check that monitors the alarm"
+    },
+    {
+     "id": "b",
+     "text": "Assign Elastic IP addresses to the instances and open the security group to the Route 53 health checkers, so that the endpoint check can reach them"
+    },
+    {
+     "id": "c",
+     "text": "Raise the failure threshold and the request interval of the endpoint health check to make it less sensitive"
+    },
+    {
+     "id": "d",
+     "text": "Create a calculated health check that combines the endpoint health check with itself"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The standard Route 53 health checkers run outside the VPC and cannot reach resources that have only private IP addresses. A health check can instead monitor the data stream of a CloudWatch alarm, which can be based on a metric from a resource inside the VPC.",
+   "whyWrong": {
+    "b": "This exposes the instances to the internet, which the company does not allow.",
+    "c": "The standard health checkers run outside the VPC, so they cannot reach a private IP address however the check is tuned.",
+    "d": "A calculated health check only combines the results of other health checks, so it is still based on the private endpoint that cannot be reached."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-private-hosted-zones.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-types.html"
+   ]
+  },
+  {
    "id": "saa-d2-0275",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -15398,6 +15485,47 @@
    ]
   },
   {
+   "id": "saa-d2-0285",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS X-Ray"
+   ],
+   "type": "single",
+   "stem": "A company uses AWS X-Ray to trace a checkout application. Support engineers want to find all traces for one customer tier, such as premium, by using a filter expression, and to store other values with each trace, such as objects and lists, that are not used for searching. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Record the customer tier and the other values as metadata"
+    },
+    {
+     "id": "b",
+     "text": "Record the customer tier and the other values as annotations"
+    },
+    {
+     "id": "c",
+     "text": "Record the customer tier as an annotation and the other values as metadata"
+    },
+    {
+     "id": "d",
+     "text": "Write the customer tier to Amazon CloudWatch Logs and search the logs for the trace ID"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Annotations are simple key-value pairs that X-Ray indexes for use with filter expressions. Metadata holds additional data of any type, but it is not indexed and cannot be used to search for traces.",
+   "whyWrong": {
+    "a": "Metadata is not indexed, so filter expressions cannot search it.",
+    "b": "Annotations are simple key-value pairs that are indexed for search, so they are not meant for objects or lists, and X-Ray indexes up to 50 per trace. Metadata holds any type but is not indexed.",
+    "d": "This adds a separate system and does not let the engineers filter traces in X-Ray."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+   ]
+  },
+  {
    "id": "saa-d2-0286",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -15701,6 +15829,48 @@
    },
    "sources": [
     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMySQL.Monitoring.Metrics.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0293",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs a web application behind an Application Load Balancer across three Availability Zones. During an event, one Availability Zone had impaired networking, and some requests that reached it failed while most health checks still passed. The company wants to move traffic away from one zone with a single action, and later return it, without deregistering targets or changing the Auto Scaling group. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start a zonal shift for the load balancer away from the impaired Availability Zone, and cancel it when the zone recovers"
+    },
+    {
+     "id": "b",
+     "text": "Deregister every target in the impaired zone from the target group, and register them again after the zone recovers"
+    },
+    {
+     "id": "c",
+     "text": "Turn off cross-zone load balancing so that each zone serves only its own targets"
+    },
+    {
+     "id": "d",
+     "text": "Change the Auto Scaling group to use only the two healthy Availability Zones"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Zonal shift, a feature of Amazon Application Recovery Controller, shifts traffic away from an impaired Availability Zone with a single action on the load balancer. The shift is temporary and can be cancelled, so the targets and the Auto Scaling group stay as they are.",
+   "whyWrong": {
+    "b": "This would remove the targets one by one in each target group and register them again later, which is many manual changes instead of a single action, and it changes the target groups.",
+    "c": "Turning off cross-zone load balancing keeps each node sending requests to its own zone's targets, so requests that reach the impaired zone still fail.",
+    "d": "This changes the Auto Scaling group, which the company does not want, and it terminates the instances in that zone instead of only moving traffic away."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/zonal-shift.html",
+    "https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html"
    ]
   },
   {
