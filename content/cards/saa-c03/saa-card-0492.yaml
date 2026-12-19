@@ -12,8 +12,8 @@ alternatives:
   - answer: "An allow list that removes FullAWSAccess and allows only named services"
     note: "Blocks the risky actions by never allowing them, with the tightest control, but every service the teams need must be allowed by name and kept up to date."
     source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

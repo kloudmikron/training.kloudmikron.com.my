@@ -11,9 +11,9 @@ compares: []
 alternatives:
   - answer: "A VPN attachment per office on a transit gateway, with the attachments associated with and propagating to a shared transit gateway route table"
     note: "Scales to many offices and also connects VPCs, but a transit gateway adds hourly and data processing charges."
-    source: "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html"
-status: draft
+    source: "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

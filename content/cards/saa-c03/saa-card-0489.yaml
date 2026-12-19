@@ -12,8 +12,8 @@ alternatives:
   - answer: "Edit the role's identity-based policies to remove its permissions, or add an explicit deny"
     note: "Stops the leaked credentials, but it also blocks legitimate new sessions until the permissions are restored, and a resource-based policy that allows the role needs its own explicit deny."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

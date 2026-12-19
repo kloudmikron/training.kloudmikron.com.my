@@ -6,14 +6,14 @@ front: "A client wants to limit which instances in a VPC can use an interface en
 back: "A security group attached to the interface endpoint. Its inbound rules choose which sources can reach the endpoint's network interfaces on port 443."
 hint: null
 services: ["AWS PrivateLink", "Amazon VPC"]
-sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/interface-endpoints.html"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/privatelink/interface-endpoints.html", "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"]
 compares: []
 alternatives:
   - answer: "A network ACL on the endpoint's subnet that allows port 443 only from the approved instances' subnets"
     note: "Works because the endpoint network interfaces sit in that subnet, but it filters by subnet range, is stateless, and cannot name individual instances."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

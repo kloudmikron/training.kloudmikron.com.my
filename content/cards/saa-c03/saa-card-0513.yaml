@@ -15,8 +15,8 @@ alternatives:
   - answer: "An internal Application Load Balancer in private subnets used as a CloudFront VPC origin"
     note: "The load balancer has no public endpoint at all, but it needs a VPC origin and a private-subnet design."
     source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

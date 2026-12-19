@@ -879,3 +879,37 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
 - Cards rewritten on a decision that has a workable alternative: 0490 (AWS Config service-linked role vs custom role), 0491 (tag policy for approved values; alternative AWS Config required-tags, which also finds missing tags; back says tag policies skip untagged resources), 0492 (deny list vs allow list, front no longer asks for a definition), 0502 (front allows an inline appliance; alternative Gateway Load Balancer), 0512 (Session Manager; alternative EC2 Instance Connect Endpoint), 0513 (CloudFront to ALB: prefix list; alternatives secret header, VPC origin), 0515 (CloudHub; alternative Transit Gateway VPN attachments), 0518 (Lake Formation cross-account grants; alternative cross-account IAM role).
 - Risks: 0515's alternative rests on tgw-route-tables.html (VPN attachments associate and propagate), which does not say outright that office-to-office routing works. 0512 now overlaps d1-0216 (EC2 Instance Connect Endpoint) as an alternative. 0502's alternative is inline, so it is only valid because the front says "ideally".
 - Checks: content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 516 (d1-0222 0.28, d1-0198 0.24); card adapter near-copy on 13 changed cards reject 0, review 0, ok 13; npm test 16 files, 198 tests passed.
+
+## Batch O rework review (2026-12-19, verity)
+
+- Re-reviewed the 15 items from Quill's rework (37d69ae). Opened every cited AWS page (all HTTP 200). Published 1 question and 11 cards; held 1 question and 2 cards as draft.
+- Published: saa-d1-0222, cards 0475, 0486, 0489, 0491, 0492, 0500, 0502, 0507, 0513, 0515, 0518.
+- Sources changed (claims unchanged):
+  - 0475: orgs_manage_policies_scps_examples.html now only points to the GitHub examples and no longer shows LeaveOrganization. Replaced with orgs_best-practices_mgmt-acct.html ("attach an SCP at the root ... that denies the organizations:LeaveOrganization").
+  - 0486: added id_credentials_mfa.html ("phishing-resistant MFA such as passkeys and security keys"). The FIDO page alone does not say phishing-resistant.
+  - 0491: added tag-policies-orgs-evaluating-org-wide-compliance.html (compliance report across accounts).
+  - 0500: added create-interface-endpoint.html (the security group "must allow inbound HTTPS traffic").
+  - 0515: the alternative now cites how-transit-gateways-work.html. Its centralized-router example has VPN attachments associated with and propagating to the default route table, "therefore, all attachments can route packets to each other". tgw-route-tables.html did not say this.
+  - 0518: added regranting-shared-resources.html (the grantee's data lake administrator grants the shared resource to principals in its own account).
+- Flagged items:
+  - 0515: resolved by the source above.
+  - 0502: accepted. A Gateway Load Balancer fully meets the hard need (deep packet inspection of every packet, introduction.html). It misses only the "ideally" preference, which its note states. This matches the accepted "ideally" pattern (0476, 0479 and others).
+  - 0512: held (below).
+- Held as draft (3). Each fix is for Quill:
+  - saa-d1-0198 (1.1.s4): duplicates published saa-d1-0124. Both have the same scenario (remove long-term root credentials from member accounts, keep root-only tasks), the same answer (centralized root access), and the same SCP and Secrets Manager rotation distractors. Fix: rewrite from scratch on a 1.1.s4 decision the bank does not yet answer. These are already taken: Region SCP (0002), RCP (0135), Control Tower (0173), declarative policy (0199), root access (0124, 0192), delegated administrator (0183) and organization trail (0114). For example, an OU structure that separates production and sandbox accounts so each gets different SCPs.
+  - saa-card-0490 (1.1.s3): the alternative, a custom role that the client creates and maintains, fails the hard requirement in the front ("wants AWS to define and maintain ... with no policy for the client to write"). Fix: change the front to "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?" Keep the back and the alternative, which are supported by using-service-linked-roles.html ("only AWS Config can assume its roles") and iamrole-permissions.html.
+  - saa-card-0512 (1.2.s2): a same-topic giveaway, for three reasons:
+    - The front paraphrases published saa-d1-0216's stem (private subnets, no public IPs, no inbound SSH), and the alternative names its answer (EC2 Instance Connect Endpoint).
+    - The back ("Session Manager ... sessions can be logged") is published saa-d1-0161's answer.
+    - The note's "no session logging of its own" is not on connect-using-eice.html.
+    - Fix: rewrite on another 1.2.s2 subnet-segmentation decision with no Session Manager or EC2 Instance Connect Endpoint, not answered by d1-0126, 0149, 0161, 0218 or 0219 or by cards 0157, 0275, 0320 or 0511. For example, an internal load balancer in private subnets for an internal-only tier, with a sourced, workable alternative.
+- Risks:
+  - d1-0222 tests Direct Connect resiliency under 1.2.s4 ("securing external connections"). The fit is loose, but it follows d1-0223 (Direct Connect failover to VPN).
+  - 0486 back's "checks the website's address" (origin binding) is true of FIDO2 but not stated on the cited AWS pages.
+  - 0507 and 0515 cost comparisons are not sourced.
+- Checks:
+  - content:check (links on, after content:bundle): 0 errors, 3 warnings. Of 189 bullets, 1 is under the question minimum, 2 are under the concept-card minimum, and 3 have unequal counts.
+  - content:nearcopy: reject 0, review 0, ok 516 (d1-0222 0.281, d1-0198 0.241).
+  - Card adapter near-copy on the 13 changed cards (.local/tmp/cardnc13): reject 0, review 0, ok 13.
+  - npm test: 16 files, 198 tests passed (26.4 s).
+- Counts: published 515 questions and 514 cards (was 514 and 503).

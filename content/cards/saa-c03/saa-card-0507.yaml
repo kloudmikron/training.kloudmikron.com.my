@@ -15,8 +15,8 @@ alternatives:
   - answer: "AWS WAF logging through Amazon Data Firehose to a security analytics tool"
     note: "Streams records to a tool the team already uses, but it adds a delivery stream and the tool to manage."
     source: "https://docs.aws.amazon.com/waf/latest/developerguide/logging-kinesis.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

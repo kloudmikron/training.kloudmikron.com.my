@@ -6,14 +6,14 @@ front: "A client wants its administrators to sign in with a method that resists 
 back: "A Fast Identity Online 2 (FIDO2) passkey stored in a built-in or synced authenticator. The passkey checks the website's address before answering, so a fake sign-in page cannot capture the response. An app code can still be typed into a fake page."
 hint: null
 services: ["IAM"]
-sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html"]
+sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html", "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"]
 compares: []
 alternatives:
   - answer: "A hardware FIDO2 security key (a device-bound passkey)"
     note: "Also phishing-resistant, and the credential stays on the key, but each administrator needs a physical key bought and kept safe."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

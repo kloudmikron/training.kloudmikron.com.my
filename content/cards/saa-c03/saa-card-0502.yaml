@@ -12,8 +12,8 @@ alternatives:
   - answer: "A Gateway Load Balancer that sends the traffic through the appliance fleet"
     note: "Gives the appliance every packet and scales it, but the appliance sits in the live traffic path, so its failure or delay affects the workload."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19
