@@ -1157,7 +1157,7 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
 
 ## Batch S self-fix before review — 2026-12-20, quill
-- Scope: the 38 Batch S cards (saa-card-0625 to 0662), all still `status: draft`. 19 cards rewritten; the other 19 were left as they were because they are basic or cloze facts with no figure, no duplicate and no giveaway.
+- Scope: the 38 Batch S cards (saa-card-0625 to 0662), all still `status: draft`. 25 cards rewritten; the other 13 were left as they were because they are basic or cloze facts with no figure, no duplicate and no giveaway.
 - Merged origin/content/batch-r (the 41 fixes) into this branch first.
 - Scenario cards (627, 630, 635, 640, 655): none had a sourced alternative. All five were converted to basic, because the answer was the only honest answer for 627, 630 and 635, and the topics of 640 (EMR Serverless, question saa-d3-0215) and 655 (EventBridge rules, question saa-d3-0229) duplicated Batch S questions. No scenario card is left in Batch S.
 - Figures and quotas removed: 633, 636, 637, 638, 642, 646, 647, 649, 653, 659, 660, 661, 662 (EBS gp3 baseline, EFS size, S3 and EBS maximum sizes, Availability Zone count, hook timeout, Lambda concurrency, payload, retention, Spot notice, spread group limit, Lambda memory and timeout).
