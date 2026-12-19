@@ -11,7 +11,7 @@ caseStudyId: null
 stem: "A company must move 40 TB of files from an on-premises Network File System (NFS) server to Amazon S3. After the first copy, the files change daily, and the company wants only the changes to be sent automatically each night over its existing internet connection. The company wants a managed service with the LEAST operational overhead. Which solution will meet these requirements?"
 options:
   - id: "a"
-    text: "Order an AWS Snowball device and ship it every night with the day's changed files to the AWS Region"
+    text: "Create an AWS Transfer Family SFTP server and run a script that uploads every file to it each night"
   - id: "b"
     text: "Write a script on the NFS server that uploads every file to Amazon S3 with the AWS CLI each night"
   - id: "c"
@@ -22,7 +22,7 @@ correct:
   - "d"
 explanation: "AWS DataSync is a managed service for moving file and object data between on-premises storage, such as NFS and Server Message Block (SMB), and AWS storage services such as Amazon S3. Transfers between on-premises storage and AWS storage services need an agent, a task can run on a schedule, and it can transfer only the data that has changed since the previous run. DataSync handles the transfer for you, so nobody has to build and monitor copy scripts."
 whyWrong:
-  a: "Shipping a physical device every night is impractical and slow. Physical transfer devices suit one-time large moves where network transfer is not workable, and AWS Snowball Edge is no longer available to new customers."
+  a: "Transfer Family gives partners an SFTP, FTPS or FTP endpoint into Amazon S3. It does not read from an NFS server or detect changed files, so a script would still send every file each night and the company would own the script."
   b: "A custom script must upload every file each night unless extra logic is built, and the company must handle retries and monitoring itself."
   c: "Direct Connect is a network link that takes time to provision and costs more. The company already has a connection, and manual copying does not automate the nightly transfer."
 sources:
@@ -30,14 +30,14 @@ sources:
   - "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
   - "https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html"
   - "https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-transfer-works.html"
-  - "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
 tags:
   - "data-transfer"
   - "datasync"
 compares: []
-status: "published"
+status: "draft"
 author: "quill"
-reviewer: "verity"
+reviewer: null
 createdAt: "2026-12-19"
-reviewedAt: "2026-12-19"
+reviewedAt: null
 examGuideVersion: "1.1"

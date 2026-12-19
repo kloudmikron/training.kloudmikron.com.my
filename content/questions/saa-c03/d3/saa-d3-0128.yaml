@@ -3,7 +3,7 @@ exam: SAA-C03
 domain: d3
 task: "3.5"
 bullet: "3.5.k3"
-services: ["AWS Transfer Family", "AWS DataSync", "AWS Storage Gateway", "AWS Snow Family"]
+services: ["AWS Transfer Family", "AWS DataSync", "AWS Storage Gateway", "AWS Direct Connect"]
 difficulty: 1
 type: single
 caseStudyId: null
@@ -12,22 +12,22 @@ options:
   - { id: a, text: "AWS DataSync with an agent that copies the partners' files into the S3 bucket" }
   - { id: b, text: "AWS Storage Gateway with an S3 File Gateway that partners mount over NFS" }
   - { id: c, text: "AWS Transfer Family with an SFTP server endpoint that stores files in S3" }
-  - { id: d, text: "AWS Snow Family devices shipped to each partner to collect files each month" }
+  - { id: d, text: "AWS Direct Connect connections to each partner's site that carry the files into the VPC" }
 correct: [c]
 explanation: "AWS Transfer Family provides fully managed SFTP, FTPS, FTP and AS2 endpoints that store files directly in Amazon S3 or Amazon EFS. Partners keep using their existing SFTP clients, so they install nothing new, and every file lands in the S3 bucket."
 whyWrong:
   a: "DataSync copies data from storage that the company can reach, by using an agent or a supported location. It does not give partners an SFTP endpoint to send files to."
   b: "An S3 File Gateway gives on-premises applications NFS or SMB access with a local cache. Partners would have to mount it, and it does not accept SFTP uploads."
-  d: "Snow Family devices are for offline transfers when the network is too slow, and AWS Snowball Edge is no longer available to new customers. Daily small files suit an online endpoint."
+  d: "AWS Direct Connect is a dedicated network link between a site and AWS. It is not a file transfer endpoint, so it gives no SFTP server for the partners to send files to, and 150 partners cannot each be given a link."
 sources:
   - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
   - "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/migration-services.html"
-  - "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
 tags: ["data-transfer", "legacy", "volatile"]
 compares: [data-transfer]
-status: published
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-11
-reviewedAt: 2026-12-11
+reviewedAt: null
 examGuideVersion: "1.1"

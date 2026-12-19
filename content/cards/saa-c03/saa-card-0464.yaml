@@ -1,0 +1,24 @@
+id: "saa-card-0464"
+deck: "SAA-C03/d3/Amazon Redshift"
+bullet: "3.5.k1"
+type: "scenario"
+front: "Analysts on an Amazon Redshift warehouse must join its tables with large datasets that stay in Amazon S3, without loading the S3 data first. What should they use?"
+back: "Amazon Redshift Spectrum, which runs SQL from Redshift directly against data in S3, so results can use S3 data together with local Redshift tables."
+hint: null
+services:
+  - "Amazon Redshift"
+sources:
+  - "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html"
+compares: []
+alternatives:
+  - answer: "Load the S3 data into Redshift with COPY"
+    note: "Fastest for repeated queries, but it duplicates the data and adds load time and storage."
+    source: "https://docs.aws.amazon.com/redshift/latest/dg/t_Loading_data.html"
+  - answer: "Query the S3 data with Amazon Athena"
+    note: "Serverless and pay per query, but it is a separate engine from the Redshift cluster."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

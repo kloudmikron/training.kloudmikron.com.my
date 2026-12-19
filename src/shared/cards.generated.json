@@ -10998,28 +10998,6 @@
    ]
   },
   {
-   "id": "saa-card-0442",
-   "exam": "SAA-C03",
-   "domain": "d3",
-   "services": [
-    "Amazon Aurora"
-   ],
-   "type": "scenario",
-   "front": "A client's Amazon Aurora cluster has bursts of read traffic, and it wants the number of Aurora Replicas to rise and fall with the workload without manual changes. What should it use?",
-   "back": "Aurora Auto Scaling. A scaling policy sets the minimum and maximum number of Aurora Replicas, and Aurora adds replicas when load rises and removes unneeded ones when it falls.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html"
-   ],
-   "alternatives": [
-    {
-     "answer": "Aurora serverless reader DB instances",
-     "note": "The reader DB instances can scale their capacity independently of the writer and scale back down after a spike. It changes the capacity of each reader instead of the number of replicas.",
-     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
-    }
-   ]
-  },
-  {
    "id": "saa-card-0443",
    "exam": "SAA-C03",
    "domain": "d2",

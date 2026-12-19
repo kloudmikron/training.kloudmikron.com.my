@@ -1,0 +1,24 @@
+id: "saa-card-0462"
+deck: "SAA-C03/d3/AWS Outposts"
+bullet: "3.2.k2"
+type: "scenario"
+front: "A retailer needs AWS compute inside small branch stores that have no room for a full rack. What should it choose?"
+back: "AWS Outposts servers. They come as 1U or 2U servers for sites with limited space or smaller capacity needs."
+hint: null
+services:
+  - "AWS Outposts"
+sources:
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+compares: []
+alternatives:
+  - answer: "AWS Local Zones"
+    note: "Nothing to install, but the compute runs in an AWS facility in a metro area, not in the store."
+    source: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+  - answer: "A larger rack form factor"
+    note: "More capacity, but it is a 42U rack that needs more space and power than a branch store has."
+    source: "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

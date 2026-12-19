@@ -1,0 +1,38 @@
+id: "saa-d3-0200"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s7"
+services:
+  - "Amazon Kinesis"
+  - "AWS Glue"
+  - "Amazon Athena"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An application sends JSON events to Amazon Data Firehose, which delivers them to Amazon S3. Analysts query the data with Amazon Athena, and the company wants the stored data in Apache Parquet format to reduce query cost. The schema is already defined in the AWS Glue Data Catalog. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Turn on record format conversion in Firehose and point it at the table in the Data Catalog" }
+  - { id: b, text: "Run an AWS Glue crawler on the delivered JSON files so that Athena reads them as Parquet" }
+  - { id: c, text: "Invoke an AWS Lambda function from Firehose that converts each record to Parquet and maintain the function code" }
+  - { id: d, text: "Run an Amazon EMR cluster that rewrites the JSON files in the bucket as Parquet files all day" }
+correct:
+  - "a"
+explanation: "Amazon Data Firehose can convert the format of incoming JSON data to Apache Parquet or Apache ORC before it stores the data in Amazon S3. It uses a schema from the AWS Glue Data Catalog, so no code or cluster is needed. Parquet is a columnar format that enables faster, cheaper queries than JSON."
+whyWrong:
+  b: "A crawler reads data and records its schema in the Data Catalog. It does not change the format of the files, so the objects stay JSON."
+  c: "A Lambda transformation can work, but the team must write, test and maintain the conversion code, which is more overhead than the built-in conversion."
+  d: "An EMR cluster that runs all day adds cluster cost and management work to do something Firehose already does while delivering the data."
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html"
+  - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+tags:
+  - "format-conversion"
+  - "parquet"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

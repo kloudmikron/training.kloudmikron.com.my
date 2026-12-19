@@ -1,0 +1,22 @@
+id: "saa-card-0474"
+deck: "SAA-C03/d4/AWS Cost Explorer"
+bullet: "4.4.s5"
+type: "scenario"
+front: "Network charges are rising, and the team doesn't know which service or usage type causes them. What should it use to break them down?"
+back: "AWS Cost Explorer, filtered and grouped by service and usage type, to see which data transfer usage types drive the cost."
+hint: null
+services:
+  - "AWS Cost Explorer"
+  - "AWS Cost and Usage Report"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html"
+compares: []
+alternatives:
+  - answer: "AWS Cost and Usage Report queried with Amazon Athena"
+    note: "Gives line items per resource, but it takes setup and SQL."
+    source: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

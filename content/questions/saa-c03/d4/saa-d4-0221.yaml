@@ -1,0 +1,38 @@
+id: "saa-d4-0221"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k7"
+services:
+  - "AWS DMS"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's on-premises Oracle database supports an order-entry application. The analytics team wants every change in the database to appear in an Amazon S3 data lake within minutes, and the database must keep running during the replication. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an AWS DMS task that uses the Oracle database as the source and Amazon S3 as the target, with full load and ongoing replication" }
+  - { id: b, text: "Create an AWS Glue job that reads every Oracle table through JDBC and writes it to Amazon S3 each night" }
+  - { id: c, text: "Use AWS DataSync to copy the Oracle data files to Amazon S3 every hour" }
+  - { id: d, text: "Run Oracle Data Pump exports every night and upload the dump files to Amazon S3 with the AWS CLI" }
+correct:
+  - "a"
+explanation: "AWS DMS supports Amazon S3 as a target for any supported database source. A task with full load plus change data capture writes both the existing data and the ongoing changes to S3, so the data lake follows the source within minutes while the source stays online."
+whyWrong:
+  b: "A nightly full read gives the data lake a copy that is up to a day old, and it reads every table each time instead of capturing changes."
+  c: "DataSync copies files. Copying the data files of a running database every hour does not capture individual changes and can produce an inconsistent copy."
+  d: "Nightly exports give a one-day delay and need scripts to run and monitor, which does not meet the within-minutes requirement."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html"
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+tags:
+  - "database-migration"
+  - "cdc"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

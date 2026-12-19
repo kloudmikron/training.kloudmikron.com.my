@@ -1,0 +1,21 @@
+id: "saa-card-0472"
+deck: "SAA-C03/d4/AWS Organizations"
+bullet: "4.4.k1"
+type: "scenario"
+front: "A team tagged resources with a Project tag, but the tag doesn't appear in the cost reports. What should they do?"
+back: "Activate the tag as a cost allocation tag in Billing and Cost Management. Tags must be activated before they appear in billing reports."
+hint: null
+services:
+  - "AWS Organizations"
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+compares: []
+alternatives:
+  - answer: "Group costs by linked account in Cost Explorer"
+    note: "Needs no tags, but it works only if each project has its own account."
+    source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

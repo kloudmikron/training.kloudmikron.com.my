@@ -1,0 +1,21 @@
+id: "saa-card-0471"
+deck: "SAA-C03/d4/Amazon Aurora"
+bullet: "4.3.s2"
+type: "scenario"
+front: "A PostgreSQL application needs low-latency reads in a second Region and fast Regional failover, with replication lag typically under a second. Which engine setup fits?"
+back: "Aurora PostgreSQL with an Aurora global database, which replicates to secondary Regions with latency typically under a second."
+hint: null
+services:
+  - "Amazon Aurora"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+compares: []
+alternatives:
+  - answer: "RDS for PostgreSQL with a cross-Region read replica"
+    note: "Simpler and uses PostgreSQL replication, so lag depends on write load and promotion is a manual step."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

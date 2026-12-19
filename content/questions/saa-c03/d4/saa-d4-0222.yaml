@@ -1,0 +1,37 @@
+id: "saa-d4-0222"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.s2"
+services:
+  - "Amazon RDS"
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a packaged enterprise application on Oracle Database on Amazon EC2. The application vendor requires a custom operating system package on the database server and operating system access for support. The company wants AWS to automate database administration tasks such as backups and reduce its administration work. Which database solution should a solutions architect recommend?"
+options:
+  - { id: a, text: "Amazon RDS Custom for Oracle" }
+  - { id: b, text: "Amazon RDS for Oracle" }
+  - { id: c, text: "Amazon Aurora PostgreSQL-Compatible Edition" }
+  - { id: d, text: "Oracle Database on larger Amazon EC2 instances with a self-managed standby database" }
+correct:
+  - "a"
+explanation: "Amazon RDS Custom automates database administration tasks and also gives administrators access to the database environment and the operating system. It is meant for legacy, custom and packaged applications that need customization that a fully managed service does not allow."
+whyWrong:
+  b: "Amazon RDS for Oracle is fully managed, so the company has no operating system access to install the vendor's package."
+  c: "The packaged application is built for Oracle Database. Aurora PostgreSQL is a different engine and would need the application to be changed or replaced."
+  d: "Self-managing Oracle on EC2 gives operating system access, but the company would keep doing the administration and failover work itself, so it does not reduce administration work."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+tags:
+  - "engine-choice"
+  - "rds-custom"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

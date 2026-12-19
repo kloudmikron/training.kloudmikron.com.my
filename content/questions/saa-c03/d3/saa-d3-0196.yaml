@@ -1,0 +1,41 @@
+id: "saa-d3-0196"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k8"
+services:
+  - "Amazon DynamoDB"
+  - "Amazon Aurora"
+  - "Amazon DocumentDB"
+  - "Amazon ElastiCache"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A global gaming company stores player session data. Players in three AWS Regions must be able to read and write their sessions in the closest Region with single-digit millisecond latency, and a write in any Region must reach the other Regions automatically. The company wants the LEAST operational overhead. Which database solution meets these requirements?"
+options:
+  - { id: a, text: "Amazon DynamoDB global tables with a replica table in each of the three Regions" }
+  - { id: b, text: "An Amazon Aurora global database with the primary cluster in one Region and secondary clusters in the other two" }
+  - { id: c, text: "An Amazon DocumentDB global cluster with the primary cluster in one Region and secondary clusters in the other two" }
+  - { id: d, text: "An Amazon ElastiCache global datastore with the primary cluster in one Region and secondary clusters in the other two" }
+correct:
+  - "a"
+explanation: "DynamoDB global tables are a fully managed, multi-Region, multi-active feature. Each replica table accepts reads and writes, and DynamoDB replicates changes to the other replicas automatically, so players use the table in the closest Region."
+whyWrong:
+  b: "An Aurora global database has one primary Region where data is written and read-only secondary Regions, so players in the other two Regions cannot write locally."
+  c: "An Amazon DocumentDB global cluster has one primary Region for writes and read-only secondary Regions, so writes in the other two Regions do not meet the requirement."
+  d: "In an ElastiCache global datastore only the primary cluster accepts writes, and secondary clusters accept only reads, so players in the other two Regions cannot write locally."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/global-clusters.html"
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastore.html"
+tags:
+  - "multi-region"
+  - "nosql"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

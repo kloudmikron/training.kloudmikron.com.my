@@ -1,0 +1,21 @@
+id: "saa-card-0469"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.k6"
+type: "scenario"
+front: "A shared database must keep connections free for administrators while an RDS Proxy pools application traffic. Which proxy setting limits what the proxy uses?"
+back: "MaxConnectionsPercent on the proxy target group. It caps the connections the proxy opens as a percentage of the database's max_connections setting."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connections.html"
+compares: []
+alternatives:
+  - answer: "A larger DB instance class"
+    note: "More connections for everyone, but it costs more and reserves nothing for administrators."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null

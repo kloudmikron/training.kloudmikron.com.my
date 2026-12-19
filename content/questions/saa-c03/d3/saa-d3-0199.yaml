@@ -1,0 +1,38 @@
+id: "saa-d3-0199"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k7"
+services:
+  - "Amazon MSK"
+  - "Amazon Kinesis"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A retailer runs several applications that produce and consume events by using the Apache Kafka protocol. Traffic is spiky and hard to predict, and the team does not want to choose broker sizes or scale capacity. The applications must keep using their existing Kafka client libraries. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an Amazon MSK Serverless cluster" }
+  - { id: b, text: "Create a provisioned Amazon MSK cluster and size the brokers for peak traffic" }
+  - { id: c, text: "Create an Amazon Kinesis data stream in on-demand mode and change the applications to use the Kinesis APIs" }
+  - { id: d, text: "Install Apache Kafka on Amazon EC2 instances in an Auto Scaling group" }
+correct:
+  - "a"
+explanation: "MSK Serverless runs Apache Kafka without you managing or scaling cluster capacity. It provisions and scales capacity automatically and is fully compatible with Apache Kafka, so the applications keep their Kafka client libraries."
+whyWrong:
+  b: "A provisioned MSK cluster needs the team to choose the broker type and count, and sizing for peak traffic means paying for capacity that spiky traffic does not always use."
+  c: "Kinesis is not Kafka. The applications would have to be changed to use the Kinesis APIs, which conflicts with keeping their Kafka client libraries."
+  d: "Running Kafka on EC2 means the team installs, patches, scales and monitors the brokers, which is the most operational overhead of the four options."
+sources:
+  - "https://docs.aws.amazon.com/msk/latest/developerguide/serverless.html"
+  - "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+tags:
+  - "streaming"
+  - "kafka"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

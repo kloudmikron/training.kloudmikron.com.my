@@ -1,0 +1,38 @@
+id: "saa-d4-0219"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k4"
+services:
+  - "AWS Backup"
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A healthcare company must keep Amazon RDS backups for 7 years. A regulation requires that no user, including the root user and administrators, can delete the backups or shorten their retention during that period. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Store the backups in an AWS Backup vault and turn on AWS Backup Vault Lock in compliance mode" }
+  - { id: b, text: "Attach an IAM policy that denies the backup:DeleteRecoveryPoint action to every administrator" }
+  - { id: c, text: "Take manual RDS snapshots and turn on deletion protection on the DB instances" }
+  - { id: d, text: "Set the RDS automated backup retention period to its maximum value" }
+correct:
+  - "a"
+explanation: "AWS Backup Vault Lock in compliance mode prevents any user, including the root user, from deleting recovery points or changing their lifecycle in the locked vault. After the cooling-off period ends, the lock and the vault can no longer be changed or deleted by any user or by AWS."
+whyWrong:
+  b: "An IAM policy applies to the principals it is attached to and can be changed by users with enough permissions. It does not stop the root user or an administrator who can edit the policy."
+  c: "Deletion protection stops a DB instance from being deleted. It does not stop anyone from deleting the snapshots."
+  d: "The RDS automated backup retention period has a maximum of 35 days, which is shorter than 7 years, and it does not stop users from deleting backups."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html"
+tags:
+  - "retention"
+  - "compliance"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

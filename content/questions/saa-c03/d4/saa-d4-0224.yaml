@@ -1,0 +1,39 @@
+id: "saa-d4-0224"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k2"
+services:
+  - "AWS Budgets"
+  - "AWS Cost Explorer"
+  - "AWS Cost and Usage Report"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company gives each project team its own AWS account. For a development account, the company wants new Amazon EC2 instances to stop being launched automatically when the month's actual cost reaches the approved amount, without waiting for a person to react. Which solution meets these requirements with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an AWS Budgets cost budget with a budget action that applies an IAM policy denying EC2 launches when the threshold is reached" }
+  - { id: b, text: "Review the daily costs in AWS Cost Explorer and email a report to the team lead each morning" }
+  - { id: c, text: "Deliver an AWS Cost and Usage Report to Amazon S3 and query it with Amazon Athena every week" }
+  - { id: d, text: "Create an AWS Budgets cost budget that sends an email to the team lead when the threshold is reached" }
+correct:
+  - "a"
+explanation: "AWS Budgets can run an action on your behalf when a budget exceeds a cost or usage threshold, either automatically or after manual approval. Available actions include applying an IAM policy, so a policy that denies launching EC2 instances can take effect without a person reacting."
+whyWrong:
+  b: "Cost Explorer is for viewing and analyzing costs. It does not take action, and a daily email still needs a person to act."
+  c: "A Cost and Usage Report queried weekly gives detailed data, not an automatic response, and the weekly review can come long after the limit is reached."
+  d: "An email notification still depends on a person reading it and acting. The requirement is an automatic response."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+tags:
+  - "cost-controls"
+  - "budgets"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

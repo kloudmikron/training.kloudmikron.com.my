@@ -1,0 +1,36 @@
+id: "saa-d4-0220"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k6"
+services:
+  - "Amazon RDS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company placed Amazon RDS Proxy in front of an Amazon RDS for MySQL database. Every connection from the application runs several SET statements to configure the session before it runs queries. The Amazon CloudWatch metric DatabaseConnectionsCurrentlySessionPinned stays high, and the database still shows many open connections. What should a solutions architect do to improve connection reuse?"
+options:
+  - { id: a, text: "Move the SET statements that run on every connection into the initialization query of the proxy" }
+  - { id: b, text: "Increase the DB instance size so that the database allows more connections" }
+  - { id: c, text: "Turn on IAM authentication between the application and the proxy" }
+  - { id: d, text: "Create a second proxy endpoint and split the application traffic between the two endpoints" }
+correct:
+  - "a"
+explanation: "Session state changes such as SET statements make RDS Proxy pin a connection to a client, so the connection cannot be reused after each transaction. If the SET statements run identical initialization on every connection, move them into the proxy's initialization query, which keeps transaction-level multiplexing."
+whyWrong:
+  b: "A larger instance allows more connections, but it does not stop the SET statements from pinning connections, so reuse does not improve."
+  c: "IAM authentication changes how clients authenticate to the proxy. It does not change whether session state pins the connections."
+  d: "Another endpoint on the same proxy does not change how connections are pinned. Each connection still pins when it runs the SET statements."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.monitoring.html"
+tags:
+  - "rds-proxy"
+  - "connections"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"
