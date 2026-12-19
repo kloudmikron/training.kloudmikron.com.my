@@ -12,8 +12,8 @@ alternatives:
   - answer: "A bucket policy condition on aws:SourceVpce, when users reach the bucket through a virtual private cloud (VPC) endpoint"
     note: "Works for traffic over an endpoint, such as from an office connected with AWS Direct Connect, but needs the endpoint set up."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

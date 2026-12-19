@@ -27,14 +27,15 @@ whyWrong:
   c: "This detects and fixes after the item is already public, and the company must build and run the rule and function in every account."
   d: "Tag policies enforce tag keys and values. They do not change whether a snapshot or an AMI is public."
 sources:
-  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative_policies.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ec2_syntax.html"
 tags:
   - "declarative-policy"
   - "block-public-access"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

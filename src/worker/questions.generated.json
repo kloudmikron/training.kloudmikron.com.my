@@ -4292,6 +4292,1806 @@
    ]
   },
   {
+   "id": "saa-d1-0182",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company creates a new member account by using the AWS Organizations console. An administrator who works in the management account must sign in to the new account with full administrator access. The company does not want to create IAM users in the new account or share a root user password. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an IAM user in the new account that has the AdministratorAccess policy, and give the administrator its access keys"
+    },
+    {
+     "id": "b",
+     "text": "Switch to the OrganizationAccountAccessRole that AWS Organizations creates in the new account"
+    },
+    {
+     "id": "c",
+     "text": "Attach a service control policy (SCP) to the new account that grants the administrator full access to its resources"
+    },
+    {
+     "id": "d",
+     "text": "Reset the root user password of the new account and share it with the administrator"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "When you create a member account in AWS Organizations, Organizations also creates an IAM role named OrganizationAccountAccessRole in that account. The role grants full administrator access and trusts the management account, so an administrator there can assume it without any IAM user or shared password.",
+   "whyWrong": {
+    "a": "This creates an IAM user with long-term access keys that someone must store and rotate. The company wants to avoid creating IAM users in the new account.",
+    "c": "An SCP only limits the permissions that principals in an account can have. It never grants permissions, so it cannot give the administrator access.",
+    "d": "Sharing a root user password breaks the requirement and goes against best practice, because the root user has unrestricted access and should not be shared."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create-cross-account-role.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0183",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Organizations",
+    "IAM"
+   ],
+   "type": "single",
+   "stem": "A company runs 50 accounts in AWS Organizations. The security team works in a dedicated security account, which is a member account. The team must manage IAM Access Analyzer for the whole organization from that account. Company policy allows only a few people to sign in to the management account. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Give each security engineer an IAM user in the management account that has the AdministratorAccess policy"
+    },
+    {
+     "id": "b",
+     "text": "Create an IAM role in every member account that trusts the security account, and create one analyzer in each account"
+    },
+    {
+     "id": "c",
+     "text": "Register the security account as the delegated administrator for IAM Access Analyzer from the management account"
+    },
+    {
+     "id": "d",
+     "text": "Attach an SCP to the organization root that grants the security account permission to manage IAM Access Analyzer"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "AWS Organizations lets the management account register a member account as a delegated administrator for a supported AWS service. IAM Access Analyzer supports this. The security account can then create and manage an analyzer for the whole organization, and the management account stays limited to the few people who need it.",
+   "whyWrong": {
+    "a": "This gives broad administrator access in the management account to more people, which the company policy does not allow.",
+    "b": "This creates 50 separate analyzers and 50 cross-account roles to maintain, with no single organization-wide view, and the work grows with every new account.",
+    "d": "An SCP never grants permissions. It can only restrict them, so it cannot make the security account a manager for the organization."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_delegated_admin.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-delegated-administrator.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0184",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS IAM Identity Center",
+    "AWS STS"
+   ],
+   "type": "single",
+   "stem": "A company uses IAM Identity Center with an external identity provider. Employees belong to 25 departments, and each department's resources carry a Department tag. Employees must reach only resources whose Department tag matches their own department. Employees change departments often. The company does not want to create and maintain a permission set for each department. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create 25 permission sets that each allow access to resources with one Department tag value, and reassign users when they move"
+    },
+    {
+     "id": "b",
+     "text": "Create an IAM user for each employee in every account and tag each user with the employee's department"
+    },
+    {
+     "id": "c",
+     "text": "Create an Amazon Cognito identity pool that maps each department claim to a separate IAM role in every account"
+    },
+    {
+     "id": "d",
+     "text": "Turn on attributes for access control, map the department attribute, and use one permission set that compares the principal's Department tag with the resource tag"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Attribute-based access control (ABAC) in IAM Identity Center passes user attributes from the identity provider as session tags. One permission set can then use a condition that compares aws:PrincipalTag/Department with the resource's Department tag. When an employee moves, the identity provider attribute changes and no permission set needs an edit.",
+   "whyWrong": {
+    "a": "This needs 25 permission sets and a reassignment for every move, which is the maintenance the company wants to avoid.",
+    "b": "This creates long-term IAM users in every account, which defeats single sign-on and adds the most administration.",
+    "c": "Amazon Cognito identity pools serve application users, not workforce access to AWS accounts, and 25 role mappings per account is still per-department maintenance."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/abac.html",
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/attributesforaccesscontrol.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0185",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS IAM Identity Center"
+   ],
+   "type": "single",
+   "stem": "A company has 25 employees and 4 AWS accounts in AWS Organizations. The company has no existing identity provider or directory. Employees must sign in once through a web portal to reach only the accounts and roles assigned to them. The company wants the LEAST operational overhead. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create IAM users with console passwords in each of the four accounts and tell employees to remember each sign-in"
+    },
+    {
+     "id": "b",
+     "text": "Deploy AWS Managed Microsoft AD, create the 25 users in it, and write scripts that sync access to each account"
+    },
+    {
+     "id": "c",
+     "text": "Create a Security Assertion Markup Language (SAML) identity provider in each account and host a self-managed identity provider on Amazon EC2"
+    },
+    {
+     "id": "d",
+     "text": "Create the users and groups in the IAM Identity Center identity store and assign them to accounts by using permission sets"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "IAM Identity Center includes its own identity store. The company can create users and groups there, assign them to accounts with permission sets, and employees sign in once at the AWS access portal. There is no directory, identity provider or server to run.",
+   "whyWrong": {
+    "a": "This creates separate long-term credentials in every account and gives no single sign-on portal. The administrators must manage 100 sets of credentials.",
+    "b": "This adds a managed directory that costs money and needs scripts that the company must write and maintain. Identity Center does the same job without them.",
+    "c": "This needs a self-managed identity provider on EC2 that the company must patch, secure and keep available, plus a SAML setup in each account."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html",
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0186",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Wavelength",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company is building a mobile gaming app for users on one telecommunications carrier's 5G network. The game servers run on Amazon EC2 instances and must respond to devices with single-digit millisecond latency. Traffic from the devices must reach the servers without leaving the carrier's network. The company wants to keep using the same AWS APIs and tools. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run the instances in several Availability Zones of the nearest AWS Region and put Amazon CloudFront in front of them"
+    },
+    {
+     "id": "b",
+     "text": "Run the instances in an AWS Local Zone in the nearest large city"
+    },
+    {
+     "id": "c",
+     "text": "Run the instances in an AWS Wavelength Zone that is embedded in the carrier's network"
+    },
+    {
+     "id": "d",
+     "text": "Install AWS Outposts racks in the company's data center and run the instances there"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "AWS Wavelength Zones embed AWS compute and storage inside telecommunications providers' data centers at the edge of the 5G network. Traffic from 5G devices can reach the application without leaving the carrier's network, and the company uses the same EC2 APIs and tools.",
+   "whyWrong": {
+    "a": "Traffic still travels from the carrier's network over the internet to the Region, so the latency target is not met. CloudFront caching also does not help dynamic game traffic.",
+    "b": "A Local Zone is close to a city, but device traffic still leaves the carrier network to reach it. It does not sit inside the carrier's network.",
+    "d": "Outposts runs AWS infrastructure in the company's own data center, which is not on the carrier's network, so it does not give the latency path that 5G devices need."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0187",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "Amazon EBS",
+    "Availability Zones"
+   ],
+   "type": "single",
+   "stem": "A company runs a database on an Amazon EC2 instance in the us-east-1a Availability Zone. The data is on an Amazon EBS volume. The company must start a replacement instance in us-east-1b that uses the same data, and the data must stay on Amazon EBS. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Detach the volume and attach it to the replacement instance in us-east-1b"
+    },
+    {
+     "id": "b",
+     "text": "Create a snapshot of the volume, create a new volume from the snapshot in us-east-1b, and attach it to the replacement instance"
+    },
+    {
+     "id": "c",
+     "text": "Turn on EBS Multi-Attach for the volume and attach it to instances in both Availability Zones"
+    },
+    {
+     "id": "d",
+     "text": "Create an Amazon EFS file system, copy the data to it, and mount it on the replacement instance"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "An EBS volume lives in a single Availability Zone and can attach only to instances in that zone. To use the data in another zone, create a snapshot, create a new volume from the snapshot in the target zone, and attach it. The data stays on EBS.",
+   "whyWrong": {
+    "a": "An EBS volume can attach only to an instance in the same Availability Zone, so the attachment to an instance in us-east-1b fails.",
+    "c": "Multi-Attach lets one volume attach to several instances, but only to instances in the same Availability Zone as the volume.",
+    "d": "This moves the data to Amazon EFS, but the data must stay on Amazon EBS."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-snapshot.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0188",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "IAM"
+   ],
+   "type": "single",
+   "stem": "A security team must find IAM roles, users and access keys in all 60 accounts of an organization that have permissions or credentials unused for 90 days. The team wants all findings in one place, with recommendations for removing unused permissions. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an external access analyzer in IAM Access Analyzer with the organization as the zone of trust"
+    },
+    {
+     "id": "b",
+     "text": "Download an IAM credential report in every account each month and compare the last-used dates by hand"
+    },
+    {
+     "id": "c",
+     "text": "Create an unused access analyzer for the organization in IAM Access Analyzer from the management or delegated administrator account"
+    },
+    {
+     "id": "d",
+     "text": "Deploy an AWS Config rule in every account that checks IAM users for unused passwords"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "An unused access analyzer in IAM Access Analyzer reviews roles, users, access keys and passwords across the accounts in an organization. It reports unused access based on a tracking period, such as 90 days, and recommends removing unused permissions. All findings appear in one place.",
+   "whyWrong": {
+    "a": "An external access analyzer finds resources that are shared outside the zone of trust. It does not report unused permissions or credentials.",
+    "b": "A credential report covers users in a single account and shows credential last-used dates only. It does not cover unused role permissions, and it needs manual work in 60 accounts.",
+    "d": "This rule covers unused passwords for IAM users only. It does not find unused roles, access keys or permissions, and the company must deploy it in every account."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-create-unused.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-remediate.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0189",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "IAM",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "An application on an Amazon EC2 instance reads objects from an Amazon S3 bucket. A developer stored the access keys of an IAM user in a file on the instance. A security review requires the application to follow AWS best practices for credentials. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encrypt the file that holds the access keys by using AWS KMS and decrypt it when the application starts"
+    },
+    {
+     "id": "b",
+     "text": "Move the access keys into environment variables and rotate them manually every 90 days"
+    },
+    {
+     "id": "c",
+     "text": "Add the access keys to the instance user data so that the application loads them at launch"
+    },
+    {
+     "id": "d",
+     "text": "Create an IAM role with the required S3 permissions and attach it to the instance through an instance profile"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "An IAM role attached through an instance profile gives the application temporary credentials that AWS rotates automatically. The application needs no stored long-term keys, and the role's policy can grant only the S3 permissions the application needs.",
+   "whyWrong": {
+    "a": "The keys are still long-term credentials that the company must store, protect and rotate, and the application has to be able to decrypt them.",
+    "b": "The keys remain long-term credentials, and manual rotation is error-prone. Environment variables are easy to expose.",
+    "c": "User data is readable by anyone who can access the instance metadata, and the keys remain long-term credentials."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0190",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company is moving a web application from Amazon EC2 instances to AWS Lambda functions. The security team is updating its duties under the AWS shared responsibility model. Which task will remain the company's responsibility after the move?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Patching the host operating system of the servers that run the functions"
+    },
+    {
+     "id": "b",
+     "text": "Applying security updates to the managed Lambda runtime that the functions use"
+    },
+    {
+     "id": "c",
+     "text": "Writing the function code securely and granting the execution role only the permissions it needs"
+    },
+    {
+     "id": "d",
+     "text": "Maintaining the physical network devices in the data centers that host the functions"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "With Lambda, AWS manages the infrastructure, the operating system, the managed runtimes and the physical facilities. The company still owns its function code, its dependencies, and the IAM permissions of the function's execution role.",
+   "whyWrong": {
+    "a": "AWS manages and patches the servers and operating system that run Lambda functions.",
+    "b": "AWS maintains and patches the managed runtimes. The company only chooses a supported runtime version.",
+    "d": "AWS is responsible for the physical data centers and their network devices."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+   ]
+  },
+  {
+   "id": "saa-d1-0191",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Fargate",
+    "Amazon ECS"
+   ],
+   "type": "multi",
+   "stem": "A company runs containers on Amazon ECS with self-managed Amazon EC2 hosts and plans to move to AWS Fargate. The security team is updating its duties under the AWS shared responsibility model. Which TWO duties will stay with the company after the move? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Patching the operating system of the hosts that run the containers"
+    },
+    {
+     "id": "b",
+     "text": "Keeping the container images free of known vulnerabilities"
+    },
+    {
+     "id": "c",
+     "text": "Configuring the IAM roles and security groups that the tasks use"
+    },
+    {
+     "id": "d",
+     "text": "Updating the container runtime on the underlying hosts"
+    },
+    {
+     "id": "e",
+     "text": "Replacing the failed hardware that runs the tasks"
+    }
+   ],
+   "correct": [
+    "b",
+    "c"
+   ],
+   "explanation": "With Fargate, AWS manages the compute infrastructure, including the host operating system and container runtime. The company is still responsible for the contents of its container images, including application dependencies, and for the IAM roles, network settings and security groups of its tasks.",
+   "whyWrong": {
+    "a": "With Fargate there are no hosts for the company to patch. AWS manages the host operating system.",
+    "d": "AWS manages the container runtime on the infrastructure that runs Fargate tasks.",
+    "e": "AWS is responsible for the hardware, and this was already true for the physical servers under the earlier setup."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-fargate.html",
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+   ]
+  },
+  {
+   "id": "saa-d1-0192",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Organizations",
+    "IAM"
+   ],
+   "type": "single",
+   "stem": "A company has 40 accounts in AWS Organizations. The security team must make sure nobody uses the root user of any member account for daily tasks. The company has already set up centralized root access management. Any action by the root user in a member account must be denied, and the management account is exempt. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Attach an SCP to the organization root that denies all actions when aws:PrincipalArn matches the root user ARN pattern of member accounts"
+    },
+    {
+     "id": "b",
+     "text": "Enable an IAM password policy in every member account that blocks root user sign-in"
+    },
+    {
+     "id": "c",
+     "text": "Delete the root user from each member account by using the IAM console"
+    },
+    {
+     "id": "d",
+     "text": "Attach an IAM policy to the root user of each member account that denies all actions"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "SCPs apply to the root user of member accounts. A deny SCP with a condition on aws:PrincipalArn that matches the root user ARN stops any root action in those accounts, and SCPs do not affect the management account.",
+   "whyWrong": {
+    "b": "An IAM password policy applies to IAM users and does not block the root user.",
+    "c": "The root user of an account cannot be deleted.",
+    "d": "IAM policies cannot be attached to the root user, so the company cannot restrict it with an identity policy."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0193",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Config",
+    "AWS Security Hub",
+    "IAM"
+   ],
+   "type": "multi",
+   "stem": "A security team must find any account in an organization where the root user has no multi-factor authentication (MFA) device. The team also needs the results to appear in one place and each new account to be covered without manual work. Which TWO actions will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use the IAM credential report in each account and compare the results by hand each week"
+    },
+    {
+     "id": "b",
+     "text": "Turn on AWS Security Hub with the AWS Foundational Security Best Practices standard for the organization"
+    },
+    {
+     "id": "c",
+     "text": "Deploy the root-account-mfa-enabled AWS Config managed rule with an organization conformance pack"
+    },
+    {
+     "id": "d",
+     "text": "Attach an SCP that denies console sign-in unless MFA is present"
+    },
+    {
+     "id": "e",
+     "text": "Create an IAM user group for administrators and require MFA for the group"
+    }
+   ],
+   "correct": [
+    "b",
+    "c"
+   ],
+   "explanation": "Both Security Hub and AWS Config can evaluate whether the root user has MFA and cover new accounts automatically when deployed organization-wide. The root-account-mfa-enabled rule checks this setting, and Security Hub shows the result of its equivalent control in a single delegated-administrator view.",
+   "whyWrong": {
+    "a": "The credential report is per account and needs manual work for every account, so it will not cover new accounts automatically.",
+    "d": "An SCP condition on MFA does not detect missing root MFA, and it does not apply to the management account's root user.",
+    "e": "A group policy affects IAM users only. It neither reports root user MFA nor scales to the accounts."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/root-account-mfa-enabled.html",
+    "https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0194",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "IAM",
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "An IAM user in a member account has an identity policy that allows s3:DeleteBucket. The organization has an SCP that allows only Amazon EC2 and Amazon RDS actions. The user tries to delete an empty bucket and gets an access denied error. What is the reason?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The identity policy must also be attached to a role before the user can delete a bucket"
+    },
+    {
+     "id": "b",
+     "text": "The SCP does not allow Amazon S3 actions, so the effective permissions do not include s3:DeleteBucket"
+    },
+    {
+     "id": "c",
+     "text": "An SCP replaces the identity policy, so the user's permissions come only from the SCP"
+    },
+    {
+     "id": "d",
+     "text": "The root user must approve the deletion of any bucket"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "The effective permissions of a principal are the intersection of what its identity policies allow and what the SCPs allow. Because the SCP allows only EC2 and RDS actions, the S3 action is not allowed even though the identity policy permits it.",
+   "whyWrong": {
+    "a": "An identity policy attached directly to a user is enough. No role is needed.",
+    "c": "SCPs do not replace identity policies or grant permissions. They only set the maximum permissions.",
+    "d": "No approval from the root user is needed to delete a bucket."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0195",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "IAM"
+   ],
+   "type": "single",
+   "stem": "A company uses the same custom permissions policy in 30 IAM roles. The company edits the policy often and sometimes needs to go back to an earlier version when a change breaks an application. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a customer managed policy, attach it to the 30 roles, and set an earlier version as default when needed"
+    },
+    {
+     "id": "b",
+     "text": "Add the permissions as an inline policy in each of the 30 roles and edit each copy when the policy changes"
+    },
+    {
+     "id": "c",
+     "text": "Use an AWS managed policy and edit its permissions to match the application"
+    },
+    {
+     "id": "d",
+     "text": "Store the policy document in Amazon S3 and have each role load it at run time"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A customer managed policy is one reusable object that can attach to many roles. IAM keeps up to five versions of it, so an administrator can set an earlier version as the default to roll back for all 30 roles at once.",
+   "whyWrong": {
+    "b": "Inline policies are tied to one role. The company would edit 30 copies and has no version history.",
+    "c": "AWS managed policies are created and maintained by AWS, and the company cannot edit them.",
+    "d": "IAM does not read policies from Amazon S3. Permissions must be IAM policies attached to the role."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-versioning.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0196",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "IAM",
+    "AWS STS",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A Lambda function in account A must write items to an Amazon DynamoDB table in account B. The function runs in a private subnet and is invoked by Amazon EventBridge every minute. The company wants the function to use temporary credentials and no long-term access keys. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an IAM user in account B, store its access keys in the function's environment variables, and use them to call DynamoDB"
+    },
+    {
+     "id": "b",
+     "text": "Make the DynamoDB table public so that any account can write to it"
+    },
+    {
+     "id": "c",
+     "text": "Create a role in account B with the DynamoDB permissions and a trust policy for the function's execution role, and have the function assume it by using AWS STS"
+    },
+    {
+     "id": "d",
+     "text": "Copy the table to account A each hour and write to the copy"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "The function's execution role calls sts:AssumeRole on a role in account B. The role's trust policy names the execution role as a trusted principal, and its permissions policy allows the DynamoDB actions. The function then uses temporary credentials, so no long-term keys exist.",
+   "whyWrong": {
+    "a": "This stores long-term access keys in environment variables, which the company wants to avoid.",
+    "b": "DynamoDB tables cannot be made public like this, and an open table would be insecure.",
+    "d": "Copying the table does not let the function write to the original table, and the data would be out of date."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0197",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "IAM"
+   ],
+   "type": "single",
+   "stem": "A developer must launch Amazon EC2 instances that use an existing instance profile with the role AppRole. The developer's IAM policy allows ec2:RunInstances on all resources. Launching the instance with the profile fails with an authorization error. Which additional change will allow the launch with the LEAST privilege?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add iam:PassRole for the ARN of AppRole to the developer's policy"
+    },
+    {
+     "id": "b",
+     "text": "Add iam:* on all resources to the developer's policy"
+    },
+    {
+     "id": "c",
+     "text": "Add sts:AssumeRole for AppRole to the developer's policy"
+    },
+    {
+     "id": "d",
+     "text": "Add the AdministratorAccess managed policy to AppRole"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "To start an instance with an instance profile, the caller needs iam:PassRole on the role in the profile. Scoping the permission to the ARN of AppRole means the developer cannot pass any other role.",
+   "whyWrong": {
+    "b": "This grants every IAM action on every resource, which is far beyond what the task needs.",
+    "c": "The developer is not assuming the role. EC2 does, so sts:AssumeRole on the developer's side does nothing here.",
+    "d": "Adding permissions to the role itself does not fix the developer's missing permission, and administrator access is excessive."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0199",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Organizations",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company wants to make sure that no account in its organization can make an Amazon EBS snapshot or Amazon Machine Image (AMI) public. The company wants the setting enforced by the service itself, and it wants new accounts included. The company does not want to write policy statements for each API call. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an SCP that denies ec2:ModifySnapshotAttribute and ec2:ModifyImageAttribute"
+    },
+    {
+     "id": "b",
+     "text": "Create a declarative policy that turns on block public access for EBS snapshots and AMIs, and attach it to the organization root"
+    },
+    {
+     "id": "c",
+     "text": "Create an AWS Config rule in each account and run an AWS Lambda function to make public items private"
+    },
+    {
+     "id": "d",
+     "text": "Create a tag policy that requires a Public tag with the value false"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Declarative policies in AWS Organizations set the desired state of a service's baseline configuration, such as block public access for snapshots or AMIs. The service enforces the setting across the accounts, including new ones, even when the service adds new APIs.",
+   "whyWrong": {
+    "a": "This blocks all changes to these attributes, including legitimate private sharing, and it is a list of API calls the company must keep up to date.",
+    "c": "This detects and fixes after the item is already public, and the company must build and run the rule and function in every account.",
+    "d": "Tag policies enforce tag keys and values. They do not change whether a snapshot or an AMI is public."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative_policies.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ec2_syntax.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0200",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "Amazon S3",
+    "Amazon CloudFront"
+   ],
+   "type": "single",
+   "stem": "A company serves private files from an Amazon S3 bucket through an Amazon CloudFront distribution. Users must be able to get the files only through CloudFront, and direct requests to the bucket must be denied. The company wants to use the current recommended approach. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Make the bucket public and rely on the object names being hard to guess"
+    },
+    {
+     "id": "b",
+     "text": "Create an origin access control (OAC) for the distribution and add a bucket policy that allows the cloudfront.amazonaws.com service principal for that distribution's ARN"
+    },
+    {
+     "id": "c",
+     "text": "Add a bucket policy that allows the IP address ranges of every CloudFront edge location"
+    },
+    {
+     "id": "d",
+     "text": "Create an IAM user for CloudFront and store its access keys in the distribution"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "An origin access control lets CloudFront sign its requests to S3. The bucket policy allows the cloudfront.amazonaws.com service principal with an aws:SourceArn condition set to the distribution, so only that distribution can read the objects and the bucket stays private.",
+   "whyWrong": {
+    "a": "A public bucket lets anyone read the files by URL. Hard-to-guess names are not access control.",
+    "c": "The edge IP ranges change and are shared by many customers' distributions, so this would allow other distributions to read the bucket too.",
+    "d": "CloudFront does not use IAM user access keys to reach an origin, and long-term keys would be a poor practice."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0201",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A security policy requires that all requests to an Amazon S3 bucket use encryption in transit. Requests over plain HTTP must be rejected for all principals, including administrators who have full S3 permissions. The bucket holds regulated customer records. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on default encryption with AWS KMS keys for the bucket"
+    },
+    {
+     "id": "b",
+     "text": "Turn on S3 Versioning and MFA delete for the bucket"
+    },
+    {
+     "id": "c",
+     "text": "Add a bucket policy statement that denies s3:* when the aws:SecureTransport condition key is false"
+    },
+    {
+     "id": "d",
+     "text": "Add an S3 Lifecycle rule that deletes objects uploaded over HTTP"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "A bucket policy with a Deny statement and the condition aws:SecureTransport set to false rejects any request that does not use TLS. The Deny applies to every principal, including those with allow permissions elsewhere.",
+   "whyWrong": {
+    "a": "Default encryption protects objects at rest. It does not stop requests that use plain HTTP.",
+    "b": "Versioning and MFA delete protect against deletion and overwrites. They have no effect on whether requests use TLS.",
+    "d": "A lifecycle rule cannot see how an object was uploaded, and it acts after the data was already sent unencrypted."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0202",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Directory Service",
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs Microsoft SQL Server on Amazon RDS. Employees are managed in an on-premises Active Directory. The employees must connect to the database with their Active Directory credentials by using Windows Authentication. The company wants AWS to manage the directory domain controllers. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AD Connector directory and join the DB instance to it"
+    },
+    {
+     "id": "b",
+     "text": "Create an AWS Managed Microsoft AD directory, set up a trust with the on-premises domain, and join the DB instance to the directory"
+    },
+    {
+     "id": "c",
+     "text": "Create an IAM database authentication mapping for each employee"
+    },
+    {
+     "id": "d",
+     "text": "Install SQL Server on Amazon EC2 and use SQL authentication with shared passwords"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Amazon RDS for SQL Server supports Windows Authentication through AWS Managed Microsoft AD. A trust relationship with the on-premises domain lets employees use their existing credentials, and AWS manages the domain controllers.",
+   "whyWrong": {
+    "a": "AD Connector only proxies requests to the on-premises directory. RDS for SQL Server cannot be joined to an AD Connector directory.",
+    "c": "IAM database authentication is not available for SQL Server and does not use Active Directory credentials.",
+    "d": "This gives up the managed database and Windows Authentication, and shared passwords weaken security."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_SQLServerWinAuth.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0203",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Directory Service",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company has four AWS accounts. One account hosts an AWS Managed Microsoft AD directory. Windows instances in the other three accounts must join the same domain. The company wants the LEAST operational overhead and does not want to create a directory in each account. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a directory in each account and set up a trust between each pair of directories"
+    },
+    {
+     "id": "b",
+     "text": "Share the directory with the other three accounts by using directory sharing"
+    },
+    {
+     "id": "c",
+     "text": "Create AD Connector in each account and point it to the shared directory by using public IP addresses"
+    },
+    {
+     "id": "d",
+     "text": "Copy the directory data to each account every night by using AWS Backup"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Directory sharing in AWS Directory Service lets one AWS Managed Microsoft AD directory be used by other accounts. The instances in the other accounts can join the single domain without any extra directory or trust.",
+   "whyWrong": {
+    "a": "This creates four directories and six trusts to maintain, which is the overhead the company wants to avoid.",
+    "c": "AD Connector does not support this setup, and sending directory traffic over public IP addresses is not a secure option.",
+    "d": "AWS Backup does not copy a directory's data to new, live directories in other accounts."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_directory_sharing.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0204",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "AWS Lambda",
+    "AWS Secrets Manager"
+   ],
+   "type": "single",
+   "stem": "A Lambda function reads a database password from AWS Secrets Manager on every invocation. The function runs thousands of times a minute. The company wants to reduce the number of calls to Secrets Manager and the added latency, without changing how the secret is stored. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add the AWS Parameters and Secrets Lambda Extension as a layer and have the function read the secret through its local cache"
+    },
+    {
+     "id": "b",
+     "text": "Copy the secret into the function's environment variables in plain text at deployment"
+    },
+    {
+     "id": "c",
+     "text": "Move the secret into a file in the deployment package of the function"
+    },
+    {
+     "id": "d",
+     "text": "Increase the memory of the function so that it reads the secret faster"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The AWS Parameters and Secrets Lambda Extension keeps a local cache of secrets and parameters. The function calls a local HTTP endpoint, so most invocations do not call Secrets Manager. The secret stays in Secrets Manager and rotation still works after the cache time ends.",
+   "whyWrong": {
+    "b": "Plain text values in environment variables are exposed to anyone who can view the function configuration, and they would not follow rotation.",
+    "c": "A secret in the deployment package is stored in code, is visible to anyone who can read the package and does not rotate.",
+    "d": "More memory does not change the number of calls to Secrets Manager or the network latency of each call."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0205",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "AWS Secrets Manager",
+    "AWS Regions"
+   ],
+   "type": "single",
+   "stem": "A company stores database credentials in AWS Secrets Manager in us-east-1. The company is building a disaster recovery environment in us-west-2. The application there must use the same credentials, and rotation in the primary Region must update the copy automatically. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run a scheduled Lambda function that copies the secret to us-west-2 every night"
+    },
+    {
+     "id": "b",
+     "text": "Replicate the secret to us-west-2 by using Secrets Manager multi-Region secret replication"
+    },
+    {
+     "id": "c",
+     "text": "Export the secret value to an Amazon S3 bucket and enable cross-Region replication"
+    },
+    {
+     "id": "d",
+     "text": "Create a second secret in us-west-2 and update it by hand after each rotation"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Secrets Manager can replicate a secret to other Regions. The replica is kept in sync, including when the primary secret rotates, so the disaster recovery (DR) environment always has the current value with no code to run.",
+   "whyWrong": {
+    "a": "This needs code to write, schedule and monitor, and the copy can be out of date until the next run.",
+    "c": "Storing a secret value in S3 puts a credential in an object store, and it adds a manual export step.",
+    "d": "Manual updates are error-prone and can leave the DR credentials out of date after a rotation."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0206",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon VPC",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company created a gateway VPC endpoint for Amazon S3 in its VPC. Instances in a private subnet still cannot reach the bucket, and the endpoint policy allows full access. The instances have no route to the internet. What should a solutions architect do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add an inbound rule for S3 in the instances' security group"
+    },
+    {
+     "id": "b",
+     "text": "Associate the route table of the private subnet with the gateway endpoint"
+    },
+    {
+     "id": "c",
+     "text": "Create an interface endpoint for S3 in the same subnet"
+    },
+    {
+     "id": "d",
+     "text": "Attach an internet gateway to the VPC"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A gateway endpoint works through a route in route tables. The endpoint adds a route for the S3 prefix list to the route tables that are associated with it. If the private subnet's route table is not associated, traffic has no path to S3.",
+   "whyWrong": {
+    "a": "Security groups are stateful, and the missing piece is a route, not inbound traffic.",
+    "c": "An interface endpoint also works, but it adds hourly cost and is not needed. The gateway endpoint only needs its route table association.",
+    "d": "An internet gateway adds no route from the private subnet's route table, so it does not give the instances a path to the endpoint or the bucket."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0207",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon VPC",
+    "AWS PrivateLink"
+   ],
+   "type": "multi",
+   "stem": "A company created an interface VPC endpoint for AWS Secrets Manager. The application's SDK still resolves the Secrets Manager endpoint name to public IP addresses, and the traffic leaves through a NAT gateway. The application must use the endpoint without any code changes. Which TWO actions will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on private DNS for the interface endpoint"
+    },
+    {
+     "id": "b",
+     "text": "Create a separate DNS record in a public hosted zone for the endpoint"
+    },
+    {
+     "id": "c",
+     "text": "Turn on DNS resolution and DNS hostnames for the VPC"
+    },
+    {
+     "id": "d",
+     "text": "Add a route for the Secrets Manager prefix list to the route table"
+    },
+    {
+     "id": "e",
+     "text": "Replace the interface endpoint with a gateway endpoint"
+    }
+   ],
+   "correct": [
+    "a",
+    "c"
+   ],
+   "explanation": "With private DNS on, the standard service name resolves to the private IP addresses of the endpoint's network interfaces. This needs DNS resolution and DNS hostnames turned on for the VPC, so the app uses the endpoint with no code change.",
+   "whyWrong": {
+    "b": "A public hosted zone is reachable from the internet and cannot make the service name resolve to private addresses inside the VPC.",
+    "d": "Interface endpoints use network interfaces and DNS, not route table entries. Prefix list routes belong to gateway endpoints.",
+    "e": "Secrets Manager is not available through a gateway endpoint. Only Amazon S3 and Amazon DynamoDB are."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html",
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0208",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon VPC",
+    "Amazon Athena"
+   ],
+   "type": "single",
+   "stem": "A security team must identify which source IP addresses are being rejected when they try to connect to instances in a VPC. The team needs to keep the records for a year and query them with SQL. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on VPC Flow Logs for the VPC and deliver them to Amazon S3, then query with Amazon Athena"
+    },
+    {
+     "id": "b",
+     "text": "Run packet captures on each instance and save them to local disks"
+    },
+    {
+     "id": "c",
+     "text": "Turn on Amazon GuardDuty and read its findings for rejected traffic"
+    },
+    {
+     "id": "d",
+     "text": "Create a Network Firewall and log every rule match to Amazon S3"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "VPC Flow Logs record accepted and rejected traffic with source and destination addresses, and can be delivered to S3. S3 holds the records cheaply for a year, and Athena queries them with SQL with no servers to manage.",
+   "whyWrong": {
+    "b": "Captures on every instance need manual work, use local disk space and cannot be queried together with SQL.",
+    "c": "GuardDuty reports suspicious activity as findings. It does not keep a full record of rejected connections to query.",
+    "d": "This adds a firewall and its cost to the network just to get logs, and traffic rejected by security groups would not appear in the firewall logs."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+    "https://docs.aws.amazon.com/athena/latest/ug/vpc-flow-logs.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0209",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon VPC",
+    "AWS Transit Gateway",
+    "AWS Network Firewall"
+   ],
+   "type": "single",
+   "stem": "A company has 12 VPCs that are attached to an AWS Transit Gateway. The company must inspect all traffic that goes between the VPCs and from the VPCs to the internet. The company wants one set of firewall rules and does not want to deploy a firewall in every VPC. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deploy AWS Network Firewall in each of the 12 VPCs and copy the rules"
+    },
+    {
+     "id": "b",
+     "text": "Create an inspection VPC with AWS Network Firewall and route the traffic of the attached VPCs through it by using the Transit Gateway route tables"
+    },
+    {
+     "id": "c",
+     "text": "Add a network ACL to each VPC that blocks known malicious addresses"
+    },
+    {
+     "id": "d",
+     "text": "Create VPC peering connections from each VPC to a VPC that has a firewall instance"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A central inspection VPC with a Network Firewall endpoint, attached to the Transit Gateway, receives traffic from the other VPCs through the gateway's route tables. The company manages one firewall policy for all VPC-to-VPC and internet-bound traffic.",
+   "whyWrong": {
+    "a": "This needs 12 firewalls and 12 copies of the rules, which the company wants to avoid.",
+    "c": "Network ACLs filter by address and port per subnet and do not inspect traffic content or share rules across VPCs.",
+    "d": "VPC peering does not allow traffic to pass through a peer VPC to another network, so traffic cannot be forced through the firewall."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/network-firewall/latest/developerguide/arch-igw-ngw.html",
+    "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0210",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon Cognito",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company is moving a mobile app to Amazon Cognito user pools. The app has two million users in an existing database. The company does not want to make users reset passwords. Which solution will meet these requirements with the LEAST disruption to users?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Export all users and passwords to a file and import them with the user import job"
+    },
+    {
+     "id": "b",
+     "text": "Configure a user migration Lambda trigger that checks the old database when a user first signs in and creates the user in the pool"
+    },
+    {
+     "id": "c",
+     "text": "Ask every user to sign up again with their email address"
+    },
+    {
+     "id": "d",
+     "text": "Create an identity pool and map the old database users to the guest role"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "The user migration Lambda trigger runs when a user signs in and is not found in the pool. The function checks the old database, and if the credentials are right, Cognito creates the user with the password. Users move over as they sign in, without a reset.",
+   "whyWrong": {
+    "a": "Passwords cannot be exported in plain form, and an imported user must reset the password at first sign-in.",
+    "c": "Asking two million users to sign up again is disruptive and loses their existing profiles.",
+    "d": "Identity pools issue AWS credentials. They do not store users or passwords and guest access has no user identity."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-import-using-lambda.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0211",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon Cognito",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "An application authenticates users with an Amazon Cognito user pool. The application's API needs the user's department in the ID token as a custom claim. The department is stored in an internal human resources (HR) service and not in the user pool. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add the department as a custom attribute and ask users to type it at sign-up"
+    },
+    {
+     "id": "b",
+     "text": "Configure a pre token generation Lambda trigger that looks up the department and adds the claim to the token"
+    },
+    {
+     "id": "c",
+     "text": "Use a post confirmation Lambda trigger to write the department to the token"
+    },
+    {
+     "id": "d",
+     "text": "Create an identity pool role for each department"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A pre token generation trigger runs before Cognito issues tokens. The function can look up the department in the HR service and add or change claims in the ID and access tokens, so the app gets current data without storing it in the pool.",
+   "whyWrong": {
+    "a": "Users could type any value, so the claim cannot be trusted, and the data can become out of date.",
+    "c": "The post confirmation trigger runs after sign-up confirmation and cannot change the contents of tokens.",
+    "d": "Identity pool roles control AWS permissions. They do not add claims to the user pool's tokens."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0212",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon GuardDuty",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A security team uses Amazon GuardDuty. When GuardDuty reports suspicious behaviour on an Amazon EC2 instance, the team wants an automatic scan of the instance's Amazon EBS volumes for malware, without installing agents. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on GuardDuty Malware Protection for EC2"
+    },
+    {
+     "id": "b",
+     "text": "Install an antivirus agent on every instance by using user data"
+    },
+    {
+     "id": "c",
+     "text": "Turn on Amazon Macie for the account"
+    },
+    {
+     "id": "d",
+     "text": "Run an Amazon Inspector scan for the instance"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "GuardDuty Malware Protection for EC2 starts an agentless scan of the EBS volumes attached to an instance when GuardDuty generates a finding that suggests malware. It reads snapshots of the volumes, so no software is installed on the instance.",
+   "whyWrong": {
+    "b": "This needs an agent on every instance to install and keep updated, and the team wants an agentless solution.",
+    "c": "Macie discovers sensitive data in Amazon S3. It does not scan EC2 volumes for malware.",
+    "d": "Inspector finds software vulnerabilities and network exposure. It does not look for malware on a volume."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/guardduty/latest/ug/malware-protection.html",
+    "https://docs.aws.amazon.com/guardduty/latest/ug/gdu-initiated-malware-scan.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0213",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon Macie",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores customer records in Amazon S3. The records contain an internal 10-digit customer ID that is not a standard type of sensitive data. The company must find all objects with this ID and get findings. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on Amazon Macie and create a custom data identifier that uses a regular expression for the ID"
+    },
+    {
+     "id": "b",
+     "text": "Turn on Amazon GuardDuty S3 Protection"
+    },
+    {
+     "id": "c",
+     "text": "Use Amazon Macie with only its managed data identifiers"
+    },
+    {
+     "id": "d",
+     "text": "Turn on S3 Object Lock for the bucket"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Macie managed data identifiers detect common types such as names and card numbers. A custom data identifier uses a regular expression that describes the internal format, so Macie can find these IDs in the objects and raise findings.",
+   "whyWrong": {
+    "b": "GuardDuty S3 Protection finds suspicious access to data. It does not scan the contents of objects for a data pattern.",
+    "c": "Managed identifiers do not know the company's internal ID format, so they would miss it.",
+    "d": "Object Lock prevents objects from being deleted or overwritten for a period. It does not find data."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/macie/latest/user/custom-data-identifiers.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0214",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "AWS Shield",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs an online game on Amazon EC2 instances with Elastic IP addresses. The game uses User Datagram Protocol (UDP). The company expects large distributed denial of service (DDoS) attacks, wants help from AWS experts during an attack, and wants protection against charges from usage spikes caused by an attack. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rely on AWS Shield Standard that is on by default"
+    },
+    {
+     "id": "b",
+     "text": "Subscribe to AWS Shield Advanced and protect the Elastic IP addresses"
+    },
+    {
+     "id": "c",
+     "text": "Attach an AWS WAF web access control list (web ACL) to the instances"
+    },
+    {
+     "id": "d",
+     "text": "Add a network ACL rule that blocks all UDP traffic"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Shield Advanced can protect Elastic IP addresses, gives access to the Shield Response Team, and offers cost protection for scaling charges during an attack. It also gives detection and mitigation for network and transport layer attacks.",
+   "whyWrong": {
+    "a": "Shield Standard protects automatically, but it does not include expert help or cost protection.",
+    "c": "AWS WAF works with application-layer resources such as Application Load Balancers and CloudFront, and cannot be attached to instances or filter UDP game traffic.",
+    "d": "Blocking all UDP would stop the game, which also uses UDP."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0215",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "AWS WAF"
+   ],
+   "type": "single",
+   "stem": "A company runs a login page behind an Application Load Balancer. Attackers use lists of stolen usernames and passwords from other sites to try to take over accounts. The company wants to detect and block these attempts without changing the application code. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use the AWS WAF Fraud Control account takeover prevention (ATP) managed rule group on the login path"
+    },
+    {
+     "id": "b",
+     "text": "Use the AWS WAF SQL database managed rule group on the login path"
+    },
+    {
+     "id": "c",
+     "text": "Turn on AWS Shield Standard for the load balancer"
+    },
+    {
+     "id": "d",
+     "text": "Add a security group rule that allows only the company's office IP range"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The ATP managed rule group checks login requests against stolen-credential data and watches for credential stuffing, and it can block or challenge these requests. It needs no changes to the application code.",
+   "whyWrong": {
+    "b": "The SQL database rule group detects SQL injection patterns. It does not detect the use of stolen credentials.",
+    "c": "Shield Standard protects against network and transport layer distributed denial of service (DDoS) attacks. It does not inspect logins.",
+    "d": "This would block real customers from outside the office from signing in."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/waf/latest/developerguide/waf-atp.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0216",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon VPC",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs application servers in private subnets with no public IP addresses. Administrators need to connect to the servers by Secure Shell (SSH). The company does not want to run bastion hosts or open inbound ports from the internet. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deploy a bastion host in a public subnet and give administrators its key pair"
+    },
+    {
+     "id": "b",
+     "text": "Create an EC2 Instance Connect Endpoint in the VPC and connect through it"
+    },
+    {
+     "id": "c",
+     "text": "Attach an Elastic IP address to each server and allow SSH from the office IP range"
+    },
+    {
+     "id": "d",
+     "text": "Create a VPC peering connection to the administrators' home networks"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "An EC2 Instance Connect Endpoint lets administrators reach instances in private subnets over Secure Shell (SSH) or Remote Desktop Protocol (RDP) without a bastion host, a public IP address or an internet gateway. Access is controlled by IAM and security groups.",
+   "whyWrong": {
+    "a": "A bastion host is a server to patch, secure and keep running, which the company wants to avoid.",
+    "c": "This exposes each server to the internet and needs public addresses, which is the reverse of the requirement.",
+    "d": "VPC peering joins two VPCs and cannot connect to home networks."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-ec2-instance-connect-endpoint.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-using-eice.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0217",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "single",
+   "stem": "A company has several VPCs that host development workloads. A security policy says no resource in these VPCs may be reachable from or send traffic to the internet through an internet gateway. A few specific subnets are allowed internet access. The company wants one account-level control that stays in force even if developers add internet gateways or public IP addresses. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on VPC Block Public Access in bidirectional mode and add exclusions for the allowed subnets"
+    },
+    {
+     "id": "b",
+     "text": "Add a deny rule for 0.0.0.0/0 to the default network ACL of each VPC"
+    },
+    {
+     "id": "c",
+     "text": "Remove the internet gateway from each VPC once a month by using a script"
+    },
+    {
+     "id": "d",
+     "text": "Use security groups with no inbound rules for every resource"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "VPC Block Public Access is an account-level setting for a Region that blocks traffic through internet gateways and egress-only internet gateways. You can add exclusions for specific VPCs or subnets, and developers cannot get around it by changing routes or adding gateways.",
+   "whyWrong": {
+    "b": "Subnets can be given custom network ACLs that do not have the rule, developers can edit the ACLs, and the rule would also block the subnets that are allowed internet access.",
+    "c": "A monthly script leaves gaps of weeks and removes the gateway from VPCs that are allowed internet access.",
+    "d": "Security groups with no inbound rules still allow outbound traffic by default, and developers can change them."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0218",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "single",
+   "stem": "A company's VPC has run out of free IPv4 addresses. The company needs to add more subnets for new workloads without moving existing resources or creating a new VPC. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add a secondary IPv4 CIDR block to the VPC and create subnets in the new range"
+    },
+    {
+     "id": "b",
+     "text": "Resize the primary CIDR block of the VPC to a larger range"
+    },
+    {
+     "id": "c",
+     "text": "Create a second VPC and use the same CIDR block"
+    },
+    {
+     "id": "d",
+     "text": "Delete the unused subnets and re-create them with a bigger range"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A VPC can have secondary IPv4 CIDR blocks added to it. New subnets can be created from the added range, and existing resources are not affected.",
+   "whyWrong": {
+    "b": "The primary CIDR block of a VPC cannot be changed after the VPC is created.",
+    "c": "A VPC with the same CIDR block would overlap, which prevents peering and routing between the two VPCs.",
+    "d": "Subnet CIDR ranges cannot be changed, and deleting a subnet affects its resources. It also does not add address space."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0219",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon VPC",
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company is deploying an Amazon RDS for MySQL Multi-AZ DB instance in a VPC. The VPC has three private subnets, all in the same Availability Zone. The deployment fails. Which change will fix the problem?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add subnets in at least two different Availability Zones to the DB subnet group"
+    },
+    {
+     "id": "b",
+     "text": "Attach an internet gateway to the VPC"
+    },
+    {
+     "id": "c",
+     "text": "Move the DB instance into a public subnet"
+    },
+    {
+     "id": "d",
+     "text": "Add a NAT gateway to each private subnet"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A DB subnet group for Multi-AZ must have subnets in at least two Availability Zones, so RDS can place the standby in a different zone. All the existing subnets are in one zone, so the deployment fails.",
+   "whyWrong": {
+    "b": "RDS does not need an internet gateway, and a database should not be exposed to the internet.",
+    "c": "A public subnet does not add a second Availability Zone, and it would increase exposure.",
+    "d": "NAT gateways give outbound access. They do not change the number of Availability Zones in the subnet group."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0220",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "single",
+   "stem": "A company sells video courses. The videos are stored in Amazon S3 and are delivered through Amazon CloudFront. Only users who have paid may watch a video, and each link must stop working after 24 hours. The company wants this without changing the player to send credentials. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Generate CloudFront signed URLs that have an expiry time for paying users"
+    },
+    {
+     "id": "b",
+     "text": "Make the S3 bucket public and rotate the object names each day"
+    },
+    {
+     "id": "c",
+     "text": "Turn on CloudFront geographic restrictions for the countries of paying users"
+    },
+    {
+     "id": "d",
+     "text": "Attach an AWS WAF rate-based rule to the distribution"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "CloudFront signed URLs include an expiry time and a signature that CloudFront checks, and the application creates them only for paying users. The link works without extra credentials from the player and stops working after 24 hours.",
+   "whyWrong": {
+    "b": "A public bucket lets anyone with the name read the videos, and renaming objects every day is a lot of work.",
+    "c": "Geographic restrictions allow or block whole countries. They do not tell who has paid, and do not expire links.",
+    "d": "A rate-based rule limits how often an IP address makes requests. It does not check payment or expire links."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0221",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "AWS Certificate Manager (ACM)",
+    "Amazon CloudFront",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "multi",
+   "stem": "A company must serve a website over HTTPS through an Application Load Balancer in eu-west-1 and through an Amazon CloudFront distribution. The company wants public certificates that renew automatically and do not cost extra. Which TWO actions will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Request a public certificate in AWS Certificate Manager in eu-west-1 for the load balancer"
+    },
+    {
+     "id": "b",
+     "text": "Request a public certificate in AWS Certificate Manager in us-east-1 for the CloudFront distribution"
+    },
+    {
+     "id": "c",
+     "text": "Import a certificate from a third party into the load balancer and renew it every year by hand"
+    },
+    {
+     "id": "d",
+     "text": "Create a self-signed certificate on an instance and upload it to CloudFront"
+    },
+    {
+     "id": "e",
+     "text": "Request one certificate in eu-west-1 and use it on CloudFront"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "AWS Certificate Manager (ACM) public certificates are free for use with integrated services and renew automatically when validated by DNS. A certificate for an Application Load Balancer must be in the load balancer's Region, and a certificate for CloudFront must be in us-east-1.",
+   "whyWrong": {
+    "c": "Imported certificates are not renewed by ACM, so the company would renew them by hand.",
+    "d": "Self-signed certificates are not trusted by browsers, and CloudFront does not accept them for viewers.",
+    "e": "CloudFront accepts ACM certificates only from us-east-1, so a certificate from eu-west-1 cannot be used."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html",
+    "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0223",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.2",
+   "services": [
+    "AWS Direct Connect",
+    "AWS Site-to-Site VPN"
+   ],
+   "type": "single",
+   "stem": "A company uses an AWS Direct Connect connection for production traffic to its VPC. If the connection fails, the traffic must switch to an encrypted path automatically, and the company wants the LOWEST cost for the backup. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Order a second Direct Connect connection from the same location"
+    },
+    {
+     "id": "b",
+     "text": "Create an AWS Site-to-Site VPN connection to the same virtual private gateway and use Border Gateway Protocol (BGP) so that Direct Connect is preferred"
+    },
+    {
+     "id": "c",
+     "text": "Copy the data to Amazon S3 every night and read it from there"
+    },
+    {
+     "id": "d",
+     "text": "Create a Client VPN endpoint and have servers connect to it"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A Site-to-Site VPN over the internet is a low-cost backup that is encrypted. With Border Gateway Protocol (BGP) on both paths, AWS prefers Direct Connect routes, and the VPN takes over automatically if Direct Connect fails.",
+   "whyWrong": {
+    "a": "A second connection from the same location costs more and does not protect against a failure at that location.",
+    "c": "Copying data nightly does not give a network path for live traffic and leaves data out of date.",
+    "d": "Client VPN is for individual users connecting to AWS, not for connecting a network."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html",
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-route-priority.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0224",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS CloudTrail"
+   ],
+   "type": "single",
+   "stem": "A company must show auditors that its AWS CloudTrail log files have not been changed or deleted after delivery to Amazon S3. The company wants a method that CloudTrail provides. Which solution will meet this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on log file integrity validation for the trail and validate the digest files"
+    },
+    {
+     "id": "b",
+     "text": "Turn on S3 Transfer Acceleration on the log bucket"
+    },
+    {
+     "id": "c",
+     "text": "Turn on Amazon CloudWatch Logs delivery for the trail"
+    },
+    {
+     "id": "d",
+     "text": "Create a second trail that delivers to the same bucket"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "CloudTrail log file integrity validation creates digest files that contain hashes of the log files, signed by CloudTrail. The company can validate the files with the AWS CLI to show that they were not modified, deleted or forged.",
+   "whyWrong": {
+    "b": "Transfer Acceleration speeds up uploads. It has no relation to proving that logs were unchanged.",
+    "c": "CloudWatch Logs delivery lets the company monitor events, but it does not prove the files in S3 are unchanged.",
+    "d": "A second trail only duplicates logs and adds events cost. It does not show tampering."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0225",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS Config",
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company has 30 accounts in AWS Organizations. The compliance team wants to see the AWS Config rule compliance status and resource inventory of all accounts and Regions in one place. The team wants to avoid signing in to each account. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Config aggregator for the organization in a central account"
+    },
+    {
+     "id": "b",
+     "text": "Turn on AWS Config in each account and export the results to spreadsheets"
+    },
+    {
+     "id": "c",
+     "text": "Create an AWS CloudTrail Lake event data store for the accounts"
+    },
+    {
+     "id": "d",
+     "text": "Run an AWS Lambda function in each account that lists resources and sends them by email"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An AWS Config aggregator collects configuration and compliance data from the accounts of an organization and from multiple Regions into one account and Region. The compliance team uses a single view with no sign-ins to each account.",
+   "whyWrong": {
+    "b": "Spreadsheets are manual work, are always out of date and cover accounts one at a time.",
+    "c": "CloudTrail Lake queries API activity events. It does not show rule compliance or resource inventory.",
+    "d": "This custom code must be written, deployed and kept up to date in every account, and does not show compliance."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html"
+   ]
+  },
+  {
    "id": "saa-d2-0001",
    "exam": "SAA-C03",
    "domain": "d2",

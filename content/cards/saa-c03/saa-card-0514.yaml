@@ -12,8 +12,8 @@ alternatives:
   - answer: "Store the password in an encrypted file and update it manually"
     note: "Cheap and simple, but rotation is a manual job and the application must be redeployed."
     source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

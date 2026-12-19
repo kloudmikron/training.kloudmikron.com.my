@@ -11,9 +11,9 @@ compares: []
 alternatives:
   - answer: "A Windows file server on Amazon EC2 joined to the domain"
     note: "Familiar and fully controllable, but the client patches, backs up and sizes the server itself."
-    source: "https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/EC2_GetStarted.html"
-status: draft
+    source: "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/launching_instance.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

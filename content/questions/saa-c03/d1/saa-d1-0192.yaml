@@ -27,15 +27,15 @@ whyWrong:
   c: "The root user of an account cannot be deleted."
   d: "IAM policies cannot be attached to the root user, so the company cannot restrict it with an identity policy."
 sources:
-  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_iam.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
   - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
 tags:
   - "scp"
   - "root-user"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

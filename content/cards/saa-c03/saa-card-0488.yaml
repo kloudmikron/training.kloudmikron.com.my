@@ -12,8 +12,8 @@ alternatives:
   - answer: "A customer managed policy written by the client"
     note: "Fits exactly, but the client must write it and update it when billing permissions change."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

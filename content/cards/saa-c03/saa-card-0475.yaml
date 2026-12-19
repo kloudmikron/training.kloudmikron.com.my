@@ -6,7 +6,7 @@ front: "A client wants to make sure the administrators of its member accounts ca
 back: "A service control policy (SCP) that denies the organizations:LeaveOrganization action, attached to the organization root or to an organizational unit (OU). SCPs limit what users and roles in member accounts can do."
 hint: null
 services: ["AWS Organizations"]
-sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html"]
+sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html"]
 compares: []
 alternatives:
   - answer: "IAM policies in each member account that deny organizations:LeaveOrganization"

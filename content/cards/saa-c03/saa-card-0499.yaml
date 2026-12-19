@@ -12,8 +12,8 @@ alternatives:
   - answer: "An internet gateway with security group rules that block inbound"
     note: "Simple to set up, but the instances become reachable from the internet if a rule is wrong."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

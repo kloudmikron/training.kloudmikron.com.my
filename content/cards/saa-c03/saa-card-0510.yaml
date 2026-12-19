@@ -6,14 +6,14 @@ front: "A client wants to find resources in its VPCs that can be reached from th
 back: "Network Access Analyzer. It checks network access paths against a scope the client defines, such as paths from an internet gateway to resources, and lists each path that is found."
 hint: null
 services: ["Amazon VPC"]
-sources: ["https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-vaa.html"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html"]
 compares: []
 alternatives:
   - answer: "A review of the security group rules in each account"
     note: "Simple, but it checks only one layer of the configuration and misses routes and network ACLs."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

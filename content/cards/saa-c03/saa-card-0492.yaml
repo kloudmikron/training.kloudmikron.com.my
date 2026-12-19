@@ -6,12 +6,12 @@ front: "A client wants to keep the default service control policy (SCP) that all
 back: "A deny list. The FullAWSAccess policy stays attached and extra policies deny specific actions. The alternative, an allow list, removes FullAWSAccess and allows only named services."
 hint: null
 services: ["AWS Organizations"]
-sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_strategies.html"]
+sources: ["https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"]
 compares: []
 alternatives:
   - answer: "An allow list that removes FullAWSAccess and allows named services"
     note: "Tightest control, but every service the teams need must be allowed by name or it is blocked."
-    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_strategies.html"
+    source: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
 status: draft
 author: quill
 reviewer: null

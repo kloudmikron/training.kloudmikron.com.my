@@ -14,7 +14,7 @@ options:
   - id: "a"
     text: "Attach an SCP that denies cloudtrail:StopLogging and cloudtrail:DeleteTrail to the organization root"
   - id: "b"
-    text: "Add a condition to the SCP so that the deny does not apply when aws:PrincipalARN matches the SecurityAdmin role"
+    text: "Add a condition to the SCP so that the deny does not apply when aws:PrincipalArn matches the SecurityAdmin role"
   - id: "c"
     text: "Attach an IAM policy to every user in each member account that denies cloudtrail:StopLogging"
   - id: "d"
@@ -24,7 +24,7 @@ options:
 correct:
   - "a"
   - "b"
-explanation: "An SCP that denies the actions blocks them for all principals in the member accounts, and a condition on aws:PrincipalARN lets the SecurityAdmin role be exempt. The SCP applies to every account in the organization and cannot be removed by an account's administrators."
+explanation: "An SCP that denies the actions blocks them for all principals in the member accounts, and a condition on aws:PrincipalArn lets the SecurityAdmin role be exempt. The SCP applies to every account in the organization and cannot be removed by an account's administrators."
 whyWrong:
   c: "Account administrators can edit or remove their own IAM policies, and it needs work for every user in every account."
   d: "An allow-only SCP for lookup actions would block the SecurityAdmin role and most other work. It is not a targeted control."

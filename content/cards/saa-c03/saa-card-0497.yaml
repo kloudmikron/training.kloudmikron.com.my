@@ -6,14 +6,14 @@ front: "A client wants one application's parameters under a path so it can allow
 back: "Hierarchical Parameter Store names such as /app1/prod/db-url, and an IAM policy that allows ssm:GetParametersByPath on /app1/prod/*. The role can then read only parameters under that path."
 hint: null
 services: ["AWS Systems Manager"]
-sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-organize.html"]
+sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-hierarchies.html"]
 compares: []
 alternatives:
   - answer: "Flat parameter names with an IAM policy that lists every name"
     note: "Works for a few parameters, but the policy must change whenever a parameter is added."
-    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-access.html"
-status: draft
+    source: "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-setting-up.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

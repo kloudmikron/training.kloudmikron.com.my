@@ -15,7 +15,7 @@ options:
   - id: "b"
     text: "Deploy AWS Managed Microsoft AD, create the 25 users in it, and write scripts that sync access to each account"
   - id: "c"
-    text: "Create a SAML identity provider in each account and host a self-managed identity provider on Amazon EC2"
+    text: "Create a Security Assertion Markup Language (SAML) identity provider in each account and host a self-managed identity provider on Amazon EC2"
   - id: "d"
     text: "Create the users and groups in the IAM Identity Center identity store and assign them to accounts by using permission sets"
 correct:
@@ -32,9 +32,9 @@ tags:
   - "identity-center"
   - "sso"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

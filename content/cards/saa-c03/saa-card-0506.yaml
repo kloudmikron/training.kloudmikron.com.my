@@ -12,8 +12,8 @@ alternatives:
   - answer: "A scan job in the build pipeline using an open source tool"
     note: "Checks code before deployment, but the client maintains the tool and it does not rescan deployed functions."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

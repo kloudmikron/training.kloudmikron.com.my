@@ -12,8 +12,8 @@ alternatives:
   - answer: "A template parameter with NoEcho set to true"
     note: "Hides the value in outputs and the console, but the user must type it at each deployment."
     source: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

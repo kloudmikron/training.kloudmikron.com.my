@@ -12,8 +12,8 @@ alternatives:
   - answer: "A Lambda authorizer that validates the token in code"
     note: "Handles any token format, but the client writes and runs the validation function."
     source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

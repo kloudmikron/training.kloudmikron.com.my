@@ -28,14 +28,14 @@ whyWrong:
   d: "An SCP never grants permissions. It can only restrict them, so it cannot make the security account a manager for the organization."
 sources:
   - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_delegated_admin.html"
-  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-settings.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-delegated-administrator.html"
 tags:
   - "delegated-administrator"
   - "access-analyzer"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

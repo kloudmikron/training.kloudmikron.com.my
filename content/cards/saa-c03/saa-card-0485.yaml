@@ -12,8 +12,8 @@ alternatives:
   - answer: "An IAM role assumed by the application"
     note: "No keys to rotate at all, but the application must run where it can use a role, such as on AWS compute."
     source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

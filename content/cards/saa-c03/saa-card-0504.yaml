@@ -12,8 +12,8 @@ alternatives:
   - answer: "A custom attribute for the role of each user"
     note: "Simple to add, but the app must trust the value and users can edit it if write access is allowed."
     source: "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

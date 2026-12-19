@@ -12,8 +12,8 @@ alternatives:
   - answer: "S3 server access logging"
     note: "Cheaper and delivers logs to a bucket, but it is best effort and the records are not as reliable for audits."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

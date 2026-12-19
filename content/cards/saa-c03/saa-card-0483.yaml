@@ -3,7 +3,7 @@ deck: "SAA-C03/d1/Amazon DynamoDB"
 bullet: "1.1.k5"
 type: scenario
 front: "A client wants to run a database while taking on the least responsibility for host and database software patching. Which option best fits?"
-back: "A fully managed serverless database such as Amazon DynamoDB. AWS operates the hosts and software, so the client keeps responsibility for its data, access permissions and encryption choices."
+back: "A fully managed serverless database such as Amazon DynamoDB. AWS operates the hosts and the database software."
 hint: null
 services: ["Amazon DynamoDB"]
 sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security.html"]
@@ -12,8 +12,8 @@ alternatives:
   - answer: "Amazon Relational Database Service (Amazon RDS)"
     note: "AWS patches the host and the engine, but the client picks the instance size and the maintenance window."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19
