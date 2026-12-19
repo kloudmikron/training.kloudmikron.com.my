@@ -2,15 +2,15 @@ id: saa-card-0512
 deck: "SAA-C03/d1/Amazon VPC"
 bullet: "1.2.s2"
 type: scenario
-front: "A client's instances in a new subnet have public Internet Protocol (IP) addresses but cannot reach the internet. What is the most likely missing piece?"
-back: "A route for 0.0.0.0/0 to an internet gateway in the subnet's route table. A subnet is public only when its route table has this route, and the instance has a public IPv4 address."
+front: "A client's database tier needs no communication with the internet in either direction, and the client wants the subnet design itself to leave no internet path. What should it implement?"
+back: "Private subnets whose route tables have no route to an internet gateway and no route to a NAT gateway. A private subnet has no direct route to an internet gateway, and without a NAT device its resources have no way to reach the internet."
 hint: null
 services: ["Amazon VPC"]
-sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"]
 compares: []
 alternatives:
-  - answer: "A NAT gateway in the subnet"
-    note: "Needed for private instances, but it does not fix instances that already have public addresses."
+  - answer: "Private subnets with a route to a NAT gateway, and security group rules that limit outbound traffic"
+    note: "Resources can't receive unsolicited inbound connections from the internet, but an outbound internet path still exists and is held back by rules alone."
     source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
 status: draft
 author: quill

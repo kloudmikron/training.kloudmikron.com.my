@@ -25,7 +25,7 @@ explanation: "AWS Batch queues containerized jobs, schedules them on the compute
 whyWrong:
   a: "A service keeps a set number of tasks running and restarts tasks that stop. It does not queue jobs or run them to completion."
   b: "An Express workflow runs for at most five minutes, so it cannot hold a two-hour job."
-  d: "A Lambda invocation runs for at most 15 minutes, which is shorter than the two-hour jobs."
+  d: "A Lambda invocation runs for at most 30 minutes, which is shorter than the two-hour jobs."
 sources:
   - "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
 tags:
@@ -33,9 +33,9 @@ tags:
   - "fargate"
   - "containers"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

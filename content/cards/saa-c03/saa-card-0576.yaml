@@ -12,8 +12,8 @@ alternatives:
   - answer: "An AWS Lambda function that calls the API"
     note: "Works, but the client writes the code and the rate limiting itself."
     source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

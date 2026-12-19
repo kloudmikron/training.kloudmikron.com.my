@@ -8,10 +8,7 @@ hint: null
 services: ["Amazon API Gateway"]
 sources: ["https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html"]
 compares: []
-alternatives:
-  - answer: "Retry at a fixed interval"
-    note: "Works for rare errors, but many clients that fail together retry together, which can overload the service again."
-    source: "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

@@ -23,7 +23,7 @@ correct:
   - "d"
 explanation: "When active tracing is turned on for a Lambda function, Lambda samples invocations and sends trace data to X-Ray. The function's execution role needs permission to write traces."
 whyWrong:
-  a: "The Lambda service runs the daemon. Users cannot install software on the execution environment."
+  a: "With active tracing, Lambda itself creates the trace segments and sends them to X-Ray, so there is no daemon to install or run."
   b: "A subscription filter streams log events to a destination. It does not create traces."
   c: "Detailed monitoring is an Amazon EC2 setting. It does not apply to Lambda functions."
 sources:
@@ -33,9 +33,9 @@ tags:
   - "lambda"
   - "tracing"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

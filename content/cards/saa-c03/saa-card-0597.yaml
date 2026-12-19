@@ -9,7 +9,7 @@ services: ["AWS Elastic Beanstalk"]
 sources: ["https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html"]
 compares: []
 alternatives: []
-status: draft
+status: "draft"
 author: quill
 reviewer: null
 createdAt: 2026-12-19

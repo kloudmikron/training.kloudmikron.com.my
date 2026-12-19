@@ -1,19 +1,19 @@
 id: saa-card-0490
-deck: "SAA-C03/d1/IAM"
+deck: "SAA-C03/d1/AWS Config"
 bullet: "1.1.s3"
 type: scenario
-front: "A client wants an AWS service, such as Elastic Load Balancing, to use a role that the service itself creates and owns, with permissions the client cannot alter. What is this?"
-back: "A service-linked role. It is predefined by the service, includes the permissions the service needs, and can be deleted only after the service no longer uses it."
+front: "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?"
+back: "The AWS Config service-linked role. It is predefined by AWS Config with the permissions the service needs, and only AWS Config can assume it, so the client writes no trust or permissions policy."
 hint: null
-services: ["IAM"]
-sources: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html"]
+services: ["AWS Config", "IAM"]
+sources: ["https://docs.aws.amazon.com/config/latest/developerguide/using-service-linked-roles.html"]
 compares: []
 alternatives:
-  - answer: "A service role that the client creates"
-    note: "Can be customized, but the client must write the trust and permissions policies and keep them correct."
-    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html"
-status: draft
+  - answer: "A custom IAM role that the client creates for AWS Config"
+    note: "Allowed for the configuration recorder, and the client can tailor permissions, but it must keep the trust policy and permissions correct."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/iamrole-permissions.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

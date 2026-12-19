@@ -8,10 +8,7 @@ hint: null
 services: ["AWS Lambda", "Amazon SQS"]
 sources: ["https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"]
 compares: []
-alternatives:
-  - answer: "A dead-letter queue on the function"
-    note: "Works, but it receives only the event and not the response or error details that a destination records."
-    source: "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

@@ -12,8 +12,8 @@ alternatives:
   - answer: "Set the batch size to 1"
     note: "Works, but each invocation handles one message, which raises the number of invocations and the cost."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

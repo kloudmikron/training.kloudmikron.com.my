@@ -980,3 +980,156 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch S), ok 659.
   - Card adapter near-copy on the 38 new cards: reject 0, review 0, ok 38.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
+## Batch R review (issue #72) — 2026-12-19, verity
+- Second check of the 84 Batch R drafts (saa-d2-0261 to 0302, saa-card-0583 to 0624). I opened all cited AWS pages (HTTP 200) and checked each claim against the page wording.
+- Published: 38 questions, 8 cards (0584, 0588, 0593, 0598, 0602, 0606, 0617, 0619). Bank: 534 → 572 questions, 515 → 523 cards.
+- Small fixes made before publishing:
+  - 0264: added the source how-local-zones-work.html, because the cited what-is page does not mention the extension or the VPC. Shortened option d.
+  - 0286 whyWrong a: "users cannot install software" is false (layers and extensions). It now says Lambda creates the segments and sends them to X-Ray itself (services-xray.html).
+  - Correct option shortened where it was an obvious length tell: 0268 d, 0273 d, 0287 a, 0288 a, 0291 c, 0296 e. No meaning changed.
+- Questions held (draft), with fixes:
+  - 0261: duplicate of published saa-d2-0183 (ElastiCache sorted-set leaderboard). Rewrite on a different 2.1.s7 decision.
+  - 0274: stale. Route 53 now supports private endpoint health checks "from a health check source that you create in your VPC" (health-checks-types.html, health-checks-private-endpoints.html). Make the stem say standard health checkers, and make the explanation and whyWrong c say that standard health checkers run outside the VPC.
+  - 0285: option b (annotations for all values) is workable as written. Make the stem say the other values include objects and lists. Make whyWrong b say that annotations hold only simple values (up to 50 indexed per trace), while metadata holds any type but is not indexed (xray-concepts.html). The correct option c is also the longest (98 vs 86).
+  - 0293: duplicate of published saa-d2-0133 (ELB health checks for the Auto Scaling group). Rewrite on a different 2.2.s4 decision.
+- Cards held (draft), with fixes:
+  - Scenario cards without alternatives (decision 0018/0019, launch gate): 0583, 0586, 0587, 0589, 0592, 0594, 0597, 0599, 0601, 0610, 0613, 0616, 0618, 0621. Add at least one sourced alternative to each. Their facts were checked and match their pages.
+  - Figure or number recall (CONTENT_GUIDE section 7): 0585, 0590, 0595, 0596, 0600, 0605, 0608, 0612, 0615. Rewrite each as a scenario card with alternatives, and keep the figure on the back only where it decides the fit. 0612 also hints at 0290.
+  - 0611: the cloze hides off/on, not a name. Make it a basic card asked as a choice.
+  - 0591: duplicates 0619 (the four DR strategies in order). Rewrite on another 2.2.k4 decision.
+  - Duplicates of published cards: 0604 of 0167 (backoff with jitter), 0609 of 0248 (change set), 0620 of 0153 (warm standby), 0623 of 0333 (Athena), 0624 of 0244 (Comprehend). 0603 gives away published saa-d2-0117. Rewrite each on a different decision in the same bullet.
+  - Gives away a Batch R question: 0614 → 0291 (ApproximateAgeOfOldestMessage, which is also metric recall), 0622 → 0299 (S3 File Gateway NFS), 0623 → 0302, 0624 → 0301.
+  - 0607: X-Ray's "service map" is now the trace map (xray-console-servicemap.html), and the cited concepts page does not support "response times and error rates". Rename it, cite the trace map page, and rewrite it as a choice (it also overlaps published 0331).
+- Risks:
+  - Topic overlap between types remains, as in the published bank. 0294 and card 0322 (SQS buffer); 0297 and cards 0020 and 0367 (multi-site); 0290 and 0011 (Aurora global database); 0282 and 0117 (quota alarms); 0301 and 0004 and card 0244; 0302 and card 0333; 0606 and 0118 and 0206.
+  - 0264 option c (Outposts in the Region's data center) is a weak distractor.
+  - The 0277 GENEVE detail was not checked against the page wording. 0279 whyWrong d has no source but is true.
+  - Batch Q published number clozes and definition basics that conflict with guide section 7. The definition basics published here follow that precedent.
+- Checks:
+  - content:check (links on): 0 errors, 3 coverage warnings.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, still draft), ok 621.
+  - Card near-copy on the 42 cards: reject 0, review 0, ok 42.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+## Batch Q review (issue #72) - Verity, 2026-12-19
+- Result: 41 questions and 32 cards published (reviewer verity, reviewedAt 2026-12-19). Held as draft: 3 questions and 12 cards.
+- Reviewer edits:
+  - Wording: saa-d2-0217 whyWrong a (REST APIs also have JWT and Lambda authorizers), saa-d2-0245 ("Migrate to"), saa-card-0549 (cooldown applies to simple scaling), saa-card-0563 (gp3 maximum is 80,000 IOPS), saa-card-0574 (300 s default in the console, 0 in the CLI and SDK).
+  - Lambda timeout: saa-d2-0247, 0255 and 0256 no longer say 15 minutes. The Lambda timeout page now gives 1,800 s (30 minutes).
+  - Sources added or replaced: saa-d2-0220 (create-server-sftp: public endpoints cannot use security groups), 0225 (Scheduler schedule types), 0227 (RDS storage autoscaling page), 0240 (Lambda VPC, no public IP), 0250 and 0257 (the whitepaper redirects to the Serverless Lens, so it is replaced with API Gateway, DynamoDB and CloudFront pages), 0253 (Kinesis extended retention), saa-card-0552 (Lambda@Edge, us-east-1), saa-card-0577 (Fargate gpu not valid).
+- Held, with fix:
+  - saa-d2-0238: an Amazon MQ broker's deployment mode cannot be changed (UpdateBroker has no deploymentMode), and the cited page redirects to the guide root. Clients also need the failover URL. Fix: create a new active/standby broker and update the clients' failover URL; cite amazon-mq-broker-architecture.html.
+  - saa-d2-0242: same test point as published saa-d2-0129 (instance store for scratch data). Fix: rewrite to a different 2.1.k13 point.
+  - saa-d2-0246: same test point as published saa-d2-0114 (Aurora reader endpoint). Fix: rewrite to a different 2.1.k15 point.
+  - Cards whose alternative fails the front, per its own note (fix: replace or remove the alternative): 0539, 0544, 0545, 0557, 0558, 0561, 0564, 0566, 0575 (a DLQ gets the event only, without response details), 0582 (FSx for Lustre is not an S3 storage class, and the source redirects).
+  - saa-card-0546: the note's drawback (a task definition per environment) also applies to Parameter Store. Fix: correct the contrast or the front.
+  - saa-card-0562: the cloze says 15 minutes. Fix: 30 minutes (1,800 s).
+- Risks: published saa-d2-0132 and a few others still say 15 minutes for Lambda. Close overlaps accepted: 0248/0201, 0228/0126, 0225/0163, 0235/0186, 0220/card-0017, card-0570/card-0071 and 0330, card-0560/0179. 0250's answer hints at 0257's option d.
+- Checks:
+  - content:check (links on): 0 errors, 4 warnings (5 bullets under the question minimum, 28 under the card minimum, 28 with unequal counts, and scenario cards 0579 and 0581 have no alternatives, which Quill removed on purpose).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O), ok 579.
+  - Card adapter near-copy on the 44 Batch Q cards: reject 0, review 0, ok 44.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Counts: published 575 questions and 547 cards (was 534 and 515).
+
+## Batch Q fixes (issue #72) - Quill, 2026-12-19
+- Fixed the 15 held items. All still status draft.
+- Questions:
+  - saa-d2-0238: now says the deployment mode cannot be changed. The answer is a new active/standby broker with the failover URL for the clients. Cites amazon-mq-broker-architecture.html.
+  - saa-d2-0242: moved off instance store to EBS Multi-Attach (io2, same Availability Zone, cluster-aware file system).
+  - saa-d2-0246: moved off the Aurora reader endpoint to asynchronous replication and ReplicaLag on an RDS for MySQL read replica.
+- Cards:
+  - Alternatives removed (no AWS page confirms they meet the front): 0539, 0544, 0545, 0557, 0558, 0561, 0564, 0566, 0575, 0582.
+  - 0546: the alternative's drawback now says the value is written into the task definition, so a change needs a new revision, while Parameter Store keeps only a reference.
+  - 0562: cloze and back now say 30 minutes (1,800 seconds).
+- Checks:
+  - content:bundle then content:check (links on): 0 errors, 4 warnings (same as Verity's).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O), ok 579.
+  - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Risks for Verity: new URLs in 0242 (ebs-volumes-multi.html) and 0246 (USER_MySQL.Replication.ReadReplicas.html) pass the link check, but the page wording needs a human read.
+## Batch P card fixes (issue #72) — 2026-12-19, quill
+
+- Scope: branch content/batch-p, the 8 cards Verity held (saa-card-0519, 0522, 0526, 0528, 0529, 0531, 0535, 0538). All stay status draft.
+- 0519: alternative is now RDS automated backups (backup window, retention up to 35 days); the back no longer leans on saa-d1-0226.
+- 0522: alternative is a bucket policy that denies deletes to everyone except the administrator role (no retention period).
+- 0526: alternative is an EventBridge rule that starts a Lambda function which starts the runbook; the back now names the runbook as the direct EventBridge target.
+- 0528: reframed as an auditor scenario ("LEAST effort, what should it do?"), answer is to do nothing; alternative is default encryption with SSE-KMS.
+- 0529: no alternative that ends TLS at a Network Load Balancer and differs from the answer was found, so alternatives are now empty (as saa-card-0469).
+- 0531: front now asks how to make sure the key policy lets CloudTrail use the key; alternative is creating the key from the CloudTrail console.
+- 0535: alternative is an IAM policy on each team's role scoped to its prefix.
+- 0538: alternative is the Config rule plus an EventBridge rule on its compliance change event; back says "by default" for the 45/30-day timing.
+- Checks: content:bundle done; content:check (links on) 0 errors, 3 warnings (published minimums); content:nearcopy reject 0, review 1 (saa-d1-0222, held Batch O item), ok 535; card adapter near-copy on the 8 cards reject 0, review 0, ok 8; npm test 198 passed (run with --testTimeout=20000, the default 5 s timed out once in tests/worker/exams.test.ts).
+
+## Batch O rework (2026-12-19, quill)
+
+- Reworked the 15 items Verity held; all stay draft (reviewer null), ids and createdAt kept.
+- saa-d1-0222: new item on Direct Connect maximum resiliency (separate devices at two locations; LAG, one-location pair and faster port as distractors). Near-copy now 0.28, ok.
+- saa-d1-0198: new item on 1.1.s4, centralized root access management (delete member-account root credentials, short-term privileged session for root-only tasks). Sources: id_root-enable-root-access, id_root-user, id_root-user-privileged-task.
+- Cards with a new alternative: 0475 (SCP attached per account), 0486 (hardware FIDO2 key; back now says passkey), 0489 (edit the role's policies or add an explicit deny), 0507 (back now S3 + Athena; alternatives CloudWatch Logs and Firehose), 0500 (network ACL on the endpoint subnet).
+- Cards rewritten on a decision that has a workable alternative: 0490 (AWS Config service-linked role vs custom role), 0491 (tag policy for approved values; alternative AWS Config required-tags, which also finds missing tags; back says tag policies skip untagged resources), 0492 (deny list vs allow list, front no longer asks for a definition), 0502 (front allows an inline appliance; alternative Gateway Load Balancer), 0512 (Session Manager; alternative EC2 Instance Connect Endpoint), 0513 (CloudFront to ALB: prefix list; alternatives secret header, VPC origin), 0515 (CloudHub; alternative Transit Gateway VPN attachments), 0518 (Lake Formation cross-account grants; alternative cross-account IAM role).
+- Risks: 0515's alternative rests on tgw-route-tables.html (VPN attachments associate and propagate), which does not say outright that office-to-office routing works. 0512 now overlaps d1-0216 (EC2 Instance Connect Endpoint) as an alternative. 0502's alternative is inline, so it is only valid because the front says "ideally".
+- Checks: content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 516 (d1-0222 0.28, d1-0198 0.24); card adapter near-copy on 13 changed cards reject 0, review 0, ok 13; npm test 16 files, 198 tests passed.
+
+## Batch O rework review (2026-12-19, verity)
+
+- Re-reviewed the 15 items from Quill's rework (37d69ae). Opened every cited AWS page (all HTTP 200). Published 1 question and 11 cards; held 1 question and 2 cards as draft.
+- Published: saa-d1-0222, cards 0475, 0486, 0489, 0491, 0492, 0500, 0502, 0507, 0513, 0515, 0518.
+- Sources changed (claims unchanged):
+  - 0475: orgs_manage_policies_scps_examples.html now only points to the GitHub examples and no longer shows LeaveOrganization. Replaced with orgs_best-practices_mgmt-acct.html ("attach an SCP at the root ... that denies the organizations:LeaveOrganization").
+  - 0486: added id_credentials_mfa.html ("phishing-resistant MFA such as passkeys and security keys"). The FIDO page alone does not say phishing-resistant.
+  - 0491: added tag-policies-orgs-evaluating-org-wide-compliance.html (compliance report across accounts).
+  - 0500: added create-interface-endpoint.html (the security group "must allow inbound HTTPS traffic").
+  - 0515: the alternative now cites how-transit-gateways-work.html. Its centralized-router example has VPN attachments associated with and propagating to the default route table, "therefore, all attachments can route packets to each other". tgw-route-tables.html did not say this.
+  - 0518: added regranting-shared-resources.html (the grantee's data lake administrator grants the shared resource to principals in its own account).
+- Flagged items:
+  - 0515: resolved by the source above.
+  - 0502: accepted. A Gateway Load Balancer fully meets the hard need (deep packet inspection of every packet, introduction.html). It misses only the "ideally" preference, which its note states. This matches the accepted "ideally" pattern (0476, 0479 and others).
+  - 0512: held (below).
+- Held as draft (3). Each fix is for Quill:
+  - saa-d1-0198 (1.1.s4): duplicates published saa-d1-0124. Both have the same scenario (remove long-term root credentials from member accounts, keep root-only tasks), the same answer (centralized root access), and the same SCP and Secrets Manager rotation distractors. Fix: rewrite from scratch on a 1.1.s4 decision the bank does not yet answer. These are already taken: Region SCP (0002), RCP (0135), Control Tower (0173), declarative policy (0199), root access (0124, 0192), delegated administrator (0183) and organization trail (0114). For example, an OU structure that separates production and sandbox accounts so each gets different SCPs.
+  - saa-card-0490 (1.1.s3): the alternative, a custom role that the client creates and maintains, fails the hard requirement in the front ("wants AWS to define and maintain ... with no policy for the client to write"). Fix: change the front to "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?" Keep the back and the alternative, which are supported by using-service-linked-roles.html ("only AWS Config can assume its roles") and iamrole-permissions.html.
+  - saa-card-0512 (1.2.s2): a same-topic giveaway, for three reasons:
+    - The front paraphrases published saa-d1-0216's stem (private subnets, no public IPs, no inbound SSH), and the alternative names its answer (EC2 Instance Connect Endpoint).
+    - The back ("Session Manager ... sessions can be logged") is published saa-d1-0161's answer.
+    - The note's "no session logging of its own" is not on connect-using-eice.html.
+    - Fix: rewrite on another 1.2.s2 subnet-segmentation decision with no Session Manager or EC2 Instance Connect Endpoint, not answered by d1-0126, 0149, 0161, 0218 or 0219 or by cards 0157, 0275, 0320 or 0511. For example, an internal load balancer in private subnets for an internal-only tier, with a sourced, workable alternative.
+- Risks:
+  - d1-0222 tests Direct Connect resiliency under 1.2.s4 ("securing external connections"). The fit is loose, but it follows d1-0223 (Direct Connect failover to VPN).
+  - 0486 back's "checks the website's address" (origin binding) is true of FIDO2 but not stated on the cited AWS pages.
+  - 0507 and 0515 cost comparisons are not sourced.
+- Checks:
+  - content:check (links on, after content:bundle): 0 errors, 3 warnings. Of 189 bullets, 1 is under the question minimum, 2 are under the concept-card minimum, and 3 have unequal counts.
+  - content:nearcopy: reject 0, review 0, ok 516 (d1-0222 0.281, d1-0198 0.241).
+  - Card adapter near-copy on the 13 changed cards (.local/tmp/cardnc13): reject 0, review 0, ok 13.
+  - npm test: 16 files, 198 tests passed (26.4 s).
+- Counts: published 515 questions and 514 cards (was 514 and 503).
+
+## Batch O final fixes (issue #72) — 2026-12-19, quill
+
+- Merged origin/content/batch-o (Verity's 4c0b24c) into content/batch-p. CONTENT_LOG conflict kept both entries; the generated bundles were rebuilt with content:bundle. The 3 items below stay draft and ship with Batch P.
+- saa-d1-0198 (1.1.s4): rewritten from scratch. New decision: Production and Sandbox OUs, each with its own SCP, so new accounts get the right guardrails when created in the OU. Distractors: per-account attachment, both SCPs at the root, IAM permissions boundaries. Sources: orgs_manage_ous.html ("attach a policy-based control to an OU, and all accounts within the OU automatically inherit the policy"), orgs_manage_policies_scps.html. Not answered by 0002, 0114, 0124, 0135, 0173, 0183, 0192, 0199.
+- saa-card-0490 (1.1.s3): front changed as Verity asked; back and alternative unchanged.
+- saa-card-0512 (1.2.s2): rewritten on a different decision: a database tier with no internet path in either direction, so private subnets with no internet gateway route and no NAT gateway route; alternative is a NAT gateway route with outbound security group rules (vpc-nat-gateway.html). Sources: configure-subnets.html ("a private subnet has no direct route to an internet gateway; resources need a NAT device to reach the internet"). No Session Manager or EC2 Instance Connect Endpoint. The pages do not spell out "route table with only the local route", so the card does not say that.
+- Checks: content:bundle done; content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 536; card adapter near-copy on cards 0490 and 0512 reject 0, review 0, ok 2; npm test --testTimeout=20000 16 files, 198 tests passed.
+
+## Batch P re-review (issue #72) — 2026-12-19, verity
+
+- Re-reviewed the 8 cards from 5e1c6fa and the 3 Batch O items from af118b6. Opened every cited AWS page (all HTTP 200). Published 8 cards; held 1 question and 2 cards as draft.
+- Published (reviewer verity, reviewedAt 2026-12-19): cards 0490, 0519, 0522, 0526, 0528, 0531, 0535, 0538.
+- Edits (meaning unchanged):
+  - 0519: added creating-a-backup-plan.html (backup frequency and retention in a rule) and USER_WorkingWithAutomatedBackups.BackupRetention.html ("between 0 and 35 days"); neither fact was on the cited pages.
+  - 0531: back "cannot create a trail that uses the key" changed to "cannot deliver log files encrypted with the key". The page says "the KMS key policy is not correctly configured for CloudTrail, CloudTrail cannot deliver logs".
+  - 0535: added example-walkthroughs-managing-access-example2.html for the alternative's claim that cross-account teams still need the bucket policy.
+- Quill's notes:
+  - 0538: accepted. The alternative is event-driven (Config Rules Compliance Change in monitor-config-with-cloudwatchevents.html), and its note says it fires on a compliance change, not daily.
+  - 0529: held. The 0469 precedent does not hold: 0469 was published with an alternative (6c0c598), and checks.ts makes a published scenario card with no alternatives a launch error. CONTENT_GUIDE section 7 requires alternatives on scenario cards.
+- Held as draft (3). Each fix is for Quill:
+  - saa-card-0529 (1.3.s3): no alternative. Fix: add "A TLS listener with a server certificate uploaded to IAM". Note: works the same, but the certificate is not renewed by ACM and its key size is not checked when attached. Source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html ("import the certificate into ACM or upload the certificate to AWS Identity and Access Management (IAM)"; "the certificate key size and algorithm are not validated").
+  - saa-d1-0198 (1.1.s4): option a, the correct answer, says "create new accounts directly in the matching OU". orgs_manage_accounts_create.html says "Member accounts in an organization can only be created in the root of an organization. After you create a member account ... you can move it between OUs." Fix: option a "... attach one SCP to each OU, and move each new account into the matching OU"; stem "without extra steps after creation" changed to "without attaching policies to each account"; explanation "as soon as it is created in or moved to the OU" changed to "as soon as it is moved into the OU". Cite orgs_manage_accounts_create.html.
+  - saa-card-0512 (1.2.s2): still a same-topic giveaway. The back (private subnets with no internet gateway or NAT route) is the answer of published saa-d1-0126 (option b, "private subnets with no internet route") and the database part of saa-d1-0149's answer (isolated subnets). The alternative (NAT gateway plus security groups) rules out 0149 option c. Fix: rewrite on a 1.2.s2 decision not answered by d1-0126, 0149, 0161, 0218 or 0219 or cards 0157, 0275, 0320 or 0511, for example an internal (not internet-facing) Application Load Balancer in private subnets for an internal-only tier.
+- Checks:
+  - content:check (links on, after content:bundle): 0 errors, 3 warnings (1 bullet under the question minimum, 2 under the concept-card minimum, 3 with unequal counts).
+  - content:nearcopy: reject 0, review 0, ok 536.
+  - Card adapter near-copy on the 10 cards: reject 0, review 0, ok 10.
+  - npm test -- --testTimeout=20000: 16 files, 198 tests passed.
+- Counts: published 535 questions and 534 cards (was 535 and 526).

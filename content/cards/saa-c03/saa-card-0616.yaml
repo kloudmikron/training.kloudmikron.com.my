@@ -9,7 +9,7 @@ services: ["Amazon EC2 Auto Scaling"]
 sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"]
 compares: []
 alternatives: []
-status: draft
+status: "draft"
 author: quill
 reviewer: null
 createdAt: 2026-12-19

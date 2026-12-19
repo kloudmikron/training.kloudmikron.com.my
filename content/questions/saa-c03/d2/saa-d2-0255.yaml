@@ -23,7 +23,7 @@ correct:
   - "d"
 explanation: "A container image carries the application with its libraries and settings, so the same package runs in every environment, and Fargate removes the servers. This fits an application that cannot be broken up easily."
 whyWrong:
-  a: "Converting to functions needs a large rewrite, and functions have a 15-minute limit that suits a long-running service poorly."
+  a: "Converting to functions needs a large rewrite, and functions have a maximum timeout that suits a long-running service poorly."
   b: "A hand-built instance is a server to manage and patch, it is a single copy, and the setup is hard to repeat in other environments."
   c: "AWS Glue runs data integration jobs. It does not run a long-running Java service."
 sources:
@@ -33,9 +33,9 @@ tags:
   - "fargate"
   - "ecs"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

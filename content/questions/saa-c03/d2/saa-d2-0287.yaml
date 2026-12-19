@@ -12,7 +12,7 @@ caseStudyId: null
 stem: "A company uses AWS Organizations and deploys the same security baseline template, which creates IAM roles and AWS Config rules, to its member accounts in two Regions. New accounts are added to a production organizational unit (OU) every week. The company wants every new account in the OU to get the baseline automatically. Which solution will meet this requirement with the LEAST operational overhead?"
 options:
   - id: "a"
-    text: "Create an AWS CloudFormation StackSet with service-managed permissions and turn on automatic deployment for the OU"
+    text: "Create a StackSet with service-managed permissions and automatic deployment for the OU"
   - id: "b"
     text: "Create a stack in each new account by hand with the template"
   - id: "c"
@@ -33,9 +33,9 @@ tags:
   - "stacksets"
   - "organizations"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

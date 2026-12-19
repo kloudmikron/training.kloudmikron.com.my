@@ -3,14 +3,14 @@ deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
 bullet: "2.1.s2"
 type: basic
 front: "What does the health check grace period of an Amazon EC2 Auto Scaling group do, and what is its default?"
-back: "It gives a new instance time to start before Auto Scaling checks its health, so that an instance still booting is not replaced. The default is 300 seconds."
+back: "It gives a new instance time to start before Auto Scaling checks its health, so that an instance still booting is not replaced. The default is 300 seconds in the console and 0 seconds (off) with the AWS CLI or an SDK."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
 sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html"]
 compares: []
 alternatives: []
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

@@ -9,7 +9,7 @@ services: ["Amazon VPC"]
 sources: ["https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"]
 compares: []
 alternatives: []
-status: draft
+status: "draft"
 author: quill
 reviewer: null
 createdAt: 2026-12-19

@@ -9,11 +9,11 @@ services: ["Amazon S3"]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"]
 compares: []
 alternatives:
-  - answer: "S3 Object Lock in compliance mode"
-    note: "Stronger protection, but no user, including the root user, can shorten the retention period or delete the object version, so the administrators could not remove objects early."
-    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
-status: draft
+  - answer: "A bucket policy that denies deletes to everyone except the administrator role"
+    note: "Blocks s3:DeleteObject and s3:DeleteObjectVersion for other users while the administrators can still delete, but it has no retention period, so the protection does not end after one year and is not tied to the age of each object."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

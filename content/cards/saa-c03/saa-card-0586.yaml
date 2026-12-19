@@ -9,7 +9,7 @@ services: ["Amazon Route 53"]
 sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html"]
 compares: []
 alternatives: []
-status: draft
+status: "draft"
 author: quill
 reviewer: null
 createdAt: 2026-12-19

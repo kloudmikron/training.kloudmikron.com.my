@@ -26,15 +26,15 @@ whyWrong:
   b: "An alarm only alerts a person. The storage change is still manual, which is the effort the company wants to avoid."
   d: "Restoring a snapshot onto a bigger volume takes planned work and a switch of the endpoint. It does not respond to growth on its own."
 sources:
-  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
 tags:
   - "rds"
   - "storage-autoscaling"
   - "vertical-scaling"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

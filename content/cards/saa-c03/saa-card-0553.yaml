@@ -12,8 +12,8 @@ alternatives:
   - answer: "A pipeline step that pulls the image and pushes it to the second registry"
     note: "Works, but the client builds and maintains the copy step, which replication handles on its own."
     source: "https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

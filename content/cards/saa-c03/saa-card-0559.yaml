@@ -12,8 +12,8 @@ alternatives:
   - answer: "A message timer on each message"
     note: "Works on standard queues, but the application sets the delay on every send instead of the queue doing it once."
     source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

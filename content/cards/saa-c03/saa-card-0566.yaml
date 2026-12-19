@@ -8,10 +8,7 @@ hint: null
 services: ["Amazon EKS"]
 sources: ["https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html"]
 compares: []
-alternatives:
-  - answer: "The Kubernetes Cluster Autoscaler on managed node groups"
-    note: "Works, but it scales node groups of fixed instance types and does not choose a size for the waiting pods."
-    source: "https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

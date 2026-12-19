@@ -23,7 +23,7 @@ correct:
   - "b"
 explanation: "HTTP APIs are designed for low-latency, cost-effective integrations with AWS Lambda and HTTP backends, and they support JWT authorizers. REST APIs add features such as usage plans, API keys and caching, which this company does not need and pays more for."
 whyWrong:
-  a: "Caching and a Lambda authorizer are REST API features that raise cost and latency. The OIDC tokens can be checked by a built-in JWT authorizer."
+  a: "Caching is a REST API feature that the company does not need, and REST APIs cost more per request than HTTP APIs. A Lambda authorizer is custom code, while a built-in JWT authorizer can check the OIDC tokens."
   c: "A WebSocket API keeps a two-way connection open for real-time messaging. The company needs ordinary request and response calls."
   d: "A REST API with usage plans and API keys costs more per request. The company does not need those features, so it would pay for unused capability."
 sources:
@@ -34,9 +34,9 @@ tags:
   - "http-api"
   - "jwt"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

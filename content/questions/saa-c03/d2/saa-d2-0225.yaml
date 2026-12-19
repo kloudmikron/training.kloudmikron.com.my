@@ -28,14 +28,15 @@ whyWrong:
   d: "A cron job on an instance means the company runs and patches a server, which the requirement rules out."
 sources:
   - "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html"
+  - "https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html"
 tags:
   - "eventbridge"
   - "scheduler"
   - "lambda"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -10,7 +10,7 @@ sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-e
 compares: []
 alternatives:
   - answer: "Plain environment variables in a task definition for each environment"
-    note: "Works, but each environment needs its own task definition revision with the values written into it."
+    note: "Works, but the values are written into the task definition itself, so a changed value needs a new task definition revision. With Parameter Store the task definition holds only a reference."
     source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
 status: draft
 author: quill

@@ -8,10 +8,7 @@ hint: null
 services: ["AWS Systems Manager", "Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"]
 compares: []
-alternatives:
-  - answer: "A bastion host in a public subnet with SSH key pairs"
-    note: "Works, but it needs an open port, key management and an instance to patch and run."
-    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null
