@@ -1,0 +1,16 @@
+id: saa-card-0645
+deck: "SAA-C03/d3/Amazon EC2 Auto Scaling"
+bullet: "3.2.k4"
+type: basic
+front: "What do the minimum, desired and maximum capacity of an Auto Scaling group mean?"
+back: "Minimum is the fewest instances that the group keeps. Maximum is the most that it can reach. Desired is the number that the group tries to run now, and scaling changes it between the minimum and the maximum."
+hint: null
+services: ["Amazon EC2 Auto Scaling"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

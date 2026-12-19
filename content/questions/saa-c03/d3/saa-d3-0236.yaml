@@ -1,0 +1,40 @@
+id: "saa-d3-0236"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s3"
+services:
+  - "Amazon EC2"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a self-managed NoSQL database on Amazon EC2. The database replicates each write to other nodes and needs very high random I/O with low latency. The company wants the best price for the I/O and accepts that data on a failed node is rebuilt from its replicas. Which instance choice meets these requirements?"
+options:
+  - id: "a"
+    text: "Compute optimized instances with Amazon EBS gp3 volumes"
+  - id: "b"
+    text: "Memory optimized instances with Amazon EBS Cold HDD (sc1) volumes"
+  - id: "c"
+    text: "General purpose burstable T instances with Amazon EFS storage"
+  - id: "d"
+    text: "Storage optimized instances that use local NVMe instance store volumes"
+correct:
+  - "d"
+explanation: "Storage optimized instances give high, low-latency local I/O from NVMe instance store volumes. Because the database replicates writes, the loss of a node's local data does not lose the data."
+whyWrong:
+  a: "The EBS network path adds latency compared with local NVMe storage, and compute optimized instances are not built for storage I/O."
+  b: "sc1 volumes are for infrequently accessed data and give low IOPS."
+  c: "EFS is a network file system, and burstable instances are not suited to sustained high I/O."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html"
+tags:
+  - "ec2"
+  - "storage-optimized"
+  - "instance-store"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

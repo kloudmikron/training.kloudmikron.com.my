@@ -1,16 +1,16 @@
 id: saa-card-0581
 deck: "SAA-C03/d2/Amazon EC2"
 bullet: "2.1.s6"
-type: scenario
-front: "A client runs an in-memory database that needs a much higher ratio of memory to vCPU than general purpose instances give. Which Amazon EC2 instance family fits best?"
-back: "Memory optimized instances, such as the R and X families. They have a high ratio of memory to vCPU."
+type: basic
+front: "A client runs an in-memory database that needs a much higher ratio of memory to vCPU than general purpose instances give. Which Amazon EC2 family fits: memory optimized or compute optimized?"
+back: "Memory optimized instances, such as the R and X families. They are built for workloads that process large data sets in memory."
 hint: null
 services: ["Amazon EC2"]
 sources: ["https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"]
 compares: []
 alternatives: []
-status: published
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-19
-reviewedAt: 2026-12-19
+reviewedAt: null

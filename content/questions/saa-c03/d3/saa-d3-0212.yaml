@@ -1,0 +1,40 @@
+id: "saa-d3-0212"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.s2"
+services:
+  - "Amazon EFS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a Linux application that stores shared files. The amount of data changes from a few gigabytes to several terabytes during the year. The company does not want to provision capacity or resize volumes as the data changes. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Store the files on an Amazon EFS file system"
+  - id: "b"
+    text: "Store the files on an Amazon EBS gp3 volume and resize it when needed"
+  - id: "c"
+    text: "Store the files on instance store volumes of the application servers"
+  - id: "d"
+    text: "Store the files on an Amazon FSx for Windows File Server file system"
+correct:
+  - "a"
+explanation: "Amazon EFS grows and shrinks automatically as files are added and removed, so there is no capacity to provision and no downtime for resizing."
+whyWrong:
+  b: "The volume has a provisioned size, and the company would have to resize it and extend the file system by hand."
+  c: "Instance store capacity is fixed by the instance type, and the data is lost when the instance stops."
+  d: "The file system has a provisioned storage capacity that the company must increase, and it serves SMB for Windows workloads."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+tags:
+  - "efs"
+  - "elastic"
+  - "scalability"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

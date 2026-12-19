@@ -3,14 +3,17 @@ deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.s3"
 type: scenario
 front: "A client invokes an AWS Lambda function asynchronously and wants the details of each failed invocation sent to an Amazon SQS queue for later analysis. What should it configure?"
-back: "A Lambda destination for failure on the function, with the SQS queue as the target. The destination receives the event and the error details."
+back: "A Lambda destination for failure, with a standard SQS queue as the target. The record holds details about the event, the response and why it was sent. FIFO queues are not supported."
 hint: null
 services: ["AWS Lambda", "Amazon SQS"]
-sources: ["https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html", "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"]
 compares: []
-alternatives: []
-status: draft
+alternatives:
+  - answer: "A dead-letter queue on the function, using a standard SQS queue"
+    note: "An older mechanism for failed events only. The message carries the event, with the error code and error message as attributes, but not the full invocation record."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

@@ -1,0 +1,43 @@
+id: "saa-d3-0218"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k2"
+services:
+  - "AWS Global Accelerator"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs a multiplayer game server on Network Load Balancers in two AWS Regions. Players connect over UDP from around the world. The company wants players to enter the AWS network at the closest edge location and wants to give the players fixed IP addresses that do not change. If the endpoints in one Region become unhealthy, traffic must move to the other Region. Which benefits does AWS Global Accelerator give the company for this requirement? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Caching of game state at edge locations so that servers are not called"
+  - id: "b"
+    text: "Two static anycast IP addresses that serve as a fixed entry point to the game"
+  - id: "c"
+    text: "Automatic replication of the game servers' data between Regions"
+  - id: "d"
+    text: "Conversion of UDP traffic to HTTPS before it reaches the load balancers"
+  - id: "e"
+    text: "Health checks that direct traffic only to healthy endpoints in the Regions"
+correct:
+  - "b"
+  - "e"
+explanation: "AWS Global Accelerator gives static anycast IP addresses and routes user traffic over the AWS global network to the closest healthy endpoints. It supports TCP and UDP and shifts traffic away from unhealthy endpoints."
+whyWrong:
+  a: "Global Accelerator does not cache content. It routes traffic to endpoints."
+  c: "Global Accelerator does not replicate data. The company must handle data between Regions."
+  d: "Global Accelerator supports both TCP and UDP and does not convert protocols."
+sources:
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+tags:
+  - "global-accelerator"
+  - "anycast"
+  - "failover"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

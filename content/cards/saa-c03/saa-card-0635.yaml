@@ -1,0 +1,16 @@
+id: saa-card-0635
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.s1"
+type: basic
+front: "Which Amazon S3 technique lets an application download one large object faster?"
+back: "Byte-range fetches. The application requests parts of the object in parallel with the Range header, then puts the parts together."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,41 @@
+id: "saa-d3-0257"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k7"
+services:
+  - "Amazon RDS"
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon RDS for MySQL DB instance with several read replicas for reporting. During heavy write periods the replicas fall behind by a long time, and reports show stale data. The company wants replicas that stay much closer to the writer and wants to keep MySQL compatibility. What should the company do?"
+options:
+  - id: "a"
+    text: "Add more RDS for MySQL read replicas in the same Region"
+  - id: "b"
+    text: "Turn off automated backups on the source instance"
+  - id: "c"
+    text: "Move the replicas to a different Availability Zone from the source"
+  - id: "d"
+    text: "Migrate to Amazon Aurora MySQL, because Aurora Replicas share the cluster storage volume and have minimal replica lag"
+correct:
+  - "d"
+explanation: "Aurora Replicas read from the same cluster volume as the writer, so there is little work to replicate a copy of the data to each replica, and the lag is usually small. RDS for MySQL replicas replicate asynchronously and apply changes themselves."
+whyWrong:
+  a: "More replicas do not shorten replication lag, which depends on how fast each replica applies changes."
+  b: "Backups are not the usual cause of the lag, and turning them off removes point-in-time recovery."
+  c: "The zone of a replica does not make its replication catch up faster."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
+tags:
+  - "aurora"
+  - "replica-lag"
+  - "rds"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

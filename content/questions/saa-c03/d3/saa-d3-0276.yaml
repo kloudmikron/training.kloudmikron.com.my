@@ -1,0 +1,46 @@
+id: "saa-d3-0276"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s5"
+services:
+  - "AWS Lambda"
+  - "Amazon ElastiCache"
+  - "Amazon VPC"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "An AWS Lambda function must read cached data from an Amazon ElastiCache cluster that runs in private subnets of a VPC. The function and the cluster are in the same account and Region. The function times out when it tries to connect. Which combination of actions fixes the connection? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Assign a public IP address to the Lambda function"
+  - id: "b"
+    text: "Increase the function timeout to the maximum value"
+  - id: "c"
+    text: "Configure the function with the VPC's private subnets and a security group"
+  - id: "d"
+    text: "Move the cache cluster to a public subnet and open its port to the internet"
+  - id: "e"
+    text: "Allow inbound traffic on the cache port from the function's security group in the cluster's security group"
+correct:
+  - "c"
+  - "e"
+explanation: "A function reaches private VPC resources when it is configured with subnets and security groups in that VPC. The cluster's security group must also allow inbound traffic on the cache port from the function's security group."
+whyWrong:
+  a: "Lambda functions do not get a public IP address to reach private resources in this way."
+  b: "A longer timeout waits longer for a connection that cannot be made."
+  d: "This exposes the cache to the internet and is not needed when the function is attached to the VPC."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+tags:
+  - "lambda"
+  - "elasticache"
+  - "vpc"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

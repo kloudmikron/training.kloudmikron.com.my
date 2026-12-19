@@ -1,0 +1,45 @@
+id: "saa-d3-0273"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s4"
+services:
+  - "Amazon DynamoDB"
+  - "Amazon OpenSearch Service"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A marketplace stores product listings and must support two access patterns. The first is a lookup of one listing by its ID in single-digit milliseconds at very high volume. The second is a full-text search over titles and descriptions with relevance ranking. Which combination of choices meets these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Use DynamoDB Scan operations with a contains filter for the text search"
+  - id: "b"
+    text: "Store the listings in Amazon DynamoDB for lookups by listing ID"
+  - id: "c"
+    text: "Use Amazon ElastiCache for Redis OSS as the only data store"
+  - id: "d"
+    text: "Use Amazon Neptune to answer both access patterns"
+  - id: "e"
+    text: "Index the listings in Amazon OpenSearch Service for full-text search"
+correct:
+  - "b"
+  - "e"
+explanation: "DynamoDB gives fast key-based lookups at scale. OpenSearch Service provides full-text search with relevance scoring. Using each store for the pattern it suits is a common design."
+whyWrong:
+  a: "A Scan reads every item, so it is slow and expensive at scale and gives no relevance ranking."
+  c: "This leaves the listings only in memory and does not provide full-text search with relevance ranking."
+  d: "Neptune is a graph database and is not designed for high-volume key lookups or relevance-ranked text search."
+sources:
+  - "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+tags:
+  - "dynamodb"
+  - "opensearch"
+  - "database-type"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

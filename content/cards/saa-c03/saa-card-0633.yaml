@@ -1,0 +1,16 @@
+id: saa-card-0633
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.s1"
+type: basic
+front: "What does S3 Batch Operations do?"
+back: "It performs a single operation, such as copying, on a list of objects that the client specifies, at very large scale. It tracks progress and stores a completion report."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

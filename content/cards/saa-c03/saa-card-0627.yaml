@@ -1,0 +1,16 @@
+id: saa-card-0627
+deck: "SAA-C03/d3/Amazon EFS"
+bullet: "3.1.k1"
+type: basic
+front: "What is an Amazon EFS access point?"
+back: "An application-specific entry point into an EFS file system. It can enforce a user identity and a root directory for every request made through it."
+hint: null
+services: ["Amazon EFS"]
+sources: ["https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

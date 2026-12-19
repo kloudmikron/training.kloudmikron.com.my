@@ -1,0 +1,40 @@
+id: "saa-d3-0262"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s1"
+services:
+  - "Amazon RDS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company uses RDS for MySQL read replicas to run reports. The reports can tolerate a delay, but the company wants to be alerted when a replica falls too far behind the source DB instance. Which metric should the company use to create an Amazon CloudWatch alarm?"
+options:
+  - id: "a"
+    text: "The ReadIOPS metric of the source DB instance"
+  - id: "b"
+    text: "The FreeStorageSpace metric of the read replica"
+  - id: "c"
+    text: "The ReplicaLag metric of the read replica"
+  - id: "d"
+    text: "The DatabaseConnections metric of the source DB instance"
+correct:
+  - "c"
+explanation: "Amazon RDS publishes a ReplicaLag metric to CloudWatch that shows how far a read replica is behind its source. You can alarm on it to detect a replica that is too stale for the business need."
+whyWrong:
+  a: "ReadIOPS shows read activity on the source and not how far a replica is behind."
+  b: "This shows remaining disk space on the replica and not its delay."
+  d: "This counts open connections and does not measure replication delay."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html"
+tags:
+  - "rds"
+  - "read-replica"
+  - "cloudwatch"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

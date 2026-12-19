@@ -1,0 +1,39 @@
+id: "saa-d3-0222"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k4"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a web application on an Auto Scaling group of Amazon EC2 instances. Traffic follows daily and weekly patterns that repeat. New instances take about 8 minutes to become ready, so users see slow responses at the start of each peak. The company wants capacity to be added ahead of the load without maintaining a schedule by hand. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Turn on predictive scaling for the Auto Scaling group"
+  - id: "b"
+    text: "Create a target tracking policy on average CPU utilization"
+  - id: "c"
+    text: "Create a scheduled action for every hour of every day of the week"
+  - id: "d"
+    text: "Increase the instance warmup time of the group"
+correct:
+  - "a"
+explanation: "Predictive scaling uses machine learning on the group's past load to forecast demand and launches instances ahead of it. It works best for recurring daily or weekly patterns and for applications whose instances take long to start."
+whyWrong:
+  b: "The policy reacts to the load after it rises, and new instances would still take 8 minutes to be ready."
+  c: "This works, but the company would write and maintain many actions and update them when the pattern changes."
+  d: "Warmup time controls when new instances count toward the metrics. It does not add capacity earlier."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+tags:
+  - "auto-scaling"
+  - "predictive-scaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

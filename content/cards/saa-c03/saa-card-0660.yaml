@@ -1,0 +1,16 @@
+id: saa-card-0660
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.2.s3"
+type: basic
+front: "How should a client choose instance types and Availability Zones for a Spot Instance workload to lower the chance of interruption?"
+back: "Be flexible: allow several instance types and Availability Zones, so Spot can draw capacity from many pools."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

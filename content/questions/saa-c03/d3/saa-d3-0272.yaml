@@ -1,0 +1,41 @@
+id: "saa-d3-0272"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s4"
+services:
+  - "Amazon Athena"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores years of log files as compressed JSON in Amazon S3. Analysts need to run SQL queries a few times a month. The company does not want to load the data into a database or manage any cluster, and it wants to pay only when queries run. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Load the data into an Amazon Redshift provisioned cluster"
+  - id: "b"
+    text: "Load the data into an Amazon RDS for MySQL instance"
+  - id: "c"
+    text: "Query the data in place with Amazon Athena"
+  - id: "d"
+    text: "Copy the data into an Amazon ElastiCache cluster"
+correct:
+  - "c"
+explanation: "Athena is serverless. It runs SQL directly on data in S3 and charges for the queries that run, so there is nothing to load or manage."
+whyWrong:
+  a: "A provisioned cluster has to be sized and paid for continuously, and the data would be loaded first."
+  b: "This needs an instance to run and manage, and a relational database is not suited to large raw log sets."
+  d: "Caching years of logs in memory is costly and gives no SQL query service."
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+tags:
+  - "athena"
+  - "s3"
+  - "serverless"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

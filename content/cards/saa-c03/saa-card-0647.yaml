@@ -1,0 +1,16 @@
+id: saa-card-0647
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.k5"
+type: cloze
+front: "An AWS Lambda function gets permission to call other AWS services through its {{c1::execution role}}."
+back: "Execution role, an AWS Identity and Access Management (IAM) role that the function assumes when it runs."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

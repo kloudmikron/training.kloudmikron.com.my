@@ -1,0 +1,16 @@
+id: saa-card-0662
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.s4"
+type: basic
+front: "Where does AWS Lambda send a function's logs by default?"
+back: "To Amazon CloudWatch Logs, in a log group named after the function, if the execution role has the needed permissions."
+hint: null
+services: ["AWS Lambda","Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

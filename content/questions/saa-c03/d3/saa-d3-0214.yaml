@@ -1,0 +1,40 @@
+id: "saa-d3-0214"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.s2"
+services:
+  - "Amazon FSx"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores data on an Amazon FSx for Windows File Server file system that is 90 percent full. The company expects the data to keep growing and wants to add capacity without creating a new file system or moving data. What should the company do?"
+options:
+  - id: "a"
+    text: "Create a larger file system and copy the data to it with AWS DataSync"
+  - id: "b"
+    text: "Attach a second Amazon EBS volume to the file system"
+  - id: "c"
+    text: "Increase the storage capacity of the existing file system"
+  - id: "d"
+    text: "Decrease the throughput capacity of the file system"
+correct:
+  - "c"
+explanation: "The storage capacity of an Amazon FSx for Windows File Server file system can be increased as the data grows. Storage capacity can only be increased and cannot be decreased."
+whyWrong:
+  a: "This works, but it moves the data and needs a cutover, which the company wants to avoid."
+  b: "An FSx file system is managed by the service, and customers cannot attach volumes to it."
+  d: "Throughput capacity is not the same as storage capacity, so lowering it adds no space."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html"
+tags:
+  - "fsx"
+  - "storage-capacity"
+  - "scalability"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

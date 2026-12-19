@@ -1,0 +1,16 @@
+id: saa-card-0629
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.1.k2"
+type: basic
+front: "What read-after-write consistency does Amazon S3 provide for object PUT and DELETE requests?"
+back: "Strong read-after-write consistency, in all AWS Regions. After a successful write or delete, a read returns the latest version."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

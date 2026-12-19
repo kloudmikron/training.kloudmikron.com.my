@@ -1,0 +1,16 @@
+id: saa-card-0636
+deck: "SAA-C03/d3/Amazon EFS"
+bullet: "3.1.s2"
+type: basic
+front: "Which Amazon EFS throughput mode automatically scales throughput up or down with the workload?"
+back: "Elastic throughput. It suits spiky or unpredictable workloads whose performance needs are hard to forecast."
+hint: null
+services: ["Amazon EFS"]
+sources: ["https://docs.aws.amazon.com/efs/latest/ug/performance.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,40 @@
+id: "saa-d3-0270"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s3"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company already holds Oracle Database Enterprise Edition licenses that it is allowed to use on AWS. It is moving a database to Amazon RDS and wants to avoid paying for a license a second time. Which approach meets these requirements?"
+options:
+  - id: "a"
+    text: "Use Amazon RDS for Oracle with the License Included model"
+  - id: "b"
+    text: "Use Amazon RDS for MySQL and copy the Oracle license file to the new DB instance"
+  - id: "c"
+    text: "Use Amazon Aurora MySQL and convert the schema by hand"
+  - id: "d"
+    text: "Use Amazon RDS for Oracle with the Bring Your Own License model"
+correct:
+  - "d"
+explanation: "RDS for Oracle supports Bring Your Own License for Enterprise Edition and Standard Edition 2. A company that already holds eligible licenses can use them instead of the License Included model."
+whyWrong:
+  a: "License Included charges for the license in the instance price, so the company would pay twice."
+  b: "A license for Oracle does not apply to MySQL, and the application would also need a rewrite."
+  c: "This is a heterogeneous migration with extra work, and it does not use the licenses the company owns."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.Licensing.html"
+tags:
+  - "rds"
+  - "oracle"
+  - "byol"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

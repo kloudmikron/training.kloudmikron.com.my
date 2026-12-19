@@ -1,0 +1,16 @@
+id: saa-card-0640
+deck: "SAA-C03/d3/Amazon EMR"
+bullet: "3.2.k1"
+type: basic
+front: "What is Amazon EMR?"
+back: "A managed cluster platform that simplifies running big data frameworks, such as Apache Hadoop and Apache Spark, to process and analyze large amounts of data."
+hint: null
+services: ["Amazon EMR"]
+sources: ["https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

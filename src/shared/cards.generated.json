@@ -13343,6 +13343,28 @@
    ]
   },
   {
+   "id": "saa-card-0549",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "scenario",
+   "front": "A client's Auto Scaling group uses a simple scaling policy and waits on a cooldown after every action, so it reacts slowly to load. It wants the group size to follow the load more closely. What should it use?",
+   "back": "A target tracking scaling policy. It resizes the group in proportion to the metric and is recommended over simple scaling with cooldowns.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A step scaling policy",
+     "note": "You set the steps yourself, so it scales by the size of the alarm breach, but it needs more tuning than target tracking.",
+     "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0550",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13385,6 +13407,23 @@
      "source": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0552",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudFront",
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "A client must run code at the edge that reads the HTTP request body and calls an external API. Which fits: CloudFront Functions or Lambda@Edge?",
+   "back": "Lambda@Edge. CloudFront Functions suit lightweight work such as header changes and cannot read the request body, while Lambda@Edge can use libraries and make more network calls.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+   ],
+   "alternatives": []
   },
   {
    "id": "saa-card-0553",
@@ -13508,6 +13547,22 @@
    ]
   },
   {
+   "id": "saa-card-0560",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon SQS"
+   ],
+   "type": "basic",
+   "front": "A client's consumers poll an Amazon SQS queue in a tight loop and mostly get empty responses, which raises cost. Which polling mode reduces empty responses: short polling or long polling?",
+   "back": "Long polling. ReceiveMessage waits until a message arrives or the wait time ends, so far fewer empty responses are returned and cost can drop.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0561",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13582,6 +13637,40 @@
      "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0566",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EKS"
+   ],
+   "type": "basic",
+   "front": "A client's pods on an Amazon EKS cluster stay pending because the nodes are full, and it wants nodes sized to fit the waiting pods. Which fits: Karpenter or the Kubernetes Cluster Autoscaler with fixed node groups?",
+   "back": "Karpenter. It watches for unschedulable pods and provisions nodes whose size and type fit them, without many custom node groups.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html",
+    "https://docs.aws.amazon.com/eks/latest/best-practices/karpenter.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0568",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "Reports that read from an Amazon RDS for MySQL read replica sometimes show old data. Which CloudWatch metric should the client alarm on to know the replica is behind: ReplicaLag or ReadLatency?",
+   "back": "ReplicaLag. It shows how far the replica is behind its source, in seconds. ReadLatency measures how long reads take, not how stale the data is.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-metrics.html"
+   ],
+   "alternatives": []
   },
   {
    "id": "saa-card-0569",
@@ -13674,6 +13763,46 @@
    ]
   },
   {
+   "id": "saa-card-0574",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "Auto Scaling replaces new instances as unhealthy while the application is still starting. Which setting fixes it: a longer health check grace period or a longer scaling cooldown?",
+   "back": "A longer health check grace period. It keeps a new instance in service for a minimum time before an unhealthy result can end it. The cooldown only paces scaling actions.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0575",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda",
+    "Amazon SQS"
+   ],
+   "type": "scenario",
+   "front": "A client invokes an AWS Lambda function asynchronously and wants the details of each failed invocation sent to an Amazon SQS queue for later analysis. What should it configure?",
+   "back": "A Lambda destination for failure, with a standard SQS queue as the target. The record holds details about the event, the response and why it was sent. FIFO queues are not supported.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A dead-letter queue on the function, using a standard SQS queue",
+     "note": "An older mechanism for failed events only. The message carries the event, with the error code and error message as attributes, but not the full invocation record.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0576",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13742,37 +13871,26 @@
    ]
   },
   {
-   "id": "saa-card-0579",
+   "id": "saa-card-0580",
    "exam": "SAA-C03",
    "domain": "d2",
    "services": [
-    "AWS Fargate",
-    "Amazon ECS"
+    "AWS Lambda"
    ],
    "type": "scenario",
-   "front": "A client runs fault-tolerant, containerized batch tasks that can be interrupted and restarted. It wants the lowest-cost serverless compute for them. What should it use?",
-   "back": "AWS Fargate Spot as the capacity provider for the ECS tasks. It uses spare capacity at a discount, and a task can be stopped with a two-minute warning.",
+   "front": "A client's AWS Lambda function processes large files and needs several gigabytes of scratch space, more than the default /tmp provides. What should it do?",
+   "back": "Raise the function's ephemeral storage setting. /tmp is temporary storage that belongs to one execution environment and can be configured to the size the job needs.",
    "hint": null,
    "sources": [
-    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"
    ],
-   "alternatives": []
-  },
-  {
-   "id": "saa-card-0581",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon EC2"
-   ],
-   "type": "scenario",
-   "front": "A client runs an in-memory database that needs a much higher ratio of memory to vCPU than general purpose instances give. Which Amazon EC2 instance family fits best?",
-   "back": "Memory optimized instances, such as the R and X families. They have a high ratio of memory to vCPU.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
-   ],
-   "alternatives": []
+   "alternatives": [
+    {
+     "answer": "Mount an Amazon EFS file system on the function",
+     "note": "A serverless file system that scales automatically and can hold data beyond one invocation, but it needs a file system and a mount configuration.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html"
+    }
+   ]
   },
   {
    "id": "saa-card-0582",
@@ -14328,6 +14446,148 @@
      "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0648",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda",
+    "Amazon EFS"
+   ],
+   "type": "cloze",
+   "front": "An AWS Lambda function can mount an {{c1::Amazon EFS}} file system to share data between invocations and between functions.",
+   "back": "Amazon EFS. The function must be connected to the VPC where the file system has a mount target.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem-efs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0667",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon ElastiCache",
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "Which can cache the results of a query on Amazon RDS: Amazon ElastiCache or DynamoDB Accelerator (DAX)?",
+   "back": "ElastiCache. DAX is built only for Amazon DynamoDB tables.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/creating-elasticache-cluster-with-RDS-settings.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0669",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "A DynamoDB table must answer queries on an attribute that is not its partition key, without scanning. Local or global secondary index?",
+   "back": "A global secondary index. It can use a different partition key. A local secondary index shares the table's partition key.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0684",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon OpenSearch Service",
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "A product search needs full-text queries with relevance ranking. Which fits: Amazon OpenSearch Service or Amazon DynamoDB?",
+   "back": "OpenSearch Service. DynamoDB is built for key-based lookups, not full-text relevance search.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+    "https://aws.amazon.com/opensearch-service/faqs/"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0688",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Aurora",
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "An order system needs multi-table joins and foreign keys. Which fits: Amazon Aurora or Amazon DynamoDB?",
+   "back": "Aurora, a relational database. DynamoDB is built for access by key and has no joins.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0696",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "An app does key lookups with spiky traffic and no joins. Which fits better: Amazon DynamoDB or a fixed-size relational instance?",
+   "back": "DynamoDB. It scales for key-based access, and on-demand mode follows spiky traffic.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0698",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "Where should a stateless web tier keep user sessions: in each instance's memory or in a shared store such as ElastiCache?",
+   "back": "In a shared store. Any instance can then serve any user, and sessions survive instance replacement.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html",
+    "https://aws.amazon.com/caching/session-management/"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0699",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon CloudFront",
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "Which caches static images near viewers, and which caches expensive database query results: CloudFront or ElastiCache?",
+   "back": "CloudFront caches content at edge locations. ElastiCache caches query results in memory for the application.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/creating-elasticache-cluster-with-RDS-settings.html"
+   ],
+   "alternatives": []
   }
  ]
 }

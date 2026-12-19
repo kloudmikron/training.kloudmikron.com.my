@@ -1,0 +1,19 @@
+id: saa-card-0664
+deck: "SAA-C03/d3/Amazon RDS"
+bullet: "3.3.k1"
+type: scenario
+front: "A client needs its Amazon RDS database to keep running after an Availability Zone fails, with no manual steps. What should it implement?"
+back: "A Multi-AZ deployment. RDS keeps a standby in another Availability Zone and fails over to it automatically."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"]
+compares: []
+alternatives:
+  - answer: "An Amazon Aurora cluster with an Aurora Replica in another Availability Zone"
+    note: "Aurora promotes the replica automatically if the writer fails."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

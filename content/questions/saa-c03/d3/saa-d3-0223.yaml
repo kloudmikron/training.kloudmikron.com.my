@@ -1,0 +1,41 @@
+id: "saa-d3-0223"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k5"
+services:
+  - "AWS Lambda"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company wants to create a thumbnail every time a user uploads a photo to an Amazon S3 bucket. Each thumbnail takes under a minute to make. The company wants to pay only when thumbnails are made and does not want to manage servers. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Run the thumbnail code on an Amazon EC2 instance that polls the bucket every minute"
+  - id: "b"
+    text: "Configure the bucket to invoke an AWS Lambda function for each upload"
+  - id: "c"
+    text: "Run the thumbnail code in an Amazon EMR cluster that stays on all day"
+  - id: "d"
+    text: "Run the thumbnail code on an Amazon Lightsail instance that checks the bucket"
+correct:
+  - "b"
+explanation: "AWS Lambda runs code in response to events, such as an object that is created in S3, and the company pays only for the compute time that the code uses. No servers need to be provisioned or managed."
+whyWrong:
+  a: "The company would manage the instance and pay for it while it waits for uploads."
+  c: "An EMR cluster is built for big data frameworks, and it costs money while it is idle."
+  d: "The company would manage the instance and pay for it while it is idle."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html"
+tags:
+  - "lambda"
+  - "s3-events"
+  - "serverless"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

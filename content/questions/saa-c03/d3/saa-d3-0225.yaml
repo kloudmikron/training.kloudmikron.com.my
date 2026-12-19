@@ -1,0 +1,44 @@
+id: "saa-d3-0225"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k5"
+services:
+  - "AWS Lambda"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs a Java function on AWS Lambda behind an API. The first request after a quiet period takes several seconds to respond because the runtime initializes. The company wants consistent low latency for users, and the function already uses the most efficient code. Which solutions will reduce this start-up latency? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Turn on Lambda SnapStart for the function version"
+  - id: "b"
+    text: "Set reserved concurrency to a high value for the function"
+  - id: "c"
+    text: "Increase the function's timeout to 15 minutes"
+  - id: "d"
+    text: "Add a Lambda layer that holds the function's dependencies"
+  - id: "e"
+    text: "Configure provisioned concurrency for the function alias"
+correct:
+  - "a"
+  - "e"
+explanation: "Provisioned concurrency keeps execution environments initialized and ready to respond. Lambda SnapStart takes a snapshot of an initialized function and resumes new environments from it, which cuts start-up time for supported runtimes such as Java."
+whyWrong:
+  b: "Reserved concurrency sets limits on concurrency, and it does not keep environments initialized."
+  c: "The timeout controls the maximum run time. It does not change the time spent on initialization."
+  d: "A layer helps with packaging and reuse, and the runtime still has to initialize on a cold start."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+tags:
+  - "lambda"
+  - "cold-start"
+  - "snapstart"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

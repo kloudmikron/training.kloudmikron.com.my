@@ -1,0 +1,16 @@
+id: saa-card-0650
+deck: "SAA-C03/d3/Amazon ECS"
+bullet: "3.2.k6"
+type: basic
+front: "What does a task IAM role give a container in an Amazon ECS task?"
+back: "Permission for the application code in the container to call other AWS services, such as Amazon S3, on Fargate and on EC2 alike."
+hint: null
+services: ["Amazon ECS"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

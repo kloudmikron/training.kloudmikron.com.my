@@ -1,0 +1,16 @@
+id: saa-card-0649
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.k5"
+type: basic
+front: "How can an AWS Lambda function work with data that is too large for the invocation payload?"
+back: "Keep the data in Amazon S3 and pass a reference to it, such as the bucket and key, in the event. The function reads the object itself."
+hint: null
+services: ["AWS Lambda","Amazon S3"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

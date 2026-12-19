@@ -1,0 +1,16 @@
+id: saa-card-0702
+deck: "SAA-C03/d3/Amazon CloudFront"
+bullet: "3.4.k1"
+type: basic
+front: "CloudFront Functions or Lambda@Edge: which suits lightweight, short-running changes such as URL rewrites?"
+back: "CloudFront Functions. Use Lambda@Edge when the logic needs more compute or network access."
+hint: null
+services: ["Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

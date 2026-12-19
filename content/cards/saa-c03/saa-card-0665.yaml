@@ -1,0 +1,16 @@
+id: saa-card-0665
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k1"
+type: basic
+front: "Does an Amazon DynamoDB table need extra setup to survive the loss of one Availability Zone?"
+back: "No. DynamoDB replicates table data across multiple Availability Zones in the Region by default. Global tables are only for multi-Region needs."
+hint: null
+services: ["Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

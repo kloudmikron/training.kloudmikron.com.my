@@ -1,0 +1,39 @@
+id: "saa-d3-0220"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k3"
+services:
+  - "Amazon SQS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An application sends a message to an Amazon SQS queue when a customer cancels an order. The processing service must not see the message until 10 minutes have passed, so that customers can undo a cancellation. Which solution meets this requirement with the LEAST development effort?"
+options:
+  - id: "a"
+    text: "Set the queue's message retention period to 10 minutes"
+  - id: "b"
+    text: "Set the queue's receive wait time to 10 minutes"
+  - id: "c"
+    text: "Set a delay of 10 minutes on the queue"
+  - id: "d"
+    text: "Create a second queue and move messages to the first queue after 10 minutes with a script"
+correct:
+  - "c"
+explanation: "A delay queue postpones the delivery of new messages to consumers. The delay can be set on the queue from 0 seconds up to 15 minutes, and a message stays invisible for that time."
+whyWrong:
+  a: "The retention period controls how long a message is kept before it is deleted. It does not hide the message."
+  b: "The receive wait time is for long polling, and its maximum is 20 seconds."
+  d: "This works, but it adds a second queue and custom code, which is more work than a delay setting."
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html"
+tags:
+  - "sqs"
+  - "delay-queue"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

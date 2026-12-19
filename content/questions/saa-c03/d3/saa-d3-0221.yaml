@@ -1,0 +1,39 @@
+id: "saa-d3-0221"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k4"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a payroll application on Amazon EC2 instances in an Auto Scaling group. Every Friday at 8:00 AM, the number of users triples for two hours. The company wants more capacity to be ready before the load starts, and wants to return to normal afterwards. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create a simple scaling policy that adds instances when CPU is over 90 percent"
+  - id: "b"
+    text: "Increase the group's maximum size and leave the desired capacity unchanged"
+  - id: "c"
+    text: "Turn on termination protection for the instances in the group"
+  - id: "d"
+    text: "Create scheduled actions that raise and lower the group's capacity"
+correct:
+  - "d"
+explanation: "Scheduled scaling changes the minimum, maximum and desired capacity of the group at set times. It suits predictable load changes, such as a weekly peak at a known hour."
+whyWrong:
+  a: "The policy reacts after the load has arrived, so users would see slow responses first."
+  b: "A higher maximum does not add instances. The group would scale only when a policy asks for it."
+  c: "Termination protection stops instances from being removed. It does not add capacity."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+tags:
+  - "auto-scaling"
+  - "scheduled-scaling"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

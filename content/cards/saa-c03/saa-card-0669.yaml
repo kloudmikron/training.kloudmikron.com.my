@@ -1,0 +1,16 @@
+id: saa-card-0669
+deck: "SAA-C03/d3/Amazon DynamoDB"
+bullet: "3.3.k3"
+type: basic
+front: "A DynamoDB table must answer queries on an attribute that is not its partition key, without scanning. Local or global secondary index?"
+back: "A global secondary index. It can use a different partition key. A local secondary index shares the table's partition key."
+hint: null
+services: ["Amazon DynamoDB"]
+sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html", "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-20
+reviewedAt: "2026-12-20"

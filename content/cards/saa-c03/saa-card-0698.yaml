@@ -1,0 +1,16 @@
+id: saa-card-0698
+deck: "SAA-C03/d3/Amazon ElastiCache"
+bullet: "3.3.s5"
+type: basic
+front: "Where should a stateless web tier keep user sessions: in each instance's memory or in a shared store such as ElastiCache?"
+back: "In a shared store. Any instance can then serve any user, and sessions survive instance replacement."
+hint: null
+services: ["Amazon ElastiCache"]
+sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html", "https://aws.amazon.com/caching/session-management/"]
+compares: []
+alternatives: []
+status: "published"
+author: quill
+reviewer: "verity"
+createdAt: 2026-12-20
+reviewedAt: "2026-12-20"

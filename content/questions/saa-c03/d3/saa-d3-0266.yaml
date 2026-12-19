@@ -1,0 +1,41 @@
+id: "saa-d3-0266"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.s2"
+services:
+  - "Amazon Aurora"
+  - "Amazon Redshift"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A SaaS company runs an online transaction processing (OLTP) application on Amazon Aurora PostgreSQL. Analysts now run long queries that scan years of history and aggregate billions of rows, and these queries slow the application. The company wants to keep the application fast and give analysts a SQL environment built for analytics. Which design meets these requirements?"
+options:
+  - id: "a"
+    text: "Copy the data into Amazon Redshift and run the analytic queries there"
+  - id: "b"
+    text: "Add several more Aurora Replicas and run the analytic queries on them"
+  - id: "c"
+    text: "Move the history into an Amazon ElastiCache cluster and query it there"
+  - id: "d"
+    text: "Increase the Aurora writer to the largest instance class"
+correct:
+  - "a"
+explanation: "Redshift is a data warehouse service built for analytic queries over large data sets. Separating analytics from the OLTP database keeps application performance steady."
+whyWrong:
+  b: "Replicas help reads, but the engine is still a row-oriented transactional database and scanning billions of rows stays slow."
+  c: "ElastiCache is not designed for SQL analytics over large histories, and the data would be held in expensive memory."
+  d: "This raises cost and leaves the analytic and transactional work on the same database."
+sources:
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+tags:
+  - "redshift"
+  - "oltp"
+  - "analytics"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

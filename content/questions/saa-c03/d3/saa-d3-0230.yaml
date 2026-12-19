@@ -1,0 +1,41 @@
+id: "saa-d3-0230"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.s1"
+services:
+  - "Amazon Kinesis"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's website sends clickstream events at a rate that changes sharply during the day. Three independent applications must each read every event, and one of them must be able to re-read events from the past 24 hours after a bug fix. The company wants the producers and the consumers to scale independently. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Write the events to an Amazon SQS standard queue and have each application receive from it"
+  - id: "b"
+    text: "Write the events to an Amazon SNS topic and have each application subscribe with an HTTPS endpoint"
+  - id: "c"
+    text: "Write the events to an Amazon DynamoDB table and have each application scan the table"
+  - id: "d"
+    text: "Write the events to an Amazon Kinesis data stream and have each application read from the stream"
+correct:
+  - "d"
+explanation: "Kinesis Data Streams stores events in order for a retention period, 24 hours by default. Several consumers can read the same stream independently and can read again from an earlier point."
+whyWrong:
+  a: "A message is processed by one consumer and is removed after it is deleted, so the other applications would miss events and none could re-read them."
+  b: "SNS does not store events, so an application could not re-read the past 24 hours."
+  c: "Scans of a growing table are slow and costly, and the applications would have to track what they have read."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+tags:
+  - "kinesis"
+  - "streaming"
+  - "decoupling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

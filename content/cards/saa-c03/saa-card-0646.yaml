@@ -1,0 +1,16 @@
+id: saa-card-0646
+deck: "SAA-C03/d3/Amazon EC2 Auto Scaling"
+bullet: "3.2.k4"
+type: basic
+front: "What is a lifecycle hook on an Auto Scaling group used for?"
+back: "To pause an instance while it launches or terminates, so a custom action can run, such as installing software or copying logs. The instance waits until the action completes or the hook times out."
+hint: null
+services: ["Amazon EC2 Auto Scaling"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

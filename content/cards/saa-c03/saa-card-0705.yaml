@@ -1,0 +1,16 @@
+id: saa-card-0705
+deck: "SAA-C03/d3/Amazon VPC"
+bullet: "3.4.k2"
+type: cloze
+front: "When routes in a route table overlap, AWS uses the {{c1::most specific}} route, known as the longest prefix match."
+back: "Most specific route. A broader route applies only when no narrower one matches."
+hint: null
+services: ["Amazon VPC"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

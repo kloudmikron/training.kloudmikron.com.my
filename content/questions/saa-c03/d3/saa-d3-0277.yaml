@@ -1,0 +1,42 @@
+id: "saa-d3-0277"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k1"
+services:
+  - "Amazon CloudFront"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company hosts a static website in an Amazon S3 bucket in one Region. Visitors around the world see slow page loads, and the company wants to reduce latency and the number of requests that reach the bucket. The bucket must not be directly reachable by visitors. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Create an S3 Cross-Region Replication rule to buckets in every Region"
+  - id: "b"
+    text: "Enable S3 Transfer Acceleration on the bucket"
+  - id: "c"
+    text: "Create an Application Load Balancer in front of the bucket"
+  - id: "d"
+    text: "Create an Amazon CloudFront distribution with the bucket as the origin and use origin access control"
+correct:
+  - "d"
+explanation: "CloudFront caches content at edge locations close to visitors, which lowers latency and the number of requests that reach the origin. Origin access control lets only CloudFront read the bucket."
+whyWrong:
+  a: "This adds buckets and cost. Visitors still need a way to reach the nearest copy."
+  b: "Transfer Acceleration speeds up uploads and downloads for transfers. It does not cache pages near visitors."
+  c: "A load balancer does not cache content and cannot sit in front of an S3 bucket in this way."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+tags:
+  - "cloudfront"
+  - "s3"
+  - "oac"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

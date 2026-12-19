@@ -1,0 +1,16 @@
+id: saa-card-0663
+deck: "SAA-C03/d3/AWS Regions"
+bullet: "3.3.k1"
+type: cloze
+front: "An AWS {{c1::Region}} is a separate geographic area that contains multiple isolated Availability Zones."
+back: "Region. Choose the Region to meet data residency and latency needs."
+hint: null
+services: ["AWS Regions"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

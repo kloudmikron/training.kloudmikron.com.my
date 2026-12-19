@@ -1,0 +1,16 @@
+id: saa-card-0639
+deck: "SAA-C03/d3/AWS Batch"
+bullet: "3.2.k1"
+type: basic
+front: "What does AWS Batch manage for a client that runs batch jobs?"
+back: "It queues and schedules the jobs, and it provisions compute resources of the right type and amount, on Amazon EC2, EC2 Spot or AWS Fargate, based on the jobs' requirements."
+hint: null
+services: ["AWS Batch"]
+sources: ["https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

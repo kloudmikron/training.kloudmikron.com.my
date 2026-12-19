@@ -1,0 +1,16 @@
+id: saa-card-0678
+deck: "SAA-C03/d3/AWS DMS"
+bullet: "3.3.k6"
+type: basic
+front: "Homogeneous or heterogeneous migration: which one needs schema conversion?"
+back: "Heterogeneous, where the engines differ, such as Oracle to Aurora PostgreSQL. A same-engine move uses native tools."
+hint: null
+services: ["AWS DMS"]
+sources: ["https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html", "https://docs.aws.amazon.com/dms/latest/userguide/data-migrations.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-20
+reviewedAt: null

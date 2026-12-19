@@ -1,0 +1,16 @@
+id: saa-card-0641
+deck: "SAA-C03/d3/AWS Local Zones"
+bullet: "3.2.k2"
+type: basic
+front: "What must a client do before it can create a subnet and launch resources in an AWS Local Zone?"
+back: "Opt in to the Local Zone, for example in the AWS Global View console. Then it can create a subnet in the Local Zone."
+hint: null
+services: ["Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/local-zones/latest/ug/getting-started.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

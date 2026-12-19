@@ -1,0 +1,40 @@
+id: "saa-d3-0242"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.3"
+bullet: "3.3.k2"
+services:
+  - "Amazon ElastiCache"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A web application stores user sessions in a cache. The company needs the cache to replicate data to a second node and to fail over automatically if the primary node fails, so that users stay signed in. The cache must also support sorted sets for ranking. Which Amazon ElastiCache engine meets these requirements?"
+options:
+  - id: "a"
+    text: "Amazon ElastiCache for Memcached, using several nodes in the cluster"
+  - id: "b"
+    text: "Amazon ElastiCache for Redis OSS, using a replication group with automatic failover turned on"
+  - id: "c"
+    text: "Amazon ElastiCache for Memcached, using a larger node type"
+  - id: "d"
+    text: "Amazon DynamoDB Accelerator (DAX), using a multi-node cluster"
+correct:
+  - "b"
+explanation: "Redis OSS supports replication, automatic failover and data types such as sorted sets. Memcached does not support replication or automatic failover. Both are in the ElastiCache engine comparison."
+whyWrong:
+  a: "Memcached has no replication or automatic failover, and it does not provide sorted sets."
+  c: "A larger node adds capacity only. The engine still has no replication, failover or sorted sets."
+  d: "DAX is a cache for DynamoDB tables only and is not a general session store with sorted sets."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"
+tags:
+  - "elasticache"
+  - "redis"
+  - "sessions"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

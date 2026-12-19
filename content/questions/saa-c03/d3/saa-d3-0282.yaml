@@ -1,0 +1,44 @@
+id: "saa-d3-0282"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k2"
+services:
+  - "Amazon VPC"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs a web tier in a public subnet. A network ACL on the subnet must allow HTTPS requests from the internet and must let the servers answer them. The company also needs to block one malicious IP address range. Which actions meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Add an inbound allow rule for TCP port 443 and an outbound allow rule for the ephemeral ports"
+  - id: "b"
+    text: "Add only an inbound allow rule for TCP port 443 because responses are allowed automatically"
+  - id: "c"
+    text: "Add a deny rule to the instances' security groups for the malicious range"
+  - id: "d"
+    text: "Add a deny rule for the malicious range with a lower rule number than the allow rule"
+  - id: "e"
+    text: "Add the deny rule with a higher rule number than the allow rule"
+correct:
+  - "a"
+  - "d"
+explanation: "Network ACLs are stateless, so both the request and the response traffic need rules. Rules are evaluated from the lowest number, so a deny rule for the malicious range must come before the broader allow rule."
+whyWrong:
+  b: "Network ACLs are stateless, so responses to allowed inbound traffic are not allowed automatically."
+  c: "Security groups have allow rules only and cannot hold deny rules."
+  e: "Rules are evaluated in order from the lowest number, so the allow rule would match first and the deny rule would not be reached."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-basics.html"
+tags:
+  - "vpc"
+  - "network-acl"
+  - "stateless"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

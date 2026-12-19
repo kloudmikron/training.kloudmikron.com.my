@@ -1,0 +1,40 @@
+id: "saa-d3-0226"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.2"
+bullet: "3.2.k6"
+services:
+  - "Amazon EKS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A development team already deploys its services with kubectl, Helm charts and Kubernetes manifests. The team is moving the services to AWS and wants to keep these tools. It does not want to install or patch the Kubernetes API servers and etcd. Which service should the team choose?"
+options:
+  - id: "a"
+    text: "Amazon Elastic Container Service (Amazon ECS) with the Fargate launch type"
+  - id: "b"
+    text: "Kubernetes installed on Amazon EC2 instances with kubeadm"
+  - id: "c"
+    text: "AWS Lambda functions packaged as container images"
+  - id: "d"
+    text: "Amazon Elastic Kubernetes Service (Amazon EKS)"
+correct:
+  - "d"
+explanation: "Amazon EKS runs the Kubernetes control plane across multiple Availability Zones and manages it for the customer. The company keeps using standard Kubernetes tools and manifests."
+whyWrong:
+  a: "ECS uses its own API and task definitions, so the manifests and Kubernetes tools would not work."
+  b: "This works, but the company would install, operate and patch the control plane, which it wants to avoid."
+  c: "Lambda runs functions in response to events. It does not run Kubernetes workloads."
+sources:
+  - "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+tags:
+  - "eks"
+  - "kubernetes"
+  - "managed"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

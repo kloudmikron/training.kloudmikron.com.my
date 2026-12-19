@@ -1,0 +1,40 @@
+id: "saa-d3-0209"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.s1"
+services:
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a log-processing application on Amazon EC2. The application reads and writes very large files sequentially, and the data is accessed frequently. The company wants the LOWEST storage cost that still delivers high throughput. Which Amazon EBS volume type should the company use?"
+options:
+  - id: "a"
+    text: "Cold HDD (sc1)"
+  - id: "b"
+    text: "General Purpose SSD (gp3)"
+  - id: "c"
+    text: "Throughput Optimized HDD (st1)"
+  - id: "d"
+    text: "Provisioned IOPS SSD (io2)"
+correct:
+  - "c"
+explanation: "st1 volumes are low-cost HDD volumes for frequently accessed, throughput-intensive workloads with large sequential I/O, such as log processing and big data."
+whyWrong:
+  a: "sc1 has the lowest cost but is meant for infrequently accessed data and gives lower throughput than st1."
+  b: "gp3 gives good throughput but costs more per GB than HDD volumes, and this workload does not need SSD latency."
+  d: "io2 is designed for latency-sensitive workloads with high IOPS, and it costs far more than a throughput workload needs."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+tags:
+  - "ebs"
+  - "st1"
+  - "throughput"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

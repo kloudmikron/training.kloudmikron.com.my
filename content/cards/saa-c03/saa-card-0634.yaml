@@ -1,0 +1,16 @@
+id: saa-card-0634
+deck: "SAA-C03/d3/Amazon EBS"
+bullet: "3.1.s1"
+type: basic
+front: "What does Recycle Bin protect for Amazon EBS?"
+back: "It lets a client restore accidentally deleted EBS volumes, snapshots and EBS-backed AMIs. Deleted resources are kept for a retention period that the client sets."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/recycle-bin.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

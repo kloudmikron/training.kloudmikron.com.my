@@ -1,0 +1,40 @@
+id: "saa-d3-0207"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.1"
+bullet: "3.1.k3"
+services:
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company stores 30 million scanned documents. Applications read and write each document as a whole through a REST API, and each document needs custom metadata tags. The company does not want to manage file systems or volumes. Which type of storage fits this workload?"
+options:
+  - id: "a"
+    text: "Block storage, such as Amazon EBS"
+  - id: "b"
+    text: "Object storage, such as Amazon S3"
+  - id: "c"
+    text: "File storage, such as Amazon EFS"
+  - id: "d"
+    text: "Instance store volumes on the application servers"
+correct:
+  - "b"
+explanation: "Object storage keeps each item as an object with its data, an identifier and metadata, and applications reach it through an API. Amazon S3 is the AWS object storage service."
+whyWrong:
+  a: "Block storage is attached to an instance and used through a file system that the company would manage. It is not accessed through a REST API."
+  c: "File storage is mounted by compute resources and used through file paths, not through a REST API with object metadata."
+  d: "Instance store volumes are block devices tied to one host, and their data is lost when the instance stops."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+tags:
+  - "s3"
+  - "object-storage"
+  - "storage-types"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

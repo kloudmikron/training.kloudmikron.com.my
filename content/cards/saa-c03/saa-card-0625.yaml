@@ -1,0 +1,16 @@
+id: saa-card-0625
+deck: "SAA-C03/d3/AWS Storage Gateway"
+bullet: "3.1.k1"
+type: cloze
+front: "The AWS Storage Gateway {{c1::Tape Gateway}} gives backup software cloud-backed virtual tape storage, with archives kept in Amazon S3 Glacier storage classes."
+back: "Tape Gateway. Backup applications use it as a virtual tape infrastructure."
+hint: null
+services: ["AWS Storage Gateway"]
+sources: ["https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

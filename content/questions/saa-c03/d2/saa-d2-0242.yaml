@@ -4,33 +4,34 @@ domain: "d2"
 task: "2.1"
 bullet: "2.1.k13"
 services:
-  - "Amazon EC2"
-difficulty: 3
+  - "Amazon EFS"
+difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs a clustered Linux application on two Amazon EC2 instances in the same Availability Zone. The application uses a cluster-aware file system and needs both instances to read and write the same block device at the same time. The company wants the LEAST operational overhead. Which storage should the company use?"
+stem: "A company runs a Linux batch-processing application on Amazon EC2 instances that all run in one Availability Zone. The instances must share a POSIX file system for intermediate files that the jobs can re-create at any time. The company wants the LOWEST storage cost and does not need the data to survive the loss of the Availability Zone. Which storage solution meets these requirements?"
 options:
   - id: "a"
-    text: "An Amazon EBS Provisioned IOPS SSD (io2) volume with Multi-Attach enabled"
+    text: "An Amazon EFS file system that uses the One Zone storage classes"
   - id: "b"
-    text: "An Amazon EBS General Purpose SSD (gp3) volume attached to both instances"
+    text: "An Amazon EFS file system that uses the Standard storage classes"
   - id: "c"
-    text: "An Amazon S3 bucket mounted on both instances as a file system"
+    text: "An Amazon EBS General Purpose SSD (gp3) volume attached to every instance"
   - id: "d"
-    text: "An Amazon EFS file system with the Max I/O performance mode"
+    text: "An Amazon S3 bucket mounted by every instance as a file system"
 correct:
   - "a"
-explanation: "Amazon EBS Multi-Attach lets one Provisioned IOPS SSD (io1 or io2) volume attach to several Nitro-based instances in the same Availability Zone. Each instance gets block-level access, and the application's cluster-aware file system coordinates the writes."
+explanation: "Amazon EFS is a shared network file system that many Linux instances can mount at once. The One Zone storage classes store data redundantly within a single Availability Zone, which fits files that can be re-created and cost less than storing data across multiple zones. The company needs no multi-zone resilience, so One Zone meets the sharing need at the lowest cost."
 whyWrong:
-  b: "A gp3 volume cannot be attached to more than one instance, because Multi-Attach works only on Provisioned IOPS SSD volumes."
-  c: "S3 is object storage. Mounting it as a file system does not give the shared block device that the application needs."
-  d: "EFS is a network file system and not a block device, so the cluster-aware file system could not be placed on it."
+  b: "The Standard storage classes keep data across multiple Availability Zones. The company does not need that resilience, so this option costs more than it has to."
+  c: "A gp3 volume cannot be attached to more than one instance. Multi-Attach works only on Provisioned IOPS SSD volumes, so the instances could not share it."
+  d: "S3 is object storage. A bucket mounted as a file system does not give the shared POSIX file system that the batch jobs expect."
 sources:
+  - "https://aws.amazon.com/efs/faq/"
   - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
 tags:
-  - "ebs"
-  - "multi-attach"
-  - "block-storage"
+  - "efs"
+  - "one-zone"
+  - "file-storage"
 compares: []
 status: "draft"
 author: "quill"

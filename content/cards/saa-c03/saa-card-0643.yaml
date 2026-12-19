@@ -1,0 +1,16 @@
+id: saa-card-0643
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.k3"
+type: cloze
+front: "Amazon SQS standard queues deliver each message {{c1::at least once}}, and messages can arrive out of order."
+back: "At least once. A message can be delivered more than once, so consumers should handle duplicates."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null
