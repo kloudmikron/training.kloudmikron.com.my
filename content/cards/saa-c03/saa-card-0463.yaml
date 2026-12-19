@@ -14,8 +14,8 @@ alternatives:
   - answer: "Provisioned capacity with auto scaling"
     note: "Cheaper for steady, predictable traffic, but you set the capacity limits yourself and a sudden spike can be throttled."
     source: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

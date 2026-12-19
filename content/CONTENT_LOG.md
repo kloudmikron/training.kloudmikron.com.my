@@ -703,3 +703,38 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
 - Unused in-scope services: AWS Service Catalog used in saa-d4-0223. VMware Cloud on AWS and AWS Application Discovery Service marked `STATUS: do-not-recommend (checked 2026-12-19)` with AWS source in the coverage CSV notes; no content written.
 - Snowball options replaced (set back to draft, whyWrong rewritten, Snowball source removed): saa-d3-0128 (d), saa-d4-0008 (d), saa-d4-0010 (d), saa-d4-0186 (a).
 - Checks: content:bundle run; content:check 0 errors (4 coverage warnings); content:nearcopy reject 0, review 0 on 472 questions; card near-copy via adapter reject 0, review 0 on 14 cards; npm test 197 passed.
+
+## Batch N review (issue #68) — 2026-12-19, verity
+
+- Scope: 31 drafts. 13 new questions (saa-d3-0195..0200, saa-d4-0219..0225), 4 edited questions with the Snowball option replaced (saa-d3-0128, saa-d4-0008, saa-d4-0010, saa-d4-0186), 14 new cards (saa-card-0461..0474). All 70 cited AWS pages were fetched (HTTP 200) and checked.
+- Published (29, reviewer verity, reviewedAt 2026-12-19): all 17 questions, plus cards 0461, 0463, 0464, 0465, 0466, 0467, 0468, 0470, 0471, 0472, 0473, 0474.
+- Held as draft (2):
+  - saa-card-0462 (3.2.k2): gives away saa-d3-0195 (Outposts at the site), and its Local Zones alternative repeats d3-0195's wrong option. Wavelength, Local Zones and Outposts are already answers on 3.2.k2. Fix: rewrite on a different 3.2.k2 decision that no question on the bullet answers (for example, choosing a Region for data residency or service availability).
+  - saa-card-0469 (4.3.k6): the alternative "a larger DB instance class" does not meet the front's requirement to keep connections free for administrators (its own note says it reserves nothing for them). Fix: replace the alternative with one that does reserve admin headroom, with an AWS source, or remove it.
+- Flagged risks checked:
+  - d4-0224: the Budgets controls page says actions run "either automatically or after your manual approval" and can apply an IAM policy or an SCP, or target EC2/RDS instances. The answer is supported.
+  - d4-0225: the S3 pricing page excludes "Data transferred out to Amazon CloudFront" from S3 bandwidth charges. Supported.
+- Do-not-recommend statuses confirmed:
+  - AWS Application Discovery Service: "no longer open to new customers", closed to new customers from November 7, 2025.
+  - VMware Cloud on AWS: "As of April 30, 2024, VMware Cloud on AWS is no longer resold by AWS or its channel partners".
+  - AWS Snowball Edge: "no longer available to new customers".
+  - The Snowball replacement options are all clearly wrong per their pages (Direct Connect, DataSync, Transfer Family).
+- Edits:
+  - Small wording fixes to fit the sources. No answers or options were changed.
+  - d4-0008: the meta wording ("is described as", "the documentation describes") was removed from the why-wrong text for option c.
+  - d3-0128: dropped the unsourced "150 partners cannot each be given a link" from the why-wrong text for option d.
+  - Card fronts softened so that every alternative stays workable: 0465 ("should reach ... as soon as possible"), 0466, 0467 ("ideally"), 0468 ("ideally to any moment"), 0470 ("would rather not"), 0471 (dropped "lag typically under a second", which also gave the answer away), 0473 ("fits best").
+- Risks:
+  - Accepted with notes, under the alternative-naming and premise-naming precedents:
+    - The 0461, 0466 and 0470 premises name services that are on their bullets.
+    - The alternatives in 0464 (Athena = d3-0003 a), 0465 (schedule flow = d3-0004 a) and 0467 (Glue ETL = d3-0006 a) name a question's answer.
+    - 0468's "up to 35 days" helps rule out wrong options in d4-0219 and d4-0133.
+  - Cross-bullet overlap: d4-0219 (Vault Lock) and published d1-0178.
+  - Card near-copy top score is 0.344 (saa-card-0464), just under the 0.35 review line.
+- Checks (final):
+  - content:bundle: 470 cards, 472 questions.
+  - content:check: 0 errors, 2 warnings. Bullets 3.2.k2 and 4.3.k6 are each one card short because of the holds.
+  - content:nearcopy: reject 0, review 0, ok 472.
+  - Card adapter: reject 0, review 0, ok 14.
+  - npm test: 197 passed.
+- Counts: published 472 questions and 470 cards.

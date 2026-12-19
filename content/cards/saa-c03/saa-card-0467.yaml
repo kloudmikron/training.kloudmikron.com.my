@@ -2,7 +2,7 @@ id: "saa-card-0467"
 deck: "SAA-C03/d3/Amazon Athena"
 bullet: "3.5.s7"
 type: "scenario"
-front: "Analysts want to turn CSV tables they already query in Athena into Parquet using only SQL, with no ETL job to build. What should they run?"
+front: "Analysts want to turn CSV tables they already query in Athena into Parquet, ideally using only SQL with no ETL job to build. What should they run?"
 back: "A CREATE TABLE AS SELECT (CTAS) query that writes the results to Amazon S3 in Parquet format."
 hint: null
 services:
@@ -15,8 +15,8 @@ alternatives:
   - answer: "An AWS Glue ETL job"
     note: "Better for large or scheduled pipelines and complex transforms, but someone has to build and run the job."
     source: "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

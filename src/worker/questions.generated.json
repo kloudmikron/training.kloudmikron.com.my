@@ -11691,6 +11691,52 @@
    ]
   },
   {
+   "id": "saa-d3-0128",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS Transfer Family",
+    "AWS DataSync",
+    "AWS Storage Gateway",
+    "AWS Direct Connect"
+   ],
+   "type": "single",
+   "stem": "A logistics company receives daily shipment files from 150 external partners. The partners' systems can send files only over SFTP, and they cannot install any software from the company. The files must land in an Amazon S3 bucket. Which service should a solutions architect use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "AWS DataSync with an agent that copies the partners' files into the S3 bucket"
+    },
+    {
+     "id": "b",
+     "text": "AWS Storage Gateway with an S3 File Gateway that partners mount over NFS"
+    },
+    {
+     "id": "c",
+     "text": "AWS Transfer Family with an SFTP server endpoint that stores files in S3"
+    },
+    {
+     "id": "d",
+     "text": "AWS Direct Connect connections to each partner's site that carry the files into the VPC"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "AWS Transfer Family provides fully managed SFTP, FTPS, FTP and AS2 endpoints that store files directly in Amazon S3 or Amazon EFS. Partners keep using their existing SFTP clients, so they install nothing new, and every file lands in the S3 bucket.",
+   "whyWrong": {
+    "a": "DataSync copies data from storage that the company can reach, by using an agent or a supported location. It does not give partners an SFTP endpoint to send files to.",
+    "b": "An S3 File Gateway gives on-premises applications NFS or SMB access with a local cache. Partners would have to mount it, and it does not accept SFTP uploads.",
+    "d": "AWS Direct Connect is a dedicated network link between a site and AWS. It is not a file transfer endpoint, so it gives no SFTP server for the partners to send files to."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/migration-services.html",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+   ]
+  },
+  {
    "id": "saa-d3-0129",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -14566,6 +14612,277 @@
    ]
   },
   {
+   "id": "saa-d3-0195",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "AWS Outposts",
+    "AWS Wavelength",
+    "AWS Direct Connect"
+   ],
+   "type": "single",
+   "stem": "A manufacturer runs machine-control software that must process sensor data inside its factory with single-digit millisecond response times, and the data must stay on the premises. The factory is far from the nearest AWS Region and from any city that has AWS infrastructure. The company wants to use the same AWS APIs and tools that it uses in the Region. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Install AWS Outposts racks in the factory and run the software on Amazon EC2 instances on the Outposts"
+    },
+    {
+     "id": "b",
+     "text": "Run the software on Amazon EC2 instances in a Wavelength Zone in a communications service provider's network"
+    },
+    {
+     "id": "c",
+     "text": "Run the software in the nearest AWS Region and connect the factory to the Region with AWS Direct Connect"
+    },
+    {
+     "id": "d",
+     "text": "Run the software on Amazon EC2 instances in the AWS Local Zone that is closest to the factory"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Outposts extends AWS infrastructure, services, APIs and tools to a customer's own site. The hardware is owned and managed by AWS and installed in the factory, so compute runs next to the machines and the data can stay on the premises, while the team keeps using the AWS APIs and tools it knows.",
+   "whyWrong": {
+    "b": "Wavelength Zones embed AWS compute in the networks of communications service providers, to serve mobile devices on 5G networks. The compute is not in the factory, so the data would leave the premises.",
+    "c": "A Region reached over Direct Connect is far from the factory, so response times would not reach single-digit milliseconds, and the data would leave the premises.",
+    "d": "Local Zones place AWS resources close to large population and industry centers. They run in AWS facilities, not in the factory, so the data would leave the premises."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+    "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html",
+    "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0196",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon DynamoDB",
+    "Amazon Aurora",
+    "Amazon DocumentDB",
+    "Amazon ElastiCache"
+   ],
+   "type": "single",
+   "stem": "A global gaming company stores player session data. Players in three AWS Regions must be able to read and write their sessions in the closest Region with single-digit millisecond latency, and a write in any Region must reach the other Regions automatically. The company wants the LEAST operational overhead. Which database solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon DynamoDB global tables with a replica table in each of the three Regions"
+    },
+    {
+     "id": "b",
+     "text": "An Amazon Aurora global database with the primary cluster in one Region and secondary clusters in the other two"
+    },
+    {
+     "id": "c",
+     "text": "An Amazon DocumentDB global cluster with the primary cluster in one Region and secondary clusters in the other two"
+    },
+    {
+     "id": "d",
+     "text": "An Amazon ElastiCache global datastore with the primary cluster in one Region and secondary clusters in the other two"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "DynamoDB global tables are a fully managed, multi-Region, multi-active feature. Each replica table accepts reads and writes, and DynamoDB replicates changes to the other replicas automatically, so players use the table in the closest Region.",
+   "whyWrong": {
+    "b": "An Aurora global database has one primary Region where data is written and read-only secondary Regions, so players in the other two Regions cannot write locally.",
+    "c": "An Amazon DocumentDB global cluster has one primary Region for writes and read-only secondary Regions, so writes in the other two Regions do not meet the requirement.",
+    "d": "In an ElastiCache global datastore only the primary cluster accepts writes, and secondary clusters accept only reads, so players in the other two Regions cannot write locally."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+    "https://docs.aws.amazon.com/documentdb/latest/developerguide/global-clusters.html",
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastore.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0197",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS Lake Formation",
+    "Amazon Athena",
+    "Amazon Redshift",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company keeps customer data in an Amazon S3 data lake and catalogs it in the AWS Glue Data Catalog. Analysts in the marketing group query the tables with Amazon Athena but must not see the columns that hold personal data. Analysts in the finance group must see every column. The company wants to manage these permissions in one place with the LEAST operational overhead. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Grant each group column-level permissions on the Data Catalog tables by using AWS Lake Formation"
+    },
+    {
+     "id": "b",
+     "text": "Write Amazon S3 bucket policies that deny the marketing group access to the columns that hold personal data"
+    },
+    {
+     "id": "c",
+     "text": "Attach IAM policies to the marketing group that allow Athena queries only on columns that do not hold personal data"
+    },
+    {
+     "id": "d",
+     "text": "Keep a second copy of each table without the personal data columns for the marketing group and refresh it every night"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Lake Formation lets you grant and revoke permissions on Data Catalog databases, tables and columns, much like a relational database. The permissions are enforced across services such as Amazon Athena and Amazon Redshift Spectrum, so one set of grants covers both groups.",
+   "whyWrong": {
+    "b": "S3 bucket policies control access to buckets and objects, not to individual columns inside the data files, so they cannot hide only the personal data columns.",
+    "c": "IAM policies for Athena control which actions and resources a user can use, not which columns of a table a query can read.",
+    "d": "Maintaining and refreshing a second copy of every table works, but it adds storage, a nightly job and a copy that can go stale, which is more operational overhead than granting permissions."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+    "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0198",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis",
+    "AWS Glue",
+    "Amazon Redshift",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A mobile game produces player events continuously from millions of devices. Several independent applications must each process the events within seconds of arrival to update leaderboards and detect cheating. Which ingestion approach meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Send the events to an Amazon Kinesis data stream and have each application read from the stream"
+    },
+    {
+     "id": "b",
+     "text": "Write the events to Amazon S3 as hourly files and run an AWS Glue job on each new file"
+    },
+    {
+     "id": "c",
+     "text": "Collect the events on the devices and upload one batch file each night to an Amazon S3 bucket"
+    },
+    {
+     "id": "d",
+     "text": "Load the events into an Amazon Redshift table with a COPY command that runs once a day"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Kinesis Data Streams ingests data continuously, so applications can process records as they arrive. Several consumers can read the same stream at the same time, which suits real-time analytics where independent applications each need the events within seconds.",
+   "whyWrong": {
+    "b": "Hourly files add up to an hour of delay before the Glue job even starts, so the applications would not see events within seconds.",
+    "c": "A nightly batch file means the events are processed once a day, far from within seconds of arrival.",
+    "d": "A COPY command that runs once a day loads data in a daily batch, so the events would not be available within seconds."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0199",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon MSK",
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "A retailer runs several applications that produce and consume events by using the Apache Kafka protocol. Traffic is spiky and hard to predict, and the team does not want to choose broker sizes or scale capacity. The applications must keep using their existing Kafka client libraries. Which solution meets these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon MSK Serverless cluster"
+    },
+    {
+     "id": "b",
+     "text": "Create a provisioned Amazon MSK cluster and size the brokers for peak traffic"
+    },
+    {
+     "id": "c",
+     "text": "Create an Amazon Kinesis data stream in on-demand mode and change the applications to use the Kinesis APIs"
+    },
+    {
+     "id": "d",
+     "text": "Install Apache Kafka on Amazon EC2 instances in an Auto Scaling group"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "MSK Serverless runs Apache Kafka without you managing or scaling cluster capacity. It provisions and scales capacity automatically and is fully compatible with Apache Kafka, so the applications keep their Kafka client libraries.",
+   "whyWrong": {
+    "b": "A provisioned MSK cluster needs the team to choose the broker type and count, and sizing for peak traffic means paying for capacity that spiky traffic does not always use.",
+    "c": "Kinesis is not Kafka. The applications would have to be changed to use the Kinesis APIs, which conflicts with keeping their Kafka client libraries.",
+    "d": "Running Kafka on EC2 means the team installs, patches, scales and monitors the brokers, which is the most operational overhead of the four options."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/msk/latest/developerguide/serverless.html",
+    "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0200",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis",
+    "AWS Glue",
+    "Amazon Athena"
+   ],
+   "type": "single",
+   "stem": "An application sends JSON events to Amazon Data Firehose, which delivers them to Amazon S3. Analysts query the data with Amazon Athena, and the company wants the stored data in Apache Parquet format to reduce query cost. The schema is already defined in the AWS Glue Data Catalog. Which solution meets these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on record format conversion in Firehose and point it at the table in the Data Catalog"
+    },
+    {
+     "id": "b",
+     "text": "Run an AWS Glue crawler on the delivered JSON files so that Athena reads them as Parquet"
+    },
+    {
+     "id": "c",
+     "text": "Invoke an AWS Lambda function from Firehose that converts each record to Parquet and maintain the function code"
+    },
+    {
+     "id": "d",
+     "text": "Run an Amazon EMR cluster that rewrites the JSON files in the bucket as Parquet files all day"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon Data Firehose can convert the format of incoming JSON data to Apache Parquet or Apache ORC before it stores the data in Amazon S3. It uses a schema from the AWS Glue Data Catalog, so no code or cluster is needed. Parquet is a columnar format that enables faster, cheaper queries than JSON.",
+   "whyWrong": {
+    "b": "A crawler reads data and records its schema in the Data Catalog. It does not change the format of the files, so the objects stay JSON.",
+    "c": "A Lambda transformation can work, but the team must write, test and maintain the conversion code, which is more overhead than the built-in conversion.",
+    "d": "An EMR cluster that runs all day adds cluster cost and management work to do something Firehose already does while delivering the data."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html",
+    "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+   ]
+  },
+  {
    "id": "saa-d4-0001",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -14888,6 +15205,56 @@
    ]
   },
   {
+   "id": "saa-d4-0008",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "AWS DMS",
+    "Amazon Aurora"
+   ],
+   "type": "multi",
+   "stem": "A company wants to move an on-premises Oracle database to Amazon Aurora PostgreSQL to cut licensing costs. The database has many tables and stored procedures, and the application can accept only a few minutes of downtime during cutover. Which combination of steps should a solutions architect take? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use DMS Schema Conversion to convert the Oracle schema and code objects to PostgreSQL"
+    },
+    {
+     "id": "b",
+     "text": "Use an AWS DMS task with full load and change data capture to keep data in sync until cutover"
+    },
+    {
+     "id": "c",
+     "text": "Restore Oracle native backup files directly into the Aurora PostgreSQL DB cluster"
+    },
+    {
+     "id": "d",
+     "text": "Use AWS DataSync to copy the Oracle data files to Amazon S3 and load them into Aurora PostgreSQL"
+    },
+    {
+     "id": "e",
+     "text": "Use AWS Data Pipeline to copy all tables to Aurora PostgreSQL once each night until cutover"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "DMS Schema Conversion converts your source database schemas to a format compatible with the target database, and it converts the schema, not the data. An AWS DMS task with full load plus CDC migrates the existing data and then updates the target based on changes to the source, which keeps the downtime short.",
+   "whyWrong": {
+    "c": "DMS Schema Conversion converts the schema, not the data, and AWS DMS migrates the data. Restoring Oracle backup files into Aurora PostgreSQL does neither of these migration steps.",
+    "d": "DataSync copies files between storage systems. It does not convert Oracle schema or code objects, and a one-time file copy does not carry over the changes made afterwards, which the few minutes of downtime require.",
+    "e": "AWS Data Pipeline is in maintenance mode and no longer available to new customers. A nightly copy also does not replicate ongoing changes the way full load plus CDC does."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+    "https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+   ]
+  },
+  {
    "id": "saa-d4-0009",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -14929,6 +15296,51 @@
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0010",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "AWS DMS",
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company plans a homogeneous migration of a 2 TB on-premises MySQL database to Amazon RDS for MySQL over an existing AWS Direct Connect link. The database receives writes all day, and the business accepts less than 5 minutes of downtime. The schema does not need conversion. Which solution meets these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use an AWS DMS task with full load and change data capture, and cut over when replication lag is near zero"
+    },
+    {
+     "id": "b",
+     "text": "Use DMS Schema Conversion on the schema, then take a full dump and restore it during a weekend outage"
+    },
+    {
+     "id": "c",
+     "text": "Copy a nightly mysqldump file to Amazon S3 with AWS DataSync and restore the latest file at cutover"
+    },
+    {
+     "id": "d",
+     "text": "Export the tables to CSV files, upload them with AWS Transfer Family, and load them into Amazon RDS at cutover"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An AWS DMS full load plus CDC task migrates the existing data and then updates the target database based on changes to the source. CDC captures changes while the migration runs, so the target stays in sync until the cutover.",
+   "whyWrong": {
+    "b": "DMS Schema Conversion converts schemas, and the stem says the schema needs no conversion. A full dump and restore during a weekend outage does not meet the stem's limit of less than 5 minutes of downtime.",
+    "c": "A nightly dump restored at cutover contains only the data up to that dump. Writes made all day after it would be missing, unlike CDC which carries over the ongoing changes.",
+    "d": "A CSV export is a copy of the data at one point in time. It has no ongoing replication, so the writes made afterwards would not reach the target, and reloading 2 TB at cutover would exceed 5 minutes of downtime."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
    ]
   },
   {
@@ -18674,6 +19086,51 @@
    ]
   },
   {
+   "id": "saa-d4-0186",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "AWS DataSync"
+   ],
+   "type": "single",
+   "stem": "A company must move 40 TB of files from an on-premises Network File System (NFS) server to Amazon S3. After the first copy, the files change daily, and the company wants only the changes to be sent automatically each night over its existing internet connection. The company wants a managed service with the LEAST operational overhead. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Transfer Family SFTP server and run a script that uploads every file to it each night"
+    },
+    {
+     "id": "b",
+     "text": "Write a script on the NFS server that uploads every file to Amazon S3 with the AWS CLI each night"
+    },
+    {
+     "id": "c",
+     "text": "Set up an AWS Direct Connect connection first and then copy the files manually with the console each night"
+    },
+    {
+     "id": "d",
+     "text": "Install an AWS DataSync agent on premises and run a scheduled task that transfers the files to Amazon S3"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "AWS DataSync is a managed service for moving file and object data between on-premises storage, such as NFS and Server Message Block (SMB), and AWS storage services such as Amazon S3. Transfers between on-premises storage and AWS storage services need an agent, a task can run on a schedule, and it can transfer only the data that has changed since the previous run. DataSync handles the transfer for you, so nobody has to build and monitor copy scripts.",
+   "whyWrong": {
+    "a": "Transfer Family gives partners an SFTP, FTPS or FTP endpoint into Amazon S3. It does not read from an NFS server or detect changed files, so a script would still send every file each night and the company would own the script.",
+    "b": "A custom script must upload every file each night unless extra logic is built, and the company must handle retries and monitoring itself.",
+    "c": "Direct Connect is a network link that takes time to provision and costs more. The company already has a connection, and manual copying does not automate the nightly transfer."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/how-datasync-transfer-works.html",
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+   ]
+  },
+  {
    "id": "saa-d4-0187",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -20045,6 +20502,315 @@
     "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
     "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
     "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0219",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "AWS Backup",
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A healthcare company must keep Amazon RDS backups for 7 years. A regulation requires that no user, including the root user and administrators, can delete the backups or shorten their retention during that period. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Store the backups in an AWS Backup vault and turn on AWS Backup Vault Lock in compliance mode"
+    },
+    {
+     "id": "b",
+     "text": "Attach an IAM policy that denies the backup:DeleteRecoveryPoint action to every administrator"
+    },
+    {
+     "id": "c",
+     "text": "Take manual RDS snapshots and turn on deletion protection on the DB instances"
+    },
+    {
+     "id": "d",
+     "text": "Set the RDS automated backup retention period to its maximum value"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Backup Vault Lock in compliance mode prevents any user, including the root user, from deleting recovery points or changing their lifecycle in the locked vault. After the cooling-off period ends, the lock and the vault can no longer be changed or deleted by any user or by AWS.",
+   "whyWrong": {
+    "b": "An IAM policy applies to the principals it is attached to and can be changed by users with enough permissions. It does not stop the root user or an administrator who can edit the policy.",
+    "c": "Deletion protection stops a DB instance from being deleted. It does not stop anyone from deleting the snapshots.",
+    "d": "The RDS automated backup retention period has a maximum of 35 days, which is shorter than 7 years, and it does not stop users from deleting backups."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0220",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company placed Amazon RDS Proxy in front of an Amazon RDS for MySQL database. Every connection from the application runs several SET statements to configure the session before it runs queries. The Amazon CloudWatch metric DatabaseConnectionsCurrentlySessionPinned stays high, and the database still shows many open connections. What should a solutions architect do to improve connection reuse?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Move the SET statements that run on every connection into the initialization query of the proxy"
+    },
+    {
+     "id": "b",
+     "text": "Increase the DB instance size so that the database allows more connections"
+    },
+    {
+     "id": "c",
+     "text": "Turn on IAM authentication between the application and the proxy"
+    },
+    {
+     "id": "d",
+     "text": "Create a second proxy endpoint and split the application traffic between the two endpoints"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Session state changes such as SET statements make RDS Proxy pin a connection to a client, so the connection cannot be reused after each transaction. If the SET statements run identical initialization on every connection, move them into the proxy's initialization query, which keeps transaction-level multiplexing.",
+   "whyWrong": {
+    "b": "A larger instance allows more connections, but it does not stop the SET statements from pinning connections, so reuse does not improve.",
+    "c": "IAM authentication changes how clients authenticate to the proxy. It does not change whether session state pins the connections.",
+    "d": "Another endpoint on the same proxy does not change how connections are pinned. Each connection still pins when it runs the SET statements."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.monitoring.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0221",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "AWS DMS",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company's on-premises Oracle database supports an order-entry application. The analytics team wants every change in the database to appear in an Amazon S3 data lake within minutes, and the database must keep running during the replication. Which solution meets these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS DMS task that uses the Oracle database as the source and Amazon S3 as the target, with full load and ongoing replication"
+    },
+    {
+     "id": "b",
+     "text": "Create an AWS Glue job that reads every Oracle table through JDBC and writes it to Amazon S3 each night"
+    },
+    {
+     "id": "c",
+     "text": "Use AWS DataSync to copy the Oracle data files to Amazon S3 every hour"
+    },
+    {
+     "id": "d",
+     "text": "Run Oracle Data Pump exports every night and upload the dump files to Amazon S3 with the AWS CLI"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS DMS supports Amazon S3 as a target for any supported database source. A task with full load plus change data capture writes both the existing data and the ongoing changes to S3, so the data lake follows the source within minutes while the source stays online.",
+   "whyWrong": {
+    "b": "A nightly full read gives the data lake a copy that is up to a day old, and it reads every table each time instead of capturing changes.",
+    "c": "DataSync copies files. Copying the data files of a running database every hour does not capture individual changes and can produce an inconsistent copy.",
+    "d": "Nightly exports give a one-day delay and need scripts to run and monitor, which does not meet the within-minutes requirement."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html",
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0222",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "Amazon RDS",
+    "Amazon Aurora"
+   ],
+   "type": "single",
+   "stem": "A company runs a packaged enterprise application on Oracle Database on Amazon EC2. The application vendor requires a custom operating system package on the database server and operating system access for support. The company wants AWS to automate database administration tasks such as backups and reduce its administration work. Which database solution should a solutions architect recommend?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon RDS Custom for Oracle"
+    },
+    {
+     "id": "b",
+     "text": "Amazon RDS for Oracle"
+    },
+    {
+     "id": "c",
+     "text": "Amazon Aurora PostgreSQL-Compatible Edition"
+    },
+    {
+     "id": "d",
+     "text": "Oracle Database on larger Amazon EC2 instances with a self-managed standby database"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon RDS Custom automates database administration tasks and also gives administrators access to the database environment and the operating system. It is meant for legacy, custom and packaged applications that need customization that a fully managed service does not allow.",
+   "whyWrong": {
+    "b": "Amazon RDS for Oracle is fully managed, so the company has no operating system access to install the vendor's package.",
+    "c": "The packaged application is built for Oracle Database. Aurora PostgreSQL is a different engine and would need the application to be changed or replaced.",
+    "d": "Self-managing Oracle on EC2 gives operating system access, but the company would keep doing the administration and failover work itself, so it does not reduce administration work."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0223",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "AWS Service Catalog",
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company uses AWS Organizations with 40 accounts. Finance requires that every resource developers launch carries the CostCenter and Project tag keys so that costs can be allocated. The company also wants developers to launch only approved infrastructure from a self-service catalog, and the tag keys and values must be defined once and reused in every account. Which solution meets these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Service Catalog portfolio of approved products with TagOptions and share it with the organization"
+    },
+    {
+     "id": "b",
+     "text": "Publish a list of approved AWS CloudFormation templates and ask each team to add the tags when it launches a stack"
+    },
+    {
+     "id": "c",
+     "text": "Create a tag policy in AWS Organizations that defines the allowed tag keys and values"
+    },
+    {
+     "id": "d",
+     "text": "Deploy an AWS Lambda function in every account that adds the tags to new resources"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Service Catalog lets administrators create portfolios of approved products and share them with other accounts or with an organization. TagOptions let administrators define and enforce the tag taxonomy, and they can be shared with the portfolio, so the tags are defined once and applied to what developers launch.",
+   "whyWrong": {
+    "b": "A list of templates relies on every team following it and adding the tags correctly. It offers no self-service catalog and no central control of tag values.",
+    "c": "Tag policies standardize the tag keys and values in the organization, but they do not provide a catalog of approved products and they do not add the tags to resources.",
+    "d": "Functions in 40 accounts must be built, deployed and maintained, and they do not restrict developers to approved infrastructure."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html",
+    "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html",
+    "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/catalogs_portfolios_sharing_how-to-share.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0224",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "AWS Budgets",
+    "AWS Cost Explorer",
+    "AWS Cost and Usage Report"
+   ],
+   "type": "single",
+   "stem": "A company gives each project team its own AWS account. For a development account, the company wants new Amazon EC2 instances to stop being launched automatically when the month's actual cost reaches the approved amount, without waiting for a person to react. Which solution meets these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Budgets cost budget with a budget action that applies an IAM policy denying EC2 launches when the threshold is reached"
+    },
+    {
+     "id": "b",
+     "text": "Review the daily costs in AWS Cost Explorer and email a report to the team lead each morning"
+    },
+    {
+     "id": "c",
+     "text": "Deliver an AWS Cost and Usage Report to Amazon S3 and query it with Amazon Athena every week"
+    },
+    {
+     "id": "d",
+     "text": "Create an AWS Budgets cost budget that sends an email to the team lead when the threshold is reached"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Budgets can run an action on your behalf when a budget exceeds a cost or usage threshold, either automatically or after manual approval. Available actions include applying an IAM policy, so a policy that denies launching EC2 instances can take effect without a person reacting.",
+   "whyWrong": {
+    "b": "Cost Explorer is for viewing and analyzing costs. It does not take action, and a daily email still needs a person to act.",
+    "c": "A Cost and Usage Report queried weekly gives detailed data, not an automatic response, and the weekly review can come long after the limit is reached.",
+    "d": "An email notification still depends on a person reading it and acting. The requirement is an automatic response."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0225",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "AWS Cost Explorer",
+    "Amazon CloudFront",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company serves large video files to internet viewers directly from an Amazon S3 bucket. AWS Cost Explorer shows that data transfer out of Amazon S3 to the internet is the largest charge, and viewers far from the Region report slow downloads. The files change rarely. Which change will reduce the cost and improve download speed MOST cost-effectively?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon CloudFront distribution with the bucket as its origin and have viewers use the distribution"
+    },
+    {
+     "id": "b",
+     "text": "Turn on S3 Transfer Acceleration on the bucket and have viewers use the accelerated endpoint"
+    },
+    {
+     "id": "c",
+     "text": "Turn on Requester Pays on the bucket so that viewers pay for their own downloads"
+    },
+    {
+     "id": "d",
+     "text": "Replicate the bucket to additional Regions and route each viewer to the nearest copy"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "CloudFront caches the files at edge locations, so repeated requests are served from the edge and viewers get lower latency. Data transferred out of Amazon S3 to CloudFront is not charged, which removes the S3 internet transfer charge that Cost Explorer shows for these files.",
+   "whyWrong": {
+    "b": "Transfer Acceleration speeds up transfers between clients and a bucket over long distances and adds a per-GB charge. It does not remove the internet transfer charge.",
+    "c": "Requester Pays requires every request to be authenticated with an AWS account, so anonymous internet viewers could no longer download the files.",
+    "d": "Replicating to more Regions adds storage and replication charges and routing to manage, and viewers still download over the internet from S3."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "https://aws.amazon.com/s3/pricing/",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
    ]
   }
  ]

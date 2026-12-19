@@ -15,8 +15,8 @@ alternatives:
   - answer: "AWS Cost and Usage Report queried with Amazon Athena"
     note: "Gives line items per resource, but it takes setup and SQL."
     source: "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

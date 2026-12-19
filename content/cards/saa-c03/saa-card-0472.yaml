@@ -14,8 +14,8 @@ alternatives:
   - answer: "Group costs by linked account in Cost Explorer"
     note: "Needs no tags, but it works only if each project has its own account."
     source: "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

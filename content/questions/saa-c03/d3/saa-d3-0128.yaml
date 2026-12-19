@@ -18,16 +18,16 @@ explanation: "AWS Transfer Family provides fully managed SFTP, FTPS, FTP and AS2
 whyWrong:
   a: "DataSync copies data from storage that the company can reach, by using an agent or a supported location. It does not give partners an SFTP endpoint to send files to."
   b: "An S3 File Gateway gives on-premises applications NFS or SMB access with a local cache. Partners would have to mount it, and it does not accept SFTP uploads."
-  d: "AWS Direct Connect is a dedicated network link between a site and AWS. It is not a file transfer endpoint, so it gives no SFTP server for the partners to send files to, and 150 partners cannot each be given a link."
+  d: "AWS Direct Connect is a dedicated network link between a site and AWS. It is not a file transfer endpoint, so it gives no SFTP server for the partners to send files to."
 sources:
   - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
   - "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/migration-services.html"
   - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
 tags: ["data-transfer", "legacy", "volatile"]
 compares: [data-transfer]
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

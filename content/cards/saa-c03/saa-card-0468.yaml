@@ -2,7 +2,7 @@ id: "saa-card-0468"
 deck: "SAA-C03/d4/Amazon RDS"
 bullet: "4.3.k4"
 type: "scenario"
-front: "An Amazon RDS database must allow point-in-time recovery to any moment in the last 30 days. What should the team configure?"
+front: "An Amazon RDS database should be restorable to a recent point in time, ideally to any moment in the last 30 days. What should the team configure?"
 back: "Set the automated backup retention period to 30 days. RDS restores to any point within the retention period, up to 35 days."
 hint: null
 services:
@@ -18,8 +18,8 @@ alternatives:
   - answer: "Daily manual snapshots"
     note: "Simple, but a restore returns only to a snapshot time, not to any moment in between."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"

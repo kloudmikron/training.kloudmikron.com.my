@@ -17,7 +17,7 @@ options:
 correct: [a, b]
 explanation: "DMS Schema Conversion converts your source database schemas to a format compatible with the target database, and it converts the schema, not the data. An AWS DMS task with full load plus CDC migrates the existing data and then updates the target based on changes to the source, which keeps the downtime short."
 whyWrong:
-  c: "DMS Schema Conversion is described as converting the schema, not the data, and the documentation describes DMS for the data. The option of restoring Oracle backup files into Aurora PostgreSQL does not do either of the migration steps."
+  c: "DMS Schema Conversion converts the schema, not the data, and AWS DMS migrates the data. Restoring Oracle backup files into Aurora PostgreSQL does neither of these migration steps."
   d: "DataSync copies files between storage systems. It does not convert Oracle schema or code objects, and a one-time file copy does not carry over the changes made afterwards, which the few minutes of downtime require."
   e: "AWS Data Pipeline is in maintenance mode and no longer available to new customers. A nightly copy also does not replicate ongoing changes the way full load plus CDC does."
 sources:
@@ -26,9 +26,9 @@ sources:
   - "https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html"
   - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
 tags: ["database-migration", "heterogeneous"]
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-10
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"
