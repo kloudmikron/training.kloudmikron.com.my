@@ -1,22 +1,20 @@
 id: "saa-card-0462"
-deck: "SAA-C03/d3/AWS Outposts"
+deck: "SAA-C03/d3/AWS Organizations"
 bullet: "3.2.k2"
 type: "scenario"
-front: "A retailer needs AWS compute inside small branch stores that have no room for a full rack. What should it choose?"
-back: "AWS Outposts servers. They come as 1U or 2U servers for sites with limited space or smaller capacity needs."
+front: "A company's regulator requires customer data to stay in one country. How should the company choose where to run its workloads, and stop teams from using other Regions?"
+back: "Choose the AWS Region located in that country, because Regions are isolated and data isn't replicated out unless you choose to. Then use a service control policy that denies requests for other Regions."
 hint: null
 services:
-  - "AWS Outposts"
+  - "AWS Organizations"
 sources:
-  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+  - "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+  - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples_general.html"
 compares: []
 alternatives:
-  - answer: "AWS Local Zones"
-    note: "Nothing to install, but the compute runs in an AWS facility in a metro area, not in the store."
-    source: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
-  - answer: "A larger rack form factor"
-    note: "More capacity, but it is a 42U rack that needs more space and power than a branch store has."
-    source: "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+  - answer: "An IAM policy with an aws:RequestedRegion condition in each account"
+    note: "Works per account, but each account's administrators can change it, so it is weaker than an organization-wide policy."
+    source: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
 status: "draft"
 author: "quill"
 reviewer: null

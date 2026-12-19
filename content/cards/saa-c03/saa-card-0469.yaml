@@ -10,10 +10,7 @@ services:
 sources:
   - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connections.html"
 compares: []
-alternatives:
-  - answer: "A larger DB instance class"
-    note: "More connections for everyone, but it costs more and reserves nothing for administrators."
-    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
+alternatives: []
 status: "draft"
 author: "quill"
 reviewer: null

@@ -738,3 +738,4 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter: reject 0, review 0, ok 14.
   - npm test: 197 passed.
 - Counts: published 472 questions and 470 cards.
+- Batch N follow-up (2026-12-19): Verity held saa-card-0462 and saa-card-0469. 0462 rewritten on Region choice for data residency (SCP with aws:RequestedRegion), no longer overlaps saa-d3-0195 or its options; 0469 lost its "larger DB instance class" alternative (it did not keep connections free for administrators), alternatives now empty. Both draft. Checks re-run, see commit.
