@@ -6,11 +6,11 @@ front: "A client says it can lose at most 15 minutes of data after a disaster an
 back: "The 15 minutes is the RPO, the most data loss it accepts, measured back from the disaster. The one hour is the RTO, the time allowed to restore service. The RPO guides how often data must be copied."
 hint: null
 services: ["AWS Backup"]
-sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
+sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html","https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"]
 compares: []
 alternatives: []
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: "2026-12-20"

@@ -1217,4 +1217,80 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:check (links on): 0 errors, 4 warnings (3 coverage warnings; 7 published scenario cards without alternatives).
   - content:nearcopy: reject 0, review 0, ok 704.
   - Card near-copy (58 adapted: 43 new plus 15 changed): reject 0, review 0, ok 58.
+## Batch R re-review (issue #72) - Verity, 2026-12-20
+- Re-reviewed the 41 items Quill fixed in 6802a72. I opened every cited page (all HTTP 200) and checked each claim against the page text, then searched the published bank for each item's answer.
+- Published (reviewer verity, 2026-12-20): saa-d1-0198, saa-d2-0274, 0285, 0293; cards 0529, 0585, 0586, 0587, 0589, 0590, 0591, 0592, 0595, 0597, 0599, 0601, 0603, 0604, 0605, 0607, 0608, 0609, 0612, 0614, 0615, 0616, 0618, 0622.
+- Source-only edits before publishing (wording unchanged):
+  - 0585: added aws-regions-availability-zones.html ("Each Region is designed to be isolated from the other Regions"); the cited pages did not say it.
+  - 0591: added the whitepaper's business-continuity-plan-bcp.html, which defines RTO and RPO; the cited page did not.
+  - 0615: added Concepts.AuroraHighAvailability.html (a reader takes over as primary at failover); StorageReliability.html covers only durability.
+  - 0622: the alternative's source was EC2 concepts.html, which says nothing about databases. Replaced with rds-custom.html, whose table shows that on EC2 the customer owns backups, high availability and patching.
+- Quill's flags: 0614 passes (cloudwatch_concepts.html: "If you monitor the average, this can hide anomalies", then percentiles). 0622 passes after the source swap. 0603 passes (servicequotas intro: quotas are maximum values; ec2-capacity-reservations.html: reserve capacity in a specific AZ). It complements published saa-d2-0117 and gives none of its options away. Its answer matches published card 0450 on a different decision (risk). 0261 is held (below).
+- Held as draft, each with its fix:
+  - saa-d2-0261: near-duplicate of published saa-d3-0121 (same stem: "detect fraud rings by finding accounts that share devices, addresses and phone numbers across several hops of connections" → Neptune). saa-d3-0107 and cards 0030, 0124 and 0323 also test Neptune for connected data. Fix: rewrite on a 2.1.s7 purpose-built service that no published item answers (not Neptune, OpenSearch, Polly, Textract or Transcribe). Amazon Keyspaces for an existing Apache Cassandra workload is open in 2.1.s7.
+  - card 0512: duplicate of published card 0162 (internal load balancer: "nodes have only private IP addresses, so only clients with access to the VPC"). Fix: rewrite on a 1.2.s2 decision not answered by d1-0126, 0149, 0161, 0218, 0219 or cards 0157, 0162, 0275, 0320, 0511.
+  - card 0583: gives away published saa-d3-0132 (complex joins for dashboards → Redshift) and saa-d4-0007. Fix: rewrite on another 2.1.s7 decision (see 0261, but not the same service).
+  - card 0594: duplicates published saa-d2-0179 (most receives empty, cost → long polling). Batch Q card 0560, which Quill is rewriting on batch-t, also aims at long polling. Fix: rewrite on a 2.2.k5 point that 0179, 0211 and 0271 don't answer.
+  - card 0596: typed basic but not asked as a choice. Facts are right (health-checks-creating-values.html: first 5,120 bytes; "an additional charge applies"). Fix: front ends "Should the health check rely on the HTTP status code, or use string matching?"
+  - card 0600: gives away published saa-d2-0233 and saa-d1-0113 (ALB authenticate-cognito action). Fix: rewrite on a 2.2.k8 point those don't answer.
+  - card 0610: gives away published saa-d2-0119 (same bullet 2.2.s1; option b is a Systems Manager Automation runbook), and the front's word "runbook" names it. Fix: rewrite on another 2.2.s1 point.
+  - card 0611: gives away published saa-d2-0147 and saa-d2-0278 (both → least outstanding requests). Fix: rewrite on another 2.2.s2 point.
+  - card 0613: gives away published saa-d2-0251 (backlog per instance, target tracking); d3-0012 and d3-0165 say the same. Fix: rewrite on another 2.2.s3 point (not Synthetics, d2-0158).
+  - card 0620: the alternative does not meet the front as written. The front requires backups "in a separate AWS account", but a logically air-gapped vault is created in the account and only shared through AWS RAM. Fix: front says "where a compromise of the production account cannot delete them" without the separate-account clause. The note says the vault has Vault Lock in compliance mode and can be shared through AWS RAM for restores from another account (logicallyairgappedvault.html).
+  - card 0621: duplicate of published card 0136 (SMB shares joined to Active Directory with no servers → FSx for Windows File Server). Fix: rewrite on another 2.2.s7 point.
+  - card 0623: gives away published saa-d3-0101 (camera video → Kinesis Video Streams). Fix: rewrite on another 2.2.s8 point.
+  - card 0624: duplicates published saa-d3-0147 (existing Spark and Hadoop jobs, less cluster management → Amazon EMR). Fix: rewrite on another 2.2.s8 point.
+- Session Manager banner: session-manager.html says "The Session Manager legacy page will be deprecated on December 31, 2026. Session Manager capabilities are now part of the Systems Manager unified console experience. You will still be able to start sessions, view history, and manage preferences." Only the legacy console page is going away, not Session Manager. No change is needed. For reference, the published items that cite it are saa-d1-0161 and cards 0131, 0461 and 0557.
+- Checks:
+  - content:bundle wrote 597 published cards and 619 published questions.
+  - content:check (links on): 0 errors, 4 warnings (3 bullets under the question minimum, 23 under the concept-card minimum, 22 with unequal counts, and 9 published Batch Q scenario cards with no alternatives, unchanged here).
+  - content:nearcopy: reject 0, review 0, ok 622.
+  - Card adapter near-copy on the 36 changed cards: reject 0, review 0, ok 36.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Counts: published 619 questions and 597 cards (was 615 and 573).
+## Batch S review (issue #72) - Verity, 2026-12-20
+- Second check of the 76 Batch S drafts (saa-d3-0201 to 0238, saa-card-0625 to 0662) on content/batch-s. I fetched all 80 cited pages (HTTP 200), checked each claim against the page text, and searched the published bank for duplicates and giveaways. Merged origin/content/batch-r (the R re-review) first.
+- Published: 10 questions (0203, 0204, 0206, 0208, 0215, 0217, 0221, 0223, 0236, 0237) and 1 card (0648). Bank: 619 → 629 questions, 597 → 598 cards.
+- Reviewer edit (source only): 0204 now also cites athena/latest/ug/what-is.html, because Welcome.html does not mention Athena.
+- Questions held (draft). Unless noted, the fix is to rewrite the item on a different decision in the same bullet that no published item covers:
+  - 0201: duplicates d4-0186 (40 TB NFS to S3, nightly DataSync task).
+  - 0202: duplicates card 0109 (Volume Gateway cached volumes). whyWrong c also says "the database", but the stem has an application server.
+  - 0205: duplicates card 0564 (NFS and SMB on one file system gives FSx for NetApp ONTAP) and card 0107.
+  - 0207: duplicates d2-0241 (images read over HTTP with no capacity to manage gives object storage in S3).
+  - 0209: duplicates d4-0166 (log processing, lowest cost, st1) and card 0081.
+  - 0210: duplicates d4-0102 (gp2 to gp3 for IOPS) and card 0241.
+  - 0211: duplicates d4-0201 and card 0073 (multipart upload). Transfer Acceleration is also in many published items.
+  - 0212: duplicates d4-0159 and d3-0134 (EFS grows and shrinks) and card 0135.
+  - 0213: too close to d2-0241 and to 0207 (S3 versus EBS for objects over HTTP).
+  - 0214: card 0112 gives it away (FSx for Windows storage can only be increased). See also card 0259.
+  - 0216: card 0097 gives away option c (task nodes on Spot). If it is rewritten, cite emr-plan-file-systems.html for "HDFS is ephemeral", because emr-what-is-emr.html does not say it.
+  - 0218: duplicates d3-0008 (Global Accelerator for UDP: static anycast IPs and health-based routing). See also d2-0120 and card 0363.
+  - 0219: duplicates d2-0179 (long polling to cut empty receives).
+  - 0220: duplicates card 0559 (delay queue).
+  - 0222: duplicates d2-0162 and d4-0006 (predictive scaling with no schedule to maintain). See also d2-0115.
+  - 0224: duplicates card 0328 (reserved concurrency to protect the database).
+  - 0225: combines d2-0139 (provisioned concurrency) and d2-0178 (SnapStart for Java).
+  - 0226: duplicates d2-0113 (kubectl and manifests, no control plane to run, gives EKS).
+  - 0227: duplicates d2-0123 (EKS with Fargate profiles, no worker nodes).
+  - 0228: duplicates d2-0244 (an IAM role per service account, through IRSA or Pod Identity).
+  - 0229: duplicates d2-0161 (an EventBridge rule with an event pattern for each consumer).
+  - 0230: duplicates d2-0253 (Kinesis, three consumers, re-read 24 hours).
+  - 0231: card 0571 gives away option b (ReportBatchItemFailures), and d2-0211 covers option c (dead-letter queue).
+  - 0232: duplicates d2-0199 and card 0090 (target tracking at 50 percent CPU).
+  - 0233: duplicates card 0573 (step scaling by breach size).
+  - 0234: duplicates card 0385 (accelerated computing for GPU work).
+  - 0235: card 0307 and d4-0192 give away option d (Spot for restartable fault-tolerant batch).
+  - 0238: the explanation's "lower duration price" and "Graviton2" are not on foundation-arch.html. The page says arm64 is "for AWS Graviton processors" and gives "better price and performance". Fix: use the page's wording, or cite a docs page that states the price. The pricing page shows only template placeholders.
+- Cards held (draft): all of them except 0648. The facts I checked match their pages. The format fails CONTENT_GUIDE section 7, the same reason as R card 0596. Basic cards must be asked as a choice between confusable options, and a cloze must hide the fitting feature's name inside a client-need sentence. These cards are open "What is / What does" questions or definition sentences. Fix: re-ask each as a choice, or as a need-first cloze, using the pairs below. Rewrite on a new decision where the card collides with another item.
+  - Collides with a published or Batch S item, so rewrite on a new decision: 0625 (gives away d3-0146 Tape Gateway), 0634 (gives away d1-0150 Recycle Bin), 0636 (gives away d3-0169 Elastic throughput), 0640 (EMR, next to 0215 and 0216), 0643 (duplicates published card 0593), 0645 (duplicates card 0161), 0650 (duplicates card 0406), 0655 (duplicates card 0548), 0660 (d4-0192 Spot across several instance types), 0661 (card 0035, d3-0007, d3-0186 and d2-0239).
+  - Re-ask as a choice: 0626 (verify only the transferred data, or all data?), 0627 (EFS access points, or an IAM policy alone, to enforce a root directory and identity?), 0628 (does instance store data survive a reboot, a stop, or both?), 0629 (strong or eventual read-after-write?), 0630 (Storage Lens or S3 Inventory for an organization-wide view?), 0631 (Single-AZ or Multi-AZ, for a zone failure?), 0632 (it hides a placement fact, not a feature: one mount target per zone, or one per Region?), 0633 (Batch Operations or a script; avoid copying, which card 0358 covers), 0635 (byte-range fetches or multipart upload, for a faster download?), 0637 (S3 Inventory or List calls; check d1-0169 and d1-0228), 0638 (fast snapshot restore or a pre-warm read?), 0639 (AWS Batch or Amazon EMR?), 0641 (available by default, or opt in first?), 0642 (several Availability Zones or several Regions, for a data center failure?), 0644 (put it in a scenario, and check card 0018 on fanout), 0646 (lifecycle hook or warm pool; check d3-0180), 0651 (standalone task or service?), 0653 (SSE-SQS or SSE-KMS, and what decides?), 0654 (it hides a quantity: standard or FIFO for near-unlimited throughput? Check d3-0174), 0656 (a yes/no question: default EC2 metrics or the CloudWatch agent?), 0657 (scale-in protection or termination protection?), 0658 (letter recall: make it a scenario choice; check card 0172), 0662 (sent to CloudWatch Logs by default, or must it be configured?).
+  - Cloze cards to put in a client-need sentence: 0647 (execution role; check d2-0286 and card 0356), 0652 (ECR), 0659 (price-capacity-optimized: the paraphrase matches the page's meaning of "lowest chance of interruption ... lowest priced of these pools").
+  - 0649: "pass a bucket and key reference" is not on gettingstarted-limits.html, which lists only the payload limits. Cite a page that says it, and re-ask it as a choice.
+- Checked and not an issue: the Local Zones (0641) and Availability Zone (0642) cards are tagged "Amazon EC2", the same as published d3-0104 and d2-0264, and the coverage file has no Local Zones service name.
+- Risks: published card 0593 (Batch R, reviewed by me on 2026-12-19) is an open basic card of the kind held here, so it is inconsistent with this standard. Many S topics were already covered by the published bank, so 28 of 38 questions are held and bullet minimums on 3.1 and 3.2 stay short. 0204, 0207 and 0213 all answer "Amazon S3" against EBS and instance store distractors.
+- Checks (content/batch-s):
+  - content:bundle wrote 598 published cards and 629 published questions.
+  - content:check (links on): 0 errors, 4 warnings (18 bullets under the question minimum, 38 under the card minimum, 30 with unequal counts, and the 9 Batch Q scenario cards with no alternatives).
+  - content:nearcopy: 660 candidates, reject 0, review 0, ok 660.
+  - Card near-copy on the 38 S cards: reject 0, review 0, ok 38.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.

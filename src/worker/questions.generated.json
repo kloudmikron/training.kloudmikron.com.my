@@ -4985,6 +4985,50 @@
    ]
   },
   {
+   "id": "saa-d1-0198",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.1",
+   "services": [
+    "AWS Organizations",
+    "IAM"
+   ],
+   "type": "single",
+   "stem": "A company has 80 AWS accounts in one organization. Production accounts must be blocked from stopping or deleting AWS CloudTrail trails. Developer sandbox accounts must be blocked from creating resources outside two approved AWS Regions. Several new accounts of each kind are created every month, and the company wants each new account to get the right restrictions without attaching policies to each account. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a Production OU and a Sandbox OU, attach one SCP to each OU, and move each new account into the matching OU"
+    },
+    {
+     "id": "b",
+     "text": "Attach both SCPs to every account individually, and attach the right SCPs to each new account after it is created"
+    },
+    {
+     "id": "c",
+     "text": "Attach both SCPs to the organization root, so that every account has the same restrictions"
+    },
+    {
+     "id": "d",
+     "text": "Create an IAM permissions boundary for each kind of account and have each account's administrators apply it to their own IAM roles"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Organizational units group accounts so that a policy attached to an OU applies to all accounts in it. Separate Production and Sandbox OUs, each with its own SCP, give every account the right guardrails as soon as it is moved into the OU, and a change to a policy applies to the whole OU at once.",
+   "whyWrong": {
+    "b": "Attaching policies account by account works, but it takes 80 attachments now and another step for every new account, and a new account has no restrictions until someone attaches them.",
+    "c": "A policy attached at the root is inherited by every account. The Region restriction would also apply to production accounts, and the CloudTrail restriction to sandbox accounts, so the two kinds of account cannot get different controls.",
+    "d": "A permissions boundary applies to one IAM user or role and is managed inside each account. Administrators there could skip it or change it, so it does not give the organization one guardrail for every account."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_ous.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+   ]
+  },
+  {
    "id": "saa-d1-0199",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -14976,6 +15020,49 @@
    ]
   },
   {
+   "id": "saa-d2-0274",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Amazon Route 53",
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs its primary application on Amazon EC2 instances in private subnets, behind an internal load balancer, in one Region. A standby copy runs in another Region. The company uses Route 53 failover records and wants traffic to move to the standby when the primary becomes unhealthy. A standard Route 53 health check on the instances' private IP address always reports unhealthy. The instances must not get public IP addresses. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a CloudWatch alarm on a metric for the primary's health and a Route 53 health check that monitors the alarm"
+    },
+    {
+     "id": "b",
+     "text": "Assign Elastic IP addresses to the instances and open the security group to the Route 53 health checkers, so that the endpoint check can reach them"
+    },
+    {
+     "id": "c",
+     "text": "Raise the failure threshold and the request interval of the endpoint health check to make it less sensitive"
+    },
+    {
+     "id": "d",
+     "text": "Create a calculated health check that combines the endpoint health check with itself"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The standard Route 53 health checkers run outside the VPC and cannot reach resources that have only private IP addresses. A health check can instead monitor the data stream of a CloudWatch alarm, which can be based on a metric from a resource inside the VPC.",
+   "whyWrong": {
+    "b": "This exposes the instances to the internet, which the company does not allow.",
+    "c": "The standard health checkers run outside the VPC, so they cannot reach a private IP address however the check is tuned.",
+    "d": "A calculated health check only combines the results of other health checks, so it is still based on the private endpoint that cannot be reached."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-private-hosted-zones.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-types.html"
+   ]
+  },
+  {
    "id": "saa-d2-0275",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -15398,6 +15485,47 @@
    ]
   },
   {
+   "id": "saa-d2-0285",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "AWS X-Ray"
+   ],
+   "type": "single",
+   "stem": "A company uses AWS X-Ray to trace a checkout application. Support engineers want to find all traces for one customer tier, such as premium, by using a filter expression, and to store other values with each trace, such as objects and lists, that are not used for searching. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Record the customer tier and the other values as metadata"
+    },
+    {
+     "id": "b",
+     "text": "Record the customer tier and the other values as annotations"
+    },
+    {
+     "id": "c",
+     "text": "Record the customer tier as an annotation and the other values as metadata"
+    },
+    {
+     "id": "d",
+     "text": "Write the customer tier to Amazon CloudWatch Logs and search the logs for the trace ID"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Annotations are simple key-value pairs that X-Ray indexes for use with filter expressions. Metadata holds additional data of any type, but it is not indexed and cannot be used to search for traces.",
+   "whyWrong": {
+    "a": "Metadata is not indexed, so filter expressions cannot search it.",
+    "b": "Annotations are simple key-value pairs that are indexed for search, so they are not meant for objects or lists, and X-Ray indexes up to 50 per trace. Metadata holds any type but is not indexed.",
+    "d": "This adds a separate system and does not let the engineers filter traces in X-Ray."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+   ]
+  },
+  {
    "id": "saa-d2-0286",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -15701,6 +15829,48 @@
    },
    "sources": [
     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMySQL.Monitoring.Metrics.html"
+   ]
+  },
+  {
+   "id": "saa-d2-0293",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company runs a web application behind an Application Load Balancer across three Availability Zones. During an event, one Availability Zone had impaired networking, and some requests that reached it failed while most health checks still passed. The company wants to move traffic away from one zone with a single action, and later return it, without deregistering targets or changing the Auto Scaling group. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start a zonal shift for the load balancer away from the impaired Availability Zone, and cancel it when the zone recovers"
+    },
+    {
+     "id": "b",
+     "text": "Deregister every target in the impaired zone from the target group, and register them again after the zone recovers"
+    },
+    {
+     "id": "c",
+     "text": "Turn off cross-zone load balancing so that each zone serves only its own targets"
+    },
+    {
+     "id": "d",
+     "text": "Change the Auto Scaling group to use only the two healthy Availability Zones"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Zonal shift, a feature of Amazon Application Recovery Controller, shifts traffic away from an impaired Availability Zone with a single action on the load balancer. The shift is temporary and can be cancelled, so the targets and the Auto Scaling group stay as they are.",
+   "whyWrong": {
+    "b": "This would remove the targets one by one in each target group and register them again later, which is many manual changes instead of a single action, and it changes the target groups.",
+    "c": "Turning off cross-zone load balancing keeps each node sending requests to its own zone's targets, so requests that reach the impaired zone still fail.",
+    "d": "This changes the Auto Scaling group, which the company does not want, and it terminates the instances in that zone instead of only moving traffic away."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/zonal-shift.html",
+    "https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html"
    ]
   },
   {
@@ -21042,6 +21212,432 @@
    "sources": [
     "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html",
     "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0203",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.1",
+   "services": [
+    "AWS Storage Gateway"
+   ],
+   "type": "multi",
+   "stem": "A company has Windows users in a branch office who open shared files over SMB with their Active Directory credentials. The company wants these files stored as objects in Amazon S3, with the most recently used files available from local storage at the branch. A solutions architect has deployed an Amazon S3 File Gateway at the branch. Which actions should the architect take next? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Join the gateway to the company's Active Directory domain"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon EFS file system and add a mount target at the branch office"
+    },
+    {
+     "id": "c",
+     "text": "Create an SMB file share on the gateway that is backed by the S3 bucket"
+    },
+    {
+     "id": "d",
+     "text": "Install an AWS DataSync agent and start a task that runs continuously"
+    },
+    {
+     "id": "e",
+     "text": "Configure iSCSI initiators on the users' computers to connect to the gateway"
+    }
+   ],
+   "correct": [
+    "a",
+    "c"
+   ],
+   "explanation": "An S3 File Gateway can serve SMB file shares whose files are stored as objects in S3. For Active Directory authentication, the gateway joins the domain, and the architect then creates an SMB file share that maps to the bucket. The gateway keeps recently used data in its local cache.",
+   "whyWrong": {
+    "b": "EFS uses NFS, and the files would not be stored as S3 objects.",
+    "d": "DataSync copies data between locations. It does not give users a local SMB share with a cache.",
+    "e": "iSCSI is used by a Volume Gateway. A file gateway serves file protocols and not block volumes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+    "https://docs.aws.amazon.com/filegateway/latest/files3/CreatingAnSMBFileShare.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0204",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.1",
+   "services": [
+    "Amazon S3",
+    "Amazon Athena"
+   ],
+   "type": "single",
+   "stem": "A company collects log files and clickstream data from many applications. The company wants one central repository that holds any amount of data, charges only for the storage that is used, and can be queried in place by Amazon Athena and Amazon EMR. Which storage service should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amazon EBS General Purpose SSD volumes"
+    },
+    {
+     "id": "b",
+     "text": "Amazon EC2 instance store volumes"
+    },
+    {
+     "id": "c",
+     "text": "Amazon S3"
+    },
+    {
+     "id": "d",
+     "text": "Amazon FSx for Windows File Server"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "Amazon S3 is object storage with virtually unlimited capacity. Analytics services such as Athena and EMR read data directly from S3 buckets, and a bucket is a common base for a data lake.",
+   "whyWrong": {
+    "a": "An EBS volume attaches to one instance in one Availability Zone and has a fixed size, so it does not suit a shared repository for analytics services.",
+    "b": "Instance store data is lost when the instance stops or fails, and the services could not query it in place.",
+    "d": "It provides SMB file shares with provisioned capacity. Athena queries data in S3 and not in file shares."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0206",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.1",
+   "services": [
+    "Amazon FSx"
+   ],
+   "type": "single",
+   "stem": "A company runs an NFS file server on premises that uses the ZFS file system. Linux applications need low-latency access to the data, and the operations team relies on ZFS snapshots and clones. The company wants to move the file server to AWS with the least change to the applications and no servers to manage. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon FSx for OpenZFS file system and mount it over NFS"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon FSx for Lustre scratch file system and copy the data into it"
+    },
+    {
+     "id": "c",
+     "text": "Create an Amazon EFS file system with Max I/O performance mode and mount it over NFS"
+    },
+    {
+     "id": "d",
+     "text": "Run a ZFS file server on an Amazon EC2 instance that uses Amazon EBS volumes"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon FSx for OpenZFS is a fully managed file system that is built on the OpenZFS file system. It is accessed over NFS and supports snapshots and clones, so ZFS-based Linux workloads can move with little change.",
+   "whyWrong": {
+    "b": "FSx for Lustre is built for high-performance computing workloads. It is not ZFS and has no ZFS snapshots or clones.",
+    "c": "EFS provides NFS access but is not ZFS, so the team could not keep using ZFS snapshots and clones.",
+    "d": "This works, but the company would manage the instance, the volumes and the file server software, which it wants to avoid."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0208",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.1",
+   "services": [
+    "Amazon EBS",
+    "Amazon EC2"
+   ],
+   "type": "multi",
+   "stem": "A company runs a database on an Amazon EC2 instance. The data lives on a separate Amazon EBS data volume. The company plans to replace the instance, and the data must still be available after the old instance is terminated. Which actions should a solutions architect take? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Attach the volume to the replacement instance in a different Availability Zone"
+    },
+    {
+     "id": "b",
+     "text": "Turn off the delete on termination setting for the data volume"
+    },
+    {
+     "id": "c",
+     "text": "Copy the database files to the instance store volume of the replacement instance"
+    },
+    {
+     "id": "d",
+     "text": "Attach the volume to the replacement instance in the same Availability Zone"
+    },
+    {
+     "id": "e",
+     "text": "Mount the volume on the replacement instance as an Amazon EFS file system"
+    }
+   ],
+   "correct": [
+    "b",
+    "d"
+   ],
+   "explanation": "An EBS data volume is not deleted when its instance is terminated, unless delete on termination is turned on for that volume, and the setting can be changed. The volume can then be attached to another instance in the same Availability Zone.",
+   "whyWrong": {
+    "a": "An EBS volume can be attached only to an instance in the same Availability Zone as the volume.",
+    "c": "Instance store data is lost when an instance stops or is terminated, so it would not protect the data.",
+    "e": "An EBS volume is block storage and cannot be mounted as an EFS file system."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-attaching-volume.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0215",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "Amazon EMR"
+   ],
+   "type": "single",
+   "stem": "A company runs Apache Spark jobs on a schedule. The jobs run for 20 minutes at a time, and the company does not want to choose, provision or manage clusters or instances. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An Amazon EMR cluster on Amazon EC2 with instance fleets"
+    },
+    {
+     "id": "b",
+     "text": "An AWS Batch compute environment with a job definition for Spark"
+    },
+    {
+     "id": "c",
+     "text": "An Amazon EKS cluster running Spark pods on managed node groups"
+    },
+    {
+     "id": "d",
+     "text": "Amazon EMR Serverless"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Amazon EMR Serverless runs open-source big data frameworks such as Spark without the need to configure, optimize, secure or operate clusters. The company submits jobs, and EMR Serverless provides and scales the resources that the jobs need.",
+   "whyWrong": {
+    "a": "The company would still choose instance types, size the cluster and manage its life cycle.",
+    "b": "Batch runs containerized jobs on compute resources. It does not provide a managed Spark runtime.",
+    "c": "The company would manage the Kubernetes cluster and its worker nodes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0217",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "single",
+   "stem": "A company serves images and videos from an Amazon S3 bucket in us-east-1 to viewers around the world. Viewers far from the Region report slow load times. The company wants to lower latency for these viewers with the LEAST operational overhead. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon CloudFront distribution that uses the bucket as its origin"
+    },
+    {
+     "id": "b",
+     "text": "Create a bucket in every Region and have the application pick one by location"
+    },
+    {
+     "id": "c",
+     "text": "Move the bucket to the Region that is closest to the largest group of viewers"
+    },
+    {
+     "id": "d",
+     "text": "Add an Elastic Load Balancer in front of the bucket and add instances in more Regions"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon CloudFront caches content at edge locations that are close to viewers. Viewers get the content from a nearby edge location, and the bucket is contacted only when the content is not cached.",
+   "whyWrong": {
+    "b": "The company would operate many buckets and keep them in sync, which adds operational work.",
+    "c": "This helps one group of viewers and makes the others slower, so it does not lower latency for viewers around the world.",
+    "d": "A load balancer does not sit in front of an S3 bucket, and extra instances in more Regions add cost and work."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0221",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "single",
+   "stem": "A company runs a payroll application on Amazon EC2 instances in an Auto Scaling group. Every Friday at 8:00 AM, the number of users triples for two hours. The company wants more capacity to be ready before the load starts, and wants to return to normal afterwards. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a simple scaling policy that adds instances when CPU is over 90 percent"
+    },
+    {
+     "id": "b",
+     "text": "Increase the group's maximum size and leave the desired capacity unchanged"
+    },
+    {
+     "id": "c",
+     "text": "Turn on termination protection for the instances in the group"
+    },
+    {
+     "id": "d",
+     "text": "Create scheduled actions that raise and lower the group's capacity"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Scheduled scaling changes the minimum, maximum and desired capacity of the group at set times. It suits predictable load changes, such as a weekly peak at a known hour.",
+   "whyWrong": {
+    "a": "The policy reacts after the load has arrived, so users would see slow responses first.",
+    "b": "A higher maximum does not add instances. The group would scale only when a policy asks for it.",
+    "c": "Termination protection stops instances from being removed. It does not add capacity."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0223",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "AWS Lambda",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company wants to create a thumbnail every time a user uploads a photo to an Amazon S3 bucket. Each thumbnail takes under a minute to make. The company wants to pay only when thumbnails are made and does not want to manage servers. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run the thumbnail code on an Amazon EC2 instance that polls the bucket every minute"
+    },
+    {
+     "id": "b",
+     "text": "Configure the bucket to invoke an AWS Lambda function for each upload"
+    },
+    {
+     "id": "c",
+     "text": "Run the thumbnail code in an Amazon EMR cluster that stays on all day"
+    },
+    {
+     "id": "d",
+     "text": "Run the thumbnail code on an Amazon Lightsail instance that checks the bucket"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "AWS Lambda runs code in response to events, such as an object that is created in S3, and the company pays only for the compute time that the code uses. No servers need to be provisioned or managed.",
+   "whyWrong": {
+    "a": "The company would manage the instance and pay for it while it waits for uploads.",
+    "c": "An EMR cluster is built for big data frameworks, and it costs money while it is idle.",
+    "d": "The company would manage the instance and pay for it while it is idle."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0236",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs a self-managed NoSQL database on Amazon EC2. The database replicates each write to other nodes and needs very high random I/O with low latency. The company wants the best price for the I/O and accepts that data on a failed node is rebuilt from its replicas. Which instance choice meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Compute optimized instances with Amazon EBS gp3 volumes"
+    },
+    {
+     "id": "b",
+     "text": "Memory optimized instances with Amazon EBS Cold HDD (sc1) volumes"
+    },
+    {
+     "id": "c",
+     "text": "General purpose burstable T instances with Amazon EFS storage"
+    },
+    {
+     "id": "d",
+     "text": "Storage optimized instances that use local NVMe instance store volumes"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Storage optimized instances give high, low-latency local I/O from NVMe instance store volumes. Because the database replicates writes, the loss of a node's local data does not lose the data.",
+   "whyWrong": {
+    "a": "The EBS network path adds latency compared with local NVMe storage, and compute optimized instances are not built for storage I/O.",
+    "b": "sc1 volumes are for infrequently accessed data and give low IOPS.",
+    "c": "EFS is a network file system, and burstable instances are not suited to sustained high I/O."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0237",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "An AWS Lambda function reads a large file from Amazon S3 and runs an analysis that takes about 45 seconds. The function uses the default configuration and fails after 3 seconds with a timeout error. The company wants the function to finish its work. What should a solutions architect do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increase the function's timeout setting above 45 seconds"
+    },
+    {
+     "id": "b",
+     "text": "Increase the function's reserved concurrency to a higher number"
+    },
+    {
+     "id": "c",
+     "text": "Add an Amazon SQS queue in front of the function to buffer events"
+    },
+    {
+     "id": "d",
+     "text": "Turn on Lambda SnapStart for the function version"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The Lambda timeout is the longest time that one invocation can run before Lambda stops it. The default is 3 seconds, and it can be set to a higher value up to the maximum.",
+   "whyWrong": {
+    "b": "Reserved concurrency limits how many copies run at once, and it does not change how long one invocation can run.",
+    "c": "A queue changes how events arrive. Each invocation still stops at the timeout.",
+    "d": "SnapStart shortens start-up time, and the function would still stop at the timeout."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
    ]
   },
   {
