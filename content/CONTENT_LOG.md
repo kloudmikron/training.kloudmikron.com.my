@@ -1137,3 +1137,31 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: reject 0, review 0, ok 622.
   - Card adapter near-copy on the 36 changed cards: reject 0, review 0, ok 36.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
+## Batch Q re-review (issue #72) - Verity, 2026-12-20
+- Re-reviewed the 15 items Quill fixed in 3627c8a. I read the cited pages myself, including the new 0242 and 0246 pages.
+- Published (reviewer verity, 2026-12-20): saa-d2-0246; cards 0539, 0544, 0546, 0557, 0558, 0561, 0564, 0582.
+- Held as draft, each with its fix:
+  - saa-d2-0238: the cited active-standby-broker-deployment.html now redirects to the guide's welcome page, and no developer guide page says the deployment mode can't be changed. Fix: replace that source with amazon-mq-broker-architecture.html, best-practices-activemq.html (Failover Transport) and api-reference/brokers-broker-id.html (UpdateBrokerInput has no deploymentMode).
+  - saa-d2-0242: tests the same point as published saa-d4-0200 (two instances in one AZ, a shared block volume, io2 Multi-Attach). Fix: rewrite to a 2.1.k13 point the bank doesn't cover yet.
+  - card 0545: the cited retry-backoff.html doesn't explain jitter. Fix: add https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ as a source, or drop jitter from the back.
+  - card 0566: autoscaling.html doesn't say Karpenter reacts to pending pods. Fix: add https://docs.aws.amazon.com/eks/latest/best-practices/karpenter.html as a source.
+  - card 0575: invocation-async.html doesn't say the record holds the event and error details. Fix: add https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html and say the queue must be a standard queue.
+  - card 0562: a number cloze, which breaks guide section 7, though 30 minutes (1,800 s) is now correct per configuration-timeout.html. Fix: rewrite as a scenario (work longer than Lambda's maximum runs on AWS Step Functions or AWS Fargate), with the limit on the back only.
+- Set back to draft because they break guide section 7 (no figure recall, and basic cards must be a choice between confusable options):
+  - 0549: a number cloze (cooldown 300 s). Fix: rewrite as a scenario where the cooldown decides between simple and step or target tracking scaling.
+  - 0552: a recall card (which Region holds Lambda@Edge). Fix: rewrite as a scenario: logic at CloudFront edge → Lambda@Edge vs CloudFront Functions.
+  - 0556: a figure recall (deregistration delay 300 s). Fix: rewrite as a scenario: in-flight requests drop on scale-in → raise or tune deregistration delay.
+  - 0560: a figure recall (long polling 20 s). Fix: rewrite as a scenario: many empty receives and high cost → long polling.
+  - 0567: a number cloze (15 Aurora Replicas). Fix: rewrite as a scenario where read scaling decides Aurora Replicas vs RDS read replicas.
+  - 0568: a definition recall (which metric). Fix: rewrite as a scenario: readers see stale data → alarm on ReplicaLag.
+  - 0570: a number cloze (Express 5 min, Standard 1 year). Fix: rewrite as a basic choice: high-volume short work vs long auditable work → Express or Standard.
+  - 0574: a definition plus default recall (grace period 300 s). Fix: rewrite as a scenario: booting instances replaced as unhealthy → set the health check grace period.
+  - 0580: a number cloze (/tmp up to 10,240 MB). Fix: rewrite as a scenario: function needs several GB of scratch space → raise ephemeral storage.
+- On Lambda timeout: Bryan checked the published bank and found no wrong 15-minute claim, so nothing changes there.
+- Checks:
+  - content:bundle wrote 565 published cards and 577 published questions.
+  - content:check (links on): 0 errors, 4 warnings. 3 are coverage warnings. The fourth lists 9 published scenario cards with no alternatives (0539, 0544, 0557, 0558, 0561, 0564, 0579, 0581, 0582), all left that way on purpose.
+  - content:nearcopy: reject 0, review 0, ok 580.
+  - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Counts: published 577 questions and 565 cards.
