@@ -1,12 +1,12 @@
 id: saa-card-0609
 deck: "SAA-C03/d2/AWS CloudFormation"
 bullet: "2.2.s1"
-type: basic
-front: "What does an AWS CloudFormation change set let a team do before it updates a stack?"
-back: "Preview how the proposed changes affect the running resources, for example which resources are modified or replaced, and then choose whether to run the change set."
+type: cloze
+front: "To make AWS CloudFormation roll a stack update back automatically when a CloudWatch alarm goes into the ALARM state, a client configures {{c1::rollback triggers}}."
+back: "Rollback triggers. CloudFormation monitors the named alarms during the update and for a monitoring period after it, and rolls the stack back if any alarm goes to ALARM."
 hint: null
 services: ["AWS CloudFormation"]
-sources: ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"]
+sources: ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-rollback-triggers.html"]
 compares: []
 alternatives: []
 status: draft

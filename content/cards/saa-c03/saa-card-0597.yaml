@@ -1,15 +1,15 @@
 id: saa-card-0597
 deck: "SAA-C03/d2/AWS Elastic Beanstalk"
 bullet: "2.2.k7"
-type: scenario
-front: "A client wants to deploy a new application version to a second, full Elastic Beanstalk environment, test it, and then switch users over, with the option to switch back. What should it use?"
+type: cloze
+front: "To release a new version to a cloned full environment, test it, and then switch users by swapping the environment URLs, with an easy way back, an AWS Elastic Beanstalk client uses a {{c1::blue/green deployment}}."
 back: "A blue/green deployment. The client clones the environment, deploys the new version there, and swaps the environment URLs. To roll back, it swaps them again."
 hint: null
 services: ["AWS Elastic Beanstalk"]
 sources: ["https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html"]
 compares: []
 alternatives: []
-status: "draft"
+status: draft
 author: quill
 reviewer: null
 createdAt: 2026-12-19

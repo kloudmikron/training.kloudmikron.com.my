@@ -1,15 +1,15 @@
 id: saa-card-0616
 deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
 bullet: "2.2.s4"
-type: scenario
-front: "A client wants an Auto Scaling group to keep at least two instances running and to place them in more than one Availability Zone. What should it configure?"
-back: "Set the minimum capacity to 2 and select subnets in multiple Availability Zones. The group spreads instances across the zones and launches replacements as needed."
+type: cloze
+front: "To launch a replacement Spot Instance proactively when an existing one is at elevated risk of interruption, a client turns on {{c1::Capacity Rebalancing}} for the Auto Scaling group."
+back: "Capacity Rebalancing. Auto Scaling receives the rebalance recommendation and tries to replace the at-risk Spot Instance before it is interrupted."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
-sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-capacity-rebalancing.html"]
 compares: []
 alternatives: []
-status: "draft"
+status: draft
 author: quill
 reviewer: null
 createdAt: 2026-12-19

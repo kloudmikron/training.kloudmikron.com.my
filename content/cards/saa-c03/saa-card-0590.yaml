@@ -2,11 +2,11 @@ id: saa-card-0590
 deck: "SAA-C03/d2/Amazon VPC"
 bullet: "2.2.k3"
 type: basic
-front: "What range of block sizes can you choose for the IPv4 CIDR block of a VPC?"
-back: "From a /16 netmask (65,536 addresses) to a /28 netmask (16 addresses)."
+front: "A client has VPCs in two different AWS Regions that must communicate privately. Is VPC peering limited to one Region, or can it connect them?"
+back: "It can connect them. An inter-Region VPC peering connection links VPCs in different Regions, and VPCs in other AWS accounts can be peered too. Their CIDR blocks must still be different."
 hint: null
 services: ["Amazon VPC"]
-sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html"]
+sources: ["https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"]
 compares: []
 alternatives: []
 status: draft

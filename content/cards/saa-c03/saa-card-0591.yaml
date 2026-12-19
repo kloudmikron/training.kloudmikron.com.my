@@ -2,8 +2,8 @@ id: saa-card-0591
 deck: "SAA-C03/d2/Disaster recovery"
 bullet: "2.2.k4"
 type: basic
-front: "Name the four disaster recovery strategies in the AWS Well-Architected disaster recovery guidance, from lowest cost and complexity to highest."
-back: "Backup and restore, pilot light, warm standby, and multi-site active/active. Cost and complexity rise along this list, and the recovery time and data loss shrink."
+front: "A client says it can lose at most 15 minutes of data after a disaster and must be running again within one hour. Which of these two figures is the Recovery Point Objective (RPO), and which is the Recovery Time Objective (RTO)?"
+back: "The 15 minutes is the RPO, the most data loss it accepts, measured back from the disaster. The one hour is the RTO, the time allowed to restore service. The RPO guides how often data must be copied."
 hint: null
 services: ["AWS Backup"]
 sources: ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]

@@ -2,14 +2,17 @@ id: saa-card-0586
 deck: "SAA-C03/d2/Amazon Route 53"
 bullet: "2.2.k1"
 type: scenario
-front: "A client has released a new version in a second Region and wants about 10 percent of DNS answers to go there while the other 90 percent still go to the current Region, so it can raise the share later. Which Route 53 routing policy fits?"
-back: "Weighted routing. It gives each record a weight, here 10 and 90, and returns each record in proportion to its weight. The client changes the weights to shift traffic."
+front: "A client has released a new version in a second Region and wants about 10 percent of user traffic to go there while the rest still goes to the current Region, so it can raise the share later. What should it use?"
+back: "Amazon Route 53 weighted routing. It gives each record a weight, here 10 and 90, and returns each record in proportion to its weight. The client changes the weights to shift traffic."
 hint: null
 services: ["Amazon Route 53"]
 sources: ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html"]
 compares: []
-alternatives: []
-status: "draft"
+alternatives:
+  - answer: "AWS Global Accelerator with a traffic dial on each Regional endpoint group"
+    note: "Sets the percentage of traffic sent to each Region at the network layer instead of through DNS answers, but it adds an accelerator to set up and pay for."
+    source: "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html"
+status: draft
 author: quill
 reviewer: null
 createdAt: 2026-12-19

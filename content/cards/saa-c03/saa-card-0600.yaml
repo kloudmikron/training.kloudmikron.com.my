@@ -2,11 +2,11 @@ id: saa-card-0600
 deck: "SAA-C03/d2/Elastic Load Balancing"
 bullet: "2.2.k8"
 type: cloze
-front: "An Application Load Balancer routes at layer {{c1::7}} on HTTP and HTTPS requests, and a Network Load Balancer routes at layer {{c2::4}} on TCP, UDP and TLS connections."
-back: "Layer 7 for the Application Load Balancer and layer 4 for the Network Load Balancer."
+front: "To make the load balancer sign users in through Amazon Cognito or an OpenID Connect identity provider before it forwards requests, a client uses an authentication action on an {{c1::Application Load Balancer}}."
+back: "An Application Load Balancer. Its listener rules can authenticate users through an OpenID Connect-compliant identity provider or Amazon Cognito user pools, so the application does not handle the sign-in."
 hint: null
 services: ["Elastic Load Balancing (ELB)"]
-sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html"]
 compares: []
 alternatives: []
 status: draft

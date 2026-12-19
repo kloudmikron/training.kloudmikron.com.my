@@ -4,32 +4,32 @@ domain: "d2"
 task: "2.1"
 bullet: "2.1.s7"
 services:
-  - "Amazon ElastiCache"
-difficulty: 1
+  - "Amazon Neptune"
+difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs an online game and shows a live leaderboard of the top 100 players. Scores change constantly, and the leaderboard must be re-ranked and read in under a millisecond for many concurrent players. Which AWS service is purpose-built for this requirement?"
+stem: "A payments company wants to detect fraud rings by finding accounts that share devices, addresses and phone numbers across several hops of connections. The relationships change constantly, and the queries must return in milliseconds. Which AWS service is purpose-built for this workload?"
 options:
   - id: "a"
-    text: "Amazon ElastiCache, using a sorted set data structure to keep players ranked by score"
+    text: "Amazon Neptune, a graph database that stores the accounts and their connections and traverses the relationships"
   - id: "b"
-    text: "Amazon RDS for MySQL, with a query that sorts the table by score on every request"
+    text: "Amazon Redshift, with a table of connections that is joined to itself once for every hop"
   - id: "c"
-    text: "Amazon S3, with a score file per player that the application re-reads"
+    text: "Amazon DynamoDB, with one item per account that lists the identifiers of its connected accounts"
   - id: "d"
-    text: "Amazon Athena, with a query over the scores stored in S3"
+    text: "Amazon Athena, with queries over the connection records stored in Amazon S3"
 correct:
   - "a"
-explanation: "ElastiCache keeps data in memory and supports sorted sets, which rank members by score as they are updated. Gaming leaderboards are a common use case for it."
+explanation: "Neptune is a fully managed graph database built for highly connected datasets. It stores relationships as first-class data and queries them with millisecond latency, which suits finding shared connections across several hops."
 whyWrong:
-  b: "Sorting a large table on each request adds latency and database load, and a relational database does not reach sub-millisecond reads."
-  c: "S3 is object storage with latency in the tens of milliseconds and has no way to rank items."
+  b: "A data warehouse is built for large analytic scans, and repeated self-joins for each additional hop become slow and costly, so it does not return in milliseconds."
+  c: "DynamoDB has fast key lookups, but every extra hop needs another request from the application, and it has no way to traverse relationships."
   d: "Athena is built for ad hoc analysis of files and takes seconds to run a query."
 sources:
-  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
 tags:
-  - "elasticache"
-  - "leaderboard"
+  - "neptune"
+  - "graph"
   - "purpose-built"
 compares: []
 status: "draft"

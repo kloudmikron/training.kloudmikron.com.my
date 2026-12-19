@@ -2,11 +2,11 @@ id: saa-card-0603
 deck: "SAA-C03/d2/Service Quotas"
 bullet: "2.2.k10"
 type: basic
-front: "Are most AWS service quotas global or Regional, and what does that mean for a standby environment in another Region?"
-back: "Most quotas apply per Region in an account. A quota that was raised in the primary Region does not apply to the standby Region, so the increase must be requested there too."
+front: "A client raised its Amazon EC2 quotas in its standby Region. Does that guarantee that the instances will be available at failover, or what else would?"
+back: "No. A quota only sets how many instances the account may run. On-Demand Capacity Reservations reserve capacity in a specific Availability Zone, so the instances are there when needed."
 hint: null
-services: ["Service Quotas"]
-sources: ["https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html"]
+services: ["Service Quotas","Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html","https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"]
 compares: []
 alternatives: []
 status: draft

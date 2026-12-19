@@ -1,12 +1,12 @@
 id: saa-card-0604
-deck: "SAA-C03/d2/Resilient architectures"
+deck: "SAA-C03/d2/Amazon S3"
 bullet: "2.2.k10"
 type: basic
-front: "Which retry approach should clients use when an AWS API call is throttled?"
-back: "Retry with exponential backoff and jitter. Waiting longer after each failure, with a random delay added, spreads the retries so they do not arrive together."
+front: "A client's application sends a very high request rate to one Amazon S3 prefix and sees some 503 Slow Down errors. Should it ask for a quota increase, or change how it spreads requests?"
+back: "Spread requests. S3 scales request rates per prefix and automatically as traffic grows, so using several prefixes and parallel requests raises the total, and the errors end once scaling completes."
 hint: null
-services: ["Service Quotas"]
-sources: ["https://docs.aws.amazon.com/general/latest/gr/api-retries.html"]
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"]
 compares: []
 alternatives: []
 status: draft

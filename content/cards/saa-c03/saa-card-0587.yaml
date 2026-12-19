@@ -2,14 +2,17 @@ id: saa-card-0587
 deck: "SAA-C03/d2/Amazon Polly"
 bullet: "2.2.k2"
 type: scenario
-front: "A client's text-to-speech output mispronounces its product names and acronyms, and it does not want to change the source text. What should it use in Amazon Polly?"
-back: "A pronunciation lexicon. It maps words or acronyms to the pronunciation Polly should use, and Polly applies it when it synthesizes the text."
+front: "A client's text-to-speech output mispronounces its product names and acronyms. What can it use in Amazon Polly to correct how they are spoken?"
+back: "A pronunciation lexicon. It maps words or acronyms to the pronunciation Polly should use, and Polly applies it when it synthesizes the text, so the source text stays unchanged."
 hint: null
 services: ["Amazon Polly"]
 sources: ["https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"]
 compares: []
-alternatives: []
-status: "draft"
+alternatives:
+  - answer: "The Speech Synthesis Markup Language (SSML) phoneme tag around each name in the text"
+    note: "Works for a single request by marking up the text, so every request that contains the name must carry the tag."
+    source: "https://docs.aws.amazon.com/polly/latest/dg/supportedtags.html"
+status: draft
 author: quill
 reviewer: null
 createdAt: 2026-12-19

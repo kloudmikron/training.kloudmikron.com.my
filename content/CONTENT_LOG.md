@@ -1133,3 +1133,25 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 10 cards: reject 0, review 0, ok 10.
   - npm test -- --testTimeout=20000: 16 files, 198 tests passed.
 - Counts: published 535 questions and 534 cards (was 535 and 526).
+
+## Batch R and P holds fixed (issue #72) — 2026-12-20, quill
+- Scope: the 41 held items on content/batch-r, all still `status: draft`. Batch P: saa-d1-0198, saa-card-0512, saa-card-0529. Batch R questions: 0261, 0274, 0285, 0293. Batch R cards: the 34 Verity held (0583, 0585 to 0587, 0589 to 0592, 0594 to 0597, 0599 to 0601, 0603 to 0605, 0607 to 0616, 0618, 0620 to 0624, 0622).
+- Questions:
+  - 0198: option a now says "move each new account into the matching OU"; stem and explanation reworded to match; orgs_manage_accounts_create.html added as a source.
+  - 0261: moved off the ElastiCache leaderboard (published 0183) to Amazon Neptune and fraud-ring graph queries. Topic overlap remains with published card 0323 (social graph), a different scenario.
+  - 0274: stem and explanation say the standard Route 53 health checkers run outside the VPC; whyWrong c says the same.
+  - 0285: stem says the other values include objects and lists; whyWrong b says annotations are simple key-value pairs (up to 50 indexed per trace) and metadata is not indexed; correct option shortened so it is no longer the longest.
+  - 0293: moved off ELB health checks for the Auto Scaling group (published 0133) to an Application Load Balancer zonal shift (ARC), cited from the ELB and ARC pages.
+- Scenario cards that kept the scenario form and gained a sourced alternative: 0512 (rewritten as an internal Application Load Balancer; alternative internal Network Load Balancer), 0529 (IAM-uploaded certificate, as Verity specified), 0583 (Athena), 0586 (Global Accelerator traffic dial), 0587 (SSML phoneme tag), 0592 (cross-Region read replica), 0594 (Lambda SQS event source mapping), 0613 (step scaling), 0618 (point-in-time restore), 0621 (FSx for NetApp ONTAP), 0620 (logically air-gapped vault), 0622 (self-managed database on EC2), 0624 (AWS Glue). Fronts of 0586, 0587, 0592, 0594 and 0618 were loosened so the alternative solves them as written.
+- Cards converted to basic: 0585, 0589, 0590, 0591, 0596, 0603, 0604, 0607, 0614, 0615, 0623.
+- Cards converted to cloze (the blank hides a name, not a figure or on/off): 0595, 0597, 0599, 0600, 0601, 0605, 0608, 0609, 0610, 0611, 0612, 0616.
+- Number recall removed: 0585, 0590, 0595, 0596, 0600, 0605, 0608, 0612, 0615 now test a decision. The only figures left on a front are examples in a scenario (0586 "10 percent", 0591 "15 minutes", 0614 "1 percent").
+- Duplicates and giveaways replaced: 0591 (was the four DR strategies, duplicate of 0619), 0603 and 0604 (now quota versus reserved capacity, and S3 prefix request scaling), 0609 (CloudFormation rollback triggers), 0620 (cross-account backup copy), 0623 and 0624 (Kinesis Video Streams, EMR), 0614 and 0622 (percentile alarm, RDS Custom), 0607 (CloudWatch cross-account observability, replaces the X-Ray service map card). 0611 moved off NLB cross-zone because published 0064 covers it.
+- Out-of-scope service avoided: a Personalize card was rejected by content:check (out of scope for SAA-C03) and replaced with EMR. Services not on the coverage list (Elastic Disaster Recovery, MemoryDB, ARC) were dropped for the same reason.
+- Source check: every new page was opened (HTTP 200) and the key claim was found in its text, except these that rest on the page title or a nearby sentence only: Aurora global database write forwarding (read), CloudWatch percentile statistics (cloudwatch_concepts has a Percentiles section; the p99 wording was not found on that page), ALB slow start and least outstanding requests (named on the target group attributes page), RDS Custom (access to the operating system).
+- Not checked by tool: giveaway against published items was checked with keyword searches of the bank, not a tool.
+- Checks:
+  - content:bundle then content:check (links on): 0 errors, 4 warnings (8 bullets under the question minimum, 32 under the card minimum, 33 with unequal counts, and 2 published scenario cards without alternatives, saa-card-0579 and saa-card-0581, which are Batch Q cards I did not change).
+  - content:nearcopy: reject 0, review 0, ok 622.
+  - Card adapter near-copy on the 36 changed cards: reject 0, review 0, ok 36.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.

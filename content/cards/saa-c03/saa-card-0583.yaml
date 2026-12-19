@@ -8,8 +8,11 @@ hint: null
 services: ["Amazon Redshift"]
 sources: ["https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"]
 compares: []
-alternatives: []
-status: "draft"
+alternatives:
+  - answer: "Amazon Athena queries over the data in Amazon Simple Storage Service (Amazon S3)"
+    note: "Runs standard SQL directly on files in S3 with nothing to provision, but it queries the files in place instead of loading them into a data warehouse."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+status: draft
 author: quill
 reviewer: null
 createdAt: 2026-12-19

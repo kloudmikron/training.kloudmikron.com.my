@@ -1,14 +1,17 @@
 id: saa-card-0622
-deck: "SAA-C03/d2/AWS Storage Gateway"
+deck: "SAA-C03/d2/Amazon RDS"
 bullet: "2.2.s7"
-type: basic
-front: "Which protocols does an Amazon S3 File Gateway offer to on-premises applications?"
-back: "NFS and SMB file shares. The files are stored as objects in Amazon S3 and recent data is cached locally."
+type: scenario
+front: "A client's packaged application needs operating system and database environment access to customize its database, but the client still wants automated backups and managed failover. What should it use?"
+back: "Amazon RDS Custom. It lets the client access and customize the database environment and operating system, which suits legacy, custom and packaged applications, while RDS automates the management tasks."
 hint: null
-services: ["AWS Storage Gateway"]
-sources: ["https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"]
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"]
 compares: []
-alternatives: []
+alternatives:
+  - answer: "A self-managed database on Amazon EC2"
+    note: "Gives full control of the operating system and database, but the client builds and runs the backups, patching and failover itself."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
 status: draft
 author: quill
 reviewer: null

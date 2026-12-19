@@ -8,8 +8,11 @@ hint: null
 services: ["Amazon FSx"]
 sources: ["https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"]
 compares: []
-alternatives: []
-status: "draft"
+alternatives:
+  - answer: "Amazon FSx for NetApp ONTAP"
+    note: "Also fully managed and offers SMB with Active Directory, plus NFS and iSCSI, but has more features and settings than a Windows-only file system needs."
+    source: "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+status: draft
 author: quill
 reviewer: null
 createdAt: 2026-12-19
