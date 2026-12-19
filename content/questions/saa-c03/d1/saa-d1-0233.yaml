@@ -9,7 +9,7 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company enabled AWS Security Hub CSPM and turned on the CIS AWS Foundations Benchmark standard in one account. After several days, the account shows no control findings. AWS Config has never been turned on in the account. Which solution will fix this problem?"
+stem: "A company enabled AWS Security Hub CSPM, without the newer AWS Security Hub, and turned on the CIS AWS Foundations Benchmark standard in one account. After several days, the account shows no control findings. AWS Config has never been turned on in the account. Which solution will fix this problem?"
 options:
   - id: "a"
     text: "Turn on AWS Config in the Region and record the resource types that the enabled controls evaluate"
@@ -21,7 +21,7 @@ options:
     text: "Create an AWS CloudTrail trail that delivers logs to an Amazon S3 bucket"
 correct:
   - "a"
-explanation: "Security Hub CSPM uses AWS Config rules to run most security checks. To receive control findings, AWS Config must be turned on in each Region where Security Hub CSPM is enabled, with resource recording for the resource types that the enabled controls evaluate."
+explanation: "Security Hub CSPM uses AWS Config rules to run most security checks. When Security Hub CSPM is used without the newer AWS Security Hub, it does not set up a configuration recorder itself. To receive control findings, AWS Config must be turned on in each Region where Security Hub CSPM is enabled, with resource recording for the resource types that the enabled controls evaluate."
 whyWrong:
   b: "Amazon Inspector finds software vulnerabilities and network exposure. It does not supply the configuration data that Security Hub CSPM controls check."
   c: "GuardDuty findings are threat detections. They do not make the CIS controls run."
@@ -34,9 +34,9 @@ tags:
   - "config"
   - "cis"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

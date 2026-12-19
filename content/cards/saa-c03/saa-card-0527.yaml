@@ -10,10 +10,10 @@ sources: ["https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html"]
 compares: []
 alternatives:
   - answer: "AWS DataSync"
-    note: "Copies the data to a new encrypted file system, but it is a task that the client sets up and runs, and it does not keep the two in sync."
+    note: "Copies the data to a new encrypted file system, but it is a task that the client sets up and runs, and it copies data only when a task runs, not continuously."
     source: "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

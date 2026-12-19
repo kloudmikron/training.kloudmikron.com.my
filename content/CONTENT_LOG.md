@@ -885,3 +885,46 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - npm test: 197 passed, 1 timed out (tests/worker/exams.test.ts "scores all-or-nothing", 5.0 s default limit). That file passes 14 of 14 with --testTimeout=60000. It uses published questions only, so the drafts do not affect it.
   - content:bundle: 472 published cards and 472 published questions (drafts are not bundled).
 - For Verity: check the S3 point-in-time restore wording in saa-d1-0227 (versioning plus continuous backup, up to 35 days); saa-d1-0233 (Security Hub CSPM needs AWS Config recording); saa-d1-0236 (ALB policy TLS13-1-2-2021-06 versus TLS13-1-3-2021-06); saa-d1-0241 (SSE-KMS replication opt-in and key permissions); saa-d1-0245 (on-demand rotation); cards 0537 (asymmetric key rotation by alias) and 0538 (ACM expiry event timing 45 and 30 days).
+
+## Batch P review (issue #72) — 2026-12-19, verity
+
+- Scope: branch content/batch-p, the Batch P drafts only (questions saa-d1-0226 to saa-d1-0245, cards saa-card-0519 to saa-card-0538, topics 1.3.k2 to 1.3.s7). Batch O held drafts left untouched.
+- Every cited AWS page (71 URLs) was opened and the claims were checked against its text. All returned HTTP 200 with a real page title. Two redirected and were updated to the current URL (object-lock-overview.html to object-lock.html in card-0522, alias-manage.html to kms-alias.html in card-0537).
+- Published (reviewer verity, reviewedAt 2026-12-19): all 20 questions and 12 cards (0520, 0521, 0523, 0524, 0525, 0527, 0530, 0532, 0533, 0534, 0536, 0537).
+- Quill's priority checks:
+  - saa-d1-0227: correct. s3-backups.html says "You must enable S3 Versioning", and continuous backups restore "to any point in time within the last 35 days".
+  - saa-d1-0233: answer correct, stem clarified. securityhub-setup-prereqs.html says that with both Security Hub CSPM and the newer Security Hub enabled, a service-linked recorder is created automatically. Only "Security Hub CSPM enabled without Security Hub" needs AWS Config turned on manually. Added "without the newer AWS Security Hub" to the stem and one sentence to the explanation.
+  - saa-d1-0236: correct. In the protocol table, TLS13-1-2-2021-06 is TLS 1.3 Yes, 1.2 Yes, 1.1 No, 1.0 No, and TLS13-1-3-2021-06 is TLS 1.3 only.
+  - saa-d1-0241: correct. "By default, Amazon S3 doesn't replicate objects that are encrypted with SSE-KMS", the rule must opt in with SourceSelectionCriteria and ReplicaKmsKeyID in the destination Region, and the role needs kms:Decrypt (source) and kms:Encrypt (destination).
+  - saa-d1-0245: correct. On-demand rotation works on customer managed symmetric keys "regardless of whether or not automatic key rotation is enabled", and the KMS key stays "the same logical resource".
+  - saa-card-0537: correct. rotate-keys.html says manual rotation (a new key, with applications or aliases changed) is the choice for asymmetric keys. The front no longer says "automatically or on demand", which named saa-d1-0245's answer.
+  - saa-card-0538: timing correct (daily events from 45 days before expiry for private and imported certificates and 30 days for public ones, changeable with PutAccountConfiguration), but held because of its alternative (see below).
+- Held cards (status draft), with exact fixes:
+  - saa-card-0519 (1.3.k2): by its own note, manual DB snapshots have no schedule and no automatic cleanup, so the alternative fails the front. The back also leans on saa-d1-0226's answer (an AWS Backup plan). Fix: use a workable alternative such as RDS automated backups with a backup window and retention period (USER_WorkingWithAutomatedBackups.html), and keep the back on schedule plus retention, not on tag assignment.
+  - saa-card-0522 (1.3.k3): by its own note, compliance mode stops the administrators from removing objects early, which the front requires. Fix: replace the alternative with a workable one, for example a bucket policy that denies s3:DeleteObject to everyone except the administrator role, with an S3 bucket-policy source.
+  - saa-card-0526 (1.3.s1): by its own note, a custom action needs a person to choose it, so it does not start "by itself". Fix: replace it with a sourced automatic alternative, for example AWS Config automatic remediation with a Systems Manager Automation document on an equivalent Config rule (config remediation docs).
+  - saa-card-0528 (1.3.s2): the front is a yes/no definition, and "Default encryption with SSE-KMS" is not another answer to it. Fix: make it a basic card, or reframe the front as a choice that SSE-KMS also meets.
+  - saa-card-0529 (1.3.s3): by its own note, a TCP listener passes the encrypted traffic through, so the targets need the certificate. The front rules this out. Fix: replace the alternative with one that ends TLS before the targets, for example an Application Load Balancer HTTPS listener, if the client can use HTTP(S).
+  - saa-card-0531 (1.3.s4): the front requires the client's own KMS key, so SSE-S3 does not answer it. Fix: use the alternative in create-kms-key-policy-for-cloudtrail.html, "If you create a KMS key in the CloudTrail console, CloudTrail adds the required KMS key policy for you", or make it a basic card.
+  - saa-card-0535 (1.3.s6): the alternative is the single large bucket policy that the front says is too large to manage. Fix: replace it with a workable alternative, for example an IAM policy on each team's role scoped to its prefix.
+  - saa-card-0538 (1.3.s7): by its own note, the Config rule acm-certificate-expiration-check "does not send a notice by itself", so it fails "told before ... expire". Fix: pair the rule with an EventBridge rule on its compliance-change event (monitor-config-with-cloudwatchevents.html), or use another sourced alternative. Also add "by default" to the 45/30-day timing in the back.
+- Edits (no answers or options changed in meaning):
+  - saa-d1-0233: stem and explanation clarified for Security Hub CSPM without the newer Security Hub (see above).
+  - saa-d1-0235, option d: "with the AWS Encryption SDK" changed to "on the client side". AWS Tools and SDKs is out of scope as a distractor (coverage CSV).
+  - Acronyms written in full: AMIs (0226), web ACL (0236), object ACL (0242), HSM (card 0524).
+  - Card fronts softened so that every alternative stays workable: 0524 "recover if one Availability Zone fails, ideally with no interruption", 0532 "ideally with a single KMS key ... What should it implement?", 0533 "ideally with a recovery point objective (RPO) of about 15 minutes", 0537 "which AWS KMS cannot rotate for it".
+  - saa-card-0527: the DataSync note now says it "copies data only when a task runs, not continuously" (scheduled tasks can repeat, so "does not keep the two in sync" was too strong).
+- Checked and correct: tag-based AWS Backup assignment and DLM for EBS only (0226), Lifecycle expiration (0228), Macie publishing findings to EventBridge (0229), BYOK import (0230), Encrypt's 4,096-byte limit and envelope encryption (0231), restricted-ssh triggers on configuration changes and periodically (0232), RDS encryption only through a new DB instance (0234), Bucket Key up to 99% fewer KMS requests (0235), Site-to-Site VPN IPsec and Direct Connect unencrypted by default (0237), kms:ViaService (0238), separate key administrator and key user statements (0239), RDS transaction logs to S3 every five minutes (0240), presigned URLs and Block Public Access (0242), aws:SourceVpce and gateway endpoints (0243), Lambda rotation (0244), and every card back.
+- Giveaway check against same-topic published items: no hold needed.
+- Risks:
+  - saa-d1-0234: RDS can now also encrypt by restoring with a KMS key directly, or through an encrypted read replica or blue/green deployment. None of these is an option, and copy plus restore is still documented, so a+b stays the only correct pair.
+  - saa-card-0537 states that asymmetric keys cannot rotate automatically, which helps rule out option a of published saa-d1-0179.
+  - saa-card-0530's alternative (CloudFront viewer protocol policy redirect) names published saa-d1-0154's answer. Accepted by precedent.
+  - Published card-0434 (S3 Versioning) hints at one of saa-d1-0227's two answers.
+  - Common acronyms (IAM, VPC, TCP, URL, AZ in Multi-AZ) stay bare, by precedent.
+- Checks:
+  - content:check (links on): 0 errors, 3 warnings. 2 bullets are under the question minimum, 19 under the concept-card minimum, and 18 have unequal question and card counts. The first run had 2 stale-bundle errors, and content:bundle fixed them.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, the held Batch O item, 0.37), ok 535. Batch P questions: all ok.
+  - Card adapter near-copy on the 20 Batch P cards, rerun after the edits: reject 0, review 0, ok 20.
+  - npm test: 198 passed in 16 files on the first run (5 s default timeout, since the 20 s change is not on this branch yet).
+- Counts: published 534 questions and 515 cards (was 514 and 503).

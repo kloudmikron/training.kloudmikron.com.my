@@ -6,12 +6,12 @@ front: "A client wants objects in Amazon S3 protected from deletion for one year
 back: "S3 Object Lock in governance mode with a one-year retention period. Users who have the s3:BypassGovernanceRetention permission can override the lock, and everyone else cannot delete or overwrite the object version."
 hint: null
 services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"]
 compares: []
 alternatives:
   - answer: "S3 Object Lock in compliance mode"
     note: "Stronger protection, but no user, including the root user, can shorten the retention period or delete the object version, so the administrators could not remove objects early."
-    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html"
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
 status: draft
 author: quill
 reviewer: null

@@ -15,7 +15,7 @@ options:
   - id: "b"
     text: "Set the listener's security policy to ELBSecurityPolicy-TLS13-1-3-2021-06"
   - id: "c"
-    text: "Attach an AWS WAF web ACL to the load balancer that blocks requests sent with older TLS versions"
+    text: "Attach an AWS WAF web access control list (web ACL) to the load balancer that blocks requests sent with older TLS versions"
   - id: "d"
     text: "Replace the listener's certificate with one that supports only TLS 1.2 and later"
 correct:
@@ -33,9 +33,9 @@ tags:
   - "tls"
   - "security-policy"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

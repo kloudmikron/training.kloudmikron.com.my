@@ -13,7 +13,7 @@ options:
   - id: "a"
     text: "Generate a presigned URL for the object that expires in 2 hours and send it to the partner"
   - id: "b"
-    text: "Make the object public with an object ACL and remove the ACL after 2 hours"
+    text: "Make the object public with an object access control list (ACL) and remove the ACL after 2 hours"
   - id: "c"
     text: "Create an IAM user for the partner with a policy for the object and delete the user after 2 hours"
   - id: "d"
@@ -33,9 +33,9 @@ tags:
   - "presigned-url"
   - "access"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

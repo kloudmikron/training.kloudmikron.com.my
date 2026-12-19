@@ -12,8 +12,8 @@ alternatives:
   - answer: "A scheduled S3 Batch Operations copy job"
     note: "Copies a chosen list of objects, but it runs on a schedule that the client must manage, so new objects wait for the next run."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

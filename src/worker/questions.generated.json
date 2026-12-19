@@ -6092,6 +6092,888 @@
    ]
   },
   {
+   "id": "saa-d1-0226",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS Backup",
+    "Amazon EC2",
+    "Amazon EFS",
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs Amazon EC2 instances, Amazon EFS file systems and Amazon RDS databases. Teams add new resources every week. The company wants every resource that has the tag Backup=daily to be backed up each day, with no schedule changes when a resource is added. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Backup plan with a daily rule and assign resources by the tag Backup=daily"
+    },
+    {
+     "id": "b",
+     "text": "Create an Amazon Data Lifecycle Manager policy that targets the tag Backup=daily"
+    },
+    {
+     "id": "c",
+     "text": "Write an AWS Lambda function that finds the tagged resources and creates snapshots, and run it each day from an Amazon EventBridge rule"
+    },
+    {
+     "id": "d",
+     "text": "Ask each team to create a snapshot of its new resources in the console every day"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An AWS Backup plan defines the backup schedule, and a resource assignment can select resources by tag. Resources that get the tag later are picked up by the same plan, and one plan covers Amazon EC2, Amazon EFS and Amazon RDS. This needs no code and no per-resource schedule.",
+   "whyWrong": {
+    "b": "Amazon Data Lifecycle Manager automates snapshots and Amazon Machine Images (AMIs) for Amazon EBS. It does not back up Amazon EFS file systems or Amazon RDS databases.",
+    "c": "This works, but the company must write, test and maintain code for three different resource types and their snapshot APIs.",
+    "d": "Manual daily snapshots depend on people, are easy to miss, and do not scale as teams add resources every week."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/assigning-resources.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0227",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS Backup",
+    "Amazon S3"
+   ],
+   "type": "multi",
+   "stem": "A company stores customer uploads in an Amazon S3 bucket that does not use versioning. A script recently deleted many objects by mistake. The company wants to use AWS Backup to restore the bucket to its state at any chosen time in the last 14 days. Which combination of steps will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on S3 Versioning for the bucket"
+    },
+    {
+     "id": "b",
+     "text": "Add a rule with continuous backups turned on to a backup plan and assign the bucket to the plan"
+    },
+    {
+     "id": "c",
+     "text": "Turn on S3 Object Lock in compliance mode for the bucket with a 14-day retention period"
+    },
+    {
+     "id": "d",
+     "text": "Turn on S3 Cross-Region Replication to a second bucket"
+    },
+    {
+     "id": "e",
+     "text": "Turn on S3 server access logging for the bucket"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "AWS Backup requires S3 Versioning on a bucket before it can back the bucket up. A backup plan rule with continuous backups turned on records changes to the bucket, so the bucket can be restored to a chosen point in time within the retention period (up to 35 days). Both steps are needed.",
+   "whyWrong": {
+    "c": "Object Lock protects object versions from deletion for a retention period. It does not create the continuous backups that AWS Backup needs for a point-in-time restore.",
+    "d": "Replication copies new objects to another bucket. It does not keep a history that can be restored to a chosen time with AWS Backup.",
+    "e": "Server access logging records requests to the bucket. It does not back up any data and cannot restore deleted objects."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html",
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0228",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores application log files in an Amazon S3 bucket. A data retention policy says that each log file must be deleted 400 days after it is created. The company wants the deletion to happen automatically, with no code to maintain. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an S3 Lifecycle rule that expires objects 400 days after they are created"
+    },
+    {
+     "id": "b",
+     "text": "Turn on S3 Object Lock in governance mode with a 400-day retention period"
+    },
+    {
+     "id": "c",
+     "text": "Turn on S3 Intelligent-Tiering so that objects expire after 400 days"
+    },
+    {
+     "id": "d",
+     "text": "Create an S3 Inventory report each month and delete the listed objects by hand"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An S3 Lifecycle expiration action deletes objects a set number of days after creation. S3 deletes the expired objects on the company's behalf, so no code or manual work is needed.",
+   "whyWrong": {
+    "b": "Object Lock prevents objects from being deleted or overwritten for the retention period. It does not delete them when the period ends.",
+    "c": "Intelligent-Tiering moves objects between access tiers based on how often they are used. It does not delete objects.",
+    "d": "An inventory report only lists objects. Deleting them by hand each month is manual work and leaves objects past their retention date."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0229",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon Macie",
+    "Amazon EventBridge",
+    "Amazon SNS"
+   ],
+   "type": "single",
+   "stem": "A company uses Amazon Macie to find sensitive data in Amazon S3 buckets. The security team must receive an email within minutes after Macie reports a new sensitive data finding. The company does not want to poll Macie or write custom code. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon EventBridge rule that matches Macie findings and sends them to an Amazon SNS topic that the team subscribes to"
+    },
+    {
+     "id": "b",
+     "text": "Create an AWS Config rule that marks a bucket noncompliant when Macie finds sensitive data, and send the result by email"
+    },
+    {
+     "id": "c",
+     "text": "Turn on AWS CloudTrail data events for the buckets and create an alarm on GetObject calls"
+    },
+    {
+     "id": "d",
+     "text": "Create an AWS Lambda function that calls the Macie API every minute and publishes new findings to an Amazon SNS topic"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Macie automatically publishes sensitive data findings to Amazon EventBridge as events. An EventBridge rule can match these events and send them to an Amazon SNS topic, which emails the subscribed team within minutes. No polling or custom code is needed.",
+   "whyWrong": {
+    "b": "AWS Config rules evaluate resource configuration. They do not read Macie findings, so no rule can mark a bucket noncompliant because of them.",
+    "c": "CloudTrail data events record who read objects. They do not show whether an object holds sensitive data.",
+    "d": "This polls the Macie API and needs custom code, which the company does not want to run."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/macie/latest/user/findings-monitor.html",
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0230",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS KMS",
+    "Amazon S3",
+    "Amazon EBS"
+   ],
+   "type": "single",
+   "stem": "A company creates its encryption key material in its own on-premises key management system. A compliance rule requires the company to use this key material to encrypt data in Amazon S3 and Amazon EBS through AWS KMS. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a KMS key with no key material and import the company's key material into it"
+    },
+    {
+     "id": "b",
+     "text": "Use the AWS managed keys for Amazon S3 and Amazon EBS and import the company's key material into them"
+    },
+    {
+     "id": "c",
+     "text": "Upload the key material to AWS Certificate Manager (ACM) and select it in the Amazon S3 and Amazon EBS settings"
+    },
+    {
+     "id": "d",
+     "text": "Create an AWS CloudHSM cluster and generate the keys there, which AWS KMS then uses for Amazon S3 and Amazon EBS"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS KMS lets a company create a KMS key without key material and then import its own key material into it. This feature is often called bring your own key (BYOK). Amazon S3 and Amazon EBS can then use that customer managed key for encryption.",
+   "whyWrong": {
+    "b": "AWS managed keys are created and managed by AWS, so the company cannot import key material into them.",
+    "c": "ACM stores TLS certificates. It does not hold encryption key material for Amazon S3 or Amazon EBS.",
+    "d": "Keys generated in an AWS CloudHSM cluster do not contain the company's existing on-premises key material, and the services do not use the cluster directly."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0231",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "single",
+   "stem": "A company's application must encrypt report files of about 2 GB before it stores them on a shared file system. The company wants AWS KMS to protect the encryption key. The application must encrypt the files itself, without sending each file to AWS KMS. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Call GenerateDataKey for a KMS key, encrypt each file locally with the plaintext data key, and store the encrypted data key with the file"
+    },
+    {
+     "id": "b",
+     "text": "Call the AWS KMS Encrypt operation with the KMS key and pass each file as the plaintext"
+    },
+    {
+     "id": "c",
+     "text": "Create an asymmetric KMS key and encrypt each file directly with its public key"
+    },
+    {
+     "id": "d",
+     "text": "Export the key material of a symmetric KMS key and use it to encrypt each file locally"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "This is envelope encryption. GenerateDataKey returns a plaintext data key and a copy encrypted under the KMS key. The application encrypts the large file locally with the plaintext data key, discards that key, and stores the encrypted data key with the file. Only the small data key is sent to AWS KMS to be decrypted later.",
+   "whyWrong": {
+    "b": "The Encrypt operation accepts at most 4,096 bytes of plaintext, so it cannot encrypt a 2 GB file.",
+    "c": "An asymmetric KMS key can encrypt only a few hundred bytes directly, far less than a 2 GB file.",
+    "d": "AWS KMS does not export the key material of a KMS key, and the key would no longer be protected by AWS KMS."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html",
+    "https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKey.html",
+    "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0232",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS Config"
+   ],
+   "type": "single",
+   "stem": "A company must show auditors which security groups in its account allow SSH access from 0.0.0.0/0. The company must also keep a record of when each security group became compliant or noncompliant. The check must run automatically when a security group changes. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on AWS Config and add the restricted-ssh managed rule"
+    },
+    {
+     "id": "b",
+     "text": "Turn on Amazon GuardDuty and review its findings for open security groups"
+    },
+    {
+     "id": "c",
+     "text": "Download the AWS SOC reports from AWS Artifact and give them to the auditors"
+    },
+    {
+     "id": "d",
+     "text": "Search the AWS CloudTrail event history for security group changes every week"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Config managed rules evaluate resource configurations. The restricted-ssh rule checks whether security groups allow unrestricted incoming SSH traffic, runs when a security group changes, and records compliance changes over time for each resource.",
+   "whyWrong": {
+    "b": "GuardDuty detects threats from log and network activity. It does not evaluate security group settings against a rule or keep compliance history.",
+    "c": "AWS Artifact reports describe the controls that AWS operates. They say nothing about how the company's own security groups are configured.",
+    "d": "Searching event history is manual, runs only weekly, and does not give a compliance status per resource."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/restricted-ssh.html",
+    "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0233",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS Security Hub",
+    "AWS Config"
+   ],
+   "type": "single",
+   "stem": "A company enabled AWS Security Hub CSPM, without the newer AWS Security Hub, and turned on the CIS AWS Foundations Benchmark standard in one account. After several days, the account shows no control findings. AWS Config has never been turned on in the account. Which solution will fix this problem?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on AWS Config in the Region and record the resource types that the enabled controls evaluate"
+    },
+    {
+     "id": "b",
+     "text": "Turn on Amazon Inspector in the account and scan the Amazon EC2 instances"
+    },
+    {
+     "id": "c",
+     "text": "Turn on Amazon GuardDuty in the account and wait for it to create findings"
+    },
+    {
+     "id": "d",
+     "text": "Create an AWS CloudTrail trail that delivers logs to an Amazon S3 bucket"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Security Hub CSPM uses AWS Config rules to run most security checks. When Security Hub CSPM is used without the newer AWS Security Hub, it does not set up a configuration recorder itself. To receive control findings, AWS Config must be turned on in each Region where Security Hub CSPM is enabled, with resource recording for the resource types that the enabled controls evaluate.",
+   "whyWrong": {
+    "b": "Amazon Inspector finds software vulnerabilities and network exposure. It does not supply the configuration data that Security Hub CSPM controls check.",
+    "c": "GuardDuty findings are threat detections. They do not make the CIS controls run.",
+    "d": "A CloudTrail trail keeps a record of API activity. It does not provide the AWS Config rules and recorder that the controls need."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-setup-prereqs.html",
+    "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0234",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon RDS",
+    "AWS KMS"
+   ],
+   "type": "multi",
+   "stem": "A company runs an Amazon RDS for MySQL DB instance that was created without encryption. A new policy requires the data at rest to be encrypted with a customer managed AWS KMS key. The company can accept a short maintenance window. Which combination of steps will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a snapshot of the DB instance and copy it with encryption turned on, specifying the KMS key"
+    },
+    {
+     "id": "b",
+     "text": "Restore a new DB instance from the encrypted snapshot copy"
+    },
+    {
+     "id": "c",
+     "text": "Modify the existing DB instance to turn on storage encryption with the KMS key"
+    },
+    {
+     "id": "d",
+     "text": "Turn on Multi-AZ and fail over so that the new primary encrypts the data"
+    },
+    {
+     "id": "e",
+     "text": "Turn on the rds.force_ssl parameter in the DB parameter group"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "An existing unencrypted DB instance cannot be changed to encrypted by modifying it. The company copies a snapshot of the instance with encryption turned on and a KMS key, then restores a new DB instance from the encrypted copy. The restored instance stores its data encrypted at rest.",
+   "whyWrong": {
+    "c": "A DB instance cannot be modified to turn on encryption or to change its KMS key after it is created.",
+    "d": "A Multi-AZ standby uses the same encryption setting as the primary, so a failover does not encrypt an unencrypted instance.",
+    "e": "The rds.force_ssl parameter requires encrypted connections. It protects data in transit and does not encrypt the stored data."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0235",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon S3",
+    "AWS KMS"
+   ],
+   "type": "single",
+   "stem": "An ingestion pipeline writes millions of small files each day to an S3 bucket whose default encryption is SSE-KMS with a customer managed key. The AWS KMS request line on the monthly bill keeps growing. The security team requires the same key to stay in use. Which change will lower this cost with the LEAST effort?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enable an S3 Bucket Key in the bucket's default encryption settings"
+    },
+    {
+     "id": "b",
+     "text": "Change the default encryption of the bucket to SSE-S3"
+    },
+    {
+     "id": "c",
+     "text": "Turn off automatic rotation of the customer managed key"
+    },
+    {
+     "id": "d",
+     "text": "Encrypt the files on the client side in the pipeline before they are uploaded"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An S3 Bucket Key lets Amazon S3 use a bucket-level key to create data keys for new objects. This cuts requests from Amazon S3 to AWS KMS, which can reduce AWS KMS request costs by up to 99 percent. The bucket still uses the customer managed KMS key, and the change is one bucket setting.",
+   "whyWrong": {
+    "b": "SSE-S3 does not use the customer managed key, so the security team's requirement to keep that key in use would not be met.",
+    "c": "Key rotation changes the key material over time. It does not change how many requests Amazon S3 sends to AWS KMS.",
+    "d": "This needs changes to the pipeline and new code to maintain, and the objects would no longer be encrypted by Amazon S3 with the customer managed key."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0236",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "single",
+   "stem": "A company serves a web application through an Application Load Balancer with an HTTPS listener. A compliance rule says the load balancer must reject client connections that use Transport Layer Security (TLS) 1.0 or 1.1. It must still accept clients that use TLS 1.2 or TLS 1.3. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set the listener's security policy to ELBSecurityPolicy-TLS13-1-2-2021-06"
+    },
+    {
+     "id": "b",
+     "text": "Set the listener's security policy to ELBSecurityPolicy-TLS13-1-3-2021-06"
+    },
+    {
+     "id": "c",
+     "text": "Attach an AWS WAF web access control list (web ACL) to the load balancer that blocks requests sent with older TLS versions"
+    },
+    {
+     "id": "d",
+     "text": "Replace the listener's certificate with one that supports only TLS 1.2 and later"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The security policy on an HTTPS listener controls which TLS protocols and ciphers the load balancer accepts. ELBSecurityPolicy-TLS13-1-2-2021-06 supports TLS 1.3 and TLS 1.2 and does not support TLS 1.1 or TLS 1.0.",
+   "whyWrong": {
+    "b": "This policy supports TLS 1.3 only, so clients that use TLS 1.2 would be rejected.",
+    "c": "AWS WAF inspects web requests after the TLS connection is established. The TLS versions that are accepted are set by the listener's security policy.",
+    "d": "A certificate does not define which TLS protocol versions a listener accepts. That comes from the security policy."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0237",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS Site-to-Site VPN",
+    "AWS Direct Connect",
+    "Amazon VPC"
+   ],
+   "type": "single",
+   "stem": "A company's office network reaches workloads in a VPC across the public internet. Security now requires every packet between the office and the VPC to be encrypted, and the company does not want to order any new physical circuit. Which solution meets this need?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set up an AWS Site-to-Site VPN with IPsec tunnels between the office and the VPC"
+    },
+    {
+     "id": "b",
+     "text": "Order an AWS Direct Connect connection with a private virtual interface"
+    },
+    {
+     "id": "c",
+     "text": "Configure a VPC peering connection with the office network"
+    },
+    {
+     "id": "d",
+     "text": "Attach the VPC to an AWS Transit Gateway and route the office traffic through it"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Site-to-Site VPN builds IPsec tunnels over the internet between the office and the VPC. The tunnels encrypt the traffic in transit and run over the existing internet connection, so no new circuit is needed.",
+   "whyWrong": {
+    "b": "AWS Direct Connect does not encrypt traffic in transit by default, and it needs a new physical connection.",
+    "c": "VPC peering connects two VPCs. It cannot connect an office network to a VPC.",
+    "d": "A transit gateway routes traffic between attached networks. It does not encrypt traffic unless a VPN attachment is used."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0238",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS KMS",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company encrypts objects in Amazon S3 with a customer managed AWS KMS key. Developers' IAM roles must be able to use the key when they upload and download objects through Amazon S3. The roles must not be able to use the key by calling AWS KMS directly. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add a condition that uses kms:ViaService with the Amazon S3 endpoint for the Region to the statement that allows the developer roles to use the key"
+    },
+    {
+     "id": "b",
+     "text": "Switch the bucket to server-side encryption with Amazon S3 managed keys (SSE-S3) so that the developer roles do not need access to the key"
+    },
+    {
+     "id": "c",
+     "text": "Create a grant for each developer role and retire it after every upload or download"
+    },
+    {
+     "id": "d",
+     "text": "Attach a service control policy (SCP) that denies kms:Decrypt for the developer roles"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The kms:ViaService condition key limits use of a KMS key to requests that come from specified AWS services. With the Amazon S3 endpoint in the key policy statement, the developer roles can use the key through Amazon S3 but not by calling AWS KMS directly.",
+   "whyWrong": {
+    "b": "SSE-S3 stops using the customer managed key, so the company's requirement to encrypt with that key would no longer be met.",
+    "c": "Creating and retiring a grant around every request is a lot of work, and a grant does not restrict the key to requests that come through Amazon S3.",
+    "d": "Denying kms:Decrypt also blocks decryption when the roles read objects through Amazon S3, so the developers could no longer download objects."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0239",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "multi",
+   "stem": "A company's security team must manage a customer managed AWS KMS key but must not be able to use it to encrypt or decrypt data. An application role must be able to use the key to encrypt and decrypt data but must not be able to change the key policy or schedule the key for deletion. Which combination of key policy statements will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Allow the security team role the management actions, such as describing the key, changing its policy and scheduling its deletion, without any cryptographic actions"
+    },
+    {
+     "id": "b",
+     "text": "Allow the application role the cryptographic actions kms:Encrypt, kms:Decrypt and kms:GenerateDataKey, without any management actions"
+    },
+    {
+     "id": "c",
+     "text": "Allow the security team role all kms:* actions so that it can recover the key if it is needed"
+    },
+    {
+     "id": "d",
+     "text": "Allow the application role all kms:* actions so that its requests are never denied"
+    },
+    {
+     "id": "e",
+     "text": "Allow the account root user all kms:* actions and attach the AdministratorAccess IAM policy to both roles"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "A key policy can separate duties. A statement for key administrators allows management actions only, and a statement for key users allows cryptographic operations only. Each role then has exactly the access its job needs and no more.",
+   "whyWrong": {
+    "c": "The kms:* actions include Encrypt and Decrypt, so the security team could use the key to read data, which the company does not allow.",
+    "d": "The kms:* actions include changing the key policy and scheduling deletion, which the application role must not be able to do.",
+    "e": "If the key policy enables IAM policies for the account, AdministratorAccess gives both roles every AWS KMS action, which removes the separation."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0240",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs a production Amazon RDS for PostgreSQL DB instance. After a faulty release changed data, the company wants to be able to restore the database to any point in time in the last 7 days. Which solution will meet this requirement with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set the automated backup retention period of the DB instance to 7 days and restore to the chosen time when needed"
+    },
+    {
+     "id": "b",
+     "text": "Create a manual DB snapshot every night and keep the last 7 snapshots"
+    },
+    {
+     "id": "c",
+     "text": "Convert the DB instance to a Multi-AZ deployment so that the standby holds earlier states of the data"
+    },
+    {
+     "id": "d",
+     "text": "Export the database to Amazon S3 every hour by using snapshot export"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon RDS automated backups take daily snapshots and upload transaction logs to Amazon S3 about every five minutes. This lets the company restore the DB instance to any point in time within the retention period, which can be set to 7 days.",
+   "whyWrong": {
+    "b": "Nightly snapshots restore the database only to the time of a snapshot, not to any point in time.",
+    "c": "A Multi-AZ standby is a synchronous copy for failover. It holds the same data as the primary, not earlier states.",
+    "d": "An hourly export gives an hourly copy of the data in Amazon S3, not a restore to any point in time, and it is not a restorable DB instance."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0241",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon S3",
+    "AWS KMS"
+   ],
+   "type": "multi",
+   "stem": "A company replicates objects from an Amazon S3 bucket in us-east-1 to a bucket in eu-west-1 in the same account. The source objects are encrypted with a customer managed AWS KMS key (SSE-KMS), and the current replication rule does not replicate them. The replicas must be encrypted with a KMS key in eu-west-1. Which combination of steps will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "In the replication rule, opt in to replicating SSE-KMS objects and specify a customer managed KMS key in eu-west-1 for the replicas"
+    },
+    {
+     "id": "b",
+     "text": "Allow the replication role to use kms:Decrypt on the source key and kms:Encrypt on the destination key"
+    },
+    {
+     "id": "c",
+     "text": "Copy the source KMS key to eu-west-1 by exporting its key material"
+    },
+    {
+     "id": "d",
+     "text": "Turn on S3 Object Lock on both buckets so that encrypted objects can be replicated"
+    },
+    {
+     "id": "e",
+     "text": "Turn on an S3 Bucket Key on the destination bucket only"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "S3 replication does not replicate SSE-KMS objects unless the rule opts in. The rule must also name a symmetric customer managed KMS key in the destination Region for the replicas. The replication role needs kms:Decrypt on the source key and kms:Encrypt on the destination key to read and re-encrypt each object.",
+   "whyWrong": {
+    "c": "AWS KMS does not export the key material of a KMS key, and KMS keys are specific to a Region.",
+    "d": "Object Lock protects object versions from deletion. It has no effect on whether encrypted objects are replicated.",
+    "e": "A Bucket Key reduces AWS KMS request costs. It does not opt the rule in to replicating SSE-KMS objects or supply the keys and permissions."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0242",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores private reports in an Amazon S3 bucket that blocks all public access. A partner that has no AWS account must download one specific report within the next 2 hours. Which solution will meet this requirement with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Generate a presigned URL for the object that expires in 2 hours and send it to the partner"
+    },
+    {
+     "id": "b",
+     "text": "Make the object public with an object access control list (ACL) and remove the ACL after 2 hours"
+    },
+    {
+     "id": "c",
+     "text": "Create an IAM user for the partner with a policy for the object and delete the user after 2 hours"
+    },
+    {
+     "id": "d",
+     "text": "Add a bucket policy statement that allows all principals to read the object and remove it after 2 hours"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A presigned URL gives time-limited access to one object. It uses the credentials of the IAM principal that created it. The partner needs no AWS account, and the URL stops working when it expires.",
+   "whyWrong": {
+    "b": "Block Public Access prevents public ACLs from taking effect, and removing the ACL later is manual work.",
+    "c": "Creating and deleting an IAM user, with credentials to hand over, is more work than one URL and gives the partner more than a single download.",
+    "d": "A public bucket policy statement is also blocked by Block Public Access, and it is a manual change that must be reversed."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0243",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "Amazon S3",
+    "Amazon VPC"
+   ],
+   "type": "multi",
+   "stem": "A company's application runs on Amazon EC2 instances in private subnets that have no internet access. The application reads reports from an Amazon S3 bucket. A security policy requires that the bucket accepts requests only from the company's VPC, over a private path. Which combination of steps will meet these requirements? (Select TWO.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a gateway VPC endpoint for Amazon S3 and add it to the route tables of the private subnets"
+    },
+    {
+     "id": "b",
+     "text": "Add a bucket policy statement that denies access unless the request uses the endpoint, by using the aws:SourceVpce condition key"
+    },
+    {
+     "id": "c",
+     "text": "Attach an internet gateway to the VPC and add a route for the Amazon S3 IP address ranges"
+    },
+    {
+     "id": "d",
+     "text": "Turn on S3 Transfer Acceleration for the bucket"
+    },
+    {
+     "id": "e",
+     "text": "Add an IAM policy to the instance role that allows access only when aws:SourceVpce matches the endpoint"
+    }
+   ],
+   "correct": [
+    "a",
+    "b"
+   ],
+   "explanation": "A gateway VPC endpoint gives the private subnets a private path to Amazon S3. A bucket policy that denies requests unless they use that endpoint, by using aws:SourceVpce, makes the bucket accept requests only from the VPC.",
+   "whyWrong": {
+    "c": "An internet gateway gives a public path to Amazon S3, not a private one, and the instances are in private subnets without internet access.",
+    "d": "Transfer Acceleration speeds up transfers over the internet. It does not limit who can reach the bucket.",
+    "e": "An IAM policy limits only what this role can do. Other principals that have credentials could still reach the bucket from outside the VPC."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0244",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS Secrets Manager",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company stores an API key for a third-party payment service in AWS Secrets Manager. The third party offers an API that creates a new key. A security policy requires the key to be rotated every 60 days, and the application must always read the current key from Secrets Manager. Which solution will meet these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on automatic rotation for the secret on a 60-day schedule and use a custom AWS Lambda rotation function that calls the third-party API"
+    },
+    {
+     "id": "b",
+     "text": "Turn on automatic rotation for the secret and choose the Secrets Manager template for Amazon RDS databases"
+    },
+    {
+     "id": "c",
+     "text": "Move the key to AWS Systems Manager Parameter Store as a SecureString parameter, which rotates automatically every 60 days"
+    },
+    {
+     "id": "d",
+     "text": "Create an Amazon EventBridge rule that reminds the team every 60 days to update the secret in the console"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Secrets Manager rotates a secret on a schedule by running a Lambda rotation function. For a third-party service, the company writes a custom function that creates the new key through the third-party API and updates the secret. The application keeps reading the current value from Secrets Manager.",
+   "whyWrong": {
+    "b": "The template for Amazon RDS databases rotates database credentials. It cannot create a new key at the third-party payment service.",
+    "c": "Parameter Store does not rotate SecureString parameters automatically.",
+    "d": "A reminder still leaves the rotation as manual work, which can be missed and is not automatic rotation."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda.html",
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+   ]
+  },
+  {
+   "id": "saa-d1-0245",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "task": "1.3",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "single",
+   "stem": "A company uses a customer managed symmetric encryption AWS KMS key with automatic rotation every 365 days. The company learns that credentials that can use the key may have been exposed. The company wants new key material to be used for new encryption operations now, instead of waiting for the next scheduled rotation. Applications must keep using the same key ID, and existing encrypted data must stay readable. Which solution will meet these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Perform an on-demand rotation of the key material of the KMS key"
+    },
+    {
+     "id": "b",
+     "text": "Create a new KMS key, update every application to the new key ID, and schedule the old key for deletion"
+    },
+    {
+     "id": "c",
+     "text": "Disable the KMS key until the next scheduled rotation date"
+    },
+    {
+     "id": "d",
+     "text": "Re-encrypt all existing data under a new data key and keep the same key material"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS KMS supports on-demand rotation of the key material in customer managed keys, with or without automatic rotation. New key material is created and used for new encryption. The key ID and ARN stay the same, and AWS KMS keeps the older key material so that existing data can still be decrypted.",
+   "whyWrong": {
+    "b": "This changes the key ID in every application, and deleting the old key would make data that was encrypted under it unreadable.",
+    "c": "A disabled key cannot be used, so applications would fail, and the key material would still not be rotated.",
+    "d": "Re-encrypting data under a new data key does not rotate the KMS key's material. The same key material would still protect the new data keys."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.html",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+   ]
+  },
+  {
    "id": "saa-d2-0001",
    "exam": "SAA-C03",
    "domain": "d2",

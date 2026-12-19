@@ -12,8 +12,8 @@ alternatives:
   - answer: "A CloudFront viewer protocol policy that redirects HTTP to HTTPS"
     note: "Works when the site is served through Amazon CloudFront, but it adds a distribution that the client may not otherwise need."
     source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

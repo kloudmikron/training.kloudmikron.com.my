@@ -25,7 +25,7 @@ correct:
   - "a"
 explanation: "An AWS Backup plan defines the backup schedule, and a resource assignment can select resources by tag. Resources that get the tag later are picked up by the same plan, and one plan covers Amazon EC2, Amazon EFS and Amazon RDS. This needs no code and no per-resource schedule."
 whyWrong:
-  b: "Amazon Data Lifecycle Manager automates snapshots and AMIs for Amazon EBS. It does not back up Amazon EFS file systems or Amazon RDS databases."
+  b: "Amazon Data Lifecycle Manager automates snapshots and Amazon Machine Images (AMIs) for Amazon EBS. It does not back up Amazon EFS file systems or Amazon RDS databases."
   c: "This works, but the company must write, test and maintain code for three different resource types and their snapshot APIs."
   d: "Manual daily snapshots depend on people, are easy to miss, and do not scale as teams add resources every week."
 sources:
@@ -35,9 +35,9 @@ tags:
   - "aws-backup"
   - "tag-based"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -2,7 +2,7 @@ id: saa-card-0537
 deck: "SAA-C03/d1/AWS KMS"
 bullet: "1.3.s7"
 type: scenario
-front: "A client must rotate an asymmetric AWS KMS key, which cannot be rotated automatically or on demand. Its applications refer to the key by an alias. What should it do?"
+front: "A client must rotate an asymmetric AWS KMS key, which AWS KMS cannot rotate for it. Its applications refer to the key by an alias. What should it do?"
 back: "Create a new KMS key, then update the alias to point to the new key. Applications that use the alias switch to the new key without a code change."
 hint: null
 services: ["AWS KMS"]
@@ -11,9 +11,9 @@ compares: []
 alternatives:
   - answer: "Update the key ID in each application"
     note: "Reaches the same result, but every application must be changed and deployed again."
-    source: "https://docs.aws.amazon.com/kms/latest/developerguide/alias-manage.html"
-status: draft
+    source: "https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html"
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

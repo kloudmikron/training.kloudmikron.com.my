@@ -18,7 +18,7 @@ options:
   - id: "c"
     text: "Turn off automatic rotation of the customer managed key"
   - id: "d"
-    text: "Encrypt the files in the pipeline with the AWS Encryption SDK before they are uploaded"
+    text: "Encrypt the files on the client side in the pipeline before they are uploaded"
 correct:
   - "a"
 explanation: "An S3 Bucket Key lets Amazon S3 use a bucket-level key to create data keys for new objects. This cuts requests from Amazon S3 to AWS KMS, which can reduce AWS KMS request costs by up to 99 percent. The bucket still uses the customer managed KMS key, and the change is one bucket setting."
@@ -34,9 +34,9 @@ tags:
   - "bucket-key"
   - "cost"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

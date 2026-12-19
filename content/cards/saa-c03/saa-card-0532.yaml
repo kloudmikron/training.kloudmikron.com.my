@@ -2,7 +2,7 @@ id: saa-card-0532
 deck: "SAA-C03/d1/AWS KMS"
 bullet: "1.3.s4"
 type: scenario
-front: "A client's key policy must let a role decrypt only data that was encrypted for one specific customer, using a single KMS key. What should it add?"
+front: "A client wants a role to decrypt only data that was encrypted for one specific customer, ideally with a single KMS key. What should it implement?"
 back: "A condition on the kms:EncryptionContext:context-key condition key in the policy statement. The role can then use the key only when the request carries the matching encryption context."
 hint: null
 services: ["AWS KMS"]
@@ -12,8 +12,8 @@ alternatives:
   - answer: "One KMS key for each customer"
     note: "Gives each customer its own policy and audit trail, but the number of keys to create and manage grows with every customer."
     source: "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

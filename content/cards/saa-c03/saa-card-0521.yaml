@@ -12,8 +12,8 @@ alternatives:
   - answer: "An AWS Lambda function that scans objects with a regular expression"
     note: "Finds the IDs, but the client must write, run and maintain the scanning code and its schedule."
     source: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

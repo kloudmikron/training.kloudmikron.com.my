@@ -12,8 +12,8 @@ alternatives:
   - answer: "A full restore to a new file system"
     note: "Brings back everything, but it creates a second file system and the team must copy the needed directory across and then clean up."
     source: "https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19
