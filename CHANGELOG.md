@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 2026-12-19 · Topic cap raised to 5 (decision 0024)
+- Each exam-guide topic can now hold up to 5 questions and 5 cards (was 3). Targets are unchanged until new content is written.
+
 ### 2026-12-19 · Content batch N: coverage gaps closed, Snowball removed (#68, decision 0023)
 - 13 new SAA-C03 questions and 14 new flash cards; every exam-guide topic now has as many published cards as questions (472 each).
 - Snowball Edge is no longer offered as a wrong option in any question (AWS stops supporting Snowball devices on 31 Dec 2026).
