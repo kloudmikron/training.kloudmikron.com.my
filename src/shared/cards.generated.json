@@ -12931,6 +12931,29 @@
    ]
   },
   {
+   "id": "saa-card-0529",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "AWS Certificate Manager (ACM)"
+   ],
+   "type": "scenario",
+   "front": "A client wants a Network Load Balancer to end the TLS connection from clients, so that its targets receive unencrypted traffic and need no certificate. What should it configure?",
+   "back": "A TLS listener on the Network Load Balancer with a certificate from AWS Certificate Manager (ACM). The load balancer decrypts the traffic and forwards it to the targets.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A TLS listener with a server certificate uploaded to AWS Identity and Access Management (IAM)",
+     "note": "Works the same, but ACM does not renew the certificate, and the key size is not checked when it is attached.",
+     "source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0530",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -13784,6 +13807,68 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0585",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's data in one Region must also exist in a second Region. Does AWS copy it there automatically, or must the client set up replication?",
+   "back": "The client must set it up. A Region is an isolated geographic area, and Amazon S3 copies objects to another Region only when replication is configured, for example with Cross-Region Replication.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+    "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+    "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0586",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "scenario",
+   "front": "A client has released a new version in a second Region and wants about 10 percent of user traffic to go there while the rest still goes to the current Region, so it can raise the share later. What should it use?",
+   "back": "Amazon Route 53 weighted routing. It gives each record a weight, here 10 and 90, and returns each record in proportion to its weight. The client changes the weights to shift traffic.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS Global Accelerator with a traffic dial on each Regional endpoint group",
+     "note": "Sets the percentage of traffic sent to each Region at the network layer instead of through DNS answers, but it adds an accelerator to set up and pay for.",
+     "source": "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0587",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Polly"
+   ],
+   "type": "scenario",
+   "front": "A client's text-to-speech output mispronounces its product names and acronyms. What can it use in Amazon Polly to correct how they are spoken?",
+   "back": "A pronunciation lexicon. It maps words or acronyms to the pronunciation Polly should use, and Polly applies it when it synthesizes the text, so the source text stays unchanged.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "The Speech Synthesis Markup Language (SSML) phoneme tag around each name in the text",
+     "note": "Works for a single request by marking up the text, so every request that contains the name must carry the tag.",
+     "source": "https://docs.aws.amazon.com/polly/latest/dg/supportedtags.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0588",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13806,6 +13891,77 @@
    ]
   },
   {
+   "id": "saa-card-0589",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "Two VPCs both use the 10.0.0.0/16 range and must be connected. Can VPC peering do it, or must the client change something first?",
+   "back": "Peering cannot connect them. A VPC peering connection cannot be created between VPCs with matching or overlapping IPv4 or IPv6 CIDR blocks, so one VPC must be given a different CIDR block first.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0590",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "A client has VPCs in two different AWS Regions that must communicate privately. Is VPC peering limited to one Region, or can it connect them?",
+   "back": "It can connect them. An inter-Region VPC peering connection links VPCs in different Regions, and VPCs in other AWS accounts can be peered too. Their CIDR blocks must still be different.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0591",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client says it can lose at most 15 minutes of data after a disaster and must be running again within one hour. Which of these two figures is the Recovery Point Objective (RPO), and which is the Recovery Time Objective (RTO)?",
+   "back": "The 15 minutes is the RPO, the most data loss it accepts, measured back from the disaster. The one hour is the RTO, the time allowed to restore service. The RPO guides how often data must be copied.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0592",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's disaster recovery plan needs a recent copy of an Amazon Relational Database Service (Amazon RDS) database in a second Region, not only the last snapshot. What should it set up?",
+   "back": "Cross-Region replication of automated backups. RDS copies the snapshots and the transaction logs to the second Region as soon as they are ready, so the data there is not limited to the last snapshot.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReplicateBackups.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A cross-Region read replica of the database",
+     "note": "Keeps a running copy in the second Region that can be promoted, but it is a live database instance that costs more than stored backups.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0593",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13818,6 +13974,38 @@
    "hint": null,
    "sources": [
     "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0595",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "cloze",
+   "front": "To give new targets time to warm up before an Application Load Balancer sends them a full share of requests, a client turns on {{c1::slow start mode}} on the target group.",
+   "back": "Slow start mode. The load balancer increases the share of requests sent to a newly registered target over time, so a cold target is not overwhelmed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0597",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Elastic Beanstalk"
+   ],
+   "type": "cloze",
+   "front": "To release a new version to a cloned full environment, test it, and then switch users by swapping the environment URLs, with an easy way back, an AWS Elastic Beanstalk client uses a {{c1::blue/green deployment}}.",
+   "back": "A blue/green deployment. The client clones the environment, deploys the new version there, and swaps the environment URLs. To roll back, it swaps them again.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html"
    ],
    "alternatives": []
   },
@@ -13838,6 +14026,38 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0599",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "cloze",
+   "front": "Behind an Application Load Balancer, an application finds the original client IP address in the {{c1::X-Forwarded-For}} request header.",
+   "back": "The X-Forwarded-For header. The load balancer adds the client's IP address to it before it sends the request to the target. Otherwise the application sees only the load balancer's address.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0601",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "cloze",
+   "front": "To keep some database connections free for administrators, a client limits how much of the database's connection capacity Amazon RDS Proxy can use with the {{c1::MaxConnectionsPercent}} setting.",
+   "back": "MaxConnectionsPercent. It limits the connections that the proxy can open to the database as a percentage of the connections that the database allows.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connections.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0602",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13854,6 +14074,56 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0603",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Service Quotas",
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client raised its Amazon EC2 quotas in its standby Region. Does that guarantee that the instances will be available at failover, or what else would?",
+   "back": "No. A quota only sets how many instances the account may run. On-Demand Capacity Reservations reserve capacity in a specific Availability Zone, so the instances are there when needed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+    "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0604",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's application sends a very high request rate to one Amazon S3 prefix and sees some 503 Slow Down errors. Should it ask for a quota increase, or change how it spreads requests?",
+   "back": "Spread requests. S3 scales request rates per prefix and automatically as traffic grows, so using several prefixes and parallel requests raises the total, and the errors end once scaling completes.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0605",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "cloze",
+   "front": "To shift Amazon S3 request traffic between Regions away from a Regional disruption, a client uses {{c1::Multi-Region Access Point failover controls}}.",
+   "back": "Multi-Region Access Point failover controls. They shift S3 data request traffic between Regions and redirect it away from a disruption within minutes.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0606",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13866,6 +14136,119 @@
    "hint": null,
    "sources": [
     "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0607",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "basic",
+   "front": "A client with several AWS accounts wants one central account to see the metrics, logs and traces of the others. Should it copy the data between accounts or link them with CloudWatch cross-account observability?",
+   "back": "Link them. A central monitoring account is linked to the source accounts and can view their metrics, logs and traces without copying the data or switching accounts.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0608",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "cloze",
+   "front": "To raise an alarm when an error pattern appears in application logs, a client creates a {{c1::metric filter}} on the log group that turns matching log events into a CloudWatch metric.",
+   "back": "A metric filter. It defines the terms and patterns to look for in log data and turns matches into a metric, which can be graphed or used for an alarm.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0609",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS CloudFormation"
+   ],
+   "type": "cloze",
+   "front": "To make AWS CloudFormation roll a stack update back automatically when a CloudWatch alarm goes into the ALARM state, a client configures {{c1::rollback triggers}}.",
+   "back": "Rollback triggers. CloudFormation monitors the named alarms during the update and for a monitoring period after it, and rolls the stack back if any alarm goes to ALARM.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-rollback-triggers.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0612",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "cloze",
+   "front": "Applications connected to a secondary Region of an Amazon Aurora global database can send writes without their own routing logic by using {{c1::write forwarding}}.",
+   "back": "Write forwarding. The secondary cluster forwards the write statements to the primary cluster, which runs them, and Aurora then replicates the changes to all secondary clusters.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-write-forwarding.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0614",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "basic",
+   "front": "A client's alarm on average response time never fires, yet 1 percent of its users see very slow pages. Should the alarm use the average statistic or a percentile statistic?",
+   "back": "A percentile statistic, such as the 99th percentile. An average hides a slow tail, while a high percentile shows the response time that the slowest users experience.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0615",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "basic",
+   "front": "A client adds Aurora Replicas in other Availability Zones. Does that make the data itself more durable, or does it improve something else?",
+   "back": "It improves availability, not durability. The cluster volume already keeps copies of the data across Availability Zones, and a replica in another zone gives failover a ready instance to promote.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0616",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "cloze",
+   "front": "To launch a replacement Spot Instance proactively when an existing one is at elevated risk of interruption, a client turns on {{c1::Capacity Rebalancing}} for the Auto Scaling group.",
+   "back": "Capacity Rebalancing. Auto Scaling receives the rebalance recommendation and tries to replace the at-risk Spot Instance before it is interrupted.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-capacity-rebalancing.html"
    ],
    "alternatives": []
   },
@@ -13887,6 +14270,28 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0618",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "type": "scenario",
+   "front": "A client's Aurora MySQL cluster had a bad table change, and it wants the cluster back at its state from a few minutes earlier. Which feature fits best?",
+   "back": "Backtrack. It moves the cluster to a chosen earlier time in place and quickly, without creating a new cluster. It is available for Aurora MySQL.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Managing.Backtrack.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A point-in-time restore of the cluster",
+     "note": "Restores the data to the chosen time as a new DB cluster, so the client must repoint its application to the new cluster.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0619",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13901,6 +14306,28 @@
     "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
    ],
    "alternatives": []
+  },
+  {
+   "id": "saa-card-0622",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's packaged application needs operating system and database environment access to customize its database, but the client still wants automated backups and managed failover. What should it use?",
+   "back": "Amazon RDS Custom. It lets the client access and customize the database environment and operating system, which suits legacy, custom and packaged applications, while RDS automates the management tasks.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A self-managed database on Amazon EC2",
+     "note": "Gives full control of the operating system and database, but the client builds and runs the backups, patching and failover itself.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"
+    }
+   ]
   }
  ]
 }

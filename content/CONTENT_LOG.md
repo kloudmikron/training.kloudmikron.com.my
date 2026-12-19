@@ -1199,3 +1199,34 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 12 changed cards: reject 0, review 0, ok 12.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
 - Counts: published 577 questions and 565 cards.
+## Batch R re-review (issue #72) - Verity, 2026-12-20
+- Re-reviewed the 41 items Quill fixed in 6802a72. I opened every cited page (all HTTP 200) and checked each claim against the page text, then searched the published bank for each item's answer.
+- Published (reviewer verity, 2026-12-20): saa-d1-0198, saa-d2-0274, 0285, 0293; cards 0529, 0585, 0586, 0587, 0589, 0590, 0591, 0592, 0595, 0597, 0599, 0601, 0603, 0604, 0605, 0607, 0608, 0609, 0612, 0614, 0615, 0616, 0618, 0622.
+- Source-only edits before publishing (wording unchanged):
+  - 0585: added aws-regions-availability-zones.html ("Each Region is designed to be isolated from the other Regions"); the cited pages did not say it.
+  - 0591: added the whitepaper's business-continuity-plan-bcp.html, which defines RTO and RPO; the cited page did not.
+  - 0615: added Concepts.AuroraHighAvailability.html (a reader takes over as primary at failover); StorageReliability.html covers only durability.
+  - 0622: the alternative's source was EC2 concepts.html, which says nothing about databases. Replaced with rds-custom.html, whose table shows that on EC2 the customer owns backups, high availability and patching.
+- Quill's flags: 0614 passes (cloudwatch_concepts.html: "If you monitor the average, this can hide anomalies", then percentiles). 0622 passes after the source swap. 0603 passes (servicequotas intro: quotas are maximum values; ec2-capacity-reservations.html: reserve capacity in a specific AZ). It complements published saa-d2-0117 and gives none of its options away. Its answer matches published card 0450 on a different decision (risk). 0261 is held (below).
+- Held as draft, each with its fix:
+  - saa-d2-0261: near-duplicate of published saa-d3-0121 (same stem: "detect fraud rings by finding accounts that share devices, addresses and phone numbers across several hops of connections" → Neptune). saa-d3-0107 and cards 0030, 0124 and 0323 also test Neptune for connected data. Fix: rewrite on a 2.1.s7 purpose-built service that no published item answers (not Neptune, OpenSearch, Polly, Textract or Transcribe). Amazon Keyspaces for an existing Apache Cassandra workload is open in 2.1.s7.
+  - card 0512: duplicate of published card 0162 (internal load balancer: "nodes have only private IP addresses, so only clients with access to the VPC"). Fix: rewrite on a 1.2.s2 decision not answered by d1-0126, 0149, 0161, 0218, 0219 or cards 0157, 0162, 0275, 0320, 0511.
+  - card 0583: gives away published saa-d3-0132 (complex joins for dashboards → Redshift) and saa-d4-0007. Fix: rewrite on another 2.1.s7 decision (see 0261, but not the same service).
+  - card 0594: duplicates published saa-d2-0179 (most receives empty, cost → long polling). Batch Q card 0560, which Quill is rewriting on batch-t, also aims at long polling. Fix: rewrite on a 2.2.k5 point that 0179, 0211 and 0271 don't answer.
+  - card 0596: typed basic but not asked as a choice. Facts are right (health-checks-creating-values.html: first 5,120 bytes; "an additional charge applies"). Fix: front ends "Should the health check rely on the HTTP status code, or use string matching?"
+  - card 0600: gives away published saa-d2-0233 and saa-d1-0113 (ALB authenticate-cognito action). Fix: rewrite on a 2.2.k8 point those don't answer.
+  - card 0610: gives away published saa-d2-0119 (same bullet 2.2.s1; option b is a Systems Manager Automation runbook), and the front's word "runbook" names it. Fix: rewrite on another 2.2.s1 point.
+  - card 0611: gives away published saa-d2-0147 and saa-d2-0278 (both → least outstanding requests). Fix: rewrite on another 2.2.s2 point.
+  - card 0613: gives away published saa-d2-0251 (backlog per instance, target tracking); d3-0012 and d3-0165 say the same. Fix: rewrite on another 2.2.s3 point (not Synthetics, d2-0158).
+  - card 0620: the alternative does not meet the front as written. The front requires backups "in a separate AWS account", but a logically air-gapped vault is created in the account and only shared through AWS RAM. Fix: front says "where a compromise of the production account cannot delete them" without the separate-account clause. The note says the vault has Vault Lock in compliance mode and can be shared through AWS RAM for restores from another account (logicallyairgappedvault.html).
+  - card 0621: duplicate of published card 0136 (SMB shares joined to Active Directory with no servers → FSx for Windows File Server). Fix: rewrite on another 2.2.s7 point.
+  - card 0623: gives away published saa-d3-0101 (camera video → Kinesis Video Streams). Fix: rewrite on another 2.2.s8 point.
+  - card 0624: duplicates published saa-d3-0147 (existing Spark and Hadoop jobs, less cluster management → Amazon EMR). Fix: rewrite on another 2.2.s8 point.
+- Session Manager banner: session-manager.html says "The Session Manager legacy page will be deprecated on December 31, 2026. Session Manager capabilities are now part of the Systems Manager unified console experience. You will still be able to start sessions, view history, and manage preferences." Only the legacy console page is going away, not Session Manager. No change is needed. For reference, the published items that cite it are saa-d1-0161 and cards 0131, 0461 and 0557.
+- Checks:
+  - content:bundle wrote 597 published cards and 619 published questions.
+  - content:check (links on): 0 errors, 4 warnings (3 bullets under the question minimum, 23 under the concept-card minimum, 22 with unequal counts, and 9 published Batch Q scenario cards with no alternatives, unchanged here).
+  - content:nearcopy: reject 0, review 0, ok 622.
+  - Card adapter near-copy on the 36 changed cards: reject 0, review 0, ok 36.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Counts: published 619 questions and 597 cards (was 615 and 573).
