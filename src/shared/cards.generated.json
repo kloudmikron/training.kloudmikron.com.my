@@ -13133,6 +13133,22 @@
    ]
   },
   {
+   "id": "saa-card-0539",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "scenario",
+   "front": "A client's REST API on Amazon API Gateway receives many malformed requests that are missing required parameters or send invalid JSON. It wants these rejected before the backend is called. What should it enable?",
+   "back": "Request validation on the API methods, with required parameters and a JSON schema for the body. API Gateway returns a 400 error for an invalid request and does not call the backend.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0540",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13221,6 +13237,45 @@
    ]
   },
   {
+   "id": "saa-card-0544",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "scenario",
+   "front": "A client wants its origin to tell Amazon CloudFront how long each response may stay cached, without changing the distribution for every file type. What should the origin send?",
+   "back": "A Cache-Control header, such as max-age or s-maxage, or an Expires header. CloudFront uses it with the minimum, maximum and default TTL of the cache policy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0546",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon ECS",
+    "AWS Systems Manager"
+   ],
+   "type": "scenario",
+   "front": "A client wants to run the same container image in development and production on Amazon ECS, with environment-specific, non-secret settings kept outside the image. What should it use?",
+   "back": "AWS Systems Manager Parameter Store parameters for each environment, referenced in the task definition. The task gets the values at start, and the image does not change.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-ssm-paramstore.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Plain environment variables in a task definition for each environment",
+     "note": "Works, but the values are written into the task definition itself, so a changed value needs a new task definition revision. With Parameter Store the task definition holds only a reference.",
+     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0547",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13265,22 +13320,6 @@
    ]
   },
   {
-   "id": "saa-card-0549",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon EC2 Auto Scaling"
-   ],
-   "type": "cloze",
-   "front": "The default cooldown period of an Amazon EC2 Auto Scaling group is {{c1::300}} seconds. It stops a simple scaling policy from launching or ending more instances before the effect of the last action shows.",
-   "back": "300 seconds (5 minutes). The cooldown applies to simple scaling policies. Manual scaling does not wait for it unless a CLI or SDK call asks to honor it.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"
-   ],
-   "alternatives": []
-  },
-  {
    "id": "saa-card-0550",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13323,24 +13362,6 @@
      "source": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html"
     }
    ]
-  },
-  {
-   "id": "saa-card-0552",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon CloudFront",
-    "AWS Lambda"
-   ],
-   "type": "basic",
-   "front": "In which AWS Region must you create a Lambda@Edge function for Amazon CloudFront?",
-   "back": "US East (N. Virginia), us-east-1. CloudFront replicates the function to edge locations around the world.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-add-triggers.html",
-    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-how-it-works-tutorial.html"
-   ],
-   "alternatives": []
   },
   {
    "id": "saa-card-0553",
@@ -13409,18 +13430,35 @@
    ]
   },
   {
-   "id": "saa-card-0556",
+   "id": "saa-card-0557",
    "exam": "SAA-C03",
    "domain": "d2",
    "services": [
-    "Elastic Load Balancing (ELB)"
+    "AWS Systems Manager",
+    "Amazon EC2"
    ],
-   "type": "basic",
-   "front": "What is the default deregistration delay of an Elastic Load Balancing target group, and what does it do?",
-   "back": "300 seconds. A target that is being deregistered stays in the draining state so in-flight requests can finish before the load balancer stops sending it traffic.",
+   "type": "scenario",
+   "front": "A client's administrators need a shell on EC2 instances in a private subnet, with no inbound ports open, no key pairs to manage and a log of each session. What should it use?",
+   "back": "AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs.",
    "hint": null,
    "sources": [
-    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0558",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's application tier opens so many connections that its Amazon RDS database runs short of connections during spikes. The client wants a managed way to pool and share them. What should it add?",
+   "back": "Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
    ],
    "alternatives": []
   },
@@ -13447,18 +13485,18 @@
    ]
   },
   {
-   "id": "saa-card-0560",
+   "id": "saa-card-0561",
    "exam": "SAA-C03",
    "domain": "d2",
    "services": [
-    "Amazon SQS"
+    "AWS Lambda"
    ],
-   "type": "basic",
-   "front": "What is the maximum wait time for Amazon SQS long polling?",
-   "back": "20 seconds. Setting ReceiveMessageWaitTimeSeconds above 0 turns on long polling and cuts empty responses.",
+   "type": "scenario",
+   "front": "A client has twenty AWS Lambda functions that all use the same large third-party library and shared helper code. It wants to avoid packaging them into every function. What should it use?",
+   "back": "A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version.",
    "hint": null,
    "sources": [
-    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+    "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
    ],
    "alternatives": []
   },
@@ -13485,6 +13523,22 @@
    ]
   },
   {
+   "id": "saa-card-0564",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon FSx"
+   ],
+   "type": "scenario",
+   "front": "A client has Windows and Linux servers that must share the same data, with the Windows servers using SMB and the Linux servers using NFS. What should it use?",
+   "back": "Amazon FSx for NetApp ONTAP. It supports NFS, SMB and iSCSI on the same file system.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0565",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13507,38 +13561,6 @@
    ]
   },
   {
-   "id": "saa-card-0567",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon Aurora"
-   ],
-   "type": "cloze",
-   "front": "An Amazon Aurora DB cluster can have up to {{c1::15}} Aurora Replicas in addition to its writer instance.",
-   "back": "15 Aurora Replicas, spread across Availability Zones in the Region. They share the cluster storage volume with the writer.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"
-   ],
-   "alternatives": []
-  },
-  {
-   "id": "saa-card-0568",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon RDS"
-   ],
-   "type": "basic",
-   "front": "Which Amazon CloudWatch metric shows how far an Amazon RDS for MySQL read replica is behind its source DB instance?",
-   "back": "ReplicaLag. It is measured in seconds, and an alarm on it warns when reads may return old data.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html"
-   ],
-   "alternatives": []
-  },
-  {
    "id": "saa-card-0569",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13559,22 +13581,6 @@
      "source": "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
     }
    ]
-  },
-  {
-   "id": "saa-card-0570",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "AWS Step Functions"
-   ],
-   "type": "cloze",
-   "front": "An AWS Step Functions Express workflow can run for at most {{c1::five minutes}}, while a Standard workflow can run for up to {{c2::one year}}.",
-   "back": "Five minutes for Express and one year for Standard. Express fits high-volume, short work and Standard fits long-running, auditable work.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
-   ],
-   "alternatives": []
   },
   {
    "id": "saa-card-0571",
@@ -13643,22 +13649,6 @@
      "source": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
     }
    ]
-  },
-  {
-   "id": "saa-card-0574",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon EC2 Auto Scaling"
-   ],
-   "type": "basic",
-   "front": "What does the health check grace period of an Amazon EC2 Auto Scaling group do, and what is its default?",
-   "back": "It gives a new instance time to start before Auto Scaling checks its health, so that an instance still booting is not replaced. The default is 300 seconds in the console and 0 seconds (off) with the AWS CLI or an SDK.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html"
-   ],
-   "alternatives": []
   },
   {
    "id": "saa-card-0576",
@@ -13746,22 +13736,6 @@
    "alternatives": []
   },
   {
-   "id": "saa-card-0580",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "AWS Lambda"
-   ],
-   "type": "cloze",
-   "front": "The ephemeral storage (/tmp) of an AWS Lambda function can be configured from 512 MB up to {{c1::10,240 MB}}.",
-   "back": "10,240 MB (10 GB). The storage is temporary and is not shared between execution environments.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"
-   ],
-   "alternatives": []
-  },
-  {
    "id": "saa-card-0581",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13774,6 +13748,22 @@
    "hint": null,
    "sources": [
     "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0582",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's application makes many small, frequent requests to Amazon S3 and needs consistent single-digit millisecond latency. Which S3 storage class should it use?",
+   "back": "S3 Express One Zone. It stores data in one Availability Zone in a directory bucket and is built for single-digit millisecond access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html"
    ],
    "alternatives": []
   }
