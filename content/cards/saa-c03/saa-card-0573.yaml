@@ -12,8 +12,8 @@ alternatives:
   - answer: "Simple scaling policies, each with its own alarm and adjustment"
     note: "Works, but a policy waits for its cooldown before the next one acts, so the group reacts more slowly to a big breach."
     source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

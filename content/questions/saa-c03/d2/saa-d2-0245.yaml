@@ -11,7 +11,7 @@ caseStudyId: null
 stem: "A company runs Amazon RDS for PostgreSQL as a Multi-AZ DB instance deployment. The standby cannot serve reads, and failovers take about a minute. The company wants to serve read traffic from replicas in other Availability Zones and shorten failovers, without moving to another engine. Which solution meets these requirements?"
 options:
   - id: "a"
-    text: "Convert to a Multi-AZ DB cluster deployment and send reads to the reader endpoint"
+    text: "Migrate to a Multi-AZ DB cluster deployment and send reads to the reader endpoint"
   - id: "b"
     text: "Add a cross-Region read replica and send reads to it"
   - id: "c"
@@ -32,9 +32,9 @@ tags:
   - "multi-az-db-cluster"
   - "read-replicas"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

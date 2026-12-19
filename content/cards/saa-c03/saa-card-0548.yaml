@@ -12,8 +12,8 @@ alternatives:
   - answer: "An AWS Lambda function in the source account that calls PutEvents on the other account's bus"
     note: "Works, but the client must write and run the forwarding code, and the target bus still needs a policy that allows it."
     source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

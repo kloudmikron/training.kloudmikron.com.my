@@ -12,8 +12,8 @@ alternatives:
   - answer: "Blue/green deployments with AWS CodeDeploy and alarm-based rollback"
     note: "Works, but it adds a CodeDeploy application, a second target group and alarms to set up."
     source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

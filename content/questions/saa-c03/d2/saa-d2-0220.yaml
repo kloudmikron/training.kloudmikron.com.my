@@ -30,14 +30,15 @@ whyWrong:
   e: "An internal-only endpoint is reachable only from inside the VPC or from connected networks. Partners on the internet could not reach it."
 sources:
   - "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html"
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-sftp.html"
 tags:
   - "transfer-family"
   - "vpc-endpoint"
   - "elastic-ip"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

@@ -944,3 +944,24 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch Q), ok 579.
   - Card adapter near-copy on the 44 new cards: reject 0, review 0, ok 44.
   - npm test: 198 passed in 16 files with --testTimeout=20000.
+
+## Batch Q review (issue #72) - Verity, 2026-12-19
+- Result: 41 questions and 32 cards published (reviewer verity, reviewedAt 2026-12-19). Held as draft: 3 questions and 12 cards.
+- Reviewer edits:
+  - Wording: saa-d2-0217 whyWrong a (REST APIs also have JWT and Lambda authorizers), saa-d2-0245 ("Migrate to"), saa-card-0549 (cooldown applies to simple scaling), saa-card-0563 (gp3 maximum is 80,000 IOPS), saa-card-0574 (300 s default in the console, 0 in the CLI and SDK).
+  - Lambda timeout: saa-d2-0247, 0255 and 0256 no longer say 15 minutes. The Lambda timeout page now gives 1,800 s (30 minutes).
+  - Sources added or replaced: saa-d2-0220 (create-server-sftp: public endpoints cannot use security groups), 0225 (Scheduler schedule types), 0227 (RDS storage autoscaling page), 0240 (Lambda VPC, no public IP), 0250 and 0257 (the whitepaper redirects to the Serverless Lens, so it is replaced with API Gateway, DynamoDB and CloudFront pages), 0253 (Kinesis extended retention), saa-card-0552 (Lambda@Edge, us-east-1), saa-card-0577 (Fargate gpu not valid).
+- Held, with fix:
+  - saa-d2-0238: an Amazon MQ broker's deployment mode cannot be changed (UpdateBroker has no deploymentMode), and the cited page redirects to the guide root. Clients also need the failover URL. Fix: create a new active/standby broker and update the clients' failover URL; cite amazon-mq-broker-architecture.html.
+  - saa-d2-0242: same test point as published saa-d2-0129 (instance store for scratch data). Fix: rewrite to a different 2.1.k13 point.
+  - saa-d2-0246: same test point as published saa-d2-0114 (Aurora reader endpoint). Fix: rewrite to a different 2.1.k15 point.
+  - Cards whose alternative fails the front, per its own note (fix: replace or remove the alternative): 0539, 0544, 0545, 0557, 0558, 0561, 0564, 0566, 0575 (a DLQ gets the event only, without response details), 0582 (FSx for Lustre is not an S3 storage class, and the source redirects).
+  - saa-card-0546: the note's drawback (a task definition per environment) also applies to Parameter Store. Fix: correct the contrast or the front.
+  - saa-card-0562: the cloze says 15 minutes. Fix: 30 minutes (1,800 s).
+- Risks: published saa-d2-0132 and a few others still say 15 minutes for Lambda. Close overlaps accepted: 0248/0201, 0228/0126, 0225/0163, 0235/0186, 0220/card-0017, card-0570/card-0071 and 0330, card-0560/0179. 0250's answer hints at 0257's option d.
+- Checks:
+  - content:check (links on): 0 errors, 4 warnings (5 bullets under the question minimum, 28 under the card minimum, 28 with unequal counts, and scenario cards 0579 and 0581 have no alternatives, which Quill removed on purpose).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O), ok 579.
+  - Card adapter near-copy on the 44 Batch Q cards: reject 0, review 0, ok 44.
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.
+- Counts: published 575 questions and 547 cards (was 534 and 515).

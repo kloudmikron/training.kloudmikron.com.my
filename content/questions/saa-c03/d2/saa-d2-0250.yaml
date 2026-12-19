@@ -28,15 +28,16 @@ whyWrong:
   c: "EC2 instances and an RDS database run and cost money while idle, and the company must patch and scale the instances."
   d: "ECS tasks on EC2 instances need a cluster of instances that the company manages, and an Aurora cluster has a cost while idle."
 sources:
-  - "https://docs.aws.amazon.com/whitepapers/latest/serverless-multi-tier-architectures-api-gateway-lambda/introduction.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadWriteCapacityMode.html"
 tags:
   - "serverless"
   - "three-tier"
   - "dynamodb"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

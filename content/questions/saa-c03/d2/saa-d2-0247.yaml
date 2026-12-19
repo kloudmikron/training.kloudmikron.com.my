@@ -23,7 +23,7 @@ correct:
   - "b"
 explanation: "A Distributed Map state reads items directly from an S3 bucket and runs a child workflow for each item with high concurrency, and it reports the combined result. It fits large-scale parallel processing with little code."
 whyWrong:
-  a: "A Lambda function that lists and fans out would take custom code, and it would hit its 15-minute limit on a large bucket."
+  a: "A Lambda function that lists and fans out would take custom code, and it could hit the function timeout on a large bucket."
   c: "A script on an instance adds a server and custom code, and the queue offers no overall workflow status."
   d: "A Parallel state runs a fixed set of branches that are defined in the workflow, so it cannot fan out over millions of items that are read at run time."
 sources:
@@ -33,9 +33,9 @@ tags:
   - "distributed-map"
   - "parallel-processing"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-19"
-reviewedAt: null
+reviewedAt: "2026-12-19"
 examGuideVersion: "1.1"

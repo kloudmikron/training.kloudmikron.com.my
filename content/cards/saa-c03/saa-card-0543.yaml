@@ -12,8 +12,8 @@ alternatives:
   - answer: "Update the cache on every write to the database (write-through)"
     note: "Keeps the cache fresh, but it stores data that may never be read and adds work to every write."
     source: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19
