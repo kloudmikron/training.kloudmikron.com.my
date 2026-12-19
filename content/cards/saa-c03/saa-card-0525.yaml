@@ -1,0 +1,19 @@
+id: saa-card-0525
+deck: "SAA-C03/d1/AWS Config"
+bullet: "1.3.s1"
+type: scenario
+front: "A client wants an email each time a resource changes from compliant to noncompliant for an AWS Config rule. What should it set up?"
+back: "An Amazon EventBridge rule that matches the Config Rules Compliance Change event and sends it to an Amazon SNS topic that has the team's email subscribed. Only the change in compliance state triggers an email."
+hint: null
+services: ["AWS Config", "Amazon EventBridge", "Amazon SNS"]
+sources: ["https://docs.aws.amazon.com/config/latest/developerguide/monitor-config-with-cloudwatchevents.html"]
+compares: []
+alternatives:
+  - answer: "The SNS topic in the AWS Config delivery channel"
+    note: "Works without EventBridge, but the topic receives all AWS Config notifications, such as every configuration change, not only compliance changes."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/notifications-for-AWS-Config.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

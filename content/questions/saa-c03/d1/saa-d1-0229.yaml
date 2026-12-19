@@ -1,0 +1,43 @@
+id: "saa-d1-0229"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.k3"
+services:
+  - "Amazon Macie"
+  - "Amazon EventBridge"
+  - "Amazon SNS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uses Amazon Macie to find sensitive data in Amazon S3 buckets. The security team must receive an email within minutes after Macie reports a new sensitive data finding. The company does not want to poll Macie or write custom code. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create an Amazon EventBridge rule that matches Macie findings and sends them to an Amazon SNS topic that the team subscribes to"
+  - id: "b"
+    text: "Create an AWS Config rule that marks a bucket noncompliant when Macie finds sensitive data, and send the result by email"
+  - id: "c"
+    text: "Turn on AWS CloudTrail data events for the buckets and create an alarm on GetObject calls"
+  - id: "d"
+    text: "Create an AWS Lambda function that calls the Macie API every minute and publishes new findings to an Amazon SNS topic"
+correct:
+  - "a"
+explanation: "Macie automatically publishes sensitive data findings to Amazon EventBridge as events. An EventBridge rule can match these events and send them to an Amazon SNS topic, which emails the subscribed team within minutes. No polling or custom code is needed."
+whyWrong:
+  b: "AWS Config rules evaluate resource configuration. They do not read Macie findings, so no rule can mark a bucket noncompliant because of them."
+  c: "CloudTrail data events record who read objects. They do not show whether an object holds sensitive data."
+  d: "This polls the Macie API and needs custom code, which the company does not want to run."
+sources:
+  - "https://docs.aws.amazon.com/macie/latest/user/findings-monitor.html"
+  - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+tags:
+  - "macie"
+  - "eventbridge"
+  - "findings"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

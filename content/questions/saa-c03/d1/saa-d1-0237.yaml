@@ -1,0 +1,43 @@
+id: "saa-d1-0237"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s3"
+services:
+  - "AWS Site-to-Site VPN"
+  - "AWS Direct Connect"
+  - "Amazon VPC"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company's office network reaches workloads in a VPC across the public internet. Security now requires every packet between the office and the VPC to be encrypted, and the company does not want to order any new physical circuit. Which solution meets this need?"
+options:
+  - id: "a"
+    text: "Set up an AWS Site-to-Site VPN with IPsec tunnels between the office and the VPC"
+  - id: "b"
+    text: "Order an AWS Direct Connect connection with a private virtual interface"
+  - id: "c"
+    text: "Configure a VPC peering connection with the office network"
+  - id: "d"
+    text: "Attach the VPC to an AWS Transit Gateway and route the office traffic through it"
+correct:
+  - "a"
+explanation: "AWS Site-to-Site VPN builds IPsec tunnels over the internet between the office and the VPC. The tunnels encrypt the traffic in transit and run over the existing internet connection, so no new circuit is needed."
+whyWrong:
+  b: "AWS Direct Connect does not encrypt traffic in transit by default, and it needs a new physical connection."
+  c: "VPC peering connects two VPCs. It cannot connect an office network to a VPC."
+  d: "A transit gateway routes traffic between attached networks. It does not encrypt traffic unless a VPN attachment is used."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+tags:
+  - "vpn"
+  - "encryption-in-transit"
+  - "hybrid"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

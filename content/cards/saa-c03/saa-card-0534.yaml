@@ -1,0 +1,19 @@
+id: saa-card-0534
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.s5"
+type: scenario
+front: "A client needs new objects in an Amazon S3 bucket copied to a bucket in a different AWS account in the same Region. What should it use?"
+back: "S3 Same-Region Replication, with the destination set to the bucket in the other account. New objects are copied asynchronously, with no Region change and no code."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"]
+compares: []
+alternatives:
+  - answer: "A scheduled S3 Batch Operations copy job"
+    note: "Copies a chosen list of objects, but it runs on a schedule that the client must manage, so new objects wait for the next run."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

@@ -2,7 +2,7 @@ id: saa-card-0490
 deck: "SAA-C03/d1/AWS Config"
 bullet: "1.1.s3"
 type: scenario
-front: "A client turns on AWS Config and wants AWS to define and maintain the role permissions the service needs, with no policy for the client to write. What should it use?"
+front: "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?"
 back: "The AWS Config service-linked role. It is predefined by AWS Config with the permissions the service needs, and only AWS Config can assume it, so the client writes no trust or permissions policy."
 hint: null
 services: ["AWS Config", "IAM"]
@@ -12,8 +12,8 @@ alternatives:
   - answer: "A custom IAM role that the client creates for AWS Config"
     note: "Allowed for the configuration recorder, and the client can tailor permissions, but it must keep the trust policy and permissions correct."
     source: "https://docs.aws.amazon.com/config/latest/developerguide/iamrole-permissions.html"
-status: draft
+status: published
 author: quill
-reviewer: null
+reviewer: verity
 createdAt: 2026-12-19
-reviewedAt: null
+reviewedAt: 2026-12-19

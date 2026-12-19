@@ -1,0 +1,42 @@
+id: "saa-d1-0244"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s7"
+services:
+  - "AWS Secrets Manager"
+  - "AWS Lambda"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores an API key for a third-party payment service in AWS Secrets Manager. The third party offers an API that creates a new key. A security policy requires the key to be rotated every 60 days, and the application must always read the current key from Secrets Manager. Which solution will meet these requirements with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Turn on automatic rotation for the secret on a 60-day schedule and use a custom AWS Lambda rotation function that calls the third-party API"
+  - id: "b"
+    text: "Turn on automatic rotation for the secret and choose the Secrets Manager template for Amazon RDS databases"
+  - id: "c"
+    text: "Move the key to AWS Systems Manager Parameter Store as a SecureString parameter, which rotates automatically every 60 days"
+  - id: "d"
+    text: "Create an Amazon EventBridge rule that reminds the team every 60 days to update the secret in the console"
+correct:
+  - "a"
+explanation: "Secrets Manager rotates a secret on a schedule by running a Lambda rotation function. For a third-party service, the company writes a custom function that creates the new key through the third-party API and updates the secret. The application keeps reading the current value from Secrets Manager."
+whyWrong:
+  b: "The template for Amazon RDS databases rotates database credentials. It cannot create a new key at the third-party payment service."
+  c: "Parameter Store does not rotate SecureString parameters automatically."
+  d: "A reminder still leaves the rotation as manual work, which can be missed and is not automatic rotation."
+sources:
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda.html"
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+tags:
+  - "secrets-manager"
+  - "rotation"
+  - "lambda"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

@@ -1,0 +1,19 @@
+id: saa-card-0535
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.s6"
+type: scenario
+front: "A client's shared Amazon S3 bucket is used by many teams, and each team must reach only its own prefix. The single bucket policy has become too large to manage. What should it implement?"
+back: "S3 access points, one for each team. Each access point has its own policy, so the access of one team is managed apart from the bucket policy and from the other teams."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html"]
+compares: []
+alternatives:
+  - answer: "An IAM policy on each team's role that allows only that team's prefix"
+    note: "Each team's access is kept in its own policy, so no single bucket policy grows, but the policies are spread over many roles and cross-account teams still need the bucket policy."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

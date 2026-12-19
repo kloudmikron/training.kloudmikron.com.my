@@ -1,0 +1,45 @@
+id: "saa-d1-0227"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.k2"
+services:
+  - "AWS Backup"
+  - "Amazon S3"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company stores customer uploads in an Amazon S3 bucket that does not use versioning. A script recently deleted many objects by mistake. The company wants to use AWS Backup to restore the bucket to its state at any chosen time in the last 14 days. Which combination of steps will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Turn on S3 Versioning for the bucket"
+  - id: "b"
+    text: "Add a rule with continuous backups turned on to a backup plan and assign the bucket to the plan"
+  - id: "c"
+    text: "Turn on S3 Object Lock in compliance mode for the bucket with a 14-day retention period"
+  - id: "d"
+    text: "Turn on S3 Cross-Region Replication to a second bucket"
+  - id: "e"
+    text: "Turn on S3 server access logging for the bucket"
+correct:
+  - "a"
+  - "b"
+explanation: "AWS Backup requires S3 Versioning on a bucket before it can back the bucket up. A backup plan rule with continuous backups turned on records changes to the bucket, so the bucket can be restored to a chosen point in time within the retention period (up to 35 days). Both steps are needed."
+whyWrong:
+  c: "Object Lock protects object versions from deletion for a retention period. It does not create the continuous backups that AWS Backup needs for a point-in-time restore."
+  d: "Replication copies new objects to another bucket. It does not keep a history that can be restored to a chosen time with AWS Backup."
+  e: "Server access logging records requests to the bucket. It does not back up any data and cannot restore deleted objects."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html"
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html"
+tags:
+  - "aws-backup"
+  - "s3"
+  - "point-in-time"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

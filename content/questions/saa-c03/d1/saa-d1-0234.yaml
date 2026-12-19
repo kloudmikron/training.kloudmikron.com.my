@@ -1,0 +1,45 @@
+id: "saa-d1-0234"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s2"
+services:
+  - "Amazon RDS"
+  - "AWS KMS"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company runs an Amazon RDS for MySQL DB instance that was created without encryption. A new policy requires the data at rest to be encrypted with a customer managed AWS KMS key. The company can accept a short maintenance window. Which combination of steps will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Create a snapshot of the DB instance and copy it with encryption turned on, specifying the KMS key"
+  - id: "b"
+    text: "Restore a new DB instance from the encrypted snapshot copy"
+  - id: "c"
+    text: "Modify the existing DB instance to turn on storage encryption with the KMS key"
+  - id: "d"
+    text: "Turn on Multi-AZ and fail over so that the new primary encrypts the data"
+  - id: "e"
+    text: "Turn on the rds.force_ssl parameter in the DB parameter group"
+correct:
+  - "a"
+  - "b"
+explanation: "An existing unencrypted DB instance cannot be changed to encrypted by modifying it. The company copies a snapshot of the instance with encryption turned on and a KMS key, then restores a new DB instance from the encrypted copy. The restored instance stores its data encrypted at rest."
+whyWrong:
+  c: "A DB instance cannot be modified to turn on encryption or to change its KMS key after it is created."
+  d: "A Multi-AZ standby uses the same encryption setting as the primary, so a failover does not encrypt an unencrypted instance."
+  e: "The rds.force_ssl parameter requires encrypted connections. It protects data in transit and does not encrypt the stored data."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html"
+tags:
+  - "rds"
+  - "kms"
+  - "encryption-at-rest"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

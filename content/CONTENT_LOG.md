@@ -870,6 +870,78 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - npm test: 198 passed. The first two runs each had a timeout in tests/worker/exams.test.ts ("scores all-or-nothing", 5000 ms limit). That test takes 3.9–4.6 s on both this bundle and the base bundle, so the timeout is from timing, not content.
 - Counts: published 514 questions and 503 cards (was 472 and 472).
 
+## Batch P — 2026-12-19, quill
+
+- Scope: issue #72, plan docs/BATCHES-CAP5.md, branch content/batch-p. 10 topics (1.3.k2, 1.3.k3, 1.3.k4, 1.3.s1 to 1.3.s7), each raised from 3 to 5 questions and 5 cards.
+- Added 20 draft questions (saa-d1-0226 to saa-d1-0245) and 20 draft scenario cards (saa-card-0519 to saa-card-0538), 2 of each per topic. All status draft, author quill, written from AWS documentation. Every item and every card alternative has an AWS source link.
+- Coverage CSV: target_questions and target_cards set to 5 for the 10 topics (UTF-8 with BOM kept, line endings kept). No topic stopped at 4.
+- Mix: 20 questions, 15 single and 5 multi-answer (25%). Difficulty 7 easy, 11 medium, 2 hard (35/55/10), so the hard share is under the 20% target in this batch.
+- Each new question tests a decision different from the topic's existing questions. Giveaway check against same-topic items done by hand (content:check does not implement it). Facts that could not be confirmed in the docs (for example an RDS maximum retention number and the S3 bucket policy size limit) are not stated in any item.
+- Near-copy: first run flagged saa-d1-0235 (reject, 0.44) and saa-d1-0237 (review, 0.35). Both were rewritten with a different scenario and wording, then re-checked.
+- Checks:
+  - content:check (links on): 0 errors, 2 warnings (published minimums, expected until Verity publishes).
+  - content:nearcopy on the 20 new questions: reject 0, review 0, ok 20. Whole bank: reject 0, review 1 (saa-d1-0222, the Batch O item already noted), ok 535.
+  - Card adapter near-copy on the 20 new cards: reject 0, review 0, ok 20.
+  - npm test: 197 passed, 1 timed out (tests/worker/exams.test.ts "scores all-or-nothing", 5.0 s default limit). That file passes 14 of 14 with --testTimeout=60000. It uses published questions only, so the drafts do not affect it.
+  - content:bundle: 472 published cards and 472 published questions (drafts are not bundled).
+- For Verity: check the S3 point-in-time restore wording in saa-d1-0227 (versioning plus continuous backup, up to 35 days); saa-d1-0233 (Security Hub CSPM needs AWS Config recording); saa-d1-0236 (ALB policy TLS13-1-2-2021-06 versus TLS13-1-3-2021-06); saa-d1-0241 (SSE-KMS replication opt-in and key permissions); saa-d1-0245 (on-demand rotation); cards 0537 (asymmetric key rotation by alias) and 0538 (ACM expiry event timing 45 and 30 days).
+
+## Batch P review (issue #72) — 2026-12-19, verity
+
+- Scope: branch content/batch-p, the Batch P drafts only (questions saa-d1-0226 to saa-d1-0245, cards saa-card-0519 to saa-card-0538, topics 1.3.k2 to 1.3.s7). Batch O held drafts left untouched.
+- Every cited AWS page (71 URLs) was opened and the claims were checked against its text. All returned HTTP 200 with a real page title. Two redirected and were updated to the current URL (object-lock-overview.html to object-lock.html in card-0522, alias-manage.html to kms-alias.html in card-0537).
+- Published (reviewer verity, reviewedAt 2026-12-19): all 20 questions and 12 cards (0520, 0521, 0523, 0524, 0525, 0527, 0530, 0532, 0533, 0534, 0536, 0537).
+- Quill's priority checks:
+  - saa-d1-0227: correct. s3-backups.html says "You must enable S3 Versioning", and continuous backups restore "to any point in time within the last 35 days".
+  - saa-d1-0233: answer correct, stem clarified. securityhub-setup-prereqs.html says that with both Security Hub CSPM and the newer Security Hub enabled, a service-linked recorder is created automatically. Only "Security Hub CSPM enabled without Security Hub" needs AWS Config turned on manually. Added "without the newer AWS Security Hub" to the stem and one sentence to the explanation.
+  - saa-d1-0236: correct. In the protocol table, TLS13-1-2-2021-06 is TLS 1.3 Yes, 1.2 Yes, 1.1 No, 1.0 No, and TLS13-1-3-2021-06 is TLS 1.3 only.
+  - saa-d1-0241: correct. "By default, Amazon S3 doesn't replicate objects that are encrypted with SSE-KMS", the rule must opt in with SourceSelectionCriteria and ReplicaKmsKeyID in the destination Region, and the role needs kms:Decrypt (source) and kms:Encrypt (destination).
+  - saa-d1-0245: correct. On-demand rotation works on customer managed symmetric keys "regardless of whether or not automatic key rotation is enabled", and the KMS key stays "the same logical resource".
+  - saa-card-0537: correct. rotate-keys.html says manual rotation (a new key, with applications or aliases changed) is the choice for asymmetric keys. The front no longer says "automatically or on demand", which named saa-d1-0245's answer.
+  - saa-card-0538: timing correct (daily events from 45 days before expiry for private and imported certificates and 30 days for public ones, changeable with PutAccountConfiguration), but held because of its alternative (see below).
+- Held cards (status draft), with exact fixes:
+  - saa-card-0519 (1.3.k2): by its own note, manual DB snapshots have no schedule and no automatic cleanup, so the alternative fails the front. The back also leans on saa-d1-0226's answer (an AWS Backup plan). Fix: use a workable alternative such as RDS automated backups with a backup window and retention period (USER_WorkingWithAutomatedBackups.html), and keep the back on schedule plus retention, not on tag assignment.
+  - saa-card-0522 (1.3.k3): by its own note, compliance mode stops the administrators from removing objects early, which the front requires. Fix: replace the alternative with a workable one, for example a bucket policy that denies s3:DeleteObject to everyone except the administrator role, with an S3 bucket-policy source.
+  - saa-card-0526 (1.3.s1): by its own note, a custom action needs a person to choose it, so it does not start "by itself". Fix: replace it with a sourced automatic alternative, for example AWS Config automatic remediation with a Systems Manager Automation document on an equivalent Config rule (config remediation docs).
+  - saa-card-0528 (1.3.s2): the front is a yes/no definition, and "Default encryption with SSE-KMS" is not another answer to it. Fix: make it a basic card, or reframe the front as a choice that SSE-KMS also meets.
+  - saa-card-0529 (1.3.s3): by its own note, a TCP listener passes the encrypted traffic through, so the targets need the certificate. The front rules this out. Fix: replace the alternative with one that ends TLS before the targets, for example an Application Load Balancer HTTPS listener, if the client can use HTTP(S).
+  - saa-card-0531 (1.3.s4): the front requires the client's own KMS key, so SSE-S3 does not answer it. Fix: use the alternative in create-kms-key-policy-for-cloudtrail.html, "If you create a KMS key in the CloudTrail console, CloudTrail adds the required KMS key policy for you", or make it a basic card.
+  - saa-card-0535 (1.3.s6): the alternative is the single large bucket policy that the front says is too large to manage. Fix: replace it with a workable alternative, for example an IAM policy on each team's role scoped to its prefix.
+  - saa-card-0538 (1.3.s7): by its own note, the Config rule acm-certificate-expiration-check "does not send a notice by itself", so it fails "told before ... expire". Fix: pair the rule with an EventBridge rule on its compliance-change event (monitor-config-with-cloudwatchevents.html), or use another sourced alternative. Also add "by default" to the 45/30-day timing in the back.
+- Edits (no answers or options changed in meaning):
+  - saa-d1-0233: stem and explanation clarified for Security Hub CSPM without the newer Security Hub (see above).
+  - saa-d1-0235, option d: "with the AWS Encryption SDK" changed to "on the client side". AWS Tools and SDKs is out of scope as a distractor (coverage CSV).
+  - Acronyms written in full: AMIs (0226), web ACL (0236), object ACL (0242), HSM (card 0524).
+  - Card fronts softened so that every alternative stays workable: 0524 "recover if one Availability Zone fails, ideally with no interruption", 0532 "ideally with a single KMS key ... What should it implement?", 0533 "ideally with a recovery point objective (RPO) of about 15 minutes", 0537 "which AWS KMS cannot rotate for it".
+  - saa-card-0527: the DataSync note now says it "copies data only when a task runs, not continuously" (scheduled tasks can repeat, so "does not keep the two in sync" was too strong).
+- Checked and correct: tag-based AWS Backup assignment and DLM for EBS only (0226), Lifecycle expiration (0228), Macie publishing findings to EventBridge (0229), BYOK import (0230), Encrypt's 4,096-byte limit and envelope encryption (0231), restricted-ssh triggers on configuration changes and periodically (0232), RDS encryption only through a new DB instance (0234), Bucket Key up to 99% fewer KMS requests (0235), Site-to-Site VPN IPsec and Direct Connect unencrypted by default (0237), kms:ViaService (0238), separate key administrator and key user statements (0239), RDS transaction logs to S3 every five minutes (0240), presigned URLs and Block Public Access (0242), aws:SourceVpce and gateway endpoints (0243), Lambda rotation (0244), and every card back.
+- Giveaway check against same-topic published items: no hold needed.
+- Risks:
+  - saa-d1-0234: RDS can now also encrypt by restoring with a KMS key directly, or through an encrypted read replica or blue/green deployment. None of these is an option, and copy plus restore is still documented, so a+b stays the only correct pair.
+  - saa-card-0537 states that asymmetric keys cannot rotate automatically, which helps rule out option a of published saa-d1-0179.
+  - saa-card-0530's alternative (CloudFront viewer protocol policy redirect) names published saa-d1-0154's answer. Accepted by precedent.
+  - Published card-0434 (S3 Versioning) hints at one of saa-d1-0227's two answers.
+  - Common acronyms (IAM, VPC, TCP, URL, AZ in Multi-AZ) stay bare, by precedent.
+- Checks:
+  - content:check (links on): 0 errors, 3 warnings. 2 bullets are under the question minimum, 19 under the concept-card minimum, and 18 have unequal question and card counts. The first run had 2 stale-bundle errors, and content:bundle fixed them.
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, the held Batch O item, 0.37), ok 535. Batch P questions: all ok.
+  - Card adapter near-copy on the 20 Batch P cards, rerun after the edits: reject 0, review 0, ok 20.
+  - npm test: 198 passed in 16 files on the first run (5 s default timeout, since the 20 s change is not on this branch yet).
+- Counts: published 534 questions and 515 cards (was 514 and 503).
+
+## Batch P card fixes (issue #72) — 2026-12-19, quill
+
+- Scope: branch content/batch-p, the 8 cards Verity held (saa-card-0519, 0522, 0526, 0528, 0529, 0531, 0535, 0538). All stay status draft.
+- 0519: alternative is now RDS automated backups (backup window, retention up to 35 days); the back no longer leans on saa-d1-0226.
+- 0522: alternative is a bucket policy that denies deletes to everyone except the administrator role (no retention period).
+- 0526: alternative is an EventBridge rule that starts a Lambda function which starts the runbook; the back now names the runbook as the direct EventBridge target.
+- 0528: reframed as an auditor scenario ("LEAST effort, what should it do?"), answer is to do nothing; alternative is default encryption with SSE-KMS.
+- 0529: no alternative that ends TLS at a Network Load Balancer and differs from the answer was found, so alternatives are now empty (as saa-card-0469).
+- 0531: front now asks how to make sure the key policy lets CloudTrail use the key; alternative is creating the key from the CloudTrail console.
+- 0535: alternative is an IAM policy on each team's role scoped to its prefix.
+- 0538: alternative is the Config rule plus an EventBridge rule on its compliance change event; back says "by default" for the 45/30-day timing.
+- Checks: content:bundle done; content:check (links on) 0 errors, 3 warnings (published minimums); content:nearcopy reject 0, review 1 (saa-d1-0222, held Batch O item), ok 535; card adapter near-copy on the 8 cards reject 0, review 0, ok 8; npm test 198 passed (run with --testTimeout=20000, the default 5 s timed out once in tests/worker/exams.test.ts).
+
 ## Batch O rework (2026-12-19, quill)
 
 - Reworked the 15 items Verity held; all stay draft (reviewer null), ids and createdAt kept.
@@ -913,3 +985,33 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 13 changed cards (.local/tmp/cardnc13): reject 0, review 0, ok 13.
   - npm test: 16 files, 198 tests passed (26.4 s).
 - Counts: published 515 questions and 514 cards (was 514 and 503).
+
+## Batch O final fixes (issue #72) — 2026-12-19, quill
+
+- Merged origin/content/batch-o (Verity's 4c0b24c) into content/batch-p. CONTENT_LOG conflict kept both entries; the generated bundles were rebuilt with content:bundle. The 3 items below stay draft and ship with Batch P.
+- saa-d1-0198 (1.1.s4): rewritten from scratch. New decision: Production and Sandbox OUs, each with its own SCP, so new accounts get the right guardrails when created in the OU. Distractors: per-account attachment, both SCPs at the root, IAM permissions boundaries. Sources: orgs_manage_ous.html ("attach a policy-based control to an OU, and all accounts within the OU automatically inherit the policy"), orgs_manage_policies_scps.html. Not answered by 0002, 0114, 0124, 0135, 0173, 0183, 0192, 0199.
+- saa-card-0490 (1.1.s3): front changed as Verity asked; back and alternative unchanged.
+- saa-card-0512 (1.2.s2): rewritten on a different decision: a database tier with no internet path in either direction, so private subnets with no internet gateway route and no NAT gateway route; alternative is a NAT gateway route with outbound security group rules (vpc-nat-gateway.html). Sources: configure-subnets.html ("a private subnet has no direct route to an internet gateway; resources need a NAT device to reach the internet"). No Session Manager or EC2 Instance Connect Endpoint. The pages do not spell out "route table with only the local route", so the card does not say that.
+- Checks: content:bundle done; content:check (links on) 0 errors, 3 warnings; content:nearcopy reject 0, review 0, ok 536; card adapter near-copy on cards 0490 and 0512 reject 0, review 0, ok 2; npm test --testTimeout=20000 16 files, 198 tests passed.
+
+## Batch P re-review (issue #72) — 2026-12-19, verity
+
+- Re-reviewed the 8 cards from 5e1c6fa and the 3 Batch O items from af118b6. Opened every cited AWS page (all HTTP 200). Published 8 cards; held 1 question and 2 cards as draft.
+- Published (reviewer verity, reviewedAt 2026-12-19): cards 0490, 0519, 0522, 0526, 0528, 0531, 0535, 0538.
+- Edits (meaning unchanged):
+  - 0519: added creating-a-backup-plan.html (backup frequency and retention in a rule) and USER_WorkingWithAutomatedBackups.BackupRetention.html ("between 0 and 35 days"); neither fact was on the cited pages.
+  - 0531: back "cannot create a trail that uses the key" changed to "cannot deliver log files encrypted with the key". The page says "the KMS key policy is not correctly configured for CloudTrail, CloudTrail cannot deliver logs".
+  - 0535: added example-walkthroughs-managing-access-example2.html for the alternative's claim that cross-account teams still need the bucket policy.
+- Quill's notes:
+  - 0538: accepted. The alternative is event-driven (Config Rules Compliance Change in monitor-config-with-cloudwatchevents.html), and its note says it fires on a compliance change, not daily.
+  - 0529: held. The 0469 precedent does not hold: 0469 was published with an alternative (6c0c598), and checks.ts makes a published scenario card with no alternatives a launch error. CONTENT_GUIDE section 7 requires alternatives on scenario cards.
+- Held as draft (3). Each fix is for Quill:
+  - saa-card-0529 (1.3.s3): no alternative. Fix: add "A TLS listener with a server certificate uploaded to IAM". Note: works the same, but the certificate is not renewed by ACM and its key size is not checked when attached. Source: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html ("import the certificate into ACM or upload the certificate to AWS Identity and Access Management (IAM)"; "the certificate key size and algorithm are not validated").
+  - saa-d1-0198 (1.1.s4): option a, the correct answer, says "create new accounts directly in the matching OU". orgs_manage_accounts_create.html says "Member accounts in an organization can only be created in the root of an organization. After you create a member account ... you can move it between OUs." Fix: option a "... attach one SCP to each OU, and move each new account into the matching OU"; stem "without extra steps after creation" changed to "without attaching policies to each account"; explanation "as soon as it is created in or moved to the OU" changed to "as soon as it is moved into the OU". Cite orgs_manage_accounts_create.html.
+  - saa-card-0512 (1.2.s2): still a same-topic giveaway. The back (private subnets with no internet gateway or NAT route) is the answer of published saa-d1-0126 (option b, "private subnets with no internet route") and the database part of saa-d1-0149's answer (isolated subnets). The alternative (NAT gateway plus security groups) rules out 0149 option c. Fix: rewrite on a 1.2.s2 decision not answered by d1-0126, 0149, 0161, 0218 or 0219 or cards 0157, 0275, 0320 or 0511, for example an internal (not internet-facing) Application Load Balancer in private subnets for an internal-only tier.
+- Checks:
+  - content:check (links on, after content:bundle): 0 errors, 3 warnings (1 bullet under the question minimum, 2 under the concept-card minimum, 3 with unequal counts).
+  - content:nearcopy: reject 0, review 0, ok 536.
+  - Card adapter near-copy on the 10 cards: reject 0, review 0, ok 10.
+  - npm test -- --testTimeout=20000: 16 files, 198 tests passed.
+- Counts: published 535 questions and 534 cards (was 535 and 526).

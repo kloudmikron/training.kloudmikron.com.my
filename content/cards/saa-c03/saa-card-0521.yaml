@@ -1,0 +1,19 @@
+id: saa-card-0521
+deck: "SAA-C03/d1/Amazon Macie"
+bullet: "1.3.k3"
+type: scenario
+front: "A client keeps employee IDs in a company-specific format in Amazon S3 and wants to find them as sensitive data. The managed data identifiers do not know this format. What should it implement?"
+back: "An Amazon Macie custom data identifier. The client defines a regular expression, and optionally keywords, for the ID format, and Macie includes it in its sensitive data discovery jobs."
+hint: null
+services: ["Amazon Macie", "Amazon S3"]
+sources: ["https://docs.aws.amazon.com/macie/latest/user/custom-data-identifiers.html"]
+compares: []
+alternatives:
+  - answer: "An AWS Lambda function that scans objects with a regular expression"
+    note: "Finds the IDs, but the client must write, run and maintain the scanning code and its schedule."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+status: published
+author: quill
+reviewer: verity
+createdAt: 2026-12-19
+reviewedAt: 2026-12-19

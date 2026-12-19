@@ -1,0 +1,42 @@
+id: "saa-d1-0233"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s1"
+services:
+  - "AWS Security Hub"
+  - "AWS Config"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company enabled AWS Security Hub CSPM, without the newer AWS Security Hub, and turned on the CIS AWS Foundations Benchmark standard in one account. After several days, the account shows no control findings. AWS Config has never been turned on in the account. Which solution will fix this problem?"
+options:
+  - id: "a"
+    text: "Turn on AWS Config in the Region and record the resource types that the enabled controls evaluate"
+  - id: "b"
+    text: "Turn on Amazon Inspector in the account and scan the Amazon EC2 instances"
+  - id: "c"
+    text: "Turn on Amazon GuardDuty in the account and wait for it to create findings"
+  - id: "d"
+    text: "Create an AWS CloudTrail trail that delivers logs to an Amazon S3 bucket"
+correct:
+  - "a"
+explanation: "Security Hub CSPM uses AWS Config rules to run most security checks. When Security Hub CSPM is used without the newer AWS Security Hub, it does not set up a configuration recorder itself. To receive control findings, AWS Config must be turned on in each Region where Security Hub CSPM is enabled, with resource recording for the resource types that the enabled controls evaluate."
+whyWrong:
+  b: "Amazon Inspector finds software vulnerabilities and network exposure. It does not supply the configuration data that Security Hub CSPM controls check."
+  c: "GuardDuty findings are threat detections. They do not make the CIS controls run."
+  d: "A CloudTrail trail keeps a record of API activity. It does not provide the AWS Config rules and recorder that the controls need."
+sources:
+  - "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-setup-prereqs.html"
+  - "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+tags:
+  - "security-hub"
+  - "config"
+  - "cis"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-19"
+reviewedAt: "2026-12-19"
+examGuideVersion: "1.1"

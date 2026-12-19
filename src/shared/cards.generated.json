@@ -12058,6 +12058,29 @@
    ]
   },
   {
+   "id": "saa-card-0490",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Config",
+    "IAM"
+   ],
+   "type": "scenario",
+   "front": "A client turns on AWS Config and wants the role the service uses to need as little upkeep as possible, ideally with no policy for the client to write. What should it use?",
+   "back": "The AWS Config service-linked role. It is predefined by AWS Config with the permissions the service needs, and only AWS Config can assume it, so the client writes no trust or permissions policy.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/using-service-linked-roles.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A custom IAM role that the client creates for AWS Config",
+     "note": "Allowed for the configuration recorder, and the client can tailor permissions, but it must keep the trust policy and permissions correct.",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/iamrole-permissions.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0491",
    "exam": "SAA-C03",
    "domain": "d1",
@@ -12675,6 +12698,437 @@
      "answer": "A cross-account IAM role in the client's account with Amazon S3 and AWS Glue permissions, which the partner assumes",
      "note": "Needs no Lake Formation setup, but the partner's queries run under the client's role, and access is controlled in IAM and S3 policies instead of table grants.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0519",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Backup",
+    "Amazon RDS"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon RDS database needs recovery points on a fixed schedule that are kept for a set time and then removed on their own. What should it implement?",
+   "back": "An AWS Backup plan with a backup rule that has a schedule and a retention setting, with the database assigned to it. AWS Backup creates the recovery points on schedule and deletes them when the retention ends.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html",
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "RDS automated backups",
+     "note": "Takes a daily backup in a backup window the client chooses and keeps it for a retention period of up to 35 days, then removes it on its own. It works for this database, but it covers RDS only and has no central plan across other services.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0520",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Backup",
+    "Amazon EFS"
+   ],
+   "type": "scenario",
+   "front": "A client's team deleted a single directory from a shared Amazon EFS file system that is backed up by AWS Backup. It wants to bring back only that directory. What should it do?",
+   "back": "Start an item-level restore from the AWS Backup recovery point and choose the directory. AWS Backup restores just the selected files or directories, so the rest of the file system is not touched.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A full restore to a new file system",
+     "note": "Brings back everything, but it creates a second file system and the team must copy the needed directory across and then clean up.",
+     "source": "https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0521",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon Macie",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client keeps employee IDs in a company-specific format in Amazon S3 and wants to find them as sensitive data. The managed data identifiers do not know this format. What should it implement?",
+   "back": "An Amazon Macie custom data identifier. The client defines a regular expression, and optionally keywords, for the ID format, and Macie includes it in its sensitive data discovery jobs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/macie/latest/user/custom-data-identifiers.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Lambda function that scans objects with a regular expression",
+     "note": "Finds the IDs, but the client must write, run and maintain the scanning code and its schedule.",
+     "source": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0522",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client wants objects in Amazon S3 protected from deletion for one year, but a small group of administrators must still be able to remove objects early when needed. What should it implement?",
+   "back": "S3 Object Lock in governance mode with a one-year retention period. Users who have the s3:BypassGovernanceRetention permission can override the lock, and everyone else cannot delete or overwrite the object version.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A bucket policy that denies deletes to everyone except the administrator role",
+     "note": "Blocks s3:DeleteObject and s3:DeleteObjectVersion for other users while the administrators can still delete, but it has no retention period, so the protection does not end after one year and is not tied to the age of each object.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0523",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "scenario",
+   "front": "A client must let a partner outside AWS verify digital signatures that the client creates, without ever handing over the private key. What should it implement?",
+   "back": "An asymmetric AWS KMS key used for signing. The public key can be downloaded and shared with the partner, and the private key never leaves AWS KMS unencrypted.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A key pair in an AWS CloudHSM cluster",
+     "note": "Gives the client its own dedicated hardware module, but it adds a cluster to run and pay for, which this need does not require.",
+     "source": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0524",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS CloudHSM"
+   ],
+   "type": "scenario",
+   "front": "A client's AWS CloudHSM cluster has a single hardware security module (HSM). The client wants the application to recover if one Availability Zone fails, ideally with no interruption. What should it do?",
+   "back": "Add HSMs to the cluster in other Availability Zones. The HSMs in a cluster are kept in sync, so the application can use any of them if one becomes unavailable.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cloudhsm/latest/userguide/clusters.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Restore a backup into a new cluster after a failure",
+     "note": "Recovers the keys, but it is a manual step that leaves the application without its HSM until the new cluster is ready.",
+     "source": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/backups.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0525",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Config",
+    "Amazon EventBridge",
+    "Amazon SNS"
+   ],
+   "type": "scenario",
+   "front": "A client wants an email each time a resource changes from compliant to noncompliant for an AWS Config rule. What should it set up?",
+   "back": "An Amazon EventBridge rule that matches the Config Rules Compliance Change event and sends it to an Amazon SNS topic that has the team's email subscribed. Only the change in compliance state triggers an email.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/config/latest/developerguide/monitor-config-with-cloudwatchevents.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "The SNS topic in the AWS Config delivery channel",
+     "note": "Works without EventBridge, but the topic receives all AWS Config notifications, such as every configuration change, not only compliance changes.",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/notifications-for-AWS-Config.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0526",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Security Hub",
+    "Amazon EventBridge",
+    "AWS Systems Manager"
+   ],
+   "type": "scenario",
+   "front": "A client wants an AWS Systems Manager Automation runbook to start by itself when AWS Security Hub CSPM reports a specific failed control. What should it set up?",
+   "back": "An Amazon EventBridge rule that matches the Security Hub CSPM finding for that control and has the Systems Manager Automation runbook as its target. Security Hub CSPM sends findings to EventBridge, so the fix starts automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-integration-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An EventBridge rule that starts an AWS Lambda function, which then starts the Automation runbook",
+     "note": "Also starts automatically on the same finding, but the client must write and maintain the function code to call the runbook, when EventBridge can target the runbook directly.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0527",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "scenario",
+   "front": "A client has an unencrypted Amazon EFS file system that now needs encryption at rest. What should it do?",
+   "back": "Create a new encrypted file system and replicate the data into it with EFS Replication. Encryption of an Amazon EFS file system cannot be changed after it is created, so the data has to move to a new encrypted file system.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "AWS DataSync",
+     "note": "Copies the data to a new encrypted file system, but it is a task that the client sets up and runs, and it copies data only when a task runs, not continuously.",
+     "source": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0528",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's auditor finds an Amazon S3 bucket with no encryption settings of its own. The client wants every new object encrypted at rest with the LEAST effort. What should it do?",
+   "back": "Nothing. Amazon S3 applies server-side encryption with Amazon S3 managed keys (SSE-S3) as the base level of encryption for every new object, so no setting is needed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Set the bucket default encryption to SSE-KMS",
+     "note": "Also encrypts every new object at rest, and suits a client that needs its own key, key policy control and AWS KMS logging, but it takes a key and a setting to manage and adds AWS KMS requests, so it is more effort.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0530",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "scenario",
+   "front": "A client's site is behind an Application Load Balancer, and visitors who open it on HTTP port 80 must be sent to HTTPS. What should it configure?",
+   "back": "A listener on port 80 with a rule that has a redirect action to HTTPS on port 443. The load balancer answers the HTTP request with a redirect, so no code is needed on the targets.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A CloudFront viewer protocol policy that redirects HTTP to HTTPS",
+     "note": "Works when the site is served through Amazon CloudFront, but it adds a distribution that the client may not otherwise need.",
+     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0531",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS",
+    "AWS CloudTrail"
+   ],
+   "type": "scenario",
+   "front": "A client wants to encrypt AWS CloudTrail log files with its own AWS KMS key. How should it make sure the key policy lets CloudTrail use the key?",
+   "back": "A statement that allows the cloudtrail.amazonaws.com service principal to use kms:GenerateDataKey*. Without it, CloudTrail cannot deliver log files encrypted with the key.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Create the key from the CloudTrail console when setting up the trail",
+     "note": "The console adds the required KMS key policy statements for the key it creates, so it works without writing the policy, but the client has less say in the key policy design than when it writes the statements itself.",
+     "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0532",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "scenario",
+   "front": "A client wants a role to decrypt only data that was encrypted for one specific customer, ideally with a single KMS key. What should it implement?",
+   "back": "A condition on the kms:EncryptionContext:context-key condition key in the policy statement. The role can then use the key only when the request carries the matching encryption context.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "One KMS key for each customer",
+     "note": "Gives each customer its own policy and audit trail, but the number of keys to create and manage grows with every customer.",
+     "source": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0533",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "scenario",
+   "front": "A client needs a copy of an Amazon EFS file system in another Region, kept up to date, ideally with a recovery point objective (RPO) of about 15 minutes. What should it use?",
+   "back": "EFS Replication. It copies the file system to a file system in the chosen Region, and the RPO is 15 minutes for most file systems.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/efs-replication.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An AWS Backup cross-Region copy",
+     "note": "Also gives a copy in another Region, but it works on a backup schedule, so the copy is only as recent as the last backup.",
+     "source": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0534",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client needs new objects in an Amazon S3 bucket copied to a bucket in a different AWS account in the same Region. What should it use?",
+   "back": "S3 Same-Region Replication, with the destination set to the bucket in the other account. New objects are copied asynchronously, with no Region change and no code.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A scheduled S3 Batch Operations copy job",
+     "note": "Copies a chosen list of objects, but it runs on a schedule that the client must manage, so new objects wait for the next run.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0535",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's shared Amazon S3 bucket is used by many teams, and each team must reach only its own prefix. The single bucket policy has become too large to manage. What should it implement?",
+   "back": "S3 access points, one for each team. Each access point has its own policy, so the access of one team is managed apart from the bucket policy and from the other teams.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "An IAM policy on each team's role that allows only that team's prefix",
+     "note": "Each team's access is kept in its own policy, so no single bucket policy grows, but the policies are spread over many roles and cross-account teams still need the bucket policy.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0536",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "A client's versioned Amazon S3 bucket keeps all old versions of overwritten objects, and storage cost is growing. It wants noncurrent versions removed 30 days after they are replaced. What should it configure?",
+   "back": "An S3 Lifecycle rule with a noncurrent version expiration action set to 30 days. S3 permanently deletes the older versions on its own, and the current version stays.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "A script that lists and deletes old versions",
+     "note": "Does the same job, but the client must write, schedule and maintain the code.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0537",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS KMS"
+   ],
+   "type": "scenario",
+   "front": "A client must rotate an asymmetric AWS KMS key, which AWS KMS cannot rotate for it. Its applications refer to the key by an alias. What should it do?",
+   "back": "Create a new KMS key, then update the alias to point to the new key. Applications that use the alias switch to the new key without a code change.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Update the key ID in each application",
+     "note": "Reaches the same result, but every application must be changed and deployed again.",
+     "source": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0538",
+   "exam": "SAA-C03",
+   "domain": "d1",
+   "services": [
+    "AWS Certificate Manager (ACM)",
+    "Amazon EventBridge",
+    "Amazon SNS"
+   ],
+   "type": "scenario",
+   "front": "A client wants its operations team to be told before its AWS Certificate Manager (ACM) certificates expire, using events and no polling. What should it set up?",
+   "back": "An Amazon EventBridge rule on the ACM Certificate Approaching Expiration event that sends to an Amazon SNS topic. ACM sends this event daily, by default starting 45 days before expiry for imported and private certificates and 30 days before for public ones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "The AWS Config rule acm-certificate-expiration-check with an EventBridge rule on its compliance change event",
+     "note": "Flags certificates that expire within a set number of days, and the EventBridge rule can send each change to an SNS topic, but it needs AWS Config recording and notifies when compliance changes, not daily.",
+     "source": "https://docs.aws.amazon.com/config/latest/developerguide/monitor-config-with-cloudwatchevents.html"
     }
    ]
   }
