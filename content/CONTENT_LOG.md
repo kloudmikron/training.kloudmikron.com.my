@@ -763,3 +763,4 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter on 0462 and 0469: reject 0, review 0, ok 2. Top score 0.138.
   - npm test: 197 passed.
 - Counts: 472 published questions and 471 published cards.
+- Third follow-up (2026-12-19): saa-card-0469 rewritten as a draft scenario card on Lambda connection reuse (connection created outside the handler, per Lambda best practices) with RDS Proxy as the sourced alternative. The max_user_connections alternative is removed because no AWS page states it keeps connections free for administrators.

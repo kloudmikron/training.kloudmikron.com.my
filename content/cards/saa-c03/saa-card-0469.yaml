@@ -2,18 +2,18 @@ id: "saa-card-0469"
 deck: "SAA-C03/d4/Amazon RDS"
 bullet: "4.3.k6"
 type: "scenario"
-front: "A shared database must keep connections free for administrators while an RDS Proxy pools application traffic. Which proxy setting limits what the proxy uses?"
-back: "MaxConnectionsPercent on the proxy target group. It caps the connections the proxy opens as a percentage of the database's max_connections setting."
+front: "A Lambda function opens a new database connection inside its handler on every invocation, and traffic spikes now exhaust the database's connection limit. What is the simplest code change?"
+back: "Create the database connection outside the handler. Warm invocations on the same execution environment then reuse it instead of opening a new one each time."
 hint: null
 services:
   - "Amazon RDS"
 sources:
-  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connections.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
 compares: []
 alternatives:
-  - answer: "A per-user connection limit on the application's database user, such as MySQL max_user_connections"
-    note: "Keeps the rest of the connections free for administrators, but it rejects extra connections instead of managing them at the proxy."
-    source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Reference.ParameterGroups.html"
+  - answer: "RDS Proxy between the function and the database"
+    note: "Pools and shares connections across many function instances with no code change to the connection logic, but it adds a proxy to configure and pay for."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
 status: "draft"
 author: "quill"
 reviewer: null
