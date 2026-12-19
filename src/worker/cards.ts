@@ -35,7 +35,23 @@ const DAY = 86_400_000;
 
 type StateRow = { card_id: string; due: number; state: number; stability: number; suspended: number; fsrs: string; first_reviewed_at: number | null };
 type SessionRow = { id: string; deck: string; queue: string; total: number; done: number; created_at: number; updated_at: number };
-type Settings = { newPerDay: number; timeZone: string };
+type Settings = { newPerDay: number; timeZone: string; excludedServices: string[] };
+
+/** Every service name that has cards: the only names a user can leave out. */
+const knownServices = new Set(bundle.cards.flatMap((card) => card.services));
+const MAX_EXCLUDED = 300;
+
+/** Decision 0025: a card is out of study when any of its services is excluded. */
+const excluded = (card: BundleCard, set: Settings) => set.excludedServices.length > 0 && card.services.some((s) => set.excludedServices.includes(s));
+
+function parseExcluded(raw: string | null | undefined): string[] {
+  try {
+    const v: unknown = JSON.parse(raw ?? "[]");
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && knownServices.has(x)) : [];
+  } catch {
+    return [];
+  }
+}
 
 /** Never studied: no row, or only a row left behind by "I know this" that was later restored. */
 const unseen = (s: StateRow | undefined) => !s || (!s.suspended && s.state === State.New && !s.first_reviewed_at);
@@ -53,8 +69,10 @@ function validDeck(deck: string): boolean {
 }
 
 async function settings(c: Context<AppEnv>): Promise<Settings> {
-  const row = await db(c).prepare("SELECT new_per_day, time_zone FROM user_settings WHERE user_id = ?1").first<{ new_per_day: number; time_zone: string }>();
-  return { newPerDay: row?.new_per_day ?? DEFAULT_NEW_PER_DAY, timeZone: row?.time_zone ?? DEFAULT_TIME_ZONE };
+  const row = await db(c)
+    .prepare("SELECT new_per_day, time_zone, excluded_services FROM user_settings WHERE user_id = ?1")
+    .first<{ new_per_day: number; time_zone: string; excluded_services: string }>();
+  return { newPerDay: row?.new_per_day ?? DEFAULT_NEW_PER_DAY, timeZone: row?.time_zone ?? DEFAULT_TIME_ZONE, excludedServices: parseExcluded(row?.excluded_services) };
 }
 
 async function states(c: Context<AppEnv>): Promise<Map<string, StateRow>> {
@@ -73,7 +91,7 @@ function newStartedToday(all: Map<string, StateRow>, now: number, tz: string): n
 }
 
 function buildQueue(deck: string, all: Map<string, StateRow>, set: Settings, now: number): string[] {
-  const cards = bundle.cards.filter((card) => inDeck(card, deck));
+  const cards = bundle.cards.filter((card) => inDeck(card, deck) && !excluded(card, set));
   const until = endOfDay(now, set.timeZone);
   const due = cards
     .map((card) => all.get(card.id))
@@ -115,7 +133,13 @@ const ratingBody = z.object({ sessionId: z.string().uuid(), cardId: z.string().m
 const skipBody = z.object({ sessionId: z.string().uuid(), cardId: z.string().max(64) }).strict();
 const deckBody = z.object({ deck: z.string().max(120), timeZone: z.string().max(64).optional() }).strict();
 const resetBody = z.object({ confirm: z.literal(true) }).strict();
-const settingsBody = z.object({ newPerDay: z.number().int().min(0).max(MAX_NEW_PER_DAY).optional(), timeZone: z.string().max(64).optional() }).strict();
+const settingsBody = z
+  .object({
+    newPerDay: z.number().int().min(0).max(MAX_NEW_PER_DAY).optional(),
+    timeZone: z.string().max(64).optional(),
+    excludedServices: z.array(z.string().max(120)).max(MAX_EXCLUDED).optional(),
+  })
+  .strict();
 
 async function json<T extends z.ZodType>(c: Context<AppEnv>, schema: T): Promise<z.infer<T> | null> {
   const parsed = schema.safeParse(await c.req.json().catch(() => null));
@@ -125,9 +149,10 @@ async function json<T extends z.ZodType>(c: Context<AppEnv>, schema: T): Promise
 async function saveSettings(c: Context<AppEnv>, next: Settings, now: number) {
   await db(c)
     .prepare(
-      "INSERT INTO user_settings (user_id, new_per_day, time_zone, updated_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(user_id) DO UPDATE SET new_per_day = excluded.new_per_day, time_zone = excluded.time_zone, updated_at = excluded.updated_at",
+      "INSERT INTO user_settings (user_id, new_per_day, time_zone, excluded_services, updated_at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(user_id) DO UPDATE SET new_per_day = excluded.new_per_day, time_zone = excluded.time_zone, excluded_services = excluded.excluded_services, updated_at = excluded.updated_at",
       next.newPerDay,
       next.timeZone,
+      JSON.stringify(next.excludedServices),
       now,
     )
     .run();
@@ -147,8 +172,8 @@ export const cardRoutes = new Hono<AppEnv>()
     }
     const all = await states(c);
     const until = endOfDay(now, set.timeZone);
-    const deckStats = (deck: string) => {
-      const cards = bundle.cards.filter((card) => inDeck(card, deck));
+    const deckStats = (deck: string, skipExcluded = true) => {
+      const cards = bundle.cards.filter((card) => inDeck(card, deck) && !(skipExcluded && excluded(card, set)));
       let fresh = 0, due = 0, mastered = 0, skipped = 0;
       for (const card of cards) {
         const s = all.get(card.id);
@@ -168,7 +193,7 @@ export const cardRoutes = new Hono<AppEnv>()
         name: e.name,
         all: deckStats(e.code),
         domains: e.domains.map((d) => ({ id: d.id, name: d.name, ...deckStats(`${e.code}/${d.id}`) })),
-        services: services.map((name) => ({ name, ...deckStats(`${e.code}/s/${name}`) })),
+        services: services.map((name) => ({ name, ...deckStats(`${e.code}/s/${name}`, false) })),
       };
     });
 
@@ -318,6 +343,8 @@ export const cardRoutes = new Hono<AppEnv>()
   .put("/settings", async (c) => {
     const body = await json(c, settingsBody);
     if (!body || (body.timeZone !== undefined && !validTimeZone(body.timeZone))) return c.json({ error: "invalid_input" }, 400);
+    if (body.excludedServices?.some((s) => !knownServices.has(s))) return c.json({ error: "invalid_input" }, 400);
+    if (body.excludedServices) body.excludedServices = [...new Set(body.excludedServices)].sort((a, b) => a.localeCompare(b));
     const next = { ...(await settings(c)), ...body };
     await saveSettings(c, next, Date.now());
     return c.json({ settings: next });

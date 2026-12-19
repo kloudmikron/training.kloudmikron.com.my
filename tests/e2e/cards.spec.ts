@@ -9,7 +9,17 @@ async function startAll(page: Page) {
   await expect(front(page)).toBeVisible();
 }
 
-const topics = (page: Page) => page.getByText("Study one topic").click();
+/** Account › Flash cards › Services to study: keep only these services ticked. */
+async function onlyServices(page: Page, keep: string[]) {
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
+  const box = page.getByTestId("card-services");
+  await box.locator("summary").click();
+  await box.getByRole("button", { name: "Untick all" }).click();
+  for (const name of keep) await box.getByRole("checkbox", { name, exact: true }).check();
+  await box.getByRole("button", { name: "Save services" }).click();
+  await expect(box.getByRole("status")).toHaveText("Saved.");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Flash cards" }).click();
+}
 
 test("two choices only: Not yet and Got it; keys 1 and 2, Space flips", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-kbd"));
@@ -70,21 +80,6 @@ test("the session resumes after reload and in a second tab", async ({ page, cont
   await expect(page.getByRole("status").filter({ hasText: "moved on" })).toBeVisible();
 });
 
-test("starting another deck asks before replacing the session", async ({ page }) => {
-  await signIn(page, uniqueEmail("cards-replace"));
-  await startAll(page);
-  await page.getByRole("link", { name: "Back to decks" }).click();
-  await topics(page);
-  await page.getByRole("button", { name: "Study Design Resilient Architectures" }).click();
-  await expect(page.getByRole("heading", { name: "Replace your current session?" })).toBeFocused();
-  await page.getByRole("button", { name: "Keep current session" }).click();
-  await expect(page.getByText(/All SAA-C03 cards: 20 cards left/)).toBeVisible();
-
-  await page.getByRole("button", { name: "Study Design Resilient Architectures" }).click();
-  await page.getByRole("button", { name: "Start new session" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "SAA-C03 · Design Resilient Architectures" })).toBeVisible();
-});
-
 test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
   test.skip(!isMobile, "touch only");
   await signIn(page, uniqueEmail("cards-swipe"));
@@ -111,9 +106,8 @@ test("swipe right rates Good on a touch screen", async ({ page, isMobile }) => {
 
 test("scenario cards list other ways, simplest first, on the back", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-alt"));
-  await page.getByText("Study one service", { exact: true }).click();
-  await page.getByRole("combobox", { name: "Service" }).selectOption("SAA-C03/s/Amazon CloudWatch");
-  await page.getByRole("button", { name: "Study Amazon CloudWatch" }).click();
+  await onlyServices(page, ["Amazon CloudWatch"]);
+  await startAll(page);
   for (let i = 0; i < 15; i++) {
     await expect(front(page)).not.toBeEmpty();
     if ((await front(page).textContent())!.includes("configurable scripts")) break;
@@ -136,15 +130,12 @@ test("scenario cards list other ways, simplest first, on the back", async ({ pag
   }
 });
 
-test("topics and services are separate dropdowns; settings live on Account", async ({ page }) => {
+test("no topic or service pickers on Flash cards; settings live on Account", async ({ page }) => {
   await signIn(page, uniqueEmail("cards-split"));
   await expect(page.getByText("Settings", { exact: true })).toHaveCount(0);
   await expect(page.getByLabel("New cards per day")).toHaveCount(0);
-  await page.getByText("Study one topic", { exact: true }).click();
-  await expect(page.getByRole("button", { name: "Study Design Secure Architectures" })).toBeVisible();
-  await expect(page.getByRole("combobox", { name: "Service" })).toBeHidden();
-  await page.getByText("Study one service", { exact: true }).click();
-  await expect(page.getByRole("combobox", { name: "Service" })).toBeVisible();
+  await expect(page.getByText(/Study one (topic|service)/)).toHaveCount(0);
+  await expect(page.getByRole("combobox")).toHaveCount(0);
 
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
   const perDay = page.getByLabel("New cards per day");
@@ -183,4 +174,35 @@ test("reset progress asks first, Cancel and Esc keep progress, confirm makes eve
   await expect(page.getByTestId("today")).toContainText("Done0");
   await expect(page.getByTestId("today")).toContainText("New20");
   await expect(page.getByRole("button", { name: "Continue" })).toHaveCount(0);
+});
+
+test("services are all in by default; unticked services leave study and come back", async ({ page }) => {
+  await signIn(page, uniqueEmail("cards-exclude"));
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
+  const box = page.getByTestId("card-services");
+  const summary = box.locator("summary");
+  await expect(summary).toContainText(/(\d+) of \1 services included/);
+  await summary.click();
+  const boxes = box.getByRole("checkbox");
+  expect(await boxes.count()).toBeGreaterThan(20);
+  for (const b of await boxes.all()) await expect(b).toBeChecked();
+
+  await box.getByRole("button", { name: "Untick all" }).click();
+  await box.getByRole("button", { name: "Save services" }).click();
+  await expect(box.getByRole("status")).toHaveText("Saved.");
+  await expect(summary).toContainText(/^Services to study0 of \d+ services included$/);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Flash cards" }).click();
+  await expect(page.getByText(/0 due · 0 new/)).toBeVisible();
+  await page.getByRole("button", { name: /^Start studying/ }).click();
+  await expect(page.getByRole("status").filter({ hasText: "include more services" })).toBeVisible();
+
+  await page.reload();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
+  await summary.click();
+  await expect(box.getByRole("checkbox").first()).not.toBeChecked();
+  await box.getByRole("button", { name: "Include all" }).click();
+  await box.getByRole("button", { name: "Save services" }).click();
+  await expect(box.getByRole("status")).toHaveText("Saved.");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Flash cards" }).click();
+  await startAll(page);
 });

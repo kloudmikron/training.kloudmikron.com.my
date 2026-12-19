@@ -1,7 +1,6 @@
-import { type RefObject, useEffect, useId, useRef, useState } from "react";
+import { type RefObject, useEffect, useState } from "react";
 import { cardsOverview, type DeckStats, endSession, isError, type Overview, restoreSkipped, startSession } from "../api.ts";
 import { Button } from "../components/ui/button.tsx";
-import { Label } from "../components/ui/label.tsx";
 import { t } from "../i18n/index.ts";
 import { navigate, PATHS } from "../router.ts";
 import { deckName } from "./format.ts";
@@ -13,9 +12,7 @@ export function CardsHome({ headingRef }: { headingRef: RefObject<HTMLHeadingEle
   const [data, setData] = useState<Overview | null>(null);
   const [failed, setFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [pending, setPending] = useState<string | null>(null); // deck waiting for "replace session?"
   const [busy, setBusy] = useState(false);
-  const confirmHeading = useRef<HTMLHeadingElement>(null);
 
   const load = async () => {
     const r = await cardsOverview();
@@ -24,21 +21,16 @@ export function CardsHome({ headingRef }: { headingRef: RefObject<HTMLHeadingEle
     setData(r);
   };
   useEffect(() => void load(), []);
-  useEffect(() => {
-    if (pending) confirmHeading.current?.focus();
-  }, [pending]);
 
   const active = data?.session && data.session.remaining > 0 ? data.session : null;
 
-  async function begin(deck: string, replace = false) {
-    if (active && !replace) return setPending(deck);
+  async function begin(deck: string) {
     setBusy(true);
     setNotice(null);
     const r = await startSession(deck);
     setBusy(false);
-    setPending(null);
     if (isError(r)) return setNotice(t("cards.study.error"));
-    if (!r.session) return setNotice(t("cards.decks.nothingDue", { deck: deckName(deck, data) }));
+    if (!r.session) return setNotice(t("cards.decks.nothingDue"));
     navigate(PATHS.study);
   }
 
@@ -117,43 +109,6 @@ export function CardsHome({ headingRef }: { headingRef: RefObject<HTMLHeadingEle
             </section>
           ))}
 
-          {pending && active && (
-            <div role="group" aria-labelledby="replace-title" className="space-y-3 rounded-3xl border border-destructive p-5">
-              <h2 id="replace-title" ref={confirmHeading} tabIndex={-1} className="font-semibold outline-none">
-                {t("cards.replace.title")}
-              </h2>
-              <p className="text-sm">{t("cards.replace.body", { remaining: active.remaining, deck: deckName(active.deck, data), next: deckName(pending, data) })}</p>
-              <div className="flex flex-wrap gap-3">
-                <Button onClick={() => begin(pending, true)} disabled={busy}>
-                  {t("cards.replace.yes")}
-                </Button>
-                <Button variant="outline" onClick={() => setPending(null)} disabled={busy}>
-                  {t("cards.replace.no")}
-                </Button>
-              </div>
-            </div>
-          )}
-
-          {data.exams.map((exam) => (
-            <div key={exam.code} className="space-y-4">
-              <details className="rounded-3xl border border-border bg-card">
-                <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.decks.byTopic")}</summary>
-                <ul className="divide-y divide-border px-5 pb-2">
-                  {exam.domains.map((d) => (
-                    <DeckRow key={d.deck} stats={d} label={d.name} busy={busy} onStudy={begin} onRestore={restore} />
-                  ))}
-                </ul>
-              </details>
-              {exam.services.length > 0 && (
-                <details className="rounded-3xl border border-border bg-card">
-                  <summary className="flex min-h-14 cursor-pointer items-center px-5 font-medium">{t("cards.decks.byService")}</summary>
-                  <div className="px-5 pb-5">
-                    <ServicePicker exam={exam} busy={busy} onStudy={begin} />
-                  </div>
-                </details>
-              )}
-            </div>
-          ))}
         </>
       )}
     </div>
@@ -185,57 +140,6 @@ function Today({ data }: { data: Overview }) {
       <p className="text-center text-sm text-muted-foreground">
         {t("cards.today.streak")}: {streak} · {t("cards.today.retention")}: {recall}
       </p>
-    </div>
-  );
-}
-
-function DeckRow({ stats: d, label, busy, onStudy, onRestore }: { stats: DeckStats; label: string; busy: boolean; onStudy: (deck: string) => void; onRestore: (deck: string) => void }) {
-  return (
-    <li className="flex items-center justify-between gap-3 py-3">
-      <div className="min-w-0 flex-1">
-        <p className="font-medium">{label}</p>
-        <p className="text-sm text-muted-foreground">{stats(d)}</p>
-        {d.skipped > 0 && (
-          <Button variant="link" className="text-sm" onClick={() => onRestore(d.deck)}>
-            {t("cards.decks.restore", { n: d.skipped })}
-          </Button>
-        )}
-      </div>
-      <Button variant="outline" className="shrink-0" onClick={() => onStudy(d.deck)} disabled={busy} aria-label={t("cards.decks.studyDeck", { deck: label })}>
-        {t("cards.decks.study")}
-      </Button>
-    </li>
-  );
-}
-
-function ServicePicker({ exam, busy, onStudy }: { exam: Overview["exams"][number]; busy: boolean; onStudy: (deck: string) => void }) {
-  const [deck, setDeck] = useState(exam.services[0]?.deck ?? "");
-  const id = useId();
-  const chosen = exam.services.find((s) => s.deck === deck);
-  if (!exam.services.length) return null;
-  return (
-    <div className="space-y-2">
-      <div className="grid min-w-0 gap-2">
-        <Label htmlFor={id}>{t("cards.decks.service")}</Label>
-        <select
-          id={id}
-          value={deck}
-          onChange={(e) => setDeck(e.target.value)}
-          className="min-h-11 w-full min-w-0 truncate rounded-xl border border-input bg-background px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          {exam.services.map((s) => (
-            <option key={s.deck} value={s.deck}>
-              {s.name} ({s.total})
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="flex items-center justify-between gap-3">
-        <p className="min-w-0 flex-1 text-sm text-muted-foreground">{chosen && stats(chosen)}</p>
-        <Button variant="outline" className="shrink-0" onClick={() => onStudy(deck)} disabled={busy || !deck} aria-label={t("cards.decks.studyDeck", { deck: chosen?.name ?? "" })}>
-          {t("cards.decks.study")}
-        </Button>
-      </div>
     </div>
   );
 }

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-19 · Choose services to study (decision 0025)
+- Account › Flash cards › Services to study: every service is ticked by default. Untick a service to leave its cards out of study.
+- Flash cards no longer has the "Study one topic" and "Study one service" dropdowns; Start studying covers every ticked service.
+
 ### 2026-12-19 · Topic cap raised to 5 (decision 0024)
 - Each exam-guide topic can now hold up to 5 questions and 5 cards (was 3). Targets are unchanged until new content is written.
 

@@ -254,27 +254,22 @@
       "heading": "Decks",
       "all": "All {exam} cards",
       "stats": "{due} due · {new} new · {mastered}% mastered",
-      "study": "Study",
-      "studyDeck": "Study {deck}",
       "restore": "Bring back {n} skipped",
       "restored": "{n} skipped cards are back in the deck.",
-      "byService": "Study one service",
-      "service": "Service",
-      "nothingDue": "Nothing to study in {deck} today. Come back tomorrow or pick another deck.",
-      "byTopic": "Study one topic"
-    },
-    "replace": {
-      "title": "Replace your current session?",
-      "body": "You have {remaining} cards left in {deck}. Starting {next} ends that session. Your ratings so far are kept.",
-      "yes": "Start new session",
-      "no": "Keep current session"
+      "nothingDue": "Nothing to study today. Come back tomorrow, or include more services in Account › Flash cards."
     },
     "settings": {
       "heading": "Flash cards",
       "newPerDay": "New cards per day",
       "newPerDayHelp": "0 to 200. Fewer new cards means fewer reviews later.",
       "save": "Save",
-      "saved": "Saved."
+      "saved": "Saved.",
+      "services": "Services to study",
+      "servicesHelp": "All services are in by default. Untick a service to leave its cards out. A card that covers several services is left out if any of them is unticked.",
+      "servicesCount": "{on} of {total} services included",
+      "all": "Include all",
+      "none": "Untick all",
+      "saveServices": "Save services"
     },
     "study": {
       "progress": "{done} of {total} done",

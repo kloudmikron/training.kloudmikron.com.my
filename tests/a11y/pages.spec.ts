@@ -45,19 +45,13 @@ for (const scheme of ["light", "dark"] as const) {
 
       await page.getByRole("link", { name: "Back to decks" }).click();
       await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
-      await page.getByText("Study one topic").click();
-      await page.getByRole("button", { name: "Study Design Secure Architectures" }).click();
-      await expect(page.getByRole("heading", { name: "Replace your current session?" })).toBeVisible();
-      expect(await scan(page)).toEqual([]);
-      await page.getByRole("button", { name: "Keep current session" }).click();
-
-      await page.getByText("Study one service", { exact: true }).click();
-      await expect(page.getByRole("combobox", { name: "Service" })).toBeVisible();
       expect(await scan(page)).toEqual([]);
 
       await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" }).click();
       await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
       await expect(page.getByLabel("New cards per day")).toBeVisible();
+      await page.getByTestId("card-services").locator("summary").click();
+      await expect(page.getByRole("checkbox", { name: "Amazon S3", exact: true })).toBeVisible();
       expect(await scan(page)).toEqual([]);
 
       await page.getByRole("button", { name: "Reset progress" }).click();

@@ -41,7 +41,7 @@ export async function deleteAccount(): Promise<{ ok: true } | ApiError> {
 
 export type DeckStats = { deck: string; total: number; new: number; due: number; mastered: number; skipped: number };
 export type Overview = {
-  settings: { newPerDay: number; timeZone: string };
+  settings: { newPerDay: number; timeZone: string; excludedServices: string[] };
   today: { due: number; newLeft: number; reviewed: number; streak: number; retention: number | null; retentionSample: number };
   exams: { code: string; name: string; all: DeckStats; domains: (DeckStats & { id: string; name: string })[]; services: (DeckStats & { name: string })[] }[];
   session: { id: string; deck: string; total: number; done: number; remaining: number; updatedAt: number } | null;
@@ -83,7 +83,7 @@ export const rateCard = (sessionId: string, cardId: string, rating: number, elap
 export const skipCard = (sessionId: string, cardId: string) => call<SessionReply>("POST", "/api/cards/skip", { sessionId, cardId });
 export const restoreSkipped = (deck: string) => call<{ restored: number }>("POST", "/api/cards/restore", { deck });
 export const resetCardProgress = () => call<{ ok: true }>("POST", "/api/cards/reset", { confirm: true });
-export const saveCardSettings = (newPerDay: number) => call<{ settings: Overview["settings"] }>("PUT", "/api/cards/settings", { newPerDay });
+export const saveCardSettings = (next: Partial<Pick<Overview["settings"], "newPerDay" | "excludedServices">>) => call<{ settings: Overview["settings"] }>("PUT", "/api/cards/settings", next);
 
 // Exams (/api/exams, decision 0014)
 
