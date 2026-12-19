@@ -1,0 +1,44 @@
+id: "saa-d1-0239"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s4"
+services:
+  - "AWS KMS"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company's security team must manage a customer managed AWS KMS key but must not be able to use it to encrypt or decrypt data. An application role must be able to use the key to encrypt and decrypt data but must not be able to change the key policy or schedule the key for deletion. Which combination of key policy statements will meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Allow the security team role the management actions, such as describing the key, changing its policy and scheduling its deletion, without any cryptographic actions"
+  - id: "b"
+    text: "Allow the application role the cryptographic actions kms:Encrypt, kms:Decrypt and kms:GenerateDataKey, without any management actions"
+  - id: "c"
+    text: "Allow the security team role all kms:* actions so that it can recover the key if it is needed"
+  - id: "d"
+    text: "Allow the application role all kms:* actions so that its requests are never denied"
+  - id: "e"
+    text: "Allow the account root user all kms:* actions and attach the AdministratorAccess IAM policy to both roles"
+correct:
+  - "a"
+  - "b"
+explanation: "A key policy can separate duties. A statement for key administrators allows management actions only, and a statement for key users allows cryptographic operations only. Each role then has exactly the access its job needs and no more."
+whyWrong:
+  c: "The kms:* actions include Encrypt and Decrypt, so the security team could use the key to read data, which the company does not allow."
+  d: "The kms:* actions include changing the key policy and scheduling deletion, which the application role must not be able to do."
+  e: "If the key policy enables IAM policies for the account, AdministratorAccess gives both roles every AWS KMS action, which removes the separation."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+tags:
+  - "kms"
+  - "key-policy"
+  - "separation-of-duties"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,19 @@
+id: saa-card-0523
+deck: "SAA-C03/d1/AWS KMS"
+bullet: "1.3.k4"
+type: scenario
+front: "A client must let a partner outside AWS verify digital signatures that the client creates, without ever handing over the private key. What should it implement?"
+back: "An asymmetric AWS KMS key used for signing. The public key can be downloaded and shared with the partner, and the private key never leaves AWS KMS unencrypted."
+hint: null
+services: ["AWS KMS"]
+sources: ["https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html"]
+compares: []
+alternatives:
+  - answer: "A key pair in an AWS CloudHSM cluster"
+    note: "Gives the client its own dedicated hardware module, but it adds a cluster to run and pay for, which this need does not require."
+    source: "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

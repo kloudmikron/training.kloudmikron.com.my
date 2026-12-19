@@ -805,3 +805,19 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - npm test: 198 passed.
   - content:bundle: 472 published cards and 472 published questions (drafts are not bundled).
 - For Verity: review saa-d1-0222 (Direct Connect gateway) for similarity; fact-check the newer features cited (VPC Block Public Access, declarative policies, GuardDuty Malware Protection, ATP rule group, EC2 Instance Connect Endpoint).
+
+## Batch P — 2026-12-19, quill
+
+- Scope: issue #72, plan docs/BATCHES-CAP5.md, branch content/batch-p. 10 topics (1.3.k2, 1.3.k3, 1.3.k4, 1.3.s1 to 1.3.s7), each raised from 3 to 5 questions and 5 cards.
+- Added 20 draft questions (saa-d1-0226 to saa-d1-0245) and 20 draft scenario cards (saa-card-0519 to saa-card-0538), 2 of each per topic. All status draft, author quill, written from AWS documentation. Every item and every card alternative has an AWS source link.
+- Coverage CSV: target_questions and target_cards set to 5 for the 10 topics (UTF-8 with BOM kept, line endings kept). No topic stopped at 4.
+- Mix: 20 questions, 15 single and 5 multi-answer (25%). Difficulty 7 easy, 11 medium, 2 hard (35/55/10), so the hard share is under the 20% target in this batch.
+- Each new question tests a decision different from the topic's existing questions. Giveaway check against same-topic items done by hand (content:check does not implement it). Facts that could not be confirmed in the docs (for example an RDS maximum retention number and the S3 bucket policy size limit) are not stated in any item.
+- Near-copy: first run flagged saa-d1-0235 (reject, 0.44) and saa-d1-0237 (review, 0.35). Both were rewritten with a different scenario and wording, then re-checked.
+- Checks:
+  - content:check (links on): 0 errors, 2 warnings (published minimums, expected until Verity publishes).
+  - content:nearcopy on the 20 new questions: reject 0, review 0, ok 20. Whole bank: reject 0, review 1 (saa-d1-0222, the Batch O item already noted), ok 535.
+  - Card adapter near-copy on the 20 new cards: reject 0, review 0, ok 20.
+  - npm test: 197 passed, 1 timed out (tests/worker/exams.test.ts "scores all-or-nothing", 5.0 s default limit). That file passes 14 of 14 with --testTimeout=60000. It uses published questions only, so the drafts do not affect it.
+  - content:bundle: 472 published cards and 472 published questions (drafts are not bundled).
+- For Verity: check the S3 point-in-time restore wording in saa-d1-0227 (versioning plus continuous backup, up to 35 days); saa-d1-0233 (Security Hub CSPM needs AWS Config recording); saa-d1-0236 (ALB policy TLS13-1-2-2021-06 versus TLS13-1-3-2021-06); saa-d1-0241 (SSE-KMS replication opt-in and key permissions); saa-d1-0245 (on-demand rotation); cards 0537 (asymmetric key rotation by alias) and 0538 (ACM expiry event timing 45 and 30 days).

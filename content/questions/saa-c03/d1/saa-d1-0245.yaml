@@ -1,0 +1,41 @@
+id: "saa-d1-0245"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s7"
+services:
+  - "AWS KMS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uses a customer managed symmetric encryption AWS KMS key with automatic rotation every 365 days. The company learns that credentials that can use the key may have been exposed. The company wants new key material to be used for new encryption operations now, instead of waiting for the next scheduled rotation. Applications must keep using the same key ID, and existing encrypted data must stay readable. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Perform an on-demand rotation of the key material of the KMS key"
+  - id: "b"
+    text: "Create a new KMS key, update every application to the new key ID, and schedule the old key for deletion"
+  - id: "c"
+    text: "Disable the KMS key until the next scheduled rotation date"
+  - id: "d"
+    text: "Re-encrypt all existing data under a new data key and keep the same key material"
+correct:
+  - "a"
+explanation: "AWS KMS supports on-demand rotation of the key material in customer managed keys, with or without automatic rotation. New key material is created and used for new encryption. The key ID and ARN stay the same, and AWS KMS keeps the older key material so that existing data can still be decrypted."
+whyWrong:
+  b: "This changes the key ID in every application, and deleting the old key would make data that was encrypted under it unreadable."
+  c: "A disabled key cannot be used, so applications would fail, and the key material would still not be rotated."
+  d: "Re-encrypting data under a new data key does not rotate the KMS key's material. The same key material would still protect the new data keys."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+tags:
+  - "kms"
+  - "key-rotation"
+  - "on-demand"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

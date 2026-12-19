@@ -1,0 +1,19 @@
+id: saa-card-0519
+deck: "SAA-C03/d1/AWS Backup"
+bullet: "1.3.k2"
+type: scenario
+front: "A client's Amazon RDS database needs recovery points on a fixed schedule that are kept for a set time and then removed on their own. What should it implement?"
+back: "An AWS Backup plan with a backup rule that has a schedule and a retention setting, with the database assigned to it. AWS Backup creates the recovery points on schedule and deletes them when the retention ends."
+hint: null
+services: ["AWS Backup", "Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html"]
+compares: []
+alternatives:
+  - answer: "Manual DB snapshots"
+    note: "Simple to start, but each snapshot is created by hand and stays until someone deletes it, so there is no schedule and no automatic cleanup."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

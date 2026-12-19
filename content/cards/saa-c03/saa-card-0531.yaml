@@ -1,0 +1,19 @@
+id: saa-card-0531
+deck: "SAA-C03/d1/AWS KMS"
+bullet: "1.3.s4"
+type: scenario
+front: "A client wants to encrypt AWS CloudTrail log files with its own AWS KMS key. What must the key policy contain?"
+back: "A statement that allows the cloudtrail.amazonaws.com service principal to use kms:GenerateDataKey*. Without it, CloudTrail cannot create a trail that uses the key."
+hint: null
+services: ["AWS KMS", "AWS CloudTrail"]
+sources: ["https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html"]
+compares: []
+alternatives:
+  - answer: "Leave the default SSE-S3 encryption on the log bucket"
+    note: "Needs no key policy, but the client does not control the key or see its use in AWS KMS logs."
+    source: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

@@ -1,0 +1,41 @@
+id: "saa-d1-0240"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s5"
+services:
+  - "Amazon RDS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a production Amazon RDS for PostgreSQL DB instance. After a faulty release changed data, the company wants to be able to restore the database to any point in time in the last 7 days. Which solution will meet this requirement with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Set the automated backup retention period of the DB instance to 7 days and restore to the chosen time when needed"
+  - id: "b"
+    text: "Create a manual DB snapshot every night and keep the last 7 snapshots"
+  - id: "c"
+    text: "Convert the DB instance to a Multi-AZ deployment so that the standby holds earlier states of the data"
+  - id: "d"
+    text: "Export the database to Amazon S3 every hour by using snapshot export"
+correct:
+  - "a"
+explanation: "Amazon RDS automated backups take daily snapshots and upload transaction logs to Amazon S3 about every five minutes. This lets the company restore the DB instance to any point in time within the retention period, which can be set to 7 days."
+whyWrong:
+  b: "Nightly snapshots restore the database only to the time of a snapshot, not to any point in time."
+  c: "A Multi-AZ standby is a synchronous copy for failover. It holds the same data as the primary, not earlier states."
+  d: "An hourly export gives an hourly copy of the data in Amazon S3, not a restore to any point in time, and it is not a restorable DB instance."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+tags:
+  - "rds"
+  - "automated-backups"
+  - "point-in-time"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,43 @@
+id: "saa-d1-0230"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.k4"
+services:
+  - "AWS KMS"
+  - "Amazon S3"
+  - "Amazon EBS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company creates its encryption key material in its own on-premises key management system. A compliance rule requires the company to use this key material to encrypt data in Amazon S3 and Amazon EBS through AWS KMS. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Create a KMS key with no key material and import the company's key material into it"
+  - id: "b"
+    text: "Use the AWS managed keys for Amazon S3 and Amazon EBS and import the company's key material into them"
+  - id: "c"
+    text: "Upload the key material to AWS Certificate Manager (ACM) and select it in the Amazon S3 and Amazon EBS settings"
+  - id: "d"
+    text: "Create an AWS CloudHSM cluster and generate the keys there, which AWS KMS then uses for Amazon S3 and Amazon EBS"
+correct:
+  - "a"
+explanation: "AWS KMS lets a company create a KMS key without key material and then import its own key material into it. This feature is often called bring your own key (BYOK). Amazon S3 and Amazon EBS can then use that customer managed key for encryption."
+whyWrong:
+  b: "AWS managed keys are created and managed by AWS, so the company cannot import key material into them."
+  c: "ACM stores TLS certificates. It does not hold encryption key material for Amazon S3 or Amazon EBS."
+  d: "Keys generated in an AWS CloudHSM cluster do not contain the company's existing on-premises key material, and the services do not use the cluster directly."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html"
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+tags:
+  - "kms"
+  - "byok"
+  - "import-key-material"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

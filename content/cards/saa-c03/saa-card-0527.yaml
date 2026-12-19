@@ -1,0 +1,19 @@
+id: saa-card-0527
+deck: "SAA-C03/d1/Amazon EFS"
+bullet: "1.3.s2"
+type: scenario
+front: "A client has an unencrypted Amazon EFS file system that now needs encryption at rest. What should it do?"
+back: "Create a new encrypted file system and replicate the data into it with EFS Replication. Encryption of an Amazon EFS file system cannot be changed after it is created, so the data has to move to a new encrypted file system."
+hint: null
+services: ["Amazon EFS"]
+sources: ["https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html"]
+compares: []
+alternatives:
+  - answer: "AWS DataSync"
+    note: "Copies the data to a new encrypted file system, but it is a task that the client sets up and runs, and it does not keep the two in sync."
+    source: "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

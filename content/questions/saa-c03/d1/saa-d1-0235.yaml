@@ -1,0 +1,42 @@
+id: "saa-d1-0235"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.s2"
+services:
+  - "Amazon S3"
+  - "AWS KMS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An ingestion pipeline writes millions of small files each day to an S3 bucket whose default encryption is SSE-KMS with a customer managed key. The AWS KMS request line on the monthly bill keeps growing. The security team requires the same key to stay in use. Which change will lower this cost with the LEAST effort?"
+options:
+  - id: "a"
+    text: "Enable an S3 Bucket Key in the bucket's default encryption settings"
+  - id: "b"
+    text: "Change the default encryption of the bucket to SSE-S3"
+  - id: "c"
+    text: "Turn off automatic rotation of the customer managed key"
+  - id: "d"
+    text: "Encrypt the files in the pipeline with the AWS Encryption SDK before they are uploaded"
+correct:
+  - "a"
+explanation: "An S3 Bucket Key lets Amazon S3 use a bucket-level key to create data keys for new objects. This cuts requests from Amazon S3 to AWS KMS, which can reduce AWS KMS request costs by up to 99 percent. The bucket still uses the customer managed KMS key, and the change is one bucket setting."
+whyWrong:
+  b: "SSE-S3 does not use the customer managed key, so the security team's requirement to keep that key in use would not be met."
+  c: "Key rotation changes the key material over time. It does not change how many requests Amazon S3 sends to AWS KMS."
+  d: "This needs changes to the pipeline and new code to maintain, and the objects would no longer be encrypted by Amazon S3 with the customer managed key."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
+tags:
+  - "s3"
+  - "kms"
+  - "bucket-key"
+  - "cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

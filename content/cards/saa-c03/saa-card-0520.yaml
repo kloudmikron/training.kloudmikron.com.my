@@ -1,0 +1,19 @@
+id: saa-card-0520
+deck: "SAA-C03/d1/AWS Backup"
+bullet: "1.3.k2"
+type: scenario
+front: "A client's team deleted a single directory from a shared Amazon EFS file system that is backed up by AWS Backup. It wants to bring back only that directory. What should it do?"
+back: "Start an item-level restore from the AWS Backup recovery point and choose the directory. AWS Backup restores just the selected files or directories, so the rest of the file system is not touched."
+hint: null
+services: ["AWS Backup", "Amazon EFS"]
+sources: ["https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html"]
+compares: []
+alternatives:
+  - answer: "A full restore to a new file system"
+    note: "Brings back everything, but it creates a second file system and the team must copy the needed directory across and then clean up."
+    source: "https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

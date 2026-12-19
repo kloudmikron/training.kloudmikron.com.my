@@ -1,0 +1,19 @@
+id: saa-card-0530
+deck: "SAA-C03/d1/Elastic Load Balancing (ELB)"
+bullet: "1.3.s3"
+type: scenario
+front: "A client's site is behind an Application Load Balancer, and visitors who open it on HTTP port 80 must be sent to HTTPS. What should it configure?"
+back: "A listener on port 80 with a rule that has a redirect action to HTTPS on port 443. The load balancer answers the HTTP request with a redirect, so no code is needed on the targets."
+hint: null
+services: ["Elastic Load Balancing (ELB)"]
+sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html"]
+compares: []
+alternatives:
+  - answer: "A CloudFront viewer protocol policy that redirects HTTP to HTTPS"
+    note: "Works when the site is served through Amazon CloudFront, but it adds a distribution that the client may not otherwise need."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

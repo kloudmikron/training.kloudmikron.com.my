@@ -1,0 +1,19 @@
+id: saa-card-0522
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.k3"
+type: scenario
+front: "A client wants objects in Amazon S3 protected from deletion for one year, but a small group of administrators must still be able to remove objects early when needed. What should it implement?"
+back: "S3 Object Lock in governance mode with a one-year retention period. Users who have the s3:BypassGovernanceRetention permission can override the lock, and everyone else cannot delete or overwrite the object version."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html"]
+compares: []
+alternatives:
+  - answer: "S3 Object Lock in compliance mode"
+    note: "Stronger protection, but no user, including the root user, can shorten the retention period or delete the object version, so the administrators could not remove objects early."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

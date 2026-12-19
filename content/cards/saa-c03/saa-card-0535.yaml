@@ -1,0 +1,19 @@
+id: saa-card-0535
+deck: "SAA-C03/d1/Amazon S3"
+bullet: "1.3.s6"
+type: scenario
+front: "A client's shared Amazon S3 bucket is used by many teams, and each team must reach only its own prefix. The single bucket policy has become too large to manage. What should it implement?"
+back: "S3 access points, one for each team. Each access point has its own policy, so the access of one team is managed apart from the bucket policy and from the other teams."
+hint: null
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"]
+compares: []
+alternatives:
+  - answer: "One bucket policy with a statement for each team"
+    note: "Works at first, but every change edits the same large policy for all teams."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

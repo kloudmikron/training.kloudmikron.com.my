@@ -1,0 +1,42 @@
+id: "saa-d1-0231"
+exam: "SAA-C03"
+domain: "d1"
+task: "1.3"
+bullet: "1.3.k4"
+services:
+  - "AWS KMS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's application must encrypt report files of about 2 GB before it stores them on a shared file system. The company wants AWS KMS to protect the encryption key. The application must encrypt the files itself, without sending each file to AWS KMS. Which solution will meet these requirements?"
+options:
+  - id: "a"
+    text: "Call GenerateDataKey for a KMS key, encrypt each file locally with the plaintext data key, and store the encrypted data key with the file"
+  - id: "b"
+    text: "Call the AWS KMS Encrypt operation with the KMS key and pass each file as the plaintext"
+  - id: "c"
+    text: "Create an asymmetric KMS key and encrypt each file directly with its public key"
+  - id: "d"
+    text: "Export the key material of a symmetric KMS key and use it to encrypt each file locally"
+correct:
+  - "a"
+explanation: "This is envelope encryption. GenerateDataKey returns a plaintext data key and a copy encrypted under the KMS key. The application encrypts the large file locally with the plaintext data key, discards that key, and stores the encrypted data key with the file. Only the small data key is sent to AWS KMS to be decrypted later."
+whyWrong:
+  b: "The Encrypt operation accepts at most 4,096 bytes of plaintext, so it cannot encrypt a 2 GB file."
+  c: "An asymmetric KMS key can encrypt only a few hundred bytes directly, far less than a 2 GB file."
+  d: "AWS KMS does not export the key material of a KMS key, and the key would no longer be protected by AWS KMS."
+sources:
+  - "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html"
+  - "https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKey.html"
+  - "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+tags:
+  - "kms"
+  - "envelope-encryption"
+  - "data-key"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"
