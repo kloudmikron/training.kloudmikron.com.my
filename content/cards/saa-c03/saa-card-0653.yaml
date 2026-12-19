@@ -2,11 +2,11 @@ id: saa-card-0653
 deck: "SAA-C03/d3/Amazon SQS"
 bullet: "3.2.s1"
 type: basic
-front: "Which Amazon SQS queue setting decides how long a message that no consumer has processed stays in the queue?"
-back: "The message retention period. It can be changed to fit how long consumers might be unavailable."
+front: "How can a client protect the contents of the messages stored in an Amazon SQS queue?"
+back: "Turn on server-side encryption for the queue, using either SQS-managed keys (SSE-SQS) or a key in AWS Key Management Service (SSE-KMS)."
 hint: null
 services: ["Amazon SQS"]
-sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html"]
 compares: []
 alternatives: []
 status: draft

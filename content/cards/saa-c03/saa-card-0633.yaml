@@ -1,12 +1,12 @@
 id: saa-card-0633
-deck: "SAA-C03/d3/Amazon EBS"
+deck: "SAA-C03/d3/Amazon S3"
 bullet: "3.1.s1"
-type: cloze
-front: "With Amazon EBS {{c1::gp3}} volumes, a client can provision input/output operations per second (IOPS) and throughput independently of the volume size."
-back: "gp3. The baseline performance does not depend on size, and extra IOPS and throughput are paid for separately."
+type: basic
+front: "What does S3 Batch Operations do?"
+back: "It performs a single operation, such as copying, on a list of objects that the client specifies, at very large scale. It tracks progress and stores a completion report."
 hint: null
-services: ["Amazon EBS"]
-sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"]
+services: ["Amazon S3"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"]
 compares: []
 alternatives: []
 status: draft

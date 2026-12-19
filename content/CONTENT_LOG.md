@@ -1155,3 +1155,19 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - content:nearcopy: reject 0, review 0, ok 622.
   - Card adapter near-copy on the 36 changed cards: reject 0, review 0, ok 36.
   - npm test -- --testTimeout=20000: 198 passed in 16 files.
+
+## Batch S self-fix before review — 2026-12-20, quill
+- Scope: the 38 Batch S cards (saa-card-0625 to 0662), all still `status: draft`. 19 cards rewritten; the other 19 were left as they were because they are basic or cloze facts with no figure, no duplicate and no giveaway.
+- Merged origin/content/batch-r (the 41 fixes) into this branch first.
+- Scenario cards (627, 630, 635, 640, 655): none had a sourced alternative. All five were converted to basic, because the answer was the only honest answer for 627, 630 and 635, and the topics of 640 (EMR Serverless, question saa-d3-0215) and 655 (EventBridge rules, question saa-d3-0229) duplicated Batch S questions. No scenario card is left in Batch S.
+- Figures and quotas removed: 633, 636, 637, 638, 642, 646, 647, 649, 653, 659, 660, 661, 662 (EBS gp3 baseline, EFS size, S3 and EBS maximum sizes, Availability Zone count, hook timeout, Lambda concurrency, payload, retention, Spot notice, spread group limit, Lambda memory and timeout).
+- Cards that gave away or duplicated a Batch S question or a published card, replaced by an uncovered fact on the same bullet: 625 (iSCSI, 0202), 627 (DataSync NFS, 0201), 629 (OpenZFS, 0206), 630 (S3 repository, 0204), 631 (storage types, 0207), 633 (gp3, 0210), 634 (Transfer Acceleration, 0211), 636 (EFS growth, 0212), 640 (0215), 650 (ECS versus EKS, 0226), 653 (SQS retention, 0220), 655 (0229), 657 (target tracking, 0232), 662 (Lambda timeout, 0237).
+- Final facts (all basic or cloze): Tape Gateway, EFS access points, S3 strong consistency, S3 Storage Lens, FSx for Windows Multi-AZ, S3 Batch Operations, EBS Recycle Bin, EFS Elastic throughput, EMR overview, ECS task role, SQS encryption, EventBridge cross-account policy, Auto Scaling scale-in protection, Lambda logs; and rewritten from figures: gp3 independence is dropped, S3 byte-range fetches, S3 Inventory, EBS fast snapshot restore, Local Zone opt in, why several Availability Zones, lifecycle hook, Lambda execution role, large payload through S3, Spot price-capacity-optimized strategy, Spot flexibility, Lambda memory and CPU.
+- Bullet fix: content:check first failed (cap of 5 per topic on 3.1.k2 and 3.2.k5) because I had moved 631 and 650; both were set back to their original bullets (3.1.k3, 3.2.k6).
+- Source check: each new page was opened (HTTP 200) and the key claim found in its text. Not found by text: EBS-optimized and the EBS replicated-in-zone claim (not used). Spot price-capacity-optimized sentence is a paraphrase of the EC2 Fleet allocation page. The Snow Family is flag-legacy in the coverage file, so no Snowball card was kept.
+- Not checked by tool: topic overlap with the published bank was checked by keyword search only. Elastic throughput (0636) and S3 Batch Operations (0633) have related published cards (0081, 0241, 0340; 0104, 0358, 0424, 0534) on neighbouring facts.
+- Checks:
+  - content:bundle then content:check (links on): 0 errors, 4 warnings (the same four as Batch R).
+  - content:nearcopy: reject 0, review 0, ok 660.
+  - Card near-copy on the 30 changed cards (Batch S rewrites plus merged R cards): reject 0, review 0, ok 30 (0653 was rejected once at 0.29 phrase overlap, reworded, then passed).
+  - npm test -- --testTimeout=20000: 198 passed in 16 files.

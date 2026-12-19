@@ -2,11 +2,11 @@ id: saa-card-0650
 deck: "SAA-C03/d3/Amazon ECS"
 bullet: "3.2.k6"
 type: basic
-front: "How do Amazon ECS and Amazon EKS differ as container orchestrators?"
-back: "ECS is the AWS-native orchestrator with its own API and task definitions. EKS runs Kubernetes, so clients can use Kubernetes tools and manifests."
+front: "What does a task IAM role give a container in an Amazon ECS task?"
+back: "Permission for the application code in the container to call other AWS services, such as Amazon S3, on Fargate and on EC2 alike."
 hint: null
-services: ["Amazon ECS","Amazon EKS"]
-sources: ["https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"]
+services: ["Amazon ECS"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"]
 compares: []
 alternatives: []
 status: draft

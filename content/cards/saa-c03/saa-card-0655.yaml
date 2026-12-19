@@ -1,17 +1,14 @@
 id: saa-card-0655
 deck: "SAA-C03/d3/Amazon EventBridge"
 bullet: "3.2.s1"
-type: scenario
-front: "A client wants each service to receive only the events that match its own conditions, with a producer that does not know its consumers. What should it use?"
-back: "An Amazon EventBridge event bus with a rule and an event pattern for each consumer. Rules route matching events to their targets."
+type: basic
+front: "How does a client let another AWS account send events to its Amazon EventBridge event bus?"
+back: "Attach a resource-based policy to the event bus that allows the other account to call PutEvents."
 hint: null
 services: ["Amazon EventBridge"]
-sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"]
+sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus-perms.html"]
 compares: []
-alternatives:
-  - answer: "Amazon SNS topic with a filter policy on each subscription"
-    note: "A subscriber with a filter policy receives only the messages that match it, and the publisher does not know its subscribers."
-    source: "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

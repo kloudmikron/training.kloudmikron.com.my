@@ -2,11 +2,11 @@ id: saa-card-0662
 deck: "SAA-C03/d3/AWS Lambda"
 bullet: "3.2.s4"
 type: basic
-front: "Which AWS Lambda setting stops an invocation that runs for too long?"
-back: "The function timeout. If a function is cut off before its work finishes, raise the timeout, within the service maximum."
+front: "Where does AWS Lambda send a function's logs by default?"
+back: "To Amazon CloudWatch Logs, in a log group named after the function, if the execution role has the needed permissions."
 hint: null
-services: ["AWS Lambda"]
-sources: ["https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"]
+services: ["AWS Lambda","Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html"]
 compares: []
 alternatives: []
 status: draft

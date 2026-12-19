@@ -1,12 +1,12 @@
 id: saa-card-0657
 deck: "SAA-C03/d3/Amazon EC2 Auto Scaling"
 bullet: "3.2.s2"
-type: cloze
-front: "A target tracking scaling policy creates and manages the Amazon CloudWatch {{c1::alarms}} that trigger scaling for the client."
-back: "Alarms. The client sets only the metric and the target value."
+type: basic
+front: "What does instance scale-in protection do on an Auto Scaling group?"
+back: "It stops the group from terminating a protected instance when the group scales in."
 hint: null
 services: ["Amazon EC2 Auto Scaling"]
-sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"]
 compares: []
 alternatives: []
 status: draft

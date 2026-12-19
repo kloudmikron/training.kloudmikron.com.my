@@ -1,12 +1,12 @@
 id: saa-card-0631
-deck: "SAA-C03/d3/Storage types"
+deck: "SAA-C03/d3/Amazon FSx"
 bullet: "3.1.k3"
 type: basic
-front: "Which AWS service is the main example of each storage type: object, file and block?"
-back: "Object: Amazon S3. File: Amazon EFS (and Amazon FSx). Block: Amazon EBS."
+front: "How does an Amazon FSx for Windows File Server Multi-AZ file system stay available?"
+back: "Its file servers run in two Availability Zones, a preferred one and a standby one, and data is replicated synchronously between the zones, so it can fail over to the standby."
 hint: null
-services: ["Amazon S3","Amazon EFS","Amazon EBS"]
-sources: ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html"]
+services: ["Amazon FSx"]
+sources: ["https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html"]
 compares: []
 alternatives: []
 status: draft

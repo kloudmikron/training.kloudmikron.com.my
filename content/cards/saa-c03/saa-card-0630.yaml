@@ -2,11 +2,11 @@ id: saa-card-0630
 deck: "SAA-C03/d3/Amazon S3"
 bullet: "3.1.k2"
 type: basic
-front: "Which AWS storage service keeps raw data as objects with no capacity to plan, so that several analytics services can read it directly from buckets?"
-back: "Amazon S3. It stores any amount of data as objects, and analytics services read from buckets directly."
+front: "What does Amazon S3 Storage Lens give a client?"
+back: "Organization-wide visibility into object storage usage and activity, with recommendations to optimize storage costs and protect data."
 hint: null
 services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"]
+sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"]
 compares: []
 alternatives: []
 status: draft

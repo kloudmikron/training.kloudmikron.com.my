@@ -1,17 +1,14 @@
 id: saa-card-0640
 deck: "SAA-C03/d3/Amazon EMR"
 bullet: "3.2.k1"
-type: scenario
-front: "A client wants to run Apache Spark data-processing jobs with no cluster to size or manage. Which option fits?"
-back: "Amazon EMR Serverless. The client submits jobs, and the service provides and scales the resources."
+type: basic
+front: "What is Amazon EMR?"
+back: "A managed cluster platform that simplifies running big data frameworks, such as Apache Hadoop and Apache Spark, to process and analyze large amounts of data."
 hint: null
 services: ["Amazon EMR"]
-sources: ["https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html"]
+sources: ["https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"]
 compares: []
-alternatives:
-  - answer: "AWS Glue"
-    note: "AWS Glue runs Apache Spark ETL jobs serverlessly, with no cluster for the client to manage."
-    source: "https://docs.aws.amazon.com/glue/latest/dg/how-it-works.html"
+alternatives: []
 status: draft
 author: quill
 reviewer: null

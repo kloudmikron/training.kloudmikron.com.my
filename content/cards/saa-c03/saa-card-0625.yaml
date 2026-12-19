@@ -2,11 +2,11 @@ id: saa-card-0625
 deck: "SAA-C03/d3/AWS Storage Gateway"
 bullet: "3.1.k1"
 type: cloze
-front: "A Storage Gateway Volume Gateway presents block storage to on-premises applications over the {{c1::iSCSI}} protocol."
-back: "iSCSI. Volume Gateway volumes can run in cached or stored mode, and snapshots are kept as Amazon EBS snapshots."
+front: "The AWS Storage Gateway {{c1::Tape Gateway}} gives backup software cloud-backed virtual tape storage, with archives kept in Amazon S3 Glacier storage classes."
+back: "Tape Gateway. Backup applications use it as a virtual tape infrastructure."
 hint: null
 services: ["AWS Storage Gateway"]
-sources: ["https://docs.aws.amazon.com/storagegateway/latest/vgw/StorageGatewayConcepts.html"]
+sources: ["https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"]
 compares: []
 alternatives: []
 status: draft
