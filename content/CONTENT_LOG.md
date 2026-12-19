@@ -928,3 +928,16 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 20 Batch P cards, rerun after the edits: reject 0, review 0, ok 20.
   - npm test: 198 passed in 16 files on the first run (5 s default timeout, since the 20 s change is not on this branch yet).
 - Counts: published 534 questions and 515 cards (was 514 and 503).
+
+## Batch P card fixes (issue #72) — 2026-12-19, quill
+
+- Scope: branch content/batch-p, the 8 cards Verity held (saa-card-0519, 0522, 0526, 0528, 0529, 0531, 0535, 0538). All stay status draft.
+- 0519: alternative is now RDS automated backups (backup window, retention up to 35 days); the back no longer leans on saa-d1-0226.
+- 0522: alternative is a bucket policy that denies deletes to everyone except the administrator role (no retention period).
+- 0526: alternative is an EventBridge rule that starts a Lambda function which starts the runbook; the back now names the runbook as the direct EventBridge target.
+- 0528: reframed as an auditor scenario ("LEAST effort, what should it do?"), answer is to do nothing; alternative is default encryption with SSE-KMS.
+- 0529: no alternative that ends TLS at a Network Load Balancer and differs from the answer was found, so alternatives are now empty (as saa-card-0469).
+- 0531: front now asks how to make sure the key policy lets CloudTrail use the key; alternative is creating the key from the CloudTrail console.
+- 0535: alternative is an IAM policy on each team's role scoped to its prefix.
+- 0538: alternative is the Config rule plus an EventBridge rule on its compliance change event; back says "by default" for the 45/30-day timing.
+- Checks: content:bundle done; content:check (links on) 0 errors, 3 warnings (published minimums); content:nearcopy reject 0, review 1 (saa-d1-0222, held Batch O item), ok 535; card adapter near-copy on the 8 cards reject 0, review 0, ok 8; npm test 198 passed (run with --testTimeout=20000, the default 5 s timed out once in tests/worker/exams.test.ts).

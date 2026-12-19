@@ -3,15 +3,15 @@ deck: "SAA-C03/d1/AWS Security Hub"
 bullet: "1.3.s1"
 type: scenario
 front: "A client wants an AWS Systems Manager Automation runbook to start by itself when AWS Security Hub CSPM reports a specific failed control. What should it set up?"
-back: "An Amazon EventBridge rule that matches the Security Hub CSPM finding for that control and has the Systems Manager Automation runbook, or an AWS Lambda function, as its target. Security Hub CSPM sends findings to EventBridge, so the fix starts automatically."
+back: "An Amazon EventBridge rule that matches the Security Hub CSPM finding for that control and has the Systems Manager Automation runbook as its target. Security Hub CSPM sends findings to EventBridge, so the fix starts automatically."
 hint: null
 services: ["AWS Security Hub", "Amazon EventBridge", "AWS Systems Manager"]
 sources: ["https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-integration-types.html"]
 compares: []
 alternatives:
-  - answer: "A Security Hub CSPM custom action"
-    note: "Sends the selected findings to EventBridge, but only when a person chooses the action in the console, so it is not automatic."
-    source: "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-custom-actions.html"
+  - answer: "An EventBridge rule that starts an AWS Lambda function, which then starts the Automation runbook"
+    note: "Also starts automatically on the same finding, but the client must write and maintain the function code to call the runbook, when EventBridge can target the runbook directly."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html"
 status: draft
 author: quill
 reviewer: null

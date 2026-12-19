@@ -3,15 +3,15 @@ deck: "SAA-C03/d1/AWS Certificate Manager (ACM)"
 bullet: "1.3.s7"
 type: scenario
 front: "A client wants its operations team to be told before its AWS Certificate Manager (ACM) certificates expire, using events and no polling. What should it set up?"
-back: "An Amazon EventBridge rule on the ACM Certificate Approaching Expiration event that sends to an Amazon SNS topic. ACM sends this event daily, starting 45 days before expiry for imported and private certificates and 30 days before for public ones."
+back: "An Amazon EventBridge rule on the ACM Certificate Approaching Expiration event that sends to an Amazon SNS topic. ACM sends this event daily, by default starting 45 days before expiry for imported and private certificates and 30 days before for public ones."
 hint: null
 services: ["AWS Certificate Manager (ACM)", "Amazon EventBridge", "Amazon SNS"]
 sources: ["https://docs.aws.amazon.com/acm/latest/userguide/supported-events.html"]
 compares: []
 alternatives:
-  - answer: "The AWS Config rule acm-certificate-expiration-check"
-    note: "Flags certificates that expire within a number of days as noncompliant, which suits compliance reporting, but it does not send a notice by itself."
-    source: "https://docs.aws.amazon.com/config/latest/developerguide/acm-certificate-expiration-check.html"
+  - answer: "The AWS Config rule acm-certificate-expiration-check with an EventBridge rule on its compliance change event"
+    note: "Flags certificates that expire within a set number of days, and the EventBridge rule can send each change to an SNS topic, but it needs AWS Config recording and notifies when compliance changes, not daily."
+    source: "https://docs.aws.amazon.com/config/latest/developerguide/monitor-config-with-cloudwatchevents.html"
 status: draft
 author: quill
 reviewer: null
