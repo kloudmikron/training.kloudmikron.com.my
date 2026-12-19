@@ -17,7 +17,7 @@ options:
   - id: "c"
     text: "Deploy a DynamoDB Accelerator (DAX) cluster with nodes in two Availability Zones"
   - id: "d"
-    text: "Create a standard table, because DynamoDB already replicates data across multiple Availability Zones in the Region"
+    text: "Create a standard table with no extra replication configuration"
 correct:
   - "d"
 explanation: "By default, DynamoDB replicates table data across multiple Availability Zones in a Region, so a single-zone failure needs no extra configuration. Global tables are for multi-Region needs."

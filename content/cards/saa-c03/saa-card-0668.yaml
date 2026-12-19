@@ -2,7 +2,7 @@ id: saa-card-0668
 deck: "SAA-C03/d3/Amazon ElastiCache"
 bullet: "3.3.k2"
 type: cloze
-front: "A {{c1::time to live (TTL)}} on cached items limits how long the cache can keep serving data that has changed in the database."
+front: "To stop a cache from serving changed data for long, give cached items a {{c1::time to live (TTL)}}."
 back: "TTL. Items expire and are reloaded from the database on the next miss."
 hint: null
 services: ["Amazon ElastiCache"]

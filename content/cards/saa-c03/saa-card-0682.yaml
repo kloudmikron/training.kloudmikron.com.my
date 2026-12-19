@@ -2,8 +2,8 @@ id: saa-card-0682
 deck: "SAA-C03/d3/Amazon Aurora"
 bullet: "3.3.k7"
 type: cloze
-front: "{{c1::Write forwarding}} lets an application on an Aurora global database secondary cluster run write statements that are sent to the primary cluster."
-back: "Write forwarding. It saves the application from managing a separate primary endpoint."
+front: "To let an application on an Aurora global database secondary cluster send writes without managing a separate primary endpoint, turn on {{c1::write forwarding}}."
+back: "Write forwarding. Write statements are sent to the primary cluster."
 hint: null
 services: ["Amazon Aurora"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-write-forwarding.html"]

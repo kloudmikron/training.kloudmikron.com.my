@@ -2,8 +2,8 @@ id: saa-card-0672
 deck: "SAA-C03/d3/Amazon RDS"
 bullet: "3.3.k4"
 type: basic
-front: "Which RDS storage type is meant for I/O-intensive OLTP databases that need low latency and consistent throughput?"
-back: "Provisioned IOPS SSD storage. You set the IOPS value to match the workload."
+front: "A client's OLTP database needs low latency and consistent I/O throughput. RDS General Purpose SSD or Provisioned IOPS SSD storage?"
+back: "Provisioned IOPS SSD. It is meant for I/O-intensive OLTP databases, and you set the IOPS value to match the workload."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html"]

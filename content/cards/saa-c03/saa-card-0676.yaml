@@ -12,7 +12,7 @@ alternatives:
   - answer: "The RDS Data API on the Aurora cluster"
     note: "Functions call an HTTPS endpoint, so no persistent database connections are opened."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html"
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-20

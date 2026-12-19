@@ -2,7 +2,7 @@ id: saa-card-0666
 deck: "SAA-C03/d3/Amazon ElastiCache"
 bullet: "3.3.k2"
 type: cloze
-front: "With the {{c1::write-through}} caching strategy, the application updates the cached item whenever it writes the item to the database."
+front: "To keep cached items current whenever the application writes to the database, use the {{c1::write-through}} caching strategy."
 back: "Write-through. The cache stays current, but data that is never read can fill it, so pair it with a TTL."
 hint: null
 services: ["Amazon ElastiCache"]

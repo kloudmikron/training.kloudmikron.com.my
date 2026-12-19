@@ -2,8 +2,8 @@ id: saa-card-0701
 deck: "SAA-C03/d3/AWS Global Accelerator"
 bullet: "3.4.k1"
 type: cloze
-front: "AWS Global Accelerator provides static {{c1::anycast}} IP addresses that act as fixed entry points for an application."
-back: "Anycast. Clients keep using the same addresses even when endpoints change."
+front: "To give clients fixed IP addresses that stay the same when application endpoints change, use {{c1::AWS Global Accelerator}}."
+back: "Global Accelerator. It provides static anycast IP addresses as fixed entry points."
 hint: null
 services: ["AWS Global Accelerator"]
 sources: ["https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"]

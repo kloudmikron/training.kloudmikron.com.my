@@ -2,8 +2,8 @@ id: saa-card-0683
 deck: "SAA-C03/d3/Amazon Keyspaces"
 bullet: "3.3.k8"
 type: cloze
-front: "Amazon Keyspaces is a managed, serverless database that is compatible with {{c1::Apache Cassandra}}."
-back: "Apache Cassandra. It uses Cassandra Query Language and drivers."
+front: "To run Apache Cassandra workloads without managing servers, use {{c1::Amazon Keyspaces (for Apache Cassandra)}}."
+back: "Amazon Keyspaces. It is serverless and uses Cassandra Query Language and drivers."
 hint: null
 services: ["Amazon Keyspaces"]
 sources: ["https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"]

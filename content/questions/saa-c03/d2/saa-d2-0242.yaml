@@ -17,17 +17,18 @@ options:
   - id: "c"
     text: "An Amazon EBS General Purpose SSD (gp3) volume attached to every instance"
   - id: "d"
-    text: "An Amazon S3 bucket mounted by every instance as a file system"
+    text: "Amazon EC2 instance store volumes on each instance, with the instances copying files to each other"
 correct:
   - "a"
 explanation: "Amazon EFS is a shared network file system that many Linux instances can mount at once. The One Zone storage classes store data redundantly within a single Availability Zone, which fits files that can be re-created and cost less than storing data across multiple zones. The company needs no multi-zone resilience, so One Zone meets the sharing need at the lowest cost."
 whyWrong:
   b: "The Standard storage classes keep data across multiple Availability Zones. The company does not need that resilience, so this option costs more than it has to."
   c: "A gp3 volume cannot be attached to more than one instance. Multi-Attach works only on Provisioned IOPS SSD volumes, so the instances could not share it."
-  d: "S3 is object storage. A bucket mounted as a file system does not give the shared POSIX file system that the batch jobs expect."
+  d: "An instance store volume is local to one instance and its data lasts only for the life of that instance. It is not a shared file system, so the jobs would need their own copy logic."
 sources:
   - "https://aws.amazon.com/efs/faq/"
   - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
 tags:
   - "efs"
   - "one-zone"
