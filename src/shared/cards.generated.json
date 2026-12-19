@@ -14328,6 +14328,23 @@
      "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-custom.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0648",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda",
+    "Amazon EFS"
+   ],
+   "type": "cloze",
+   "front": "An AWS Lambda function can mount an {{c1::Amazon EFS}} file system to share data between invocations and between functions.",
+   "back": "Amazon EFS. The function must be connected to the VPC where the file system has a mount target.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem-efs.html"
+   ],
+   "alternatives": []
   }
  ]
 }
