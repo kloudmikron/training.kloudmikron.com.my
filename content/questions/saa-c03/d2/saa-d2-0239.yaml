@@ -1,0 +1,40 @@
+id: "saa-d2-0239"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k12"
+services:
+  - "AWS Lambda"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a CPU-intensive image resize function on AWS Lambda. Each invocation takes close to the function's timeout. The company wants invocations to finish faster and cannot change the function code. What should the company do?"
+options:
+  - id: "a"
+    text: "Increase the reserved concurrency of the function"
+  - id: "b"
+    text: "Turn on provisioned concurrency for the function"
+  - id: "c"
+    text: "Increase the memory setting of the function, which also increases its CPU power"
+  - id: "d"
+    text: "Attach the function to a VPC"
+correct:
+  - "c"
+explanation: "Lambda allocates CPU power in proportion to the memory that is configured. Raising the memory gives a CPU-bound function more compute, so it finishes faster without code changes."
+whyWrong:
+  a: "Reserved concurrency limits or guarantees how many invocations run at once. It does not make a single invocation faster."
+  b: "Provisioned concurrency keeps execution environments ready to avoid cold starts. It does not speed up the processing itself."
+  d: "Attaching a function to a VPC gives access to VPC resources. It adds no CPU power."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+tags:
+  - "lambda"
+  - "memory"
+  - "performance"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

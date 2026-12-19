@@ -1,0 +1,19 @@
+id: saa-card-0544
+deck: "SAA-C03/d2/Amazon CloudFront"
+bullet: "2.1.k3"
+type: scenario
+front: "A client wants its origin to tell Amazon CloudFront how long each response may stay cached, without changing the distribution for every file type. What should the origin send?"
+back: "A Cache-Control header, such as max-age or s-maxage, or an Expires header. CloudFront uses it with the minimum, maximum and default TTL of the cache policy."
+hint: null
+services: ["Amazon CloudFront"]
+sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"]
+compares: []
+alternatives:
+  - answer: "A longer default TTL in the cache policy"
+    note: "Works, but it applies to every object without its own caching header, so one value covers all file types."
+    source: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

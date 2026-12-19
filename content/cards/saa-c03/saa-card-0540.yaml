@@ -1,0 +1,19 @@
+id: saa-card-0540
+deck: "SAA-C03/d2/Amazon API Gateway"
+bullet: "2.1.k1"
+type: scenario
+front: "A client's API users are all in the same AWS Region as the API. Which Amazon API Gateway endpoint type fits best?"
+back: "A Regional endpoint. It is built for clients in the same Region and does not route requests through the CloudFront edge network."
+hint: null
+services: ["Amazon API Gateway"]
+sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html"]
+compares: []
+alternatives:
+  - answer: "An edge-optimized endpoint"
+    note: "Works, but requests enter through a CloudFront edge location, which suits geographically spread clients and adds a hop for nearby ones."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

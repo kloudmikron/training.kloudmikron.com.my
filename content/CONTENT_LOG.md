@@ -928,3 +928,19 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card adapter near-copy on the 20 Batch P cards, rerun after the edits: reject 0, review 0, ok 20.
   - npm test: 198 passed in 16 files on the first run (5 s default timeout, since the 20 s change is not on this branch yet).
 - Counts: published 534 questions and 515 cards (was 514 and 503).
+
+## Batch Q (issue #72) - d2 task 2.1, 2026-12-19
+- Scope: bullets 2.1.k1 to 2.1.k16 and 2.1.s1 to 2.1.s6 (22 bullets). Targets raised from 3 to 5 for questions and cards on these 22 rows (2.1.s7 stays at 3).
+- Added: 44 questions saa-d2-0217 to saa-d2-0260 and 44 cards saa-card-0539 to saa-card-0582, two of each per bullet. All status draft, author quill. Nothing was cut to 4.
+- Mix: questions 13 easy / 20 medium / 11 hard (30% / 45% / 25%); 9 multi-answer (20%). Cards: basic, cloze and scenario; scenario cards carry alternatives only where an AWS page confirms the alternative meets the front.
+- Card fronts re-read against their alternatives: two scenario cards (Fargate Spot, memory optimized EC2) had their alternatives removed, because the alternative did not meet "lowest cost" and "much higher memory ratio".
+- Sources: AWS docs only; every item has at least one URL.
+- Risks for Verity:
+  - Transfer Family: claim that public endpoints cannot use security groups, and VPC internet-facing endpoints use Elastic IPs.
+  - Several doc URLs were written from recall; content:check with links on passes, but page wording still needs a human read.
+  - Published items on the same topics were checked for giveaways by reading titles and answers in the same bullets, not by a tool.
+- Checks:
+  - content:check (links on): 0 errors, 3 warnings (24 bullets under the question minimum, 41 under the card minimum, 18 with unequal counts).
+  - content:nearcopy: reject 0, review 1 (saa-d1-0222, Batch O, not Batch Q), ok 579.
+  - Card adapter near-copy on the 44 new cards: reject 0, review 0, ok 44.
+  - npm test: 198 passed in 16 files with --testTimeout=20000.

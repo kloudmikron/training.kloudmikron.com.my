@@ -1,0 +1,19 @@
+id: saa-card-0559
+deck: "SAA-C03/d2/Amazon SQS"
+bullet: "2.1.k11"
+type: scenario
+front: "A client's application sends each message to a standard Amazon SQS queue, and consumers must not see any message until 90 seconds after it is sent. What should it set?"
+back: "A delay queue, with the DelaySeconds queue setting at 90. Each new message stays invisible to consumers for that time. The maximum delay is 900 seconds."
+hint: null
+services: ["Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.html"]
+compares: []
+alternatives:
+  - answer: "A message timer on each message"
+    note: "Works on standard queues, but the application sets the delay on every send instead of the queue doing it once."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

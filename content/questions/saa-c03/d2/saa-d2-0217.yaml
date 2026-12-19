@@ -1,0 +1,42 @@
+id: "saa-d2-0217"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k1"
+services:
+  - "Amazon API Gateway"
+  - "AWS Lambda"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company is building a serverless backend. Amazon API Gateway must proxy every request to an AWS Lambda function and validate JSON Web Tokens (JWTs) issued by an OpenID Connect (OIDC) provider. The company does not need API keys, usage plans or request caching, and it wants the LOWEST cost and latency. Which API type should the company create?"
+options:
+  - id: "a"
+    text: "A REST API with caching enabled and a Lambda authorizer"
+  - id: "b"
+    text: "An HTTP API with a JWT authorizer"
+  - id: "c"
+    text: "A WebSocket API with a $connect route"
+  - id: "d"
+    text: "A REST API with usage plans and API keys"
+correct:
+  - "b"
+explanation: "HTTP APIs are designed for low-latency, cost-effective integrations with AWS Lambda and HTTP backends, and they support JWT authorizers. REST APIs add features such as usage plans, API keys and caching, which this company does not need and pays more for."
+whyWrong:
+  a: "Caching and a Lambda authorizer are REST API features that raise cost and latency. The OIDC tokens can be checked by a built-in JWT authorizer."
+  c: "A WebSocket API keeps a two-way connection open for real-time messaging. The company needs ordinary request and response calls."
+  d: "A REST API with usage plans and API keys costs more per request. The company does not need those features, so it would pay for unused capability."
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html"
+tags:
+  - "api-gateway"
+  - "http-api"
+  - "jwt"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

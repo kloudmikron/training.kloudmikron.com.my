@@ -1,0 +1,40 @@
+id: "saa-d2-0252"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s2"
+services:
+  - "Amazon DynamoDB"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a new application on Amazon DynamoDB. Traffic is hard to predict and changes from a few requests per minute to thousands per second. The company does not want to plan or adjust capacity. Which choice meets this requirement?"
+options:
+  - id: "a"
+    text: "Use on-demand capacity mode for the table"
+  - id: "b"
+    text: "Use provisioned capacity mode with a fixed number of read and write capacity units"
+  - id: "c"
+    text: "Use provisioned capacity mode and update the capacity units by hand each week"
+  - id: "d"
+    text: "Use provisioned capacity mode with reserved capacity"
+correct:
+  - "a"
+explanation: "On-demand capacity mode serves requests without capacity planning and charges per request, so it follows unpredictable traffic without any scaling setup."
+whyWrong:
+  b: "Fixed capacity units throttle requests when traffic goes above the setting and waste money when it is below."
+  c: "Weekly manual changes cannot follow traffic that changes within minutes, and they are the planning work the company wants to avoid."
+  d: "Reserved capacity lowers the price of steady, predictable provisioned capacity. It does not adjust for unpredictable traffic."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadWriteCapacityMode.html"
+tags:
+  - "dynamodb"
+  - "on-demand"
+  - "scaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

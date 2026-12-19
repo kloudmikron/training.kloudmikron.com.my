@@ -1,0 +1,40 @@
+id: "saa-d2-0260"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s6"
+services:
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a batch job that encodes video files. The job is CPU bound, uses little memory, and does not store data locally. The company wants the instance family with the BEST price for the compute performance. Which instance family should the company choose?"
+options:
+  - id: "a"
+    text: "Storage optimized instances, such as the I family"
+  - id: "b"
+    text: "General purpose burstable instances, such as the T family"
+  - id: "c"
+    text: "Compute optimized instances, such as the C family"
+  - id: "d"
+    text: "Memory optimized instances, such as the R family"
+correct:
+  - "c"
+explanation: "Compute optimized instances give a high ratio of vCPU to memory and suit CPU-bound work such as video encoding. A memory-light job does not pay for memory it does not use."
+whyWrong:
+  a: "Storage optimized instances add fast local storage for high I/O. The job does not store data locally."
+  b: "Burstable instances give a baseline of CPU and spend credits to burst. A job that is CPU bound for hours would run out of credits."
+  d: "Memory optimized instances have a high ratio of memory to vCPU. This job would pay for memory that it does not use."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+tags:
+  - "ec2"
+  - "instance-types"
+  - "compute-optimized"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

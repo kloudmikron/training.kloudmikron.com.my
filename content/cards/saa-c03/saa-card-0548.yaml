@@ -1,0 +1,19 @@
+id: saa-card-0548
+deck: "SAA-C03/d2/Amazon EventBridge"
+bullet: "2.1.k5"
+type: scenario
+front: "A client's events are produced in one AWS account, and the processing runs in another. It wants the events delivered across accounts without custom code. What should it set up?"
+back: "A rule in the source account with the event bus of the other account as its target, and a resource-based policy on that bus that allows the source account to send events."
+hint: null
+services: ["Amazon EventBridge"]
+sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"]
+compares: []
+alternatives:
+  - answer: "An AWS Lambda function in the source account that calls PutEvents on the other account's bus"
+    note: "Works, but the client must write and run the forwarding code, and the target bus still needs a policy that allows it."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

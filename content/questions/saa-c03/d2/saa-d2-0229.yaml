@@ -1,0 +1,40 @@
+id: "saa-d2-0229"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k7"
+services:
+  - "Amazon CloudFront"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company serves its website through Amazon CloudFront. Requests for URLs that start with /old-shop/ must be redirected to /shop/ at the edge before they reach the origin. The redirect logic is a few lines of JavaScript with no calls to other services, and the traffic is very high. Which solution has the LOWEST cost and latency?"
+options:
+  - id: "a"
+    text: "Create an AWS WAF rule that rewrites the path"
+  - id: "b"
+    text: "Write a CloudFront Function that runs on the viewer request event and returns a redirect response"
+  - id: "c"
+    text: "Add a listener rule on the origin Application Load Balancer that redirects the path"
+  - id: "d"
+    text: "Write a Lambda@Edge function that runs on the origin request event"
+correct:
+  - "b"
+explanation: "CloudFront Functions run in the CloudFront edge locations at sub-millisecond start times and are built for lightweight tasks such as URL rewrites and redirects on viewer events. They cost less than Lambda@Edge for this kind of logic."
+whyWrong:
+  a: "AWS WAF can allow, block or count requests. It does not rewrite paths or issue redirects."
+  c: "A rule on the load balancer redirects at the origin, so every request travels to the origin first. The requirement is to redirect at the edge."
+  d: "Lambda@Edge on the origin request runs only on a cache miss, with higher cost and latency. The redirect should happen on the viewer request at the edge."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+tags:
+  - "cloudfront"
+  - "cloudfront-functions"
+  - "edge"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,40 @@
+id: "saa-d2-0227"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k6"
+services:
+  - "Amazon RDS"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a database on Amazon RDS for PostgreSQL. The data grows by an unpredictable amount each week, and the database has twice run out of storage. The company wants storage to increase automatically with the LEAST operational effort. What should a solutions architect do?"
+options:
+  - id: "a"
+    text: "Move the database to a larger DB instance class"
+  - id: "b"
+    text: "Create a CloudWatch alarm that notifies an engineer to increase the storage by hand"
+  - id: "c"
+    text: "Turn on storage autoscaling and set a maximum storage threshold for the DB instance"
+  - id: "d"
+    text: "Schedule a monthly snapshot restore onto a DB instance with a larger volume"
+correct:
+  - "c"
+explanation: "RDS storage autoscaling increases allocated storage automatically when free space runs low, up to the maximum threshold that the company sets. This scales the volume without downtime and without manual work."
+whyWrong:
+  a: "A larger DB instance class adds CPU and memory. It does not increase the allocated storage."
+  b: "An alarm only alerts a person. The storage change is still manual, which is the effort the company wants to avoid."
+  d: "Restoring a snapshot onto a bigger volume takes planned work and a switch of the endpoint. It does not respond to growth on its own."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html"
+tags:
+  - "rds"
+  - "storage-autoscaling"
+  - "vertical-scaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

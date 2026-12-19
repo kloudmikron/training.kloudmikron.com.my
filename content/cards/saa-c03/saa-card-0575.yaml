@@ -1,0 +1,19 @@
+id: saa-card-0575
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.s3"
+type: scenario
+front: "A client invokes an AWS Lambda function asynchronously and wants the details of each failed invocation sent to an Amazon SQS queue for later analysis. What should it configure?"
+back: "A Lambda destination for failure on the function, with the SQS queue as the target. The destination receives the event and the error details."
+hint: null
+services: ["AWS Lambda", "Amazon SQS"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"]
+compares: []
+alternatives:
+  - answer: "A dead-letter queue on the function"
+    note: "Works, but it receives only the event and not the response or error details that a destination records."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

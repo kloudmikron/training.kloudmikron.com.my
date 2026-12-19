@@ -1,0 +1,41 @@
+id: "saa-d2-0219"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k2"
+services:
+  - "AWS Secrets Manager"
+  - "AWS Lambda"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company stores the API key for a third-party software as a service (SaaS) product in AWS Secrets Manager. Security policy requires the key to rotate every 30 days. Secrets Manager has no built-in rotation support for this product. Which solution rotates the key with the LEAST operational overhead?"
+options:
+  - id: "a"
+    text: "Write an AWS Lambda rotation function that creates a new key in the SaaS product, and attach it to the secret with a 30-day rotation schedule"
+  - id: "b"
+    text: "Turn on automatic key rotation for the AWS KMS key that encrypts the secret"
+  - id: "c"
+    text: "Store the key as an AWS Systems Manager Parameter Store SecureString and turn on automatic rotation"
+  - id: "d"
+    text: "Use the managed rotation that Secrets Manager provides for Amazon RDS databases"
+correct:
+  - "a"
+explanation: "For a secret type without a managed rotation template, Secrets Manager can call a Lambda rotation function that the company writes. The function creates the new credential in the SaaS product, stores it in the secret and tests it, and Secrets Manager runs it on the schedule."
+whyWrong:
+  b: "Rotating a KMS key changes the key material that protects the secret. It does not change the API key value that the SaaS product accepts."
+  c: "Parameter Store has no built-in rotation feature, so the company would have to build a scheduler and the rotation logic itself."
+  d: "The managed rotation for Amazon RDS changes database passwords. It cannot create a new key in a third-party SaaS product."
+sources:
+  - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda.html"
+tags:
+  - "secrets-manager"
+  - "rotation"
+  - "lambda"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,19 @@
+id: saa-card-0577
+deck: "SAA-C03/d2/Amazon ECS"
+bullet: "2.1.s4"
+type: scenario
+front: "A client's containers need GPUs to run machine learning inference. Where should it run them?"
+back: "On Amazon ECS with the EC2 launch type and GPU-enabled instances. AWS Fargate does not support GPUs."
+hint: null
+services: ["Amazon ECS", "AWS Fargate"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html"]
+compares: []
+alternatives:
+  - answer: "Amazon EKS with GPU-enabled worker nodes"
+    note: "Works, but the client takes on running a Kubernetes cluster when it does not already use one."
+    source: "https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

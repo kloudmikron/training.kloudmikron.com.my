@@ -1,0 +1,19 @@
+id: saa-card-0546
+deck: "SAA-C03/d2/Amazon ECS"
+bullet: "2.1.k4"
+type: scenario
+front: "A client wants to run the same container image in development and production on Amazon ECS, with environment-specific, non-secret settings kept outside the image. What should it use?"
+back: "AWS Systems Manager Parameter Store parameters for each environment, referenced in the task definition. The task gets the values at start, and the image does not change."
+hint: null
+services: ["Amazon ECS", "AWS Systems Manager"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-ssm-paramstore.html"]
+compares: []
+alternatives:
+  - answer: "Plain environment variables in a task definition for each environment"
+    note: "Works, but each environment needs its own task definition revision with the values written into it."
+    source: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

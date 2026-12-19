@@ -1,0 +1,19 @@
+id: saa-card-0557
+deck: "SAA-C03/d2/AWS Systems Manager"
+bullet: "2.1.k10"
+type: scenario
+front: "A client's administrators need a shell on EC2 instances in a private subnet, with no inbound ports open, no key pairs to manage and a log of each session. What should it use?"
+back: "AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs."
+hint: null
+services: ["AWS Systems Manager", "Amazon EC2"]
+sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"]
+compares: []
+alternatives:
+  - answer: "A bastion host in a public subnet with SSH key pairs"
+    note: "Works, but it needs an open port, key management and an instance to patch and run."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

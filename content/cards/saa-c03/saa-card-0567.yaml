@@ -1,0 +1,16 @@
+id: saa-card-0567
+deck: "SAA-C03/d2/Amazon Aurora"
+bullet: "2.1.k15"
+type: cloze
+front: "An Amazon Aurora DB cluster can have up to {{c1::15}} Aurora Replicas in addition to its writer instance."
+back: "15 Aurora Replicas, spread across Availability Zones in the Region. They share the cluster storage volume with the writer."
+hint: null
+services: ["Amazon Aurora"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

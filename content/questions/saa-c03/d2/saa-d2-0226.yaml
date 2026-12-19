@@ -1,0 +1,44 @@
+id: "saa-d2-0226"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k5"
+services:
+  - "Amazon EventBridge"
+  - "AWS Lambda"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "A company uses a software as a service (SaaS) help desk product that supports Amazon EventBridge partner event sources. The company wants an AWS Lambda function to run whenever a ticket is created in the product, with no polling and no code to receive webhooks. Which TWO actions meet these requirements? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Create an Amazon SQS queue and schedule a function to poll the product"
+  - id: "b"
+    text: "Publish the ticket events to an SNS topic that the SaaS product subscribes to"
+  - id: "c"
+    text: "Create a rule on that event bus that matches new tickets and targets the Lambda function"
+  - id: "d"
+    text: "Create an API destination that calls the SaaS product when a ticket is created"
+  - id: "e"
+    text: "Associate the partner event source with an event bus in the company's account"
+correct:
+  - "c"
+  - "e"
+explanation: "A partner event source delivers events from the SaaS product to the company's account. Associating it with an event bus makes the events available, and a rule with a Lambda target runs the function for each matching event."
+whyWrong:
+  a: "Polling is what the company wants to avoid, and a scheduled function would also add delay and cost."
+  b: "The SaaS product would have to be built to subscribe to an SNS topic. A partner event source already delivers its events to EventBridge."
+  d: "An API destination sends events from EventBridge out to an HTTP endpoint. The company needs events to come in from the product."
+sources:
+  - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html"
+tags:
+  - "eventbridge"
+  - "partner-event-source"
+  - "saas"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

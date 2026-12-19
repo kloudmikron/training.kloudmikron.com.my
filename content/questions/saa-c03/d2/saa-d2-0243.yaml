@@ -1,0 +1,41 @@
+id: "saa-d2-0243"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k14"
+services:
+  - "Amazon ECS"
+  - "AWS Fargate"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs microservices as Amazon ECS tasks on AWS Fargate. Security policy requires a separate security group for each microservice so that the network rules apply to the task itself. Which task setting meets this requirement?"
+options:
+  - id: "a"
+    text: "Use the bridge network mode and attach a security group to the host"
+  - id: "b"
+    text: "Use the host network mode and open the ports in the instance security group"
+  - id: "c"
+    text: "Use the none network mode and attach the security group to the cluster"
+  - id: "d"
+    text: "Use the awsvpc network mode, so that each task gets its own elastic network interface and security group"
+correct:
+  - "d"
+explanation: "In awsvpc mode, each task has its own elastic network interface, with its own private IP address and security group. AWS Fargate tasks use this mode."
+whyWrong:
+  a: "In bridge mode, tasks share the network of the host, so one security group covers all of them."
+  b: "Host mode uses the network of the instance, so the instance's security group applies to all tasks on it."
+  c: "The none mode gives a task no external network connectivity, so the services could not communicate."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking-awsvpc.html"
+tags:
+  - "ecs"
+  - "awsvpc"
+  - "security-groups"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

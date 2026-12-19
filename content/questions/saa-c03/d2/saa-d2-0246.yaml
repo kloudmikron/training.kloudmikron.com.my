@@ -1,0 +1,40 @@
+id: "saa-d2-0246"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k15"
+services:
+  - "Amazon Aurora"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs a reporting application on an Amazon Aurora PostgreSQL cluster that has one writer and three Aurora Replicas. The application opens connections to the writer endpoint for both reads and writes, so the replicas are not used. What should the company change to use the replicas?"
+options:
+  - id: "a"
+    text: "Create a CNAME record that points to the first replica"
+  - id: "b"
+    text: "Send the read-only queries to the cluster endpoint of the writer"
+  - id: "c"
+    text: "Turn on Multi-AZ for the Aurora cluster"
+  - id: "d"
+    text: "Send the read-only queries to the cluster reader endpoint"
+correct:
+  - "d"
+explanation: "The Aurora reader endpoint load balances connections across the Aurora Replicas of the cluster. Pointing read-only queries at it uses the replicas without naming each one."
+whyWrong:
+  a: "A record that names one replica would send all reads to one instance, and it would fail to follow a replica that is replaced or promoted."
+  b: "The writer endpoint always connects to the writer instance, so read queries would still run on it."
+  c: "Aurora already stores data in several Availability Zones. This setting does not route read queries to replicas."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+tags:
+  - "aurora"
+  - "reader-endpoint"
+  - "read-replicas"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

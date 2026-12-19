@@ -1,0 +1,19 @@
+id: saa-card-0563
+deck: "SAA-C03/d2/Amazon EBS"
+bullet: "2.1.k13"
+type: scenario
+front: "A client's database needs about 100,000 input/output operations per second (IOPS) from a single Amazon EBS volume, with consistently low latency. Which volume type should it use?"
+back: "Provisioned IOPS SSD io2 Block Express. It supports far more IOPS per volume than gp3, which is limited to 16,000 IOPS."
+hint: null
+services: ["Amazon EBS"]
+sources: ["https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"]
+compares: []
+alternatives:
+  - answer: "Several gp3 volumes striped together with RAID 0"
+    note: "Works by adding the IOPS of the volumes, but it needs striping set up, and a failed volume loses the whole set."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

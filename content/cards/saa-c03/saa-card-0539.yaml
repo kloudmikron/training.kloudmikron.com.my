@@ -1,0 +1,19 @@
+id: saa-card-0539
+deck: "SAA-C03/d2/Amazon API Gateway"
+bullet: "2.1.k1"
+type: scenario
+front: "A client's REST API on Amazon API Gateway receives many malformed requests that are missing required parameters or send invalid JSON. It wants these rejected before the backend is called. What should it enable?"
+back: "Request validation on the API methods, with required parameters and a JSON schema for the body. API Gateway returns a 400 error for an invalid request and does not call the backend."
+hint: null
+services: ["Amazon API Gateway"]
+sources: ["https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"]
+compares: []
+alternatives:
+  - answer: "Validation code inside the backend AWS Lambda function"
+    note: "Works, but every bad request still invokes and bills the function before it is rejected."
+    source: "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

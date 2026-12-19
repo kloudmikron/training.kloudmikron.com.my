@@ -1,0 +1,40 @@
+id: "saa-d2-0259"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s6"
+services:
+  - "Amazon Aurora"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a MySQL-compatible application in us-east-1, and users in Europe need low-latency local reads. The company also wants a secondary Region ready to be promoted if us-east-1 is lost. Replication between Regions must typically lag by less than one second. Which database solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Amazon Aurora Global Database with a secondary cluster in a European Region"
+  - id: "b"
+    text: "Amazon RDS for MySQL with a cross-Region read replica"
+  - id: "c"
+    text: "Copy a snapshot of the database to Europe once a day"
+  - id: "d"
+    text: "Amazon DynamoDB global tables"
+correct:
+  - "a"
+explanation: "Aurora Global Database replicates at the storage layer to secondary Regions, with typical lag of under a second, and the secondary cluster serves local reads. It can be promoted if the primary Region fails."
+whyWrong:
+  b: "A cross-Region RDS read replica replicates through the database engine, so lag grows with load, and promotion is manual."
+  c: "A daily snapshot copy leaves a recovery point up to a day old and cannot serve reads."
+  d: "DynamoDB is not MySQL compatible, so the application would need a rewrite."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+tags:
+  - "aurora"
+  - "global-database"
+  - "dr"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

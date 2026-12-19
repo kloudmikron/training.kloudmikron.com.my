@@ -1,0 +1,42 @@
+id: "saa-d2-0250"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s1"
+services:
+  - "Amazon API Gateway"
+  - "AWS Lambda"
+  - "Amazon DynamoDB"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A startup is building the backend of a mobile app. Traffic is unpredictable and the app is idle for long periods. The startup wants a three-tier design with the LEAST operational overhead and no charge for idle compute. Which architecture meets these requirements?"
+options:
+  - id: "a"
+    text: "One large Amazon EC2 instance that runs the web server, the application and the database"
+  - id: "b"
+    text: "Amazon API Gateway for the API, AWS Lambda for the logic and Amazon DynamoDB in on-demand mode for the data"
+  - id: "c"
+    text: "An Application Load Balancer, an Auto Scaling group of EC2 instances and a Multi-AZ Amazon RDS database"
+  - id: "d"
+    text: "An Application Load Balancer with Amazon ECS tasks on EC2 instances and an Amazon Aurora cluster"
+correct:
+  - "b"
+explanation: "API Gateway, Lambda and DynamoDB on-demand are managed services that scale with requests and charge for use. With no traffic there is no compute charge, and there are no servers to patch."
+whyWrong:
+  a: "One instance for all tiers is a single point of failure, has to be sized for the peak and costs the same when idle."
+  c: "EC2 instances and an RDS database run and cost money while idle, and the company must patch and scale the instances."
+  d: "ECS tasks on EC2 instances need a cluster of instances that the company manages, and an Aurora cluster has a cost while idle."
+sources:
+  - "https://docs.aws.amazon.com/whitepapers/latest/serverless-multi-tier-architectures-api-gateway-lambda/introduction.html"
+tags:
+  - "serverless"
+  - "three-tier"
+  - "dynamodb"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

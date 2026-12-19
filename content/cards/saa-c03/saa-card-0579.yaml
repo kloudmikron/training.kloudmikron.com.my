@@ -1,0 +1,16 @@
+id: saa-card-0579
+deck: "SAA-C03/d2/AWS Fargate"
+bullet: "2.1.s5"
+type: scenario
+front: "A client runs fault-tolerant, containerized batch tasks that can be interrupted and restarted. It wants the lowest-cost serverless compute for them. What should it use?"
+back: "AWS Fargate Spot as the capacity provider for the ECS tasks. It uses spare capacity at a discount, and a task can be stopped with a two-minute warning."
+hint: null
+services: ["AWS Fargate", "Amazon ECS"]
+sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

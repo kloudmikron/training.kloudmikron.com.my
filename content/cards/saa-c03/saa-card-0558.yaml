@@ -1,0 +1,19 @@
+id: saa-card-0558
+deck: "SAA-C03/d2/Amazon RDS"
+bullet: "2.1.k10"
+type: scenario
+front: "A client's application tier opens so many connections that its Amazon RDS database runs short of connections during spikes. The client wants a managed way to pool and share them. What should it add?"
+back: "Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections."
+hint: null
+services: ["Amazon RDS"]
+sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"]
+compares: []
+alternatives:
+  - answer: "Connection pooling in the application code"
+    note: "Works, but each application has to implement and tune it, and pools in many instances add up."
+    source: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

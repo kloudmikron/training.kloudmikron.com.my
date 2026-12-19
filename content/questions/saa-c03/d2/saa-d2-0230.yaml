@@ -1,0 +1,41 @@
+id: "saa-d2-0230"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k7"
+services:
+  - "Amazon CloudFront"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company hosts static website files in an Amazon S3 bucket and serves them through Amazon CloudFront. The company wants viewers to reach the files only through CloudFront and not by using the S3 URL directly. Which solution meets this requirement?"
+options:
+  - id: "a"
+    text: "Turn on S3 Block Public Access and leave the distribution as it is"
+  - id: "b"
+    text: "Turn on S3 Transfer Acceleration and use the accelerated endpoint as the origin"
+  - id: "c"
+    text: "Keep the bucket private, add an origin access control (OAC) to the distribution, and allow the CloudFront service principal in the bucket policy"
+  - id: "d"
+    text: "Make the bucket public and add an AWS WAF web ACL to the distribution"
+correct:
+  - "c"
+explanation: "Origin access control lets CloudFront sign its requests to the private bucket, and the bucket policy allows only the CloudFront service principal for that distribution. Direct requests to the S3 URL are denied."
+whyWrong:
+  a: "Block Public Access without an origin access control also blocks the requests from CloudFront, so the site would stop working."
+  b: "Transfer Acceleration speeds up uploads and downloads over long distances. It does not limit who can read the bucket."
+  d: "A public bucket can still be read directly at its S3 URL. A web ACL on the distribution does not protect the bucket itself."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+tags:
+  - "cloudfront"
+  - "origin-access-control"
+  - "s3"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

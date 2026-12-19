@@ -1,0 +1,44 @@
+id: "saa-d2-0240"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k12"
+services:
+  - "AWS Lambda"
+  - "Amazon VPC"
+difficulty: 2
+type: "multi"
+caseStudyId: null
+stem: "An AWS Lambda function must read from an Amazon RDS database in private subnets and also call a third-party API on the internet. The function is configured with the VPC's public subnets, and its calls to the API time out. Which TWO actions fix the problem? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Add an interface VPC endpoint for AWS Lambda"
+  - id: "b"
+    text: "Create a second internet gateway and attach it to the VPC"
+  - id: "c"
+    text: "Add a route from the private subnets to a NAT gateway in a public subnet"
+  - id: "d"
+    text: "Assign a public IP address to the function"
+  - id: "e"
+    text: "Configure the function to use private subnets"
+correct:
+  - "c"
+  - "e"
+explanation: "A function in a VPC does not get a public IP address, so reaching the internet takes a NAT gateway in a public subnet and a route to it from the function's private subnets. The function can still reach the database in the private subnets."
+whyWrong:
+  a: "An endpoint for Lambda lets resources in a VPC call the Lambda API privately. It does not give the function a path to a third-party API."
+  b: "A VPC can have only one internet gateway, and a function would still have no public IP address to use it."
+  d: "A Lambda function in a VPC cannot receive a public IP address, so assigning one is not possible."
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html"
+tags:
+  - "lambda"
+  - "vpc"
+  - "nat-gateway"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

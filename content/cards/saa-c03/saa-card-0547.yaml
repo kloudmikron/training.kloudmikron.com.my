@@ -1,0 +1,19 @@
+id: saa-card-0547
+deck: "SAA-C03/d2/Amazon EventBridge"
+bullet: "2.1.k5"
+type: scenario
+front: "A client's Amazon EventBridge rule sends events to a target that expects a small JSON document, but the events are large with many extra fields. How can the rule change what the target receives?"
+back: "An input transformer on the target. It picks values from the event with JSON paths and builds the document that is delivered to the target."
+hint: null
+services: ["Amazon EventBridge"]
+sources: ["https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html"]
+compares: []
+alternatives:
+  - answer: "An AWS Lambda function between the rule and the target that reshapes the event"
+    note: "Works, but the client writes and runs code that a rule setting does the same job for."
+    source: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

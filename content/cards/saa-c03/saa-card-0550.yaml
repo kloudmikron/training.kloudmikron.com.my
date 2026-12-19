@@ -1,0 +1,19 @@
+id: saa-card-0550
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
+bullet: "2.1.k6"
+type: scenario
+front: "A client must replace all instances of an Auto Scaling group with ones built from a new AMI, a few at a time, so that capacity stays available. What should it start?"
+back: "An instance refresh. It replaces instances in batches and keeps the minimum healthy percentage that the client sets."
+hint: null
+services: ["Amazon EC2 Auto Scaling"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"]
+compares: []
+alternatives:
+  - answer: "A new Auto Scaling group with the new AMI, then switch the load balancer to it"
+    note: "Works, but the client builds a second group and moves traffic itself, which an instance refresh does in place."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

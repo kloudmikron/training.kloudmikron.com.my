@@ -1,0 +1,19 @@
+id: saa-card-0541
+deck: "SAA-C03/d2/AWS Secrets Manager"
+bullet: "2.1.k2"
+type: scenario
+front: "A client runs an application active in two Regions and needs the same database secret available in the second Region for disaster recovery, with updates copied across automatically. What should it use?"
+back: "AWS Secrets Manager multi-Region secrets. A primary secret is replicated to the chosen Regions, and its changes, including rotation, flow to the replicas."
+hint: null
+services: ["AWS Secrets Manager"]
+sources: ["https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"]
+compares: []
+alternatives:
+  - answer: "A scheduled AWS Lambda function that copies the secret to a second-Region secret"
+    note: "Works, but the client must write, run and monitor the copy code, which a replica handles automatically."
+    source: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

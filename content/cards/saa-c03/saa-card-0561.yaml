@@ -1,0 +1,19 @@
+id: saa-card-0561
+deck: "SAA-C03/d2/AWS Lambda"
+bullet: "2.1.k12"
+type: scenario
+front: "A client has twenty AWS Lambda functions that all use the same large third-party library and shared helper code. It wants to avoid packaging them into every function. What should it use?"
+back: "A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version."
+hint: null
+services: ["AWS Lambda"]
+sources: ["https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"]
+compares: []
+alternatives:
+  - answer: "Include the library in each function's deployment package"
+    note: "Works, but every function carries its own copy that must be rebuilt and redeployed on every change."
+    source: "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

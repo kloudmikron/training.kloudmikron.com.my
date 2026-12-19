@@ -1,0 +1,19 @@
+id: saa-card-0573
+deck: "SAA-C03/d2/Amazon EC2 Auto Scaling"
+bullet: "2.1.s2"
+type: scenario
+front: "A client wants its Auto Scaling group to add more instances when a CloudWatch alarm is far above its threshold than when it is barely above it. What should it use?"
+back: "A step scaling policy. Each step has a range of alarm breach sizes, and each range adds or removes a different number of instances."
+hint: null
+services: ["Amazon EC2 Auto Scaling", "Amazon CloudWatch"]
+sources: ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"]
+compares: []
+alternatives:
+  - answer: "Simple scaling policies, each with its own alarm and adjustment"
+    note: "Works, but a policy waits for its cooldown before the next one acts, so the group reacts more slowly to a big breach."
+    source: "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null

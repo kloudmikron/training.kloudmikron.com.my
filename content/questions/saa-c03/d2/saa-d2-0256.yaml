@@ -1,0 +1,41 @@
+id: "saa-d2-0256"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.s4"
+services:
+  - "AWS Batch"
+  - "AWS Fargate"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has a container image that processes a single file. About 20,000 files arrive each night, and each job runs for up to two hours. Jobs must be queued and run in parallel until all files are done, and the company does not want to manage a cluster. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Run an Amazon ECS service on Fargate with a desired count of 20,000 tasks"
+  - id: "b"
+    text: "Start an AWS Step Functions Express workflow for each file"
+  - id: "c"
+    text: "Submit the jobs to AWS Batch with a job queue and a compute environment that uses AWS Fargate"
+  - id: "d"
+    text: "Invoke an AWS Lambda function for each file"
+correct:
+  - "c"
+explanation: "AWS Batch queues containerized jobs, schedules them on the compute environment and runs them until they finish. With Fargate as the compute environment, there are no servers to manage."
+whyWrong:
+  a: "A service keeps a set number of tasks running and restarts tasks that stop. It does not queue jobs or run them to completion."
+  b: "An Express workflow runs for at most five minutes, so it cannot hold a two-hour job."
+  d: "A Lambda invocation runs for at most 15 minutes, which is shorter than the two-hour jobs."
+sources:
+  - "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+tags:
+  - "batch"
+  - "fargate"
+  - "containers"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,41 @@
+id: "saa-d2-0231"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k8"
+services:
+  - "Amazon ECR"
+  - "Amazon Inspector"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company builds container images and stores them in Amazon ECR private repositories. Security policy requires that every image is scanned for software vulnerabilities when it is pushed, and that images already in the repository are rescanned automatically when new vulnerabilities are published. Which solution meets these requirements?"
+options:
+  - id: "a"
+    text: "Turn on enhanced scanning for the registry, which uses Amazon Inspector for continuous scanning"
+  - id: "b"
+    text: "Turn on Amazon Macie for the account"
+  - id: "c"
+    text: "Turn on Amazon GuardDuty for the account"
+  - id: "d"
+    text: "Turn on basic scanning with scan on push for each repository"
+correct:
+  - "a"
+explanation: "Enhanced scanning in Amazon ECR integrates with Amazon Inspector. It scans on push and continues to scan images already in the registry, so new vulnerabilities are found without another push."
+whyWrong:
+  b: "Macie finds sensitive data in Amazon S3. It does not scan container images."
+  c: "GuardDuty detects threats such as unusual API activity and malicious behavior. It does not scan images for software vulnerabilities."
+  d: "Basic scanning with scan on push checks an image when it is pushed or when a scan is started manually. It does not rescan on its own when new vulnerabilities are published."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html"
+tags:
+  - "ecr"
+  - "image-scanning"
+  - "inspector"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

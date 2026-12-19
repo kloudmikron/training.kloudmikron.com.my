@@ -1,0 +1,40 @@
+id: "saa-d2-0242"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k13"
+services:
+  - "Amazon EC2"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs a video rendering job on Amazon EC2 instances. The job writes large scratch files that are read back many times while the job runs, and the files can be discarded when the job ends. The company wants the HIGHEST storage performance at the lowest cost. Which storage should the instances use?"
+options:
+  - id: "a"
+    text: "An Amazon S3 bucket that the job reads through the AWS SDK"
+  - id: "b"
+    text: "Amazon EBS io2 Block Express volumes"
+  - id: "c"
+    text: "An Amazon EFS file system in Max I/O mode"
+  - id: "d"
+    text: "Instance store volumes that are local to the instances"
+correct:
+  - "d"
+explanation: "Instance store volumes are physically attached to the host and give very high I/O at no extra charge with the instance. The data lasts only while the instance runs, which suits scratch data that can be discarded."
+whyWrong:
+  a: "S3 requests have higher latency than local disks, and the job would pay for requests and storage for temporary files."
+  b: "io2 Block Express gives high performance and durable data, but it is billed separately. The scratch files do not need to be durable."
+  c: "EFS is a network file system with higher latency than local disks and a separate charge for the storage."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+tags:
+  - "instance-store"
+  - "block-storage"
+  - "performance"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

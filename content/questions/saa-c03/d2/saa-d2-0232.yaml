@@ -1,0 +1,45 @@
+id: "saa-d2-0232"
+exam: "SAA-C03"
+domain: "d2"
+task: "2.1"
+bullet: "2.1.k8"
+services:
+  - "Amazon ECS"
+  - "Amazon ECR"
+  - "AWS Fargate"
+difficulty: 3
+type: "multi"
+caseStudyId: null
+stem: "A company runs Amazon ECS tasks on AWS Fargate in private subnets that have no route to the internet, and security policy does not allow NAT gateways. The VPC already has a gateway endpoint for Amazon S3. New tasks fail with an error that they cannot pull their images from a private Amazon ECR repository. Which TWO actions fix the problem? (Select TWO.)"
+options:
+  - id: "a"
+    text: "Attach an internet gateway to the VPC and add a route to it in the private subnets"
+  - id: "b"
+    text: "Create an interface VPC endpoint for AWS Key Management Service (AWS KMS)"
+  - id: "c"
+    text: "Create a gateway VPC endpoint for Amazon DynamoDB"
+  - id: "d"
+    text: "Create an interface VPC endpoint for com.amazonaws.region.ecr.api"
+  - id: "e"
+    text: "Create an interface VPC endpoint for com.amazonaws.region.ecr.dkr"
+correct:
+  - "d"
+  - "e"
+explanation: "To pull images without internet access, the tasks need interface endpoints for the ECR API and for the Docker registry (ecr.dkr), and a gateway endpoint for Amazon S3, which stores the image layers. The S3 endpoint already exists, so the two ECR endpoints are missing."
+whyWrong:
+  a: "An internet gateway and route would give the private subnets a path to the internet, which the company's security policy does not allow."
+  b: "An AWS KMS endpoint gives private access to AWS KMS. It is not needed to pull images from Amazon ECR."
+  c: "A DynamoDB gateway endpoint gives private access to DynamoDB. Image pulls do not use it."
+sources:
+  - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html"
+tags:
+  - "ecr"
+  - "vpc-endpoints"
+  - "fargate"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-19"
+reviewedAt: null
+examGuideVersion: "1.1"

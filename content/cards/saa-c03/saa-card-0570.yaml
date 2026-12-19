@@ -1,0 +1,16 @@
+id: saa-card-0570
+deck: "SAA-C03/d2/AWS Step Functions"
+bullet: "2.1.k16"
+type: cloze
+front: "An AWS Step Functions Express workflow can run for at most {{c1::five minutes}}, while a Standard workflow can run for up to {{c2::one year}}."
+back: "Five minutes for Express and one year for Standard. Express fits high-volume, short work and Standard fits long-running, auditable work."
+hint: null
+services: ["AWS Step Functions"]
+sources: ["https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"]
+compares: []
+alternatives: []
+status: draft
+author: quill
+reviewer: null
+createdAt: 2026-12-19
+reviewedAt: null
