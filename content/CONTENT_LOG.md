@@ -1846,3 +1846,41 @@ Second, separate check of Batch Z (questions saa-d4-0275..0283, cards saa-card-0
   - Gaps, no new sourced point the bank does not already test (or the page did not load): no question for 4.4.s1 and 4.4.s3; no card for 4.4.s7. 4.4.s7 large-bandwidth and ECMP points are already in 0118 and 0184. Unused because the page returned empty: Direct Connect SiteLink, DX plus VPN encryption, CloudFront price class definitions, NAT gateway AZ guidance.
   - Difficulty: d4 active questions now 175: difficulty 1 21%, 2 57%, 3 23%.
   - Checks: content:check 0 errors, near-copy 0 rejected (3 review: retired 0247, saa-d3-0306, new saa-d4-0285 at 0.36), npm test 198 passed.
+
+## Batch AA review (issue #72) - Verity, 2026-12-20
+
+Second, separate check of Batch AA (questions saa-d4-0284..0292, cards saa-card-0860..0868, domain 4, 4.4.k7-4.4.s7). Every cited page was opened and read claim by claim, plus two added docs pages for 0291.
+
+- Batch Z retirements confirmed: questions 0277, 0280, 0281, 0283 and cards 0845, 0846, 0847, 0848, 0849, 0851, 0852, 0853, 0854, 0855, 0857, 0858, 0859, 0674 all have status retired, no references outside their own files and this log, and none appear in either generated bundle after content:bundle.
+
+### Published (6)
+- Questions: saa-d4-0284, saa-d4-0286, saa-d4-0291.
+- Cards: saa-card-0861, saa-card-0864, saa-card-0868.
+
+### Held as draft
+- Teaches the same point as published items (duplicate rule):
+  - saa-d4-0285: on-premises resolution of a private hosted zone through an inbound endpoint is already decided by saa-card-0717. Also in the near-copy review band (0.357). Also, the Route 53 docs now name the service "Route 53 VPC Resolver" (renamed when Route 53 Global Resolver was introduced). Fix: retire; if a resolver item is wanted, write a new point from scratch and use the current name.
+  - saa-d4-0287: duplicates saa-card-0239 (signed cookies for HLS files without changing URLs).
+  - saa-d4-0288: duplicates saa-d2-0134 and saa-card-0273 (CloudFront origin group across replicated buckets).
+  - saa-d4-0289: decided by saa-card-0075 and saa-card-0552 (Lambda@Edge for third-party libraries and network calls).
+  - saa-d4-0290: duplicates saa-card-0509 (Reachability Analyzer names the blocking component without traffic).
+  - saa-d4-0292: decided by saa-card-0711 (a LAG bundles same-speed connections at one location).
+  - saa-card-0860: duplicates saa-card-0586 (weighted routing for a 10 percent shift).
+  - saa-card-0863: duplicates saa-d1-0223, saa-d4-0135 and saa-card-0197 (Site-to-Site VPN as the low-cost Direct Connect backup). The back also rejects a second same-location connection for location failure while the front asks about link failure, and "low-cost" is not on the cited pages.
+  - saa-card-0865: duplicates saa-d2-0136 (Origin Shield for viewers spread across regions).
+  - saa-card-0866: duplicates saa-card-0326 (versioned file names instead of invalidations).
+  - saa-card-0867: duplicates saa-card-0502 (Traffic Mirroring copies packets for out-of-band inspection).
+  - Fix for all of the above: retire, or rewrite around a sourced point the bank does not yet teach.
+- Not exactly one best answer:
+  - saa-card-0862: vpc-nat-gateway.html says a public NAT gateway can also connect to other VPCs or on-premises through a transit gateway, so "private or public NAT gateway?" does not have one deciding difference as asked. Fix: ask about a difference that only one type has (for example, no Elastic IP address for a private NAT gateway), or retire.
+
+### Notes
+- saa-d4-0291: added sources apigateway-control-access-aws-waf.html (associate a web ACL with an API Gateway API stage) and web-acl-associating-aws-resource.html (a regional web ACL associates with an Amazon API Gateway REST API in the same Region).
+- saa-d4-0284 Wc says geoproximity is based on the location of the resources; the page says users and resources. The reason still holds (it does not map user countries to endpoints), so the item is accepted; tighten Wc when the item is next edited.
+- saa-d4-0286: the SLA figures (99.99% maximum, 99.9% high) are on resiliency_toolkit.html; the maximum and high resiliency URLs redirect to the Resiliency Toolkit configure pages, which still describe each model.
+- Deck labels: every published and draft card matches its services field.
+
+### Checks
+- Near-copy, questions: 0 rejected, 3 review (saa-d4-0247, saa-d3-0306, and saa-d4-0285, held above).
+- Near-copy, the 9 cards: 0 rejected, 0 review; highest score 0.248 (saa-card-0863).
+- content:bundle: 701 published cards, 717 published questions. content:check: 0 errors, 5 warnings (coverage). npm test: 198 passed.
