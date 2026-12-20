@@ -41,7 +41,7 @@ describe("account deletion", () => {
     const cookie = await h.signIn(email);
     const other = await h.signIn("keep-me@example.com");
     await h.signIn(email); // a second session
-    await h.db.prepare("UPDATE login_codes SET last_sent_at = 0").run();
+    await h.db.prepare("DELETE FROM rate_limits WHERE key LIKE 'code:cool:%'").run();
     await h.call("/api/auth/request-code", { body: { email } }); // a pending code
 
     const r = await h.call("/api/me", { method: "DELETE", body: {}, cookie });
@@ -50,8 +50,8 @@ describe("account deletion", () => {
 
     const count = async (sql: string) => (await h.db.prepare(sql).bind(email).first<{ n: number }>())!.n;
     expect(await count("SELECT COUNT(*) AS n FROM users WHERE email = ?1")).toBe(0);
-    expect(await count("SELECT COUNT(*) AS n FROM login_codes WHERE email = ?1")).toBe(0);
-    expect(await count("SELECT COUNT(*) AS n FROM sessions s LEFT JOIN users u ON u.id = s.user_id WHERE u.id IS NULL OR u.email = ?1")).toBe(0);
+    expect(await count("SELECT COUNT(*) AS n FROM ba_verification WHERE identifier = 'sign-in-otp-' || ?1")).toBe(0);
+    expect(await count("SELECT COUNT(*) AS n FROM ba_session s LEFT JOIN users u ON u.id = s.user_id WHERE u.id IS NULL OR u.email = ?1")).toBe(0);
     expect((await h.call("/api/me", { cookie })).status).toBe(401);
     expect((await h.call("/api/me", { cookie: other })).json.user.email).toBe("keep-me@example.com");
   });

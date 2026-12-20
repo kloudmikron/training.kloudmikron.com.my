@@ -1,6 +1,6 @@
 # 0007 · Small custom email-passcode flow (not Better Auth)
 
-- Date: 2026-12-10 · Status: accepted (plan D7 allowed either)
+- Date: 2026-12-10 · Status: superseded by [0027](0027-better-auth-email-otp.md) on 2026-12-20 (plan D7 allowed either)
 - Decision: about 150 lines in `src/worker/auth.ts`, following the D7 rules exactly:
   - 6-digit code (rejection sampling), stored only as an HMAC keyed by `AUTH_SECRET`; 10 min expiry, 5 tries, 60 s resend cool-down.
   - Limits: 5 codes per email per hour, 20 per IP per hour, 30 verifies per IP per 10 min.

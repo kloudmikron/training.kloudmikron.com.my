@@ -42,15 +42,49 @@ describe("email passcode sign-in", () => {
     const email = "hash@example.com";
     await h.call("/api/auth/request-code", { body: { email } });
     const c = await code(email);
-    const row = await h.db.prepare("SELECT code_hash FROM login_codes WHERE email = ?1").bind(email).first<{ code_hash: string }>();
-    expect(row!.code_hash).toMatch(/^[0-9a-f]{64}$/);
-    expect(row!.code_hash).not.toContain(c);
+    const row = await h.db.prepare("SELECT value FROM ba_verification WHERE identifier = ?1").bind(`sign-in-otp-${email}`).first<{ value: string }>();
+    expect(row!.value).toMatch(/^[0-9a-f]{64}:0$/);
+    expect(row!.value).not.toContain(c);
     const cookie = await (async () => {
       const v = await h.call("/api/auth/verify", { body: { email, code: c } });
-      return v.headers.get("Set-Cookie")!.split(";")[0]!.split("=")[1]!;
+      return decodeURIComponent(v.headers.get("Set-Cookie")!.split(";")[0]!.split("=")[1]!);
     })();
-    const tokens = await h.db.prepare("SELECT token_hash FROM sessions").all<{ token_hash: string }>();
-    expect(tokens.results.some((t) => t.token_hash === cookie)).toBe(false);
+    const raw = cookie.split(".")[0]!; // Better Auth signs the cookie as <token>.<signature>
+    const tokens = await h.db.prepare("SELECT token FROM ba_session").all<{ token: string }>();
+    expect(tokens.results.length).toBeGreaterThan(0);
+    expect(tokens.results.every((t) => /^[0-9a-f]{64}$/.test(t.token))).toBe(true);
+    expect(tokens.results.some((t) => t.token === raw || cookie.includes(t.token))).toBe(false);
+  });
+
+  it("an account from before Better Auth keeps its id and data", async () => {
+    const id = "legacy-user-0001";
+    const t = Date.UTC(2026, 0, 2);
+    await h.db.prepare("INSERT INTO users (id, email, display_name, created_at, last_seen_at, email_verified) VALUES (?1, 'legacy@example.com', NULL, ?2, ?2, 1)").bind(id, t).run();
+    const cookie = await h.signIn("legacy@example.com");
+    const me = await h.call("/api/me", { cookie });
+    expect(me.json.user).toMatchObject({ id, email: "legacy@example.com", displayName: null });
+    const row = await h.db.prepare("SELECT created_at, last_seen_at FROM users WHERE id = ?1").bind(id).first<{ created_at: number; last_seen_at: number }>();
+    expect(row!.created_at).toBe(t);
+    expect(row!.last_seen_at).toBeGreaterThan(t);
+    expect((await h.db.prepare("SELECT COUNT(*) AS n FROM users WHERE email = 'legacy@example.com'").first<{ n: number }>())!.n).toBe(1);
+  });
+
+  it("new accounts get integer-ms created_at and no IP or user agent on sessions", async () => {
+    const cookie = await h.signIn("fresh@example.com");
+    expect((await h.call("/api/me", { cookie })).status).toBe(200);
+    const u = await h.db.prepare("SELECT id, created_at, last_seen_at FROM users WHERE email = 'fresh@example.com'").first<{ id: string; created_at: number; last_seen_at: number }>();
+    expect(typeof u!.created_at).toBe("number");
+    expect(u!.id).toMatch(/^[0-9a-f-]{36}$/);
+    const s = await h.db.prepare("SELECT ip_address, user_agent FROM ba_session WHERE user_id = ?1").bind(u!.id).first<{ ip_address: string | null; user_agent: string | null }>();
+    expect(s).toEqual({ ip_address: null, user_agent: null });
+  });
+
+  it("reports tries left after a wrong code", async () => {
+    const email = "left@example.com";
+    await h.call("/api/auth/request-code", { body: { email } });
+    const c = await code(email);
+    const wrong = c === "000000" ? "111111" : "000000";
+    expect((await h.call("/api/auth/verify", { body: { email, code: wrong } })).json).toEqual({ error: "invalid_code", attemptsLeft: AUTH.maxAttempts - 1 });
   });
 
   it("a code works once", async () => {
@@ -74,7 +108,7 @@ describe("email passcode sign-in", () => {
     const email = "expired@example.com";
     await h.call("/api/auth/request-code", { body: { email } });
     const c = await code(email);
-    await h.db.prepare("UPDATE login_codes SET expires_at = ?2 WHERE email = ?1").bind(email, Date.now() - 1).run();
+    await h.db.prepare("UPDATE ba_verification SET expires_at = ?2 WHERE identifier = ?1").bind(`sign-in-otp-${email}`, new Date(Date.now() - 1000).toISOString()).run();
     expect((await h.call("/api/auth/verify", { body: { email, code: c } })).status).toBe(400);
   });
 
@@ -90,7 +124,7 @@ describe("email passcode sign-in", () => {
     const email = "limit@example.com";
     for (let i = 0; i < AUTH.codesPerEmailPerHour; i++) {
       expect((await h.call("/api/auth/request-code", { body: { email } })).status).toBe(200);
-      await h.db.prepare("UPDATE login_codes SET last_sent_at = 0 WHERE email = ?1").bind(email).run(); // skip cool-down
+      await h.db.prepare("DELETE FROM rate_limits WHERE key LIKE 'code:cool:%'").run(); // skip cool-down
     }
     expect((await h.call("/api/auth/request-code", { body: { email } })).status).toBe(429);
   });
@@ -119,7 +153,7 @@ describe("email passcode sign-in", () => {
 
   it("rejects an expired session", async () => {
     const cookie = await h.signIn("stale@example.com");
-    await h.db.prepare("UPDATE sessions SET expires_at = 0").run();
+    await h.db.prepare("UPDATE ba_session SET expires_at = ?1").bind(new Date(0).toISOString()).run();
     expect((await h.call("/api/me", { cookie })).status).toBe(401);
   });
 
@@ -179,6 +213,24 @@ describe("environment guards", () => {
     }
   });
 
+  it("request-code answers 503 email_unavailable when production cannot send", async () => {
+    const env = { ...h.env, APP_ENV: "production", EMAIL_SENDING: "off", AUTH_SECRET: "test-secret-for-this-case-only-000", TURNSTILE_SECRET_KEY: "ts_test" };
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (async () => new Response(JSON.stringify({ success: true }))) as typeof fetch; // Turnstile passes
+    try {
+      const ctx = { waitUntil() {}, passThroughOnException() {}, props: {} } as unknown as ExecutionContext;
+      const res = await app.fetch(
+        new Request("https://training.example/api/auth/request-code", { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.9" }, body: JSON.stringify({ email: "nomail@example.com", turnstileToken: "t" }) }),
+        env,
+        ctx,
+      );
+      expect(res.status).toBe(503);
+      expect(await res.json()).toEqual({ error: "email_unavailable" });
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+
   it("production never sends email while EMAIL_SENDING is off", async () => {
     const env = { ...h.env, APP_ENV: "production", EMAIL_SENDING: "off", RESEND_API_KEY: "re_test", EMAIL_FROM: "login@example.com" };
     const realFetch = globalThis.fetch;
@@ -197,6 +249,11 @@ describe("environment guards", () => {
 });
 
 describe("user isolation", () => {
+  // Every test signs in from the same local IP; start this block with a fresh per-IP code budget.
+  beforeAll(async () => {
+    await h.db.prepare("DELETE FROM rate_limits WHERE key LIKE 'code:ip:%'").run();
+  });
+
   it("forUser refuses SQL without the user_id = ?1 filter", () => {
     expect(() => forUser(h.db, "u1").prepare("SELECT * FROM sessions")).toThrow(/user_id = \?1/);
     expect(() => forUser(h.db, "u1").prepare("SELECT * FROM sessions WHERE user_id = ?2")).toThrow();
@@ -209,7 +266,7 @@ describe("user isolation", () => {
     await h.signIn("iso-a@example.com");
     await h.signIn("iso-b@example.com");
     const a = await h.db.prepare("SELECT id FROM users WHERE email = 'iso-a@example.com'").first<{ id: string }>();
-    const rows = await forUser(h.db, a!.id).prepare("SELECT user_id FROM sessions WHERE user_id = ?1").all<{ user_id: string }>();
+    const rows = await forUser(h.db, a!.id).prepare("SELECT user_id FROM ba_session WHERE user_id = ?1").all<{ user_id: string }>();
     expect(rows.results.length).toBeGreaterThan(0);
     expect(rows.results.every((r) => r.user_id === a!.id)).toBe(true);
   });

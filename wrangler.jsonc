@@ -10,6 +10,8 @@
   "name": "training-kloudmikron-com-my",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // Better Auth needs AsyncLocalStorage (decision 0027).
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
