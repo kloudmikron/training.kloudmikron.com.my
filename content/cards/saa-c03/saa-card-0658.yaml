@@ -1,15 +1,18 @@
 id: saa-card-0658
-deck: "SAA-C03/d3/Amazon EC2"
-bullet: "3.2.s3"
+deck: SAA-C03/d3/Amazon EC2
+bullet: 3.2.s3
 type: basic
-front: "A client's in-memory database needs a lot of RAM for each vCPU. Should it choose an R-family or a C-family Amazon EC2 instance type?"
-back: "R-family, memory optimized. C-family instances are compute optimized, M-family are general purpose, and T-family are burstable general purpose."
+front: A client's in-memory database needs a lot of RAM for each vCPU. Should it choose an R-family or a C-family Amazon EC2 instance type?
+back: R-family, memory optimized. C-family instances are compute optimized, M-family are general purpose, and T-family are burstable general purpose.
 hint: null
-services: ["Amazon EC2"]
-sources: ["https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html", "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html"]
+services:
+  - Amazon EC2
+sources:
+  - https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html
+  - https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

@@ -1,0 +1,36 @@
+id: "saa-d3-0333"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s6"
+services:
+  - "Amazon Kinesis"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "Several applications read clickstream records from an Amazon Kinesis data stream. The company now also wants the same records delivered to Amazon S3 for analytics, without writing a consumer application and without disturbing the existing readers. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an Amazon Data Firehose stream that uses the Kinesis data stream as its source and Amazon S3 as its destination" }
+  - { id: b, text: "Make each existing application also write the records to Amazon S3" }
+  - { id: c, text: "Delete the Kinesis data stream and send the records to Amazon S3 directly" }
+  - { id: d, text: "Create a second Kinesis data stream and copy the records with a Lambda function" }
+correct:
+  - "a"
+explanation: "A Firehose stream can use a Kinesis data stream as its source and deliver the records to S3. It adds a reader without changes to the producers or other readers, and there is no consumer code to write."
+whyWrong:
+  b: "Changing every application adds code and risk, and different applications may write different results."
+  c: "Removing the stream stops the existing applications from reading the records."
+  d: "A second stream and a function add parts to build and run, when Firehose already delivers to S3."
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-kinesis-streams.html"
+tags:
+  - "firehose"
+  - "kinesis"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

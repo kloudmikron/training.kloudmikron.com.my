@@ -1,0 +1,36 @@
+id: "saa-d3-0326"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s3"
+services:
+  - "AWS DataSync"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores several terabytes of data in an object storage service at another cloud provider. The company wants to copy the data into Amazon S3 with the LEAST development effort, and to repeat the copy on a schedule. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an AWS DataSync task that uses the other cloud's object storage as the source and an S3 bucket as the destination" }
+  - { id: b, text: "Write a script on an Amazon EC2 instance that lists, downloads and uploads each object" }
+  - { id: c, text: "Create an AWS Transfer Family server and ask the other provider to upload to it" }
+  - { id: d, text: "Use S3 Transfer Acceleration to pull the objects from the other provider" }
+correct:
+  - "a"
+explanation: "DataSync supports transfers between other cloud storage and Amazon S3. A task copies the data, can run on a schedule, and does not need custom code."
+whyWrong:
+  b: "A script means the company writes, runs and maintains code for listing, retries and verification, which DataSync already provides."
+  c: "Transfer Family offers file transfer endpoints for partners to send files. The other provider's storage does not push objects into it on a schedule."
+  d: "Transfer Acceleration speeds up client uploads to S3. It does not pull data from another provider's storage."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/working-with-locations.html"
+tags:
+  - "datasync"
+  - "multi-cloud"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

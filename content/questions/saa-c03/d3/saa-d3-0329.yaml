@@ -1,0 +1,35 @@
+id: "saa-d3-0329"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s4"
+services:
+  - "Amazon Quick"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A software company wants to show Amazon Quick dashboards inside its customer-facing web application. The customers do not have Quick accounts and sign in only to the company's application. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Generate embed codes with the Quick embedding API operations for the application" }
+  - { id: b, text: "Ask every customer to create a Quick account and share the dashboard with them" }
+  - { id: c, text: "Copy a 1-click embed code into the application, which is meant for registered users" }
+  - { id: d, text: "Share screenshots of the dashboard in the application each week" }
+correct:
+  - "a"
+explanation: "The embedding API operations generate a one-time embed code. They are meant for embedding into an application that anyone can access, including external ones, so customers need no Quick account."
+whyWrong:
+  b: "Creating and managing an account for every customer is a large overhead, and it is not what the application's own sign-in is for."
+  c: "The 1-click embed code is for dashboards that are shared with registered users, in an internal application that users must authenticate in to."
+  d: "Screenshots are static and not interactive, so they do not give customers a dashboard."
+sources:
+  - "https://docs.aws.amazon.com/quicksight/latest/user/embedding-overview.html"
+tags:
+  - "quick"
+  - "embedding"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

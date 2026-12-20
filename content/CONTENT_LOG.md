@@ -1419,3 +1419,13 @@ Empty alternatives on published scenario cards:
 - content:check still warns on these 6 cards. Under --launch that is an error, so it needs a decision.
 
 Checks: content:bundle (659 questions, 637 cards), content:check 0 errors 6 warnings, content:nearcopy 0 reject, npm test 198 passed.
+
+## 2026-12-20 - Batch V (S holds, recasts, 3.5.s3-s7)
+
+- S holds: retired saa-d3-0238 and cards 0512, 0600, 0631, 0639, 0642, 0644, 0651, 0652, 0658 (no workable rewrite from cited pages). Bullets 1.2.s2, 2.2.k8, 3.1.k3, 3.2.k1, k2, k3, k6, s3 and s4 each lose a card and need refills in a later batch.
+- Recast to basic "A or B?" cards, back to draft: saa-card-0539, 0557, 0558, 0561, 0564, 0582.
+- saa-card-0135: added Amazon S3 Files as a sourced alternative, back to draft. Confusable group block-file-object now has no published comparison card until Verity re-checks it.
+- New: saa-d3-0325..0336 (12 questions), saa-card-0748..0759 (12 cards), all draft, author quill.
+- Targets lowered (questions and cards equal): 3.5.s3 to 4 and 3.5.s5 to 4, because a fifth item would repeat an existing DataSync/EMR item.
+- content:check 0 errors; npm test 198 passed; nearcopy reject 0 (one review on saa-d3-0306, not from this batch).
+- Unverified source: card for Firehose from a data stream cites building-consumers.html as the alternative source; Verity to confirm.

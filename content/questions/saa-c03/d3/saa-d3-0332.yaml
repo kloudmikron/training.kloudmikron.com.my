@@ -1,0 +1,36 @@
+id: "saa-d3-0332"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s6"
+services:
+  - "Amazon Kinesis"
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A fleet of Amazon EC2 instances writes application logs to files that rotate every hour. The company wants new log lines sent to an Amazon Kinesis data stream continuously, without changing the application code and with the agent handling file rotation and retries. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Install the Kinesis Agent on the instances and configure it to monitor the log files" }
+  - { id: b, text: "Write a cron job that uploads each rotated file to Amazon S3 once an hour" }
+  - { id: c, text: "Change the application to call the Kinesis PutRecord API for each line" }
+  - { id: d, text: "Install the AWS CLI and run a loop that copies the files to the stream" }
+correct:
+  - "a"
+explanation: "The Kinesis Agent is stand-alone software that continuously monitors files and sends new data to the stream. It handles file rotation, checkpointing and retry on failures."
+whyWrong:
+  b: "An hourly upload delays the data by up to an hour and is not a continuous stream."
+  c: "Calling the API from the application means changing the code, which the company wants to avoid."
+  d: "The AWS CLI cannot copy files to a stream, and a loop would have to handle rotation and retries itself."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/writing-with-agents.html"
+tags:
+  - "kinesis"
+  - "agent"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

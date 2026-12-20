@@ -1,0 +1,37 @@
+id: "saa-d3-0334"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s6"
+services:
+  - "Amazon Kinesis"
+  - "Amazon S3"
+  - "Amazon Athena"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's application sends JSON events that include a customer_id to an Amazon Data Firehose stream, which delivers them to Amazon S3. Analysts query one customer at a time with Amazon Athena, and every query scans all of the data. The company wants to lower the data scanned without a separate ETL job. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Turn on dynamic partitioning in Firehose, with customer_id as the partition key" }
+  - { id: b, text: "Increase the buffer size of the Firehose stream" }
+  - { id: c, text: "Compress the delivered files with a different codec" }
+  - { id: d, text: "Create a new S3 bucket for each customer by hand" }
+correct:
+  - "a"
+explanation: "Dynamic partitioning continuously partitions streaming data by keys in the data, such as customer_id, and delivers it to matching S3 prefixes. Athena can then read only the prefix for a customer, so less data is scanned."
+whyWrong:
+  b: "A larger buffer makes fewer, larger files, but every query still scans all of the data."
+  c: "Compression makes the files smaller, but queries still scan every customer's files."
+  d: "Creating buckets by hand adds work and does not partition the data that Firehose delivers."
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html"
+tags:
+  - "firehose"
+  - "partitioning"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

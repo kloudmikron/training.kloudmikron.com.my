@@ -1,16 +1,18 @@
 id: saa-card-0582
-deck: "SAA-C03/d2/Amazon S3"
-bullet: "2.1.s6"
-type: scenario
-front: "A client's application makes many small, frequent requests to Amazon S3 and needs consistent single-digit millisecond latency. Which S3 storage class should it use?"
-back: "S3 Express One Zone. It stores data in one Availability Zone in a directory bucket and is built for single-digit millisecond access."
+deck: SAA-C03/d2/Amazon S3
+bullet: 2.1.s6
+type: basic
+front: Many small, frequent S3 requests need consistent single-digit millisecond latency. S3 Express One Zone or S3 Standard?
+back: S3 Express One Zone. It stores data in one Availability Zone in a directory bucket and is built for single-digit millisecond access.
 hint: null
-services: ["Amazon S3"]
-sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html"]
+services:
+  - Amazon S3
+sources:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html
 compares: []
 alternatives: []
-status: published
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-19
-reviewedAt: 2026-12-20
+reviewedAt: null

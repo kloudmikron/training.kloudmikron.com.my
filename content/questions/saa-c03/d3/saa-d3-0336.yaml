@@ -1,0 +1,36 @@
+id: "saa-d3-0336"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s7"
+services:
+  - "Amazon Redshift"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company wants to move the result of a query on an Amazon Redshift cluster to its Amazon S3 data lake as Apache Parquet files, using only SQL. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Run the Redshift UNLOAD command with the Parquet format and an S3 location" }
+  - { id: b, text: "Run a SELECT query and copy the output from the console" }
+  - { id: c, text: "Create an Amazon EMR cluster and write a Spark job to read the cluster" }
+  - { id: d, text: "Use the COPY command to write the results to S3" }
+correct:
+  - "a"
+explanation: "UNLOAD writes the result of a query to one or more text, JSON or Apache Parquet files on Amazon S3, so it converts the format with SQL alone."
+whyWrong:
+  b: "Copying console output is manual and does not produce Parquet files."
+  c: "A Spark job on a new cluster adds a cluster and code for something one SQL command does."
+  d: "COPY loads data into Redshift from S3. It does not write query results out to S3."
+sources:
+  - "https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html"
+tags:
+  - "redshift"
+  - "unload"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

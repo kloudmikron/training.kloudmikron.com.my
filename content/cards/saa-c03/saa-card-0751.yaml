@@ -1,0 +1,22 @@
+id: "saa-card-0751"
+deck: "SAA-C03/d3/Amazon Quick"
+bullet: "3.5.s4"
+type: "scenario"
+front: "A client's database sits in a private VPC subnet and has no public access. How can Quick dashboards reach it?"
+back: "Create a VPC connection in Quick. It reaches the data over a private network path that stays off the internet."
+hint: null
+services:
+  - "Amazon Quick"
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/quicksight/latest/user/vpc-creating-a-connection-in-quicksight.html"
+compares: []
+alternatives:
+  - answer: "Connect to the database over the public internet"
+    note: "Needs no VPC connection, but the traffic is not on a private network path."
+    source: "https://docs.aws.amazon.com/quicksight/latest/user/vpc-creating-a-connection-in-quicksight.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

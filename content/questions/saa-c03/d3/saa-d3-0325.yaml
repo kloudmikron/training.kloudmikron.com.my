@@ -1,0 +1,35 @@
+id: "saa-d3-0325"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s3"
+services:
+  - "AWS DataSync"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company copies files from an on-premises NFS server to Amazon S3 with AWS DataSync over a 1 Gbps internet link. The same link carries production traffic during the day, and the copy slows the production applications. The company wants the copy to continue but to use no more than a fixed share of the link. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Set a bandwidth limit on the DataSync task" }
+  - { id: b, text: "Stop the task each morning and start it again each evening by hand" }
+  - { id: c, text: "Change the destination to an Amazon S3 bucket in a closer Region" }
+  - { id: d, text: "Turn on S3 Transfer Acceleration for the destination bucket" }
+correct:
+  - "a"
+explanation: "A DataSync task can have a bandwidth limit, and the limit can be changed for a running or queued task execution. DataSync then uses no more than that rate for each execution, so the production traffic keeps the rest of the link."
+whyWrong:
+  b: "Stopping and restarting by hand adds daily work and still lets the copy use all of the link while it runs."
+  c: "A closer Region may shorten the path, but it does not cap how much of the link the copy uses."
+  d: "Transfer Acceleration speeds up uploads to S3 over long distances. It does not limit the bandwidth that a copy uses."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/configure-bandwidth.html"
+tags:
+  - "datasync"
+  - "bandwidth"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

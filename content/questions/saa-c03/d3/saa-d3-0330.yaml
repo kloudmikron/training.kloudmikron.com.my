@@ -1,0 +1,36 @@
+id: "saa-d3-0330"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s5"
+services:
+  - "Amazon EMR"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon EMR cluster for Spark jobs. The load varies through the day, and the cluster is sized for the peak, so it is mostly idle. The company wants the number of instances to follow the workload without writing scaling rules. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Turn on Amazon EMR managed scaling for the cluster" }
+  - { id: b, text: "Create a custom automatic scaling policy with rules for every metric" }
+  - { id: c, text: "Resize the cluster by hand each morning and evening" }
+  - { id: d, text: "Replace the cluster with one larger instance type" }
+correct:
+  - "a"
+explanation: "EMR managed scaling continuously evaluates cluster metrics and increases or decreases the instances in the cluster. No scaling policy is required, because EMR makes the scaling decisions."
+whyWrong:
+  b: "A custom policy needs the company to define and maintain the rules, conditions and cooldown periods, which it wants to avoid."
+  c: "Resizing by hand is manual work and does not follow changes in load between the resizes."
+  d: "One larger instance type still costs the same while idle, and it does not follow the workload."
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-scale-on-demand.html"
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html"
+tags:
+  - "emr"
+  - "managed-scaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

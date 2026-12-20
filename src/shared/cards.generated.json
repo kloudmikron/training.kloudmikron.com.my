@@ -3586,36 +3586,6 @@
    ]
   },
   {
-   "id": "saa-card-0135",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon EBS",
-    "Amazon EFS",
-    "Amazon FSx (for all types)",
-    "Amazon S3"
-   ],
-   "type": "scenario",
-   "front": "Dozens of Linux instances across Availability Zones need one shared file system that grows and shrinks automatically. What fits?",
-   "back": "Amazon Elastic File System (Amazon EFS). It is a shared Network File System (NFS) file system for Linux that grows and shrinks as files are added and removed.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html"
-   ],
-   "alternatives": [
-    {
-     "answer": "Amazon EBS Multi-Attach",
-     "note": "Shares a block volume, but only within one Availability Zone and for clustered apps.",
-     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
-    },
-    {
-     "answer": "Mountpoint for Amazon S3",
-     "note": "Cheap object storage mounted as files, but not full file system behaviour.",
-     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html"
-    }
-   ]
-  },
-  {
    "id": "saa-card-0136",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -13156,22 +13126,6 @@
    ]
   },
   {
-   "id": "saa-card-0539",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon API Gateway"
-   ],
-   "type": "scenario",
-   "front": "A client's REST API on Amazon API Gateway receives many malformed requests that are missing required parameters or send invalid JSON. It wants these rejected before the backend is called. What should it enable?",
-   "back": "Request validation on the API methods, with required parameters and a JSON schema for the body. API Gateway returns a 400 error for an invalid request and does not call the backend.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
-   ],
-   "alternatives": []
-  },
-  {
    "id": "saa-card-0540",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13498,39 +13452,6 @@
    ]
   },
   {
-   "id": "saa-card-0557",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "AWS Systems Manager",
-    "Amazon EC2"
-   ],
-   "type": "scenario",
-   "front": "A client's administrators need a shell on EC2 instances in a private subnet, with no inbound ports open, no key pairs to manage and a log of each session. What should it use?",
-   "back": "AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
-   ],
-   "alternatives": []
-  },
-  {
-   "id": "saa-card-0558",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon RDS"
-   ],
-   "type": "scenario",
-   "front": "A client's application tier opens so many connections that its Amazon RDS database runs short of connections during spikes. The client wants a managed way to pool and share them. What should it add?",
-   "back": "Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
-   ],
-   "alternatives": []
-  },
-  {
    "id": "saa-card-0559",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13569,22 +13490,6 @@
    "alternatives": []
   },
   {
-   "id": "saa-card-0561",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "AWS Lambda"
-   ],
-   "type": "scenario",
-   "front": "A client has twenty AWS Lambda functions that all use the same large third-party library and shared helper code. It wants to avoid packaging them into every function. What should it use?",
-   "back": "A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
-   ],
-   "alternatives": []
-  },
-  {
    "id": "saa-card-0563",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13605,22 +13510,6 @@
      "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
     }
    ]
-  },
-  {
-   "id": "saa-card-0564",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon FSx"
-   ],
-   "type": "scenario",
-   "front": "A client has Windows and Linux servers that must share the same data, with the Windows servers using SMB and the Linux servers using NFS. What should it use?",
-   "back": "Amazon FSx for NetApp ONTAP. It supports NFS, SMB and iSCSI on the same file system.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
-   ],
-   "alternatives": []
   },
   {
    "id": "saa-card-0565",
@@ -13897,22 +13786,6 @@
      "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html"
     }
    ]
-  },
-  {
-   "id": "saa-card-0582",
-   "exam": "SAA-C03",
-   "domain": "d2",
-   "services": [
-    "Amazon S3"
-   ],
-   "type": "scenario",
-   "front": "A client's application makes many small, frequent requests to Amazon S3 and needs consistent single-digit millisecond latency. Which S3 storage class should it use?",
-   "back": "S3 Express One Zone. It stores data in one Availability Zone in a directory bucket and is built for single-digit millisecond access.",
-   "hint": null,
-   "sources": [
-    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html"
-   ],
-   "alternatives": []
   },
   {
    "id": "saa-card-0584",

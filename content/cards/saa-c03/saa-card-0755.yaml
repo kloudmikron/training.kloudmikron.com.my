@@ -1,0 +1,19 @@
+id: "saa-card-0755"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s6"
+type: "basic"
+front: "Servers write log files that rotate, and the client does not want to change the application. Kinesis Agent or Kinesis Producer Library?"
+back: "Kinesis Agent. It watches files, handles rotation and retries, and sends new data to the stream; the library is code inside an application."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/writing-with-agents.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

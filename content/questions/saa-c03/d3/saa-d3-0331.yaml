@@ -1,0 +1,37 @@
+id: "saa-d3-0331"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s5"
+services:
+  - "Amazon EMR"
+  - "AWS Glue"
+  - "Amazon Athena"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs several transient Amazon EMR clusters that use Apache Hive. Table definitions are lost when a cluster ends, and analysts also want to query the same tables with Amazon Athena. The company wants one persistent metadata store with the LEAST operational overhead. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Configure Hive on the clusters to use the AWS Glue Data Catalog as its metastore" }
+  - { id: b, text: "Run a MySQL database on Amazon EC2 and point every cluster at it" }
+  - { id: c, text: "Keep the table definitions in a text file in Amazon S3 and load it on each cluster" }
+  - { id: d, text: "Store the definitions in the local HDFS of each cluster" }
+correct:
+  - "a"
+explanation: "EMR can use the Data Catalog as the Hive metastore. AWS recommends this when a persistent metastore is needed, or one shared by clusters, services and applications, and Athena uses the same catalog."
+whyWrong:
+  b: "A database on EC2 must be run, patched and backed up by the company, and Athena does not read it."
+  c: "A text file is not read by Athena as a catalog, and each cluster must load it by hand."
+  d: "HDFS storage on a cluster is lost when the cluster ends, which is the problem."
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-hive-metastore-glue.html"
+tags:
+  - "emr"
+  - "glue-data-catalog"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

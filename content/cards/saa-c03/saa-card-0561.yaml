@@ -1,16 +1,18 @@
 id: saa-card-0561
-deck: "SAA-C03/d2/AWS Lambda"
-bullet: "2.1.k12"
-type: scenario
-front: "A client has twenty AWS Lambda functions that all use the same large third-party library and shared helper code. It wants to avoid packaging them into every function. What should it use?"
-back: "A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version."
+deck: SAA-C03/d2/AWS Lambda
+bullet: 2.1.k12
+type: basic
+front: Twenty Lambda functions share one large library and helper code, and the client wants to avoid packaging it in each function. A Lambda layer or a larger deployment package per function?
+back: A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version.
 hint: null
-services: ["AWS Lambda"]
-sources: ["https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"]
+services:
+  - AWS Lambda
+sources:
+  - https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html
 compares: []
 alternatives: []
-status: published
+status: draft
 author: quill
-reviewer: verity
+reviewer: null
 createdAt: 2026-12-19
-reviewedAt: 2026-12-20
+reviewedAt: null

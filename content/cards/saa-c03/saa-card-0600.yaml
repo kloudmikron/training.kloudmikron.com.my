@@ -1,18 +1,20 @@
 id: saa-card-0600
-deck: "SAA-C03/d2/Elastic Load Balancing"
-bullet: "2.2.k8"
+deck: SAA-C03/d2/Elastic Load Balancing
+bullet: 2.2.k8
 type: scenario
-front: "A client wants requests for api.example.com and shop.example.com to reach different target groups through one Application Load Balancer. What should it configure?"
-back: "Host-based routing. Listener rules use a host-header condition, one rule per host name, and each rule forwards to its own target group. One load balancer then serves several domains."
+front: A client wants requests for api.example.com and shop.example.com to reach different target groups through one Application Load Balancer. What should it configure?
+back: Host-based routing. Listener rules use a host-header condition, one rule per host name, and each rule forwards to its own target group. One load balancer then serves several domains.
 hint: null
-services: ["Elastic Load Balancing (ELB)"]
-sources: ["https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"]
+services:
+  - Elastic Load Balancing (ELB)
+sources:
+  - https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html
 compares: []
 alternatives:
-  - answer: "A separate Application Load Balancer for each domain"
-    note: "Needs no host rules, but the client runs and pays for one load balancer per domain."
-    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html"
-status: draft
+  - answer: A separate Application Load Balancer for each domain
+    note: Needs no host rules, but the client runs and pays for one load balancer per domain.
+    source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19
