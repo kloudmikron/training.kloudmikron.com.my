@@ -13788,6 +13788,49 @@
    ]
   },
   {
+   "id": "saa-d2-0242",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "single",
+   "stem": "A company runs a Linux batch-processing application on Amazon EC2 instances that all run in one Availability Zone. The instances must share a POSIX file system for intermediate files that the jobs can re-create at any time. The company wants the LOWEST storage cost and does not need the data to survive the loss of the Availability Zone. Which storage solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An Amazon EFS file system that uses the One Zone storage classes"
+    },
+    {
+     "id": "b",
+     "text": "An Amazon EFS file system that uses the Standard storage classes"
+    },
+    {
+     "id": "c",
+     "text": "An Amazon EBS General Purpose SSD (gp3) volume attached to every instance"
+    },
+    {
+     "id": "d",
+     "text": "Amazon EC2 instance store volumes on each instance, with the instances copying files to each other"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon EFS is a shared network file system that many Linux instances can mount at once. The One Zone storage classes store data redundantly within a single Availability Zone, which fits files that can be re-created and cost less than storing data across multiple zones. The company needs no multi-zone resilience, so One Zone meets the sharing need at the lowest cost.",
+   "whyWrong": {
+    "b": "The Standard storage classes keep data across multiple Availability Zones. The company does not need that resilience, so this option costs more than it has to.",
+    "c": "A gp3 volume cannot be attached to more than one instance. Multi-Attach works only on Provisioned IOPS SSD volumes, so the instances could not share it.",
+    "d": "An instance store volume is local to one instance and its data lasts only for the life of that instance. It is not a shared file system, so the jobs would need their own copy logic."
+   },
+   "sources": [
+    "https://aws.amazon.com/efs/faq/",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+   ]
+  },
+  {
    "id": "saa-d2-0243",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -21900,6 +21943,47 @@
    ]
   },
   {
+   "id": "saa-d3-0240",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company is moving session data to Amazon DynamoDB in a single AWS Region. The architecture review requires that the data survive the failure of one Availability Zone. The company wants the LEAST operational overhead. Which action meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a global table with a replica in a second Region"
+    },
+    {
+     "id": "b",
+     "text": "Create a second table in another Availability Zone and have the application write every new item to both tables itself"
+    },
+    {
+     "id": "c",
+     "text": "Deploy a DynamoDB Accelerator (DAX) cluster with nodes in two Availability Zones"
+    },
+    {
+     "id": "d",
+     "text": "Create a standard table with no extra replication configuration"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "By default, DynamoDB replicates table data across multiple Availability Zones in a Region, so a single-zone failure needs no extra configuration. Global tables are for multi-Region needs.",
+   "whyWrong": {
+    "a": "A global table adds a second Region, extra cost and write replication. Availability Zone resilience does not need it.",
+    "b": "DynamoDB tables are not placed in a chosen Availability Zone. This design adds code and cost for something the service already does.",
+    "c": "DAX is an in-memory cache for reads. It does not provide durable storage of the table data."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+   ]
+  },
+  {
    "id": "saa-d3-0241",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -22937,6 +23021,508 @@
    "sources": [
     "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-basics.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0283",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "Amazon ECS"
+   ],
+   "type": "single",
+   "stem": "A company runs microservices on Amazon ECS that call each other with gRPC over HTTP/2. The company wants to put a load balancer in front of one service so that it can route the gRPC requests and run health checks that understand gRPC. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An Application Load Balancer with a target group whose protocol version is gRPC"
+    },
+    {
+     "id": "b",
+     "text": "A Network Load Balancer with a target group whose protocol is UDP"
+    },
+    {
+     "id": "c",
+     "text": "A Gateway Load Balancer with a target group whose protocol is GENEVE"
+    },
+    {
+     "id": "d",
+     "text": "A Classic Load Balancer with a TCP listener on the gRPC port"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An Application Load Balancer supports gRPC as a protocol version of a target group. It can route gRPC requests to the targets and run gRPC health checks, so the service gets request-level load balancing.",
+   "whyWrong": {
+    "b": "A UDP target group is for connectionless traffic. gRPC runs over HTTP/2 on TCP, and a Network Load Balancer does not understand gRPC requests or health checks.",
+    "c": "A Gateway Load Balancer sends traffic to virtual appliances over GENEVE. It is not used to balance requests across application services.",
+    "d": "A Classic Load Balancer passes TCP traffic and does not route gRPC requests or run gRPC health checks."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0289",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "AWS Transit Gateway"
+   ],
+   "type": "single",
+   "stem": "A company has VPCs in two AWS Regions. Each Region already has a transit gateway that connects its VPCs. The VPCs in the two Regions must now communicate with private IP addresses, and the traffic must not use the public internet. Which solution meets these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a transit gateway peering attachment between the two transit gateways and add static routes"
+    },
+    {
+     "id": "b",
+     "text": "Create a Site-to-Site VPN connection between the two transit gateways over the internet"
+    },
+    {
+     "id": "c",
+     "text": "Create a VPC peering connection between every pair of VPCs in the two Regions"
+    },
+    {
+     "id": "d",
+     "text": "Attach an internet gateway to each VPC and route cross-Region traffic through public IP addresses"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Transit gateways in different Regions can be peered. Traffic between peered transit gateways stays on the AWS global network and is encrypted, and static routes on each side direct traffic to the peer, so one attachment joins all the VPCs on both sides.",
+   "whyWrong": {
+    "b": "A VPN between the transit gateways would run over the internet and needs tunnels to be set up and managed, when peering is built in.",
+    "c": "A peering connection for every pair of VPCs grows as the number of VPCs grows and has no transitive routing, so it is much more to manage.",
+    "d": "Public IP addresses and internet gateways send the traffic over the public internet, which the company wants to avoid."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-peering.html",
+    "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0291",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "AWS Transit Gateway",
+    "AWS Network Firewall"
+   ],
+   "type": "single",
+   "stem": "A company uses a transit gateway to connect many VPCs. All traffic between the VPCs must be inspected by a firewall in a central inspection VPC. After the company placed firewall instances in two Availability Zones, some return traffic for a flow arrived in a different Availability Zone than the request and was dropped. Which change fixes this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on appliance mode for the transit gateway attachment of the inspection VPC"
+    },
+    {
+     "id": "b",
+     "text": "Create a separate transit gateway for each Availability Zone"
+    },
+    {
+     "id": "c",
+     "text": "Replace the transit gateway with VPC peering connections to the inspection VPC"
+    },
+    {
+     "id": "d",
+     "text": "Disable the default route table propagation on the transit gateway"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Appliance mode on a VPC attachment keeps traffic for a flow on the same appliance and Availability Zone for the life of the flow. That is needed when stateful appliances, such as firewalls, in more than one Availability Zone must see both directions of a flow.",
+   "whyWrong": {
+    "b": "Separate transit gateways for each zone add cost and routing work, and they do not keep both directions of a flow on the same appliance.",
+    "c": "VPC peering does not support routing through an inspection VPC for traffic from other VPCs, so central inspection would not work.",
+    "d": "Turning off propagation changes which routes are in the route table. It does not make a flow use the same zone in both directions."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-appliance-scenario.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0297",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs a tightly coupled weather simulation on a cluster of Amazon EC2 instances in one placement group. The nodes use Message Passing Interface (MPI) and need the lowest possible network latency and OS-bypass networking between nodes. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use instance types that support Elastic Fabric Adapter and enable it on the network interfaces of the nodes"
+    },
+    {
+     "id": "b",
+     "text": "Use enhanced networking with the Elastic Network Adapter and a larger instance size"
+    },
+    {
+     "id": "c",
+     "text": "Spread the nodes across three Availability Zones to avoid failures"
+    },
+    {
+     "id": "d",
+     "text": "Attach an additional Elastic IP address to every node"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Elastic Fabric Adapter is a network device for EC2 instances that runs high performance computing and machine learning applications at scale. It supports OS-bypass for MPI libraries, which gives lower and more consistent latency between nodes than standard networking.",
+   "whyWrong": {
+    "b": "Enhanced networking raises packet rates and lowers latency, but it does not give the OS-bypass capability of Elastic Fabric Adapter for MPI traffic.",
+    "c": "Spreading nodes across Availability Zones increases latency between them, which works against a tightly coupled workload.",
+    "d": "Elastic IP addresses are public addresses. They do not change the network latency between nodes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0309",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS Glue",
+    "Amazon MSK"
+   ],
+   "type": "single",
+   "stem": "A company's producers send events to Apache Kafka topics, and several teams change the event fields over time. Consumers have failed when a producer changed a field type. The company wants to check each new schema version for compatibility before it is used, with a managed service. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Register the schemas in the AWS Glue Schema Registry and set a compatibility mode"
+    },
+    {
+     "id": "b",
+     "text": "Store the schemas in an Amazon S3 bucket and have each team read them before deploying"
+    },
+    {
+     "id": "c",
+     "text": "Run an AWS Glue crawler on the topics to rediscover the schemas daily"
+    },
+    {
+     "id": "d",
+     "text": "Turn on versioning for the Amazon S3 bucket that holds the data files"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The AWS Glue Schema Registry stores schemas and their versions, and a compatibility mode rejects a new version that is not compatible with earlier ones. Producers and consumers can use it with Kafka and other streaming sources, so schema changes do not break consumers.",
+   "whyWrong": {
+    "b": "Files in S3 can hold schemas, but nothing checks compatibility when a team changes one. The teams would rely on a manual process.",
+    "c": "A crawler infers a schema from data after the fact. It does not stop a producer from sending an incompatible change.",
+    "d": "S3 versioning keeps object versions for recovery. It does not validate event schemas."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0310",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS Glue"
+   ],
+   "type": "single",
+   "stem": "A company runs a nightly pipeline in AWS Glue. An AWS Glue crawler must finish and update the Data Catalog before an ETL job starts, and a second job must start only after the first one succeeds. The company wants to define and monitor this sequence in one place. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Glue workflow with triggers that start the crawler and the jobs in order"
+    },
+    {
+     "id": "b",
+     "text": "Schedule the crawler and both jobs at fixed times, with generous gaps between them"
+    },
+    {
+     "id": "c",
+     "text": "Run the crawler and the jobs from three separate cron jobs on an Amazon EC2 instance"
+    },
+    {
+     "id": "d",
+     "text": "Create one AWS Glue job that waits for the other jobs by polling in a loop"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A Glue workflow groups crawlers, jobs and triggers into one entity. Triggers start each step when the previous one succeeds, and the workflow shows the run state of the whole sequence in one place.",
+   "whyWrong": {
+    "b": "Fixed times can start a job before the previous step finishes, if it runs long, and they leave idle gaps if it runs short. They do not track success.",
+    "c": "Cron jobs on an instance mean the company runs a server and writes the logic to track dependencies and failures.",
+    "d": "A polling job wastes compute while it waits and puts orchestration logic in code that must be maintained."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0316",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "Many small devices each send a 200-byte record several times a second to an Amazon Kinesis data stream. The stream has enough shards for the total data volume in bytes, but producers are throttled because each shard reaches its limit of 1,000 records per second. The company wants to fix this without adding shards. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use the Kinesis Producer Library with aggregation so that many user records are packed into each Kinesis record"
+    },
+    {
+     "id": "b",
+     "text": "Switch producers to send each record in a separate request with a longer timeout"
+    },
+    {
+     "id": "c",
+     "text": "Add an Amazon SQS queue between the devices and the stream"
+    },
+    {
+     "id": "d",
+     "text": "Change the storage class of the stream to Standard-Infrequent Access"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A shard accepts up to 1,000 records per second. The Kinesis Producer Library aggregation feature packs several user records into a single Kinesis record, so the record count falls while the same amount of data is sent.",
+   "whyWrong": {
+    "b": "Sending separate requests keeps the record count the same, so each shard still reaches its limit of records per second.",
+    "c": "A queue in front of the stream delays the writes, but the stream still needs to accept the same number of records per second.",
+    "d": "Kinesis data streams do not have storage classes of this kind, and storage class does not change the rate of records that a shard accepts."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0317",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "A company streams telemetry from 5,000 devices into an Amazon Kinesis data stream with many shards. The consumers must process the readings of each device in the order that the device sent them. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use the device ID as the partition key when each record is put into the stream"
+    },
+    {
+     "id": "b",
+     "text": "Use a random value as the partition key so that records are spread evenly"
+    },
+    {
+     "id": "c",
+     "text": "Create one stream for every device"
+    },
+    {
+     "id": "d",
+     "text": "Switch the stream to enhanced fan-out consumers"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Records with the same partition key go to the same shard, and Kinesis keeps the order of records within a shard. Using the device ID as the partition key keeps each device's readings in order, while many devices are spread across the shards.",
+   "whyWrong": {
+    "b": "Random keys spread records of one device across several shards, and order is kept only within a shard, so a device's readings could be read out of order.",
+    "c": "5,000 streams would be hard to manage and costly, when a partition key already keeps each device in order.",
+    "d": "Enhanced fan-out gives each consumer dedicated read throughput. It does not change how records are placed in shards or their order."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0318",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon MSK"
+   ],
+   "type": "single",
+   "stem": "A company runs Apache Kafka on Amazon MSK in one Region. It needs the topics and their data copied to an MSK cluster in a second Region for disaster recovery, with the LEAST operational overhead and no servers to manage. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon MSK Replicator between the two clusters"
+    },
+    {
+     "id": "b",
+     "text": "Run Apache Kafka MirrorMaker on Amazon EC2 instances in the second Region"
+    },
+    {
+     "id": "c",
+     "text": "Have each producer write the same records to both clusters"
+    },
+    {
+     "id": "d",
+     "text": "Take daily snapshots of the brokers' volumes and copy them to the second Region"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon MSK Replicator is a managed feature that copies topics and data between MSK clusters in the same or different Regions. There are no replication servers to deploy, patch or scale.",
+   "whyWrong": {
+    "b": "MirrorMaker works, but the company must run, size and monitor the instances that host it, which adds operational work.",
+    "c": "Writing to both clusters changes every producer and can leave the clusters different if one write fails.",
+    "d": "MSK does not expose broker volume snapshots for this use, and a daily copy would leave the second Region up to a day behind."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/msk/latest/developerguide/msk-replicator.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0322",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "A company streams ride requests into an Amazon Kinesis data stream. It needs to compute the number of requests per zone in one-minute windows and send the results to a dashboard within seconds. The company wants a managed service that runs the windowed calculations continuously. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use Amazon Managed Service for Apache Flink with the Kinesis data stream as the source"
+    },
+    {
+     "id": "b",
+     "text": "Use AWS Glue crawlers on the stream to compute the counts"
+    },
+    {
+     "id": "c",
+     "text": "Store the records in Amazon S3 and run an Amazon Athena query every minute"
+    },
+    {
+     "id": "d",
+     "text": "Send the records to Amazon SQS and count them in a Lambda function that reads one message at a time"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon Managed Service for Apache Flink runs Apache Flink applications that read from Kinesis and compute over time windows, such as counts per minute, continuously and with low latency.",
+   "whyWrong": {
+    "b": "Crawlers infer schemas and fill the Data Catalog. They do not compute counts over a stream.",
+    "c": "Querying S3 each minute adds delay from storage and scheduling, and each query rescans data instead of keeping a running window.",
+    "d": "Reading one SQS message at a time does not produce windowed counts across all records, and the company would have to build state handling itself."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0323",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis",
+    "Amazon OpenSearch Service",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company sends web server logs to Amazon Data Firehose. Each log line must be parsed into JSON fields and then indexed in an Amazon OpenSearch Service domain for search. The company wants the LEAST operational overhead. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Configure the Firehose stream with a Lambda function for data transformation and an OpenSearch Service domain as the destination"
+    },
+    {
+     "id": "b",
+     "text": "Write the logs to Amazon S3 and run a script on an Amazon EC2 instance to parse and index them"
+    },
+    {
+     "id": "c",
+     "text": "Send the logs to Amazon SNS and subscribe the OpenSearch Service domain"
+    },
+    {
+     "id": "d",
+     "text": "Send the logs to Amazon SQS and run an Amazon ECS service to poll and index them"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Firehose can invoke a Lambda function to transform records before delivery, and OpenSearch Service is a supported destination. The company writes only the parsing code, and Firehose handles buffering, retries and delivery.",
+   "whyWrong": {
+    "b": "A script on an EC2 instance needs a server to run, patch and scale, and adds delay because the logs go through S3 first.",
+    "c": "OpenSearch Service cannot subscribe to an SNS topic, and SNS would not parse the logs.",
+    "d": "A polling service on ECS must be built, run and scaled by the company, which is more work than Firehose delivery."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html",
+    "https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0324",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "A company has 100,000 sensors that publish small messages with the MQTT protocol. The messages must be received securely, and those with a temperature above a limit must be sent to an Amazon Kinesis data stream. The company wants a managed solution that needs no brokers to run. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Connect the sensors to AWS IoT Core and create a rule that forwards matching messages to the Kinesis data stream"
+    },
+    {
+     "id": "b",
+     "text": "Run an MQTT broker on Amazon EC2 instances and write a consumer that filters and forwards the messages"
+    },
+    {
+     "id": "c",
+     "text": "Send the sensor messages to an Amazon S3 bucket and filter them with S3 Lifecycle rules"
+    },
+    {
+     "id": "d",
+     "text": "Connect the sensors to an Amazon SQS standard queue with the MQTT protocol"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS IoT Core is a managed service that devices connect to with MQTT. Rules in AWS IoT Core evaluate messages with SQL and can send matching ones to other services, such as a Kinesis data stream.",
+   "whyWrong": {
+    "b": "A broker on EC2 instances means the company must run, scale and secure the servers and write the filtering code.",
+    "c": "Lifecycle rules manage object storage classes and expiry. They cannot filter messages by their content.",
+    "d": "SQS does not accept the MQTT protocol, so the sensors could not publish to it directly."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html",
+    "https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html"
    ]
   },
   {

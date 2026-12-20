@@ -1419,3 +1419,118 @@ Empty alternatives on published scenario cards:
 - content:check still warns on these 6 cards. Under --launch that is an error, so it needs a decision.
 
 Checks: content:bundle (659 questions, 637 cards), content:check 0 errors 6 warnings, content:nearcopy 0 reject, npm test 198 passed.
+
+## Batch T fixes (463205b) and Batch U - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. Every cited AWS page was fetched and its wording checked against the answer, explanation, whyWrong reasons and card backs. Duplicates and giveaways were checked against the published bank only.
+
+### Published (21)
+- Batch T fixes: saa-d2-0242, saa-d3-0240, saa-card-0663.
+- Batch U questions (12): saa-d3-0283, 0289, 0291, 0297, 0309, 0310, 0316, 0317, 0318, 0322, 0323, 0324.
+- Batch U cards (6): saa-card-0708, 0711, 0717, 0725, 0738, 0740.
+- The 34 retirements in 463205b (16 cards, 18 questions) were confirmed as status retired.
+
+### Held as draft - Batch T recast cards (26)
+- saa-card-0562: duplicates published saa-card-0140 (2-hour video job on Fargate, past the Lambda timeout). Fix: retire.
+- saa-card-0665: gives away saa-d3-0240 (DynamoDB already spans AZs). Fix: retire.
+- saa-card-0666: gives away saa-d3-0114 (write-through plus TTL). Fix: retire.
+- saa-card-0668: gives away saa-d3-0114 and saa-d3-0243 (TTL). Fix: retire.
+- saa-card-0670: Scan.html does not mention Query. Fix: add the DynamoDB Query.html source.
+- saa-card-0671: gives away saa-d3-0158 and saa-d3-0247 (reader endpoint). Fix: retire.
+- saa-card-0672: gives away saa-d3-0248 (Provisioned IOPS). Fix: retire.
+- saa-card-0673: gives away saa-d3-0249 (storage/replica auto scaling). Fix: retire.
+- saa-card-0674: gives away saa-d2-0258 (Aurora Serverless v2). Fix: retire.
+- saa-card-0677: duplicates saa-card-0290 (IAM auth to RDS Proxy). Fix: retire.
+- saa-card-0678: gives away saa-d3-0157 (schema conversion). Fix: retire.
+- saa-card-0679: gives away saa-d3-0129, saa-d4-0008 and saa-d4-0010 (DMS CDC). Fix: retire.
+- saa-card-0680: gives away saa-d3-0255 (DMS Serverless). Fix: retire.
+- saa-card-0681: "reboot" is not a confusable option, and the promote page says promotion itself reboots the instance. Fix: use a real confusable pair, or retire.
+- saa-card-0682: gives away saa-d3-0259 (write forwarding). Fix: retire.
+- saa-card-0683: gives away saa-d3-0002 and saa-d3-0261 (Keyspaces). Fix: retire.
+- saa-card-0685: duplicates saa-card-0568 and gives away saa-d2-0246 (ReplicaLag). Fix: retire.
+- saa-card-0687: gives away saa-d3-0263 (failover priority). Fix: retire.
+- saa-card-0689: duplicates saa-card-0449 (Redshift for analytics). Fix: retire.
+- saa-card-0690: gives away saa-d3-0267 (DynamoDB TTL). Fix: retire.
+- saa-card-0691: gives away saa-d3-0175 (Aurora MySQL compatibility). Fix: retire.
+- saa-card-0693: CHAP_SQLServer.html does not say AWS handles patching. Fix: add an RDS overview source that states patching and backups (for example Welcome.html).
+- saa-card-0694: gives away saa-d3-0003 (Athena on S3). Fix: retire.
+- saa-card-0697: duplicates saa-card-0268 and gives away saa-d3-0159 (lazy loading). Fix: retire.
+- saa-card-0701: gives away saa-d3-0008, saa-d2-0120 and saa-card-0363 (Global Accelerator static IPs). Fix: retire.
+- saa-card-0703: duplicates saa-card-0288 (route to an internet gateway makes a subnet public). Fix: retire.
+
+### Held as draft - Batch U questions (30)
+- saa-d3-0284: neither cited page has weighted target group wording. Fix: cite the ALB listener rule / forward action page that documents target group weights.
+- saa-d3-0285: saa-card-0529 gives it away (NLB TLS listener with ACM), and create-tls-listener.html redirects to an index page. Fix: rewrite on another 3.4.k3 point.
+- saa-d3-0286: duplicates saa-d1-0223, saa-d4-0135 and saa-card-0197 (VPN as Direct Connect backup). Fix: rewrite on another point.
+- saa-d3-0287: duplicates saa-d1-0006 and saa-card-0392 (Client VPN). Fix: rewrite on another point.
+- saa-d3-0288: saa-card-0190 and saa-card-0350 give it away (hosted connection). Fix: rewrite on another point.
+- saa-d3-0290: saa-card-0590 gives it away (inter-Region VPC peering). Fix: rewrite on another point.
+- saa-d3-0292: duplicates saa-card-0309, saa-d4-0121 and saa-d1-0175 (S3 gateway endpoint). Fix: rewrite on another point.
+- saa-d3-0293: saa-card-0393 gives it away (Resolver outbound endpoint). Fix: rewrite on another point.
+- saa-d3-0294: duplicates saa-card-0166, saa-card-0499 and saa-d2-0203 (egress-only internet gateway). Fix: rewrite on another point.
+- saa-d3-0295: duplicates saa-d3-0104, saa-d2-0264, saa-card-0200 and saa-card-0394 (Local Zone). Fix: rewrite on another point.
+- saa-d3-0296: duplicates saa-d3-0191, saa-d1-0186, saa-d3-0001, saa-d4-0160, saa-card-0029 and saa-card-0184 (Wavelength). Fix: rewrite on another point.
+- saa-d3-0298: saa-card-0240 gives it away (Lambda target group). Fix: rewrite on another point.
+- saa-d3-0299: saa-card-0168 and saa-card-0289 give it away (deregistration delay). Fix: rewrite on another point.
+- saa-d3-0300: duplicates saa-d3-0008, saa-d2-0120 and saa-card-0363 (Global Accelerator). Fix: rewrite on another point.
+- saa-d3-0301: saa-card-0105 and saa-d3-0170 give it away (Quick Sight); welcome.html now redirects. Fix: rewrite on another point.
+- saa-d3-0302: saa-d3-0119 and saa-d3-0179 give it away (EMR). Fix: rewrite on another point.
+- saa-d3-0303: firehose create-configure.html redirects to an index page. Fix: cite a working Firehose buffering hints page.
+- saa-d3-0304: duplicates saa-d4-0010, saa-d4-0008 and saa-d3-0129 (DMS CDC). Fix: rewrite on another point.
+- saa-d3-0305: duplicates saa-d2-0299, saa-d3-0108 and saa-d4-0179 (File Gateway). Fix: rewrite on another point.
+- saa-d3-0306 (DataSync to FSx for Windows): neither cited page says DataSync runs on a schedule (create-fsx-location.html supports copying permissions and metadata; what-is-datasync.html supports integrity validation). Fix: add the DataSync task scheduling page as a source. No published DataSync-to-FSx item; nearest published items are saa-d3-0162 and saa-d3-0117. Near-copy score 0.38 (review band, below reject 0.42).
+- saa-d3-0307 (Transfer Family AS2): saa-card-0425 and saa-card-0066 give it away. Fix: rewrite on another point.
+- saa-d3-0308: add-job-streaming.html does not mention Parquet output, joins with a reference table, or a serverless Spark engine. Fix: add sources for Parquet output and joins in Glue streaming ETL, or trim the explanation to the page wording.
+- saa-d3-0311: saa-card-0219 gives it away (endpoint policy). Fix: rewrite on another point.
+- saa-d3-0312: server-side-encryption.html is a landing page; it does not say producers and consumers need no change. Fix: cite the "What is server-side encryption for Kinesis Data Streams" page.
+- saa-d3-0313: duplicates saa-d3-0117 option b (DataSync agent with a VPC endpoint). Fix: rewrite on another point.
+- saa-d3-0314: saa-card-0171 and saa-card-0604 give it away (S3 prefixes). Fix: rewrite on another point.
+- saa-d3-0315: saa-card-0635 gives it away (byte-range fetches). Fix: rewrite on another point.
+- saa-d3-0319: saa-card-0518 gives it away (Lake Formation cross-account). Fix: rewrite on another point.
+- saa-d3-0320: saa-d1-0169 gives it away (Macie discovery job). Fix: rewrite on another point.
+- saa-d3-0321: saa-d1-0129 gives it away (aws:PrincipalOrgID). Fix: rewrite on another point.
+
+### Held as draft - Batch U cards (36)
+- saa-card-0706: gives away saa-d4-0153 and saa-d2-0198 (host-based routing). Fix: retire or recast on another point.
+- saa-card-0707: duplicates saa-card-0530 (HTTP to HTTPS redirect). Fix: retire or recast.
+- saa-card-0709: duplicates saa-card-0006 and saa-card-0121 (two VPN tunnels). Fix: retire or recast.
+- saa-card-0710: duplicates saa-d1-0175 (gateway endpoint at no charge). Fix: retire or recast.
+- saa-card-0712: duplicates saa-card-0119 (share a transit gateway with RAM). Fix: retire or recast.
+- saa-card-0713: duplicates saa-card-0590 (inter-Region VPC peering). Fix: retire or recast.
+- saa-card-0714: tgw-route-tables.html has no blackhole wording. Fix: cite the transit gateway static route page that defines blackhole routes.
+- saa-card-0715: duplicates saa-card-0444 and saa-d4-0155 (NAT gateway per AZ). Fix: retire or recast.
+- saa-card-0716: gives away saa-d1-0207 (private DNS). Fix: retire or recast.
+- saa-card-0718: duplicates saa-card-0029 and saa-card-0184 (Wavelength). Fix: retire or recast.
+- saa-card-0719: duplicates saa-card-0394 and saa-card-0200 (Local Zone). Fix: retire or recast.
+- saa-card-0720: gives away saa-d3-0297 (EFA). Fix: retire or recast.
+- saa-card-0721: duplicates saa-card-0064 (NLB cross-zone). Fix: retire or recast.
+- saa-card-0722: duplicates saa-card-0168 and saa-card-0289 (deregistration delay). Fix: retire or recast.
+- saa-card-0723: duplicates saa-card-0129 (Global Accelerator vs CloudFront). Fix: retire or recast.
+- saa-card-0724: connect-to-a-data-source.html does not mention Lambda or joining RDS with S3, and athena what-is.html does not support the "copy to S3" alternative. Fix: cite the Athena federated query page, and a source for the copy alternative.
+- saa-card-0726: duplicates saa-d4-0010 (DMS CDC). Fix: retire or recast.
+- saa-card-0727: create-configure.html redirects to an index page, and the card gives away saa-d3-0303. Fix: retire or recast.
+- saa-card-0728: duplicates saa-d3-0146 and saa-d4-0106 (Tape Gateway); what-is-tape-gateway.html redirects. Fix: retire or recast.
+- saa-card-0729: duplicates saa-d3-0162 (scheduled DataSync NFS to EFS). Fix: retire or recast.
+- saa-card-0730: duplicates saa-card-0109 (Volume Gateway). Fix: retire or recast.
+- saa-card-0731: the alternative "bigger workgroup limits" is not a workable way (its note says it stops nothing). Fix: replace it with a workable alternative and its source.
+- saa-card-0732: what-is-glue-studio.html redirects, and saa-card-0106 already teaches Glue Studio. Fix: retire or recast.
+- saa-card-0733: gives away saa-d3-0309 (Schema Registry). Fix: retire or recast.
+- saa-card-0734: duplicates saa-card-0052 (SSE-KMS). Fix: retire or recast.
+- saa-card-0735: duplicates saa-d1-0141 and saa-d1-0201 (aws:SecureTransport). Fix: retire or recast.
+- saa-card-0736: gives away saa-d3-0312 (Kinesis encryption). Fix: retire or recast.
+- saa-card-0737: duplicates saa-card-0635 (byte-range fetches). Fix: retire or recast.
+- saa-card-0739: duplicates saa-card-0171 (S3 prefixes). Fix: retire or recast.
+- saa-card-0741: duplicates saa-card-0127 (Kinesis vs SQS replay). Fix: retire or recast.
+- saa-card-0742: duplicates saa-card-0518 (Lake Formation cross-account). Fix: retire or recast.
+- saa-card-0743: duplicates saa-card-0004 and saa-d1-0169 (Macie). Fix: retire or recast.
+- saa-card-0744: duplicates saa-d1-0129 (aws:PrincipalOrgID). Fix: retire or recast.
+- saa-card-0745: gives away saa-d3-0322 (Flink). Fix: retire or recast.
+- saa-card-0746: gives away saa-d3-0324 (IoT Core rules). Fix: retire or recast.
+- saa-card-0747: gives away saa-d3-0323 (Firehose Lambda transformation). Fix: retire or recast.
+
+### Notes
+- Bryan's brief labelled saa-d3-0306 as Transfer Family AS2. saa-d3-0306 is DataSync to FSx for Windows; the AS2 item is saa-d3-0307.
+- Coverage CSV: target_questions equals target_cards for every bullet from 3.4.k1 to 3.5.s7. With this hold rate, many 3.4/3.5 bullets stay under target.
+- Redirecting sources treated as not openable: NLB create-tls-listener.html, firehose create-configure.html, glue what-is-glue-studio.html, storagegateway what-is-tape-gateway.html. transit-gateway-appliance-scenario.html redirects to how-transit-gateways-work.html, which has the appliance mode wording (saa-d3-0291 passes on that page).
+
+Checks: 121 cited URLs fetched; content:bundle (673 questions, 644 cards); content:check 0 errors, 6 warnings; content:nearcopy 746 candidates, 0 reject, 1 review (saa-d3-0306, 0.38, held); card near-copy adapter on 85 changed cards (463205b plus Batch U), 0 reject, 0 review; npm test 198 passed.
