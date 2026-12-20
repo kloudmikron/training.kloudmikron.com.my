@@ -1,15 +1,14 @@
 id: "saa-card-0757"
 deck: "SAA-C03/d3/Amazon Kinesis"
 bullet: "3.5.s6"
-type: "cloze"
-front: "To deliver streaming records into S3 prefixes grouped by a key such as customer_id, turn on {{c1::dynamic partitioning}} in Firehose."
-back: "Dynamic partitioning. Firehose groups records by keys in the data and writes them to matching prefixes."
+type: "basic"
+front: "A client does not want to plan capacity for a new Kinesis data stream. On-demand mode or provisioned mode?"
+back: "On-demand mode. Data streams in this mode require no capacity planning."
 hint: null
 services:
   - "Amazon Kinesis"
-  - "Amazon S3"
 sources:
-  - "https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html"
 compares: []
 alternatives: []
 status: "draft"

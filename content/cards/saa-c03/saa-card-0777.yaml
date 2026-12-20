@@ -1,0 +1,21 @@
+id: "saa-card-0777"
+deck: "SAA-C03/d3/Amazon SQS"
+bullet: "3.2.k3"
+type: "scenario"
+front: "A client's consumers poll an Amazon SQS queue and often get empty responses, which wastes requests. What should they turn on?"
+back: "Long polling. A receive call waits for messages, which can reduce empty responses and potentially lower costs."
+hint: null
+services:
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+compares: []
+alternatives:
+  - answer: "Short polling"
+    note: "Returns right away, even with no messages, so more empty responses are returned."
+    source: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

@@ -2,14 +2,13 @@ id: "saa-card-0759"
 deck: "SAA-C03/d3/Amazon Redshift"
 bullet: "3.5.s7"
 type: "cloze"
-front: "To write a Redshift query result to S3 as Parquet files, run {{c1::UNLOAD}} in SQL."
-back: "UNLOAD. It writes query results to S3 as text, JSON or Parquet files."
+front: "Athena can split the reading of Parquet and ORC files across readers to increase {{c1::parallelism}}."
+back: "Parallelism. Splitting in Parquet and ORC lets several readers process one file during a query."
 hint: null
 services:
-  - "Amazon Redshift"
-  - "Amazon S3"
+  - "Amazon Athena"
 sources:
-  - "https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html"
+  - "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html"
 compares: []
 alternatives: []
 status: "draft"

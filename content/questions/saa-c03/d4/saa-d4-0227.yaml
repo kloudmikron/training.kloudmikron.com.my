@@ -8,24 +8,24 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company uses AWS Organizations with 30 member accounts. Finance wants to activate a cost allocation tag so that the tag appears in cost reports for all accounts. Who can activate the tag?"
+stem: "A company has 12 AWS accounts and receives a separate bill for each. Several accounts use large amounts of Amazon S3 storage. Finance wants one bill and wants volume pricing discounts shared across the accounts. Which solution meets these requirements?"
 options:
-  - { id: a, text: "Any IAM user in any member account" }
-  - { id: b, text: "The administrator of each member account separately" }
-  - { id: c, text: "The management account of the organization" }
-  - { id: d, text: "Only AWS Support, after a request" }
+  - { id: a, text: "Create an IAM user in each account that downloads the invoices" }
+  - { id: b, text: "Move every workload into one account by hand" }
+  - { id: c, text: "Buy an AWS Support plan for the largest account" }
+  - { id: d, text: "Use consolidated billing in AWS Organizations, so the management account pays for all member accounts" }
 correct:
-  - "c"
-explanation: "In an organization, only the management account (and single accounts that are not members of an organization) can use the cost allocation tags manager in the Billing console. After activation, tags can take up to 24 hours to appear."
+  - "d"
+explanation: "Consolidated billing gives one bill for multiple accounts, and the management account pays the charges of the member accounts. Usage across all accounts is combined, which shares volume pricing discounts, Reserved Instance discounts and Savings Plans."
 whyWrong:
-  a: "Member accounts do not have access to the cost allocation tags manager in the Billing console."
-  b: "Activation is done once by the management account, not by each member account."
-  d: "The management account activates tags itself in the Billing console, with no request to AWS Support."
+  a: "Downloading invoices from each account does not combine usage or the bills."
+  b: "Moving workloads is a large project and gives up the separation between accounts. Consolidated billing combines usage without it."
+  c: "A support plan does not combine billing or usage across accounts."
 sources:
-  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
 tags:
-  - "cost-allocation-tags"
   - "organizations"
+  - "consolidated-billing"
 compares: []
 status: "draft"
 author: "quill"

@@ -1,0 +1,18 @@
+id: "saa-card-0779"
+deck: "SAA-C03/d3/AWS Lambda"
+bullet: "3.2.s4"
+type: "basic"
+front: "A client sets a Lambda function to 12,000 MB of memory. Is that allowed or is the maximum lower?"
+back: "The maximum is lower. Lambda memory can be set between 128 MB and 10,240 MB."
+hint: null
+services:
+  - "AWS Lambda"
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

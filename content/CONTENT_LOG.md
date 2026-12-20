@@ -1586,3 +1586,46 @@ Second check per spec 7.4 step 3. All 41 cited AWS pages were fetched (HTTP 200)
 - Retirements checked: saa-d3-0238 and cards 0512, 0600, 0631, 0639, 0642, 0644, 0651, 0652 and 0658 are status retired, with no references outside CONTENT_LOG.
 - Batch T and U drafts on this branch were left unchanged. They are covered by the Batch U review (cc36bd6 on content/batch-u).
 - Pattern: Quill writes each card on the same point as its question, so the card gives the question away. Most 4.1 W points were already in the published bank.
+
+## 2026-12-20 - Batch W2 (rewrites after the Batch V and W review, issue #72)
+
+- Rewritten in place, all draft, author quill, reviewer null, each on a point the published bank does not cover and read from the cited AWS page: questions saa-d4-0226, 0227, 0228, 0229, 0230, 0231, 0232, 0233, 0236, 0237, 0239 (new points: S3 access point limited to a VPC, consolidated billing, Cost Anomaly Detection, FSx for Lustre scratch, AWS Backup for VMware, Cold HDD, noncurrent-version lifecycle, Transfer Family AS2, instance store, S3 Batch Operations Copy, DataSync without an agent).
+- Cards recast on a point that differs from every question of the topic: saa-card-0748 to 0766, 0769 and 0771 (21 cards).
+- Retired, no new point found that I could source: saa-card-0767, 0768, 0770 (4.1.k10, 4.1.k11, 4.1.s2).
+- Refill cards (new): saa-card-0772 (1.2.s2), 0773 (2.2.k8), 0774 (3.1.k3), 0775 (3.2.k1), 0776 (3.2.k2), 0777 (3.2.k3), 0778 (3.2.k6), 0779 (3.2.s4).
+- Not done: refill for 3.2.s3 (no sourced new point found); top-up of Batch W to 5 questions and 5 cards per topic. Targets stay at 3 and 3 for 4.1.k1-k11 and s1-s3, because the session ran out of room, not for lack of material.
+- Checks: content:check 0 errors; near-copy reject 0 (one review, saa-d3-0306, not from this batch).
+
+## Batch W2 review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 36 cited AWS pages were fetched (HTTP 200) and checked against each answer, explanation, whyWrong reason, card back and alternative. Duplicates and giveaways were checked against the published bank only, with the same rule as the Batch U and V reviews.
+
+Published (14), reviewer verity:
+- Questions (3): saa-d4-0230, 0231, 0232.
+- Cards (11): saa-card-0749, 0750, 0752, 0754, 0758, 0760, 0762, 0764, 0771, 0776, 0779.
+
+Held as draft, questions (8). Each one is supported by its source but teaches the same point as a published item. Fix: rewrite on another point.
+- saa-d4-0226: duplicates saa-card-0535 and saa-card-0041 (S3 access point per team).
+- saa-d4-0227: duplicates saa-d4-0003, saa-d4-0177 and saa-card-0207 (consolidated billing for one bill and shared discounts).
+- saa-d4-0228: duplicates saa-card-0453 (Cost Anomaly Detection with no fixed threshold).
+- saa-d4-0229: duplicates saa-d4-0144 and saa-card-0096 (FSx for Lustre scratch for a short HPC job).
+- saa-d4-0233: duplicates saa-card-0425 and saa-card-0066 (Transfer Family AS2 to S3).
+- saa-d4-0236: duplicates saa-d2-0129 (instance store for temporary data that can be rebuilt).
+- saa-d4-0237: duplicates saa-card-0633 (S3 Batch Operations with a completion report).
+- saa-d4-0239: duplicates saa-d3-0201 (DataSync S3 to EFS in the same account with no agent).
+
+Held as draft, cards (18):
+- saa-card-0751: the alternative "Filters on a table, checked by eye" is not supported by anomaly-detection-function.html. Fix: cite a Quick filtering page, or remove the alternative.
+- saa-card-0759: definition cloze; "parallelism" is not a feature name in a client-need sentence (guide section 7). Deck says Amazon Redshift, service is Athena. Fix: recast.
+- saa-card-0763: definition cloze; "instance" is not a feature name in a client-need sentence (guide section 7). Fix: recast.
+- saa-card-0773: the alternative is not workable (its own note says users still lose carts). Also duplicates saa-card-0160 and saa-d4-0208 (sticky sessions for carts). Fix: retire or recast.
+- saa-card-0775: compute_environments.html only names Fargate compute environments; it does not say no instances are managed. Deck says Amazon EMR, service is AWS Batch. Fix: cite the AWS Batch Fargate page and fix the deck.
+- Duplicates a published card or question. Fix: retire, or recast on a new point. 0748 (saa-d3-0117, DataSync built-in integrity check vs a script), 0753 (saa-d3-0215, EMR Serverless), 0755 (saa-card-0032, Kinesis retention period), 0756 (saa-card-0076, enhanced fan-out), 0757 (saa-card-0033, Kinesis on-demand), 0761 (saa-card-0414, saa-card-0096, FSx for Lustre for fast workloads), 0765 (saa-d2-0299, saa-d3-0108, saa-card-0095, File Gateway), 0766 (saa-card-0093, One Zone-IA for re-creatable data), 0769 (saa-card-0073, saa-d4-0201, multipart upload over unreliable links), 0772 (saa-card-0003, NACLs are stateless), 0774 (saa-card-0164, saa-card-0447, saa-d2-0283, saa-d4-0200, Multi-Attach), 0777 (saa-card-0560, saa-d2-0179, long polling), 0778 (saa-d2-0197, saa-d2-0001, ECR as a managed private registry).
+
+Notes:
+- Deck labels that do not match the card's service (not errors, worth fixing): 0749 and 0771 (deck DataSync, service S3), 0760 (deck CUR, service Budgets), 0764 (deck EBS, service S3), 0776 (deck Wavelength, service Outposts).
+- saa-d4-0231: saa-d4-0166's explanation mentions that sc1 is for less frequently accessed workloads; only after answering, so it is not a giveaway.
+- Retired saa-card-0767, 0768, 0770: no reference outside their own files and this log.
+- Checks: content:check, near-copy on questions and on all 29 W2 cards, unit tests. Results are in the commit message.
+
+- Bryan, 2026-12-20: deck labels on 0749, 0760, 0764, 0771 and 0776 set to match their service (metadata only).

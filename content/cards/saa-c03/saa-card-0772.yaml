@@ -1,0 +1,18 @@
+id: "saa-card-0772"
+deck: "SAA-C03/d1/Amazon VPC"
+bullet: "1.2.s2"
+type: "basic"
+front: "A client needs subnet-level rules that do not remember earlier traffic, so return traffic needs its own rule. A network ACL or a security group?"
+back: "A network ACL. NACLs are stateless, so information about earlier traffic is not saved and return traffic needs a rule."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

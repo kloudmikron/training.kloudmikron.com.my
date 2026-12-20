@@ -9,24 +9,24 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "External partners must upload files to an Amazon S3 bucket using SFTP. The company wants a managed solution and does not want to run or patch SFTP servers. Which solution meets these requirements?"
+stem: "A company exchanges purchase orders with trading partners by using the AS2 protocol. The company wants the files to arrive in Amazon S3 and does not want to manage servers. Which solution meets these requirements?"
 options:
-  - { id: a, text: "Run an SFTP server on an Amazon EC2 instance and sync the files to S3 each night" }
-  - { id: b, text: "Create an AWS Transfer Family server with SFTP that uses the S3 bucket as its storage" }
-  - { id: c, text: "Give each partner an IAM user and ask them to use the S3 console" }
-  - { id: d, text: "Create an S3 Glacier vault and share its credentials" }
+  - { id: a, text: "Deploy an Amazon S3 File Gateway on premises" }
+  - { id: b, text: "Create an AWS Transfer Family server that uses the AS2 protocol with Amazon S3 as storage" }
+  - { id: c, text: "Run an AWS DataSync task from the partners' storage" }
+  - { id: d, text: "Run an SFTP server on Amazon EC2" }
 correct:
   - "b"
-explanation: "AWS Transfer Family offers fully managed file transfer over SFTP, FTPS, FTP and AS2, directly into and out of Amazon S3 or Amazon EFS. There are no servers to patch."
+explanation: "AWS Transfer Family provides fully managed file transfer over SFTP, AS2, FTPS and FTP directly into and out of AWS storage such as Amazon S3. It supports business-to-business transactions without servers to manage."
 whyWrong:
-  a: "An EC2-hosted server must be patched and operated by the company, and the nightly sync delays the files."
-  c: "The console is not SFTP, and giving each partner a user adds access to manage."
-  d: "Glacier vaults are not an SFTP endpoint, and sharing credentials is poor security practice."
+  a: "A File Gateway gives on-premises applications file shares backed by S3. Partners do not exchange files with it over AS2."
+  c: "DataSync moves data between storage systems that the company can connect to. It is not a protocol endpoint for partners."
+  d: "An EC2 server is something the company must patch and run, and plain SFTP is not the AS2 protocol the partners use."
 sources:
   - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
 tags:
   - "transfer-family"
-  - "sftp"
+  - "as2"
 compares: []
 status: "draft"
 author: "quill"

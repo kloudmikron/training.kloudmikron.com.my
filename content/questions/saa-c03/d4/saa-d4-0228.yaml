@@ -4,29 +4,27 @@ domain: "d4"
 task: "4.1"
 bullet: "4.1.k3"
 services:
-  - "AWS Cost and Usage Report"
-  - "Amazon Athena"
+  - "AWS Cost Explorer"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company wants its detailed AWS billing data delivered to an Amazon S3 bucket every day, so that analysts can query it with SQL and build cost reports by tag. Which solution meets these requirements?"
+stem: "A company wants to be alerted automatically when spend in a member account is unusual compared with its normal pattern. The company does not want to set or maintain spending thresholds. Which solution meets these requirements with the LEAST operational overhead?"
 options:
-  - { id: a, text: "Create an AWS Cost and Usage Report that delivers to the bucket, and integrate it with Amazon Athena" }
-  - { id: b, text: "Review the Cost Explorer charts each morning and copy the numbers into a spreadsheet" }
-  - { id: c, text: "Create an AWS Budgets budget and read its alert emails" }
-  - { id: d, text: "Enable AWS CloudTrail and query the management events" }
+  - { id: a, text: "Create a fixed-amount cost budget for each account" }
+  - { id: b, text: "Query the cost data in Amazon Athena every morning" }
+  - { id: c, text: "Create an AWS Cost Anomaly Detection monitor with an alert subscription" }
+  - { id: d, text: "Check the Cost Explorer charts by hand each day" }
 correct:
-  - "a"
-explanation: "AWS Cost and Usage Reports publish billing data to an S3 bucket that the company owns, broken down by hour, day or month, by product or by tags. The data can be set up for use with Athena, Redshift or Quick."
+  - "c"
+explanation: "AWS Cost Anomaly Detection uses machine learning models to detect and alert on anomalous spend patterns. It can monitor specific member accounts, so no fixed thresholds have to be maintained."
 whyWrong:
-  b: "Cost Explorer charts are for interactive review. Copying numbers by hand is manual and does not deliver detailed data to S3."
-  c: "A budget sends alerts about spend against a threshold. It does not deliver detailed billing data."
-  d: "CloudTrail records API activity, not billing line items."
+  a: "A fixed-amount budget alerts at a threshold that the company must choose and keep up to date."
+  b: "Daily queries mean building and running the analysis, and they do not alert on their own."
+  d: "Looking at charts by hand is manual and depends on someone noticing the change."
 sources:
-  - "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
 tags:
-  - "cur"
-  - "athena"
+  - "cost-anomaly-detection"
 compares: []
 status: "draft"
 author: "quill"

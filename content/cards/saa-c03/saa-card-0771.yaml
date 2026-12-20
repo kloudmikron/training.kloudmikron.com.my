@@ -1,18 +1,18 @@
 id: "saa-card-0771"
-deck: "SAA-C03/d4/AWS DataSync"
+deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.s3"
 type: "basic"
-front: "A client must copy an NFS share to S3 every week with verification. DataSync scheduled task or hand-written script?"
-back: "A DataSync scheduled task. It transfers data between storage systems and verifies it, with no code to maintain."
+front: "A client turns on S3 Transfer Acceleration for uploads. Might additional data transfer charges apply, or is it free with S3?"
+back: "Additional data transfer charges might apply, so check Amazon S3 pricing before turning it on."
 hint: null
 services:
-  - "AWS DataSync"
+  - "Amazon S3"
 sources:
-  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
 compares: []
 alternatives: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"

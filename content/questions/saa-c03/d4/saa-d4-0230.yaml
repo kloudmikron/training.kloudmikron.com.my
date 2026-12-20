@@ -5,31 +5,31 @@ task: "4.1"
 bullet: "4.1.k5"
 services:
   - "AWS Backup"
-difficulty: 3
+difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company must keep backups for seven years and make sure that no one, including administrators, can delete or shorten the retention of a backup before it expires. Which solution meets these requirements?"
+stem: "A company runs VMware virtual machines in its data center and Amazon RDS databases in AWS. It wants one managed service with central backup policies for both. Which solution meets these requirements?"
 options:
-  - { id: a, text: "Use AWS Backup with a backup vault that has AWS Backup Vault Lock turned on" }
-  - { id: b, text: "Use AWS Backup and give only the security team permission to delete backups" }
-  - { id: c, text: "Store the backups in a bucket with a lifecycle rule and no other settings" }
-  - { id: d, text: "Take manual snapshots and tag them with the expiry date" }
+  - { id: a, text: "Create Amazon Data Lifecycle Manager policies for the virtual machines" }
+  - { id: b, text: "Write scripts that copy each virtual machine to Amazon S3" }
+  - { id: c, text: "Use AWS DataSync to copy the virtual machines every night" }
+  - { id: d, text: "Use AWS Backup with a backup gateway for the VMware virtual machines and a backup plan for the databases" }
 correct:
-  - "a"
-explanation: "AWS Backup Vault Lock provides a write-once, read-many (WORM) configuration for the backups in a vault. In compliance mode, the lock cannot be changed or removed once the grace time ends."
+  - "d"
+explanation: "AWS Backup centralizes and automates data protection across AWS services, in the cloud and on premises. It can protect on-premises VMware virtual machines through a deployed backup gateway, with the same backup policies and monitoring."
 whyWrong:
-  b: "Permissions limit who can delete, but an administrator with the right permissions still could. Vault Lock enforces the retention on the vault."
-  c: "A lifecycle rule moves or expires objects. It does not stop deletion before the retention ends."
-  d: "Tags are labels and prevent nothing."
+  a: "Data Lifecycle Manager automates EBS snapshots and AMIs, not VMware virtual machines."
+  b: "Scripts leave the company to build scheduling, retention and monitoring that AWS Backup provides."
+  c: "DataSync copies files between storage systems. It does not give backup policies and retention for virtual machines."
 sources:
-  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
 tags:
   - "backup"
-  - "vault-lock"
+  - "vmware"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"

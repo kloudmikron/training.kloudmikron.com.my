@@ -13,7 +13,7 @@ sources:
   - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
 compares: []
 alternatives: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"

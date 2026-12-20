@@ -1,18 +1,18 @@
 id: "saa-card-0750"
 deck: "SAA-C03/d3/Amazon Quick"
 bullet: "3.5.s4"
-type: "cloze"
-front: "To show each reader only their own rows from one shared dataset, turn on {{c1::row-level security}} with a permissions dataset."
-back: "Row-level security. Rules map users or groups to the rows they may see."
+type: "basic"
+front: "Regional managers want a Quick dashboard emailed to them every Monday. A scheduled email report or a manual export each week?"
+back: "A scheduled email report. In Enterprise edition, a dashboard can be sent as a report daily, weekly, monthly or yearly to users or groups."
 hint: null
 services:
   - "Amazon Quick"
 sources:
-  - "https://docs.aws.amazon.com/quicksight/latest/user/row-level-security.html"
+  - "https://docs.aws.amazon.com/quicksight/latest/user/sending-reports.html"
 compares: []
 alternatives: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"

@@ -8,24 +8,24 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company shares a large dataset in an Amazon S3 bucket with a partner. The company wants the partner to pay for the requests and the data download, and the company will keep paying only for what it must. Which statement describes what the company still pays after it turns on Requester Pays?"
+stem: "A company shares one large Amazon S3 bucket with several teams. One team must reach its part of the data only from inside its own VPC, and each team needs separate permissions. Which solution meets these requirements?"
 options:
-  - { id: a, text: "Nothing, because the partner pays all costs of the bucket" }
-  - { id: b, text: "The cost of storing the data in the bucket" }
-  - { id: c, text: "The cost of the partner's requests but not the data download" }
-  - { id: d, text: "The cost of requests that arrive without authentication" }
+  - { id: a, text: "Make the bucket public and limit access by IP address" }
+  - { id: b, text: "Create an S3 access point for the team that accepts requests only from the VPC, with its own access point policy" }
+  - { id: c, text: "Move the dataset to Amazon EFS and mount it from each VPC" }
+  - { id: d, text: "Create a new bucket for each team and copy the data" }
 correct:
   - "b"
-explanation: "With Requester Pays, the requester pays for the request and the data download. The bucket owner always pays for storing the data. Requester Pays buckets also do not allow anonymous access, so every request is authenticated."
+explanation: "An S3 access point is a named network endpoint with its own permissions and network controls. It can be configured to accept requests only from a VPC, so the team's access stays on a private network."
 whyWrong:
-  a: "The bucket owner always pays the cost of storing the data, even with Requester Pays turned on."
-  c: "The requester pays for both the request and the data download, so the owner pays neither."
-  d: "Anonymous access is not allowed on a Requester Pays bucket, so there are no unauthenticated requests to pay for."
+  a: "A public bucket exposes the data to the internet, which does not restrict access to a private network."
+  c: "Changing the storage service means rewriting applications, and it does not give each team a separate S3 access policy."
+  d: "Copies for each team duplicate the data and the storage cost, and the copies must be kept in step."
 sources:
-  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
 tags:
   - "s3"
-  - "requester-pays"
+  - "access-points"
 compares: []
 status: "draft"
 author: "quill"

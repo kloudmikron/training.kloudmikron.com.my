@@ -5,28 +5,28 @@ task: "4.1"
 bullet: "4.1.s1"
 services:
   - "Amazon S3"
-difficulty: 2
+difficulty: 3
 type: "single"
 caseStudyId: null
-stem: "A company uploads large files to Amazon S3 by multipart upload. Some uploads fail and leave parts behind that nobody ever completes. The company sees storage charges for these parts and wants to remove them automatically with the LEAST operational overhead. Which solution meets these requirements?"
+stem: "A company must copy 300 million objects from one Amazon S3 bucket to another and change their storage class. The company wants a completion report and the LEAST operational overhead. Which solution meets these requirements?"
 options:
-  - { id: a, text: "List and delete incomplete uploads by hand each month" }
-  - { id: b, text: "Create an S3 Lifecycle rule with the AbortIncompleteMultipartUpload action" }
-  - { id: c, text: "Move the bucket to S3 Glacier Deep Archive" }
-  - { id: d, text: "Turn on S3 Versioning" }
+  - { id: a, text: "Run a loop of AWS CLI copy commands from an Amazon EC2 instance" }
+  - { id: b, text: "Create an AWS Lambda function that runs for every new object event" }
+  - { id: c, text: "Create an S3 Batch Operations Copy job from a list of the objects" }
+  - { id: d, text: "Turn on S3 Transfer Acceleration on both buckets" }
 correct:
-  - "b"
-explanation: "A lifecycle rule with the AbortIncompleteMultipartUpload action ends uploads that are not completed within a set number of days and removes their parts, which AWS recommends to minimize storage cost."
+  - "c"
+explanation: "S3 Batch Operations can run a Copy operation on a list of objects, including setting the storage class. A single job can handle billions of objects, tracks progress and stores a detailed completion report."
 whyWrong:
-  a: "Manual cleanup is operational work that a lifecycle rule does automatically."
-  c: "Moving the bucket does not remove the parts, and an archive class adds restore steps."
-  d: "Versioning keeps more data, and does not abort uploads."
+  a: "A loop on one instance means the company builds its own retries, progress tracking and reporting."
+  b: "Event triggers fire for new activity, not for the existing 300 million objects."
+  d: "Transfer Acceleration speeds up long-distance transfers to S3. It does not copy existing objects or change their class."
 sources:
-  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html"
 tags:
   - "s3"
-  - "multipart"
-  - "lifecycle"
+  - "batch-operations"
 compares: []
 status: "draft"
 author: "quill"

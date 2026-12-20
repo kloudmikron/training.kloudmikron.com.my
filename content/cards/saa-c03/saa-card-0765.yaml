@@ -2,14 +2,13 @@ id: "saa-card-0765"
 deck: "SAA-C03/d4/AWS Transfer Family"
 bullet: "4.1.k8"
 type: "basic"
-front: "Partners must send files over SFTP into Amazon S3 with no servers to run. Transfer Family or DataSync?"
-back: "Transfer Family. It offers managed SFTP, FTPS, FTP and AS2 endpoints in front of S3 or EFS."
+front: "An on-premises application needs low-latency file access to data kept in S3. S3 File Gateway or direct S3 API calls on every read?"
+back: "S3 File Gateway. It gives low-latency access through transparent local caching and buffers the application from network congestion."
 hint: null
 services:
-  - "AWS Transfer Family"
-  - "AWS DataSync"
+  - "AWS Storage Gateway"
 sources:
-  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
 compares: []
 alternatives: []
 status: "draft"

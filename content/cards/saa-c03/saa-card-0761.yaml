@@ -1,14 +1,14 @@
 id: "saa-card-0761"
 deck: "SAA-C03/d4/Amazon EFS"
 bullet: "4.1.k4"
-type: "cloze"
-front: "To move EFS files that are not read for a while to lower-cost storage, set a {{c1::lifecycle policy}} on the file system."
-back: "A lifecycle policy. It transitions files into and out of the EFS Infrequent Access and Archive classes based on last access."
+type: "basic"
+front: "A client runs video processing that needs very fast shared file storage. Amazon FSx for Lustre or Amazon FSx for Windows File Server?"
+back: "Amazon FSx for Lustre. It is a high-performance file system for workloads where speed matters, such as machine learning, HPC and video processing."
 hint: null
 services:
-  - "Amazon EFS"
+  - "Amazon FSx"
 sources:
-  - "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
 compares: []
 alternatives: []
 status: "draft"
