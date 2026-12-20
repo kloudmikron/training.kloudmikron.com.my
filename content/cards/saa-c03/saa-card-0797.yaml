@@ -1,0 +1,18 @@
+id: "saa-card-0797"
+deck: "SAA-C03/d4/Amazon EFS"
+bullet: "4.1.s9"
+type: "basic"
+front: "A client wants EFS lifecycle management to tier only the files under one directory. Can a policy target a directory, or does it apply to the whole file system?"
+back: "The whole file system. EFS lifecycle policies apply to the entire file system, not to individual directories."
+hint: null
+services:
+  - "Amazon EFS"
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

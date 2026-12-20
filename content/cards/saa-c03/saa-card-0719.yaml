@@ -1,0 +1,19 @@
+id: "saa-card-0719"
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.4.s3"
+type: "basic"
+front: "A client needs low-latency compute for users in one large city, with no hardware at its own site. Local Zone or Outposts rack?"
+back: "A Local Zone. AWS runs the infrastructure close to the city, so there is nothing to install."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

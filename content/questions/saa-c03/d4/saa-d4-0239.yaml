@@ -1,0 +1,35 @@
+id: "saa-d4-0239"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s3"
+services:
+  - "AWS DataSync"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company copies a share to Amazon S3 with AWS DataSync. Only files in two folders are needed, and the company wants to avoid transferring the rest. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Copy everything, then delete the extra objects from S3" }
+  - { id: b, text: "Apply an include filter to the DataSync task for the two folders" }
+  - { id: c, text: "Create one bucket for each folder" }
+  - { id: d, text: "Zip the whole share and upload the archive" }
+correct:
+  - "b"
+explanation: "DataSync filters include or exclude data from the source location, so only the needed folders are transferred."
+whyWrong:
+  a: "Copying everything first transfers data that is not needed."
+  c: "More buckets do not limit what the task reads from the source."
+  d: "Zipping adds manual work and still moves the whole share."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html"
+tags:
+  - "datasync"
+  - "filters"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

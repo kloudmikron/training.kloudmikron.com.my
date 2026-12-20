@@ -1,0 +1,18 @@
+id: "saa-card-0798"
+deck: "SAA-C03/d4/Amazon Data Lifecycle Manager"
+bullet: "4.1.s9"
+type: "basic"
+front: "A client wants EBS snapshots created, retained and deleted on a schedule, without writing code. Should it use Amazon Data Lifecycle Manager or a Lambda function on a timer?"
+back: "Amazon Data Lifecycle Manager. It automates the creation, retention and deletion of EBS snapshots and EBS-backed AMIs."
+hint: null
+services:
+  - "Amazon Data Lifecycle Manager"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

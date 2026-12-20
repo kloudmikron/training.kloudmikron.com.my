@@ -1,0 +1,34 @@
+id: "saa-d4-0256"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k3"
+services:
+  - "AWS Regions"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company wants to run Amazon EC2 instances in an AWS Local Zone to be closer to its users. In the console, the Local Zone's Availability Zone is not available for launching instances. Which action must the company take first?"
+options:
+  - { id: a, text: "Opt in to the Local Zone's zone group" }
+  - { id: b, text: "Create an AWS Direct Connect connection to the Local Zone" }
+  - { id: c, text: "Request a service quota increase for the parent Region" }
+  - { id: d, text: "Deploy an AWS Outposts rack in the city" }
+correct:
+  - "a"
+explanation: "Before you can use a Local Zone, you must opt in to it, either in the AWS Global View console or with the AWS CLI. Opting in requires that the parent Region is enabled."
+whyWrong:
+  b: "A connection is not needed to see or use the zone. The zone group must be enabled for the account first."
+  c: "A quota increase raises limits for resources and does not make a Local Zone available to the account."
+  d: "Outposts is separate hardware that is installed at a customer site. It is not required to use a Local Zone."
+sources:
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/getting-started.html"
+tags:
+  - "local-zones"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

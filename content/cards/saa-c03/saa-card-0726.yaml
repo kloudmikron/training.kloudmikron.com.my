@@ -1,0 +1,22 @@
+id: "saa-card-0726"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.k2"
+type: "scenario"
+front: "A client must replicate a database to Amazon S3 once and then stream every later change, using one managed service. What should it set up?"
+back: "An AWS DMS task with full load plus change data capture, with Amazon S3 as the target."
+hint: null
+services:
+  - "Amazon Kinesis"
+  - "AWS DMS"
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
+compares: []
+alternatives:
+  - answer: "A custom Kinesis producer that polls the database"
+    note: "Gives control over the stream, but the client writes code to find changes and handle failures."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

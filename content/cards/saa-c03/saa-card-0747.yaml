@@ -1,0 +1,19 @@
+id: "saa-card-0747"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s2"
+type: "cloze"
+front: "To reshape records before Firehose delivers them, add a {{c1::Lambda transformation}} to the delivery stream."
+back: "A Lambda transformation. Firehose passes records to the function and delivers what it returns."
+hint: null
+services:
+  - "Amazon Kinesis"
+  - "AWS Lambda"
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

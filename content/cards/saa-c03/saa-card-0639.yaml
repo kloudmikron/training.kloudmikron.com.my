@@ -1,15 +1,18 @@
 id: saa-card-0639
-deck: "SAA-C03/d3/AWS Batch"
-bullet: "3.2.k1"
+deck: SAA-C03/d3/AWS Batch
+bullet: 3.2.k1
 type: basic
-front: "A client must run thousands of containerized batch jobs and wants compute provisioned for each job's needs by the service. Should it use AWS Batch or Amazon EMR?"
-back: "AWS Batch. It queues and schedules the jobs and provisions compute of the right type and amount, on Amazon EC2, EC2 Spot or AWS Fargate. Amazon EMR runs big data frameworks such as Apache Spark."
+front: A client must run thousands of containerized batch jobs and wants compute provisioned for each job's needs by the service. Should it use AWS Batch or Amazon EMR?
+back: AWS Batch. It queues and schedules the jobs and provisions compute of the right type and amount, on Amazon EC2, EC2 Spot or AWS Fargate. Amazon EMR runs big data frameworks such as Apache Spark.
 hint: null
-services: ["AWS Batch"]
-sources: ["https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html", "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"]
+services:
+  - AWS Batch
+sources:
+  - https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html
+  - https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

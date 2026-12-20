@@ -1,0 +1,18 @@
+id: "saa-card-0782"
+deck: "SAA-C03/d4/Amazon EFS"
+bullet: "4.1.k11"
+type: "basic"
+front: "A shared file system must keep its data across multiple Availability Zones. EFS Regional or EFS One Zone?"
+back: "EFS Regional. Regional file systems store data redundantly across multiple Availability Zones."
+hint: null
+services:
+  - "Amazon EFS"
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

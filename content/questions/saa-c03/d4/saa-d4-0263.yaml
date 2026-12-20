@@ -1,0 +1,35 @@
+id: "saa-d4-0263"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k7"
+services:
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company moves a Linux web application to Graviton-based Amazon EC2 instances to improve price performance. The launch fails because the existing x86 AMI cannot be used. What should the company do?"
+options:
+  - { id: a, text: "Use an AMI built for the 64-bit Arm architecture" }
+  - { id: b, text: "Enable enhanced networking on the existing AMI" }
+  - { id: c, text: "Launch the instance in a cluster placement group" }
+  - { id: d, text: "Change the instance to a burstable instance family" }
+correct:
+  - "a"
+explanation: "AWS Graviton processors use 64-bit Arm. Instances need an AMI with 64-bit Arm architecture, and Graviton supports only Linux operating systems."
+whyWrong:
+  b: "Enhanced networking affects network performance and does not change the CPU architecture of an AMI."
+  c: "A placement group affects where instances run and does not make an x86 AMI work on Arm."
+  d: "A burstable family does not change the AMI architecture. The AMI must still match the processor architecture."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"
+tags:
+  - "graviton"
+  - "ami"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

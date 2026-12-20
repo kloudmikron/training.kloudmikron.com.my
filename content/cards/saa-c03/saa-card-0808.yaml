@@ -1,0 +1,18 @@
+id: "saa-card-0808"
+deck: "SAA-C03/d4/AWS Regions"
+bullet: "4.2.k3"
+type: "basic"
+front: "A client wants to use a Region that launched after March 20, 2019. Is it available by default, or must the client enable it first?"
+back: "Enable it first. Regions launched after March 20, 2019 are opt-in Regions and are disabled by default. Enabling is free."
+hint: null
+services:
+  - "AWS Regions"
+sources:
+  - "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

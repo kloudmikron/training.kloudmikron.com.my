@@ -1,0 +1,18 @@
+id: "saa-card-0761"
+deck: "SAA-C03/d4/Amazon EFS"
+bullet: "4.1.k4"
+type: "basic"
+front: "A client runs video processing that needs very fast shared file storage. Amazon FSx for Lustre or Amazon FSx for Windows File Server?"
+back: "Amazon FSx for Lustre. It is a high-performance file system for workloads where speed matters, such as machine learning, HPC and video processing."
+hint: null
+services:
+  - "Amazon FSx"
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

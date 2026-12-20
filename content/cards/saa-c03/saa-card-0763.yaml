@@ -1,0 +1,18 @@
+id: "saa-card-0763"
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.k6"
+type: "basic"
+front: "An st1 volume delivers less throughput than expected on a small instance. Check the volume's limit or the instance's throughput limit?"
+back: "Check both. st1 and sc1 throughput is the smaller of the volume's limit and the instance's limit, so a small instance can be the bottleneck."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

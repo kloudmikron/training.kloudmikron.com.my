@@ -2,7 +2,7 @@ id: saa-card-0671
 deck: "SAA-C03/d3/Amazon Aurora"
 bullet: "3.3.k3"
 type: cloze
-front: "An Aurora cluster's {{c1::reader endpoint}} spreads read-only connections across the Aurora Replicas, which suits read-intensive workloads."
+front: "To spread read-only connections across the Aurora Replicas, connect to the cluster's {{c1::reader endpoint}}."
 back: "Reader endpoint. The cluster endpoint always points to the writer."
 hint: null
 services: ["Amazon Aurora"]

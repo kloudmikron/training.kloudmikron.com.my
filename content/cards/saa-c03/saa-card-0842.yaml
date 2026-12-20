@@ -1,0 +1,18 @@
+id: "saa-card-0842"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.k6"
+type: "basic"
+front: "A client's PostgreSQL sessions are pinned by RDS Proxy because of SET commands. Should it use SET LOCAL instead, or add more proxy endpoints?"
+back: "Use SET LOCAL. RDS Proxy does not pin connections when you use SET LOCAL, while ordinary SET commands cause pinning on PostgreSQL."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

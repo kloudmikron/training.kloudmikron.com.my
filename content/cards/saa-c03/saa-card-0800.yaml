@@ -1,0 +1,18 @@
+id: "saa-card-0800"
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.s10"
+type: "basic"
+front: "A client wants steady baseline performance without managing a credit balance for bursting. Does gp3 or gp2 give a fixed baseline with no burst credits?"
+back: "gp3. It has a consistent baseline of 3,000 IOPS included in the price and does not use burst performance. gp2 volumes under 1 TiB burst."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

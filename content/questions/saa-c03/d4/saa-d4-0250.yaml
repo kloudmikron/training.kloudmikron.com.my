@@ -1,0 +1,36 @@
+id: "saa-d4-0250"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s10"
+services:
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A database on Amazon EC2 needs a 200 GiB volume that sustains 6,000 IOPS. The company wants the MOST cost-effective Amazon EBS option. Which solution meets this requirement?"
+options:
+  - { id: a, text: "A gp2 volume resized to 2,000 GiB to reach the IOPS" }
+  - { id: b, text: "A gp3 volume of 200 GiB with 6,000 IOPS provisioned" }
+  - { id: c, text: "An st1 volume of 200 GiB" }
+  - { id: d, text: "A gp3 volume of 200 GiB and a RAID 0 stripe of gp2 volumes" }
+correct:
+  - "b"
+explanation: "gp3 lets you provision IOPS independently of volume size, so a small volume can have 6,000 IOPS. gp2 IOPS scale at 3 IOPS per GiB, so reaching 6,000 IOPS needs 2,000 GiB of storage."
+whyWrong:
+  a: "gp2 delivers 3 IOPS per GiB, so you would pay for 10 times the storage just to get the IOPS."
+  c: "st1 is an HDD type for throughput workloads and is not meant for random I/O that a database needs."
+  d: "Adding a second stripe set adds cost and complexity without need, because one gp3 volume already meets the IOPS."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+tags:
+  - "ebs"
+  - "gp3"
+  - "gp2"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

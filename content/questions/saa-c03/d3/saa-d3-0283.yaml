@@ -1,0 +1,37 @@
+id: "saa-d3-0283"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k3"
+services:
+  - "Elastic Load Balancing (ELB)"
+  - "Amazon ECS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs microservices on Amazon ECS that call each other with gRPC over HTTP/2. The company wants to put a load balancer in front of one service so that it can route the gRPC requests and run health checks that understand gRPC. Which solution meets these requirements?"
+options:
+  - { id: a, text: "An Application Load Balancer with a target group whose protocol version is gRPC" }
+  - { id: b, text: "A Network Load Balancer with a target group whose protocol is UDP" }
+  - { id: c, text: "A Gateway Load Balancer with a target group whose protocol is GENEVE" }
+  - { id: d, text: "A Classic Load Balancer with a TCP listener on the gRPC port" }
+correct:
+  - "a"
+explanation: "An Application Load Balancer supports gRPC as a protocol version of a target group. It can route gRPC requests to the targets and run gRPC health checks, so the service gets request-level load balancing."
+whyWrong:
+  b: "A UDP target group is for connectionless traffic. gRPC runs over HTTP/2 on TCP, and a Network Load Balancer does not understand gRPC requests or health checks."
+  c: "A Gateway Load Balancer sends traffic to virtual appliances over GENEVE. It is not used to balance requests across application services."
+  d: "A Classic Load Balancer passes TCP traffic and does not route gRPC requests or run gRPC health checks."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html"
+tags:
+  - "alb"
+  - "grpc"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

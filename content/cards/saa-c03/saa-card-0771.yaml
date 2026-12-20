@@ -1,0 +1,18 @@
+id: "saa-card-0771"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s3"
+type: "basic"
+front: "A client turns on S3 Transfer Acceleration for uploads. Might additional data transfer charges apply, or is it free with S3?"
+back: "Additional data transfer charges might apply, so check Amazon S3 pricing before turning it on."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

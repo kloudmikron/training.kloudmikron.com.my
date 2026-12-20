@@ -1,0 +1,18 @@
+id: "saa-card-0707"
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.k3"
+type: "cloze"
+front: "To send visitors who use http:// to the https:// address without touching the application, add a listener rule with a {{c1::redirect action}} on the Application Load Balancer."
+back: "A redirect action. The load balancer answers the request and tells the client to use the HTTPS address."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

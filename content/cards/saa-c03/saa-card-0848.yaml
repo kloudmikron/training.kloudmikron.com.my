@@ -1,0 +1,19 @@
+id: "saa-card-0848"
+deck: "SAA-C03/d4/Amazon DocumentDB"
+bullet: "4.3.k9"
+type: "basic"
+front: "A client's applications already use MongoDB drivers, and it wants a managed database with little code change. Should it use Amazon DocumentDB or Amazon Keyspaces (for Apache Cassandra)?"
+back: "Amazon DocumentDB (with MongoDB compatibility). Amazon Keyspaces is the Apache Cassandra-compatible choice for Cassandra applications."
+hint: null
+services:
+  - "Amazon DocumentDB"
+sources:
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

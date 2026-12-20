@@ -1,42 +1,42 @@
-id: "saa-d3-0238"
-exam: "SAA-C03"
-domain: "d3"
+id: saa-d3-0238
+exam: SAA-C03
+domain: d3
 task: "3.2"
-bullet: "3.2.s4"
+bullet: 3.2.s4
 services:
-  - "AWS Lambda"
+  - AWS Lambda
 difficulty: 2
-type: "single"
+type: single
 caseStudyId: null
-stem: "A company runs a stateless AWS Lambda function written in Python that has no native x86 libraries. The company wants better price and performance for the function without changing its code. Which change meets this requirement?"
+stem: A company runs a stateless AWS Lambda function written in Python that has no native x86 libraries. The company wants better price and performance for the function without changing its code. Which change meets this requirement?
 options:
-  - id: "a"
-    text: "Change the function's architecture to arm64"
-  - id: "b"
-    text: "Change the function's packaging to a container image"
-  - id: "c"
-    text: "Increase the function's memory to the maximum"
-  - id: "d"
-    text: "Turn on provisioned concurrency for the function"
+  - id: a
+    text: Change the function's architecture to arm64
+  - id: b
+    text: Change the function's packaging to a container image
+  - id: c
+    text: Increase the function's memory to the maximum
+  - id: d
+    text: Turn on provisioned concurrency for the function
 correct:
-  - "a"
-explanation: "Lambda lets a function use the arm64 architecture, which runs on AWS Graviton processors. A function that uses arm64 can achieve significantly better price and performance than the equivalent function on x86_64, and Python code without native x86 libraries needs no change."
+  - a
+explanation: Lambda lets a function use the arm64 architecture, which runs on AWS Graviton processors. A function that uses arm64 can achieve significantly better price and performance than the equivalent function on x86_64, and Python code without native x86 libraries needs no change.
 whyWrong:
-  b: "A container image changes how the function is packaged. It does not move the function to a processor with better price and performance."
-  c: "Raising memory also raises the cost for each millisecond of run time, so it improves price and performance only if the function becomes much faster."
-  d: "Provisioned concurrency keeps environments initialized to reduce start-up time and adds a charge for them. It does not improve the price and performance of the code."
+  b: A container image changes how the function is packaged. It does not move the function to a processor with better price and performance.
+  c: Raising memory also raises the cost for each millisecond of run time, so it improves price and performance only if the function becomes much faster.
+  d: Provisioned concurrency keeps environments initialized to reduce start-up time and adds a charge for them. It does not improve the price and performance of the code.
 sources:
-  - "https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html"
-  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
-  - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+  - https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html
 tags:
-  - "lambda"
-  - "arm64"
-  - "graviton"
+  - lambda
+  - arm64
+  - graviton
 compares: []
-status: "draft"
-author: "quill"
+status: retired
+author: quill
 reviewer: null
-createdAt: "2026-12-19"
+createdAt: 2026-12-19
 reviewedAt: null
 examGuideVersion: "1.1"

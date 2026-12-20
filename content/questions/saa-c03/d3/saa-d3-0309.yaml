@@ -1,0 +1,36 @@
+id: "saa-d3-0309"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k4"
+services:
+  - "AWS Glue"
+  - "Amazon MSK"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's producers send events to Apache Kafka topics, and several teams change the event fields over time. Consumers have failed when a producer changed a field type. The company wants to check each new schema version for compatibility before it is used, with a managed service. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Register the schemas in the AWS Glue Schema Registry and set a compatibility mode" }
+  - { id: b, text: "Store the schemas in an Amazon S3 bucket and have each team read them before deploying" }
+  - { id: c, text: "Run an AWS Glue crawler on the topics to rediscover the schemas daily" }
+  - { id: d, text: "Turn on versioning for the Amazon S3 bucket that holds the data files" }
+correct:
+  - "a"
+explanation: "The AWS Glue Schema Registry stores schemas and their versions, and a compatibility mode rejects a new version that is not compatible with earlier ones. Producers and consumers can use it with Kafka and other streaming sources, so schema changes do not break consumers."
+whyWrong:
+  b: "Files in S3 can hold schemas, but nothing checks compatibility when a team changes one. The teams would rely on a manual process."
+  c: "A crawler infers a schema from data after the fact. It does not stop a producer from sending an incompatible change."
+  d: "S3 versioning keeps object versions for recovery. It does not validate event schemas."
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html"
+tags:
+  - "glue"
+  - "schema-registry"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

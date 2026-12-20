@@ -1,0 +1,18 @@
+id: "saa-card-0862"
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.s1"
+type: "basic"
+front: "Instances in a private subnet must reach another VPC through a transit gateway, with no internet involved. Should the client use a private NAT gateway or a public NAT gateway?"
+back: "A private NAT gateway. It lets private-subnet instances connect to other VPCs or an on-premises network through a transit gateway or virtual private gateway, and it takes no Elastic IP address."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

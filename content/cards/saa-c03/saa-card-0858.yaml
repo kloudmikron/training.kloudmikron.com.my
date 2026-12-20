@@ -1,0 +1,18 @@
+id: "saa-card-0858"
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.k6"
+type: "basic"
+front: "An application VPC must reach a third VPC through a VPC it is already peered with. Does VPC peering allow this transitive routing, or should the client use a transit gateway?"
+back: "Use a transit gateway. VPC peering does not support transitive peering relationships."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

@@ -1,0 +1,37 @@
+id: "saa-d4-0257"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k4"
+services:
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company bought 3-year Standard Amazon EC2 Reserved Instances. After one year, a project ends and the company will no longer need the instances. The company wants to recover part of the cost. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Sell the Standard Reserved Instances in the Reserved Instance Marketplace" }
+  - { id: b, text: "Exchange the Reserved Instances for other Standard Reserved Instances" }
+  - { id: c, text: "Exchange the Reserved Instances for Savings Plans" }
+  - { id: d, text: "Cancel the Reserved Instances for a prorated refund" }
+correct:
+  - "a"
+explanation: "Standard regional and zonal Reserved Instances can be sold in the Reserved Instance Marketplace once the seller is registered, the Reserved Instances have been active for at least 30 days, and at least one month remains in the term. Standard Reserved Instances cannot be exchanged."
+whyWrong:
+  b: "Standard Reserved Instances cannot be exchanged. They can be modified, but exchange is only for Convertible Reserved Instances."
+  c: "Standard Reserved Instances cannot be exchanged for anything, including a Savings Plan. Only Convertible Reserved Instances can be exchanged, and only for other Convertible Reserved Instances."
+  d: "Reserved Instances are a commitment for the term, and the way to recover cost is to sell eligible ones in the Marketplace."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+tags:
+  - "reserved-instances"
+  - "marketplace"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

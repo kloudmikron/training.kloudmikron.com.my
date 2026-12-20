@@ -1,0 +1,19 @@
+id: "saa-card-0866"
+deck: "SAA-C03/d4/Amazon CloudFront"
+bullet: "4.4.s4"
+type: "basic"
+front: "A client updates its CSS and JavaScript files several times a day behind Amazon CloudFront. Should it invalidate the old paths each time or put a version in the file names?"
+back: "Version the file names. AWS recommends file versioning for frequent updates, and it avoids invalidation charges once a month's first 1,000 free paths are used."
+hint: null
+services:
+  - "Amazon CloudFront"
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PayingForInvalidation.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

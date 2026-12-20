@@ -1,0 +1,19 @@
+id: "saa-card-0867"
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.s5"
+type: "basic"
+front: "A client's security tools need copies of the actual packets from a server's network interface. Should it use VPC Flow Logs or Traffic Mirroring?"
+back: "Traffic Mirroring, which copies network traffic from an elastic network interface to out-of-band security and monitoring appliances. Flow Logs record information about the IP traffic, not the packets."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

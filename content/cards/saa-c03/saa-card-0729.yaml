@@ -1,0 +1,20 @@
+id: "saa-card-0729"
+deck: "SAA-C03/d3/AWS DataSync"
+bullet: "3.5.k3"
+type: "basic"
+front: "A client must copy a large NFS share to Amazon EFS on a nightly schedule. DataSync or Transfer Family?"
+back: "DataSync. It moves data between storage systems on a schedule and verifies it; Transfer Family gives partners SFTP and other protocol access."
+hint: null
+services:
+  - "AWS DataSync"
+  - "AWS Transfer Family"
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

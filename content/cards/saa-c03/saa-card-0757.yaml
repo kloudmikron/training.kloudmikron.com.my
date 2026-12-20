@@ -1,0 +1,18 @@
+id: "saa-card-0757"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s6"
+type: "basic"
+front: "A client does not want to plan capacity for a new Kinesis data stream. On-demand mode or provisioned mode?"
+back: "On-demand mode. Data streams in this mode require no capacity planning."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

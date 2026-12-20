@@ -1,0 +1,36 @@
+id: "saa-d4-0237"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s1"
+services:
+  - "Amazon S3"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company must copy 300 million objects from one Amazon S3 bucket to another and change their storage class. The company wants a completion report and the LEAST operational overhead. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Run a loop of AWS CLI copy commands from an Amazon EC2 instance" }
+  - { id: b, text: "Create an AWS Lambda function that runs for every new object event" }
+  - { id: c, text: "Create an S3 Batch Operations Copy job from a list of the objects" }
+  - { id: d, text: "Turn on S3 Transfer Acceleration on both buckets" }
+correct:
+  - "c"
+explanation: "S3 Batch Operations can run a Copy operation on a list of objects, including setting the storage class. A single job can handle billions of objects, tracks progress and stores a detailed completion report."
+whyWrong:
+  a: "A loop on one instance means the company builds its own retries, progress tracking and reporting."
+  b: "Event triggers fire for new activity, not for the existing 300 million objects."
+  d: "Transfer Acceleration speeds up long-distance transfers to S3. It does not copy existing objects or change their class."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html"
+tags:
+  - "s3"
+  - "batch-operations"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

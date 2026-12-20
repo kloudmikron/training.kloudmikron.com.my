@@ -1,0 +1,18 @@
+id: "saa-card-0776"
+deck: "SAA-C03/d3/AWS Outposts"
+bullet: "3.2.k2"
+type: "basic"
+front: "An AWS Outposts rack at a factory must connect to its parent AWS Region. Through the service link or through a VPC peering connection?"
+back: "The service link. AWS Outposts supports WAN connectivity to its Region through the service link connection."
+hint: null
+services:
+  - "AWS Outposts"
+sources:
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/region-connectivity.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

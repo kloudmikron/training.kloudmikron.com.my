@@ -1,0 +1,35 @@
+id: "saa-d4-0254"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k2"
+services:
+  - "AWS Budgets"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's central operations account owns an Amazon SNS topic. A finance team creates a budget in another account and sets that topic as the alert destination, but no notifications arrive. Which change will fix the problem?"
+options:
+  - { id: a, text: "Create the SNS topic in the same account as the budget and allow the Budgets service principal to publish" }
+  - { id: b, text: "Add the finance account to the SNS topic's subscription filter policy" }
+  - { id: c, text: "Turn on cross-account access in the Billing console" }
+  - { id: d, text: "Enable server-side encryption on the SNS topic" }
+correct:
+  - "a"
+explanation: "SNS topics used for budget alerts must be in the same account as the budget, and cross-account SNS is not supported. The topic policy must allow the budgets.amazonaws.com principal to publish."
+whyWrong:
+  b: "A filter policy applies to subscriptions and does not help a budget publish to a topic in another account."
+  c: "There is no such setting. Budgets does not support cross-account SNS topics for alerts."
+  d: "Encryption protects messages and does not change which account's topic Budgets can publish to."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-sns-policy.html"
+tags:
+  - "budgets"
+  - "sns"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

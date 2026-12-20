@@ -2,8 +2,8 @@ id: saa-card-0693
 deck: "SAA-C03/d3/Amazon RDS"
 bullet: "3.3.s3"
 type: basic
-front: "Which managed AWS option runs Microsoft SQL Server with patching and backups handled by AWS?"
-back: "Amazon RDS for SQL Server."
+front: "A client wants Microsoft SQL Server with AWS handling patching and backups. Amazon RDS for SQL Server or SQL Server on Amazon EC2?"
+back: "Amazon RDS for SQL Server, a managed service where AWS handles patching and backups."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html"]

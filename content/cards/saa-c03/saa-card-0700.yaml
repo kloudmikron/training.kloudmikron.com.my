@@ -9,7 +9,7 @@ services: ["Amazon CloudFront", "AWS Global Accelerator"]
 sources: ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html", "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-20

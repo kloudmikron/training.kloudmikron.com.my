@@ -1,0 +1,18 @@
+id: "saa-card-0720"
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.4.s3"
+type: "cloze"
+front: "To run message-passing HPC jobs with operating-system bypass between instances, attach an {{c1::Elastic Fabric Adapter}} to each instance."
+back: "An Elastic Fabric Adapter, a network device that lets HPC and machine learning applications bypass the OS kernel."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

@@ -1,0 +1,35 @@
+id: "saa-d3-0327"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s4"
+services:
+  - "Amazon Quick"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company shares one Amazon Quick dashboard with sales managers from every region. Each manager must see only the rows for the manager's own region, and the company wants to maintain this in one place. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Configure row-level security on the dataset with a permissions dataset that maps each user or group to regions" }
+  - { id: b, text: "Create a separate dashboard and dataset copy for every region" }
+  - { id: c, text: "Share the dashboard as a PDF file that each manager filters by hand" }
+  - { id: d, text: "Hide the region column so that managers cannot filter the data" }
+correct:
+  - "a"
+explanation: "Row-level security on a dataset restricts what readers can see. A permissions dataset holds rules for each user or group, so Quick shows each manager only the matching rows from one shared dataset and dashboard."
+whyWrong:
+  b: "Copies of the dashboard and dataset for every region multiply the work and must be kept in step each time the design changes."
+  c: "A PDF is a static export that is shared by hand, and filtering it by hand does not restrict what managers can see."
+  d: "Hiding a column does not remove other regions' rows, so managers would still see data they must not."
+sources:
+  - "https://docs.aws.amazon.com/quicksight/latest/user/row-level-security.html"
+tags:
+  - "quick"
+  - "row-level-security"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

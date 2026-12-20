@@ -1,0 +1,19 @@
+id: "saa-card-0744"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.s1"
+type: "cloze"
+front: "To allow every account in an organization to read a bucket, match the {{c1::aws:PrincipalOrgID}} condition key in the bucket policy."
+back: "aws:PrincipalOrgID. It matches the organization of the requester, so new accounts are covered."
+hint: null
+services:
+  - "Amazon S3"
+  - "AWS Organizations"
+sources:
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

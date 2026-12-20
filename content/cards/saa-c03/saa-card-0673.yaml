@@ -2,8 +2,8 @@ id: saa-card-0673
 deck: "SAA-C03/d3/Amazon DynamoDB"
 bullet: "3.3.k4"
 type: cloze
-front: "In provisioned capacity mode, DynamoDB {{c1::auto scaling}} moves provisioned capacity toward a target utilization as traffic changes."
-back: "Auto scaling. It suits traffic that follows a predictable pattern."
+front: "To let provisioned DynamoDB capacity follow predictable changes in traffic, turn on {{c1::auto scaling}}."
+back: "Auto scaling. It moves provisioned capacity toward a target utilization as traffic changes."
 hint: null
 services: ["Amazon DynamoDB"]
 sources: ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html"]

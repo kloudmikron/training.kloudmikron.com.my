@@ -1,0 +1,36 @@
+id: "saa-d4-0232"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k7"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company turned on versioning for an Amazon S3 bucket. Objects are overwritten often, and noncurrent versions pile up. The company wants to keep the five newest noncurrent versions and delete older noncurrent versions after 365 days, automatically. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Turn off versioning on the bucket" }
+  - { id: b, text: "Create a lifecycle rule that expires current versions after 365 days" }
+  - { id: c, text: "Create a lifecycle rule with NoncurrentVersionExpiration that sets NewerNoncurrentVersions to 5 and NoncurrentDays to 365" }
+  - { id: d, text: "Run a script each month that deletes old versions" }
+correct:
+  - "c"
+explanation: "A lifecycle NoncurrentVersionExpiration action can retain a number of newer noncurrent versions with NewerNoncurrentVersions. Deletion occurs when both the NoncurrentDays and NewerNoncurrentVersions values are exceeded."
+whyWrong:
+  a: "Turning off versioning stops new versions but leaves the existing ones, and the company loses version history for later overwrites."
+  b: "This expires current versions, which deletes live data, and does not manage noncurrent versions."
+  d: "A script is manual work that a lifecycle rule does automatically."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+tags:
+  - "s3"
+  - "lifecycle"
+  - "versioning"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

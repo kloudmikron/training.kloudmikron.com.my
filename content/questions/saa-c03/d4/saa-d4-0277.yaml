@@ -1,0 +1,41 @@
+id: "saa-d4-0277"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k9"
+services:
+  - "Amazon Neptune"
+  - "Amazon DocumentDB"
+  - "Amazon Keyspaces"
+  - "Amazon Redshift"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company is building a recommendation feature that finds friends of friends and shared interests across hundreds of millions of relationships between users. Queries must traverse many relationships quickly, and the company wants a fully managed database service. Which database should the company choose?"
+options:
+  - { id: a, text: "Amazon Neptune" }
+  - { id: b, text: "Amazon DocumentDB (with MongoDB compatibility)" }
+  - { id: c, text: "Amazon Keyspaces (for Apache Cassandra)" }
+  - { id: d, text: "Amazon Redshift" }
+correct:
+  - "a"
+explanation: "Amazon Neptune is a fully managed graph database service built to run applications that work with highly connected datasets, such as relationships between users."
+whyWrong:
+  b: "Amazon DocumentDB provides MongoDB compatibility for document workloads, and it is not a graph database for relationship traversal."
+  c: "Amazon Keyspaces provides Apache Cassandra compatibility, and it is not designed around relationship traversal."
+  d: "Amazon Redshift is a data warehouse for analytic queries over large data sets, not for traversing relationships between records."
+sources:
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+  - "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+  - "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+tags:
+  - "neptune"
+  - "graph"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

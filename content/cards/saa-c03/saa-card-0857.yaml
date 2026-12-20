@@ -1,0 +1,18 @@
+id: "saa-card-0857"
+deck: "SAA-C03/d4/AWS Site-to-Site VPN"
+bullet: "4.4.k5"
+type: "basic"
+front: "A client's AWS Site-to-Site VPN on a virtual private gateway is limited to standard tunnel bandwidth and it needs more. Should it move the VPN to a transit gateway attachment or add a second tunnel?"
+back: "Move it to a transit gateway attachment. Large Bandwidth Tunnels, up to 5 Gbps per tunnel, are available only for VPNs attached to a transit gateway or AWS Cloud WAN."
+hint: null
+services:
+  - "AWS Site-to-Site VPN"
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

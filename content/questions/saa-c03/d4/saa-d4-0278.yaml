@@ -1,0 +1,38 @@
+id: "saa-d4-0278"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.s1"
+services:
+  - "AWS Backup"
+  - "Amazon RDS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses AWS Backup to protect an Amazon Relational Database Service (Amazon RDS) for MySQL DB instance. The company must be able to restore the database to any second in the last 30 days and must also keep a monthly backup copy in a second Region for 1 year. Which backup plan meets these requirements?"
+options:
+  - { id: a, text: "A continuous backup rule with 30-day retention, plus a monthly rule with 1-year retention that copies to a vault in the second Region" }
+  - { id: b, text: "A single continuous backup rule with 1-year retention and a copy to a vault in the second Region" }
+  - { id: c, text: "A monthly on-demand continuous backup with 1-year retention" }
+  - { id: d, text: "A continuous backup rule that moves backups to cold storage after 30 days and keeps them for 1 year" }
+correct:
+  - "a"
+explanation: "Continuous backups give point-in-time restore with 1-second precision for up to 35 days, so a 30-day continuous rule covers the first requirement. A separate monthly rule can keep recovery points for a year and copy them to a vault in another Region."
+whyWrong:
+  b: "Continuous backups go back a maximum of 35 days, so 1-year retention is not possible on a continuous rule."
+  c: "On-demand continuous backups are not supported, so a monthly on-demand backup cannot give point-in-time restore."
+  d: "Continuous backups don't support transition to cold storage, and the retention would still exceed the 35-day maximum."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html"
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+tags:
+  - "aws-backup"
+  - "pitr"
+  - "retention"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

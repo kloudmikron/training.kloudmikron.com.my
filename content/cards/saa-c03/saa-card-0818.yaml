@@ -1,0 +1,18 @@
+id: "saa-card-0818"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.k7"
+type: "basic"
+front: "A client sees the instance type m6id.large and wonders what the d means. Is it dense storage, or instance store volumes?"
+back: "Instance store volumes. A lowercase d in the name means instance store volumes. An uppercase D, as in the D family, means dense storage."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

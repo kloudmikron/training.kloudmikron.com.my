@@ -9,7 +9,7 @@ services: ["AWS Step Functions"]
 sources: ["https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

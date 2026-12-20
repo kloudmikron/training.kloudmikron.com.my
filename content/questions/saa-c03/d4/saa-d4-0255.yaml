@@ -1,0 +1,35 @@
+id: "saa-d4-0255"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k3"
+services:
+  - "AWS RAM"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company shares VPC subnets from account A to account B with AWS Resource Access Manager. Both accounts must place resources in the same physical Availability Zone. Account A's subnet is in us-east-1a, but account B's us-east-1a does not match it. Which approach should the company use to identify the matching zone?"
+options:
+  - { id: a, text: "Compare the Availability Zone IDs, such as use1-az1, in both accounts" }
+  - { id: b, text: "Create a cluster placement group in each account" }
+  - { id: c, text: "Use the Availability Zone names, because they match in every account" }
+  - { id: d, text: "Add a second subnet in account B in the same CIDR block" }
+correct:
+  - "a"
+explanation: "AWS maps physical Availability Zones randomly to zone names for each account. An AZ ID is a unique identifier for the same physical location in every account, so use AZ IDs to match zones across accounts."
+whyWrong:
+  b: "A placement group controls how instances sit within one Availability Zone and does not identify matching zones across accounts."
+  c: "Zone names are mapped randomly per account, so us-east-1a in one account can be a different physical zone in another."
+  d: "Overlapping CIDR blocks do not align physical zones and would cause addressing conflicts."
+sources:
+  - "https://docs.aws.amazon.com/ram/latest/userguide/working-with-az-ids.html"
+tags:
+  - "availability-zones"
+  - "ram"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

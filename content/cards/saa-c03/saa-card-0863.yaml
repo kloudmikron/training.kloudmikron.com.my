@@ -1,0 +1,20 @@
+id: "saa-card-0863"
+deck: "SAA-C03/d4/AWS Direct Connect"
+bullet: "4.4.s2"
+type: "basic"
+front: "A client's 10 Gbps AWS Direct Connect link needs a low-cost backup path when the link fails. Should it add an AWS Site-to-Site VPN or a second connection in the same location?"
+back: "A Site-to-Site VPN. AWS lists backup or overlay connectivity for high-capacity Direct Connect circuits as a VPN use. A second connection in the same location gives no resiliency against location failure."
+hint: null
+services:
+  - "AWS Direct Connect"
+  - "AWS Site-to-Site VPN"
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

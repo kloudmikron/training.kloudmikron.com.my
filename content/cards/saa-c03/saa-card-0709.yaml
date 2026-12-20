@@ -1,0 +1,21 @@
+id: "saa-card-0709"
+deck: "SAA-C03/d3/AWS Site-to-Site VPN"
+bullet: "3.4.k4"
+type: "scenario"
+front: "A client wants its VPN into AWS to stay up if one tunnel endpoint fails. What does a Site-to-Site VPN connection provide for this?"
+back: "Two tunnels, each ending in a different Availability Zone. Configure both on the customer gateway device so traffic can use the other tunnel."
+hint: null
+services:
+  - "AWS Site-to-Site VPN"
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+compares: []
+alternatives:
+  - answer: "A second VPN connection to a second customer gateway"
+    note: "Adds protection if the on-premises device fails, but it is extra cost and set-up."
+    source: "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

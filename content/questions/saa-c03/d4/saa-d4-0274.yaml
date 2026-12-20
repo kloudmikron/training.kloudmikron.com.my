@@ -1,0 +1,37 @@
+id: "saa-d4-0274"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k6"
+services:
+  - "Amazon RDS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses Amazon RDS Proxy in front of an RDS for MySQL DB instance. Administrators sometimes connect directly to the DB instance and are refused because the proxy uses all of its connections. The company wants to keep some connections free for administrators. Which change meets this requirement?"
+options:
+  - { id: a, text: "Lower the maximum connections percentage of the proxy's target group" }
+  - { id: b, text: "Increase the connection borrow timeout of the proxy" }
+  - { id: c, text: "Enforce IAM authentication for clients of the proxy" }
+  - { id: d, text: "Create a read-only endpoint for the proxy" }
+correct:
+  - "a"
+explanation: "The maximum connections percentage limits how many connections the proxy can open to the database, as a percentage of the max_connections setting of the DB instance. A lower value leaves connections free for direct use."
+whyWrong:
+  b: "The borrow timeout sets how long the proxy waits for a free pooled connection before returning a timeout error. It does not limit how many connections the proxy opens."
+  c: "IAM authentication controls how clients prove their identity to the proxy, and it does not change the number of database connections the proxy uses."
+  d: "A read-only endpoint serves read-only queries and works only with proxies for Multi-AZ DB clusters, so it does not limit connections."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connections.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-endpoints.html"
+tags:
+  - "rds-proxy"
+  - "max-connections"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

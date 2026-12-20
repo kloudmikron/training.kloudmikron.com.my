@@ -1,0 +1,36 @@
+id: "saa-d3-0305"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k3"
+services:
+  - "AWS Storage Gateway"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has on-premises applications that store files on a network file share over NFS. The company wants those files kept as objects in Amazon S3, and the applications must keep fast access to recently used files without any code changes. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Deploy an Amazon S3 File Gateway on premises and mount its NFS share on the application servers" }
+  - { id: b, text: "Deploy a Tape Gateway on premises and present it as a virtual tape library" }
+  - { id: c, text: "Create an Amazon S3 bucket and change the applications to call the S3 API" }
+  - { id: d, text: "Copy the files to Amazon S3 with the AWS CLI once a day and read them back from the bucket" }
+correct:
+  - "a"
+explanation: "An S3 File Gateway lets on-premises applications use NFS or SMB file shares that store each file as an object in Amazon S3. It keeps a local cache of recently used data for low-latency access, and applications need no changes."
+whyWrong:
+  b: "A Tape Gateway presents a virtual tape library to backup software. It does not give applications an NFS file share."
+  c: "Calling the S3 API requires code changes in each application, which the company wants to avoid."
+  d: "A daily copy leaves data stale and does not give the applications a file share or a local cache."
+sources:
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+tags:
+  - "storage-gateway"
+  - "hybrid"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

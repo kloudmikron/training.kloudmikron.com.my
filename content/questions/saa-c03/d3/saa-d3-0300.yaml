@@ -1,0 +1,37 @@
+id: "saa-d3-0300"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s4"
+services:
+  - "AWS Global Accelerator"
+  - "Elastic Load Balancing (ELB)"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs the same web application behind an Application Load Balancer in each of two AWS Regions. Customers around the world must reach the application at two fixed IP addresses that their firewalls allow, and traffic must move to the other Region within seconds if one Region fails. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a Global Accelerator accelerator with the two Application Load Balancers as endpoints" }
+  - { id: b, text: "Create an Amazon Route 53 failover record for each Application Load Balancer with a 300-second TTL" }
+  - { id: c, text: "Create an Amazon CloudFront distribution that uses the two load balancers as origins with the default DNS names" }
+  - { id: d, text: "Create a Network Load Balancer in each Region and give customers both Regional addresses" }
+correct:
+  - "a"
+explanation: "AWS Global Accelerator gives an accelerator two static anycast IP addresses. It routes traffic to healthy endpoints, such as Application Load Balancers, in the closest Region and shifts traffic away from an unhealthy endpoint without waiting for DNS caches to expire."
+whyWrong:
+  b: "DNS failover depends on how long clients cache the answer, and the load balancer addresses can change, so customers cannot allow two fixed addresses."
+  c: "CloudFront is reached through DNS names that map to many changing addresses, so customers cannot allow two fixed addresses."
+  d: "Giving customers separate Regional addresses means they must pick a Region, so a failure does not move traffic on its own."
+sources:
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html"
+tags:
+  - "global-accelerator"
+  - "failover"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

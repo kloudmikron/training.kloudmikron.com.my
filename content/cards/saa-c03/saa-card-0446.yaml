@@ -1,5 +1,5 @@
 id: "saa-card-0446"
-deck: "SAA-C03/d2/Amazon Kinesis Data Streams"
+deck: "SAA-C03/d2/Amazon Kinesis"
 bullet: "2.2.s8"
 type: "scenario"
 front: "A client needs a managed service to collect large volumes of data records from many producers in real time so that several applications can process them. Which service fits?"

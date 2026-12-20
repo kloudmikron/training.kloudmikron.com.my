@@ -1,0 +1,18 @@
+id: "saa-card-0849"
+deck: "SAA-C03/d4/AWS Backup"
+bullet: "4.3.s1"
+type: "basic"
+front: "A client wants point-in-time restore with 1-second precision for its Amazon Relational Database Service (Amazon RDS) DB instances through AWS Backup. Should it use a continuous backup rule or on-demand backups?"
+back: "A continuous backup rule. On-demand continuous backups aren't supported, and continuous backups can't transition to cold storage."
+hint: null
+services:
+  - "AWS Backup"
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

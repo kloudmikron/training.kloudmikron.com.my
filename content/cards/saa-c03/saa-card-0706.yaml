@@ -1,0 +1,24 @@
+id: "saa-card-0706"
+deck: "SAA-C03/d3/Elastic Load Balancing (ELB)"
+bullet: "3.4.k3"
+type: "scenario"
+front: "A client hosts blog.example.com and shop.example.com on one set of instances and wants one load balancer to send each host name to its own target group. What should it use?"
+back: "An Application Load Balancer with host-based routing rules. Each rule matches the host header and forwards to the right target group."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+compares: []
+alternatives:
+  - answer: "Two Application Load Balancers, one per site"
+    note: "Keeps the sites fully apart, but doubles the load balancer cost and management."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  - answer: "A Network Load Balancer with two listeners"
+    note: "Works at the connection level, so it cannot read the host header of a request."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

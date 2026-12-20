@@ -1,0 +1,18 @@
+id: "saa-card-0755"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s6"
+type: "cloze"
+front: "A Kinesis data stream keeps records for 24 hours by default. To keep them longer, raise the stream's {{c1::retention period}}."
+back: "The retention period. It defaults to 24 hours and can be raised up to 365 days."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

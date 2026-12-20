@@ -32,7 +32,7 @@ tags:
   - "custom-endpoint"
   - "read-scaling"
 compares: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"

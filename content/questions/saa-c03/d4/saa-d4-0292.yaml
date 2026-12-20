@@ -1,0 +1,35 @@
+id: "saa-d4-0292"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s7"
+services:
+  - "AWS Direct Connect"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company needs about 20 Gbps of private connectivity to a single AWS Direct Connect location and wants the connections managed as one logical interface. The company has 10 Gbps ports available. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a link aggregation group (LAG) of two 10 Gbps connections at the same Direct Connect endpoint" }
+  - { id: b, text: "Create a LAG with one 10 Gbps connection and one 1 Gbps connection" }
+  - { id: c, text: "Create a LAG of two 10 Gbps connections that terminate at two different Direct Connect endpoints" }
+  - { id: d, text: "Use an AWS Site-to-Site VPN over the internet with equal-cost multi-path routing" }
+correct:
+  - "a"
+explanation: "A LAG uses the Link Aggregation Control Protocol (LACP) to aggregate multiple connections at a single Direct Connect endpoint. All connections in the LAG must use the same bandwidth, and up to four connections with a port speed under 100 Gbps are allowed."
+whyWrong:
+  b: "All connections in a LAG must use the same bandwidth, so a 10 Gbps and a 1 Gbps connection can't be combined."
+  c: "All connections in a LAG must terminate at the same Direct Connect endpoint."
+  d: "A VPN over the internet is not a private connection to a Direct Connect location, and the requirement asks for the connections to be managed as one logical interface."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
+tags:
+  - "direct-connect"
+  - "lag"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

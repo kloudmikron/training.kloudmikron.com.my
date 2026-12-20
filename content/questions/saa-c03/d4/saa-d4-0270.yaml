@@ -1,0 +1,36 @@
+id: "saa-d4-0270"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k2"
+services:
+  - "AWS Cost Explorer"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company wants to be notified automatically when spend for any member account is unusual compared with its past pattern. The company does not want to define a fixed spending amount for each account. Which solution meets this requirement?"
+options:
+  - { id: a, text: "AWS Cost Anomaly Detection with a monitor for member accounts" }
+  - { id: b, text: "An AWS Budgets cost budget for each account" }
+  - { id: c, text: "AWS Billing Conductor billing groups" }
+  - { id: d, text: "AWS Cost Explorer saved reports that finance reviews each week" }
+correct:
+  - "a"
+explanation: "AWS Cost Anomaly Detection uses machine learning models to detect and alert on unusual spend. A monitor can analyze specific member accounts, cost allocation tags or cost categories, with no fixed amount to define."
+whyWrong:
+  b: "A cost budget alerts when spend crosses a threshold that you define, so it needs a fixed amount for each account."
+  c: "Billing Conductor produces custom pro forma billing data and does not detect unusual spend."
+  d: "Saved reports must be opened and read by a person, and Cost Explorer does not send alerts by itself."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  - "https://docs.aws.amazon.com/billingconductor/latest/userguide/what-is-billingconductor.html"
+tags:
+  - "cost-anomaly-detection"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

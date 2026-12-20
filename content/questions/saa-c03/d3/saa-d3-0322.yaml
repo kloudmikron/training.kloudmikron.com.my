@@ -1,0 +1,35 @@
+id: "saa-d3-0322"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s2"
+services:
+  - "Amazon Kinesis"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company streams ride requests into an Amazon Kinesis data stream. It needs to compute the number of requests per zone in one-minute windows and send the results to a dashboard within seconds. The company wants a managed service that runs the windowed calculations continuously. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use Amazon Managed Service for Apache Flink with the Kinesis data stream as the source" }
+  - { id: b, text: "Use AWS Glue crawlers on the stream to compute the counts" }
+  - { id: c, text: "Store the records in Amazon S3 and run an Amazon Athena query every minute" }
+  - { id: d, text: "Send the records to Amazon SQS and count them in a Lambda function that reads one message at a time" }
+correct:
+  - "a"
+explanation: "Amazon Managed Service for Apache Flink runs Apache Flink applications that read from Kinesis and compute over time windows, such as counts per minute, continuously and with low latency."
+whyWrong:
+  b: "Crawlers infer schemas and fill the Data Catalog. They do not compute counts over a stream."
+  c: "Querying S3 each minute adds delay from storage and scheduling, and each query rescans data instead of keeping a running window."
+  d: "Reading one SQS message at a time does not produce windowed counts across all records, and the company would have to build state handling itself."
+sources:
+  - "https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html"
+tags:
+  - "flink"
+  - "streaming-analytics"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

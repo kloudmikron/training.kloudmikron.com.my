@@ -2,7 +2,7 @@ id: saa-card-0703
 deck: "SAA-C03/d3/Amazon VPC"
 bullet: "3.4.k2"
 type: cloze
-front: "A subnet is public when its route table has a route to an {{c1::internet gateway}}."
+front: "To make a subnet public, add a route to an {{c1::internet gateway}} in its route table."
 back: "Internet gateway. A subnet without that route is private."
 hint: null
 services: ["Amazon VPC"]

@@ -1,0 +1,36 @@
+id: "saa-d3-0302"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k1"
+services:
+  - "Amazon EMR"
+  - "Amazon S3"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company stores several hundred terabytes of clickstream data in Amazon S3. Data scientists run Apache Spark jobs that use custom libraries and need to choose the cluster instance types and the Spark configuration. The jobs run for hours each night. The company wants to pay for compute only while the jobs run. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Launch an Amazon EMR cluster that reads from Amazon S3 and terminate it after the jobs finish" }
+  - { id: b, text: "Run the queries in Amazon Athena with standard SQL" }
+  - { id: c, text: "Load the data into an Amazon Redshift cluster that runs all day" }
+  - { id: d, text: "Index the data in Amazon OpenSearch Service and query it with dashboards" }
+correct:
+  - "a"
+explanation: "Amazon EMR runs big data frameworks such as Apache Spark. The company chooses the instance types and configuration, and a transient cluster that reads data from S3 and ends after the jobs finish means compute is paid for only while the jobs run."
+whyWrong:
+  b: "Athena runs SQL queries with no cluster to configure. It does not run Spark jobs with custom libraries and chosen instance types."
+  c: "A Redshift cluster that runs all day pays for compute when no job runs, and it runs SQL rather than Spark code with custom libraries."
+  d: "OpenSearch Service is for search and log analytics. It does not run Spark jobs."
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+tags:
+  - "emr"
+  - "spark"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,35 @@
+id: "saa-d4-0228"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k3"
+services:
+  - "AWS Budgets"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company wants a budget to take action by itself when spend goes over the limit: it must apply a policy that blocks creation of new resources. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Configure an AWS Budgets action that applies an IAM policy or service control policy" }
+  - { id: b, text: "Send the alert to an email list and wait for a reply" }
+  - { id: c, text: "Create a CloudWatch dashboard with the cost metric" }
+  - { id: d, text: "Use Cost Explorer to forecast the spend" }
+correct:
+  - "a"
+explanation: "AWS Budgets actions can run automatically or after manual approval. Available actions include applying an IAM policy or a service control policy, or targeting specific EC2 or RDS instances."
+whyWrong:
+  b: "Email alone takes no action and depends on someone reading and replying."
+  c: "A dashboard displays a metric and does not apply a policy."
+  d: "A forecast shows expected spend, and it cannot apply a policy."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html"
+tags:
+  - "budgets"
+  - "actions"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

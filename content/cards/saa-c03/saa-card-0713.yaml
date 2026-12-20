@@ -1,0 +1,18 @@
+id: "saa-card-0713"
+deck: "SAA-C03/d3/Amazon VPC"
+bullet: "3.4.s1"
+type: "basic"
+front: "A client has two VPCs in different Regions and needs private traffic between them. Can it use VPC peering, or must it use a VPN?"
+back: "VPC peering. Inter-Region VPC peering is supported and traffic stays on the AWS global network."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

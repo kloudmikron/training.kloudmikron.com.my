@@ -1,0 +1,18 @@
+id: "saa-card-0790"
+deck: "SAA-C03/d4/Amazon S3 Glacier"
+bullet: "4.1.s6"
+type: "basic"
+front: "A client restores a very large S3 Glacier Flexible Retrieval archive, can wait half a day, and wants no retrieval charge. Should it use Standard or Bulk retrieval?"
+back: "Bulk. It typically restores within 5 to 12 hours, and Bulk retrievals from Flexible Retrieval are free."
+hint: null
+services:
+  - "Amazon S3 Glacier"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

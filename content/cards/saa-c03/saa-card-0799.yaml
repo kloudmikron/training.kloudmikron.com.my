@@ -1,0 +1,18 @@
+id: "saa-card-0799"
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.s10"
+type: "basic"
+front: "A client wants the lowest-cost HDD volume for infrequently accessed data on one instance. Is that Cold HDD (sc1) or Throughput Optimized HDD (st1)?"
+back: "Cold HDD (sc1). It is for scenarios where the lowest storage cost is important, with throughput capped at 250 MiB/s."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

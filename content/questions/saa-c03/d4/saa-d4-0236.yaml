@@ -1,0 +1,36 @@
+id: "saa-d4-0236"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k11"
+services:
+  - "Amazon EC2"
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A fleet of Amazon EC2 instances processes a pipeline and writes buffers and scratch data that is used only during processing. The data changes frequently and is replicated across the fleet. Which storage is MOST appropriate?"
+options:
+  - { id: a, text: "Amazon EFS file system" }
+  - { id: b, text: "Instance store volumes" }
+  - { id: c, text: "An S3 Glacier storage class" }
+  - { id: d, text: "Amazon EBS Provisioned IOPS SSD volumes with daily snapshots" }
+correct:
+  - "b"
+explanation: "Instance store provides temporary block-level storage on disks physically attached to the host computer. It is ideal for buffers, caches, scratch data and other temporary content, including data replicated across a fleet."
+whyWrong:
+  a: "EFS is persistent shared file storage, which the temporary data does not need."
+  c: "Glacier classes are for archived data and require a restore before reads."
+  d: "Persistent volumes and daily snapshots add capability and cost that temporary scratch data does not need."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+tags:
+  - "instance-store"
+  - "storage-types"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

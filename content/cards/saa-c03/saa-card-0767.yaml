@@ -1,0 +1,21 @@
+id: "saa-card-0767"
+deck: "SAA-C03/d4/Amazon S3 Glacier"
+bullet: "4.1.k10"
+type: "scenario"
+front: "A client restores a large amount of archived S3 data and can wait, but wants the lowest retrieval cost. Which option fits?"
+back: "Bulk retrieval. It is the lowest-cost restore option for large amounts of archived data when time is not urgent."
+hint: null
+services:
+  - "Amazon S3 Glacier"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+compares: []
+alternatives:
+  - answer: "Expedited retrieval"
+    note: "Fastest, but it costs more and is meant for urgent requests."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

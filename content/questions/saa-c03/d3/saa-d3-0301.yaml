@@ -1,0 +1,38 @@
+id: "saa-d3-0301"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k1"
+services:
+  - "Amazon Quick"
+  - "Amazon Athena"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company keeps sales data in Amazon S3 and queries it with Amazon Athena. Business users who do not write SQL want interactive dashboards and charts on this data, and the company does not want to manage servers for the dashboards. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create Amazon Quick dashboards that use Athena as the data source" }
+  - { id: b, text: "Install a business intelligence tool on Amazon EC2 instances and connect it to Athena" }
+  - { id: c, text: "Load the data into Amazon DynamoDB and build charts with the AWS SDK" }
+  - { id: d, text: "Export the query results to Amazon S3 each day and share the files" }
+correct:
+  - "a"
+explanation: "Amazon Quick is a serverless business intelligence service. It can use Athena as a data source to build interactive dashboards that business users open in a browser, with no servers for the company to manage."
+whyWrong:
+  b: "A tool installed on EC2 instances needs the company to patch, scale and secure the servers, which it wants to avoid."
+  c: "DynamoDB is a key-value and document database and does not provide dashboards. Building charts with the SDK would also mean writing custom code."
+  d: "Result files in S3 do not give interactive dashboards, so business users would still need a tool to explore them."
+sources:
+  - "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"
+  - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+tags:
+  - "bi"
+  - "dashboards"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

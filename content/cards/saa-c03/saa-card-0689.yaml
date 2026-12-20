@@ -2,8 +2,8 @@ id: saa-card-0689
 deck: "SAA-C03/d3/Amazon Redshift"
 bullet: "3.3.s2"
 type: basic
-front: "Is Amazon Redshift built for transactional (OLTP) or analytic workloads?"
-back: "Analytic. It is a data warehouse for queries over large data sets. Use Aurora or RDS for OLTP."
+front: "A client needs analytic queries over large data sets. Amazon Redshift or Amazon Aurora?"
+back: "Amazon Redshift, a data warehouse for analytic queries over large data sets. Use Aurora or RDS for OLTP."
 hint: null
 services: ["Amazon Redshift"]
 sources: ["https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"]

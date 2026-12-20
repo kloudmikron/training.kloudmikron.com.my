@@ -1,0 +1,21 @@
+id: "saa-card-0737"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.k6"
+type: "scenario"
+front: "A client reads small parts of very large S3 objects, and each full download wastes time. What should the application use?"
+back: "Byte-range fetches. The Range header requests only the bytes needed, and several ranges can be fetched in parallel."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-design-patterns.html"
+compares: []
+alternatives:
+  - answer: "Store the data in smaller objects"
+    note: "Helps reads of small parts, but it means changing how the data is written and tracked."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

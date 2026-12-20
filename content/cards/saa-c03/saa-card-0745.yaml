@@ -1,0 +1,21 @@
+id: "saa-card-0745"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s2"
+type: "scenario"
+front: "A client wants counts of events per minute from a Kinesis stream, shown within seconds. Which managed service runs this?"
+back: "Amazon Managed Service for Apache Flink. It reads the stream and computes over time windows continuously."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html"
+compares: []
+alternatives:
+  - answer: "Athena queries on S3 every minute"
+    note: "Cheap and simple, but results lag behind and each run rescans data."
+    source: "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

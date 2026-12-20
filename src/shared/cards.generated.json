@@ -3600,7 +3600,9 @@
    "back": "Amazon Elastic File System (Amazon EFS). It is a shared Network File System (NFS) file system for Linux that grows and shrinks as files are added and removed.",
    "hint": null,
    "sources": [
-    "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html"
+    "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html",
+    "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
    ],
    "alternatives": [
     {
@@ -3612,6 +3614,11 @@
      "answer": "Mountpoint for Amazon S3",
      "note": "Cheap object storage mounted as files, but not full file system behaviour.",
      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html"
+    },
+    {
+     "answer": "Amazon S3 Files",
+     "note": "A shared file system over data that already lives in an S3 bucket, mounted over NFS from compute such as EC2; EFS fits when the data is not in S3.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html"
     }
    ]
   },
@@ -13162,8 +13169,8 @@
    "services": [
     "Amazon API Gateway"
    ],
-   "type": "scenario",
-   "front": "A client's REST API on Amazon API Gateway receives many malformed requests that are missing required parameters or send invalid JSON. It wants these rejected before the backend is called. What should it enable?",
+   "type": "basic",
+   "front": "Reject malformed requests before they reach the backend of an Amazon API Gateway REST API. Request validation on the API methods or validation code in the backend?",
    "back": "Request validation on the API methods, with required parameters and a JSON schema for the body. API Gateway returns a 400 error for an invalid request and does not call the backend.",
    "hint": null,
    "sources": [
@@ -13505,8 +13512,8 @@
     "AWS Systems Manager",
     "Amazon EC2"
    ],
-   "type": "scenario",
-   "front": "A client's administrators need a shell on EC2 instances in a private subnet, with no inbound ports open, no key pairs to manage and a log of each session. What should it use?",
+   "type": "basic",
+   "front": "Administrators need a shell on private EC2 instances with no inbound ports, no key pairs and a session log. Session Manager or a bastion host with SSH?",
    "back": "AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs.",
    "hint": null,
    "sources": [
@@ -13521,8 +13528,8 @@
    "services": [
     "Amazon RDS"
    ],
-   "type": "scenario",
-   "front": "A client's application tier opens so many connections that its Amazon RDS database runs short of connections during spikes. The client wants a managed way to pool and share them. What should it add?",
+   "type": "basic",
+   "front": "A client wants a managed way to pool and share connections to its Amazon RDS database. Amazon RDS Proxy or a connection pool inside each application?",
    "back": "Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections.",
    "hint": null,
    "sources": [
@@ -13575,8 +13582,8 @@
    "services": [
     "AWS Lambda"
    ],
-   "type": "scenario",
-   "front": "A client has twenty AWS Lambda functions that all use the same large third-party library and shared helper code. It wants to avoid packaging them into every function. What should it use?",
+   "type": "basic",
+   "front": "Twenty Lambda functions share one large library and helper code, and the client wants to avoid packaging it in each function. A Lambda layer or a larger deployment package per function?",
    "back": "A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version.",
    "hint": null,
    "sources": [
@@ -13613,8 +13620,8 @@
    "services": [
     "Amazon FSx"
    ],
-   "type": "scenario",
-   "front": "A client has Windows and Linux servers that must share the same data, with the Windows servers using SMB and the Linux servers using NFS. What should it use?",
+   "type": "basic",
+   "front": "Windows servers must reach the same data over SMB and Linux servers over NFS. Amazon FSx for NetApp ONTAP or Amazon FSx for Windows File Server?",
    "back": "Amazon FSx for NetApp ONTAP. It supports NFS, SMB and iSCSI on the same file system.",
    "hint": null,
    "sources": [
@@ -13905,8 +13912,8 @@
    "services": [
     "Amazon S3"
    ],
-   "type": "scenario",
-   "front": "A client's application makes many small, frequent requests to Amazon S3 and needs consistent single-digit millisecond latency. Which S3 storage class should it use?",
+   "type": "basic",
+   "front": "Many small, frequent S3 requests need consistent single-digit millisecond latency. S3 Express One Zone or S3 Standard?",
    "back": "S3 Express One Zone. It stores data in one Availability Zone in a directory bucket and is built for single-digit millisecond access.",
    "hint": null,
    "sources": [
@@ -14913,6 +14920,22 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0663",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "cloze",
+   "front": "To cut latency for users in one geography, run the workload in the {{c1::AWS Region}} closest to them.",
+   "back": "Region. Regions are separate geographic areas, each with multiple isolated Availability Zones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0667",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -15034,6 +15057,1031 @@
     "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
     "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/creating-elasticache-cluster-with-RDS-settings.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0708",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "A client needs a load balancer that keeps the original client IP address on a TCP connection. Network Load Balancer or Classic Load Balancer?",
+   "back": "Network Load Balancer. It can pass the client address to targets, and it is built for TCP traffic at very high rates.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0711",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "cloze",
+   "front": "To bundle several Direct Connect connections at one location into a single logical link, create a {{c1::link aggregation group}}.",
+   "back": "A link aggregation group. It combines connections of the same speed with the Link Aggregation Control Protocol.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0717",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "On-premises servers must resolve names in a private hosted zone. Resolver inbound endpoint or outbound endpoint?",
+   "back": "An inbound endpoint. On-premises DNS servers forward queries to it, and the VPC Resolver answers them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-inbound-queries.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0725",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Athena"
+   ],
+   "type": "cloze",
+   "front": "To limit what each team can spend on Athena queries, put the teams in separate {{c1::workgroups}} with data usage limits.",
+   "back": "Workgroups. Each one has its own settings, and query data limits can stop or alert on a team's usage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0738",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "basic",
+   "front": "A shard in a Kinesis stream is overloaded by one device. Choose a partition key with a few values, or with many different values?",
+   "back": "Many different values. A high-cardinality key spreads records evenly over shards; a key with few values creates hot shards.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-producers.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0740",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon MSK"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon MSK topics must keep months of data, but broker storage for it is costly. What can it turn on?",
+   "back": "MSK tiered storage. Older data moves to a lower-cost storage tier, while recent data stays on the brokers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/msk/latest/developerguide/msk-tiered-storage.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Add larger broker volumes",
+     "note": "Simple, but every broker pays for the extra storage all the time.",
+     "source": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-update-storage.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0749",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's uploads to S3 are sent to the accelerate endpoint, bucket-name.s3-accelerate.amazonaws.com. Is that endpoint for Transfer Acceleration or for S3 Express One Zone?",
+   "back": "Transfer Acceleration. Clients use the bucket's s3-accelerate endpoint, and data enters at a CloudFront edge location.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0750",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "basic",
+   "front": "Regional managers want a Quick dashboard emailed to them every Monday. A scheduled email report or a manual export each week?",
+   "back": "A scheduled email report. In Enterprise edition, a dashboard can be sent as a report daily, weekly, monthly or yearly to users or groups.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/sending-reports.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0751",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "basic",
+   "front": "A client wants Quick to find outliers in sales over time and show the key drivers. ML-powered anomaly detection or a plain table?",
+   "back": "ML-powered anomaly detection. It searches the data for outliers and can analyze contributing fields as key drivers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/anomaly-detection-function.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0752",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "basic",
+   "front": "A client imports data into SPICE in two AWS Regions. Is SPICE capacity shared across Regions or allocated for each Region?",
+   "back": "Allocated for each Region. Default capacity goes to the home Region, and capacity in each Region is allocated separately.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/spice.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0754",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EMR"
+   ],
+   "type": "basic",
+   "front": "Which Amazon EMR node runs the YARN ResourceManager and tracks the status of jobs: the primary node or a core node?",
+   "back": "The primary node. It manages the cluster, runs YARN ResourceManager and the HDFS NameNode, and tracks job status.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0758",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Athena"
+   ],
+   "type": "basic",
+   "front": "A client wants Athena to skip data blocks that cannot match a filter, using min and max statistics. Parquet or CSV?",
+   "back": "Parquet. Columnar formats support predicate pushdown, so Athena reads only the blocks it needs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0760",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Budgets"
+   ],
+   "type": "basic",
+   "front": "A client wants an alert when forecasted usage, such as monthly EC2 hours, nears a limit. A usage budget or a cost budget?",
+   "back": "A usage budget. AWS Budgets can track a fixed monthly usage amount and send forecasted notifications.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0762",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client wants its Amazon S3 data backed up on the same schedule as its databases. AWS Backup or a custom copy script?",
+   "back": "AWS Backup. Amazon S3 data is among its supported resources, so one plan can cover buckets and databases.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0763",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "basic",
+   "front": "An st1 volume delivers less throughput than expected on a small instance. Check the volume's limit or the instance's throughput limit?",
+   "back": "Check both. st1 and sc1 throughput is the smaller of the volume's limit and the instance's limit, so a small instance can be the bottleneck.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0764",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A lifecycle rule moves objects out of a storage class before its minimum storage duration ends. Is there a charge or no charge?",
+   "back": "A charge. Moving objects out of a class before its minimum storage duration is charged.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0771",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client turns on S3 Transfer Acceleration for uploads. Might additional data transfer charges apply, or is it free with S3?",
+   "back": "Additional data transfer charges might apply, so check Amazon S3 pricing before turning it on.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0775",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Batch"
+   ],
+   "type": "basic",
+   "front": "A client wants AWS Batch jobs to run containers without managing servers or EC2 clusters. A Fargate compute environment or an EC2 compute environment?",
+   "back": "A Fargate compute environment. Fargate runs containers without managing servers or clusters of EC2 instances.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/batch/latest/userguide/fargate.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0776",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Outposts"
+   ],
+   "type": "basic",
+   "front": "An AWS Outposts rack at a factory must connect to its parent AWS Region. Through the service link or through a VPC peering connection?",
+   "back": "The service link. AWS Outposts supports WAN connectivity to its Region through the service link connection.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/region-connectivity.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0779",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "A client sets a Lambda function to 12,000 MB of memory. Is that allowed or is the maximum lower?",
+   "back": "The maximum is lower. Lambda memory can be set between 128 MB and 10,240 MB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0780",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A client's burstable T instance sometimes runs out of CPU credits during long spikes and slows down. Which credit mode keeps it from being limited?",
+   "back": "Unlimited mode. In Standard mode the instance bursts only on accrued credits; Unlimited mode lets it keep bursting.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Standard mode",
+     "note": "Charges nothing extra, but when accrued credits run out the instance is held to its baseline.",
+     "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0781",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "S3 Intelligent-Tiering moves objects not accessed for 90 consecutive days to which tier: Archive Instant Access or Frequent Access?",
+   "back": "Archive Instant Access. Objects not accessed for a minimum of 90 consecutive days move there automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0784",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon FSx"
+   ],
+   "type": "basic",
+   "front": "A client increased the storage capacity of an Amazon FSx for Lustre file system and wants to increase it again two hours later. Can it do so right away, or must it wait?",
+   "back": "It must wait. A further storage capacity increase is not allowed until 6 hours after the last increase was requested.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/LustreGuide/managing-storage-capacity.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0786",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "A client deleted most of an Amazon RDS database's data and wants less allocated storage. Does storage autoscaling shrink it, or must the data move to a new instance?",
+   "back": "Move to a new instance. Storage autoscaling can't decrease allocated storage, so a smaller allocation needs a new DB instance or a blue/green deployment.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0787",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's S3 Lifecycle rule moves objects to S3 Glacier Deep Archive. Can a later Lifecycle rule move them back to S3 Standard, or is the transition one way?",
+   "back": "One way. The transition of objects to S3 Glacier Deep Archive can go only one way, so Lifecycle cannot move them back to a warmer class.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0788",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's bucket policy denies s3:DeleteObject to everyone, yet an S3 Lifecycle expiration rule still removes objects. Is that expected, or can the policy block the rule?",
+   "back": "Expected. You can't use a bucket policy to prevent deletions or transitions by an S3 Lifecycle rule. Change or remove the rule instead.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0791",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client copies backups to a vault in a second account of the same organization and plans to use that account's default vault. Will that work, or must it be a custom vault?",
+   "back": "A custom vault. The destination vault cannot be the default vault, and its access policy must allow backup:CopyIntoBackupVault.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0793",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "basic",
+   "front": "A client needs partners to use plain FTP over the internet to a Transfer Family server. Can an internet-facing VPC endpoint serve FTP, or only SFTP and FTPS?",
+   "back": "Only SFTP and FTPS. Only SFTP and FTPS can be used on an internet-facing VPC hosted endpoint.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0797",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "basic",
+   "front": "A client wants EFS lifecycle management to tier only the files under one directory. Can a policy target a directory, or does it apply to the whole file system?",
+   "back": "The whole file system. EFS lifecycle policies apply to the entire file system, not to individual directories.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0802",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "basic",
+   "front": "A client's member account wants to activate cost allocation tags for its own costs. Can the member account do this, or only the management account?",
+   "back": "Only the management account. In an organization, only the management account (or a standalone account) can use the cost allocation tags manager.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0803",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost and Usage Report"
+   ],
+   "type": "basic",
+   "front": "A client is setting up a new detailed cost export. Is the legacy Cost and Usage Report the recommended option, or Data Exports with CUR 2.0?",
+   "back": "Data Exports with CUR 2.0. AWS calls it the new and recommended way to receive detailed cost and usage data.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0805",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer"
+   ],
+   "type": "basic",
+   "front": "A client wants to see how many of its instance hours were covered by Reserved Instances. Is that the RI coverage report or the RI utilization report?",
+   "back": "The RI coverage report. RI utilization shows how much of purchased RIs is used. You can also define a utilization target.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-default-reports.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0807",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Compute Optimizer"
+   ],
+   "type": "basic",
+   "front": "A client expects AWS Compute Optimizer to show recommendations as soon as the account exists. Does it, or must the account opt in first?",
+   "back": "It must opt in first. Compute Optimizer doesn't analyze resources or generate recommendations until you opt in. It uses 14 days of CloudWatch metrics by default.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0809",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "basic",
+   "front": "A client stores data in one Region. Does AWS copy regional resources to another Region on its own, or must the client set up replication?",
+   "back": "The client must set it up. Regional resources are specific to their Region, and AWS doesn't automatically replicate them for you.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0810",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "basic",
+   "front": "A client enabling a Local Zone worries about a fee just for enabling it. Is there a charge to enable a Local Zone, or only for resources run in it?",
+   "back": "Only resources. There's no additional charge for enabling Local Zones, but resources there are priced differently from the parent Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0811",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Savings Plans"
+   ],
+   "type": "basic",
+   "front": "A client's Amazon SageMaker AI instance usage is steady. Should it buy a SageMaker AI Savings Plan or an EC2 Instance Savings Plan?",
+   "back": "A SageMaker AI Savings Plan. It applies automatically to SageMaker AI instance usage, and its commitment terms can't be changed after purchase.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0812",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client needs GPU capacity for a two-week training run starting next month. Should it use EC2 Capacity Blocks for ML or Spot Instances?",
+   "back": "Capacity Blocks for ML. They reserve GPU instances for a defined period starting on a future date, up to 8 weeks ahead. They can't be cancelled.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-blocks-using.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0814",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "basic",
+   "front": "A client's edge function must be written in Python. Can it use a CloudFront Function, or does it need Lambda@Edge?",
+   "back": "Lambda@Edge. It supports Node.js and Python. CloudFront Functions use JavaScript only.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0815",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "basic",
+   "front": "A client's users send POST requests through CloudFront. Do these go through the Regional edge cache, or straight to the origin?",
+   "back": "Straight to the origin. Dynamic requests and proxy methods such as PUT, POST, PATCH, OPTIONS and DELETE go directly to the origin.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0816",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon ECS Anywhere"
+   ],
+   "type": "basic",
+   "front": "A client plans to put a load balancer in front of tasks on on-premises servers registered with Amazon ECS Anywhere. Is service load balancing supported, or not?",
+   "back": "Not supported. Amazon ECS Anywhere does not support service load balancing. It also does not support capacity providers or the awsvpc network mode.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0817",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Outposts"
+   ],
+   "type": "basic",
+   "front": "A client wants Amazon RDS on its Outposts hardware. Is RDS available on Outposts servers, or on Outposts racks?",
+   "back": "Outposts racks. EC2 runs on both form factors, but EKS nodes, RDS, EBS and S3 on Outposts run on Outposts racks only.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0818",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client sees the instance type m6id.large and wonders what the d means. Is it dense storage, or instance store volumes?",
+   "back": "Instance store volumes. A lowercase d in the name means instance store volumes. An uppercase D, as in the D family, means dense storage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0821",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "A client wants to guarantee a Lambda function can always run up to 100 concurrent executions, and wants no extra charge. Should it use reserved concurrency or provisioned concurrency?",
+   "back": "Reserved concurrency. It sets both the maximum and minimum concurrent instances for the function at no additional charge. Provisioned concurrency incurs additional charges.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0822",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "A client's Auto Scaling group uses target tracking, and it worries that a simple scaling cooldown of 300 seconds delays its scale-out. Does the cooldown apply to target tracking policies, or only to simple scaling?",
+   "back": "Only simple scaling. Target tracking and step scaling policies can start a scale-out immediately, without waiting for the cooldown.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0823",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "An instance in an Auto Scaling group has scale-in protection and then fails its health check. Does the protection keep it from being replaced, or is it replaced anyway?",
+   "back": "It is replaced anyway. Scale-in protection does not protect against health check replacement, Spot interruptions or manual termination with terminate-instance-in-auto-scaling-group.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0826",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "A client wants to evaluate predictive scaling forecasts for its group before letting it add capacity. Should it use forecast only mode, or scheduled scaling?",
+   "back": "Forecast only mode. Predictive scaling keeps generating forecasts but does not automatically increase capacity, so the client can review them first.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-overriding-forecast-capacity.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0828",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Fargate"
+   ],
+   "type": "basic",
+   "front": "A client's Fargate task writes 50 GiB of temporary files. Does the default ephemeral storage hold that, or must the client increase it?",
+   "back": "It must increase it. Fargate tasks get 20 GiB of ephemeral storage by default (platform version 1.4.0 or later), and the total can be raised up to 200 GiB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-storage.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0829",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client runs a T3 instance whose CPU stays above its baseline for a full day. Is it throttled by default, or does it keep bursting and incur surplus credit charges?",
+   "back": "It keeps bursting. T3 instances launch in unlimited mode by default, and if average CPU over 24 hours exceeds the baseline, the client pays for surplus credits.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0830",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Compute Optimizer"
+   ],
+   "type": "basic",
+   "front": "A client launched an instance 10 hours ago and sees no AWS Compute Optimizer recommendation for it. Is the instance too new, or is it too small?",
+   "back": "Too new. Amazon EC2 instances need at least 30 hours of CloudWatch metric data in the past 14 days before Compute Optimizer can analyze them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0831",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client tries to change an x86 instance's type to an Arm-based Graviton type and the request fails. Is the cause an incompatible configuration such as the architecture, or a Region quota?",
+   "back": "An incompatible configuration. You can change the instance type only if the instance's current configuration, such as its architecture, is compatible with the new type.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/resize-limitations.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0832",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client has an instance whose root device is an instance store volume and wants a bigger type. Can it change the type in place, or must it migrate to a new instance?",
+   "back": "Migrate to a new instance. For instance store root volumes, an in-place resize is not available, and the guide says to migrate to a new instance type.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0834",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "A client wants a cache that scales on its own, with no capacity planning or node types to choose. Should it use ElastiCache Serverless, or a self-designed cluster?",
+   "back": "ElastiCache Serverless. It monitors memory, compute and network use and scales to meet demand, which removes the need to plan and manage caching capacity.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0835",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client's AWS Backup plan moves backups to cold storage after 30 days and deletes them after 60 days in total. Is that allowed, or must the total retention be 90 days or more?",
+   "back": "Not allowed. To use cold storage, the total retention period must be 90 days or greater.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0837",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "basic",
+   "front": "A client never set a retention period on a CloudWatch Logs log group. Are its events deleted after 30 days, or kept indefinitely?",
+   "back": "Kept indefinitely. By default, log data is stored in CloudWatch Logs indefinitely, and you can change the retention for each log group at any time.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0839",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "A client switched a table from provisioned to on-demand capacity mode and wants to switch back and forth often. Is switching to on-demand limited in a 24-hour window, or is switching to provisioned limited?",
+   "back": "Switching to on-demand is limited, to four times in a 24-hour rolling window. Switching from on-demand to provisioned can be done at any time.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0840",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "cloze",
+   "front": "A provisioned DynamoDB table briefly exceeds its throughput during a spike and is served from retained unused capacity, known as {{c1::burst capacity}}.",
+   "back": "Burst capacity: DynamoDB retains up to five minutes of unused capacity. It is not guaranteed, because DynamoDB can also use it for background maintenance and other tasks without prior notice.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0842",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "A client's PostgreSQL sessions are pinned by RDS Proxy because of SET commands. Should it use SET LOCAL instead, or add more proxy endpoints?",
+   "back": "Use SET LOCAL. RDS Proxy does not pin connections when you use SET LOCAL, while ordinary SET commands cause pinning on PostgreSQL.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0844",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "A client wants to know what sets the default maximum connections of an RDS DB instance. Is it the instance class memory, or the allocated storage?",
+   "back": "The instance class memory. The default max_connections is a formula based on DBInstanceClassMemory and is set in the parameter group.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0850",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client's AWS Backup plan must copy recovery points to another Region, and it also moves older backups to cold storage. Can it copy backups that already sit in cold storage, or must it copy them while still warm?",
+   "back": "Copy them while still warm. AWS Backup does not support cross-Region copies for storage in cold tiers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0856",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "A client needs its Network Address Translation (NAT) device to use security groups and port forwarding. Should it use a NAT gateway or a NAT instance?",
+   "back": "A NAT instance. You can't associate security groups with a NAT gateway, and a NAT gateway does not support port forwarding, while a NAT instance can be customized and used as a bastion.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0861",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "A client has several identical web servers and wants Domain Name System (DNS) to answer with only healthy ones, without adding a load balancer. Should it use multivalue answer routing or simple routing?",
+   "back": "Multivalue answer routing. Amazon Route 53 responds with up to eight healthy records selected at random. Simple routing is for a single resource that performs a given function.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-multivalue.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0864",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "A client wants to cut data transfer charges on a VPC peering connection between two VPCs in one Region. Should it place the chatty instances in the same Availability Zone or in different Availability Zones?",
+   "back": "In the same Availability Zone. There is no charge for same-AZ data transfer over a peering connection, while data transfer that crosses Availability Zones or Regions is charged.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0868",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "basic",
+   "front": "A client plans to use Amazon API Gateway API keys to authenticate its partners. Is that appropriate, or should the keys only be paired with usage plans?",
+   "back": "Pair them with usage plans only. AWS says not to use API keys for authentication or authorization; a key holder can reach all the APIs in the plan. A usage plan sets who can access stages and methods.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
    ],
    "alternatives": []
   }

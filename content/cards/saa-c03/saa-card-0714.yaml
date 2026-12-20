@@ -1,0 +1,18 @@
+id: "saa-card-0714"
+deck: "SAA-C03/d3/AWS Transit Gateway"
+bullet: "3.4.s1"
+type: "cloze"
+front: "To stop traffic from reaching a network through a transit gateway, add a {{c1::blackhole route}} that drops matching packets."
+back: "A blackhole route. Traffic that matches it is dropped rather than forwarded."
+hint: null
+services:
+  - "AWS Transit Gateway"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

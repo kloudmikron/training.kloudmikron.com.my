@@ -1,0 +1,18 @@
+id: "saa-card-0852"
+deck: "SAA-C03/d4/AWS DMS"
+bullet: "4.3.s5"
+type: "basic"
+front: "A client moving Oracle to PostgreSQL must convert its schema before any data moves. Should it use the AWS Schema Conversion Tool or an AWS Database Migration Service (AWS DMS) task alone?"
+back: "The AWS Schema Conversion Tool, which converts a schema from one database engine to another. It can also create AWS DMS endpoints and tasks to move the data."
+hint: null
+services:
+  - "AWS DMS"
+sources:
+  - "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

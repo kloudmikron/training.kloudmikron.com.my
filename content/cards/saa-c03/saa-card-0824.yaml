@@ -1,0 +1,18 @@
+id: "saa-card-0824"
+deck: "SAA-C03/d4/Elastic Load Balancing (ELB)"
+bullet: "4.2.s1"
+type: "basic"
+front: "A client wants users to sign in with their corporate or social identities before requests reach the application. Does an Application Load Balancer support that, or must a Network Load Balancer do it?"
+back: "An Application Load Balancer. It can authenticate users of your applications through their corporate or social identities before routing requests."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

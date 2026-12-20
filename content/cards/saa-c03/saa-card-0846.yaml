@@ -1,0 +1,19 @@
+id: "saa-card-0846"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.k8"
+type: "basic"
+front: "Reports must run against a Multi-AZ Amazon Relational Database Service (Amazon RDS) DB instance deployment without loading the primary. Should the team query the standby or create a read replica?"
+back: "Create a read replica. The standby of a Multi-AZ DB instance deployment exists for failover and can't serve read traffic, while a read replica is meant for read scaling."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

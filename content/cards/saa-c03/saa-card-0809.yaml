@@ -1,0 +1,18 @@
+id: "saa-card-0809"
+deck: "SAA-C03/d4/AWS Regions"
+bullet: "4.2.k3"
+type: "basic"
+front: "A client stores data in one Region. Does AWS copy regional resources to another Region on its own, or must the client set up replication?"
+back: "The client must set it up. Regional resources are specific to their Region, and AWS doesn't automatically replicate them for you."
+hint: null
+services:
+  - "AWS Regions"
+sources:
+  - "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

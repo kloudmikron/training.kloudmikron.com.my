@@ -1,0 +1,18 @@
+id: "saa-card-0855"
+deck: "SAA-C03/d4/AWS Budgets"
+bullet: "4.4.k2"
+type: "basic"
+front: "A client wants an alert before spend actually passes its budget, based on the projected trend. Does AWS Budgets alert only on actual spend, or can it alert on forecasted spend too?"
+back: "It can alert on forecasted spend too. AWS Budgets notifies when costs exceed, or are forecasted to exceed, a budget, through Amazon SNS, email or both."
+hint: null
+services:
+  - "AWS Budgets"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

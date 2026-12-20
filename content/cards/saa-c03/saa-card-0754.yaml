@@ -1,0 +1,18 @@
+id: "saa-card-0754"
+deck: "SAA-C03/d3/Amazon EMR"
+bullet: "3.5.s5"
+type: "basic"
+front: "Which Amazon EMR node runs the YARN ResourceManager and tracks the status of jobs: the primary node or a core node?"
+back: "The primary node. It manages the cluster, runs YARN ResourceManager and the HDFS NameNode, and tracks job status."
+hint: null
+services:
+  - "Amazon EMR"
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

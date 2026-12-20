@@ -1,0 +1,18 @@
+id: "saa-card-0829"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.s5"
+type: "basic"
+front: "A client runs a T3 instance whose CPU stays above its baseline for a full day. Is it throttled by default, or does it keep bursting and incur surplus credit charges?"
+back: "It keeps bursting. T3 instances launch in unlimited mode by default, and if average CPU over 24 hours exceeds the baseline, the client pays for surplus credits."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

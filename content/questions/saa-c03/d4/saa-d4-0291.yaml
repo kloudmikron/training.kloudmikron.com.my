@@ -1,0 +1,39 @@
+id: "saa-d4-0291"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s6"
+services:
+  - "Amazon API Gateway"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company exposes a public REST API through Amazon API Gateway. The API is anonymous, and no clients use API keys. One client sends floods of requests that slow the backend for everyone. The company wants to rate limit clients that send requests too fast, with the LEAST change to the clients. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Associate an AWS WAF web ACL with a rate-based rule with the API stage" }
+  - { id: b, text: "Create a usage plan and require API keys for all clients" }
+  - { id: c, text: "Raise the account-level throttling limit for the Region" }
+  - { id: d, text: "Add an Amazon SQS queue between the clients and the API" }
+correct:
+  - "a"
+explanation: "An AWS WAF rate-based rule counts incoming requests and rate limits requests that arrive too fast, without any change to the clients."
+whyWrong:
+  b: "A usage plan specifies who can access API stages and works through API keys, so every client would have to be issued and send a key."
+  c: "Raising a throttling limit lets more requests through, and clients that exceed the limits still receive 429 Too Many Requests responses."
+  d: "A queue in front of the API would change how every client calls it, and it does not rate limit senders."
+sources:
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html"
+  - "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-associating-aws-resource.html"
+tags:
+  - "waf"
+  - "rate-limit"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

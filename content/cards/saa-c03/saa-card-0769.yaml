@@ -1,0 +1,18 @@
+id: "saa-card-0769"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s1"
+type: "basic"
+front: "A client wants to pause and resume a very large upload to S3. Multipart upload or a single PUT?"
+back: "Multipart upload. Parts upload in parallel and you can pause and resume the upload."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

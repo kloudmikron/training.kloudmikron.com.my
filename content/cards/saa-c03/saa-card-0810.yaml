@@ -1,0 +1,18 @@
+id: "saa-card-0810"
+deck: "SAA-C03/d4/AWS Regions"
+bullet: "4.2.k3"
+type: "basic"
+front: "A client enabling a Local Zone worries about a fee just for enabling it. Is there a charge to enable a Local Zone, or only for resources run in it?"
+back: "Only resources. There's no additional charge for enabling Local Zones, but resources there are priced differently from the parent Region."
+hint: null
+services:
+  - "AWS Regions"
+sources:
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

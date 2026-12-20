@@ -1,0 +1,21 @@
+id: "saa-card-0753"
+deck: "SAA-C03/d3/Amazon EMR"
+bullet: "3.5.s5"
+type: "scenario"
+front: "A client wants to run Spark and Hive jobs without configuring, securing or operating clusters. What should it use?"
+back: "Amazon EMR Serverless. You run open-source frameworks such as Spark and Hive without configuring or operating clusters."
+hint: null
+services:
+  - "Amazon EMR"
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html"
+compares: []
+alternatives:
+  - answer: "An Amazon EMR cluster on EC2"
+    note: "Gives control over the nodes, but the client configures and operates the cluster."
+    source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html"
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

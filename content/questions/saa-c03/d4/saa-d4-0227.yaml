@@ -1,0 +1,34 @@
+id: "saa-d4-0227"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k2"
+services:
+  - "AWS Cost Explorer"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company wants to group its AWS costs into categories that match its teams and projects, by using rules, and to see the totals for each category in its cost reports. Which feature should it use?"
+options:
+  - { id: a, text: "AWS Cost Categories" }
+  - { id: b, text: "S3 Storage Lens" }
+  - { id: c, text: "AWS Trusted Advisor checks" }
+  - { id: d, text: "Amazon CloudWatch dashboards" }
+correct:
+  - "a"
+explanation: "With AWS Cost Categories you create rules that group your costs into meaningful categories that map to your internal business structure, such as teams."
+whyWrong:
+  b: "Storage Lens reports on S3 usage and activity, not cost groups by team."
+  c: "Trusted Advisor gives recommendations and does not group costs by rules."
+  d: "CloudWatch dashboards show operational metrics, not cost categories."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html"
+tags:
+  - "cost-categories"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

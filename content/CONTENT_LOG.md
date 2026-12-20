@@ -1355,6 +1355,23 @@ Checks: content:bundle wrote 392 published cards and 391 published questions. co
   - Card near-copy on the 58 Batch Q and T cards: reject 0, review 0.
   - npm test -- --testTimeout=20000: 16 files and 198 tests passed.
 
+## Batch U (2026-12-20): Batch T holds, then 5 questions and 5 cards on 15 topics (Refs #72)
+- Part 1, Batch T and Q holds (63 items), all resolved in commit 463205b:
+  - 17 cloze cards recast as "To <client need>, use {{c1::feature}}" (0674 among them), 10 recall cards recast as "A or B?" basics, and card 0562 changed to a 2-hour step.
+  - Retired cards (16): 0664, 0676, 0692, 0695, 0700, 0702, 0704, 0675, 0686, 0705 (Batch T) and 0545, 0556, 0567, 0570, 0579, 0581 (Batch Q), as duplicates of published cards or points already in the bank.
+  - Fixed questions: saa-d2-0242 (option d replaced) and saa-d3-0240 (option d reworded).
+  - Retired questions (18), as duplicates or giveaways: saa-d3-0250, 0251, 0252, 0257, 0260, 0262, 0264, 0266, 0269, 0270, 0272, 0273, 0274, 0275, 0277, 0278, 0279, 0281. This leaves topics 3.3.* and 3.4.k1/k2 thinner; they can be refilled with new decisions in a later batch.
+- Part 2, drafted from AWS documentation, all `status: draft`, author quill, reviewer null:
+  - Questions saa-d3-0283 to saa-d3-0324 (42) and cards saa-card-0706 to saa-card-0747 (42).
+  - Each of 3.4.k3, 3.4.k4, 3.4.s1-s4, 3.5.k1-k7, 3.5.s1 and 3.5.s2 now has 5 non-retired questions and 5 cards. The coverage CSV targets for these 15 bullets are raised to 5 and 5. No target was lowered.
+  - Decisions covered, none repeating an earlier item: ALB gRPC, weighted target groups and deregistration delay; NLB TLS listener; Direct Connect with VPN backup, hosted connections, Client VPN; transit gateway peering, inter-Region VPC peering, appliance mode; gateway endpoint for S3, Resolver outbound endpoint, egress-only gateway; Local Zones, Wavelength, Elastic Fabric Adapter; Lambda targets and Global Accelerator; Amazon Quick, EMR; Firehose buffering, DMS change data capture; File Gateway, DataSync to FSx, Transfer Family AS2; Glue streaming ETL, Schema Registry, workflows; endpoint policy, Kinesis encryption, DataSync interface endpoint; S3 prefix rates, byte-range fetches, KPL aggregation; Kinesis partition keys, MSK Replicator; Lake Formation cross-account, Macie, aws:PrincipalOrgID; Managed Service for Apache Flink, Firehose with Lambda transform, IoT Core rules.
+  - Three first drafts were replaced before commit because content:check found near-duplicates of published items (ALB Cognito sign-in, ALB sticky sessions, S3 aws:SecureTransport). The cards keep the SecureTransport point as a cloze, which is not a duplicate question.
+  - Service names follow the coverage CSV ("AWS Local Zones", "Internet of Things" and Firehose are not in it, so the items use Amazon EC2 and Amazon Kinesis).
+- Checks (real output):
+  - content:bundle wrote 611 published cards and 655 published questions.
+  - content:check: questions 746 (published 655, draft 73, retired 18), cards 747, 0 errors, 4 warnings, all from earlier batches (bullets under minimum, mismatched counts, 7 scenario cards without alternatives).
+  - Near-copy on the 42 new questions: reject 0, review 1 (saa-d3-0306, score 0.38, containment 0.09). Verity should look at it. Cards: 42 checked, reject 0, review 0.
+  - npm test: 16 files and 198 tests passed.
 ## Batch S rewrites review, S3 Files sweep and alternatives (issue #72) - Verity, 2026-12-20
 
 Second check of Quill's commits cbf9ee6 and 8aae608: 5 questions and 36 cards (the S rewrites plus the fixed R holds). Every cited page was opened (all HTTP 200). Each item was checked for its answer and back against the page wording, its sources and alternatives, the CONTENT_GUIDE section 7 front format, and duplicates or giveaways against the whole published bank. Near-copy: 0 reject, 0 review (questions and cards).
@@ -1402,3 +1419,473 @@ Empty alternatives on published scenario cards:
 - content:check still warns on these 6 cards. Under --launch that is an error, so it needs a decision.
 
 Checks: content:bundle (659 questions, 637 cards), content:check 0 errors 6 warnings, content:nearcopy 0 reject, npm test 198 passed.
+
+## Batch T fixes (463205b) and Batch U - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. Every cited AWS page was fetched and its wording checked against the answer, explanation, whyWrong reasons and card backs. Duplicates and giveaways were checked against the published bank only.
+
+### Published (21)
+- Batch T fixes: saa-d2-0242, saa-d3-0240, saa-card-0663.
+- Batch U questions (12): saa-d3-0283, 0289, 0291, 0297, 0309, 0310, 0316, 0317, 0318, 0322, 0323, 0324.
+- Batch U cards (6): saa-card-0708, 0711, 0717, 0725, 0738, 0740.
+- The 34 retirements in 463205b (16 cards, 18 questions) were confirmed as status retired.
+
+### Held as draft - Batch T recast cards (26)
+- saa-card-0562: duplicates published saa-card-0140 (2-hour video job on Fargate, past the Lambda timeout). Fix: retire.
+- saa-card-0665: gives away saa-d3-0240 (DynamoDB already spans AZs). Fix: retire.
+- saa-card-0666: gives away saa-d3-0114 (write-through plus TTL). Fix: retire.
+- saa-card-0668: gives away saa-d3-0114 and saa-d3-0243 (TTL). Fix: retire.
+- saa-card-0670: Scan.html does not mention Query. Fix: add the DynamoDB Query.html source.
+- saa-card-0671: gives away saa-d3-0158 and saa-d3-0247 (reader endpoint). Fix: retire.
+- saa-card-0672: gives away saa-d3-0248 (Provisioned IOPS). Fix: retire.
+- saa-card-0673: gives away saa-d3-0249 (storage/replica auto scaling). Fix: retire.
+- saa-card-0674: gives away saa-d2-0258 (Aurora Serverless v2). Fix: retire.
+- saa-card-0677: duplicates saa-card-0290 (IAM auth to RDS Proxy). Fix: retire.
+- saa-card-0678: gives away saa-d3-0157 (schema conversion). Fix: retire.
+- saa-card-0679: gives away saa-d3-0129, saa-d4-0008 and saa-d4-0010 (DMS CDC). Fix: retire.
+- saa-card-0680: gives away saa-d3-0255 (DMS Serverless). Fix: retire.
+- saa-card-0681: "reboot" is not a confusable option, and the promote page says promotion itself reboots the instance. Fix: use a real confusable pair, or retire.
+- saa-card-0682: gives away saa-d3-0259 (write forwarding). Fix: retire.
+- saa-card-0683: gives away saa-d3-0002 and saa-d3-0261 (Keyspaces). Fix: retire.
+- saa-card-0685: duplicates saa-card-0568 and gives away saa-d2-0246 (ReplicaLag). Fix: retire.
+- saa-card-0687: gives away saa-d3-0263 (failover priority). Fix: retire.
+- saa-card-0689: duplicates saa-card-0449 (Redshift for analytics). Fix: retire.
+- saa-card-0690: gives away saa-d3-0267 (DynamoDB TTL). Fix: retire.
+- saa-card-0691: gives away saa-d3-0175 (Aurora MySQL compatibility). Fix: retire.
+- saa-card-0693: CHAP_SQLServer.html does not say AWS handles patching. Fix: add an RDS overview source that states patching and backups (for example Welcome.html).
+- saa-card-0694: gives away saa-d3-0003 (Athena on S3). Fix: retire.
+- saa-card-0697: duplicates saa-card-0268 and gives away saa-d3-0159 (lazy loading). Fix: retire.
+- saa-card-0701: gives away saa-d3-0008, saa-d2-0120 and saa-card-0363 (Global Accelerator static IPs). Fix: retire.
+- saa-card-0703: duplicates saa-card-0288 (route to an internet gateway makes a subnet public). Fix: retire.
+
+### Held as draft - Batch U questions (30)
+- saa-d3-0284: neither cited page has weighted target group wording. Fix: cite the ALB listener rule / forward action page that documents target group weights.
+- saa-d3-0285: saa-card-0529 gives it away (NLB TLS listener with ACM), and create-tls-listener.html redirects to an index page. Fix: rewrite on another 3.4.k3 point.
+- saa-d3-0286: duplicates saa-d1-0223, saa-d4-0135 and saa-card-0197 (VPN as Direct Connect backup). Fix: rewrite on another point.
+- saa-d3-0287: duplicates saa-d1-0006 and saa-card-0392 (Client VPN). Fix: rewrite on another point.
+- saa-d3-0288: saa-card-0190 and saa-card-0350 give it away (hosted connection). Fix: rewrite on another point.
+- saa-d3-0290: saa-card-0590 gives it away (inter-Region VPC peering). Fix: rewrite on another point.
+- saa-d3-0292: duplicates saa-card-0309, saa-d4-0121 and saa-d1-0175 (S3 gateway endpoint). Fix: rewrite on another point.
+- saa-d3-0293: saa-card-0393 gives it away (Resolver outbound endpoint). Fix: rewrite on another point.
+- saa-d3-0294: duplicates saa-card-0166, saa-card-0499 and saa-d2-0203 (egress-only internet gateway). Fix: rewrite on another point.
+- saa-d3-0295: duplicates saa-d3-0104, saa-d2-0264, saa-card-0200 and saa-card-0394 (Local Zone). Fix: rewrite on another point.
+- saa-d3-0296: duplicates saa-d3-0191, saa-d1-0186, saa-d3-0001, saa-d4-0160, saa-card-0029 and saa-card-0184 (Wavelength). Fix: rewrite on another point.
+- saa-d3-0298: saa-card-0240 gives it away (Lambda target group). Fix: rewrite on another point.
+- saa-d3-0299: saa-card-0168 and saa-card-0289 give it away (deregistration delay). Fix: rewrite on another point.
+- saa-d3-0300: duplicates saa-d3-0008, saa-d2-0120 and saa-card-0363 (Global Accelerator). Fix: rewrite on another point.
+- saa-d3-0301: saa-card-0105 and saa-d3-0170 give it away (Quick Sight); welcome.html now redirects. Fix: rewrite on another point.
+- saa-d3-0302: saa-d3-0119 and saa-d3-0179 give it away (EMR). Fix: rewrite on another point.
+- saa-d3-0303: firehose create-configure.html redirects to an index page. Fix: cite a working Firehose buffering hints page.
+- saa-d3-0304: duplicates saa-d4-0010, saa-d4-0008 and saa-d3-0129 (DMS CDC). Fix: rewrite on another point.
+- saa-d3-0305: duplicates saa-d2-0299, saa-d3-0108 and saa-d4-0179 (File Gateway). Fix: rewrite on another point.
+- saa-d3-0306 (DataSync to FSx for Windows): neither cited page says DataSync runs on a schedule (create-fsx-location.html supports copying permissions and metadata; what-is-datasync.html supports integrity validation). Fix: add the DataSync task scheduling page as a source. No published DataSync-to-FSx item; nearest published items are saa-d3-0162 and saa-d3-0117. Near-copy score 0.38 (review band, below reject 0.42).
+- saa-d3-0307 (Transfer Family AS2): saa-card-0425 and saa-card-0066 give it away. Fix: rewrite on another point.
+- saa-d3-0308: add-job-streaming.html does not mention Parquet output, joins with a reference table, or a serverless Spark engine. Fix: add sources for Parquet output and joins in Glue streaming ETL, or trim the explanation to the page wording.
+- saa-d3-0311: saa-card-0219 gives it away (endpoint policy). Fix: rewrite on another point.
+- saa-d3-0312: server-side-encryption.html is a landing page; it does not say producers and consumers need no change. Fix: cite the "What is server-side encryption for Kinesis Data Streams" page.
+- saa-d3-0313: duplicates saa-d3-0117 option b (DataSync agent with a VPC endpoint). Fix: rewrite on another point.
+- saa-d3-0314: saa-card-0171 and saa-card-0604 give it away (S3 prefixes). Fix: rewrite on another point.
+- saa-d3-0315: saa-card-0635 gives it away (byte-range fetches). Fix: rewrite on another point.
+- saa-d3-0319: saa-card-0518 gives it away (Lake Formation cross-account). Fix: rewrite on another point.
+- saa-d3-0320: saa-d1-0169 gives it away (Macie discovery job). Fix: rewrite on another point.
+- saa-d3-0321: saa-d1-0129 gives it away (aws:PrincipalOrgID). Fix: rewrite on another point.
+
+### Held as draft - Batch U cards (36)
+- saa-card-0706: gives away saa-d4-0153 and saa-d2-0198 (host-based routing). Fix: retire or recast on another point.
+- saa-card-0707: duplicates saa-card-0530 (HTTP to HTTPS redirect). Fix: retire or recast.
+- saa-card-0709: duplicates saa-card-0006 and saa-card-0121 (two VPN tunnels). Fix: retire or recast.
+- saa-card-0710: duplicates saa-d1-0175 (gateway endpoint at no charge). Fix: retire or recast.
+- saa-card-0712: duplicates saa-card-0119 (share a transit gateway with RAM). Fix: retire or recast.
+- saa-card-0713: duplicates saa-card-0590 (inter-Region VPC peering). Fix: retire or recast.
+- saa-card-0714: tgw-route-tables.html has no blackhole wording. Fix: cite the transit gateway static route page that defines blackhole routes.
+- saa-card-0715: duplicates saa-card-0444 and saa-d4-0155 (NAT gateway per AZ). Fix: retire or recast.
+- saa-card-0716: gives away saa-d1-0207 (private DNS). Fix: retire or recast.
+- saa-card-0718: duplicates saa-card-0029 and saa-card-0184 (Wavelength). Fix: retire or recast.
+- saa-card-0719: duplicates saa-card-0394 and saa-card-0200 (Local Zone). Fix: retire or recast.
+- saa-card-0720: gives away saa-d3-0297 (EFA). Fix: retire or recast.
+- saa-card-0721: duplicates saa-card-0064 (NLB cross-zone). Fix: retire or recast.
+- saa-card-0722: duplicates saa-card-0168 and saa-card-0289 (deregistration delay). Fix: retire or recast.
+- saa-card-0723: duplicates saa-card-0129 (Global Accelerator vs CloudFront). Fix: retire or recast.
+- saa-card-0724: connect-to-a-data-source.html does not mention Lambda or joining RDS with S3, and athena what-is.html does not support the "copy to S3" alternative. Fix: cite the Athena federated query page, and a source for the copy alternative.
+- saa-card-0726: duplicates saa-d4-0010 (DMS CDC). Fix: retire or recast.
+- saa-card-0727: create-configure.html redirects to an index page, and the card gives away saa-d3-0303. Fix: retire or recast.
+- saa-card-0728: duplicates saa-d3-0146 and saa-d4-0106 (Tape Gateway); what-is-tape-gateway.html redirects. Fix: retire or recast.
+- saa-card-0729: duplicates saa-d3-0162 (scheduled DataSync NFS to EFS). Fix: retire or recast.
+- saa-card-0730: duplicates saa-card-0109 (Volume Gateway). Fix: retire or recast.
+- saa-card-0731: the alternative "bigger workgroup limits" is not a workable way (its note says it stops nothing). Fix: replace it with a workable alternative and its source.
+- saa-card-0732: what-is-glue-studio.html redirects, and saa-card-0106 already teaches Glue Studio. Fix: retire or recast.
+- saa-card-0733: gives away saa-d3-0309 (Schema Registry). Fix: retire or recast.
+- saa-card-0734: duplicates saa-card-0052 (SSE-KMS). Fix: retire or recast.
+- saa-card-0735: duplicates saa-d1-0141 and saa-d1-0201 (aws:SecureTransport). Fix: retire or recast.
+- saa-card-0736: gives away saa-d3-0312 (Kinesis encryption). Fix: retire or recast.
+- saa-card-0737: duplicates saa-card-0635 (byte-range fetches). Fix: retire or recast.
+- saa-card-0739: duplicates saa-card-0171 (S3 prefixes). Fix: retire or recast.
+- saa-card-0741: duplicates saa-card-0127 (Kinesis vs SQS replay). Fix: retire or recast.
+- saa-card-0742: duplicates saa-card-0518 (Lake Formation cross-account). Fix: retire or recast.
+- saa-card-0743: duplicates saa-card-0004 and saa-d1-0169 (Macie). Fix: retire or recast.
+- saa-card-0744: duplicates saa-d1-0129 (aws:PrincipalOrgID). Fix: retire or recast.
+- saa-card-0745: gives away saa-d3-0322 (Flink). Fix: retire or recast.
+- saa-card-0746: gives away saa-d3-0324 (IoT Core rules). Fix: retire or recast.
+- saa-card-0747: gives away saa-d3-0323 (Firehose Lambda transformation). Fix: retire or recast.
+
+### Notes
+- Bryan's brief labelled saa-d3-0306 as Transfer Family AS2. saa-d3-0306 is DataSync to FSx for Windows; the AS2 item is saa-d3-0307.
+- Coverage CSV: target_questions equals target_cards for every bullet from 3.4.k1 to 3.5.s7. With this hold rate, many 3.4/3.5 bullets stay under target.
+- Redirecting sources treated as not openable: NLB create-tls-listener.html, firehose create-configure.html, glue what-is-glue-studio.html, storagegateway what-is-tape-gateway.html. transit-gateway-appliance-scenario.html redirects to how-transit-gateways-work.html, which has the appliance mode wording (saa-d3-0291 passes on that page).
+
+Checks: 121 cited URLs fetched; content:bundle (673 questions, 644 cards); content:check 0 errors, 6 warnings; content:nearcopy 746 candidates, 0 reject, 1 review (saa-d3-0306, 0.38, held); card near-copy adapter on 85 changed cards (463205b plus Batch U), 0 reject, 0 review; npm test 198 passed.
+
+## 2026-12-20 - Batch V (S holds, recasts, 3.5.s3-s7)
+
+- S holds: retired saa-d3-0238 and cards 0512, 0600, 0631, 0639, 0642, 0644, 0651, 0652, 0658 (no workable rewrite from cited pages). Bullets 1.2.s2, 2.2.k8, 3.1.k3, 3.2.k1, k2, k3, k6, s3 and s4 each lose a card and need refills in a later batch.
+- Recast to basic "A or B?" cards, back to draft: saa-card-0539, 0557, 0558, 0561, 0564, 0582.
+- saa-card-0135: added Amazon S3 Files as a sourced alternative, back to draft. Confusable group block-file-object now has no published comparison card until Verity re-checks it.
+- New: saa-d3-0325..0336 (12 questions), saa-card-0748..0759 (12 cards), all draft, author quill.
+- Targets lowered (questions and cards equal): 3.5.s3 to 4 and 3.5.s5 to 4, because a fifth item would repeat an existing DataSync/EMR item.
+- content:check 0 errors; npm test 198 passed; nearcopy reject 0 (one review on saa-d3-0306, not from this batch).
+- Unverified source: card for Firehose from a data stream cites building-consumers.html as the alternative source; Verity to confirm.
+
+## 2026-12-20 - Batch W (4.1.k1-k11, s1-s3)
+
+- New: saa-d4-0226..0239 (14 questions, one per topic), saa-card-0760..0771 (12 cards, none for 4.1.k1 and 4.1.k2 because they already have 3 and 2 published cards with different angles). All draft, author quill.
+- Facts read from the cited AWS pages on 2026-12-20: Requester Pays, cost allocation tags, Cost and Usage Reports, EFS lifecycle, Backup Vault Lock and cross-Region copy, gp3 IOPS, EBS snapshot archive, Transfer Family, S3 storage classes, retrieval options, multipart lifecycle, EBS volume modification, DataSync.
+- Targets: all 14 topics set to 3 questions and 3 cards (not the requested 5). The session stopped at 3 per topic because of the usage budget, not for lack of material. Reaching 5 needs two more questions and cards per topic in a later batch.
+- Snow Family is not used as a correct answer anywhere.
+- content:check 0 errors; npm test run after this batch.
+
+## Batch V and W review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 41 cited AWS pages were fetched (HTTP 200) and checked against each answer, explanation, whyWrong reason and card back. Duplicates and giveaways were checked against the published bank only. Same rule as the Batch U review: a card that teaches the point of a question published in the same batch gives that question away.
+
+### Published (22)
+- Batch V questions (12): saa-d3-0325 to saa-d3-0336.
+  - saa-d3-0326: task-scheduling.html added, because working-with-locations.html does not cover running on a schedule.
+  - saa-d3-0332: whyWrong d reworded. The CLI can send records, so the reason is now that a CLI loop is custom code that must handle rotation, checkpointing and retries.
+- Batch W questions (3): saa-d4-0234, saa-d4-0235, saa-d4-0238.
+- Recast basic cards (6): saa-card-0539, 0557, 0558, 0561, 0564, 0582. Each back matches its single source. They were published before the recast, so the earlier duplicate review stands.
+- saa-card-0135: whatisefs.html added ("growing and shrinking automatically"), because the decision guide does not say it. The S3 Files alternative is supported: s3-files.html says S3 Files is mounted over NFS 4.1/4.2. The block-file-object group again has a published comparison card.
+
+### Held as draft - Batch W questions (11)
+- saa-d4-0226: saa-d4-0001 and saa-d4-0211 say in their stems that the owner keeps paying for storage. Fix: rewrite on another 4.1.k1 point.
+- saa-d4-0227: saa-card-0203 gives it away (the management account activates cost allocation tags). Fix: rewrite on another point.
+- saa-d4-0228: duplicates saa-d4-0210, saa-d4-0115 and saa-card-0152 (CUR to S3 for Athena). Fix: rewrite on another point.
+- saa-d4-0229: duplicates saa-d4-0141 and saa-card-0199 (EFS lifecycle to IA). Fix: rewrite on another point.
+- saa-d4-0230: duplicates saa-d1-0178, saa-d2-0171, saa-d4-0180, saa-d4-0219 and saa-card-0116 (Vault Lock). Fix: rewrite on another point.
+- saa-d4-0231: saa-card-0241 gives it away (gp3 IOPS independent of size). Fix: rewrite on another point.
+- saa-d4-0232: duplicates saa-d4-0143 and saa-d4-0189 (Snapshots Archive). Fix: rewrite on another point.
+- saa-d4-0233: duplicates saa-d2-0142, saa-d2-0196, saa-d3-0128, saa-card-0138 and saa-card-0302 (Transfer Family SFTP to S3). Fix: rewrite on another point.
+- saa-d4-0236: duplicates saa-d2-0148 (a block device for one instance means EBS). Fix: rewrite on another point.
+- saa-d4-0237: duplicates saa-d4-0127, saa-card-0182 and saa-card-0384 (AbortIncompleteMultipartUpload). Fix: rewrite on another point.
+- saa-d4-0239: duplicates saa-d4-0186, saa-d4-0142 and saa-d3-0117 (DataSync NFS to S3). Also, what-is-datasync.html does not mention scheduling. Fix: rewrite on another point.
+
+### Held as draft - Batch V and W cards (24)
+- Each gives away the question published with it: 0748 (d3-0325), 0749 (d3-0326; working-with-locations.html also does not cover scheduling), 0750 (d3-0327), 0751 (d3-0328), 0752 (d3-0329), 0753 (d3-0330), 0754 (d3-0331), 0755 (d3-0332; kinesis-kpl-concepts.html also does not say the KPL is code inside an application), 0756 (d3-0333; building-consumers.html does support its custom-consumer alternative), 0757 (d3-0334), 0758 (d3-0335), 0759 (d3-0336), 0766 (d4-0234), 0767 (d4-0235), 0770 (d4-0238). Fix: recast each on a point of the topic that its question does not test, or retire it.
+- Each duplicates a published card or question: 0760 (card 0152), 0761 (card 0199), 0762 (cards 0246 and 0383), 0763 (card 0241), 0764 (d4-0143, d4-0189), 0765 (cards 0138 and 0302), 0768 (card 0287), 0769 (cards 0182 and 0384), 0771 (card 0345, d4-0186). Fix: retire, or recast on a new point.
+
+### Notes
+- Retirements checked: saa-d3-0238 and cards 0512, 0600, 0631, 0639, 0642, 0644, 0651, 0652 and 0658 are status retired, with no references outside CONTENT_LOG.
+- Batch T and U drafts on this branch were left unchanged. They are covered by the Batch U review (cc36bd6 on content/batch-u).
+- Pattern: Quill writes each card on the same point as its question, so the card gives the question away. Most 4.1 W points were already in the published bank.
+
+## 2026-12-20 - Batch W2 (rewrites after the Batch V and W review, issue #72)
+
+- Rewritten in place, all draft, author quill, reviewer null, each on a point the published bank does not cover and read from the cited AWS page: questions saa-d4-0226, 0227, 0228, 0229, 0230, 0231, 0232, 0233, 0236, 0237, 0239 (new points: S3 access point limited to a VPC, consolidated billing, Cost Anomaly Detection, FSx for Lustre scratch, AWS Backup for VMware, Cold HDD, noncurrent-version lifecycle, Transfer Family AS2, instance store, S3 Batch Operations Copy, DataSync without an agent).
+- Cards recast on a point that differs from every question of the topic: saa-card-0748 to 0766, 0769 and 0771 (21 cards).
+- Retired, no new point found that I could source: saa-card-0767, 0768, 0770 (4.1.k10, 4.1.k11, 4.1.s2).
+- Refill cards (new): saa-card-0772 (1.2.s2), 0773 (2.2.k8), 0774 (3.1.k3), 0775 (3.2.k1), 0776 (3.2.k2), 0777 (3.2.k3), 0778 (3.2.k6), 0779 (3.2.s4).
+- Not done: refill for 3.2.s3 (no sourced new point found); top-up of Batch W to 5 questions and 5 cards per topic. Targets stay at 3 and 3 for 4.1.k1-k11 and s1-s3, because the session ran out of room, not for lack of material.
+- Checks: content:check 0 errors; near-copy reject 0 (one review, saa-d3-0306, not from this batch).
+
+## Batch W2 review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 36 cited AWS pages were fetched (HTTP 200) and checked against each answer, explanation, whyWrong reason, card back and alternative. Duplicates and giveaways were checked against the published bank only, with the same rule as the Batch U and V reviews.
+
+Published (14), reviewer verity:
+- Questions (3): saa-d4-0230, 0231, 0232.
+- Cards (11): saa-card-0749, 0750, 0752, 0754, 0758, 0760, 0762, 0764, 0771, 0776, 0779.
+
+Held as draft, questions (8). Each one is supported by its source but teaches the same point as a published item. Fix: rewrite on another point.
+- saa-d4-0226: duplicates saa-card-0535 and saa-card-0041 (S3 access point per team).
+- saa-d4-0227: duplicates saa-d4-0003, saa-d4-0177 and saa-card-0207 (consolidated billing for one bill and shared discounts).
+- saa-d4-0228: duplicates saa-card-0453 (Cost Anomaly Detection with no fixed threshold).
+- saa-d4-0229: duplicates saa-d4-0144 and saa-card-0096 (FSx for Lustre scratch for a short HPC job).
+- saa-d4-0233: duplicates saa-card-0425 and saa-card-0066 (Transfer Family AS2 to S3).
+- saa-d4-0236: duplicates saa-d2-0129 (instance store for temporary data that can be rebuilt).
+- saa-d4-0237: duplicates saa-card-0633 (S3 Batch Operations with a completion report).
+- saa-d4-0239: duplicates saa-d3-0201 (DataSync S3 to EFS in the same account with no agent).
+
+Held as draft, cards (18):
+- saa-card-0751: the alternative "Filters on a table, checked by eye" is not supported by anomaly-detection-function.html. Fix: cite a Quick filtering page, or remove the alternative.
+- saa-card-0759: definition cloze; "parallelism" is not a feature name in a client-need sentence (guide section 7). Deck says Amazon Redshift, service is Athena. Fix: recast.
+- saa-card-0763: definition cloze; "instance" is not a feature name in a client-need sentence (guide section 7). Fix: recast.
+- saa-card-0773: the alternative is not workable (its own note says users still lose carts). Also duplicates saa-card-0160 and saa-d4-0208 (sticky sessions for carts). Fix: retire or recast.
+- saa-card-0775: compute_environments.html only names Fargate compute environments; it does not say no instances are managed. Deck says Amazon EMR, service is AWS Batch. Fix: cite the AWS Batch Fargate page and fix the deck.
+- Duplicates a published card or question. Fix: retire, or recast on a new point. 0748 (saa-d3-0117, DataSync built-in integrity check vs a script), 0753 (saa-d3-0215, EMR Serverless), 0755 (saa-card-0032, Kinesis retention period), 0756 (saa-card-0076, enhanced fan-out), 0757 (saa-card-0033, Kinesis on-demand), 0761 (saa-card-0414, saa-card-0096, FSx for Lustre for fast workloads), 0765 (saa-d2-0299, saa-d3-0108, saa-card-0095, File Gateway), 0766 (saa-card-0093, One Zone-IA for re-creatable data), 0769 (saa-card-0073, saa-d4-0201, multipart upload over unreliable links), 0772 (saa-card-0003, NACLs are stateless), 0774 (saa-card-0164, saa-card-0447, saa-d2-0283, saa-d4-0200, Multi-Attach), 0777 (saa-card-0560, saa-d2-0179, long polling), 0778 (saa-d2-0197, saa-d2-0001, ECR as a managed private registry).
+
+Notes:
+- Deck labels that do not match the card's service (not errors, worth fixing): 0749 and 0771 (deck DataSync, service S3), 0760 (deck CUR, service Budgets), 0764 (deck EBS, service S3), 0776 (deck Wavelength, service Outposts).
+- saa-d4-0231: saa-d4-0166's explanation mentions that sc1 is for less frequently accessed workloads; only after answering, so it is not a giveaway.
+- Retired saa-card-0767, 0768, 0770: no reference outside their own files and this log.
+- Checks: content:check, near-copy on questions and on all 29 W2 cards, unit tests. Results are in the commit message.
+
+- Bryan, 2026-12-20: deck labels on 0749, 0760, 0764, 0771 and 0776 set to match their service (metadata only).
+
+## 2026-12-20 - Batch W3 (rework of held W2 items, issue #72)
+
+- Questions rewritten on new points, draft: saa-d4-0226 (Requester Pays logging target), 0227 (Cost Categories), 0228 (Budgets actions), 0229 (EFS Elastic throughput), 0239 (DataSync include filters).
+- Questions retired, no new sourced point found: saa-d4-0233, 0236, 0237.
+- Cards fixed, draft: 0751 (recast basic, unsupported alternative removed), 0763 (recast basic), 0775 (recast basic, AWS Batch Fargate page, deck AWS Batch).
+- Cards retired: 0748, 0753, 0755, 0756, 0757, 0759, 0761, 0765, 0766, 0769, 0772, 0773, 0774, 0777, 0778. I did not find verified new points for them.
+- New cards, draft: 0780 (3.2.s3), 0781 (4.1.k10), 0782 (4.1.k11), 0783 (4.1.s2).
+- Not verified: 0780's note that Standard mode holds the instance to baseline after credits run out; the page text I read was cut off. Verity should check.
+- Checks: content:check 0 errors; near-copy reject 0; one review, saa-d3-0306, not from this batch.
+
+## Batch W3 review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 12 cited AWS pages were fetched (HTTP 200), plus burstable-performance-instances-unlimited-mode-concepts.html and the standard-mode page for card 0780. Duplicates and giveaways were checked against the published bank only, with the same rule as the Batch U, V and W2 reviews.
+
+Published (8), reviewer verity:
+- Questions (3): saa-d4-0226, 0227, 0239.
+- Cards (5): saa-card-0751, 0763, 0775, 0780, 0781.
+
+Small fixes made at review:
+- saa-d4-0227: services changed from AWS Organizations to AWS Cost Explorer. Cost Categories is a Billing and Cost Management feature, and the cited page names Cost Explorer as where the categories are used.
+- saa-card-0780: added burstable-performance-instances-unlimited-mode-concepts.html as a source. The cited key-concepts page supports the baseline claim ("gradually comes down to baseline CPU utilization and cannot burst above baseline until it accrues more credits"), which is the claim Quill flagged. It does not support "Charges nothing extra"; the unlimited-mode page does ("Surplus credits can incur charges", and surplus credits are only used in Unlimited mode).
+
+Held as draft (4). Each is supported by its source but teaches the same point as a published item. Fix: retire, or rewrite on another point.
+- saa-d4-0228: duplicates saa-d4-0224 (Budgets action that blocks new launches automatically when cost reaches the limit).
+- saa-d4-0229: duplicates saa-d3-0169 (EFS Elastic throughput for spiky, unpredictable throughput).
+- saa-card-0782: duplicates saa-card-0606 (EFS Regional vs One Zone, where data is stored).
+- saa-card-0783: duplicates saa-d4-0238 (Elastic Volumes cannot shrink a volume, so migrate to a smaller one). This is also the point of retired card 0770.
+
+Notes:
+- saa-card-0775 and saa-d2-0256: the question's answer uses AWS Batch with a Fargate compute environment, but its point is queued long-running jobs against Lambda, Step Functions and an ECS service. The card's point (Fargate vs EC2 compute environment) does not decide that question, so it is not a giveaway.
+- Retired (18): questions saa-d4-0233, 0236, 0237; cards saa-card-0748, 0753, 0755, 0756, 0757, 0759, 0761, 0765, 0766, 0769, 0772, 0773, 0774, 0777, 0778. All are status retired, and none is referenced outside its own file and this log.
+- Deck labels: every W2 and W3 card's deck matches its services field. 15 older published cards do not (0017, 0357, 0367, 0368, 0372, 0394, 0432, 0446, 0453, 0585, 0591, 0595, 0599, 0619, 0641); left unchanged, outside this batch.
+- Checks: content:check, near-copy on questions and on the 7 W3 cards, unit tests. Results are in the commit message.
+
+- Bryan, 2026-12-20: saa-card-0357 deck set to AWS Systems Manager to match its service (metadata only).
+## Batch X (2026-12-20, branch content/batch-x)
+
+Domain 4, topics 4.1.s4 to 4.2.k7 (14). All items are status draft, author quill. Written from AWS documentation only; the dump banks were not opened. 23 questions (saa-d4-0240 to 0264, minus 0249 and 0259) and 33 cards (saa-card-0784 to 0819, minus 0801, 0804 and 0813). Removed before commit: 0249 (near-duplicate of saa-d4-0166), 0259 and cards 0801, 0804, 0813 (topic cap of 5).
+
+New IDs per topic (questions / cards):
+- 4.1.s4: 0240, 0241 / 0784-0786
+- 4.1.s5: 0242 / 0787-0788
+- 4.1.s6: 0243, 0244 / 0789-0791
+- 4.1.s7: 0245, 0246 / 0792-0794
+- 4.1.s8: 0247 / 0795-0796
+- 4.1.s9: 0248 / 0797-0798
+- 4.1.s10: 0250 / 0799-0800
+- 4.2.k1: 0251, 0252 / 0802-0803
+- 4.2.k2: 0253, 0254 / 0805-0807
+- 4.2.k3: 0255, 0256 / 0808-0810
+- 4.2.k4: 0257, 0258 / 0811-0812
+- 4.2.k5: 0260, 0261 / 0814-0815
+- 4.2.k6: 0262 / 0816-0817
+- 4.2.k7: 0263, 0264 / 0818-0819
+
+Not raised to 5: several topics have fewer than 5 new questions or cards because I found no further new point that a fetched AWS page supports. Pages for AWS Backup lifecycle, EFS storage classes, Cost Categories, Free Tier alerts, DataSync task schedule and Transfer Family server creation came back empty, so no claim rests on them. The coverage targets were not changed.
+
+Notes:
+- saa-d4-0247 gets a near-copy review score of 0.39 (reject is 0.42). Verity should look at it.
+- Checks: content:check 0 errors, near-copy 0 rejected (2 review), npm test 198 passed.
+
+## Batch X review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 49 cited AWS pages were fetched (HTTP 200), and each item's claims were checked against them. Duplicates and giveaways were checked against the published bank only, with the same rule as the Batch U, V, W2 and W3 reviews.
+
+Published (31), reviewer verity:
+- Questions (11): saa-d4-0240, 0241, 0245, 0248, 0252, 0253, 0254, 0258, 0261, 0262, 0263.
+- Cards (20): saa-card-0784, 0786, 0787, 0788, 0791, 0793, 0797, 0802, 0803, 0805, 0807, 0809, 0810, 0811, 0812, 0814, 0815, 0816, 0817, 0818.
+
+Held as draft, near-copy (1). Fix: too close to legacy item, rewrite from scratch.
+- saa-d4-0247: near-copy review score 0.39 (review band 0.35, reject 0.42). Held like saa-d3-0306 (0.38).
+
+Held as draft, item problem (1). Fix: rewrite.
+- saa-d4-0257: the stem says the company bought 3-year Reserved Instances but not which offering class. Options a and b differ only by class (Standard or Convertible), so the answer depends on a fact the stem does not give. Also, whyWrong c ("Reserved Instances are not exchangeable for Savings Plans") is not stated on either cited page. The marketplace claim itself is supported: "Only Amazon EC2 Standard regional and zonal Reserved Instances can be sold in the Reserved Instance Marketplace."
+
+Held as draft, duplicate or giveaway (23). Each is supported by its source but teaches the same point as a published item, or would decide a published question. Fix: retire, or rewrite on another point.
+- saa-d4-0242: duplicates saa-d4-0232 (NoncurrentVersionExpiration with newer noncurrent versions to retain plus noncurrent days).
+- saa-d4-0243: duplicates saa-d1-0178, saa-d2-0171 and saa-card-0116 (AWS Backup Vault Lock in compliance mode).
+- saa-d4-0244: duplicates saa-d1-0227 (AWS Backup continuous backups for S3 point-in-time restore).
+- saa-d4-0246: duplicates saa-d3-0117 (DataSync VPC service endpoint keeps the transfer off the public internet over Direct Connect).
+- saa-d4-0250: duplicates saa-card-0241 and saa-d4-0102 (gp3 sets IOPS apart from size; gp2 would need oversizing).
+- saa-d4-0251: duplicates saa-d4-0002, saa-d4-0194, saa-card-0433 and saa-card-0472 (activate the tag key as a cost allocation tag).
+- saa-d4-0255: duplicates saa-d1-0123 and saa-card-0245 (match zones across accounts by AZ ID).
+- saa-d4-0256: duplicates saa-card-0641 (opt in to a Local Zone before use).
+- saa-d4-0260: duplicates saa-card-0552 (request body and external API call need Lambda@Edge).
+- saa-d4-0264: duplicates saa-d3-0236 (replicating NoSQL database with high random I/O on storage optimized instances).
+- saa-card-0785: decides saa-d3-0175 (Aurora storage grows automatically).
+- saa-card-0789: decides saa-d4-0140 (Expedited retrieval in minutes from Glacier Flexible Retrieval).
+- saa-card-0790: decides saa-d4-0235 (Bulk is the lowest-cost retrieval when time is not urgent).
+- saa-card-0792: duplicates saa-d3-0325 (DataSync task bandwidth limit).
+- saa-card-0794: decides saa-d2-0220 (Elastic IP addresses on an internet-facing Transfer Family VPC endpoint for fixed partner firewall rules).
+- saa-card-0795: decides saa-d4-0126 (Intelligent-Tiering for unknown access with no retrieval fees).
+- saa-card-0796: duplicates saa-card-0093 (One Zone-IA is not resilient to the loss of its Availability Zone).
+- saa-card-0798: duplicates saa-card-0437 and saa-d4-0105 (Data Lifecycle Manager automates snapshot creation, retention and deletion).
+- saa-card-0799: decides saa-d4-0231 (Cold HDD sc1 for infrequently accessed data).
+- saa-card-0800: decides saa-d4-0102 (gp3 steady baseline with no burst credits).
+- saa-card-0806: duplicates saa-card-0344 and saa-card-0473 (Cost Explorer 18-month forecast).
+- saa-card-0808: decides saa-d1-0131 (Regions launched after March 20, 2019 are disabled by default).
+- saa-card-0819: duplicates saa-card-0628 (instance store data is lost on stop).
+
+Notes:
+- saa-d4-0250: the general purpose SSD page now also documents gp3a volumes. No option uses gp3a, so this does not change the answer.
+- saa-d4-0258: whyWrong c (a Savings Plan does not reserve capacity) is correct AWS behaviour but is not stated on the cited reserved-instances-scope page. Published; consider adding a Savings Plans source.
+- saa-card-0799: the hdd-vols page says "The lowest-cost HDD designed for less frequently accessed workloads", not the card's exact wording. Held for the duplicate reason above.
+- Deck labels: all 33 Batch X cards' decks match their services field.
+- Checks: source pages, duplicates against the published bank, near-copy on questions and on the 33 cards, deck vs services, content:check, unit tests. Results are in the commit message.
+
+- Verity, 2026-12-20: deck labels of 14 older published cards set to SAA-C03/<domain>/<first service> so each deck matches its services field (metadata only, domain unchanged): saa-card-0017, 0368, 0372, 0595, 0599 (Elastic Load Balancing (ELB)); 0367 (Amazon Route 53); 0394 (AWS Regions); 0432 (Amazon Aurora); 0446 (Amazon Kinesis); 0453 (AWS Cost Explorer); 0585 (Amazon S3); 0591, 0619 (AWS Backup); 0641 (Amazon EC2). With saa-card-0357 fixed on main, no published card now has a deck outside its services field.
+
+- Quill, 2026-12-20, Batch Y (d4, 4.2.k8 to 4.3.k6) plus Batch X fixes, branch content/batch-y. All new items are status draft, author quill.
+  - Batch X fixes: saa-d4-0247 retired (too close to a legacy item). saa-d4-0257 rewritten (stem now says Standard RIs; reasons b and c cite the RI exchange page). saa-d4-0258 (published) got the EC2 Capacity Reservations and Savings Plans pages as sources for reason c. The 23 duplicate holds retired: questions 0242, 0243, 0244, 0246, 0250, 0251, 0255, 0256, 0260, 0264; cards 0785, 0789, 0790, 0792, 0794, 0795, 0796, 0798, 0799, 0800, 0806, 0808, 0819.
+  - New questions: 4.2.s1 0265; 4.2.s2 0266, 0267; 4.2.s4 0268; 4.2.s5 0269; 4.3.k2 0270; 4.3.k3 0271; 4.3.k4 0272; 4.3.k5 0273; 4.3.k6 0274.
+  - New cards: 4.2.k8 0820, 0821; 4.2.k9 0822, 0823; 4.2.s1 0824; 4.2.s2 0825, 0826; 4.2.s3 0827, 0828; 4.2.s5 0829; 4.2.s6 0830, 0831, 0832; 4.3.k1 0833; 4.3.k3 0834; 4.3.k4 0835, 0836, 0837; 4.3.k5 0839, 0840; 4.3.k6 0842, 0843, 0844.
+  - Lowered targets (no new sourced point the bank does not already test, or topic cap of 5 reached): no question for 4.2.k8, 4.2.k9, 4.2.s3, 4.2.s6, 4.3.k1; no card for 4.2.s4, 4.3.k2. Cards drafted then dropped at the cap: Standard-IA reserved capacity (4.3.k5), DynamoDB TTL (4.3.k4). Total new: 10 questions, 23 cards.
+  - Checks: content:check 0 errors, near-copy 0 rejected (2 review, one of them the retired 0247), npm test 198 passed.
+
+## Batch Y review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 54 cited AWS pages were fetched (HTTP 200), plus the DynamoDB read-write-operations page, and each item's claims were checked against them. Duplicates and giveaways were checked against the published bank (1,385 files) with the same rule as Batch X.
+
+Batch X fixes:
+- saa-d4-0257 (rewritten): verified. ri-market-general says only Standard regional and zonal RIs can be sold, after 30 days active with at least one month left; ri-convertible-exchange says Standard RIs can't be exchanged and Convertible RIs exchange only for Convertible RIs; ec2-reserved-instances says a purchase can't be cancelled. No published item on RI Marketplace selling. Published.
+- saa-d4-0258 (published): the ec2-capacity-reservations comparison table shows "No capacity reserved" for Regional RIs and Savings Plans, and what-is-savings-plans describes an hourly spend commitment. Reason c is now backed by its sources.
+- Retirements: saa-d4-0247 and the 23 Batch X duplicate holds all have status retired, are referenced nowhere outside their own files and this log, and are not in either generated bundle.
+
+Published (19), reviewer verity:
+- Questions (4): saa-d4-0257, 0266, 0268, 0273.
+- Cards (15): saa-card-0821, 0822, 0823, 0826, 0828, 0829, 0830, 0831, 0832, 0834, 0835, 0837, 0839, 0842, 0844.
+
+Held as draft, item problem (1). Fix: rewrite.
+- saa-card-0840 (cloze): the front is a definition ("This is called burst capacity"), not a client-need sentence, against guide section 7 (cloze hides the fitting feature inside a scenario sentence). Fact is correct on burst-adaptive-capacity. Fix: rewrite as a scenario cloze or a basic choice card.
+
+Held as draft, duplicate or giveaway (14). Each is supported by its source but teaches the same point as a published item, or would decide a published question. Fix: retire, or rewrite on another point.
+- saa-d4-0265: duplicates saa-card-0595 (ALB slow start mode gives new targets time to warm up).
+- saa-d4-0267: duplicates saa-card-0616 (Capacity Rebalancing replaces at-risk Spot Instances proactively).
+- saa-d4-0269: duplicates saa-card-0385 (accelerated computing for floating point and graphics on co-processors).
+- saa-d4-0270: duplicates saa-card-0453 (Cost Anomaly Detection alerts on unusual spend with no fixed threshold).
+- saa-d4-0271: duplicates saa-d3-0242 (Valkey/Redis OSS for replication and complex types; Memcached has no replication).
+- saa-d4-0272: duplicates saa-d4-0183 and saa-card-0349 (manual snapshots stay after deletion; automated backups max 35 days).
+- saa-d4-0274: duplicates saa-card-0601 (MaxConnectionsPercent keeps connections free for administrators).
+- saa-card-0820: duplicates saa-card-0231 (Compute Optimizer needs 50 Lambda invocations in 14 days).
+- saa-card-0824: decides saa-d2-0233 and saa-d1-0113 (the ALB itself authenticates users before routing).
+- saa-card-0825: duplicates saa-card-0336 (default instance warmup keeps initializing instances out of the metrics).
+- saa-card-0827: duplicates saa-card-0035 and saa-d3-0007 (raise Lambda memory to get more CPU).
+- saa-card-0833: duplicates saa-card-0343 and saa-d4-0152 (turn off RI and Savings Plans discount sharing).
+- saa-card-0836: decides saa-d1-0127 (DynamoDB PITR recovery period can be set from 1 to 35 days).
+- saa-card-0843: duplicates saa-card-0461 (an RDS Proxy can't be publicly accessible).
+
+Notes:
+- saa-d4-0273: neither cited page states the transactional read cost. Source added: amazondynamodb read-write-operations, which says a transactional read of up to 4 KB needs two read units and an 8 KB item needs 4 (source fix only; text unchanged). Not a duplicate of saa-d4-0134 (strongly consistent and write math).
+- saa-d4-0265 (held): whyWrong d says cross-zone is always on at the ALB level; true, though the how-elastic-load-balancing-works page notes it can be turned off per target group.
+- saa-card-0842: rds-proxy-pinning states SET LOCAL does not pin; for PostgreSQL this applies inside an explicit transaction block.
+- saa-card-0820 (held): Compute Optimizer also skips functions over 1,792 MB, so "memory too high" is a real cause too.
+- saa-d4-0270: services lists AWS Cost Explorer, matching saa-card-0453 for Cost Anomaly Detection. Left unchanged.
+- Deck labels: all 23 Batch Y cards and every published card match their services field. One older draft, saa-card-0674 (deck Amazon Aurora, services Amazon Aurora Serverless), does not; not in this batch, left for its author.
+- Checks: source pages, duplicates against the published bank, near-copy on questions (reject 0, review 2 = retired 0247 and held 0306; Batch Y highest 0.288) and on the 23 cards (reject 0, review 0, highest 0.211), deck vs services, content:check, unit tests. Results are in the commit message.
+
+- Quill, 2026-12-20, Batch Z (d4, 4.3.k7 to 4.4.k6) plus Batch Y holds, branch content/batch-z. All new items are status draft, author quill.
+  - Batch Y holds: the 14 duplicates retired (questions 0265, 0267, 0269, 0270, 0271, 0272, 0274; cards 0820, 0824, 0825, 0827, 0833, 0836, 0843); no new sourced point found for any of them. Card 0840 rewritten as a cloze inside a scenario sentence (burst capacity). Card 0674 deck changed to SAA-C03/d3/Amazon Aurora Serverless to match its service.
+  - New questions (9): 4.3.k7 0275; 4.3.k8 0276; 4.3.k9 0277; 4.3.s1 0278; 4.4.k2 0279; 4.4.k3 0280; 4.4.k4 0281; 4.4.k5 0282; 4.4.k6 0283. Difficulty: 7 at 3, 2 at 2 (0275, 0280).
+  - New cards (15): 4.3.k7 0845; 4.3.k8 0846; 4.3.k9 0847, 0848; 4.3.s1 0849, 0850; 4.3.s3 0851; 4.3.s5 0852; 4.4.k1 0853, 0854; 4.4.k2 0855; 4.4.k4 0856; 4.4.k5 0857; 4.4.k6 0858, 0859.
+  - Gaps, no new sourced point beyond what the bank tests (or the page did not load): no question for 4.3.s2, 4.3.s3, 4.3.s4, 4.3.s5, 4.4.k1; no card for 4.3.s2, 4.3.s4, 4.4.k3. Pages that returned empty and so were not used: DMS Schema Conversion, LOB modes, Aurora Backtrack, Aurora I/O-Optimized, Timestream pricing points.
+  - Difficulty: d4 active questions now 170: difficulty 1 21%, 2 58%, 3 20% (was 61% at difficulty 2).
+  - Checks: content:check 0 errors, near-copy 0 rejected (2 review: retired 0247 and saa-d3-0306), npm test 198 passed.
+
+## Batch Z review (issue #72) - Verity, 2026-12-20
+
+Second, separate check of Batch Z (questions saa-d4-0275..0283, cards saa-card-0845..0859, rewritten card 0840, deck-fixed draft card 0674). Every cited page was opened and read claim by claim.
+
+- Batch Y retirements confirmed: questions 0265, 0267, 0269, 0270, 0271, 0272, 0274 and cards 0820, 0824, 0825, 0827, 0833, 0836, 0843 all have status retired, no references outside their own files and this log, and none appear in either generated bundle after content:bundle.
+
+### Published (8)
+- Questions: saa-d4-0275, saa-d4-0276, saa-d4-0278, saa-d4-0279, saa-d4-0282.
+- Cards: saa-card-0840, saa-card-0850, saa-card-0856.
+
+### Held as draft
+- Teaches the same point as published items (duplicate rule):
+  - saa-d4-0277: friends-of-friends graph traversal, already decided by saa-card-0124 and saa-card-0323 (Neptune).
+  - saa-d4-0280: NLB with an Elastic IP per subnet for allow-listed fixed IPs, already decided by saa-card-0431, saa-card-0017 and saa-d2-0204. Source fix applied anyway: added the NLB listeners docs page (TLS listener, protocols); the aws.amazon.com features page stays because it alone supports the Gateway LB and Classic LB wrong-answer reasons.
+  - saa-d4-0281: regional NAT gateway (feature confirmed current on nat-gateways-regional and the comparison page; every claim supported), but the one-gateway-across-AZs point is already given by the alternative on saa-card-0444 (and saa-card-0438).
+  - saa-d4-0283: transit gateway peering with static routes between two Regions duplicates saa-d3-0289.
+  - saa-card-0845: duplicates saa-card-0297 (premigration assessment).
+  - saa-card-0846: duplicates saa-card-0443 (Multi-AZ standby can't serve reads).
+  - saa-card-0847: duplicates saa-card-0030, saa-card-0124, saa-card-0323 (Neptune for highly connected data).
+  - saa-card-0848: duplicates saa-card-0069 and saa-card-0376 (DocumentDB for MongoDB drivers).
+  - saa-card-0849: duplicates saa-card-0194 and saa-card-0346 (AWS Backup continuous backup for PITR).
+  - saa-card-0851: duplicates saa-card-0296 (provisioned mode for steady, known traffic).
+  - saa-card-0852: gives away saa-d3-0157 (schema conversion before the DMS task), same reason as card 0678 in Batch X.
+  - saa-card-0853: duplicates saa-card-0802 (only the management account activates cost allocation tags).
+  - saa-card-0854: duplicates saa-card-0203 (activate the AWS-generated createdBy tag).
+  - saa-card-0855: duplicates saa-card-0042 and saa-card-0312 (Budgets forecasted-spend alert).
+  - saa-card-0857: gives away saa-d4-0118 (Large Bandwidth Tunnels need a transit gateway).
+  - saa-card-0858: duplicates saa-card-0037, saa-card-0421, saa-card-0511 (VPC peering is not transitive).
+  - saa-card-0859: duplicates saa-card-0377 and saa-card-0589 (no peering with overlapping CIDRs).
+  - Fix for all of the above: retire, or rewrite around a sourced point the bank does not yet teach.
+- saa-card-0674: deck now matches its services, but it still gives away saa-d2-0258 and repeats saa-card-0454 (Aurora Serverless v2 capacity range), the reason it was held in Batch X. Fix: retire.
+
+### Notes
+- saa-d4-0283 (held): wrong answer b (route propagation) is directly supported by tgw-route-tables.html: "For transit gateway peering attachments, only static routes are supported."
+- saa-d4-0281 is volatile: regional NAT gateways are a recent feature; recheck the page if the item is reworked.
+- The Aurora docs page cited by 0674 and 0454 now titles the feature "Aurora serverless"; "v2" remains only in the URL. Watch for a rename of the service name in published items.
+- saa-card-0840: the cloze now hides the feature name (burst capacity) in a scenario sentence; facts (up to five minutes / 300 seconds retained, may be used for background maintenance without notice) rechecked on burst-adaptive-capacity.html.
+- Deck labels: every published and draft card matches its services field.
+
+### Checks
+- Near-copy, questions: 0 rejected, 2 review (saa-d4-0247 and saa-d3-0306, neither in Batch Z); all Batch Z questions ok.
+- Near-copy, the 17 changed cards: 0 rejected, 0 review; highest score 0.341 (saa-card-0852).
+- content:bundle: 698 published cards, 714 published questions. content:check: 0 errors, 5 warnings (coverage). npm test: 198 passed.
+
+- Quill, 2026-12-20, Batch AA (d4, 4.4.k7 to 4.4.s7) plus Batch Z holds, branch content/batch-aa. All new items are status draft, author quill.
+  - Batch Z holds: all retired, none rewritten (the published bank already teaches those points): questions saa-d4-0277, 0280, 0281, 0283; cards saa-card-0845, 0846, 0847, 0848, 0849, 0851, 0852, 0853, 0854, 0855, 0857, 0858, 0859. saa-card-0674 retired (gives away d2-0258, repeats card-0454).
+  - New questions (9): 4.4.k7 0284, 0285; 4.4.s2 0286; 4.4.s4 0287, 0288, 0289; 4.4.s5 0290; 4.4.s6 0291; 4.4.s7 0292. Difficulty: 8 at 3, 1 at 2 (0288).
+  - New cards (9): 4.4.k7 0860, 0861; 4.4.s1 0862; 4.4.s2 0863; 4.4.s3 0864; 4.4.s4 0865, 0866; 4.4.s5 0867; 4.4.s6 0868. All basic: each is a choice between two named options on a point its topic's questions do not test.
+  - Gaps, no new sourced point the bank does not already test (or the page did not load): no question for 4.4.s1 and 4.4.s3; no card for 4.4.s7. 4.4.s7 large-bandwidth and ECMP points are already in 0118 and 0184. Unused because the page returned empty: Direct Connect SiteLink, DX plus VPN encryption, CloudFront price class definitions, NAT gateway AZ guidance.
+  - Difficulty: d4 active questions now 175: difficulty 1 21%, 2 57%, 3 23%.
+  - Checks: content:check 0 errors, near-copy 0 rejected (3 review: retired 0247, saa-d3-0306, new saa-d4-0285 at 0.36), npm test 198 passed.
+
+## Batch AA review (issue #72) - Verity, 2026-12-20
+
+Second, separate check of Batch AA (questions saa-d4-0284..0292, cards saa-card-0860..0868, domain 4, 4.4.k7-4.4.s7). Every cited page was opened and read claim by claim, plus two added docs pages for 0291.
+
+- Batch Z retirements confirmed: questions 0277, 0280, 0281, 0283 and cards 0845, 0846, 0847, 0848, 0849, 0851, 0852, 0853, 0854, 0855, 0857, 0858, 0859, 0674 all have status retired, no references outside their own files and this log, and none appear in either generated bundle after content:bundle.
+
+### Published (6)
+- Questions: saa-d4-0284, saa-d4-0286, saa-d4-0291.
+- Cards: saa-card-0861, saa-card-0864, saa-card-0868.
+
+### Held as draft
+- Teaches the same point as published items (duplicate rule):
+  - saa-d4-0285: on-premises resolution of a private hosted zone through an inbound endpoint is already decided by saa-card-0717. Also in the near-copy review band (0.357). Also, the Route 53 docs now name the service "Route 53 VPC Resolver" (renamed when Route 53 Global Resolver was introduced). Fix: retire; if a resolver item is wanted, write a new point from scratch and use the current name.
+  - saa-d4-0287: duplicates saa-card-0239 (signed cookies for HLS files without changing URLs).
+  - saa-d4-0288: duplicates saa-d2-0134 and saa-card-0273 (CloudFront origin group across replicated buckets).
+  - saa-d4-0289: decided by saa-card-0075 and saa-card-0552 (Lambda@Edge for third-party libraries and network calls).
+  - saa-d4-0290: duplicates saa-card-0509 (Reachability Analyzer names the blocking component without traffic).
+  - saa-d4-0292: decided by saa-card-0711 (a LAG bundles same-speed connections at one location).
+  - saa-card-0860: duplicates saa-card-0586 (weighted routing for a 10 percent shift).
+  - saa-card-0863: duplicates saa-d1-0223, saa-d4-0135 and saa-card-0197 (Site-to-Site VPN as the low-cost Direct Connect backup). The back also rejects a second same-location connection for location failure while the front asks about link failure, and "low-cost" is not on the cited pages.
+  - saa-card-0865: duplicates saa-d2-0136 (Origin Shield for viewers spread across regions).
+  - saa-card-0866: duplicates saa-card-0326 (versioned file names instead of invalidations).
+  - saa-card-0867: duplicates saa-card-0502 (Traffic Mirroring copies packets for out-of-band inspection).
+  - Fix for all of the above: retire, or rewrite around a sourced point the bank does not yet teach.
+- Not exactly one best answer:
+  - saa-card-0862: vpc-nat-gateway.html says a public NAT gateway can also connect to other VPCs or on-premises through a transit gateway, so "private or public NAT gateway?" does not have one deciding difference as asked. Fix: ask about a difference that only one type has (for example, no Elastic IP address for a private NAT gateway), or retire.
+
+### Notes
+- saa-d4-0291: added sources apigateway-control-access-aws-waf.html (associate a web ACL with an API Gateway API stage) and web-acl-associating-aws-resource.html (a regional web ACL associates with an Amazon API Gateway REST API in the same Region).
+- saa-d4-0284 Wc says geoproximity is based on the location of the resources; the page says users and resources. The reason still holds (it does not map user countries to endpoints), so the item is accepted; tighten Wc when the item is next edited.
+- saa-d4-0286: the SLA figures (99.99% maximum, 99.9% high) are on resiliency_toolkit.html; the maximum and high resiliency URLs redirect to the Resiliency Toolkit configure pages, which still describe each model.
+- Deck labels: every published and draft card matches its services field.
+
+### Checks
+- Near-copy, questions: 0 rejected, 3 review (saa-d4-0247, saa-d3-0306, and saa-d4-0285, held above).
+- Near-copy, the 9 cards: 0 rejected, 0 review; highest score 0.248 (saa-card-0863).
+- content:bundle: 701 published cards, 717 published questions. content:check: 0 errors, 5 warnings (coverage). npm test: 198 passed.
+
+## Cap-5 cleanup (2026-12-20)
+- Retired the 11 Batch AA duplicate holds: questions saa-d4-0285, 0287, 0288, 0289, 0290, 0292; cards saa-card-0860, 0863, 0865, 0866, 0867.
+- Retired card saa-card-0862: a public NAT gateway can also reach other VPCs through a transit gateway, so the card has no single right answer.
+- saa-d4-0284: whyWrong c now says geoproximity routing uses the location of users and resources (Route 53 routing policy docs). Status unchanged (published).

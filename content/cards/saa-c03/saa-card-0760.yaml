@@ -1,0 +1,18 @@
+id: "saa-card-0760"
+deck: "SAA-C03/d4/AWS Budgets"
+bullet: "4.1.k3"
+type: "basic"
+front: "A client wants an alert when forecasted usage, such as monthly EC2 hours, nears a limit. A usage budget or a cost budget?"
+back: "A usage budget. AWS Budgets can track a fixed monthly usage amount and send forecasted notifications."
+hint: null
+services:
+  - "AWS Budgets"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

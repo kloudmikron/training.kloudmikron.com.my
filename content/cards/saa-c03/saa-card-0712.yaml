@@ -1,0 +1,23 @@
+id: "saa-card-0712"
+deck: "SAA-C03/d3/AWS Transit Gateway"
+bullet: "3.4.s1"
+type: "scenario"
+front: "A client's VPCs sit in ten accounts. It wants them all to attach to one central transit gateway. How can the other accounts use it?"
+back: "Share the transit gateway with AWS Resource Access Manager. Accounts it is shared with can create VPC attachments to it."
+hint: null
+services:
+  - "AWS Transit Gateway"
+  - "AWS RAM"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html"
+  - "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+compares: []
+alternatives:
+  - answer: "A transit gateway in each account, peered together"
+    note: "Keeps accounts independent, but needs many peerings and routes."
+    source: "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-peering.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

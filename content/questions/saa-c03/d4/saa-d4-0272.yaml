@@ -1,0 +1,38 @@
+id: "saa-d4-0272"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k4"
+services:
+  - "Amazon RDS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company will delete an Amazon RDS DB instance for good, and its compliance team must keep a restorable copy for 2 years. The copy must not be removed automatically. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Take a manual snapshot before deleting the DB instance" }
+  - { id: b, text: "Set the automated backup retention period to 2 years" }
+  - { id: c, text: "Choose to retain automated backups when deleting the DB instance" }
+  - { id: d, text: "Stop the DB instance instead of deleting it" }
+correct:
+  - "a"
+explanation: "Manual snapshots are not deleted when a DB instance is deleted, and they stay until you delete them."
+whyWrong:
+  b: "The automated backup retention period can be set only between 0 and 35 days, so 2 years is not possible."
+  c: "Retained automated backups are still limited by the retention period, which is at most 35 days, so they cannot be kept for 2 years."
+  d: "A stopped DB instance is started automatically after seven consecutive days, and keeping it also keeps its charges for storage."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html"
+tags:
+  - "rds"
+  - "snapshots"
+  - "retention"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

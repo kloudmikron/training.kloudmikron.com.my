@@ -1,0 +1,18 @@
+id: "saa-card-0748"
+deck: "SAA-C03/d3/AWS DataSync"
+bullet: "3.5.s3"
+type: "basic"
+front: "A client wants every file copied to AWS checked automatically for corruption during the transfer. DataSync or a checksum script written by hand?"
+back: "DataSync. It includes automatic encryption and data integrity validation, so the data arrives intact without a custom script."
+hint: null
+services:
+  - "AWS DataSync"
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

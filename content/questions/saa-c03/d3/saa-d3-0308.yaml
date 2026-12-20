@@ -1,0 +1,36 @@
+id: "saa-d3-0308"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k4"
+services:
+  - "AWS Glue"
+  - "Amazon Kinesis"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company receives clickstream events in an Amazon Kinesis data stream. The company wants to join the events with a reference table, convert them to Apache Parquet, and write them continuously to Amazon S3, without managing servers. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Run an AWS Glue streaming ETL job that reads from the Kinesis data stream and writes Parquet files to Amazon S3" }
+  - { id: b, text: "Run an AWS Glue crawler on the Kinesis data stream every minute" }
+  - { id: c, text: "Create an Amazon Athena CREATE TABLE AS SELECT query that reads the stream directly" }
+  - { id: d, text: "Run an Amazon EMR cluster all day with a script that polls the stream" }
+correct:
+  - "a"
+explanation: "AWS Glue streaming ETL jobs run on a serverless Apache Spark engine. They can read from Kinesis, join with other data, transform it, and write the results to S3 in formats such as Parquet."
+whyWrong:
+  b: "A crawler discovers schemas and records table definitions. It does not join, convert or write the data."
+  c: "Athena queries data in S3 and other supported sources, and CTAS writes the result of a query as files. It does not read a Kinesis data stream continuously."
+  d: "A cluster that runs all day and a polling script are servers and code that the company must manage, which it wants to avoid."
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/add-job-streaming.html"
+tags:
+  - "glue"
+  - "streaming-etl"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

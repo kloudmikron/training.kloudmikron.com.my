@@ -1,0 +1,18 @@
+id: "saa-card-0765"
+deck: "SAA-C03/d4/AWS Transfer Family"
+bullet: "4.1.k8"
+type: "basic"
+front: "An on-premises application needs low-latency file access to data kept in S3. S3 File Gateway or direct S3 API calls on every read?"
+back: "S3 File Gateway. It gives low-latency access through transparent local caching and buffers the application from network congestion."
+hint: null
+services:
+  - "AWS Storage Gateway"
+sources:
+  - "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

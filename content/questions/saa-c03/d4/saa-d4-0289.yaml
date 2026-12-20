@@ -1,0 +1,37 @@
+id: "saa-d4-0289"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s4"
+services:
+  - "Amazon CloudFront"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses Amazon CloudFront. On every viewer request, the company must call an external authorization service over the network and run code that depends on a third-party library before the request continues. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Lambda@Edge" }
+  - { id: b, text: "CloudFront Functions" }
+  - { id: c, text: "An origin access control (OAC)" }
+  - { id: d, text: "CloudFront Origin Shield" }
+correct:
+  - "a"
+explanation: "Lambda@Edge suits functions that need third-party libraries or more than one network call. CloudFront Functions are for lightweight, short-running work such as header manipulation and URL rewrites."
+whyWrong:
+  b: "CloudFront Functions suit lightweight, short-running functions such as cache key normalization, redirects and rewrites, not network calls or third-party libraries."
+  c: "An OAC controls how CloudFront signs requests to an S3 origin, and it does not run code."
+  d: "Origin Shield is an extra caching layer that reduces origin load, and it does not run authorization logic."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html"
+tags:
+  - "cloudfront"
+  - "lambda-at-edge"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

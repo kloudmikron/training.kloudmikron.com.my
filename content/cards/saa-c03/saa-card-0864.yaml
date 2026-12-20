@@ -1,0 +1,18 @@
+id: "saa-card-0864"
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.s3"
+type: "basic"
+front: "A client wants to cut data transfer charges on a VPC peering connection between two VPCs in one Region. Should it place the chatty instances in the same Availability Zone or in different Availability Zones?"
+back: "In the same Availability Zone. There is no charge for same-AZ data transfer over a peering connection, while data transfer that crosses Availability Zones or Regions is charged."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

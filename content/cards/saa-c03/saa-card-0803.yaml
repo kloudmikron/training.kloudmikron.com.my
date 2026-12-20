@@ -1,0 +1,18 @@
+id: "saa-card-0803"
+deck: "SAA-C03/d4/AWS Cost and Usage Report"
+bullet: "4.2.k1"
+type: "basic"
+front: "A client is setting up a new detailed cost export. Is the legacy Cost and Usage Report the recommended option, or Data Exports with CUR 2.0?"
+back: "Data Exports with CUR 2.0. AWS calls it the new and recommended way to receive detailed cost and usage data."
+hint: null
+services:
+  - "AWS Cost and Usage Report"
+sources:
+  - "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

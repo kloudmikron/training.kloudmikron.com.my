@@ -1,0 +1,18 @@
+id: "saa-card-0774"
+deck: "SAA-C03/d3/Amazon EBS"
+bullet: "3.1.k3"
+type: "basic"
+front: "Two instances in the same Availability Zone must read and write the same block volume at once. EBS Multi-Attach or a standard EBS attachment?"
+back: "EBS Multi-Attach. It attaches one Provisioned IOPS SSD (io2 or io1) volume to multiple instances in the same Availability Zone."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

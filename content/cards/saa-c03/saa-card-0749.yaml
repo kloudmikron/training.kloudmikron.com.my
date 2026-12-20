@@ -1,0 +1,18 @@
+id: "saa-card-0749"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.s3"
+type: "basic"
+front: "A client's uploads to S3 are sent to the accelerate endpoint, bucket-name.s3-accelerate.amazonaws.com. Is that endpoint for Transfer Acceleration or for S3 Express One Zone?"
+back: "Transfer Acceleration. Clients use the bucket's s3-accelerate endpoint, and data enters at a CloudFront edge location."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

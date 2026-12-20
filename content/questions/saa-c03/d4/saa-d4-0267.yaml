@@ -1,0 +1,38 @@
+id: "saa-d4-0267"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s2"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a fault-tolerant workload on an Auto Scaling group that uses Spot Instances. The company wants Amazon EC2 Auto Scaling to proactively replace Spot Instances that are at elevated risk of interruption, and to terminate the old instance only after the replacement passes its health check. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Turn on Capacity Rebalancing for the Auto Scaling group" }
+  - { id: b, text: "Create a warm pool of stopped instances" }
+  - { id: c, text: "Turn on scale-in protection for the Spot Instances" }
+  - { id: d, text: "Increase the simple scaling cooldown period to 600 seconds" }
+correct:
+  - "a"
+explanation: "Capacity Rebalancing proactively replaces Spot Instances at risk of interruption. Amazon EC2 Auto Scaling waits until the new instance passes its health check before it terminates the previous instance."
+whyWrong:
+  b: "A warm pool is a pool of pre-initialized instances that sits alongside the group to shorten launch time, and it does not react to Spot interruption risk."
+  c: "Scale-in protection controls which instances scale-in can terminate. It does not protect against Spot interruptions and does not replace instances at risk."
+  d: "A cooldown makes the group wait before further simple scaling activities, and it does not replace instances that are at risk of interruption."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-capacity-rebalancing.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"
+tags:
+  - "spot"
+  - "capacity-rebalancing"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

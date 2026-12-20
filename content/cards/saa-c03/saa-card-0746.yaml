@@ -1,0 +1,19 @@
+id: "saa-card-0746"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s2"
+type: "basic"
+front: "Devices publish small MQTT messages that must reach a stream. IoT Core rules or Kinesis Producer Library?"
+back: "IoT Core rules. Devices connect over MQTT and rules forward messages; the library is for apps that write to Kinesis directly."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

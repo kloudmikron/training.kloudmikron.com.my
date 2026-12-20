@@ -1,0 +1,20 @@
+id: "saa-card-0768"
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.k11"
+type: "basic"
+front: "Many Linux instances in different Availability Zones need one shared file system. Amazon EFS or Amazon EBS?"
+back: "Amazon EFS. Regional file systems store data across multiple Availability Zones; an EBS volume must be in the same Availability Zone as its instance."
+hint: null
+services:
+  - "Amazon EBS"
+  - "Amazon EFS"
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

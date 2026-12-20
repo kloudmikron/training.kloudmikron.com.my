@@ -1,0 +1,20 @@
+id: "saa-card-0723"
+deck: "SAA-C03/d3/AWS Global Accelerator"
+bullet: "3.4.s4"
+type: "basic"
+front: "A global UDP game needs two static IP addresses and fast Regional failover. Global Accelerator or CloudFront?"
+back: "Global Accelerator. It gives static anycast IPs and works with TCP and UDP; CloudFront serves HTTP content from edge caches."
+hint: null
+services:
+  - "AWS Global Accelerator"
+  - "Amazon CloudFront"
+sources:
+  - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

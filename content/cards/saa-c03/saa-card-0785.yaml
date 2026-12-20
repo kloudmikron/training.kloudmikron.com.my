@@ -1,0 +1,18 @@
+id: "saa-card-0785"
+deck: "SAA-C03/d4/Amazon Aurora"
+bullet: "4.1.s4"
+type: "basic"
+front: "An Amazon Aurora cluster's data keeps growing. Should the client enable storage autoscaling on the cluster, or does the cluster volume grow on its own?"
+back: "It grows on its own. Aurora cluster volumes automatically grow as the amount of data in the database increases, with no storage to provision."
+hint: null
+services:
+  - "Amazon Aurora"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

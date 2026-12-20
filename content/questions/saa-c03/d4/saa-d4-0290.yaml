@@ -1,0 +1,38 @@
+id: "saa-d4-0290"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s5"
+services:
+  - "Amazon VPC"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company reviews its VPC network after a reported connectivity problem. An application server can no longer reach a database in another subnet. The company wants to find which route table, security group or network access control list (network ACL) blocks the path, without sending any real traffic between the two resources. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Run a Reachability Analyzer analysis between the two resources" }
+  - { id: b, text: "Turn on VPC Flow Logs and wait for traffic to appear" }
+  - { id: c, text: "Create a Traffic Mirroring session for the server" }
+  - { id: d, text: "Run Network Access Analyzer against the VPC" }
+correct:
+  - "a"
+explanation: "Reachability Analyzer is a configuration analysis tool for connectivity testing between a source and a destination resource, so it can show the blocking component without real traffic."
+whyWrong:
+  b: "Flow Logs capture information about the IP traffic going to and from network interfaces, so they need traffic to exist and don't test the configuration."
+  c: "Traffic Mirroring copies network traffic from an elastic network interface to monitoring appliances, and it does not test a path."
+  d: "Network Access Analyzer identifies unintended network access to resources, not why one specific connection fails."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html"
+  - "https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+  - "https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html"
+tags:
+  - "reachability-analyzer"
+  - "troubleshooting"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

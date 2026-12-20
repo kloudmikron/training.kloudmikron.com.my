@@ -1,0 +1,35 @@
+id: "saa-d3-0318"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k7"
+services:
+  - "Amazon MSK"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs Apache Kafka on Amazon MSK in one Region. It needs the topics and their data copied to an MSK cluster in a second Region for disaster recovery, with the LEAST operational overhead and no servers to manage. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an Amazon MSK Replicator between the two clusters" }
+  - { id: b, text: "Run Apache Kafka MirrorMaker on Amazon EC2 instances in the second Region" }
+  - { id: c, text: "Have each producer write the same records to both clusters" }
+  - { id: d, text: "Take daily snapshots of the brokers' volumes and copy them to the second Region" }
+correct:
+  - "a"
+explanation: "Amazon MSK Replicator is a managed feature that copies topics and data between MSK clusters in the same or different Regions. There are no replication servers to deploy, patch or scale."
+whyWrong:
+  b: "MirrorMaker works, but the company must run, size and monitor the instances that host it, which adds operational work."
+  c: "Writing to both clusters changes every producer and can leave the clusters different if one write fails."
+  d: "MSK does not expose broker volume snapshots for this use, and a daily copy would leave the second Region up to a day behind."
+sources:
+  - "https://docs.aws.amazon.com/msk/latest/developerguide/msk-replicator.html"
+tags:
+  - "msk"
+  - "disaster-recovery"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

@@ -1,0 +1,18 @@
+id: "saa-card-0796"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s8"
+type: "basic"
+front: "A client must survive the loss of one Availability Zone for rarely read data. Does S3 One Zone-IA or S3 Standard-IA meet that?"
+back: "S3 Standard-IA. It stores data across multiple Availability Zones. S3 One Zone-IA keeps data in only one, so it is less available and less resilient."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

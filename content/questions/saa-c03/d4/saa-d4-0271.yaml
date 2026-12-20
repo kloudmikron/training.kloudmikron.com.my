@@ -1,0 +1,37 @@
+id: "saa-d4-0271"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k3"
+services:
+  - "Amazon ElastiCache"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company builds a game leaderboard cache. It needs complex data types, replication for high availability, and backup and restore. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Amazon ElastiCache for Valkey" }
+  - { id: b, text: "Amazon ElastiCache for Memcached" }
+  - { id: c, text: "Amazon DynamoDB Accelerator (DAX)" }
+  - { id: d, text: "Amazon API Gateway caching" }
+correct:
+  - "a"
+explanation: "ElastiCache for Valkey and Redis OSS support complex data types, replication and backup and restore. Memcached has simple data types and no replication."
+whyWrong:
+  b: "Memcached supports simple data types and has no replication, so it does not meet the high availability requirement."
+  c: "DAX is a DynamoDB-compatible cache for DynamoDB tables, and it does not serve as a general data structure store for a leaderboard."
+  d: "API Gateway caching stores endpoint responses for a time to live, and it does not provide data structures for a leaderboard."
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+tags:
+  - "elasticache"
+  - "engines"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

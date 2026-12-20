@@ -1,0 +1,21 @@
+id: "saa-card-0773"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
+bullet: "2.2.k8"
+type: "scenario"
+front: "A client's users lose their shopping cart when an Application Load Balancer sends their next request to a different target. What should it turn on?"
+back: "Sticky sessions on the target group. Later requests from the same client go to the same target, using a cookie."
+hint: null
+services:
+  - "Elastic Load Balancing (ELB)"
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html"
+compares: []
+alternatives:
+  - answer: "Keep the default routing and store the cart on each target"
+    note: "Needs no setting, but each target keeps its own carts, so users still lose them when requests move."
+    source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html"
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

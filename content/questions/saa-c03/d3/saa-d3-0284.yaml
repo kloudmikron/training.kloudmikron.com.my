@@ -1,0 +1,37 @@
+id: "saa-d3-0284"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k3"
+services:
+  - "Elastic Load Balancing (ELB)"
+  - "Amazon ECS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs version 1 of a web service on Amazon ECS behind an Application Load Balancer. The company wants to send 10 percent of requests to a new version 2 service for a canary test and raise the share step by step, with the split applied by the load balancer on every request. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Forward the listener rule to two target groups, one for each version, and set a weight on each target group" }
+  - { id: b, text: "Create a second Application Load Balancer for version 2 and send 10 percent of the requests to it with a Network Load Balancer" }
+  - { id: c, text: "Register the version 2 tasks in the same target group and rely on the round robin algorithm to give them 10 percent" }
+  - { id: d, text: "Use a Gateway Load Balancer endpoint to copy 10 percent of requests to the version 2 tasks" }
+correct:
+  - "a"
+explanation: "An Application Load Balancer listener rule can forward to more than one target group and give each a weight. The load balancer divides requests according to the weights, so the canary share can be raised in steps by changing the weights."
+whyWrong:
+  b: "Two load balancers add cost and parts to manage, and a Network Load Balancer does not split traffic by percentage. A single Application Load Balancer already supports weighted target groups."
+  c: "Round robin spreads requests across all registered targets equally. The share of version 2 would depend on how many tasks are registered, and it could not be set to 10 percent directly."
+  d: "A Gateway Load Balancer endpoint sends traffic to third-party appliances. It does not split application traffic between versions."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"
+tags:
+  - "alb"
+  - "canary"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

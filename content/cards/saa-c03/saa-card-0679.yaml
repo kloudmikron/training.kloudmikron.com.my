@@ -2,8 +2,8 @@ id: saa-card-0679
 deck: "SAA-C03/d3/AWS DMS"
 bullet: "3.3.k6"
 type: cloze
-front: "After the full load, AWS DMS keeps the target in sync by using {{c1::change data capture (CDC)}}."
-back: "CDC. It replicates ongoing changes until cutover."
+front: "To keep an AWS DMS target in sync after the full load until cutover, use {{c1::change data capture (CDC)}}."
+back: "CDC. It replicates ongoing changes from the source until cutover."
 hint: null
 services: ["AWS DMS"]
 sources: ["https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"]

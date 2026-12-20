@@ -1,0 +1,36 @@
+id: "saa-d4-0242"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s5"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company keeps S3 Versioning on for a bucket of design files. The files change often, and old versions pile up. The company must keep the 5 most recent noncurrent versions of each file and permanently delete older noncurrent versions after 30 days. Which Lifecycle configuration meets this requirement?"
+options:
+  - { id: a, text: "A noncurrent version expiration action with 30 noncurrent days and 5 newer noncurrent versions to retain" }
+  - { id: b, text: "An expiration action on current versions with a rule of 30 days" }
+  - { id: c, text: "A transition action that moves noncurrent versions to S3 Glacier Deep Archive after 30 days" }
+  - { id: d, text: "An expired object delete marker action with 5 as the retention value" }
+correct:
+  - "a"
+explanation: "A noncurrent version expiration action can specify both the number of noncurrent days and the number of newer noncurrent versions to retain, from 1 to 100. Both values must be exceeded before a version is deleted, and the rule needs a filter element."
+whyWrong:
+  b: "Expiration applies only to the current version of an object, and it does not keep any noncurrent versions."
+  c: "A transition moves old versions to a colder class but keeps paying to store them, and it does not delete them."
+  d: "Removing expired object delete markers cleans up markers and has no setting for how many versions to keep."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+tags:
+  - "lifecycle"
+  - "versioning"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

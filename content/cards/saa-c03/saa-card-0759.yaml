@@ -1,0 +1,18 @@
+id: "saa-card-0759"
+deck: "SAA-C03/d3/Amazon Redshift"
+bullet: "3.5.s7"
+type: "cloze"
+front: "Athena can split the reading of Parquet and ORC files across readers to increase {{c1::parallelism}}."
+back: "Parallelism. Splitting in Parquet and ORC lets several readers process one file during a query."
+hint: null
+services:
+  - "Amazon Athena"
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

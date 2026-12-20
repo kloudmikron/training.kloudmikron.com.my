@@ -1,5 +1,5 @@
 id: saa-card-0585
-deck: "SAA-C03/d2/AWS global infrastructure"
+deck: "SAA-C03/d2/Amazon S3"
 bullet: "2.2.k1"
 type: basic
 front: "A client's data in one Region must also exist in a second Region. Does AWS copy it there automatically, or must the client set up replication?"

@@ -1,0 +1,35 @@
+id: "saa-d4-0230"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k5"
+services:
+  - "AWS Backup"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs VMware virtual machines in its data center and Amazon RDS databases in AWS. It wants one managed service with central backup policies for both. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create Amazon Data Lifecycle Manager policies for the virtual machines" }
+  - { id: b, text: "Write scripts that copy each virtual machine to Amazon S3" }
+  - { id: c, text: "Use AWS DataSync to copy the virtual machines every night" }
+  - { id: d, text: "Use AWS Backup with a backup gateway for the VMware virtual machines and a backup plan for the databases" }
+correct:
+  - "d"
+explanation: "AWS Backup centralizes and automates data protection across AWS services, in the cloud and on premises. It can protect on-premises VMware virtual machines through a deployed backup gateway, with the same backup policies and monitoring."
+whyWrong:
+  a: "Data Lifecycle Manager automates EBS snapshots and AMIs, not VMware virtual machines."
+  b: "Scripts leave the company to build scheduling, retention and monitoring that AWS Backup provides."
+  c: "DataSync copies files between storage systems. It does not give backup policies and retention for virtual machines."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+tags:
+  - "backup"
+  - "vmware"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

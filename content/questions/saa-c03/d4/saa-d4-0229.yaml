@@ -1,0 +1,35 @@
+id: "saa-d4-0229"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k4"
+services:
+  - "Amazon EFS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's Amazon EFS file system has spiky and unpredictable throughput needs. The company does not want to plan or provision throughput in advance. Which throughput mode should it use?"
+options:
+  - { id: a, text: "Provisioned throughput set to the expected peak" }
+  - { id: b, text: "Elastic throughput" }
+  - { id: c, text: "Bursting throughput with a large file system" }
+  - { id: d, text: "A separate file system for each peak" }
+correct:
+  - "b"
+explanation: "Elastic throughput is recommended for spiky or unpredictable workloads whose performance requirements are difficult to forecast."
+whyWrong:
+  a: "Provisioned throughput means choosing a number in advance, which the company cannot forecast."
+  c: "Bursting depends on file system size and is not the recommended choice for unpredictable workloads."
+  d: "Extra file systems multiply cost and management and do not solve unpredictable throughput."
+sources:
+  - "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+tags:
+  - "efs"
+  - "throughput"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

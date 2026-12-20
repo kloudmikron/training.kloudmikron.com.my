@@ -1,0 +1,37 @@
+id: "saa-d4-0273"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k5"
+services:
+  - "Amazon DynamoDB"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uses a DynamoDB table in provisioned capacity mode. The application performs 10 transactional reads per second, and each item is 8 KB. How many read capacity units should the company provision for this workload?"
+options:
+  - { id: a, text: "40" }
+  - { id: b, text: "10" }
+  - { id: c, text: "20" }
+  - { id: d, text: "80" }
+correct:
+  - "a"
+explanation: "A transactional read consumes two read capacity units per 4 KB, or part of it. An 8 KB item is two 4 KB units, so each read uses 4 units, and 10 reads per second need 40 units."
+whyWrong:
+  b: "This counts one unit per read. An 8 KB item needs 2 units even for a strongly consistent read, and transactional reads double that."
+  c: "This counts 2 units per read, which fits a strongly consistent read of 8 KB. Transactional reads consume twice as many."
+  d: "This doubles the correct number again. Each 4 KB of a transactional read uses 2 units, and no further multiplier applies."
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html"
+tags:
+  - "dynamodb"
+  - "rcu"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

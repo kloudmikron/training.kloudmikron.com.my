@@ -1,0 +1,37 @@
+id: "saa-d4-0269"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s5"
+services:
+  - "Amazon EC2"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company runs an application that performs graphics processing and floating point number calculations. These tasks run much faster on hardware accelerators than on CPUs. Which Amazon EC2 instance category should the company choose?"
+options:
+  - { id: a, text: "Accelerated computing instances" }
+  - { id: b, text: "Memory optimized instances" }
+  - { id: c, text: "Storage optimized instances" }
+  - { id: d, text: "Burstable general purpose instances" }
+correct:
+  - "a"
+explanation: "Accelerated computing instances use hardware accelerators, or co-processors, to perform functions such as floating point calculations and graphics processing more efficiently than software running on CPUs."
+whyWrong:
+  b: "Memory optimized instances are designed for workloads that process large data sets in memory, not for hardware-accelerated graphics."
+  c: "Storage optimized instances are designed for workloads that need high sequential read and write access to large data sets on local storage."
+  d: "Burstable instances provide a baseline CPU performance with the ability to burst, and they have no hardware accelerators."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html"
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html"
+tags:
+  - "accelerated-computing"
+compares: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0740"
+deck: "SAA-C03/d3/Amazon MSK"
+bullet: "3.5.k7"
+type: "scenario"
+front: "A client's Amazon MSK topics must keep months of data, but broker storage for it is costly. What can it turn on?"
+back: "MSK tiered storage. Older data moves to a lower-cost storage tier, while recent data stays on the brokers."
+hint: null
+services:
+  - "Amazon MSK"
+sources:
+  - "https://docs.aws.amazon.com/msk/latest/developerguide/msk-tiered-storage.html"
+compares: []
+alternatives:
+  - answer: "Add larger broker volumes"
+    note: "Simple, but every broker pays for the extra storage all the time."
+    source: "https://docs.aws.amazon.com/msk/latest/developerguide/msk-update-storage.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

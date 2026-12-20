@@ -1,5 +1,5 @@
 id: "saa-card-0368"
-deck: "SAA-C03/d2/Elastic Load Balancing"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.2.k6"
 type: "scenario"
 front: "An Application Load Balancer has several registered targets and one of them stops responding. What does the load balancer do with new requests?"

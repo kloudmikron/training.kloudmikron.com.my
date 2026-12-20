@@ -1,0 +1,18 @@
+id: "saa-card-0807"
+deck: "SAA-C03/d4/AWS Compute Optimizer"
+bullet: "4.2.k2"
+type: "basic"
+front: "A client expects AWS Compute Optimizer to show recommendations as soon as the account exists. Does it, or must the account opt in first?"
+back: "It must opt in first. Compute Optimizer doesn't analyze resources or generate recommendations until you opt in. It uses 14 days of CloudWatch metrics by default."
+hint: null
+services:
+  - "AWS Compute Optimizer"
+sources:
+  - "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

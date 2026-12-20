@@ -9,7 +9,7 @@ services: ["Amazon Neptune", "Amazon Keyspaces"]
 sources: ["https://docs.aws.amazon.com/neptune/latest/userguide/intro.html", "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-20

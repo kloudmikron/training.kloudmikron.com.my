@@ -1,0 +1,18 @@
+id: "saa-card-0758"
+deck: "SAA-C03/d3/Amazon Athena"
+bullet: "3.5.s7"
+type: "basic"
+front: "A client wants Athena to skip data blocks that cannot match a filter, using min and max statistics. Parquet or CSV?"
+back: "Parquet. Columnar formats support predicate pushdown, so Athena reads only the blocks it needs."
+hint: null
+services:
+  - "Amazon Athena"
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

@@ -1,0 +1,18 @@
+id: "saa-card-0865"
+deck: "SAA-C03/d4/Amazon CloudFront"
+bullet: "4.4.s4"
+type: "basic"
+front: "Viewers around the world request the same files, and cache misses from many edge locations overload an on-premises origin that has limited bandwidth. Should the client add CloudFront Origin Shield or invalidate the cache more often?"
+back: "Add CloudFront Origin Shield, an additional caching layer that minimizes origin load, improves availability and reduces operating costs. It adds charges, and fits widely distributed viewers and capacity-limited origins."
+hint: null
+services:
+  - "Amazon CloudFront"
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

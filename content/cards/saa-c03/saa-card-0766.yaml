@@ -1,0 +1,18 @@
+id: "saa-card-0766"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k9"
+type: "basic"
+front: "Infrequently read data can be re-created if an Availability Zone fails. S3 One Zone-IA or S3 Standard-IA?"
+back: "S3 One Zone-IA. Use it if you can re-create the data, or for replicas; Standard-IA suits a primary or only copy that can't be re-created."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

@@ -1,0 +1,18 @@
+id: "saa-card-0827"
+deck: "SAA-C03/d4/AWS Lambda"
+bullet: "4.2.s3"
+type: "basic"
+front: "A client's CPU-bound AWS Lambda function needs more compute power and is using little memory. Should it raise the memory setting, or the timeout?"
+back: "The memory setting. Lambda allocates CPU power in proportion to the configured memory, and a function has the equivalent of one vCPU at 1,769 MB."
+hint: null
+services:
+  - "AWS Lambda"
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

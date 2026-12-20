@@ -1,0 +1,18 @@
+id: "saa-card-0859"
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.k6"
+type: "basic"
+front: "Two VPCs have overlapping IPv4 CIDR blocks and the client wants a VPC peering connection. Is that possible, or must one VPC be re-addressed first?"
+back: "One must be re-addressed first. You can't create a VPC peering connection between VPCs that have matching or overlapping IPv4 or IPv6 CIDR blocks."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+compares: []
+alternatives: []
+status: "retired"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

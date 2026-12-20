@@ -1,0 +1,37 @@
+id: "saa-d3-0292"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s2"
+services:
+  - "Amazon VPC"
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "Application servers in private subnets of a VPC read and write objects in an Amazon S3 bucket in the same Region. The servers reach S3 through a NAT gateway today. The company wants to remove the data processing charges of the NAT gateway for this traffic and keep the traffic off the internet. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a gateway VPC endpoint for Amazon S3 and add it to the route tables of the private subnets" }
+  - { id: b, text: "Create an interface VPC endpoint for Amazon S3 and keep the NAT gateway as the default route" }
+  - { id: c, text: "Replace the NAT gateway with an internet gateway and give the servers public IP addresses" }
+  - { id: d, text: "Create a second NAT gateway in another Availability Zone and split the traffic between the two" }
+correct:
+  - "a"
+explanation: "A gateway endpoint for S3 is added to route tables as a target for the S3 prefix list. S3 traffic then travels over the AWS network instead of through the NAT gateway, and there is no charge for the gateway endpoint."
+whyWrong:
+  b: "An interface endpoint has hourly and data processing charges. A gateway endpoint for S3 does not, so it removes more cost."
+  c: "An internet gateway with public IP addresses sends the traffic over the internet and exposes the servers, which goes against the goal."
+  d: "A second NAT gateway adds more cost and the traffic still passes through a NAT gateway with data processing charges."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+tags:
+  - "vpc-endpoint"
+  - "cost"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

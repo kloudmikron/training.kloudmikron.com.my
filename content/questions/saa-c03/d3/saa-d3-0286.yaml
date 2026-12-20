@@ -1,0 +1,37 @@
+id: "saa-d3-0286"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k4"
+services:
+  - "AWS Direct Connect"
+  - "AWS Site-to-Site VPN"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company connects its data center to a VPC with one AWS Direct Connect connection. The business needs the link to keep working if the connection fails, and the company wants to add this resilience at the LOWEST cost while it plans a second connection for next year. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Add an AWS Site-to-Site VPN connection over the internet as a backup path to the same VPC" }
+  - { id: b, text: "Add a second AWS Client VPN endpoint in the VPC for the data center to use as a backup" }
+  - { id: c, text: "Create a VPC peering connection between the VPC and the data center network" }
+  - { id: d, text: "Add a NAT gateway in the VPC and route the data center traffic through it" }
+correct:
+  - "a"
+explanation: "A Site-to-Site VPN over the internet can serve as a backup for a Direct Connect connection. It is quick to set up and costs less than a second dedicated connection, and if the Direct Connect link fails, traffic can fail over to the VPN."
+whyWrong:
+  b: "Client VPN is for individual users who connect from their devices. A data center would use a Site-to-Site VPN to connect networks."
+  c: "VPC peering connects two VPCs. It cannot connect a VPC to a data center network."
+  d: "A NAT gateway lets resources in private subnets reach the internet. It does not give a data center a path into the VPC."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+tags:
+  - "hybrid"
+  - "resilience"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

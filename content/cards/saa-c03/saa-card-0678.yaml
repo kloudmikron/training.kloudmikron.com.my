@@ -2,8 +2,8 @@ id: saa-card-0678
 deck: "SAA-C03/d3/AWS DMS"
 bullet: "3.3.k6"
 type: basic
-front: "Homogeneous or heterogeneous migration: which one needs schema conversion?"
-back: "Heterogeneous, where the engines differ, such as Oracle to Aurora PostgreSQL. A same-engine move uses native tools."
+front: "Oracle to Aurora PostgreSQL or Oracle to RDS for Oracle: which DMS migration needs schema conversion?"
+back: "Oracle to Aurora PostgreSQL. The engines differ (heterogeneous), so the schema must be converted. A same-engine move can use native tools."
 hint: null
 services: ["AWS DMS"]
 sources: ["https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html", "https://docs.aws.amazon.com/dms/latest/userguide/data-migrations.html"]

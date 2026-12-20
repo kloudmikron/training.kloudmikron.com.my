@@ -1,0 +1,18 @@
+id: "saa-card-0727"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.k2"
+type: "basic"
+front: "A client wants clickstream events written to S3 as larger files, not streamed to many consumers. Firehose buffer settings or Kinesis shards?"
+back: "Firehose buffer settings. Raising buffer size and interval makes it write fewer, larger objects."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/create-configure.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
