@@ -15196,6 +15196,22 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0751",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "basic",
+   "front": "A client wants Quick to find outliers in sales over time and show the key drivers. ML-powered anomaly detection or a plain table?",
+   "back": "ML-powered anomaly detection. It searches the data for outliers and can analyze contributing fields as key drivers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/anomaly-detection-function.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0752",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -15276,6 +15292,22 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0763",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "basic",
+   "front": "An st1 volume delivers less throughput than expected on a small instance. Check the volume's limit or the instance's throughput limit?",
+   "back": "Check both. st1 and sc1 throughput is the smaller of the volume's limit and the instance's limit, so a small instance can be the bottleneck.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0764",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -15308,6 +15340,22 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0775",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Batch"
+   ],
+   "type": "basic",
+   "front": "A client wants AWS Batch jobs to run containers without managing servers or EC2 clusters. A Fargate compute environment or an EC2 compute environment?",
+   "back": "A Fargate compute environment. Fargate runs containers without managing servers or clusters of EC2 instances.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/batch/latest/userguide/fargate.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0776",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -15336,6 +15384,45 @@
    "hint": null,
    "sources": [
     "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0780",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "scenario",
+   "front": "A client's burstable T instance sometimes runs out of CPU credits during long spikes and slows down. Which credit mode keeps it from being limited?",
+   "back": "Unlimited mode. In Standard mode the instance bursts only on accrued credits; Unlimited mode lets it keep bursting.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Standard mode",
+     "note": "Charges nothing extra, but when accrued credits run out the instance is held to its baseline.",
+     "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html"
+    }
+   ]
+  },
+  {
+   "id": "saa-card-0781",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "S3 Intelligent-Tiering moves objects not accessed for 90 consecutive days to which tier: Archive Instant Access or Frequent Access?",
+   "back": "Archive Instant Access. Objects not accessed for a minimum of 90 consecutive days move there automatically.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
    ],
    "alternatives": []
   }

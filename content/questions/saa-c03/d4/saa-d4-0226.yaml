@@ -8,28 +8,29 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company shares one large Amazon S3 bucket with several teams. One team must reach its part of the data only from inside its own VPC, and each team needs separate permissions. Which solution meets these requirements?"
+stem: "A company turns on Requester Pays for a bucket. It also wants server access logs for the bucket. Which setup is supported?"
 options:
-  - { id: a, text: "Make the bucket public and limit access by IP address" }
-  - { id: b, text: "Create an S3 access point for the team that accepts requests only from the VPC, with its own access point policy" }
-  - { id: c, text: "Move the dataset to Amazon EFS and mount it from each VPC" }
-  - { id: d, text: "Create a new bucket for each team and copy the data" }
+  - { id: a, text: "Use another Requester Pays bucket as the log target" }
+  - { id: b, text: "Send the logs to a bucket that is not a Requester Pays bucket" }
+  - { id: c, text: "Allow anonymous requests so that the log service can write" }
+  - { id: d, text: "Turn off Requester Pays while logs are delivered" }
 correct:
   - "b"
-explanation: "An S3 access point is a named network endpoint with its own permissions and network controls. It can be configured to accept requests only from a VPC, so the team's access stays on a private network."
+explanation: "A Requester Pays bucket cannot be the target for end-user logging, and the reverse is also unsupported. Logging on a Requester Pays bucket works when the target bucket is not a Requester Pays bucket."
 whyWrong:
-  a: "A public bucket exposes the data to the internet, which does not restrict access to a private network."
-  c: "Changing the storage service means rewriting applications, and it does not give each team a separate S3 access policy."
-  d: "Copies for each team duplicate the data and the storage cost, and the copies must be kept in step."
+  a: "A Requester Pays bucket cannot be used as a logging target."
+  c: "Anonymous requests are not allowed on a Requester Pays bucket."
+  d: "Turning it off is not needed, because logging is supported with a non-Requester Pays target."
 sources:
-  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
 tags:
   - "s3"
-  - "access-points"
+  - "requester-pays"
+  - "logging"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"

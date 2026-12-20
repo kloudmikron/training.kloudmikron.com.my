@@ -4,32 +4,31 @@ domain: "d4"
 task: "4.1"
 bullet: "4.1.k2"
 services:
-  - "AWS Organizations"
+  - "AWS Cost Explorer"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company has 12 AWS accounts and receives a separate bill for each. Several accounts use large amounts of Amazon S3 storage. Finance wants one bill and wants volume pricing discounts shared across the accounts. Which solution meets these requirements?"
+stem: "A company wants to group its AWS costs into categories that match its teams and projects, by using rules, and to see the totals for each category in its cost reports. Which feature should it use?"
 options:
-  - { id: a, text: "Create an IAM user in each account that downloads the invoices" }
-  - { id: b, text: "Move every workload into one account by hand" }
-  - { id: c, text: "Buy an AWS Support plan for the largest account" }
-  - { id: d, text: "Use consolidated billing in AWS Organizations, so the management account pays for all member accounts" }
+  - { id: a, text: "AWS Cost Categories" }
+  - { id: b, text: "S3 Storage Lens" }
+  - { id: c, text: "AWS Trusted Advisor checks" }
+  - { id: d, text: "Amazon CloudWatch dashboards" }
 correct:
-  - "d"
-explanation: "Consolidated billing gives one bill for multiple accounts, and the management account pays the charges of the member accounts. Usage across all accounts is combined, which shares volume pricing discounts, Reserved Instance discounts and Savings Plans."
+  - "a"
+explanation: "With AWS Cost Categories you create rules that group your costs into meaningful categories that map to your internal business structure, such as teams."
 whyWrong:
-  a: "Downloading invoices from each account does not combine usage or the bills."
-  b: "Moving workloads is a large project and gives up the separation between accounts. Consolidated billing combines usage without it."
-  c: "A support plan does not combine billing or usage across accounts."
+  b: "Storage Lens reports on S3 usage and activity, not cost groups by team."
+  c: "Trusted Advisor gives recommendations and does not group costs by rules."
+  d: "CloudWatch dashboards show operational metrics, not cost categories."
 sources:
-  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html"
 tags:
-  - "organizations"
-  - "consolidated-billing"
+  - "cost-categories"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"

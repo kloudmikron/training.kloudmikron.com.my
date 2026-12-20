@@ -4,30 +4,28 @@ domain: "d4"
 task: "4.1"
 bullet: "4.1.k4"
 services:
-  - "Amazon FSx"
-  - "Amazon S3"
+  - "Amazon EFS"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs a two-day high performance computing job on data that is stored in Amazon S3. The job needs a fast shared file system, and the file system is deleted when the job ends. Which solution is MOST appropriate?"
+stem: "A company's Amazon EFS file system has spiky and unpredictable throughput needs. The company does not want to plan or provision throughput in advance. Which throughput mode should it use?"
 options:
-  - { id: a, text: "Amazon FSx for Windows File Server with a Multi-AZ deployment" }
-  - { id: b, text: "A scratch file system in Amazon FSx for Lustre that is linked to the S3 bucket" }
-  - { id: c, text: "One Amazon EBS volume mounted on every node" }
-  - { id: d, text: "An Amazon S3 Glacier vault mounted by the nodes" }
+  - { id: a, text: "Provisioned throughput set to the expected peak" }
+  - { id: b, text: "Elastic throughput" }
+  - { id: c, text: "Bursting throughput with a large file system" }
+  - { id: d, text: "A separate file system for each peak" }
 correct:
   - "b"
-explanation: "FSx for Lustre is built for workloads where speed matters, such as HPC, and integrates with S3. Scratch file systems are ideal for temporary storage and shorter-term processing of data."
+explanation: "Elastic throughput is recommended for spiky or unpredictable workloads whose performance requirements are difficult to forecast."
 whyWrong:
-  a: "FSx for Windows File Server is for Windows workloads that use SMB, not for HPC speed."
-  c: "An EBS volume is block storage in one Availability Zone, not a shared file system for a cluster."
-  d: "A Glacier vault is archive storage and cannot be mounted as a fast shared file system."
+  a: "Provisioned throughput means choosing a number in advance, which the company cannot forecast."
+  c: "Bursting depends on file system size and is not the recommended choice for unpredictable workloads."
+  d: "Extra file systems multiply cost and management and do not solve unpredictable throughput."
 sources:
-  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+  - "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
 tags:
-  - "fsx"
-  - "lustre"
-  - "scratch"
+  - "efs"
+  - "throughput"
 compares: []
 status: "draft"
 author: "quill"

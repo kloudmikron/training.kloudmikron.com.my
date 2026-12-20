@@ -1,0 +1,22 @@
+id: "saa-card-0780"
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.2.s3"
+type: "scenario"
+front: "A client's burstable T instance sometimes runs out of CPU credits during long spikes and slows down. Which credit mode keeps it from being limited?"
+back: "Unlimited mode. In Standard mode the instance bursts only on accrued credits; Unlimited mode lets it keep bursting."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html"
+compares: []
+alternatives:
+  - answer: "Standard mode"
+    note: "Charges nothing extra, but when accrued credits run out the instance is held to its baseline."
+    source: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html"
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
