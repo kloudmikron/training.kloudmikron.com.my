@@ -13,7 +13,7 @@ sources:
   - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
 compares: []
 alternatives: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"

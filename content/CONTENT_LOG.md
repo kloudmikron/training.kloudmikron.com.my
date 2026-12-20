@@ -1884,3 +1884,8 @@ Second, separate check of Batch AA (questions saa-d4-0284..0292, cards saa-card-
 - Near-copy, questions: 0 rejected, 3 review (saa-d4-0247, saa-d3-0306, and saa-d4-0285, held above).
 - Near-copy, the 9 cards: 0 rejected, 0 review; highest score 0.248 (saa-card-0863).
 - content:bundle: 701 published cards, 717 published questions. content:check: 0 errors, 5 warnings (coverage). npm test: 198 passed.
+
+## Cap-5 cleanup (2026-12-20)
+- Retired the 11 Batch AA duplicate holds: questions saa-d4-0285, 0287, 0288, 0289, 0290, 0292; cards saa-card-0860, 0863, 0865, 0866, 0867.
+- Retired card saa-card-0862: a public NAT gateway can also reach other VPCs through a transit gateway, so the card has no single right answer.
+- saa-d4-0284: whyWrong c now says geoproximity routing uses the location of users and resources (Route 53 routing policy docs). Status unchanged (published).
