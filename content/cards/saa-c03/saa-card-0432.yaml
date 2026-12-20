@@ -1,5 +1,5 @@
 id: "saa-card-0432"
-deck: "SAA-C03/d4/Amazon RDS"
+deck: "SAA-C03/d4/Amazon Aurora"
 bullet: "4.2.s4"
 type: "scenario"
 front: "A client's production Amazon Aurora database must keep serving after the loss of an Availability Zone, with automatic failover. Which design fits?"

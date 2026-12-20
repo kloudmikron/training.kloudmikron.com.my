@@ -1736,3 +1736,5 @@ Notes:
 - saa-card-0799: the hdd-vols page says "The lowest-cost HDD designed for less frequently accessed workloads", not the card's exact wording. Held for the duplicate reason above.
 - Deck labels: all 33 Batch X cards' decks match their services field.
 - Checks: source pages, duplicates against the published bank, near-copy on questions and on the 33 cards, deck vs services, content:check, unit tests. Results are in the commit message.
+
+- Verity, 2026-12-20: deck labels of 14 older published cards set to SAA-C03/<domain>/<first service> so each deck matches its services field (metadata only, domain unchanged): saa-card-0017, 0368, 0372, 0595, 0599 (Elastic Load Balancing (ELB)); 0367 (Amazon Route 53); 0394 (AWS Regions); 0432 (Amazon Aurora); 0446 (Amazon Kinesis); 0453 (AWS Cost Explorer); 0585 (Amazon S3); 0591, 0619 (AWS Backup); 0641 (Amazon EC2). With saa-card-0357 fixed on main, no published card now has a deck outside its services field.

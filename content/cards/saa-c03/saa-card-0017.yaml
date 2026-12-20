@@ -1,5 +1,5 @@
 id: saa-card-0017
-deck: "SAA-C03/d2/ELB"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.1.k9"
 type: scenario
 front: "Partners allow traffic only to fixed Internet Protocol (IP) addresses, and the client's Transmission Control Protocol (TCP) service runs behind a load balancer. What should the client implement?"

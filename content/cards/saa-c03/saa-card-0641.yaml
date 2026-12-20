@@ -1,5 +1,5 @@
 id: saa-card-0641
-deck: "SAA-C03/d3/AWS Local Zones"
+deck: "SAA-C03/d3/Amazon EC2"
 bullet: "3.2.k2"
 type: basic
 front: "A client wants to launch resources in an AWS Local Zone near its users. Is the Local Zone available by default, or must the client opt in first?"

@@ -1,5 +1,5 @@
 id: saa-card-0595
-deck: "SAA-C03/d2/Elastic Load Balancing"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.2.k6"
 type: cloze
 front: "To give new targets time to warm up before an Application Load Balancer sends them a full share of requests, a client turns on {{c1::slow start mode}} on the target group."
