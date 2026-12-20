@@ -1,0 +1,18 @@
+id: "saa-card-0778"
+deck: "SAA-C03/d3/Amazon ECS"
+bullet: "3.2.k6"
+type: "basic"
+front: "A client needs a managed private registry for its container images. Amazon ECR or an Amazon S3 bucket?"
+back: "Amazon ECR. It is an AWS managed container image registry with private repositories and IAM resource-based permissions."
+hint: null
+services:
+  - "Amazon ECR"
+sources:
+  - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

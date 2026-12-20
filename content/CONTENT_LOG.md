@@ -1586,3 +1586,12 @@ Second check per spec 7.4 step 3. All 41 cited AWS pages were fetched (HTTP 200)
 - Retirements checked: saa-d3-0238 and cards 0512, 0600, 0631, 0639, 0642, 0644, 0651, 0652 and 0658 are status retired, with no references outside CONTENT_LOG.
 - Batch T and U drafts on this branch were left unchanged. They are covered by the Batch U review (cc36bd6 on content/batch-u).
 - Pattern: Quill writes each card on the same point as its question, so the card gives the question away. Most 4.1 W points were already in the published bank.
+
+## 2026-12-20 - Batch W2 (rewrites after the Batch V and W review, issue #72)
+
+- Rewritten in place, all draft, author quill, reviewer null, each on a point the published bank does not cover and read from the cited AWS page: questions saa-d4-0226, 0227, 0228, 0229, 0230, 0231, 0232, 0233, 0236, 0237, 0239 (new points: S3 access point limited to a VPC, consolidated billing, Cost Anomaly Detection, FSx for Lustre scratch, AWS Backup for VMware, Cold HDD, noncurrent-version lifecycle, Transfer Family AS2, instance store, S3 Batch Operations Copy, DataSync without an agent).
+- Cards recast on a point that differs from every question of the topic: saa-card-0748 to 0766, 0769 and 0771 (21 cards).
+- Retired, no new point found that I could source: saa-card-0767, 0768, 0770 (4.1.k10, 4.1.k11, 4.1.s2).
+- Refill cards (new): saa-card-0772 (1.2.s2), 0773 (2.2.k8), 0774 (3.1.k3), 0775 (3.2.k1), 0776 (3.2.k2), 0777 (3.2.k3), 0778 (3.2.k6), 0779 (3.2.s4).
+- Not done: refill for 3.2.s3 (no sourced new point found); top-up of Batch W to 5 questions and 5 cards per topic. Targets stay at 3 and 3 for 4.1.k1-k11 and s1-s3, because the session ran out of room, not for lack of material.
+- Checks: content:check 0 errors; near-copy reject 0 (one review, saa-d3-0306, not from this batch).
