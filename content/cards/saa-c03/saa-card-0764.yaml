@@ -1,0 +1,21 @@
+id: "saa-card-0764"
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.k7"
+type: "scenario"
+front: "A client keeps rarely used snapshots for more than 90 days and wants lower storage cost. What should it use?"
+back: "EBS Snapshots Archive. It lowers snapshot storage cost by up to 75 percent for snapshots kept 90 days or longer."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+compares: []
+alternatives:
+  - answer: "Keep them in the standard tier"
+    note: "Simple and instantly available, but it costs more for snapshots that are rarely accessed."
+    source: "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

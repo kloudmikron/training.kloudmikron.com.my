@@ -1,0 +1,36 @@
+id: "saa-d4-0233"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k8"
+services:
+  - "AWS Transfer Family"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "External partners must upload files to an Amazon S3 bucket using SFTP. The company wants a managed solution and does not want to run or patch SFTP servers. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Run an SFTP server on an Amazon EC2 instance and sync the files to S3 each night" }
+  - { id: b, text: "Create an AWS Transfer Family server with SFTP that uses the S3 bucket as its storage" }
+  - { id: c, text: "Give each partner an IAM user and ask them to use the S3 console" }
+  - { id: d, text: "Create an S3 Glacier vault and share its credentials" }
+correct:
+  - "b"
+explanation: "AWS Transfer Family offers fully managed file transfer over SFTP, FTPS, FTP and AS2, directly into and out of Amazon S3 or Amazon EFS. There are no servers to patch."
+whyWrong:
+  a: "An EC2-hosted server must be patched and operated by the company, and the nightly sync delays the files."
+  c: "The console is not SFTP, and giving each partner a user adds access to manage."
+  d: "Glacier vaults are not an SFTP endpoint, and sharing credentials is poor security practice."
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+tags:
+  - "transfer-family"
+  - "sftp"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

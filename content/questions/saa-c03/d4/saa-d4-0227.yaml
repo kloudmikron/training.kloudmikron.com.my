@@ -1,0 +1,35 @@
+id: "saa-d4-0227"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k2"
+services:
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uses AWS Organizations with 30 member accounts. Finance wants to activate a cost allocation tag so that the tag appears in cost reports for all accounts. Who can activate the tag?"
+options:
+  - { id: a, text: "Any IAM user in any member account" }
+  - { id: b, text: "The administrator of each member account separately" }
+  - { id: c, text: "The management account of the organization" }
+  - { id: d, text: "Only AWS Support, after a request" }
+correct:
+  - "c"
+explanation: "In an organization, only the management account (and single accounts that are not members of an organization) can use the cost allocation tags manager in the Billing console. After activation, tags can take up to 24 hours to appear."
+whyWrong:
+  a: "Member accounts do not have access to the cost allocation tags manager in the Billing console."
+  b: "Activation is done once by the management account, not by each member account."
+  d: "The management account activates tags itself in the Billing console, with no request to AWS Support."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+tags:
+  - "cost-allocation-tags"
+  - "organizations"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

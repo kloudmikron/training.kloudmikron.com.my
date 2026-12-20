@@ -1,0 +1,37 @@
+id: "saa-d4-0235"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k10"
+services:
+  - "Amazon S3"
+  - "Amazon S3 Glacier"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company keeps audit logs in Amazon S3 Glacier Deep Archive. A legal request needs a large amount of the data restored, but the company has several days to wait and wants the LOWEST retrieval cost. Which retrieval option should the company choose?"
+options:
+  - { id: a, text: "Expedited" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Bulk" }
+  - { id: d, text: "A GET request without a restore" }
+correct:
+  - "c"
+explanation: "S3 restores archived objects with Expedited, Standard or Bulk options. When time is not urgent, Bulk is the lowest-cost option for large amounts of data. Archived objects must be restored before they can be read."
+whyWrong:
+  a: "Expedited is the quickest and costs the most, and it applies to S3 Glacier Flexible Retrieval and the Intelligent-Tiering Archive Access tier, not to Deep Archive."
+  b: "Standard costs more than Bulk and the company can wait."
+  d: "Objects in the archive classes must first be restored, so a plain GET request does not return them."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+tags:
+  - "s3"
+  - "glacier"
+  - "restore"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

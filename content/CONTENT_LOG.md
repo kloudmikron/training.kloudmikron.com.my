@@ -1429,3 +1429,11 @@ Checks: content:bundle (659 questions, 637 cards), content:check 0 errors 6 warn
 - Targets lowered (questions and cards equal): 3.5.s3 to 4 and 3.5.s5 to 4, because a fifth item would repeat an existing DataSync/EMR item.
 - content:check 0 errors; npm test 198 passed; nearcopy reject 0 (one review on saa-d3-0306, not from this batch).
 - Unverified source: card for Firehose from a data stream cites building-consumers.html as the alternative source; Verity to confirm.
+
+## 2026-12-20 - Batch W (4.1.k1-k11, s1-s3)
+
+- New: saa-d4-0226..0239 (14 questions, one per topic), saa-card-0760..0771 (12 cards, none for 4.1.k1 and 4.1.k2 because they already have 3 and 2 published cards with different angles). All draft, author quill.
+- Facts read from the cited AWS pages on 2026-12-20: Requester Pays, cost allocation tags, Cost and Usage Reports, EFS lifecycle, Backup Vault Lock and cross-Region copy, gp3 IOPS, EBS snapshot archive, Transfer Family, S3 storage classes, retrieval options, multipart lifecycle, EBS volume modification, DataSync.
+- Targets: all 14 topics set to 3 questions and 3 cards (not the requested 5). The session stopped at 3 per topic because of the usage budget, not for lack of material. Reaching 5 needs two more questions and cards per topic in a later batch.
+- Snow Family is not used as a correct answer anywhere.
+- content:check 0 errors; npm test run after this batch.

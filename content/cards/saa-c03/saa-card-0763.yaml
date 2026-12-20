@@ -1,0 +1,18 @@
+id: "saa-card-0763"
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.k6"
+type: "cloze"
+front: "A gp3 volume gives a baseline of 3,000 IOPS, and more can be added without adding {{c1::storage capacity}}."
+back: "Storage capacity. gp3 lets you provision IOPS independently of volume size."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

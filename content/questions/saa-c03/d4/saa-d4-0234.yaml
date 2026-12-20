@@ -1,0 +1,35 @@
+id: "saa-d4-0234"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k9"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores 50 million objects of about 40 KB each in Amazon S3 Standard. The objects are read often during the first month and rarely afterward. A planner proposes moving all objects to S3 Standard-Infrequent Access after 30 days. What is a drawback of this plan?"
+options:
+  - { id: a, text: "Objects smaller than 128 KB are billed as 128 KB, so storage cost can go up" }
+  - { id: b, text: "Standard-Infrequent Access cannot store more than one million objects" }
+  - { id: c, text: "Objects can no longer be read through the S3 API" }
+  - { id: d, text: "The objects lose their durability" }
+correct:
+  - "a"
+explanation: "S3 Standard-IA suits objects larger than 128 KB that are kept for at least 30 days. For an object smaller than 128 KB, S3 charges for 128 KB, so many small objects can cost more in that class."
+whyWrong:
+  b: "There is no such limit on the number of objects in the class."
+  c: "Objects in Standard-IA are read through the same API, with a retrieval charge."
+  d: "Standard-IA keeps the same durability as the other S3 classes."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+tags:
+  - "s3"
+  - "standard-ia"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

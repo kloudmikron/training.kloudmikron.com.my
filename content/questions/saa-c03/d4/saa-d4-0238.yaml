@@ -1,0 +1,35 @@
+id: "saa-d4-0238"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s2"
+services:
+  - "Amazon EBS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company created a 2 TiB Amazon EBS volume, but the application uses only 300 GiB and the company wants to pay for about 500 GiB. The instance must be moved to a smaller volume with the least data risk. Which approach should the company use?"
+options:
+  - { id: a, text: "Modify the volume to a smaller size by using Elastic Volumes" }
+  - { id: b, text: "Create a smaller volume and migrate the data to it with an application-level tool" }
+  - { id: c, text: "Delete the volume and restore from a snapshot to a smaller size" }
+  - { id: d, text: "Change the volume type to gp3" }
+correct:
+  - "b"
+explanation: "The size of an EBS volume can be increased but not decreased. To get a smaller volume, create one and move the data to it with a tool such as rsync (Linux) or robocopy (Windows)."
+whyWrong:
+  a: "Elastic Volumes can only increase the size. A decrease request is not allowed."
+  c: "The documented way to get a smaller volume is to migrate the data to a new one, not to restore a snapshot."
+  d: "The type change does not change the size, so the company would still pay for 2 TiB."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html"
+tags:
+  - "ebs"
+  - "right-sizing"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"
