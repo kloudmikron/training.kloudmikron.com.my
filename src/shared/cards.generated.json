@@ -15745,6 +15745,248 @@
     "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html"
    ],
    "alternatives": []
+  },
+  {
+   "id": "saa-card-0821",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "A client wants to guarantee a Lambda function can always run up to 100 concurrent executions, and wants no extra charge. Should it use reserved concurrency or provisioned concurrency?",
+   "back": "Reserved concurrency. It sets both the maximum and minimum concurrent instances for the function at no additional charge. Provisioned concurrency incurs additional charges.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0822",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "A client's Auto Scaling group uses target tracking, and it worries that a simple scaling cooldown of 300 seconds delays its scale-out. Does the cooldown apply to target tracking policies, or only to simple scaling?",
+   "back": "Only simple scaling. Target tracking and step scaling policies can start a scale-out immediately, without waiting for the cooldown.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0823",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "An instance in an Auto Scaling group has scale-in protection and then fails its health check. Does the protection keep it from being replaced, or is it replaced anyway?",
+   "back": "It is replaced anyway. Scale-in protection does not protect against health check replacement, Spot interruptions or manual termination with terminate-instance-in-auto-scaling-group.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0826",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "basic",
+   "front": "A client wants to evaluate predictive scaling forecasts for its group before letting it add capacity. Should it use forecast only mode, or scheduled scaling?",
+   "back": "Forecast only mode. Predictive scaling keeps generating forecasts but does not automatically increase capacity, so the client can review them first.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-overriding-forecast-capacity.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0828",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Fargate"
+   ],
+   "type": "basic",
+   "front": "A client's Fargate task writes 50 GiB of temporary files. Does the default ephemeral storage hold that, or must the client increase it?",
+   "back": "It must increase it. Fargate tasks get 20 GiB of ephemeral storage by default (platform version 1.4.0 or later), and the total can be raised up to 200 GiB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-storage.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0829",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client runs a T3 instance whose CPU stays above its baseline for a full day. Is it throttled by default, or does it keep bursting and incur surplus credit charges?",
+   "back": "It keeps bursting. T3 instances launch in unlimited mode by default, and if average CPU over 24 hours exceeds the baseline, the client pays for surplus credits.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0830",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Compute Optimizer"
+   ],
+   "type": "basic",
+   "front": "A client launched an instance 10 hours ago and sees no AWS Compute Optimizer recommendation for it. Is the instance too new, or is it too small?",
+   "back": "Too new. Amazon EC2 instances need at least 30 hours of CloudWatch metric data in the past 14 days before Compute Optimizer can analyze them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0831",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client tries to change an x86 instance's type to an Arm-based Graviton type and the request fails. Is the cause an incompatible configuration such as the architecture, or a Region quota?",
+   "back": "An incompatible configuration. You can change the instance type only if the instance's current configuration, such as its architecture, is compatible with the new type.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/resize-limitations.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0832",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client has an instance whose root device is an instance store volume and wants a bigger type. Can it change the type in place, or must it migrate to a new instance?",
+   "back": "Migrate to a new instance. For instance store root volumes, an in-place resize is not available, and the guide says to migrate to a new instance type.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0834",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "type": "basic",
+   "front": "A client wants a cache that scales on its own, with no capacity planning or node types to choose. Should it use ElastiCache Serverless, or a self-designed cluster?",
+   "back": "ElastiCache Serverless. It monitors memory, compute and network use and scales to meet demand, which removes the need to plan and manage caching capacity.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0835",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client's AWS Backup plan moves backups to cold storage after 30 days and deletes them after 60 days in total. Is that allowed, or must the total retention be 90 days or more?",
+   "back": "Not allowed. To use cold storage, the total retention period must be 90 days or greater.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0837",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "type": "basic",
+   "front": "A client never set a retention period on a CloudWatch Logs log group. Are its events deleted after 30 days, or kept indefinitely?",
+   "back": "Kept indefinitely. By default, log data is stored in CloudWatch Logs indefinitely, and you can change the retention for each log group at any time.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0839",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "basic",
+   "front": "A client switched a table from provisioned to on-demand capacity mode and wants to switch back and forth often. Is switching to on-demand limited in a 24-hour window, or is switching to provisioned limited?",
+   "back": "Switching to on-demand is limited, to four times in a 24-hour rolling window. Switching from on-demand to provisioned can be done at any time.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0842",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "A client's PostgreSQL sessions are pinned by RDS Proxy because of SET commands. Should it use SET LOCAL instead, or add more proxy endpoints?",
+   "back": "Use SET LOCAL. RDS Proxy does not pin connections when you use SET LOCAL, while ordinary SET commands cause pinning on PostgreSQL.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0844",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "A client wants to know what sets the default maximum connections of an RDS DB instance. Is it the instance class memory, or the allocated storage?",
+   "back": "The instance class memory. The default max_connections is a formula based on DBInstanceClassMemory and is set in the parameter group.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
+   ],
+   "alternatives": []
   }
  ]
 }
