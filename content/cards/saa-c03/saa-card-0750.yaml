@@ -1,0 +1,18 @@
+id: "saa-card-0750"
+deck: "SAA-C03/d3/Amazon Quick"
+bullet: "3.5.s4"
+type: "cloze"
+front: "To show each reader only their own rows from one shared dataset, turn on {{c1::row-level security}} with a permissions dataset."
+back: "Row-level security. Rules map users or groups to the rows they may see."
+hint: null
+services:
+  - "Amazon Quick"
+sources:
+  - "https://docs.aws.amazon.com/quicksight/latest/user/row-level-security.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

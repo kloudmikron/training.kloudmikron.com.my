@@ -1,0 +1,35 @@
+id: "saa-d4-0230"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k5"
+services:
+  - "AWS Backup"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company must keep backups for seven years and make sure that no one, including administrators, can delete or shorten the retention of a backup before it expires. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use AWS Backup with a backup vault that has AWS Backup Vault Lock turned on" }
+  - { id: b, text: "Use AWS Backup and give only the security team permission to delete backups" }
+  - { id: c, text: "Store the backups in a bucket with a lifecycle rule and no other settings" }
+  - { id: d, text: "Take manual snapshots and tag them with the expiry date" }
+correct:
+  - "a"
+explanation: "AWS Backup Vault Lock provides a write-once, read-many (WORM) configuration for the backups in a vault. In compliance mode, the lock cannot be changed or removed once the grace time ends."
+whyWrong:
+  b: "Permissions limit who can delete, but an administrator with the right permissions still could. Vault Lock enforces the retention on the vault."
+  c: "A lifecycle rule moves or expires objects. It does not stop deletion before the retention ends."
+  d: "Tags are labels and prevent nothing."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+tags:
+  - "backup"
+  - "vault-lock"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

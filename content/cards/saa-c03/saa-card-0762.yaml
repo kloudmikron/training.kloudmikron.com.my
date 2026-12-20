@@ -1,0 +1,18 @@
+id: "saa-card-0762"
+deck: "SAA-C03/d4/AWS Backup"
+bullet: "4.1.k5"
+type: "basic"
+front: "A client must copy its backups to a second Region on a schedule as part of its plan. AWS Backup cross-Region copy or a custom script?"
+back: "AWS Backup cross-Region copy. A backup plan can copy backups to other Regions automatically, or on demand."
+hint: null
+services:
+  - "AWS Backup"
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

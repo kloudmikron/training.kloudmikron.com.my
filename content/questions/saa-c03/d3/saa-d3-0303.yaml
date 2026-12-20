@@ -1,0 +1,36 @@
+id: "saa-d3-0303"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k2"
+services:
+  - "Amazon Kinesis"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company sends application events to Amazon Data Firehose, which delivers them to Amazon S3. Analysts want fewer, larger files in S3, because thousands of tiny objects slow their queries, and a delay of a few minutes is acceptable. Which change meets these requirements?"
+options:
+  - { id: a, text: "Raise the buffer size and the buffer interval of the delivery stream" }
+  - { id: b, text: "Add more shards to the delivery stream" }
+  - { id: c, text: "Turn on S3 Transfer Acceleration for the destination bucket" }
+  - { id: d, text: "Reduce the buffer interval of the delivery stream to 60 seconds" }
+correct:
+  - "a"
+explanation: "Firehose buffers incoming data and writes it to the destination when the buffer size or the buffer interval is reached. Raising both makes Firehose collect more data in each object, so it writes fewer and larger files."
+whyWrong:
+  b: "A delivery stream does not use shards that you add. Shards belong to Kinesis data streams."
+  c: "Transfer Acceleration speeds up transfers over long distances. It does not change how many objects Firehose writes."
+  d: "A shorter interval makes Firehose write data sooner and in smaller objects, which increases the number of small files."
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/create-configure.html"
+tags:
+  - "firehose"
+  - "buffering"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

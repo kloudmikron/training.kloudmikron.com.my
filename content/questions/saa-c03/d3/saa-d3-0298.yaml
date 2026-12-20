@@ -1,0 +1,37 @@
+id: "saa-d3-0298"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s4"
+services:
+  - "Elastic Load Balancing (ELB)"
+  - "AWS Lambda"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has a REST API that is implemented as an AWS Lambda function. The company wants to put a load balancer in front of the function so that HTTPS requests for the path /report are sent to it, and requests for other paths go to Amazon EC2 instances. Which solution meets these requirements?"
+options:
+  - { id: a, text: "An Application Load Balancer with a Lambda function target group for the /report rule" }
+  - { id: b, text: "A Network Load Balancer with a Lambda function as a target of a TCP listener" }
+  - { id: c, text: "A Gateway Load Balancer with the Lambda function registered as an appliance" }
+  - { id: d, text: "A Classic Load Balancer with the Lambda function added as an instance" }
+correct:
+  - "a"
+explanation: "An Application Load Balancer can register a Lambda function in a target group and route to it with listener rules that match the path. Other rules can send other paths to targets that are EC2 instances."
+whyWrong:
+  b: "A Network Load Balancer cannot use a Lambda function as a target, and it does not route by path."
+  c: "A Gateway Load Balancer sends traffic to virtual appliances, not to Lambda functions."
+  d: "A Classic Load Balancer registers EC2 instances only and has no path-based routing to functions."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html"
+tags:
+  - "alb"
+  - "lambda"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

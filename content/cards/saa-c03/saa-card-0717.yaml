@@ -1,0 +1,18 @@
+id: "saa-card-0717"
+deck: "SAA-C03/d3/Amazon Route 53"
+bullet: "3.4.s2"
+type: "basic"
+front: "On-premises servers must resolve names in a private hosted zone. Resolver inbound endpoint or outbound endpoint?"
+back: "An inbound endpoint. On-premises DNS servers forward queries to it, and the VPC Resolver answers them."
+hint: null
+services:
+  - "Amazon Route 53"
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-inbound-queries.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

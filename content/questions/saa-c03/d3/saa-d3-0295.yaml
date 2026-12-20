@@ -1,0 +1,35 @@
+id: "saa-d3-0295"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s3"
+services:
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A media company has artists in a large city that has an AWS Local Zone. The artists use a graphics workstation application that needs single-digit millisecond latency to the compute resources. The company has no data center in the city and wants to run the workstations on Amazon EC2 without buying hardware. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Launch EC2 instances in a subnet that is created in the Local Zone" }
+  - { id: b, text: "Launch EC2 instances in the closest AWS Region and connect over the internet" }
+  - { id: c, text: "Order AWS Outposts racks and install them in the artists' homes" }
+  - { id: d, text: "Launch EC2 instances in an AWS Wavelength Zone in the city" }
+correct:
+  - "a"
+explanation: "AWS Local Zones place compute, storage and other services close to large population centers. Launching EC2 instances in a subnet in the Local Zone puts them near the artists, with no hardware to buy."
+whyWrong:
+  b: "The closest Region is farther away, so latency would be higher than single-digit milliseconds, and the internet path varies."
+  c: "Outposts racks are installed in facilities that the customer provides, and buying and hosting racks is the hardware work the company wants to avoid."
+  d: "Wavelength Zones are inside communications service provider networks to serve mobile devices on 5G. They are not meant for office or home workstations."
+sources:
+  - "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+tags:
+  - "local-zones"
+  - "latency"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

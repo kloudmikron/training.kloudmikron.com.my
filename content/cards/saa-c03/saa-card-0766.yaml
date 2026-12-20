@@ -1,0 +1,18 @@
+id: "saa-card-0766"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k9"
+type: "basic"
+front: "Many 20 KB objects are rarely read. Moving them to Standard-IA can raise cost because of what minimum? 128 KB billing size or 30-day access limit?"
+back: "The 128 KB billing size. S3 charges for 128 KB for smaller objects in Standard-IA, and also has a 30-day minimum storage duration."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

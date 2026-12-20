@@ -1,0 +1,19 @@
+id: "saa-card-0754"
+deck: "SAA-C03/d3/Amazon EMR"
+bullet: "3.5.s5"
+type: "cloze"
+front: "To keep Hive table definitions after a transient cluster ends, use the {{c1::AWS Glue Data Catalog}} as the Hive metastore."
+back: "The AWS Glue Data Catalog. It is persistent and can be shared by clusters, Athena and other services."
+hint: null
+services:
+  - "Amazon EMR"
+  - "AWS Glue"
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-hive-metastore-glue.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

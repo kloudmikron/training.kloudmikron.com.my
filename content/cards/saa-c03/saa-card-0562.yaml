@@ -2,7 +2,7 @@ id: saa-card-0562
 deck: "SAA-C03/d2/AWS Lambda"
 bullet: "2.1.k12"
 type: scenario
-front: "A client's processing step takes about 45 minutes for each item, which is longer than an AWS Lambda function can run. It wants to keep avoiding servers to manage. What should it use?"
+front: "A client's processing step takes about 2 hours for each item, which is longer than a standard AWS Lambda function can run. It wants to keep avoiding servers to manage. What should it use?"
 back: "AWS Fargate. It runs the step as a container task with no servers to manage, and Lambda's maximum timeout is 30 minutes (1,800 seconds)."
 hint: null
 services: ["AWS Fargate", "AWS Lambda"]

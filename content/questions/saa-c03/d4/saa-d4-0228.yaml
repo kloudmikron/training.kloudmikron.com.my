@@ -1,0 +1,36 @@
+id: "saa-d4-0228"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k3"
+services:
+  - "AWS Cost and Usage Report"
+  - "Amazon Athena"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company wants its detailed AWS billing data delivered to an Amazon S3 bucket every day, so that analysts can query it with SQL and build cost reports by tag. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an AWS Cost and Usage Report that delivers to the bucket, and integrate it with Amazon Athena" }
+  - { id: b, text: "Review the Cost Explorer charts each morning and copy the numbers into a spreadsheet" }
+  - { id: c, text: "Create an AWS Budgets budget and read its alert emails" }
+  - { id: d, text: "Enable AWS CloudTrail and query the management events" }
+correct:
+  - "a"
+explanation: "AWS Cost and Usage Reports publish billing data to an S3 bucket that the company owns, broken down by hour, day or month, by product or by tags. The data can be set up for use with Athena, Redshift or Quick."
+whyWrong:
+  b: "Cost Explorer charts are for interactive review. Copying numbers by hand is manual and does not deliver detailed data to S3."
+  c: "A budget sends alerts about spend against a threshold. It does not deliver detailed billing data."
+  d: "CloudTrail records API activity, not billing line items."
+sources:
+  - "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+tags:
+  - "cur"
+  - "athena"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

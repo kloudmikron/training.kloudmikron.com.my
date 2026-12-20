@@ -1,0 +1,36 @@
+id: "saa-d4-0236"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k11"
+services:
+  - "Amazon EBS"
+  - "Amazon EFS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs one Amazon EC2 instance with a database that needs a dedicated block device. The volume must be in the same Availability Zone as the instance. Which storage type matches these requirements?"
+options:
+  - { id: a, text: "Amazon EFS file system" }
+  - { id: b, text: "Amazon S3 bucket" }
+  - { id: c, text: "Amazon EBS volume" }
+  - { id: d, text: "AWS Storage Gateway tape" }
+correct:
+  - "c"
+explanation: "An EBS volume is block storage that attaches to an instance in the same Availability Zone and lives independently of the instance. EFS is file storage and S3 is object storage."
+whyWrong:
+  a: "EFS is a shared file system, and a database that needs a block device cannot use it as one."
+  b: "S3 is object storage accessed over an API, not a block device."
+  d: "A virtual tape is for backup software, not for a live database volume."
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+tags:
+  - "ebs"
+  - "storage-types"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

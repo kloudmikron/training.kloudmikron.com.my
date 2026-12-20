@@ -1,0 +1,36 @@
+id: "saa-d3-0316"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.k6"
+services:
+  - "Amazon Kinesis"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "Many small devices each send a 200-byte record several times a second to an Amazon Kinesis data stream. The stream has enough shards for the total data volume in bytes, but producers are throttled because each shard reaches its limit of 1,000 records per second. The company wants to fix this without adding shards. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use the Kinesis Producer Library with aggregation so that many user records are packed into each Kinesis record" }
+  - { id: b, text: "Switch producers to send each record in a separate request with a longer timeout" }
+  - { id: c, text: "Add an Amazon SQS queue between the devices and the stream" }
+  - { id: d, text: "Change the storage class of the stream to Standard-Infrequent Access" }
+correct:
+  - "a"
+explanation: "A shard accepts up to 1,000 records per second. The Kinesis Producer Library aggregation feature packs several user records into a single Kinesis record, so the record count falls while the same amount of data is sent."
+whyWrong:
+  b: "Sending separate requests keeps the record count the same, so each shard still reaches its limit of records per second."
+  c: "A queue in front of the stream delays the writes, but the stream still needs to accept the same number of records per second."
+  d: "Kinesis data streams do not have storage classes of this kind, and storage class does not change the rate of records that a shard accepts."
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html"
+  - "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+tags:
+  - "kinesis"
+  - "kpl"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

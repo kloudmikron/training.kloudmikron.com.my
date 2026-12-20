@@ -1,0 +1,18 @@
+id: "saa-card-0758"
+deck: "SAA-C03/d3/Amazon Athena"
+bullet: "3.5.s7"
+type: "basic"
+front: "A client needs a SELECT result as Parquet in S3 and wants no new table. UNLOAD or CTAS?"
+back: "UNLOAD. It writes query results in formats such as Parquet; CTAS also does, but it creates a table."
+hint: null
+services:
+  - "Amazon Athena"
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/unload.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

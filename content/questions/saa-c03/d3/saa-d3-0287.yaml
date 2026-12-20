@@ -1,0 +1,36 @@
+id: "saa-d3-0287"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k4"
+services:
+  - "AWS Client VPN"
+  - "Amazon VPC"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company has 200 remote employees who work from laptops. The employees must reach internal web applications that run on instances in a VPC, and the company wants a managed service that uses an OpenVPN-based client with no VPN servers to run. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create an AWS Client VPN endpoint and associate it with subnets in the VPC" }
+  - { id: b, text: "Create an AWS Site-to-Site VPN connection for each remote employee" }
+  - { id: c, text: "Order an AWS Direct Connect connection for each remote employee" }
+  - { id: d, text: "Create an AWS PrivateLink endpoint service and give each employee the service name" }
+correct:
+  - "a"
+explanation: "AWS Client VPN is a managed client-based VPN service. Users connect from their devices with an OpenVPN-based client, and the endpoint associated with subnets in the VPC gives them access to the VPC resources, with nothing for the company to run."
+whyWrong:
+  b: "A Site-to-Site VPN connects a whole network, such as an office, to a VPC. It is not made for single employees who connect from laptops."
+  c: "Direct Connect is a dedicated network link between a facility and AWS. It is not provided to individual remote employees."
+  d: "PrivateLink publishes a service to VPCs. It does not give people on laptops access to VPC resources."
+sources:
+  - "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+tags:
+  - "vpn"
+  - "remote-access"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

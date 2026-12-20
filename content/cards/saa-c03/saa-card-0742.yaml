@@ -1,0 +1,21 @@
+id: "saa-card-0742"
+deck: "SAA-C03/d3/AWS Lake Formation"
+bullet: "3.5.s1"
+type: "scenario"
+front: "A client's partner account must query some data lake tables without a copy of the data. What should the client do in Lake Formation?"
+back: "Grant Lake Formation permissions on the tables to the partner account. The partner account then creates resource links to them."
+hint: null
+services:
+  - "AWS Lake Formation"
+sources:
+  - "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html"
+compares: []
+alternatives:
+  - answer: "Copy the tables to the partner's S3 bucket"
+    note: "Simple for the partner, but it duplicates data and goes out of date."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

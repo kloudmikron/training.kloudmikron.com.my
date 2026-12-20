@@ -1,0 +1,37 @@
+id: "saa-d3-0320"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s1"
+services:
+  - "Amazon Macie"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores files from many departments in Amazon S3 buckets. The security team must find out which buckets contain personally identifiable information such as names and passport numbers, and it wants a managed service that scans the buckets on a schedule. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Run Amazon Macie sensitive data discovery jobs on the buckets" }
+  - { id: b, text: "Turn on Amazon GuardDuty S3 protection for the account" }
+  - { id: c, text: "Turn on AWS CloudTrail data events for the buckets" }
+  - { id: d, text: "Add S3 Object Lock in governance mode to the buckets" }
+correct:
+  - "a"
+explanation: "Amazon Macie uses machine learning and pattern matching to discover sensitive data, such as personally identifiable information, in S3. Discovery jobs can run once or on a schedule and report the findings."
+whyWrong:
+  b: "GuardDuty S3 protection detects suspicious activity on buckets, such as unusual access. It does not inspect the contents of objects for personal data."
+  c: "CloudTrail data events record who made requests to the objects. They do not scan what is inside the files."
+  d: "Object Lock prevents objects from being deleted or overwritten for a period. It does not find sensitive data."
+sources:
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  - "https://docs.aws.amazon.com/macie/latest/user/discovery-jobs.html"
+tags:
+  - "macie"
+  - "pii"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

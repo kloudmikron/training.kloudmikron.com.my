@@ -1,0 +1,21 @@
+id: "saa-card-0753"
+deck: "SAA-C03/d3/Amazon EMR"
+bullet: "3.5.s5"
+type: "scenario"
+front: "A client's EMR cluster is idle most of the day and busy at peaks, and it does not want to write scaling rules. What should it turn on?"
+back: "EMR managed scaling. EMR evaluates cluster metrics and adds or removes instances with no policy to write."
+hint: null
+services:
+  - "Amazon EMR"
+sources:
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-scale-on-demand.html"
+compares: []
+alternatives:
+  - answer: "A custom automatic scaling policy"
+    note: "Full control over the triggers, but the client defines and maintains the rules."
+    source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-scale-on-demand.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

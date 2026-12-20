@@ -1,16 +1,19 @@
 id: saa-card-0557
-deck: "SAA-C03/d2/AWS Systems Manager"
-bullet: "2.1.k10"
-type: scenario
-front: "A client's administrators need a shell on EC2 instances in a private subnet, with no inbound ports open, no key pairs to manage and a log of each session. What should it use?"
-back: "AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs."
+deck: SAA-C03/d2/AWS Systems Manager
+bullet: 2.1.k10
+type: basic
+front: Administrators need a shell on private EC2 instances with no inbound ports, no key pairs and a session log. Session Manager or a bastion host with SSH?
+back: AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs.
 hint: null
-services: ["AWS Systems Manager", "Amazon EC2"]
-sources: ["https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"]
+services:
+  - AWS Systems Manager
+  - Amazon EC2
+sources:
+  - https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
 compares: []
 alternatives: []
-status: published
+status: "published"
 author: quill
-reviewer: verity
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: 2026-12-20
+reviewedAt: "2026-12-20"

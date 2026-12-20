@@ -2,8 +2,8 @@ id: saa-card-0677
 deck: "SAA-C03/d3/Amazon RDS"
 bullet: "3.3.k5"
 type: basic
-front: "How can an application use RDS Proxy without keeping database passwords in its code?"
-back: "Use IAM authentication to the proxy. The proxy reaches the database with credentials kept in AWS Secrets Manager."
+front: "To keep database passwords out of application code, should an app use IAM authentication to RDS Proxy or passwords stored in its code?"
+back: "IAM authentication to the proxy. The proxy reaches the database with credentials kept in AWS Secrets Manager."
 hint: null
 services: ["Amazon RDS"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html"]

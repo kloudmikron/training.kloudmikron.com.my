@@ -12,7 +12,7 @@ alternatives:
   - answer: "An Amazon Aurora cluster with an Aurora Replica in another Availability Zone"
     note: "Aurora promotes the replica automatically if the writer fails."
     source: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-20

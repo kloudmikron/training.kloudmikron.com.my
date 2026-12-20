@@ -1,0 +1,37 @@
+id: "saa-d3-0328"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s4"
+services:
+  - "Amazon Quick"
+  - "Amazon RDS"
+  - "Amazon VPC"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's Amazon RDS database is in private subnets of a VPC and is not publicly accessible. Analysts want Amazon Quick dashboards on its data, and security forbids making the database public or sending the data over the internet. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a VPC connection in Amazon Quick so that it reaches the database over a private network path" }
+  - { id: b, text: "Make the DB instance public and allow the Quick IP addresses in its security group" }
+  - { id: c, text: "Export the database to CSV files each day and upload them to Quick by hand" }
+  - { id: d, text: "Place an internet-facing load balancer in front of the database" }
+correct:
+  - "a"
+explanation: "A VPC connection lets Quick reach data that is available only inside a VPC, over a private network path that stays off the public internet. Quick adds network interfaces in the VPC, so route tables, network ACLs and security groups apply."
+whyWrong:
+  b: "A public instance exposes the database to the internet, which the policy forbids."
+  c: "Daily CSV exports add manual work, leave the dashboards stale, and move the data outside the controlled path."
+  d: "A load balancer facing the internet would also put the database on a public path, and a load balancer is not a way to publish a database to Quick."
+sources:
+  - "https://docs.aws.amazon.com/quicksight/latest/user/vpc-creating-a-connection-in-quicksight.html"
+tags:
+  - "quick"
+  - "vpc"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

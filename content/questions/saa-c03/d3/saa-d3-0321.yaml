@@ -1,0 +1,37 @@
+id: "saa-d3-0321"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s1"
+services:
+  - "Amazon S3"
+  - "AWS Organizations"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company with 80 accounts in AWS Organizations keeps shared datasets in one Amazon S3 bucket. Only principals from accounts in the organization may read the bucket, and new accounts that join the organization must get access without a change to the policy. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Add a bucket policy that allows s3:GetObject when the aws:PrincipalOrgID condition key matches the organization ID" }
+  - { id: b, text: "List the 80 account IDs as principals in the bucket policy and add each new account when it joins" }
+  - { id: c, text: "Turn on S3 Block Public Access and share the bucket with a presigned URL for each account" }
+  - { id: d, text: "Create an IAM user in the bucket's account for every employee in the organization" }
+correct:
+  - "a"
+explanation: "The aws:PrincipalOrgID condition key matches the ID of the organization of the requesting principal. A bucket policy that uses it gives access to every account in the organization, including accounts that join later, with no change to the policy."
+whyWrong:
+  b: "Listing account IDs means the policy must be edited every time an account joins or leaves, and a long list is hard to maintain."
+  c: "Presigned URLs give time-limited access to one object. They are not a way to give organization accounts standing access to a bucket."
+  d: "Creating an IAM user for every employee adds many identities to manage and does not use the organization to grant access."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html"
+  - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+tags:
+  - "s3"
+  - "organizations"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

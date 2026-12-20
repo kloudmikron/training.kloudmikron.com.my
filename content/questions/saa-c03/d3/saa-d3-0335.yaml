@@ -1,0 +1,36 @@
+id: "saa-d3-0335"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s7"
+services:
+  - "Amazon Athena"
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An analyst runs an Amazon Athena SELECT query and needs the result written to Amazon S3 as Apache Parquet files for another team. The analyst does not want to create a table. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Wrap the SELECT query in an Athena UNLOAD statement that specifies Parquet" }
+  - { id: b, text: "Run the query and download the CSV result, then convert it by hand" }
+  - { id: c, text: "Use CREATE TABLE AS SELECT and leave the new table in the catalog" }
+  - { id: d, text: "Turn on S3 Select for the destination bucket" }
+correct:
+  - "a"
+explanation: "UNLOAD writes the results of a SELECT query to the specified data format, including Apache Parquet. It is useful when the output is needed in a format other than CSV but no table is wanted."
+whyWrong:
+  b: "CSV is the only output format of a plain SELECT, so this needs a manual conversion step that UNLOAD avoids."
+  c: "CTAS can write Parquet, but it creates a table, which the analyst does not want."
+  d: "S3 Select reads parts of an object. It does not convert query results to Parquet."
+sources:
+  - "https://docs.aws.amazon.com/athena/latest/ug/unload.html"
+tags:
+  - "athena"
+  - "unload"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

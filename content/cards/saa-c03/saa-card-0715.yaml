@@ -1,0 +1,22 @@
+id: "saa-card-0715"
+deck: "SAA-C03/d3/Amazon VPC"
+bullet: "3.4.s2"
+type: "scenario"
+front: "A client wants private subnets in three Availability Zones to reach the internet and stay up if one zone fails. How should it place NAT gateways?"
+back: "Put one NAT gateway in a public subnet of each zone, and route each private subnet to the gateway in its own zone."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-scenarios.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+compares: []
+alternatives:
+  - answer: "One shared NAT gateway"
+    note: "Costs less, but if its zone fails the other zones lose internet access."
+    source: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

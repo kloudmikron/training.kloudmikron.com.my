@@ -2,8 +2,8 @@ id: saa-card-0697
 deck: "SAA-C03/d3/Amazon ElastiCache"
 bullet: "3.3.s5"
 type: cloze
-front: "With {{c1::lazy loading}}, data is added to the cache only when it is requested and was not found there."
-back: "Lazy loading. Only requested data is cached, but stale data can remain until it expires."
+front: "To cache only the data that is actually requested, use the {{c1::lazy loading}} strategy."
+back: "Lazy loading. Data is cached on a miss, but stale data can remain until it expires."
 hint: null
 services: ["Amazon ElastiCache"]
 sources: ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"]

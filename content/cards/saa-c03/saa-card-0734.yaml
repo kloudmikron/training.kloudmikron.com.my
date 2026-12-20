@@ -1,0 +1,22 @@
+id: "saa-card-0734"
+deck: "SAA-C03/d3/Amazon S3"
+bullet: "3.5.k5"
+type: "scenario"
+front: "A client must keep every uploaded S3 object encrypted with its own KMS key and see each key use in the audit log. What should it set?"
+back: "Server-side encryption with AWS KMS keys (SSE-KMS) as the bucket default. KMS calls are logged in AWS CloudTrail."
+hint: null
+services:
+  - "Amazon S3"
+  - "AWS KMS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+compares: []
+alternatives:
+  - answer: "SSE-S3 default encryption"
+    note: "Easiest, but the keys are owned by S3 and the client gets no key policy control."
+    source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

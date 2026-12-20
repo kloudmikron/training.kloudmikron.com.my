@@ -1,0 +1,18 @@
+id: "saa-card-0730"
+deck: "SAA-C03/d3/AWS Storage Gateway"
+bullet: "3.5.k3"
+type: "cloze"
+front: "To give a data center block storage with a local cache and snapshots stored in AWS, deploy a {{c1::Volume Gateway}}."
+back: "A Volume Gateway. It presents iSCSI volumes and backs them up as Amazon EBS snapshots."
+hint: null
+services:
+  - "AWS Storage Gateway"
+sources:
+  - "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

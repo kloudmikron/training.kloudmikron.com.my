@@ -1,0 +1,18 @@
+id: "saa-card-0733"
+deck: "SAA-C03/d3/AWS Glue"
+bullet: "3.5.k4"
+type: "cloze"
+front: "To catalog the schema of a Kinesis or Kafka stream and check new versions, store schemas in the {{c1::Glue Schema Registry}}."
+back: "The AWS Glue Schema Registry. It versions schemas and can reject incompatible changes."
+hint: null
+services:
+  - "AWS Glue"
+sources:
+  - "https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

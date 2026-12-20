@@ -1,18 +1,20 @@
 id: saa-card-0512
-deck: "SAA-C03/d1/Amazon VPC"
-bullet: "1.2.s2"
+deck: SAA-C03/d1/Amazon VPC
+bullet: 1.2.s2
 type: scenario
-front: "A client's database tier must accept connections only from its application tier, even as application instances are added and replaced. What should the database security group's inbound rule use as its source?"
-back: "The application tier's security group. A rule that references a security group applies to every instance in that group, so new and replacement application instances are covered without editing the rule."
+front: A client's database tier must accept connections only from its application tier, even as application instances are added and replaced. What should the database security group's inbound rule use as its source?
+back: The application tier's security group. A rule that references a security group applies to every instance in that group, so new and replacement application instances are covered without editing the rule.
 hint: null
-services: ["Amazon VPC"]
-sources: ["https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"]
+services:
+  - Amazon VPC
+sources:
+  - https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
 compares: []
 alternatives:
-  - answer: "The CIDR block of the application subnets"
-    note: "Simple, but it allows every resource in those subnets, not only the application tier, and it ties the rule to the subnet layout."
-    source: "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
-status: draft
+  - answer: The CIDR block of the application subnets
+    note: Simple, but it allows every resource in those subnets, not only the application tier, and it ties the rule to the subnet layout.
+    source: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

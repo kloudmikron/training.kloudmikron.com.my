@@ -1,0 +1,19 @@
+id: "saa-card-0759"
+deck: "SAA-C03/d3/Amazon Redshift"
+bullet: "3.5.s7"
+type: "cloze"
+front: "To write a Redshift query result to S3 as Parquet files, run {{c1::UNLOAD}} in SQL."
+back: "UNLOAD. It writes query results to S3 as text, JSON or Parquet files."
+hint: null
+services:
+  - "Amazon Redshift"
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

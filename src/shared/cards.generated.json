@@ -3600,7 +3600,9 @@
    "back": "Amazon Elastic File System (Amazon EFS). It is a shared Network File System (NFS) file system for Linux that grows and shrinks as files are added and removed.",
    "hint": null,
    "sources": [
-    "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html"
+    "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html",
+    "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
    ],
    "alternatives": [
     {
@@ -3612,6 +3614,11 @@
      "answer": "Mountpoint for Amazon S3",
      "note": "Cheap object storage mounted as files, but not full file system behaviour.",
      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html"
+    },
+    {
+     "answer": "Amazon S3 Files",
+     "note": "A shared file system over data that already lives in an S3 bucket, mounted over NFS from compute such as EC2; EFS fits when the data is not in S3.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html"
     }
    ]
   },
@@ -13162,8 +13169,8 @@
    "services": [
     "Amazon API Gateway"
    ],
-   "type": "scenario",
-   "front": "A client's REST API on Amazon API Gateway receives many malformed requests that are missing required parameters or send invalid JSON. It wants these rejected before the backend is called. What should it enable?",
+   "type": "basic",
+   "front": "Reject malformed requests before they reach the backend of an Amazon API Gateway REST API. Request validation on the API methods or validation code in the backend?",
    "back": "Request validation on the API methods, with required parameters and a JSON schema for the body. API Gateway returns a 400 error for an invalid request and does not call the backend.",
    "hint": null,
    "sources": [
@@ -13505,8 +13512,8 @@
     "AWS Systems Manager",
     "Amazon EC2"
    ],
-   "type": "scenario",
-   "front": "A client's administrators need a shell on EC2 instances in a private subnet, with no inbound ports open, no key pairs to manage and a log of each session. What should it use?",
+   "type": "basic",
+   "front": "Administrators need a shell on private EC2 instances with no inbound ports, no key pairs and a session log. Session Manager or a bastion host with SSH?",
    "back": "AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs.",
    "hint": null,
    "sources": [
@@ -13521,8 +13528,8 @@
    "services": [
     "Amazon RDS"
    ],
-   "type": "scenario",
-   "front": "A client's application tier opens so many connections that its Amazon RDS database runs short of connections during spikes. The client wants a managed way to pool and share them. What should it add?",
+   "type": "basic",
+   "front": "A client wants a managed way to pool and share connections to its Amazon RDS database. Amazon RDS Proxy or a connection pool inside each application?",
    "back": "Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections.",
    "hint": null,
    "sources": [
@@ -13575,8 +13582,8 @@
    "services": [
     "AWS Lambda"
    ],
-   "type": "scenario",
-   "front": "A client has twenty AWS Lambda functions that all use the same large third-party library and shared helper code. It wants to avoid packaging them into every function. What should it use?",
+   "type": "basic",
+   "front": "Twenty Lambda functions share one large library and helper code, and the client wants to avoid packaging it in each function. A Lambda layer or a larger deployment package per function?",
    "back": "A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version.",
    "hint": null,
    "sources": [
@@ -13613,8 +13620,8 @@
    "services": [
     "Amazon FSx"
    ],
-   "type": "scenario",
-   "front": "A client has Windows and Linux servers that must share the same data, with the Windows servers using SMB and the Linux servers using NFS. What should it use?",
+   "type": "basic",
+   "front": "Windows servers must reach the same data over SMB and Linux servers over NFS. Amazon FSx for NetApp ONTAP or Amazon FSx for Windows File Server?",
    "back": "Amazon FSx for NetApp ONTAP. It supports NFS, SMB and iSCSI on the same file system.",
    "hint": null,
    "sources": [
@@ -13905,8 +13912,8 @@
    "services": [
     "Amazon S3"
    ],
-   "type": "scenario",
-   "front": "A client's application makes many small, frequent requests to Amazon S3 and needs consistent single-digit millisecond latency. Which S3 storage class should it use?",
+   "type": "basic",
+   "front": "Many small, frequent S3 requests need consistent single-digit millisecond latency. S3 Express One Zone or S3 Standard?",
    "back": "S3 Express One Zone. It stores data in one Availability Zone in a directory bucket and is built for single-digit millisecond access.",
    "hint": null,
    "sources": [
@@ -14913,6 +14920,22 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0663",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "cloze",
+   "front": "To cut latency for users in one geography, run the workload in the {{c1::AWS Region}} closest to them.",
+   "back": "Region. Regions are separate geographic areas, each with multiple isolated Availability Zones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0667",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -15036,6 +15059,109 @@
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/creating-elasticache-cluster-with-RDS-settings.html"
    ],
    "alternatives": []
+  },
+  {
+   "id": "saa-card-0708",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "A client needs a load balancer that keeps the original client IP address on a TCP connection. Network Load Balancer or Classic Load Balancer?",
+   "back": "Network Load Balancer. It can pass the client address to targets, and it is built for TCP traffic at very high rates.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0711",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "cloze",
+   "front": "To bundle several Direct Connect connections at one location into a single logical link, create a {{c1::link aggregation group}}.",
+   "back": "A link aggregation group. It combines connections of the same speed with the Link Aggregation Control Protocol.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0717",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "On-premises servers must resolve names in a private hosted zone. Resolver inbound endpoint or outbound endpoint?",
+   "back": "An inbound endpoint. On-premises DNS servers forward queries to it, and the VPC Resolver answers them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-inbound-queries.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0725",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Athena"
+   ],
+   "type": "cloze",
+   "front": "To limit what each team can spend on Athena queries, put the teams in separate {{c1::workgroups}} with data usage limits.",
+   "back": "Workgroups. Each one has its own settings, and query data limits can stop or alert on a team's usage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0738",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "basic",
+   "front": "A shard in a Kinesis stream is overloaded by one device. Choose a partition key with a few values, or with many different values?",
+   "back": "Many different values. A high-cardinality key spreads records evenly over shards; a key with few values creates hot shards.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-producers.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0740",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon MSK"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon MSK topics must keep months of data, but broker storage for it is costly. What can it turn on?",
+   "back": "MSK tiered storage. Older data moves to a lower-cost storage tier, while recent data stays on the brokers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/msk/latest/developerguide/msk-tiered-storage.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Add larger broker volumes",
+     "note": "Simple, but every broker pays for the extra storage all the time.",
+     "source": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-update-storage.html"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,37 @@
+id: "saa-d3-0293"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s2"
+services:
+  - "Amazon Route 53"
+  - "AWS Direct Connect"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an application in a VPC and uses AWS Direct Connect to reach its data center. Instances in the VPC must resolve names such as db.corp.example.com, which are served by DNS servers in the data center. The company wants a managed solution. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a Route 53 Resolver outbound endpoint and a forwarding rule for corp.example.com that points to the data center DNS servers" }
+  - { id: b, text: "Create a Route 53 Resolver inbound endpoint and configure the data center DNS servers to forward queries to it" }
+  - { id: c, text: "Create a public hosted zone for corp.example.com and add the data center addresses" }
+  - { id: d, text: "Edit the hosts file on each instance to list the data center names and addresses" }
+correct:
+  - "a"
+explanation: "A Route 53 Resolver outbound endpoint sends queries from a VPC to DNS servers on the network side. A forwarding rule for the domain tells the Resolver to send those queries to the data center servers, over the Direct Connect link."
+whyWrong:
+  b: "An inbound endpoint lets DNS servers in the data center send queries into the VPC. The need here is the other direction, from the VPC to the data center."
+  c: "A public hosted zone makes the names resolvable on the internet and would expose internal addresses. It also would not use the data center servers."
+  d: "Hosts files must be updated on every instance each time a name changes, which is the operational work a managed resolver avoids."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html"
+tags:
+  - "hybrid-dns"
+  - "route53-resolver"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

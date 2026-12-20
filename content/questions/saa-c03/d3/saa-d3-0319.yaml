@@ -1,0 +1,36 @@
+id: "saa-d3-0319"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.5"
+bullet: "3.5.s1"
+services:
+  - "AWS Lake Formation"
+  - "AWS RAM"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's data lake is in one AWS account and is managed with AWS Lake Formation. An analytics team in a second account must query selected tables in the data lake with Amazon Athena. The company wants to grant access without copying the data. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Grant Lake Formation permissions on the tables to the second account, and have the second account create resource links to them" }
+  - { id: b, text: "Copy the tables to an Amazon S3 bucket in the second account every night" }
+  - { id: c, text: "Make the S3 bucket public and give the second account the bucket URL" }
+  - { id: d, text: "Create IAM users in the data lake account for each analyst in the second account" }
+correct:
+  - "a"
+explanation: "Lake Formation can share Data Catalog resources with another account. The second account's administrator creates resource links to the shared tables, and the team can query them with Athena while the data stays in the data lake account."
+whyWrong:
+  b: "A nightly copy duplicates the data, adds storage cost, and leaves the copy out of date between runs."
+  c: "A public bucket exposes the data to everyone on the internet, which is not a way to share selected tables."
+  d: "IAM users for analysts of another account add many identities to manage and do not use Lake Formation's table permissions."
+sources:
+  - "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html"
+tags:
+  - "lake-formation"
+  - "cross-account"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

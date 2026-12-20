@@ -1,0 +1,36 @@
+id: "saa-d3-0288"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.k4"
+services:
+  - "AWS Direct Connect"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company needs a private, dedicated link from its office to AWS. The link needs only about 200 Mbps of bandwidth, and the office is near an AWS Direct Connect location where the company has no network equipment. The company wants the LOWEST cost for a dedicated connection that meets the need. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Order a hosted connection from an AWS Direct Connect Delivery Partner at the needed speed" }
+  - { id: b, text: "Order a dedicated Direct Connect connection at 1 Gbps and use only part of it" }
+  - { id: c, text: "Order a dedicated Direct Connect connection at 200 Mbps from the AWS console" }
+  - { id: d, text: "Order two dedicated Direct Connect connections at 100 Mbps and bundle them in a link aggregation group" }
+correct:
+  - "a"
+explanation: "A hosted connection is provisioned by an AWS Direct Connect Delivery Partner. Hosted connections are offered in speeds lower than 1 Gbps, so the company can pay for about the bandwidth it needs and the partner supplies the equipment at the location."
+whyWrong:
+  b: "A 1 Gbps dedicated connection works, but it pays for five times the needed speed and the company would need its own equipment at the location."
+  c: "Dedicated connections start at 1 Gbps, so a 200 Mbps dedicated connection cannot be ordered."
+  d: "Dedicated connections are not offered below 1 Gbps, so a link aggregation group cannot be built from 100 Mbps connections."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithConnections.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+tags:
+  - "direct-connect"
+  - "hosted-connection"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,21 @@
+id: "saa-card-0756"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.s6"
+type: "scenario"
+front: "Records already flow through a Kinesis data stream, and the client now also needs them in S3 without writing a consumer. What should it add?"
+back: "A Firehose stream that uses the data stream as its source and S3 as its destination."
+hint: null
+services:
+  - "Amazon Kinesis"
+sources:
+  - "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-kinesis-streams.html"
+compares: []
+alternatives:
+  - answer: "A custom consumer application that writes to S3"
+    note: "Full control over the output, but the client builds, runs and scales the consumer."
+    source: "https://docs.aws.amazon.com/streams/latest/dev/building-consumers.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

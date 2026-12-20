@@ -1,0 +1,36 @@
+id: "saa-d4-0237"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s1"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company uploads large files to Amazon S3 by multipart upload. Some uploads fail and leave parts behind that nobody ever completes. The company sees storage charges for these parts and wants to remove them automatically with the LEAST operational overhead. Which solution meets these requirements?"
+options:
+  - { id: a, text: "List and delete incomplete uploads by hand each month" }
+  - { id: b, text: "Create an S3 Lifecycle rule with the AbortIncompleteMultipartUpload action" }
+  - { id: c, text: "Move the bucket to S3 Glacier Deep Archive" }
+  - { id: d, text: "Turn on S3 Versioning" }
+correct:
+  - "b"
+explanation: "A lifecycle rule with the AbortIncompleteMultipartUpload action ends uploads that are not completed within a set number of days and removes their parts, which AWS recommends to minimize storage cost."
+whyWrong:
+  a: "Manual cleanup is operational work that a lifecycle rule does automatically."
+  c: "Moving the bucket does not remove the parts, and an archive class adds restore steps."
+  d: "Versioning keeps more data, and does not abort uploads."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+tags:
+  - "s3"
+  - "multipart"
+  - "lifecycle"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

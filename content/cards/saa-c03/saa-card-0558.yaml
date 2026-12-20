@@ -1,16 +1,18 @@
 id: saa-card-0558
-deck: "SAA-C03/d2/Amazon RDS"
-bullet: "2.1.k10"
-type: scenario
-front: "A client's application tier opens so many connections that its Amazon RDS database runs short of connections during spikes. The client wants a managed way to pool and share them. What should it add?"
-back: "Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections."
+deck: SAA-C03/d2/Amazon RDS
+bullet: 2.1.k10
+type: basic
+front: A client wants a managed way to pool and share connections to its Amazon RDS database. Amazon RDS Proxy or a connection pool inside each application?
+back: Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections.
 hint: null
-services: ["Amazon RDS"]
-sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"]
+services:
+  - Amazon RDS
+sources:
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
 compares: []
 alternatives: []
-status: published
+status: "published"
 author: quill
-reviewer: verity
+reviewer: "verity"
 createdAt: 2026-12-19
-reviewedAt: 2026-12-20
+reviewedAt: "2026-12-20"

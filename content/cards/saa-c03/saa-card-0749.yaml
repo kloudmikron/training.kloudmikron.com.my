@@ -1,0 +1,20 @@
+id: "saa-card-0749"
+deck: "SAA-C03/d3/AWS DataSync"
+bullet: "3.5.s3"
+type: "basic"
+front: "A client must copy data from another cloud provider's object storage into S3 on a schedule. DataSync or Transfer Family?"
+back: "DataSync. It supports transfers between other cloud storage and Amazon S3; Transfer Family serves SFTP, FTPS and similar protocols."
+hint: null
+services:
+  - "AWS DataSync"
+  - "AWS Transfer Family"
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/working-with-locations.html"
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

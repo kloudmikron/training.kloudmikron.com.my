@@ -1,0 +1,21 @@
+id: "saa-card-0748"
+deck: "SAA-C03/d3/AWS DataSync"
+bullet: "3.5.s3"
+type: "scenario"
+front: "A client's nightly DataSync copy fills the office internet link and slows staff. How can it cap the copy's network use?"
+back: "Set a bandwidth limit on the DataSync task. The limit can also be changed for a running task execution."
+hint: null
+services:
+  - "AWS DataSync"
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/configure-bandwidth.html"
+compares: []
+alternatives:
+  - answer: "Leave the task on Use available bandwidth"
+    note: "Finishes fastest, but each execution can use all of the network bandwidth."
+    source: "https://docs.aws.amazon.com/datasync/latest/userguide/configure-bandwidth.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

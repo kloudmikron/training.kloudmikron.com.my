@@ -1,15 +1,18 @@
 id: saa-card-0651
-deck: "SAA-C03/d3/Amazon ECS"
-bullet: "3.2.k6"
+deck: SAA-C03/d3/Amazon ECS
+bullet: 3.2.k6
 type: basic
-front: "A client's containerized web application must keep its tasks running, replace failed tasks and register them with a load balancer. Should it run Amazon ECS standalone tasks or an ECS service?"
-back: "An ECS service. It keeps the desired number of tasks running, replaces tasks that fail and can run them behind a load balancer. Standalone tasks suit work that runs and then stops, such as a batch process."
+front: A client's containerized web application must keep its tasks running, replace failed tasks and register them with a load balancer. Should it run Amazon ECS standalone tasks or an ECS service?
+back: An ECS service. It keeps the desired number of tasks running, replaces tasks that fail and can run them behind a load balancer. Standalone tasks suit work that runs and then stops, such as a batch process.
 hint: null
-services: ["Amazon ECS"]
-sources: ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html", "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/standalone-tasks.html"]
+services:
+  - Amazon ECS
+sources:
+  - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html
+  - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/standalone-tasks.html
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

@@ -1,0 +1,36 @@
+id: "saa-d3-0291"
+exam: "SAA-C03"
+domain: "d3"
+task: "3.4"
+bullet: "3.4.s1"
+services:
+  - "AWS Transit Gateway"
+  - "AWS Network Firewall"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses a transit gateway to connect many VPCs. All traffic between the VPCs must be inspected by a firewall in a central inspection VPC. After the company placed firewall instances in two Availability Zones, some return traffic for a flow arrived in a different Availability Zone than the request and was dropped. Which change fixes this?"
+options:
+  - { id: a, text: "Turn on appliance mode for the transit gateway attachment of the inspection VPC" }
+  - { id: b, text: "Create a separate transit gateway for each Availability Zone" }
+  - { id: c, text: "Replace the transit gateway with VPC peering connections to the inspection VPC" }
+  - { id: d, text: "Disable the default route table propagation on the transit gateway" }
+correct:
+  - "a"
+explanation: "Appliance mode on a VPC attachment keeps traffic for a flow on the same appliance and Availability Zone for the life of the flow. That is needed when stateful appliances, such as firewalls, in more than one Availability Zone must see both directions of a flow."
+whyWrong:
+  b: "Separate transit gateways for each zone add cost and routing work, and they do not keep both directions of a flow on the same appliance."
+  c: "VPC peering does not support routing through an inspection VPC for traffic from other VPCs, so central inspection would not work."
+  d: "Turning off propagation changes which routes are in the route table. It does not make a flow use the same zone in both directions."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-appliance-scenario.html"
+tags:
+  - "transit-gateway"
+  - "inspection"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

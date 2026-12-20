@@ -1,0 +1,20 @@
+id: "saa-card-0741"
+deck: "SAA-C03/d3/Amazon Kinesis"
+bullet: "3.5.k7"
+type: "basic"
+front: "Several apps must read the same events in order and replay them later. Kinesis Data Streams or an SQS standard queue?"
+back: "Kinesis Data Streams. It keeps ordered records for a retention period; an SQS message is removed once processed."
+hint: null
+services:
+  - "Amazon Kinesis"
+  - "Amazon SQS"
+sources:
+  - "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+  - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

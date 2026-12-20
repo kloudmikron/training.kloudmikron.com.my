@@ -1,0 +1,18 @@
+id: "saa-card-0711"
+deck: "SAA-C03/d3/AWS Direct Connect"
+bullet: "3.4.k4"
+type: "cloze"
+front: "To bundle several Direct Connect connections at one location into a single logical link, create a {{c1::link aggregation group}}."
+back: "A link aggregation group. It combines connections of the same speed with the Link Aggregation Control Protocol."
+hint: null
+services:
+  - "AWS Direct Connect"
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

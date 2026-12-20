@@ -9,7 +9,7 @@ services: ["Amazon API Gateway"]
 sources: ["https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html", "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"]
 compares: []
 alternatives: []
-status: draft
+status: retired
 author: quill
 reviewer: null
 createdAt: 2026-12-19

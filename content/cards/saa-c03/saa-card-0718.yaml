@@ -1,0 +1,22 @@
+id: "saa-card-0718"
+deck: "SAA-C03/d3/Amazon EC2"
+bullet: "3.4.s3"
+type: "scenario"
+front: "A client wants EC2 compute inside a mobile carrier network for 5G game clients. Which AWS infrastructure offering fits?"
+back: "AWS Wavelength Zones, which embed AWS compute in communications service provider networks close to 5G devices."
+hint: null
+services:
+  - "AWS Wavelength"
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+compares: []
+alternatives:
+  - answer: "An AWS Local Zone"
+    note: "Near a large city and open to everyone, but it is not inside the carrier network."
+    source: "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

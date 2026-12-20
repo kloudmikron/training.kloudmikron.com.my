@@ -1,0 +1,18 @@
+id: "saa-card-0771"
+deck: "SAA-C03/d4/AWS DataSync"
+bullet: "4.1.s3"
+type: "basic"
+front: "A client must copy an NFS share to S3 every week with verification. DataSync scheduled task or hand-written script?"
+back: "A DataSync scheduled task. It transfers data between storage systems and verifies it, with no code to maintain."
+hint: null
+services:
+  - "AWS DataSync"
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

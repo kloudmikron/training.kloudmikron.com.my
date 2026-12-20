@@ -1,0 +1,20 @@
+id: "saa-card-0743"
+deck: "SAA-C03/d3/Amazon Macie"
+bullet: "3.5.s1"
+type: "basic"
+front: "A client must find personal data stored inside S3 objects. Macie or GuardDuty?"
+back: "Macie. It scans object contents for sensitive data; GuardDuty detects suspicious activity."
+hint: null
+services:
+  - "Amazon Macie"
+  - "Amazon GuardDuty"
+sources:
+  - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  - "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

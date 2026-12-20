@@ -1,0 +1,19 @@
+id: "saa-card-0765"
+deck: "SAA-C03/d4/AWS Transfer Family"
+bullet: "4.1.k8"
+type: "basic"
+front: "Partners must send files over SFTP into Amazon S3 with no servers to run. Transfer Family or DataSync?"
+back: "Transfer Family. It offers managed SFTP, FTPS, FTP and AS2 endpoints in front of S3 or EFS."
+hint: null
+services:
+  - "AWS Transfer Family"
+  - "AWS DataSync"
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

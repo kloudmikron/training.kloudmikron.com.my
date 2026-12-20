@@ -1,0 +1,35 @@
+id: "saa-d4-0239"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s3"
+services:
+  - "AWS DataSync"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company must copy 15 TB from an on-premises NFS server to Amazon S3 each week and wants transfers that are scheduled, verified and need no custom code. Which solution meets these requirements at the LOWEST operational overhead?"
+options:
+  - { id: a, text: "AWS DataSync agent with a scheduled task to S3" }
+  - { id: b, text: "A script that uses scp to copy to an EC2 instance, then syncs to S3" }
+  - { id: c, text: "An AWS Transfer Family SFTP server that the NFS server uploads to" }
+  - { id: d, text: "A manual upload through the S3 console" }
+correct:
+  - "a"
+explanation: "DataSync moves data between on-premises storage and AWS storage services such as Amazon S3. A task can be scheduled and verifies the transferred data, so no custom code is needed."
+whyWrong:
+  b: "A script and an intermediate instance add things to write, run and fix, and verification is the company's job."
+  c: "Transfer Family gives partners SFTP access. Making the NFS server act as a client adds a custom step."
+  d: "A manual console upload does not repeat on a schedule and is impractical for 15 TB."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+tags:
+  - "datasync"
+  - "migration"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

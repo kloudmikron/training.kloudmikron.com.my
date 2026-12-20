@@ -1,0 +1,18 @@
+id: "saa-card-0716"
+deck: "SAA-C03/d3/AWS PrivateLink"
+bullet: "3.4.s2"
+type: "cloze"
+front: "To let applications keep using the default service DNS name through an interface endpoint, turn on {{c1::private DNS}} for the endpoint."
+back: "Private DNS. The public name then resolves to the private addresses of the endpoint inside the VPC."
+hint: null
+services:
+  - "AWS PrivateLink"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/privatelink/manage-dns-names.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

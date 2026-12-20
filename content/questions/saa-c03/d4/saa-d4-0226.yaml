@@ -1,0 +1,35 @@
+id: "saa-d4-0226"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.k1"
+services:
+  - "Amazon S3"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company shares a large dataset in an Amazon S3 bucket with a partner. The company wants the partner to pay for the requests and the data download, and the company will keep paying only for what it must. Which statement describes what the company still pays after it turns on Requester Pays?"
+options:
+  - { id: a, text: "Nothing, because the partner pays all costs of the bucket" }
+  - { id: b, text: "The cost of storing the data in the bucket" }
+  - { id: c, text: "The cost of the partner's requests but not the data download" }
+  - { id: d, text: "The cost of requests that arrive without authentication" }
+correct:
+  - "b"
+explanation: "With Requester Pays, the requester pays for the request and the data download. The bucket owner always pays for storing the data. Requester Pays buckets also do not allow anonymous access, so every request is authenticated."
+whyWrong:
+  a: "The bucket owner always pays the cost of storing the data, even with Requester Pays turned on."
+  c: "The requester pays for both the request and the data download, so the owner pays neither."
+  d: "Anonymous access is not allowed on a Requester Pays bucket, so there are no unauthenticated requests to pay for."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+tags:
+  - "s3"
+  - "requester-pays"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

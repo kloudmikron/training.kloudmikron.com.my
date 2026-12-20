@@ -13788,6 +13788,49 @@
    ]
   },
   {
+   "id": "saa-d2-0242",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "task": "2.1",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "single",
+   "stem": "A company runs a Linux batch-processing application on Amazon EC2 instances that all run in one Availability Zone. The instances must share a POSIX file system for intermediate files that the jobs can re-create at any time. The company wants the LOWEST storage cost and does not need the data to survive the loss of the Availability Zone. Which storage solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An Amazon EFS file system that uses the One Zone storage classes"
+    },
+    {
+     "id": "b",
+     "text": "An Amazon EFS file system that uses the Standard storage classes"
+    },
+    {
+     "id": "c",
+     "text": "An Amazon EBS General Purpose SSD (gp3) volume attached to every instance"
+    },
+    {
+     "id": "d",
+     "text": "Amazon EC2 instance store volumes on each instance, with the instances copying files to each other"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon EFS is a shared network file system that many Linux instances can mount at once. The One Zone storage classes store data redundantly within a single Availability Zone, which fits files that can be re-created and cost less than storing data across multiple zones. The company needs no multi-zone resilience, so One Zone meets the sharing need at the lowest cost.",
+   "whyWrong": {
+    "b": "The Standard storage classes keep data across multiple Availability Zones. The company does not need that resilience, so this option costs more than it has to.",
+    "c": "A gp3 volume cannot be attached to more than one instance. Multi-Attach works only on Provisioned IOPS SSD volumes, so the instances could not share it.",
+    "d": "An instance store volume is local to one instance and its data lasts only for the life of that instance. It is not a shared file system, so the jobs would need their own copy logic."
+   },
+   "sources": [
+    "https://aws.amazon.com/efs/faq/",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+   ]
+  },
+  {
    "id": "saa-d2-0243",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -21900,6 +21943,47 @@
    ]
   },
   {
+   "id": "saa-d3-0240",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company is moving session data to Amazon DynamoDB in a single AWS Region. The architecture review requires that the data survive the failure of one Availability Zone. The company wants the LEAST operational overhead. Which action meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a global table with a replica in a second Region"
+    },
+    {
+     "id": "b",
+     "text": "Create a second table in another Availability Zone and have the application write every new item to both tables itself"
+    },
+    {
+     "id": "c",
+     "text": "Deploy a DynamoDB Accelerator (DAX) cluster with nodes in two Availability Zones"
+    },
+    {
+     "id": "d",
+     "text": "Create a standard table with no extra replication configuration"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "By default, DynamoDB replicates table data across multiple Availability Zones in a Region, so a single-zone failure needs no extra configuration. Global tables are for multi-Region needs.",
+   "whyWrong": {
+    "a": "A global table adds a second Region, extra cost and write replication. Availability Zone resilience does not need it.",
+    "b": "DynamoDB tables are not placed in a chosen Availability Zone. This design adds code and cost for something the service already does.",
+    "c": "DAX is an in-memory cache for reads. It does not provide durable storage of the table data."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+   ]
+  },
+  {
    "id": "saa-d3-0241",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -22937,6 +23021,1013 @@
    "sources": [
     "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-basics.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0283",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "Elastic Load Balancing (ELB)",
+    "Amazon ECS"
+   ],
+   "type": "single",
+   "stem": "A company runs microservices on Amazon ECS that call each other with gRPC over HTTP/2. The company wants to put a load balancer in front of one service so that it can route the gRPC requests and run health checks that understand gRPC. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An Application Load Balancer with a target group whose protocol version is gRPC"
+    },
+    {
+     "id": "b",
+     "text": "A Network Load Balancer with a target group whose protocol is UDP"
+    },
+    {
+     "id": "c",
+     "text": "A Gateway Load Balancer with a target group whose protocol is GENEVE"
+    },
+    {
+     "id": "d",
+     "text": "A Classic Load Balancer with a TCP listener on the gRPC port"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "An Application Load Balancer supports gRPC as a protocol version of a target group. It can route gRPC requests to the targets and run gRPC health checks, so the service gets request-level load balancing.",
+   "whyWrong": {
+    "b": "A UDP target group is for connectionless traffic. gRPC runs over HTTP/2 on TCP, and a Network Load Balancer does not understand gRPC requests or health checks.",
+    "c": "A Gateway Load Balancer sends traffic to virtual appliances over GENEVE. It is not used to balance requests across application services.",
+    "d": "A Classic Load Balancer passes TCP traffic and does not route gRPC requests or run gRPC health checks."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0289",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "AWS Transit Gateway"
+   ],
+   "type": "single",
+   "stem": "A company has VPCs in two AWS Regions. Each Region already has a transit gateway that connects its VPCs. The VPCs in the two Regions must now communicate with private IP addresses, and the traffic must not use the public internet. Which solution meets these requirements with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a transit gateway peering attachment between the two transit gateways and add static routes"
+    },
+    {
+     "id": "b",
+     "text": "Create a Site-to-Site VPN connection between the two transit gateways over the internet"
+    },
+    {
+     "id": "c",
+     "text": "Create a VPC peering connection between every pair of VPCs in the two Regions"
+    },
+    {
+     "id": "d",
+     "text": "Attach an internet gateway to each VPC and route cross-Region traffic through public IP addresses"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Transit gateways in different Regions can be peered. Traffic between peered transit gateways stays on the AWS global network and is encrypted, and static routes on each side direct traffic to the peer, so one attachment joins all the VPCs on both sides.",
+   "whyWrong": {
+    "b": "A VPN between the transit gateways would run over the internet and needs tunnels to be set up and managed, when peering is built in.",
+    "c": "A peering connection for every pair of VPCs grows as the number of VPCs grows and has no transitive routing, so it is much more to manage.",
+    "d": "Public IP addresses and internet gateways send the traffic over the public internet, which the company wants to avoid."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-peering.html",
+    "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0291",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "AWS Transit Gateway",
+    "AWS Network Firewall"
+   ],
+   "type": "single",
+   "stem": "A company uses a transit gateway to connect many VPCs. All traffic between the VPCs must be inspected by a firewall in a central inspection VPC. After the company placed firewall instances in two Availability Zones, some return traffic for a flow arrived in a different Availability Zone than the request and was dropped. Which change fixes this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on appliance mode for the transit gateway attachment of the inspection VPC"
+    },
+    {
+     "id": "b",
+     "text": "Create a separate transit gateway for each Availability Zone"
+    },
+    {
+     "id": "c",
+     "text": "Replace the transit gateway with VPC peering connections to the inspection VPC"
+    },
+    {
+     "id": "d",
+     "text": "Disable the default route table propagation on the transit gateway"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Appliance mode on a VPC attachment keeps traffic for a flow on the same appliance and Availability Zone for the life of the flow. That is needed when stateful appliances, such as firewalls, in more than one Availability Zone must see both directions of a flow.",
+   "whyWrong": {
+    "b": "Separate transit gateways for each zone add cost and routing work, and they do not keep both directions of a flow on the same appliance.",
+    "c": "VPC peering does not support routing through an inspection VPC for traffic from other VPCs, so central inspection would not work.",
+    "d": "Turning off propagation changes which routes are in the route table. It does not make a flow use the same zone in both directions."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-appliance-scenario.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0297",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs a tightly coupled weather simulation on a cluster of Amazon EC2 instances in one placement group. The nodes use Message Passing Interface (MPI) and need the lowest possible network latency and OS-bypass networking between nodes. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use instance types that support Elastic Fabric Adapter and enable it on the network interfaces of the nodes"
+    },
+    {
+     "id": "b",
+     "text": "Use enhanced networking with the Elastic Network Adapter and a larger instance size"
+    },
+    {
+     "id": "c",
+     "text": "Spread the nodes across three Availability Zones to avoid failures"
+    },
+    {
+     "id": "d",
+     "text": "Attach an additional Elastic IP address to every node"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Elastic Fabric Adapter is a network device for EC2 instances that runs high performance computing and machine learning applications at scale. It supports OS-bypass for MPI libraries, which gives lower and more consistent latency between nodes than standard networking.",
+   "whyWrong": {
+    "b": "Enhanced networking raises packet rates and lowers latency, but it does not give the OS-bypass capability of Elastic Fabric Adapter for MPI traffic.",
+    "c": "Spreading nodes across Availability Zones increases latency between them, which works against a tightly coupled workload.",
+    "d": "Elastic IP addresses are public addresses. They do not change the network latency between nodes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0309",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS Glue",
+    "Amazon MSK"
+   ],
+   "type": "single",
+   "stem": "A company's producers send events to Apache Kafka topics, and several teams change the event fields over time. Consumers have failed when a producer changed a field type. The company wants to check each new schema version for compatibility before it is used, with a managed service. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Register the schemas in the AWS Glue Schema Registry and set a compatibility mode"
+    },
+    {
+     "id": "b",
+     "text": "Store the schemas in an Amazon S3 bucket and have each team read them before deploying"
+    },
+    {
+     "id": "c",
+     "text": "Run an AWS Glue crawler on the topics to rediscover the schemas daily"
+    },
+    {
+     "id": "d",
+     "text": "Turn on versioning for the Amazon S3 bucket that holds the data files"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The AWS Glue Schema Registry stores schemas and their versions, and a compatibility mode rejects a new version that is not compatible with earlier ones. Producers and consumers can use it with Kafka and other streaming sources, so schema changes do not break consumers.",
+   "whyWrong": {
+    "b": "Files in S3 can hold schemas, but nothing checks compatibility when a team changes one. The teams would rely on a manual process.",
+    "c": "A crawler infers a schema from data after the fact. It does not stop a producer from sending an incompatible change.",
+    "d": "S3 versioning keeps object versions for recovery. It does not validate event schemas."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0310",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS Glue"
+   ],
+   "type": "single",
+   "stem": "A company runs a nightly pipeline in AWS Glue. An AWS Glue crawler must finish and update the Data Catalog before an ETL job starts, and a second job must start only after the first one succeeds. The company wants to define and monitor this sequence in one place. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Glue workflow with triggers that start the crawler and the jobs in order"
+    },
+    {
+     "id": "b",
+     "text": "Schedule the crawler and both jobs at fixed times, with generous gaps between them"
+    },
+    {
+     "id": "c",
+     "text": "Run the crawler and the jobs from three separate cron jobs on an Amazon EC2 instance"
+    },
+    {
+     "id": "d",
+     "text": "Create one AWS Glue job that waits for the other jobs by polling in a loop"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A Glue workflow groups crawlers, jobs and triggers into one entity. Triggers start each step when the previous one succeeds, and the workflow shows the run state of the whole sequence in one place.",
+   "whyWrong": {
+    "b": "Fixed times can start a job before the previous step finishes, if it runs long, and they leave idle gaps if it runs short. They do not track success.",
+    "c": "Cron jobs on an instance mean the company runs a server and writes the logic to track dependencies and failures.",
+    "d": "A polling job wastes compute while it waits and puts orchestration logic in code that must be maintained."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0316",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "Many small devices each send a 200-byte record several times a second to an Amazon Kinesis data stream. The stream has enough shards for the total data volume in bytes, but producers are throttled because each shard reaches its limit of 1,000 records per second. The company wants to fix this without adding shards. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use the Kinesis Producer Library with aggregation so that many user records are packed into each Kinesis record"
+    },
+    {
+     "id": "b",
+     "text": "Switch producers to send each record in a separate request with a longer timeout"
+    },
+    {
+     "id": "c",
+     "text": "Add an Amazon SQS queue between the devices and the stream"
+    },
+    {
+     "id": "d",
+     "text": "Change the storage class of the stream to Standard-Infrequent Access"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A shard accepts up to 1,000 records per second. The Kinesis Producer Library aggregation feature packs several user records into a single Kinesis record, so the record count falls while the same amount of data is sent.",
+   "whyWrong": {
+    "b": "Sending separate requests keeps the record count the same, so each shard still reaches its limit of records per second.",
+    "c": "A queue in front of the stream delays the writes, but the stream still needs to accept the same number of records per second.",
+    "d": "Kinesis data streams do not have storage classes of this kind, and storage class does not change the rate of records that a shard accepts."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0317",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "A company streams telemetry from 5,000 devices into an Amazon Kinesis data stream with many shards. The consumers must process the readings of each device in the order that the device sent them. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use the device ID as the partition key when each record is put into the stream"
+    },
+    {
+     "id": "b",
+     "text": "Use a random value as the partition key so that records are spread evenly"
+    },
+    {
+     "id": "c",
+     "text": "Create one stream for every device"
+    },
+    {
+     "id": "d",
+     "text": "Switch the stream to enhanced fan-out consumers"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Records with the same partition key go to the same shard, and Kinesis keeps the order of records within a shard. Using the device ID as the partition key keeps each device's readings in order, while many devices are spread across the shards.",
+   "whyWrong": {
+    "b": "Random keys spread records of one device across several shards, and order is kept only within a shard, so a device's readings could be read out of order.",
+    "c": "5,000 streams would be hard to manage and costly, when a partition key already keeps each device in order.",
+    "d": "Enhanced fan-out gives each consumer dedicated read throughput. It does not change how records are placed in shards or their order."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0318",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon MSK"
+   ],
+   "type": "single",
+   "stem": "A company runs Apache Kafka on Amazon MSK in one Region. It needs the topics and their data copied to an MSK cluster in a second Region for disaster recovery, with the LEAST operational overhead and no servers to manage. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon MSK Replicator between the two clusters"
+    },
+    {
+     "id": "b",
+     "text": "Run Apache Kafka MirrorMaker on Amazon EC2 instances in the second Region"
+    },
+    {
+     "id": "c",
+     "text": "Have each producer write the same records to both clusters"
+    },
+    {
+     "id": "d",
+     "text": "Take daily snapshots of the brokers' volumes and copy them to the second Region"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon MSK Replicator is a managed feature that copies topics and data between MSK clusters in the same or different Regions. There are no replication servers to deploy, patch or scale.",
+   "whyWrong": {
+    "b": "MirrorMaker works, but the company must run, size and monitor the instances that host it, which adds operational work.",
+    "c": "Writing to both clusters changes every producer and can leave the clusters different if one write fails.",
+    "d": "MSK does not expose broker volume snapshots for this use, and a daily copy would leave the second Region up to a day behind."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/msk/latest/developerguide/msk-replicator.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0322",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "A company streams ride requests into an Amazon Kinesis data stream. It needs to compute the number of requests per zone in one-minute windows and send the results to a dashboard within seconds. The company wants a managed service that runs the windowed calculations continuously. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use Amazon Managed Service for Apache Flink with the Kinesis data stream as the source"
+    },
+    {
+     "id": "b",
+     "text": "Use AWS Glue crawlers on the stream to compute the counts"
+    },
+    {
+     "id": "c",
+     "text": "Store the records in Amazon S3 and run an Amazon Athena query every minute"
+    },
+    {
+     "id": "d",
+     "text": "Send the records to Amazon SQS and count them in a Lambda function that reads one message at a time"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon Managed Service for Apache Flink runs Apache Flink applications that read from Kinesis and compute over time windows, such as counts per minute, continuously and with low latency.",
+   "whyWrong": {
+    "b": "Crawlers infer schemas and fill the Data Catalog. They do not compute counts over a stream.",
+    "c": "Querying S3 each minute adds delay from storage and scheduling, and each query rescans data instead of keeping a running window.",
+    "d": "Reading one SQS message at a time does not produce windowed counts across all records, and the company would have to build state handling itself."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0323",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis",
+    "Amazon OpenSearch Service",
+    "AWS Lambda"
+   ],
+   "type": "single",
+   "stem": "A company sends web server logs to Amazon Data Firehose. Each log line must be parsed into JSON fields and then indexed in an Amazon OpenSearch Service domain for search. The company wants the LEAST operational overhead. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Configure the Firehose stream with a Lambda function for data transformation and an OpenSearch Service domain as the destination"
+    },
+    {
+     "id": "b",
+     "text": "Write the logs to Amazon S3 and run a script on an Amazon EC2 instance to parse and index them"
+    },
+    {
+     "id": "c",
+     "text": "Send the logs to Amazon SNS and subscribe the OpenSearch Service domain"
+    },
+    {
+     "id": "d",
+     "text": "Send the logs to Amazon SQS and run an Amazon ECS service to poll and index them"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Firehose can invoke a Lambda function to transform records before delivery, and OpenSearch Service is a supported destination. The company writes only the parsing code, and Firehose handles buffering, retries and delivery.",
+   "whyWrong": {
+    "b": "A script on an EC2 instance needs a server to run, patch and scale, and adds delay because the logs go through S3 first.",
+    "c": "OpenSearch Service cannot subscribe to an SNS topic, and SNS would not parse the logs.",
+    "d": "A polling service on ECS must be built, run and scaled by the company, which is more work than Firehose delivery."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html",
+    "https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0324",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "single",
+   "stem": "A company has 100,000 sensors that publish small messages with the MQTT protocol. The messages must be received securely, and those with a temperature above a limit must be sent to an Amazon Kinesis data stream. The company wants a managed solution that needs no brokers to run. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Connect the sensors to AWS IoT Core and create a rule that forwards matching messages to the Kinesis data stream"
+    },
+    {
+     "id": "b",
+     "text": "Run an MQTT broker on Amazon EC2 instances and write a consumer that filters and forwards the messages"
+    },
+    {
+     "id": "c",
+     "text": "Send the sensor messages to an Amazon S3 bucket and filter them with S3 Lifecycle rules"
+    },
+    {
+     "id": "d",
+     "text": "Connect the sensors to an Amazon SQS standard queue with the MQTT protocol"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS IoT Core is a managed service that devices connect to with MQTT. Rules in AWS IoT Core evaluate messages with SQL and can send matching ones to other services, such as a Kinesis data stream.",
+   "whyWrong": {
+    "b": "A broker on EC2 instances means the company must run, scale and secure the servers and write the filtering code.",
+    "c": "Lifecycle rules manage object storage classes and expiry. They cannot filter messages by their content.",
+    "d": "SQS does not accept the MQTT protocol, so the sensors could not publish to it directly."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html",
+    "https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0325",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS DataSync"
+   ],
+   "type": "single",
+   "stem": "A company copies files from an on-premises NFS server to Amazon S3 with AWS DataSync over a 1 Gbps internet link. The same link carries production traffic during the day, and the copy slows the production applications. The company wants the copy to continue but to use no more than a fixed share of the link. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set a bandwidth limit on the DataSync task"
+    },
+    {
+     "id": "b",
+     "text": "Stop the task each morning and start it again each evening by hand"
+    },
+    {
+     "id": "c",
+     "text": "Change the destination to an Amazon S3 bucket in a closer Region"
+    },
+    {
+     "id": "d",
+     "text": "Turn on S3 Transfer Acceleration for the destination bucket"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A DataSync task can have a bandwidth limit, and the limit can be changed for a running or queued task execution. DataSync then uses no more than that rate for each execution, so the production traffic keeps the rest of the link.",
+   "whyWrong": {
+    "b": "Stopping and restarting by hand adds daily work and still lets the copy use all of the link while it runs.",
+    "c": "A closer Region may shorten the path, but it does not cap how much of the link the copy uses.",
+    "d": "Transfer Acceleration speeds up uploads to S3 over long distances. It does not limit the bandwidth that a copy uses."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/configure-bandwidth.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0326",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "AWS DataSync",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores several terabytes of data in an object storage service at another cloud provider. The company wants to copy the data into Amazon S3 with the LEAST development effort, and to repeat the copy on a schedule. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS DataSync task that uses the other cloud's object storage as the source and an S3 bucket as the destination"
+    },
+    {
+     "id": "b",
+     "text": "Write a script on an Amazon EC2 instance that lists, downloads and uploads each object"
+    },
+    {
+     "id": "c",
+     "text": "Create an AWS Transfer Family server and ask the other provider to upload to it"
+    },
+    {
+     "id": "d",
+     "text": "Use S3 Transfer Acceleration to pull the objects from the other provider"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "DataSync supports transfers between other cloud storage and Amazon S3. A task copies the data, can run on a schedule, and does not need custom code.",
+   "whyWrong": {
+    "b": "A script means the company writes, runs and maintains code for listing, retries and verification, which DataSync already provides.",
+    "c": "Transfer Family offers file transfer endpoints for partners to send files. The other provider's storage does not push objects into it on a schedule.",
+    "d": "Transfer Acceleration speeds up client uploads to S3. It does not pull data from another provider's storage."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/working-with-locations.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0327",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "single",
+   "stem": "A company shares one Amazon Quick dashboard with sales managers from every region. Each manager must see only the rows for the manager's own region, and the company wants to maintain this in one place. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Configure row-level security on the dataset with a permissions dataset that maps each user or group to regions"
+    },
+    {
+     "id": "b",
+     "text": "Create a separate dashboard and dataset copy for every region"
+    },
+    {
+     "id": "c",
+     "text": "Share the dashboard as a PDF file that each manager filters by hand"
+    },
+    {
+     "id": "d",
+     "text": "Hide the region column so that managers cannot filter the data"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Row-level security on a dataset restricts what readers can see. A permissions dataset holds rules for each user or group, so Quick shows each manager only the matching rows from one shared dataset and dashboard.",
+   "whyWrong": {
+    "b": "Copies of the dashboard and dataset for every region multiply the work and must be kept in step each time the design changes.",
+    "c": "A PDF is a static export that is shared by hand, and filtering it by hand does not restrict what managers can see.",
+    "d": "Hiding a column does not remove other regions' rows, so managers would still see data they must not."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/row-level-security.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0328",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Quick",
+    "Amazon RDS",
+    "Amazon VPC"
+   ],
+   "type": "single",
+   "stem": "A company's Amazon RDS database is in private subnets of a VPC and is not publicly accessible. Analysts want Amazon Quick dashboards on its data, and security forbids making the database public or sending the data over the internet. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a VPC connection in Amazon Quick so that it reaches the database over a private network path"
+    },
+    {
+     "id": "b",
+     "text": "Make the DB instance public and allow the Quick IP addresses in its security group"
+    },
+    {
+     "id": "c",
+     "text": "Export the database to CSV files each day and upload them to Quick by hand"
+    },
+    {
+     "id": "d",
+     "text": "Place an internet-facing load balancer in front of the database"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A VPC connection lets Quick reach data that is available only inside a VPC, over a private network path that stays off the public internet. Quick adds network interfaces in the VPC, so route tables, network ACLs and security groups apply.",
+   "whyWrong": {
+    "b": "A public instance exposes the database to the internet, which the policy forbids.",
+    "c": "Daily CSV exports add manual work, leave the dashboards stale, and move the data outside the controlled path.",
+    "d": "A load balancer facing the internet would also put the database on a public path, and a load balancer is not a way to publish a database to Quick."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/vpc-creating-a-connection-in-quicksight.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0329",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "single",
+   "stem": "A software company wants to show Amazon Quick dashboards inside its customer-facing web application. The customers do not have Quick accounts and sign in only to the company's application. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Generate embed codes with the Quick embedding API operations for the application"
+    },
+    {
+     "id": "b",
+     "text": "Ask every customer to create a Quick account and share the dashboard with them"
+    },
+    {
+     "id": "c",
+     "text": "Copy a 1-click embed code into the application, which is meant for registered users"
+    },
+    {
+     "id": "d",
+     "text": "Share screenshots of the dashboard in the application each week"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The embedding API operations generate a one-time embed code. They are meant for embedding into an application that anyone can access, including external ones, so customers need no Quick account.",
+   "whyWrong": {
+    "b": "Creating and managing an account for every customer is a large overhead, and it is not what the application's own sign-in is for.",
+    "c": "The 1-click embed code is for dashboards that are shared with registered users, in an internal application that users must authenticate in to.",
+    "d": "Screenshots are static and not interactive, so they do not give customers a dashboard."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/embedding-overview.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0330",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon EMR"
+   ],
+   "type": "single",
+   "stem": "A company runs an Amazon EMR cluster for Spark jobs. The load varies through the day, and the cluster is sized for the peak, so it is mostly idle. The company wants the number of instances to follow the workload without writing scaling rules. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on Amazon EMR managed scaling for the cluster"
+    },
+    {
+     "id": "b",
+     "text": "Create a custom automatic scaling policy with rules for every metric"
+    },
+    {
+     "id": "c",
+     "text": "Resize the cluster by hand each morning and evening"
+    },
+    {
+     "id": "d",
+     "text": "Replace the cluster with one larger instance type"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "EMR managed scaling continuously evaluates cluster metrics and increases or decreases the instances in the cluster. No scaling policy is required, because EMR makes the scaling decisions.",
+   "whyWrong": {
+    "b": "A custom policy needs the company to define and maintain the rules, conditions and cooldown periods, which it wants to avoid.",
+    "c": "Resizing by hand is manual work and does not follow changes in load between the resizes.",
+    "d": "One larger instance type still costs the same while idle, and it does not follow the workload."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-scale-on-demand.html",
+    "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0331",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon EMR",
+    "AWS Glue",
+    "Amazon Athena"
+   ],
+   "type": "single",
+   "stem": "A company runs several transient Amazon EMR clusters that use Apache Hive. Table definitions are lost when a cluster ends, and analysts also want to query the same tables with Amazon Athena. The company wants one persistent metadata store with the LEAST operational overhead. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Configure Hive on the clusters to use the AWS Glue Data Catalog as its metastore"
+    },
+    {
+     "id": "b",
+     "text": "Run a MySQL database on Amazon EC2 and point every cluster at it"
+    },
+    {
+     "id": "c",
+     "text": "Keep the table definitions in a text file in Amazon S3 and load it on each cluster"
+    },
+    {
+     "id": "d",
+     "text": "Store the definitions in the local HDFS of each cluster"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "EMR can use the Data Catalog as the Hive metastore. AWS recommends this when a persistent metastore is needed, or one shared by clusters, services and applications, and Athena uses the same catalog.",
+   "whyWrong": {
+    "b": "A database on EC2 must be run, patched and backed up by the company, and Athena does not read it.",
+    "c": "A text file is not read by Athena as a catalog, and each cluster must load it by hand.",
+    "d": "HDFS storage on a cluster is lost when the cluster ends, which is the problem."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-hive-metastore-glue.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0332",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis",
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A fleet of Amazon EC2 instances writes application logs to files that rotate every hour. The company wants new log lines sent to an Amazon Kinesis data stream continuously, without changing the application code and with the agent handling file rotation and retries. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Install the Kinesis Agent on the instances and configure it to monitor the log files"
+    },
+    {
+     "id": "b",
+     "text": "Write a cron job that uploads each rotated file to Amazon S3 once an hour"
+    },
+    {
+     "id": "c",
+     "text": "Change the application to call the Kinesis PutRecord API for each line"
+    },
+    {
+     "id": "d",
+     "text": "Install the AWS CLI and run a loop that copies the files to the stream"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The Kinesis Agent is stand-alone software that continuously monitors files and sends new data to the stream. It handles file rotation, checkpointing and retry on failures.",
+   "whyWrong": {
+    "b": "An hourly upload delays the data by up to an hour and is not a continuous stream.",
+    "c": "Calling the API from the application means changing the code, which the company wants to avoid.",
+    "d": "A CLI loop is custom code that the company must write and run, and it would have to handle rotation, checkpointing and retries itself."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/writing-with-agents.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0333",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "Several applications read clickstream records from an Amazon Kinesis data stream. The company now also wants the same records delivered to Amazon S3 for analytics, without writing a consumer application and without disturbing the existing readers. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an Amazon Data Firehose stream that uses the Kinesis data stream as its source and Amazon S3 as its destination"
+    },
+    {
+     "id": "b",
+     "text": "Make each existing application also write the records to Amazon S3"
+    },
+    {
+     "id": "c",
+     "text": "Delete the Kinesis data stream and send the records to Amazon S3 directly"
+    },
+    {
+     "id": "d",
+     "text": "Create a second Kinesis data stream and copy the records with a Lambda function"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A Firehose stream can use a Kinesis data stream as its source and deliver the records to S3. It adds a reader without changes to the producers or other readers, and there is no consumer code to write.",
+   "whyWrong": {
+    "b": "Changing every application adds code and risk, and different applications may write different results.",
+    "c": "Removing the stream stops the existing applications from reading the records.",
+    "d": "A second stream and a function add parts to build and run, when Firehose already delivers to S3."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-kinesis-streams.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0334",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Kinesis",
+    "Amazon S3",
+    "Amazon Athena"
+   ],
+   "type": "single",
+   "stem": "A company's application sends JSON events that include a customer_id to an Amazon Data Firehose stream, which delivers them to Amazon S3. Analysts query one customer at a time with Amazon Athena, and every query scans all of the data. The company wants to lower the data scanned without a separate ETL job. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn on dynamic partitioning in Firehose, with customer_id as the partition key"
+    },
+    {
+     "id": "b",
+     "text": "Increase the buffer size of the Firehose stream"
+    },
+    {
+     "id": "c",
+     "text": "Compress the delivered files with a different codec"
+    },
+    {
+     "id": "d",
+     "text": "Create a new S3 bucket for each customer by hand"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Dynamic partitioning continuously partitions streaming data by keys in the data, such as customer_id, and delivers it to matching S3 prefixes. Athena can then read only the prefix for a customer, so less data is scanned.",
+   "whyWrong": {
+    "b": "A larger buffer makes fewer, larger files, but every query still scans all of the data.",
+    "c": "Compression makes the files smaller, but queries still scan every customer's files.",
+    "d": "Creating buckets by hand adds work and does not partition the data that Firehose delivers."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0335",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Athena",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "An analyst runs an Amazon Athena SELECT query and needs the result written to Amazon S3 as Apache Parquet files for another team. The analyst does not want to create a table. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wrap the SELECT query in an Athena UNLOAD statement that specifies Parquet"
+    },
+    {
+     "id": "b",
+     "text": "Run the query and download the CSV result, then convert it by hand"
+    },
+    {
+     "id": "c",
+     "text": "Use CREATE TABLE AS SELECT and leave the new table in the catalog"
+    },
+    {
+     "id": "d",
+     "text": "Turn on S3 Select for the destination bucket"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "UNLOAD writes the results of a SELECT query to the specified data format, including Apache Parquet. It is useful when the output is needed in a format other than CSV but no table is wanted.",
+   "whyWrong": {
+    "b": "CSV is the only output format of a plain SELECT, so this needs a manual conversion step that UNLOAD avoids.",
+    "c": "CTAS can write Parquet, but it creates a table, which the analyst does not want.",
+    "d": "S3 Select reads parts of an object. It does not convert query results to Parquet."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/unload.html"
+   ]
+  },
+  {
+   "id": "saa-d3-0336",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "task": "3.5",
+   "services": [
+    "Amazon Redshift",
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company wants to move the result of a query on an Amazon Redshift cluster to its Amazon S3 data lake as Apache Parquet files, using only SQL. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run the Redshift UNLOAD command with the Parquet format and an S3 location"
+    },
+    {
+     "id": "b",
+     "text": "Run a SELECT query and copy the output from the console"
+    },
+    {
+     "id": "c",
+     "text": "Create an Amazon EMR cluster and write a Spark job to read the cluster"
+    },
+    {
+     "id": "d",
+     "text": "Use the COPY command to write the results to S3"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "UNLOAD writes the result of a query to one or more text, JSON or Apache Parquet files on Amazon S3, so it converts the format with SQL alone.",
+   "whyWrong": {
+    "b": "Copying console output is manual and does not produce Parquet files.",
+    "c": "A Spark job on a new cluster adds a cluster and code for something one SQL command does.",
+    "d": "COPY loads data into Redshift from S3. It does not write query results out to S3."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html"
    ]
   },
   {
@@ -28868,6 +29959,130 @@
     "https://aws.amazon.com/s3/pricing/",
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
     "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0234",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company stores 50 million objects of about 40 KB each in Amazon S3 Standard. The objects are read often during the first month and rarely afterward. A planner proposes moving all objects to S3 Standard-Infrequent Access after 30 days. What is a drawback of this plan?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Objects smaller than 128 KB are billed as 128 KB, so storage cost can go up"
+    },
+    {
+     "id": "b",
+     "text": "Standard-Infrequent Access cannot store more than one million objects"
+    },
+    {
+     "id": "c",
+     "text": "Objects can no longer be read through the S3 API"
+    },
+    {
+     "id": "d",
+     "text": "The objects lose their durability"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "S3 Standard-IA suits objects larger than 128 KB that are kept for at least 30 days. For an object smaller than 128 KB, S3 charges for 128 KB, so many small objects can cost more in that class.",
+   "whyWrong": {
+    "b": "There is no such limit on the number of objects in the class.",
+    "c": "Objects in Standard-IA are read through the same API, with a retrieval charge.",
+    "d": "Standard-IA keeps the same durability as the other S3 classes."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0235",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon S3",
+    "Amazon S3 Glacier"
+   ],
+   "type": "single",
+   "stem": "A company keeps audit logs in Amazon S3 Glacier Deep Archive. A legal request needs a large amount of the data restored, but the company has several days to wait and wants the LOWEST retrieval cost. Which retrieval option should the company choose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Expedited"
+    },
+    {
+     "id": "b",
+     "text": "Standard"
+    },
+    {
+     "id": "c",
+     "text": "Bulk"
+    },
+    {
+     "id": "d",
+     "text": "A GET request without a restore"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "S3 restores archived objects with Expedited, Standard or Bulk options. When time is not urgent, Bulk is the lowest-cost option for large amounts of data. Archived objects must be restored before they can be read.",
+   "whyWrong": {
+    "a": "Expedited is the quickest and costs the most, and it applies to S3 Glacier Flexible Retrieval and the Intelligent-Tiering Archive Access tier, not to Deep Archive.",
+    "b": "Standard costs more than Bulk and the company can wait.",
+    "d": "Objects in the archive classes must first be restored, so a plain GET request does not return them."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0238",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "single",
+   "stem": "A company created a 2 TiB Amazon EBS volume, but the application uses only 300 GiB and the company wants to pay for about 500 GiB. The instance must be moved to a smaller volume with the least data risk. Which approach should the company use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Modify the volume to a smaller size by using Elastic Volumes"
+    },
+    {
+     "id": "b",
+     "text": "Create a smaller volume and migrate the data to it with an application-level tool"
+    },
+    {
+     "id": "c",
+     "text": "Delete the volume and restore from a snapshot to a smaller size"
+    },
+    {
+     "id": "d",
+     "text": "Change the volume type to gp3"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "The size of an EBS volume can be increased but not decreased. To get a smaller volume, create one and move the data to it with a tool such as rsync (Linux) or robocopy (Windows).",
+   "whyWrong": {
+    "a": "Elastic Volumes can only increase the size. A decrease request is not allowed.",
+    "c": "The documented way to get a smaller volume is to migrate the data to a new one, not to restore a snapshot.",
+    "d": "The type change does not change the size, so the company would still pay for 2 TiB."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html"
    ]
   }
  ]

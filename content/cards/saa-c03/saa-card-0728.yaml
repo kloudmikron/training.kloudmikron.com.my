@@ -1,0 +1,21 @@
+id: "saa-card-0728"
+deck: "SAA-C03/d3/AWS Storage Gateway"
+bullet: "3.5.k3"
+type: "scenario"
+front: "A client wants to replace its tape library and keep its backup software unchanged, with virtual tapes stored in AWS. What should it deploy?"
+back: "A Tape Gateway. Backup software sees a virtual tape library, and the tapes are stored in Amazon S3 and archived in S3 Glacier."
+hint: null
+services:
+  - "AWS Storage Gateway"
+sources:
+  - "https://docs.aws.amazon.com/storagegateway/latest/tgw/what-is-tape-gateway.html"
+compares: []
+alternatives:
+  - answer: "An S3 File Gateway"
+    note: "Gives file shares backed by S3, but backup software that writes to tape cannot use it."
+    source: "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

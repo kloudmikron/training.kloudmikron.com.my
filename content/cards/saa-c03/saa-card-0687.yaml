@@ -2,8 +2,8 @@ id: saa-card-0687
 deck: "SAA-C03/d3/Amazon Aurora"
 bullet: "3.3.s1"
 type: basic
-front: "What decides which Aurora Replica is promoted when the writer fails?"
-back: "Its failover priority. The replica with the highest priority is promoted, and you can change priorities at any time."
+front: "To make one Aurora Replica the first choice when the writer fails, change its failover priority or add another replica?"
+back: "Change its failover priority. The replica with the highest priority is promoted, and you can change priorities at any time."
 hint: null
 services: ["Amazon Aurora"]
 sources: ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"]

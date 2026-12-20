@@ -2,7 +2,7 @@ id: saa-card-0690
 deck: "SAA-C03/d3/Amazon DynamoDB"
 bullet: "3.3.s2"
 type: cloze
-front: "DynamoDB {{c1::Time to Live (TTL)}} deletes expired items without consuming write throughput."
+front: "To delete expired items from a DynamoDB table without using write throughput, turn on {{c1::Time to Live (TTL)}}."
 back: "TTL. Store an expiration timestamp in an attribute."
 hint: null
 services: ["Amazon DynamoDB"]
