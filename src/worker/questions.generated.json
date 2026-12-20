@@ -31204,7 +31204,7 @@
    "explanation": "A default geolocation record handles queries from unmapped IP addresses and from locations where no geolocation record exists. Without a default record, Route 53 returns a no-answer response for those queries.",
    "whyWrong": {
     "b": "Latency routing sends users to the Region with the lowest latency, so it would no longer guarantee that European users reach eu-west-1.",
-    "c": "Geoproximity routing is based on the location of the resources, with a bias to shift traffic, and does not map user countries to endpoints.",
+    "c": "Geoproximity routing routes traffic based on the location of users and resources, with an optional bias to shift traffic, so it does not map a user country to a specific endpoint.",
     "d": "A multivalue answer record returns up to eight healthy records chosen at random, so it does not keep users in a location on their mapped endpoint."
    },
    "sources": [
