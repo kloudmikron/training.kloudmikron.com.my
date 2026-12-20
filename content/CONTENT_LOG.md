@@ -1663,3 +1663,5 @@ Notes:
 - Retired (18): questions saa-d4-0233, 0236, 0237; cards saa-card-0748, 0753, 0755, 0756, 0757, 0759, 0761, 0765, 0766, 0769, 0772, 0773, 0774, 0777, 0778. All are status retired, and none is referenced outside its own file and this log.
 - Deck labels: every W2 and W3 card's deck matches its services field. 15 older published cards do not (0017, 0357, 0367, 0368, 0372, 0394, 0432, 0446, 0453, 0585, 0591, 0595, 0599, 0619, 0641); left unchanged, outside this batch.
 - Checks: content:check, near-copy on questions and on the 7 W3 cards, unit tests. Results are in the commit message.
+
+- Bryan, 2026-12-20: saa-card-0357 deck set to AWS Systems Manager to match its service (metadata only).

@@ -1,5 +1,5 @@
 id: "saa-card-0357"
-deck: "SAA-C03/d1/AWS Secrets Manager"
+deck: "SAA-C03/d1/AWS Systems Manager"
 bullet: "1.2.k1"
 type: "scenario"
 front: "A client's application needs a few configuration values, such as service endpoints and account identifiers, kept encrypted and retrievable by name. The values do not need rotation. What should it implement?"
