@@ -1,0 +1,19 @@
+id: "saa-card-0821"
+deck: "SAA-C03/d4/AWS Lambda"
+bullet: "4.2.k8"
+type: "basic"
+front: "A client wants to guarantee a Lambda function can always run up to 100 concurrent executions, and wants no extra charge. Should it use reserved concurrency or provisioned concurrency?"
+back: "Reserved concurrency. It sets both the maximum and minimum concurrent instances for the function at no additional charge. Provisioned concurrency incurs additional charges."
+hint: null
+services:
+  - "AWS Lambda"
+sources:
+  - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+  - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

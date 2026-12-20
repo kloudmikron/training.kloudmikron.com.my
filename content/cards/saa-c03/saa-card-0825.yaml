@@ -1,0 +1,18 @@
+id: "saa-card-0825"
+deck: "SAA-C03/d4/Amazon EC2 Auto Scaling"
+bullet: "4.2.s2"
+type: "basic"
+front: "A client uses target tracking and sees new instances' CPU counted in the metric before they finish starting. Should it configure a default instance warmup, or a longer cooldown?"
+back: "A default instance warmup. It is not enabled by default, and AWS strongly recommends it for target tracking and step scaling so warming instances don't distort the metrics."
+hint: null
+services:
+  - "Amazon EC2 Auto Scaling"
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

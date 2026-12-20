@@ -1,0 +1,18 @@
+id: "saa-card-0826"
+deck: "SAA-C03/d4/Amazon EC2 Auto Scaling"
+bullet: "4.2.s2"
+type: "basic"
+front: "A client wants to evaluate predictive scaling forecasts for its group before letting it add capacity. Should it use forecast only mode, or scheduled scaling?"
+back: "Forecast only mode. Predictive scaling keeps generating forecasts but does not automatically increase capacity, so the client can review them first."
+hint: null
+services:
+  - "Amazon EC2 Auto Scaling"
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-overriding-forecast-capacity.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

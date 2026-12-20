@@ -11,7 +11,7 @@ sources:
   - "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html"
 compares: []
 alternatives: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"

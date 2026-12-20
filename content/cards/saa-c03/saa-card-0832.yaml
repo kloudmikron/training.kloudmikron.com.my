@@ -1,0 +1,18 @@
+id: "saa-card-0832"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.s6"
+type: "basic"
+front: "A client has an instance whose root device is an instance store volume and wants a bigger type. Can it change the type in place, or must it migrate to a new instance?"
+back: "Migrate to a new instance. For instance store root volumes, an in-place resize is not available, and the guide says to migrate to a new instance type."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

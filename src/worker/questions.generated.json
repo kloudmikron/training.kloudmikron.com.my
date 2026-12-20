@@ -30654,11 +30654,13 @@
    "explanation": "A zonal Reserved Instance reserves capacity in the specified Availability Zone and gives a billing discount. Regional Reserved Instances do not reserve capacity.",
    "whyWrong": {
     "b": "A Regional Reserved Instance gives a discount with Availability Zone flexibility but does not reserve capacity.",
-    "c": "A Savings Plan is a commitment to an hourly spend. It gives a discount but does not reserve capacity.",
+    "c": "A Savings Plan is a commitment to an hourly spend. It gives a discount but does not reserve capacity: the Amazon EC2 purchase option comparison shows no capacity reserved for Savings Plans.",
     "d": "Spot capacity can be interrupted, so it cannot give the assurance of capacity."
    },
    "sources": [
-    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
    ]
   },
   {

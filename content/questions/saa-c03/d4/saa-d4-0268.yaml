@@ -1,0 +1,37 @@
+id: "saa-d4-0268"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s4"
+services:
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs non-production Amazon EC2 instances and Amazon RDS DB instances that developers use only from 08:00 to 18:00 on weekdays. The company wants to stop paying for the instances outside those hours with the LEAST operational overhead. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Deploy Instance Scheduler on AWS and define a schedule for the instances" }
+  - { id: b, text: "Buy 3-year Standard Reserved Instances for all the instances" }
+  - { id: c, text: "Create On-Demand Capacity Reservations for all the instances" }
+  - { id: d, text: "Have developers stop and start each instance by hand every day" }
+correct:
+  - "a"
+explanation: "Instance Scheduler on AWS automates the starting and stopping of Amazon EC2 and Amazon RDS instances on a schedule. Stopped instances do not incur instance hour charges."
+whyWrong:
+  b: "Reserved Instances are a billing discount for a term. They do not stop or start instances, and the company would still commit to paying for the hours."
+  c: "A Capacity Reservation reserves capacity and gives no billing discount by itself, so the company would pay for the reserved capacity whether or not it is used."
+  d: "Manual stops depend on people remembering, and an RDS DB instance stopped for seven consecutive days is started automatically, so it is the most operational work."
+sources:
+  - "https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html"
+tags:
+  - "instance-scheduler"
+  - "non-production"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

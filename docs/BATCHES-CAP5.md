@@ -10,7 +10,7 @@ Each batch raises its topics' question and card targets to 5 and adds the missin
 | R | d2 | 2.1.s7 to 2.2.s8 (21) | 42 | drafted, pushed on content/batch-r |
 | S | d3 | 3.1.k1 to 3.2.s4 (15) | 38 | drafted, pushed on content/batch-s |
 | T | d3 | 3.3.k1 to 3.4.k2 (15) | 44 | drafted, pushed on content/batch-t |
-| U | d3 | 3.4.k3 to 3.5.s2 (15) | 42 | to do |
+| U | d3 | 3.4.k3 to 3.5.s2 (15) | 42 | drafted: 10 questions, 23 cards, on content/batch-y |
 | V | d3 | 3.5.s3 to 3.5.s7 (5) | 14 | to do |
 | W | d4 | 4.1.k1 to 4.1.s3 (14) | 42 | to do |
 | X | d4 | 4.1.s4 to 4.2.k7 (14) | 42 | drafted: 23 questions, 33 cards on content/batch-x |

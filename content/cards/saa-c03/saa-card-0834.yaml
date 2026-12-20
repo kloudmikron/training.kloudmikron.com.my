@@ -1,0 +1,18 @@
+id: "saa-card-0834"
+deck: "SAA-C03/d4/Amazon ElastiCache"
+bullet: "4.3.k3"
+type: "basic"
+front: "A client wants a cache that scales on its own, with no capacity planning or node types to choose. Should it use ElastiCache Serverless, or a self-designed cluster?"
+back: "ElastiCache Serverless. It monitors memory, compute and network use and scales to meet demand, which removes the need to plan and manage caching capacity."
+hint: null
+services:
+  - "Amazon ElastiCache"
+sources:
+  - "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

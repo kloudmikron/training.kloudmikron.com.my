@@ -1,0 +1,18 @@
+id: "saa-card-0837"
+deck: "SAA-C03/d4/Amazon CloudWatch"
+bullet: "4.3.k4"
+type: "basic"
+front: "A client never set a retention period on a CloudWatch Logs log group. Are its events deleted after 30 days, or kept indefinitely?"
+back: "Kept indefinitely. By default, log data is stored in CloudWatch Logs indefinitely, and you can change the retention for each log group at any time."
+hint: null
+services:
+  - "Amazon CloudWatch"
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

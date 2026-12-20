@@ -1738,3 +1738,10 @@ Notes:
 - Checks: source pages, duplicates against the published bank, near-copy on questions and on the 33 cards, deck vs services, content:check, unit tests. Results are in the commit message.
 
 - Verity, 2026-12-20: deck labels of 14 older published cards set to SAA-C03/<domain>/<first service> so each deck matches its services field (metadata only, domain unchanged): saa-card-0017, 0368, 0372, 0595, 0599 (Elastic Load Balancing (ELB)); 0367 (Amazon Route 53); 0394 (AWS Regions); 0432 (Amazon Aurora); 0446 (Amazon Kinesis); 0453 (AWS Cost Explorer); 0585 (Amazon S3); 0591, 0619 (AWS Backup); 0641 (Amazon EC2). With saa-card-0357 fixed on main, no published card now has a deck outside its services field.
+
+- Quill, 2026-12-20, Batch Y (d4, 4.2.k8 to 4.3.k6) plus Batch X fixes, branch content/batch-y. All new items are status draft, author quill.
+  - Batch X fixes: saa-d4-0247 retired (too close to a legacy item). saa-d4-0257 rewritten (stem now says Standard RIs; reasons b and c cite the RI exchange page). saa-d4-0258 (published) got the EC2 Capacity Reservations and Savings Plans pages as sources for reason c. The 23 duplicate holds retired: questions 0242, 0243, 0244, 0246, 0250, 0251, 0255, 0256, 0260, 0264; cards 0785, 0789, 0790, 0792, 0794, 0795, 0796, 0798, 0799, 0800, 0806, 0808, 0819.
+  - New questions: 4.2.s1 0265; 4.2.s2 0266, 0267; 4.2.s4 0268; 4.2.s5 0269; 4.3.k2 0270; 4.3.k3 0271; 4.3.k4 0272; 4.3.k5 0273; 4.3.k6 0274.
+  - New cards: 4.2.k8 0820, 0821; 4.2.k9 0822, 0823; 4.2.s1 0824; 4.2.s2 0825, 0826; 4.2.s3 0827, 0828; 4.2.s5 0829; 4.2.s6 0830, 0831, 0832; 4.3.k1 0833; 4.3.k3 0834; 4.3.k4 0835, 0836, 0837; 4.3.k5 0839, 0840; 4.3.k6 0842, 0843, 0844.
+  - Lowered targets (no new sourced point the bank does not already test, or topic cap of 5 reached): no question for 4.2.k8, 4.2.k9, 4.2.s3, 4.2.s6, 4.3.k1; no card for 4.2.s4, 4.3.k2. Cards drafted then dropped at the cap: Standard-IA reserved capacity (4.3.k5), DynamoDB TTL (4.3.k4). Total new: 10 questions, 23 cards.
+  - Checks: content:check 0 errors, near-copy 0 rejected (2 review, one of them the retired 0247), npm test 198 passed.
