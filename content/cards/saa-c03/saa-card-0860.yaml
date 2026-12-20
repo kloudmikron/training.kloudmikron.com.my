@@ -1,0 +1,19 @@
+id: "saa-card-0860"
+deck: "SAA-C03/d4/Amazon Route 53"
+bullet: "4.4.k7"
+type: "basic"
+front: "A client wants to shift 10% of its traffic to a new endpoint to test it. Should it use weighted routing or latency routing in Amazon Route 53?"
+back: "Weighted routing, which sends traffic to multiple resources in proportions you specify. Setting a record's weight to 0 stops sending traffic to it. Latency routing picks the Region with the best latency."
+hint: null
+services:
+  - "Amazon Route 53"
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

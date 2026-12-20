@@ -1,0 +1,38 @@
+id: "saa-d4-0284"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k7"
+services:
+  - "Amazon Route 53"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company serves a web application from endpoints in eu-west-1 and us-east-1 through Amazon Route 53. The company created geolocation records that send users in European countries to eu-west-1 and users in North America to us-east-1. Users in other parts of the world get no answer to their Domain Name System (DNS) queries. The company wants every user to receive an answer, with users outside the mapped locations sent to us-east-1. Which change meets this requirement?"
+options:
+  - { id: a, text: "Create a default geolocation record that points to us-east-1" }
+  - { id: b, text: "Replace the geolocation records with latency records" }
+  - { id: c, text: "Replace the geolocation records with geoproximity records and set a bias of 99 on us-east-1" }
+  - { id: d, text: "Replace the geolocation records with one multivalue answer record that lists both endpoints" }
+correct:
+  - "a"
+explanation: "A default geolocation record handles queries from unmapped IP addresses and from locations where no geolocation record exists. Without a default record, Route 53 returns a no-answer response for those queries."
+whyWrong:
+  b: "Latency routing sends users to the Region with the lowest latency, so it would no longer guarantee that European users reach eu-west-1."
+  c: "Geoproximity routing is based on the location of the resources, with a bias to shift traffic, and does not map user countries to endpoints."
+  d: "A multivalue answer record returns up to eight healthy records chosen at random, so it does not keep users in a location on their mapped endpoint."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+tags:
+  - "route53"
+  - "geolocation"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

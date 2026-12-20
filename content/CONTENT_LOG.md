@@ -1838,3 +1838,11 @@ Second, separate check of Batch Z (questions saa-d4-0275..0283, cards saa-card-0
 - Near-copy, questions: 0 rejected, 2 review (saa-d4-0247 and saa-d3-0306, neither in Batch Z); all Batch Z questions ok.
 - Near-copy, the 17 changed cards: 0 rejected, 0 review; highest score 0.341 (saa-card-0852).
 - content:bundle: 698 published cards, 714 published questions. content:check: 0 errors, 5 warnings (coverage). npm test: 198 passed.
+
+- Quill, 2026-12-20, Batch AA (d4, 4.4.k7 to 4.4.s7) plus Batch Z holds, branch content/batch-aa. All new items are status draft, author quill.
+  - Batch Z holds: all retired, none rewritten (the published bank already teaches those points): questions saa-d4-0277, 0280, 0281, 0283; cards saa-card-0845, 0846, 0847, 0848, 0849, 0851, 0852, 0853, 0854, 0855, 0857, 0858, 0859. saa-card-0674 retired (gives away d2-0258, repeats card-0454).
+  - New questions (9): 4.4.k7 0284, 0285; 4.4.s2 0286; 4.4.s4 0287, 0288, 0289; 4.4.s5 0290; 4.4.s6 0291; 4.4.s7 0292. Difficulty: 8 at 3, 1 at 2 (0288).
+  - New cards (9): 4.4.k7 0860, 0861; 4.4.s1 0862; 4.4.s2 0863; 4.4.s3 0864; 4.4.s4 0865, 0866; 4.4.s5 0867; 4.4.s6 0868. All basic: each is a choice between two named options on a point its topic's questions do not test.
+  - Gaps, no new sourced point the bank does not already test (or the page did not load): no question for 4.4.s1 and 4.4.s3; no card for 4.4.s7. 4.4.s7 large-bandwidth and ECMP points are already in 0118 and 0184. Unused because the page returned empty: Direct Connect SiteLink, DX plus VPN encryption, CloudFront price class definitions, NAT gateway AZ guidance.
+  - Difficulty: d4 active questions now 175: difficulty 1 21%, 2 57%, 3 23%.
+  - Checks: content:check 0 errors, near-copy 0 rejected (3 review: retired 0247, saa-d3-0306, new saa-d4-0285 at 0.36), npm test 198 passed.
