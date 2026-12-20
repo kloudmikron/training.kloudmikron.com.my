@@ -1,0 +1,18 @@
+id: "saa-card-0839"
+deck: "SAA-C03/d4/Amazon DynamoDB"
+bullet: "4.3.k5"
+type: "basic"
+front: "A client switched a table from provisioned to on-demand capacity mode and wants to switch back and forth often. Is switching to on-demand limited in a 24-hour window, or is switching to provisioned limited?"
+back: "Switching to on-demand is limited, to four times in a 24-hour rolling window. Switching from on-demand to provisioned can be done at any time."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-switching-capacity-modes.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

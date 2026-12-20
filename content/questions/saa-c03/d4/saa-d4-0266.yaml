@@ -1,0 +1,35 @@
+id: "saa-d4-0266"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s2"
+services:
+  - "Amazon EC2 Auto Scaling"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "An Auto Scaling group spans three Availability Zones. It has 4 instances in one zone and 2 instances in each of the other two zones. A scale-in event removes one instance. Which instance does Amazon EC2 Auto Scaling terminate?"
+options:
+  - { id: a, text: "One of the instances in the zone that has 4 instances" }
+  - { id: b, text: "The instance that was launched most recently in any zone" }
+  - { id: c, text: "One of the instances in either of the zones that have 2 instances" }
+  - { id: d, text: "The instance closest to its next billing hour in any zone" }
+correct:
+  - "a"
+explanation: "Amazon EC2 Auto Scaling always balances instances across Availability Zones first, regardless of which termination policy is used, so it picks an instance from the zone with the most instances."
+whyWrong:
+  b: "The termination policy applies only after the zones are balanced, so the newest instance is not chosen if it sits in a zone with fewer instances."
+  c: "Terminating from a zone that has 2 instances would leave the zones less balanced, and balancing across zones comes first."
+  d: "Closeness to the next billing hour is used only within the zone that is selected for balance, not across zones."
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html"
+tags:
+  - "auto-scaling"
+  - "termination-policy"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

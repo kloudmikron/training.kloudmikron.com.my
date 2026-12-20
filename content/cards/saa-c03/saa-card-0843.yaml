@@ -1,0 +1,18 @@
+id: "saa-card-0843"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.k6"
+type: "basic"
+front: "A client wants its internet users to connect straight to an RDS Proxy. Can the proxy be publicly accessible, or must it stay private in the database's VPC?"
+back: "It must stay private. An RDS Proxy must be in the same VPC as the database, and it can't be publicly accessible, although the database can be."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

@@ -30621,6 +30621,49 @@
    ]
   },
   {
+   "id": "saa-d4-0257",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company bought 3-year Standard Amazon EC2 Reserved Instances. After one year, a project ends and the company will no longer need the instances. The company wants to recover part of the cost. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sell the Standard Reserved Instances in the Reserved Instance Marketplace"
+    },
+    {
+     "id": "b",
+     "text": "Exchange the Reserved Instances for other Standard Reserved Instances"
+    },
+    {
+     "id": "c",
+     "text": "Exchange the Reserved Instances for Savings Plans"
+    },
+    {
+     "id": "d",
+     "text": "Cancel the Reserved Instances for a prorated refund"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Standard regional and zonal Reserved Instances can be sold in the Reserved Instance Marketplace once the seller is registered, the Reserved Instances have been active for at least 30 days, and at least one month remains in the term. Standard Reserved Instances cannot be exchanged.",
+   "whyWrong": {
+    "b": "Standard Reserved Instances cannot be exchanged. They can be modified, but exchange is only for Convertible Reserved Instances.",
+    "c": "Standard Reserved Instances cannot be exchanged for anything, including a Savings Plan. Only Convertible Reserved Instances can be exchanged, and only for other Convertible Reserved Instances.",
+    "d": "Reserved Instances are a commitment for the term, and the way to recover cost is to sell eligible ones in the Marketplace."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+   ]
+  },
+  {
    "id": "saa-d4-0258",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -30654,11 +30697,13 @@
    "explanation": "A zonal Reserved Instance reserves capacity in the specified Availability Zone and gives a billing discount. Regional Reserved Instances do not reserve capacity.",
    "whyWrong": {
     "b": "A Regional Reserved Instance gives a discount with Availability Zone flexibility but does not reserve capacity.",
-    "c": "A Savings Plan is a commitment to an hourly spend. It gives a discount but does not reserve capacity.",
+    "c": "A Savings Plan is a commitment to an hourly spend. It gives a discount but does not reserve capacity: the Amazon EC2 purchase option comparison shows no capacity reserved for Savings Plans.",
     "d": "Spot capacity can be interrupted, so it cannot give the assurance of capacity."
    },
    "sources": [
-    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
    ]
   },
   {
@@ -30782,6 +30827,133 @@
    },
    "sources": [
     "https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0266",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "type": "single",
+   "stem": "An Auto Scaling group spans three Availability Zones. It has 4 instances in one zone and 2 instances in each of the other two zones. A scale-in event removes one instance. Which instance does Amazon EC2 Auto Scaling terminate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "One of the instances in the zone that has 4 instances"
+    },
+    {
+     "id": "b",
+     "text": "The instance that was launched most recently in any zone"
+    },
+    {
+     "id": "c",
+     "text": "One of the instances in either of the zones that have 2 instances"
+    },
+    {
+     "id": "d",
+     "text": "The instance closest to its next billing hour in any zone"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Amazon EC2 Auto Scaling always balances instances across Availability Zones first, regardless of which termination policy is used, so it picks an instance from the zone with the most instances.",
+   "whyWrong": {
+    "b": "The termination policy applies only after the zones are balanced, so the newest instance is not chosen if it sits in a zone with fewer instances.",
+    "c": "Terminating from a zone that has 2 instances would leave the zones less balanced, and balancing across zones comes first.",
+    "d": "Closeness to the next billing hour is used only within the zone that is selected for balance, not across zones."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0268",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs non-production Amazon EC2 instances and Amazon RDS DB instances that developers use only from 08:00 to 18:00 on weekdays. The company wants to stop paying for the instances outside those hours with the LEAST operational overhead. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deploy Instance Scheduler on AWS and define a schedule for the instances"
+    },
+    {
+     "id": "b",
+     "text": "Buy 3-year Standard Reserved Instances for all the instances"
+    },
+    {
+     "id": "c",
+     "text": "Create On-Demand Capacity Reservations for all the instances"
+    },
+    {
+     "id": "d",
+     "text": "Have developers stop and start each instance by hand every day"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Instance Scheduler on AWS automates the starting and stopping of Amazon EC2 and Amazon RDS instances on a schedule. Stopped instances do not incur instance hour charges.",
+   "whyWrong": {
+    "b": "Reserved Instances are a billing discount for a term. They do not stop or start instances, and the company would still commit to paying for the hours.",
+    "c": "A Capacity Reservation reserves capacity and gives no billing discount by itself, so the company would pay for the reserved capacity whether or not it is used.",
+    "d": "Manual stops depend on people remembering, and an RDS DB instance stopped for seven consecutive days is started automatically, so it is the most operational work."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0273",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "single",
+   "stem": "A company uses a DynamoDB table in provisioned capacity mode. The application performs 10 transactional reads per second, and each item is 8 KB. How many read capacity units should the company provision for this workload?",
+   "options": [
+    {
+     "id": "a",
+     "text": "40"
+    },
+    {
+     "id": "b",
+     "text": "10"
+    },
+    {
+     "id": "c",
+     "text": "20"
+    },
+    {
+     "id": "d",
+     "text": "80"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A transactional read consumes two read capacity units per 4 KB, or part of it. An 8 KB item is two 4 KB units, so each read uses 4 units, and 10 reads per second need 40 units.",
+   "whyWrong": {
+    "b": "This counts one unit per read. An 8 KB item needs 2 units even for a strongly consistent read, and transactional reads double that.",
+    "c": "This counts 2 units per read, which fits a strongly consistent read of 8 KB. Transactional reads consume twice as many.",
+    "d": "This doubles the correct number again. Each 4 KB of a transactional read uses 2 units, and no further multiplier applies."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html"
    ]
   }
  ]

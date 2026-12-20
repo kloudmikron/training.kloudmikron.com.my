@@ -1,0 +1,37 @@
+id: "saa-d4-0265"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.s1"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an Application Load Balancer in front of web servers. When an Auto Scaling group adds new servers, they are overwhelmed because the load balancer immediately sends them a full share of requests while they warm their caches. Which change will fix this?"
+options:
+  - { id: a, text: "Set a slow start duration on the target group" }
+  - { id: b, text: "Switch the target group routing algorithm to least outstanding requests" }
+  - { id: c, text: "Turn on duration-based stickiness" }
+  - { id: d, text: "Turn off cross-zone load balancing" }
+correct:
+  - "a"
+explanation: "Slow start mode on an Application Load Balancer target group gives new targets time to warm up by increasing the share of requests they receive gradually over the configured duration, from 30 to 900 seconds. It is off by default."
+whyWrong:
+  b: "Least outstanding requests sends each request to the target with the fewest in-progress requests, and it does not ramp traffic to a new target gradually."
+  c: "Duration-based stickiness routes requests from the same client to the same target using a load balancer generated cookie, and it does not limit the share a new target receives."
+  d: "With an Application Load Balancer, cross-zone load balancing is always enabled at the load balancer level, so it cannot be turned off for this purpose."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+tags:
+  - "alb"
+  - "slow-start"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

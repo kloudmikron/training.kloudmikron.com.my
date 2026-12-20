@@ -1,0 +1,18 @@
+id: "saa-card-0844"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.3.k6"
+type: "basic"
+front: "A client wants to know what sets the default maximum connections of an RDS DB instance. Is it the instance class memory, or the allocated storage?"
+back: "The instance class memory. The default max_connections is a formula based on DBInstanceClassMemory and is set in the parameter group."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

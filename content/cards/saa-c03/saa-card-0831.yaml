@@ -1,0 +1,19 @@
+id: "saa-card-0831"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.s6"
+type: "basic"
+front: "A client tries to change an x86 instance's type to an Arm-based Graviton type and the request fails. Is the cause an incompatible configuration such as the architecture, or a Region quota?"
+back: "An incompatible configuration. You can change the instance type only if the instance's current configuration, such as its architecture, is compatible with the new type."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/resize-limitations.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

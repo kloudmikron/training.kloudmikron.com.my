@@ -1738,3 +1738,51 @@ Notes:
 - Checks: source pages, duplicates against the published bank, near-copy on questions and on the 33 cards, deck vs services, content:check, unit tests. Results are in the commit message.
 
 - Verity, 2026-12-20: deck labels of 14 older published cards set to SAA-C03/<domain>/<first service> so each deck matches its services field (metadata only, domain unchanged): saa-card-0017, 0368, 0372, 0595, 0599 (Elastic Load Balancing (ELB)); 0367 (Amazon Route 53); 0394 (AWS Regions); 0432 (Amazon Aurora); 0446 (Amazon Kinesis); 0453 (AWS Cost Explorer); 0585 (Amazon S3); 0591, 0619 (AWS Backup); 0641 (Amazon EC2). With saa-card-0357 fixed on main, no published card now has a deck outside its services field.
+
+- Quill, 2026-12-20, Batch Y (d4, 4.2.k8 to 4.3.k6) plus Batch X fixes, branch content/batch-y. All new items are status draft, author quill.
+  - Batch X fixes: saa-d4-0247 retired (too close to a legacy item). saa-d4-0257 rewritten (stem now says Standard RIs; reasons b and c cite the RI exchange page). saa-d4-0258 (published) got the EC2 Capacity Reservations and Savings Plans pages as sources for reason c. The 23 duplicate holds retired: questions 0242, 0243, 0244, 0246, 0250, 0251, 0255, 0256, 0260, 0264; cards 0785, 0789, 0790, 0792, 0794, 0795, 0796, 0798, 0799, 0800, 0806, 0808, 0819.
+  - New questions: 4.2.s1 0265; 4.2.s2 0266, 0267; 4.2.s4 0268; 4.2.s5 0269; 4.3.k2 0270; 4.3.k3 0271; 4.3.k4 0272; 4.3.k5 0273; 4.3.k6 0274.
+  - New cards: 4.2.k8 0820, 0821; 4.2.k9 0822, 0823; 4.2.s1 0824; 4.2.s2 0825, 0826; 4.2.s3 0827, 0828; 4.2.s5 0829; 4.2.s6 0830, 0831, 0832; 4.3.k1 0833; 4.3.k3 0834; 4.3.k4 0835, 0836, 0837; 4.3.k5 0839, 0840; 4.3.k6 0842, 0843, 0844.
+  - Lowered targets (no new sourced point the bank does not already test, or topic cap of 5 reached): no question for 4.2.k8, 4.2.k9, 4.2.s3, 4.2.s6, 4.3.k1; no card for 4.2.s4, 4.3.k2. Cards drafted then dropped at the cap: Standard-IA reserved capacity (4.3.k5), DynamoDB TTL (4.3.k4). Total new: 10 questions, 23 cards.
+  - Checks: content:check 0 errors, near-copy 0 rejected (2 review, one of them the retired 0247), npm test 198 passed.
+
+## Batch Y review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 54 cited AWS pages were fetched (HTTP 200), plus the DynamoDB read-write-operations page, and each item's claims were checked against them. Duplicates and giveaways were checked against the published bank (1,385 files) with the same rule as Batch X.
+
+Batch X fixes:
+- saa-d4-0257 (rewritten): verified. ri-market-general says only Standard regional and zonal RIs can be sold, after 30 days active with at least one month left; ri-convertible-exchange says Standard RIs can't be exchanged and Convertible RIs exchange only for Convertible RIs; ec2-reserved-instances says a purchase can't be cancelled. No published item on RI Marketplace selling. Published.
+- saa-d4-0258 (published): the ec2-capacity-reservations comparison table shows "No capacity reserved" for Regional RIs and Savings Plans, and what-is-savings-plans describes an hourly spend commitment. Reason c is now backed by its sources.
+- Retirements: saa-d4-0247 and the 23 Batch X duplicate holds all have status retired, are referenced nowhere outside their own files and this log, and are not in either generated bundle.
+
+Published (19), reviewer verity:
+- Questions (4): saa-d4-0257, 0266, 0268, 0273.
+- Cards (15): saa-card-0821, 0822, 0823, 0826, 0828, 0829, 0830, 0831, 0832, 0834, 0835, 0837, 0839, 0842, 0844.
+
+Held as draft, item problem (1). Fix: rewrite.
+- saa-card-0840 (cloze): the front is a definition ("This is called burst capacity"), not a client-need sentence, against guide section 7 (cloze hides the fitting feature inside a scenario sentence). Fact is correct on burst-adaptive-capacity. Fix: rewrite as a scenario cloze or a basic choice card.
+
+Held as draft, duplicate or giveaway (14). Each is supported by its source but teaches the same point as a published item, or would decide a published question. Fix: retire, or rewrite on another point.
+- saa-d4-0265: duplicates saa-card-0595 (ALB slow start mode gives new targets time to warm up).
+- saa-d4-0267: duplicates saa-card-0616 (Capacity Rebalancing replaces at-risk Spot Instances proactively).
+- saa-d4-0269: duplicates saa-card-0385 (accelerated computing for floating point and graphics on co-processors).
+- saa-d4-0270: duplicates saa-card-0453 (Cost Anomaly Detection alerts on unusual spend with no fixed threshold).
+- saa-d4-0271: duplicates saa-d3-0242 (Valkey/Redis OSS for replication and complex types; Memcached has no replication).
+- saa-d4-0272: duplicates saa-d4-0183 and saa-card-0349 (manual snapshots stay after deletion; automated backups max 35 days).
+- saa-d4-0274: duplicates saa-card-0601 (MaxConnectionsPercent keeps connections free for administrators).
+- saa-card-0820: duplicates saa-card-0231 (Compute Optimizer needs 50 Lambda invocations in 14 days).
+- saa-card-0824: decides saa-d2-0233 and saa-d1-0113 (the ALB itself authenticates users before routing).
+- saa-card-0825: duplicates saa-card-0336 (default instance warmup keeps initializing instances out of the metrics).
+- saa-card-0827: duplicates saa-card-0035 and saa-d3-0007 (raise Lambda memory to get more CPU).
+- saa-card-0833: duplicates saa-card-0343 and saa-d4-0152 (turn off RI and Savings Plans discount sharing).
+- saa-card-0836: decides saa-d1-0127 (DynamoDB PITR recovery period can be set from 1 to 35 days).
+- saa-card-0843: duplicates saa-card-0461 (an RDS Proxy can't be publicly accessible).
+
+Notes:
+- saa-d4-0273: neither cited page states the transactional read cost. Source added: amazondynamodb read-write-operations, which says a transactional read of up to 4 KB needs two read units and an 8 KB item needs 4 (source fix only; text unchanged). Not a duplicate of saa-d4-0134 (strongly consistent and write math).
+- saa-d4-0265 (held): whyWrong d says cross-zone is always on at the ALB level; true, though the how-elastic-load-balancing-works page notes it can be turned off per target group.
+- saa-card-0842: rds-proxy-pinning states SET LOCAL does not pin; for PostgreSQL this applies inside an explicit transaction block.
+- saa-card-0820 (held): Compute Optimizer also skips functions over 1,792 MB, so "memory too high" is a real cause too.
+- saa-d4-0270: services lists AWS Cost Explorer, matching saa-card-0453 for Cost Anomaly Detection. Left unchanged.
+- Deck labels: all 23 Batch Y cards and every published card match their services field. One older draft, saa-card-0674 (deck Amazon Aurora, services Amazon Aurora Serverless), does not; not in this batch, left for its author.
+- Checks: source pages, duplicates against the published bank, near-copy on questions (reject 0, review 2 = retired 0247 and held 0306; Batch Y highest 0.288) and on the 23 cards (reject 0, review 0, highest 0.211), deck vs services, content:check, unit tests. Results are in the commit message.

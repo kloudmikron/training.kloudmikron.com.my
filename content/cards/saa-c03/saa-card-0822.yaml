@@ -1,0 +1,18 @@
+id: "saa-card-0822"
+deck: "SAA-C03/d4/Amazon EC2 Auto Scaling"
+bullet: "4.2.k9"
+type: "basic"
+front: "A client's Auto Scaling group uses target tracking, and it worries that a simple scaling cooldown of 300 seconds delays its scale-out. Does the cooldown apply to target tracking policies, or only to simple scaling?"
+back: "Only simple scaling. Target tracking and step scaling policies can start a scale-out immediately, without waiting for the cooldown."
+hint: null
+services:
+  - "Amazon EC2 Auto Scaling"
+sources:
+  - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

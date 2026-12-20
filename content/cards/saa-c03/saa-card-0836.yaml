@@ -1,0 +1,18 @@
+id: "saa-card-0836"
+deck: "SAA-C03/d4/Amazon DynamoDB"
+bullet: "4.3.k4"
+type: "basic"
+front: "A client enables DynamoDB point-in-time recovery and needs only 7 days of recovery points. Can it shorten the recovery period, or is it fixed at 35 days?"
+back: "It can shorten it. The default recovery period is 35 days, and you can set it to any value from 1 to 35 days."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
