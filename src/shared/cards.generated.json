@@ -15957,6 +15957,22 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0840",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "type": "cloze",
+   "front": "A provisioned DynamoDB table briefly exceeds its throughput during a spike and is served from retained unused capacity, known as {{c1::burst capacity}}.",
+   "back": "Burst capacity: DynamoDB retains up to five minutes of unused capacity. It is not guaranteed, because DynamoDB can also use it for background maintenance and other tasks without prior notice.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0842",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -15985,6 +16001,38 @@
    "hint": null,
    "sources": [
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0850",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client's AWS Backup plan must copy recovery points to another Region, and it also moves older backups to cold storage. Can it copy backups that already sit in cold storage, or must it copy them while still warm?",
+   "back": "Copy them while still warm. AWS Backup does not support cross-Region copies for storage in cold tiers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0856",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "A client needs its Network Address Translation (NAT) device to use security groups and port forwarding. Should it use a NAT gateway or a NAT instance?",
+   "back": "A NAT instance. You can't associate security groups with a NAT gateway, and a NAT gateway does not support port forwarding, while a NAT instance can be customized and used as a bastion.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html"
    ],
    "alternatives": []
   }

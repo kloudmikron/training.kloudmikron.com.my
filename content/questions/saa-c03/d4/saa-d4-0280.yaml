@@ -25,6 +25,7 @@ sources:
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
   - "https://aws.amazon.com/elasticloadbalancing/features/"
   - "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html"
 tags:
   - "nlb"
   - "static-ip"

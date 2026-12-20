@@ -1794,3 +1794,47 @@ Notes:
   - Gaps, no new sourced point beyond what the bank tests (or the page did not load): no question for 4.3.s2, 4.3.s3, 4.3.s4, 4.3.s5, 4.4.k1; no card for 4.3.s2, 4.3.s4, 4.4.k3. Pages that returned empty and so were not used: DMS Schema Conversion, LOB modes, Aurora Backtrack, Aurora I/O-Optimized, Timestream pricing points.
   - Difficulty: d4 active questions now 170: difficulty 1 21%, 2 58%, 3 20% (was 61% at difficulty 2).
   - Checks: content:check 0 errors, near-copy 0 rejected (2 review: retired 0247 and saa-d3-0306), npm test 198 passed.
+
+## Batch Z review (issue #72) - Verity, 2026-12-20
+
+Second, separate check of Batch Z (questions saa-d4-0275..0283, cards saa-card-0845..0859, rewritten card 0840, deck-fixed draft card 0674). Every cited page was opened and read claim by claim.
+
+- Batch Y retirements confirmed: questions 0265, 0267, 0269, 0270, 0271, 0272, 0274 and cards 0820, 0824, 0825, 0827, 0833, 0836, 0843 all have status retired, no references outside their own files and this log, and none appear in either generated bundle after content:bundle.
+
+### Published (8)
+- Questions: saa-d4-0275, saa-d4-0276, saa-d4-0278, saa-d4-0279, saa-d4-0282.
+- Cards: saa-card-0840, saa-card-0850, saa-card-0856.
+
+### Held as draft
+- Teaches the same point as published items (duplicate rule):
+  - saa-d4-0277: friends-of-friends graph traversal, already decided by saa-card-0124 and saa-card-0323 (Neptune).
+  - saa-d4-0280: NLB with an Elastic IP per subnet for allow-listed fixed IPs, already decided by saa-card-0431, saa-card-0017 and saa-d2-0204. Source fix applied anyway: added the NLB listeners docs page (TLS listener, protocols); the aws.amazon.com features page stays because it alone supports the Gateway LB and Classic LB wrong-answer reasons.
+  - saa-d4-0281: regional NAT gateway (feature confirmed current on nat-gateways-regional and the comparison page; every claim supported), but the one-gateway-across-AZs point is already given by the alternative on saa-card-0444 (and saa-card-0438).
+  - saa-d4-0283: transit gateway peering with static routes between two Regions duplicates saa-d3-0289.
+  - saa-card-0845: duplicates saa-card-0297 (premigration assessment).
+  - saa-card-0846: duplicates saa-card-0443 (Multi-AZ standby can't serve reads).
+  - saa-card-0847: duplicates saa-card-0030, saa-card-0124, saa-card-0323 (Neptune for highly connected data).
+  - saa-card-0848: duplicates saa-card-0069 and saa-card-0376 (DocumentDB for MongoDB drivers).
+  - saa-card-0849: duplicates saa-card-0194 and saa-card-0346 (AWS Backup continuous backup for PITR).
+  - saa-card-0851: duplicates saa-card-0296 (provisioned mode for steady, known traffic).
+  - saa-card-0852: gives away saa-d3-0157 (schema conversion before the DMS task), same reason as card 0678 in Batch X.
+  - saa-card-0853: duplicates saa-card-0802 (only the management account activates cost allocation tags).
+  - saa-card-0854: duplicates saa-card-0203 (activate the AWS-generated createdBy tag).
+  - saa-card-0855: duplicates saa-card-0042 and saa-card-0312 (Budgets forecasted-spend alert).
+  - saa-card-0857: gives away saa-d4-0118 (Large Bandwidth Tunnels need a transit gateway).
+  - saa-card-0858: duplicates saa-card-0037, saa-card-0421, saa-card-0511 (VPC peering is not transitive).
+  - saa-card-0859: duplicates saa-card-0377 and saa-card-0589 (no peering with overlapping CIDRs).
+  - Fix for all of the above: retire, or rewrite around a sourced point the bank does not yet teach.
+- saa-card-0674: deck now matches its services, but it still gives away saa-d2-0258 and repeats saa-card-0454 (Aurora Serverless v2 capacity range), the reason it was held in Batch X. Fix: retire.
+
+### Notes
+- saa-d4-0283 (held): wrong answer b (route propagation) is directly supported by tgw-route-tables.html: "For transit gateway peering attachments, only static routes are supported."
+- saa-d4-0281 is volatile: regional NAT gateways are a recent feature; recheck the page if the item is reworked.
+- The Aurora docs page cited by 0674 and 0454 now titles the feature "Aurora serverless"; "v2" remains only in the URL. Watch for a rename of the service name in published items.
+- saa-card-0840: the cloze now hides the feature name (burst capacity) in a scenario sentence; facts (up to five minutes / 300 seconds retained, may be used for background maintenance without notice) rechecked on burst-adaptive-capacity.html.
+- Deck labels: every published and draft card matches its services field.
+
+### Checks
+- Near-copy, questions: 0 rejected, 2 review (saa-d4-0247 and saa-d3-0306, neither in Batch Z); all Batch Z questions ok.
+- Near-copy, the 17 changed cards: 0 rejected, 0 review; highest score 0.341 (saa-card-0852).
+- content:bundle: 698 published cards, 714 published questions. content:check: 0 errors, 5 warnings (coverage). npm test: 198 passed.

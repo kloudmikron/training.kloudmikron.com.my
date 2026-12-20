@@ -30955,6 +30955,220 @@
     "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
     "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html"
    ]
+  },
+  {
+   "id": "saa-d4-0275",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "AWS DMS"
+   ],
+   "type": "single",
+   "stem": "A company runs an AWS Database Migration Service (AWS DMS) task that performs a full load and then ongoing replication from an on-premises database to Amazon Relational Database Service (Amazon RDS) over three weeks. The company must keep the replication running if the Availability Zone that hosts the replication instance fails. Which change meets this requirement with the LEAST effort?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Modify the replication instance to use a Multi-AZ deployment"
+    },
+    {
+     "id": "b",
+     "text": "Create a second task on a new replication instance that writes to the same target tables"
+    },
+    {
+     "id": "c",
+     "text": "Run a premigration assessment for the task every day"
+    },
+    {
+     "id": "d",
+     "text": "Move the task to a larger replication instance class"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A Multi-AZ replication instance makes AWS DMS provision and maintain a synchronous standby replica of the replication instance in a different Availability Zone, so the task can continue if the Availability Zone fails.",
+   "whyWrong": {
+    "b": "A second task writing to the same target tables does not provide failover for the first task, and the two tasks could conflict on the target.",
+    "c": "A premigration assessment evaluates a task for problems that might stop it from running as expected, and it does not add availability.",
+    "d": "A larger instance class adds capacity in the same Availability Zone, so an Availability Zone failure still stops the task."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_ReplicationInstance.html",
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.AssessmentReport.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0276",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs Amazon Relational Database Service (Amazon RDS) for PostgreSQL as a Multi-AZ DB instance deployment in us-east-1. Analysts in Frankfurt run heavy read-only reports that slow the primary DB instance. The company wants the reports to run against a copy of the data in eu-central-1 and wants to keep the Multi-AZ protection of the primary. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create a read replica of the DB instance in eu-central-1 and point the reports at it"
+    },
+    {
+     "id": "b",
+     "text": "Point the reports at the standby DB instance of the Multi-AZ deployment"
+    },
+    {
+     "id": "c",
+     "text": "Create a read replica in a second Availability Zone of us-east-1 and let the analysts connect to it from Frankfurt"
+    },
+    {
+     "id": "d",
+     "text": "Configure synchronous replication from the primary DB instance to a DB instance in eu-central-1"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A read replica can reside in a different AWS Region from its primary DB instance, and RDS keeps it current with asynchronous replication. It can coexist with the Multi-AZ standby, so the primary keeps its failover protection.",
+   "whyWrong": {
+    "b": "You can't use the standby of a Multi-AZ DB instance deployment to serve read traffic. It exists for failover.",
+    "c": "A replica in us-east-1 does not place a copy of the data in eu-central-1, which the requirement asks for.",
+    "d": "The synchronous standby of a Multi-AZ deployment is kept in a different Availability Zone, and copies to other Regions use read replicas with asynchronous replication."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0278",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.3",
+   "services": [
+    "AWS Backup",
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company uses AWS Backup to protect an Amazon Relational Database Service (Amazon RDS) for MySQL DB instance. The company must be able to restore the database to any second in the last 30 days and must also keep a monthly backup copy in a second Region for 1 year. Which backup plan meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A continuous backup rule with 30-day retention, plus a monthly rule with 1-year retention that copies to a vault in the second Region"
+    },
+    {
+     "id": "b",
+     "text": "A single continuous backup rule with 1-year retention and a copy to a vault in the second Region"
+    },
+    {
+     "id": "c",
+     "text": "A monthly on-demand continuous backup with 1-year retention"
+    },
+    {
+     "id": "d",
+     "text": "A continuous backup rule that moves backups to cold storage after 30 days and keeps them for 1 year"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "Continuous backups give point-in-time restore with 1-second precision for up to 35 days, so a 30-day continuous rule covers the first requirement. A separate monthly rule can keep recovery points for a year and copy them to a vault in another Region.",
+   "whyWrong": {
+    "b": "Continuous backups go back a maximum of 35 days, so 1-year retention is not possible on a continuous rule.",
+    "c": "On-demand continuous backups are not supported, so a monthly on-demand backup cannot give point-in-time restore.",
+    "d": "Continuous backups don't support transition to cold storage, and the retention would still exceed the 35-day maximum."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html",
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0279",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "AWS Budgets",
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company uses AWS Organizations. Finance manages budgets from the management account. When a development member account exceeds its monthly budget, the company wants creation of new resources in that account to be blocked automatically, with no person acting. Which solution meets this requirement with the LEAST operational overhead?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS Budgets budget with an action in the management account that applies a service control policy (SCP) to the member account"
+    },
+    {
+     "id": "b",
+     "text": "Create an AWS Budgets action in the management account that stops the Amazon EC2 instances in the member account"
+    },
+    {
+     "id": "c",
+     "text": "Send an AWS Budgets email alert to finance so that a person attaches a restrictive policy by hand"
+    },
+    {
+     "id": "d",
+     "text": "Deliver the AWS Cost and Usage Report to Amazon S3 and run a nightly Amazon Athena query to find the overspend"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Budgets actions can apply an IAM policy or a service control policy (SCP), and from the management account an SCP can be applied to another account. Actions can run automatically, so no person has to react.",
+   "whyWrong": {
+    "b": "From the management account, a budget action can't target Amazon EC2 or Amazon RDS instances in another account, and stopping instances does not block creation of other resources.",
+    "c": "A manual response depends on a person acting, which the requirement rules out.",
+    "d": "A nightly query only finds the overspend after the fact and has no way to block new resources."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0282",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.4",
+   "services": [
+    "AWS Direct Connect",
+    "AWS Site-to-Site VPN"
+   ],
+   "type": "single",
+   "stem": "A company must encrypt traffic at Layer 2 on its AWS Direct Connect link itself. Today the company uses a 2 Gbps hosted connection from a partner. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Order a 10 Gbps dedicated connection and enable MACsec on it"
+    },
+    {
+     "id": "b",
+     "text": "Enable MACsec on the existing hosted connection"
+    },
+    {
+     "id": "c",
+     "text": "Order a 1 Gbps dedicated connection and enable MACsec on it"
+    },
+    {
+     "id": "d",
+     "text": "Run an AWS Site-to-Site VPN with acceleration over the hosted connection's public virtual interface"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "MACsec provides Layer 2 point-to-point encryption over the cross-connect to AWS, and it is supported on 10, 100 and 400 Gbps dedicated connections.",
+   "whyWrong": {
+    "b": "MACsec is not supported on hosted connections.",
+    "c": "MACsec is supported on 10, 100 and 400 Gbps dedicated connections, not on 1 Gbps ones.",
+    "d": "An accelerated VPN requires a transit gateway attachment and can't be used with a Direct Connect public virtual interface, and it does not encrypt at Layer 2 on the link."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html",
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html"
+   ]
   }
  ]
 }
