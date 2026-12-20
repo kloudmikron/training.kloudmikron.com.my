@@ -14,8 +14,8 @@ alternatives:
   - answer: "Add larger broker volumes"
     note: "Simple, but every broker pays for the extra storage all the time."
     source: "https://docs.aws.amazon.com/msk/latest/developerguide/msk-update-storage.html"
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"

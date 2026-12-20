@@ -14920,6 +14920,22 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0663",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "cloze",
+   "front": "To cut latency for users in one geography, run the workload in the {{c1::AWS Region}} closest to them.",
+   "back": "Region. Regions are separate geographic areas, each with multiple isolated Availability Zones.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0667",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -15043,6 +15059,109 @@
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/creating-elasticache-cluster-with-RDS-settings.html"
    ],
    "alternatives": []
+  },
+  {
+   "id": "saa-card-0708",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Elastic Load Balancing (ELB)"
+   ],
+   "type": "basic",
+   "front": "A client needs a load balancer that keeps the original client IP address on a TCP connection. Network Load Balancer or Classic Load Balancer?",
+   "back": "Network Load Balancer. It can pass the client address to targets, and it is built for TCP traffic at very high rates.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0711",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "type": "cloze",
+   "front": "To bundle several Direct Connect connections at one location into a single logical link, create a {{c1::link aggregation group}}.",
+   "back": "A link aggregation group. It combines connections of the same speed with the Link Aggregation Control Protocol.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0717",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "On-premises servers must resolve names in a private hosted zone. Resolver inbound endpoint or outbound endpoint?",
+   "back": "An inbound endpoint. On-premises DNS servers forward queries to it, and the VPC Resolver answers them.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-inbound-queries.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0725",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Athena"
+   ],
+   "type": "cloze",
+   "front": "To limit what each team can spend on Athena queries, put the teams in separate {{c1::workgroups}} with data usage limits.",
+   "back": "Workgroups. Each one has its own settings, and query data limits can stop or alert on a team's usage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0738",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Kinesis"
+   ],
+   "type": "basic",
+   "front": "A shard in a Kinesis stream is overloaded by one device. Choose a partition key with a few values, or with many different values?",
+   "back": "Many different values. A high-cardinality key spreads records evenly over shards; a key with few values creates hot shards.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-producers.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0740",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon MSK"
+   ],
+   "type": "scenario",
+   "front": "A client's Amazon MSK topics must keep months of data, but broker storage for it is costly. What can it turn on?",
+   "back": "MSK tiered storage. Older data moves to a lower-cost storage tier, while recent data stays on the brokers.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/msk/latest/developerguide/msk-tiered-storage.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Add larger broker volumes",
+     "note": "Simple, but every broker pays for the extra storage all the time.",
+     "source": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-update-storage.html"
+    }
+   ]
   }
  ]
 }
