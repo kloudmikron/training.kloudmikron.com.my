@@ -4,7 +4,7 @@ domain: "d4"
 task: "4.1"
 bullet: "4.1.k2"
 services:
-  - "AWS Organizations"
+  - "AWS Cost Explorer"
 difficulty: 2
 type: "single"
 caseStudyId: null
@@ -26,9 +26,9 @@ sources:
 tags:
   - "cost-categories"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"

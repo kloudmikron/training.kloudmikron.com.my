@@ -1639,3 +1639,27 @@ Notes:
 - New cards, draft: 0780 (3.2.s3), 0781 (4.1.k10), 0782 (4.1.k11), 0783 (4.1.s2).
 - Not verified: 0780's note that Standard mode holds the instance to baseline after credits run out; the page text I read was cut off. Verity should check.
 - Checks: content:check 0 errors; near-copy reject 0; one review, saa-d3-0306, not from this batch.
+
+## Batch W3 review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 12 cited AWS pages were fetched (HTTP 200), plus burstable-performance-instances-unlimited-mode-concepts.html and the standard-mode page for card 0780. Duplicates and giveaways were checked against the published bank only, with the same rule as the Batch U, V and W2 reviews.
+
+Published (8), reviewer verity:
+- Questions (3): saa-d4-0226, 0227, 0239.
+- Cards (5): saa-card-0751, 0763, 0775, 0780, 0781.
+
+Small fixes made at review:
+- saa-d4-0227: services changed from AWS Organizations to AWS Cost Explorer. Cost Categories is a Billing and Cost Management feature, and the cited page names Cost Explorer as where the categories are used.
+- saa-card-0780: added burstable-performance-instances-unlimited-mode-concepts.html as a source. The cited key-concepts page supports the baseline claim ("gradually comes down to baseline CPU utilization and cannot burst above baseline until it accrues more credits"), which is the claim Quill flagged. It does not support "Charges nothing extra"; the unlimited-mode page does ("Surplus credits can incur charges", and surplus credits are only used in Unlimited mode).
+
+Held as draft (4). Each is supported by its source but teaches the same point as a published item. Fix: retire, or rewrite on another point.
+- saa-d4-0228: duplicates saa-d4-0224 (Budgets action that blocks new launches automatically when cost reaches the limit).
+- saa-d4-0229: duplicates saa-d3-0169 (EFS Elastic throughput for spiky, unpredictable throughput).
+- saa-card-0782: duplicates saa-card-0606 (EFS Regional vs One Zone, where data is stored).
+- saa-card-0783: duplicates saa-d4-0238 (Elastic Volumes cannot shrink a volume, so migrate to a smaller one). This is also the point of retired card 0770.
+
+Notes:
+- saa-card-0775 and saa-d2-0256: the question's answer uses AWS Batch with a Fargate compute environment, but its point is queued long-running jobs against Lambda, Step Functions and an ECS service. The card's point (Fargate vs EC2 compute environment) does not decide that question, so it is not a giveaway.
+- Retired (18): questions saa-d4-0233, 0236, 0237; cards saa-card-0748, 0753, 0755, 0756, 0757, 0759, 0761, 0765, 0766, 0769, 0772, 0773, 0774, 0777, 0778. All are status retired, and none is referenced outside its own file and this log.
+- Deck labels: every W2 and W3 card's deck matches its services field. 15 older published cards do not (0017, 0357, 0367, 0368, 0372, 0394, 0432, 0446, 0453, 0585, 0591, 0595, 0599, 0619, 0641); left unchanged, outside this batch.
+- Checks: content:check, near-copy on questions and on the 7 W3 cards, unit tests. Results are in the commit message.

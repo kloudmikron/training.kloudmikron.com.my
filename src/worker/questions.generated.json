@@ -29962,6 +29962,88 @@
    ]
   },
   {
+   "id": "saa-d4-0226",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company turns on Requester Pays for a bucket. It also wants server access logs for the bucket. Which setup is supported?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use another Requester Pays bucket as the log target"
+    },
+    {
+     "id": "b",
+     "text": "Send the logs to a bucket that is not a Requester Pays bucket"
+    },
+    {
+     "id": "c",
+     "text": "Allow anonymous requests so that the log service can write"
+    },
+    {
+     "id": "d",
+     "text": "Turn off Requester Pays while logs are delivered"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "A Requester Pays bucket cannot be the target for end-user logging, and the reverse is also unsupported. Logging on a Requester Pays bucket works when the target bucket is not a Requester Pays bucket.",
+   "whyWrong": {
+    "a": "A Requester Pays bucket cannot be used as a logging target.",
+    "c": "Anonymous requests are not allowed on a Requester Pays bucket.",
+    "d": "Turning it off is not needed, because logging is supported with a non-Requester Pays target."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0227",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "AWS Cost Explorer"
+   ],
+   "type": "single",
+   "stem": "A company wants to group its AWS costs into categories that match its teams and projects, by using rules, and to see the totals for each category in its cost reports. Which feature should it use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "AWS Cost Categories"
+    },
+    {
+     "id": "b",
+     "text": "S3 Storage Lens"
+    },
+    {
+     "id": "c",
+     "text": "AWS Trusted Advisor checks"
+    },
+    {
+     "id": "d",
+     "text": "Amazon CloudWatch dashboards"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "With AWS Cost Categories you create rules that group your costs into meaningful categories that map to your internal business structure, such as teams.",
+   "whyWrong": {
+    "b": "Storage Lens reports on S3 usage and activity, not cost groups by team.",
+    "c": "Trusted Advisor gives recommendations and does not group costs by rules.",
+    "d": "CloudWatch dashboards show operational metrics, not cost categories."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html"
+   ]
+  },
+  {
    "id": "saa-d4-0230",
    "exam": "SAA-C03",
    "domain": "d4",
@@ -30206,6 +30288,47 @@
    },
    "sources": [
     "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0239",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "AWS DataSync"
+   ],
+   "type": "single",
+   "stem": "A company copies a share to Amazon S3 with AWS DataSync. Only files in two folders are needed, and the company wants to avoid transferring the rest. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Copy everything, then delete the extra objects from S3"
+    },
+    {
+     "id": "b",
+     "text": "Apply an include filter to the DataSync task for the two folders"
+    },
+    {
+     "id": "c",
+     "text": "Create one bucket for each folder"
+    },
+    {
+     "id": "d",
+     "text": "Zip the whole share and upload the archive"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "DataSync filters include or exclude data from the source location, so only the needed folders are transferred.",
+   "whyWrong": {
+    "a": "Copying everything first transfers data that is not needed.",
+    "c": "More buckets do not limit what the task reads from the source.",
+    "d": "Zipping adds manual work and still moves the whole share."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html"
    ]
   }
  ]
