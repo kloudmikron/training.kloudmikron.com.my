@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 2026-12-20 · Sign-in runs on Better Auth (decision 0027, supersedes 0007)
+- Email-code sign-in now uses Better Auth with its email-code plugin. Screens, codes, limits and cookie rules stay the same.
+- New additive migration `0005_better_auth.sql` (new user columns and `ba_session`, `ba_account`, `ba_verification` tables). Not yet applied in production.
+- After release, everyone signs in once more with an email code; accounts, cards, exams and settings are kept.
+- Data export lists sessions from the new table; deleting an account also removes its Better Auth sessions and pending code.
+
 ### 2026-12-19 · Choose services to study (decision 0025)
 - Account › Flash cards › Services to study: every service is ticked by default. Untick a service to leave its cards out of study.
 - Flash cards no longer has the "Study one topic" and "Study one service" dropdowns; Start studying covers every ticked service.

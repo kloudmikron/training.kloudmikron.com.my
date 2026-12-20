@@ -4,7 +4,7 @@ import { requireUser, SESSION_COOKIE } from "./auth.ts";
 import { forUser } from "./db.ts";
 import type { AppEnv } from "./env.ts";
 
-const iso = (ms: number | null) => (ms == null ? null : new Date(ms).toISOString());
+const iso = (t: number | string | null) => (t == null ? null : new Date(t).toISOString());
 
 /**
  * Data rights promised in the privacy policy: a copy of your data, and deleting your account.
@@ -20,8 +20,8 @@ export const accountRoutes = new Hono<AppEnv>()
       .bind(user.id)
       .first<{ email: string; display_name: string | null; created_at: number; last_seen_at: number }>();
     const sessions = await forUser(db, user.id)
-      .prepare("SELECT created_at, expires_at FROM sessions WHERE user_id = ?1 ORDER BY created_at")
-      .all<{ created_at: number; expires_at: number }>();
+      .prepare("SELECT created_at, expires_at FROM ba_session WHERE user_id = ?1 ORDER BY created_at")
+      .all<{ created_at: string; expires_at: string }>();
     const scoped = forUser(db, user.id);
     const settings = await scoped.prepare("SELECT new_per_day, time_zone, excluded_services, updated_at FROM user_settings WHERE user_id = ?1").first<{ new_per_day: number; time_zone: string; excluded_services: string; updated_at: number }>();
     const cards = await scoped
@@ -93,7 +93,10 @@ export const accountRoutes = new Hono<AppEnv>()
     await db.batch([
       ...["exam_answers", "exam_attempts", "reviews", "card_states", "card_sessions", "user_settings"].map((table) => db.prepare(`DELETE FROM ${table} WHERE user_id = ?1`).bind(user.id)),
       db.prepare("DELETE FROM sessions WHERE user_id = ?1").bind(user.id),
+      db.prepare("DELETE FROM ba_session WHERE user_id = ?1").bind(user.id),
+      db.prepare("DELETE FROM ba_account WHERE user_id = ?1").bind(user.id),
       db.prepare("DELETE FROM login_codes WHERE email = ?1").bind(user.email),
+      db.prepare("DELETE FROM ba_verification WHERE identifier = ?1").bind(`sign-in-otp-${user.email}`),
       db.prepare("DELETE FROM dev_outbox WHERE email = ?1").bind(user.email),
       db.prepare("DELETE FROM users WHERE id = ?1").bind(user.id),
     ]);

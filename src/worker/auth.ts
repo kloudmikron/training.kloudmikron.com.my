@@ -1,34 +1,31 @@
 import { Hono, type Context, type MiddlewareHandler } from "hono";
-import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { deleteCookie } from "hono/cookie";
 import { z } from "zod";
-import { hmac, randomCode, randomToken, safeEqual, sha256 } from "./crypto.ts";
-import { type AppEnv, type Env, isLocal, type User } from "./env.ts";
-import { EmailUnavailable, sendCode } from "./mail.ts";
+import { createAuth, type MailOutcome, RULES, SESSION_COOKIE } from "./better-auth.ts";
+import { sha256 } from "./crypto.ts";
+import type { AppEnv, Env, User } from "./env.ts";
+import { EmailUnavailable } from "./mail.ts";
 import { hit } from "./ratelimit.ts";
 
-/** Plan D7 passcode rules. */
+/** Passcode rules from decision 0007, kept under Better Auth (decision 0027). */
 export const AUTH = {
-  codeTtlMs: 10 * 60_000,
-  maxAttempts: 5,
+  codeTtlMs: RULES.codeTtlSec * 1000,
+  maxAttempts: RULES.maxAttempts,
   resendCooldownMs: 60_000,
-  sessionTtlMs: 30 * 24 * 60 * 60_000,
+  sessionTtlMs: RULES.sessionTtlSec * 1000,
   codesPerEmailPerHour: 5,
   codesPerIpPerHour: 20,
   verifiesPerIpPer10Min: 30,
 } as const;
-export const SESSION_COOKIE = "__Host-session";
+export { SESSION_COOKIE };
 
 const emailSchema = z.string().trim().toLowerCase().pipe(z.email().max(254));
 const requestSchema = z.object({ email: emailSchema, turnstileToken: z.string().max(2048).optional() }).strict();
 const verifySchema = z.object({ email: emailSchema, code: z.string().regex(/^\d{6}$/) }).strict();
 
-function secret(env: Env): string {
-  if (env.AUTH_SECRET) return env.AUTH_SECRET;
-  if (isLocal(env)) return "local-development-only-secret";
-  throw new Error("AUTH_SECRET is not set");
-}
-
 const ip = (c: Context) => c.req.header("CF-Connecting-IP") ?? "local";
+const auth = (c: Context<AppEnv>, mail?: MailOutcome) => createAuth(c.env, new URL(c.req.url).origin, mail);
+const otpIdentifier = (email: string) => `sign-in-otp-${email}`;
 
 async function turnstileOk(env: Env, token: string | undefined, remoteIp: string): Promise<boolean> {
   if (!env.TURNSTILE_SECRET_KEY) return env.APP_ENV !== "production"; // production fails closed
@@ -40,17 +37,20 @@ async function turnstileOk(env: Env, token: string | undefined, remoteIp: string
   return res.ok && ((await res.json()) as { success?: boolean }).success === true;
 }
 
+/** Copies Set-Cookie headers from a Better Auth response onto ours. */
+function passCookies(c: Context, headers: Headers | undefined) {
+  for (const value of headers?.getSetCookie?.() ?? []) c.header("Set-Cookie", value, { append: true });
+}
+
+const errorCode = (e: unknown): string | undefined =>
+  e && typeof e === "object" && "body" in e ? ((e as { body?: { code?: string } }).body?.code ?? undefined) : undefined;
+
 /** Loads the signed-in user (or null) from the session cookie. */
 export const loadUser: MiddlewareHandler<AppEnv> = async (c, next) => {
   c.set("user", null);
-  const token = getCookie(c, SESSION_COOKIE);
-  if (token) {
-    const row = await c.env.DB.prepare(
-      "SELECT u.id, u.email, u.display_name FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2",
-    )
-      .bind(await sha256(token), Date.now())
-      .first<{ id: string; email: string; display_name: string | null }>();
-    if (row) c.set("user", { id: row.id, email: row.email, displayName: row.display_name });
+  if (c.req.header("Cookie")?.includes(SESSION_COOKIE)) {
+    const s = await (await auth(c)).api.getSession({ headers: c.req.raw.headers, query: { disableRefresh: true } }).catch(() => null);
+    if (s?.user) c.set("user", { id: s.user.id, email: s.user.email, displayName: s.user.name || null });
   }
   await next();
 };
@@ -69,28 +69,17 @@ export const authRoutes = new Hono<AppEnv>()
     if (!(await turnstileOk(c.env, turnstileToken, ip(c)))) return c.json({ error: "challenge_failed" }, 400);
 
     const now = Date.now();
-    const existing = await db.prepare("SELECT last_sent_at FROM login_codes WHERE email = ?1").bind(email).first<{ last_sent_at: number }>();
-    if (existing && now - existing.last_sent_at < AUTH.resendCooldownMs)
-      return c.json({ error: "rate_limited", retryAfter: Math.ceil((existing.last_sent_at + AUTH.resendCooldownMs - now) / 1000) }, 429);
+    const emailKey = await sha256(email);
     const wait =
-      (await hit(db, `code:email:${await sha256(email)}`, AUTH.codesPerEmailPerHour, 3600, now)) ||
+      (await hit(db, `code:cool:${emailKey}`, 1, AUTH.resendCooldownMs / 1000, now)) ||
+      (await hit(db, `code:email:${emailKey}`, AUTH.codesPerEmailPerHour, 3600, now)) ||
       (await hit(db, `code:ip:${await sha256(ip(c))}`, AUTH.codesPerIpPerHour, 3600, now));
     if (wait) return c.json({ error: "rate_limited", retryAfter: wait }, 429);
 
-    const code = randomCode();
-    await db
-      .prepare(
-        "INSERT INTO login_codes (email, code_hash, expires_at, attempts, last_sent_at) VALUES (?1, ?2, ?3, 0, ?4) " +
-          "ON CONFLICT(email) DO UPDATE SET code_hash = ?2, expires_at = ?3, attempts = 0, last_sent_at = ?4",
-      )
-      .bind(email, await hmac(secret(c.env), `${email}:${code}`), now + AUTH.codeTtlMs, now)
-      .run();
-    try {
-      await sendCode(c.env, email, code);
-    } catch (e) {
-      if (e instanceof EmailUnavailable) return c.json({ error: "email_unavailable" }, 503);
-      throw e;
-    }
+    const mail: MailOutcome = {};
+    await (await auth(c, mail)).api.sendVerificationOTP({ body: { email, type: "sign-in" } });
+    if (mail.error instanceof EmailUnavailable) return c.json({ error: "email_unavailable" }, 503);
+    if (mail.error) throw mail.error;
     // Same answer whether or not an account exists for this email.
     return c.json({ ok: true });
   })
@@ -103,36 +92,39 @@ export const authRoutes = new Hono<AppEnv>()
     const wait = await hit(db, `verify:ip:${await sha256(ip(c))}`, AUTH.verifiesPerIpPer10Min, 600, now);
     if (wait) return c.json({ error: "rate_limited", retryAfter: wait }, 429);
 
-    const row = await db
-      .prepare("SELECT code_hash, expires_at, attempts FROM login_codes WHERE email = ?1")
-      .bind(email)
-      .first<{ code_hash: string; expires_at: number; attempts: number }>();
-    if (!row || row.expires_at <= now || row.attempts >= AUTH.maxAttempts) {
-      if (row) await db.prepare("DELETE FROM login_codes WHERE email = ?1").bind(email).run();
-      return c.json({ error: "invalid_code" }, 400);
+    const a = await auth(c);
+    let result: { headers: Headers; response: { user: { id: string; email: string; name: string } } };
+    try {
+      result = (await a.api.signInEmailOTP({ body: { email, otp: code }, headers: c.req.raw.headers, returnHeaders: true })) as typeof result;
+    } catch (e) {
+      const why = errorCode(e);
+      if (why === "INVALID_OTP") {
+        const row = await db.prepare("SELECT value FROM ba_verification WHERE identifier = ?1").bind(otpIdentifier(email)).first<{ value: string }>();
+        const used = row ? Number(row.value.slice(row.value.lastIndexOf(":") + 1)) : AUTH.maxAttempts;
+        const attemptsLeft = Math.max(0, AUTH.maxAttempts - used);
+        return c.json(row ? { error: "invalid_code", attemptsLeft } : { error: "invalid_code" }, 400);
+      }
+      if (why === "OTP_EXPIRED" || why === "TOO_MANY_ATTEMPTS") {
+        await db.prepare("DELETE FROM ba_verification WHERE identifier = ?1").bind(otpIdentifier(email)).run();
+        return c.json({ error: "invalid_code" }, 400);
+      }
+      throw e;
     }
-    if (!safeEqual(row.code_hash, await hmac(secret(c.env), `${email}:${code}`))) {
-      await db.prepare("UPDATE login_codes SET attempts = attempts + 1 WHERE email = ?1").bind(email).run();
-      return c.json({ error: "invalid_code", attemptsLeft: AUTH.maxAttempts - row.attempts - 1 }, 400);
-    }
-    await db.prepare("DELETE FROM login_codes WHERE email = ?1").bind(email).run();
-
-    let user = await db.prepare("SELECT id, email, display_name FROM users WHERE email = ?1").bind(email).first<{ id: string; email: string; display_name: string | null }>();
-    if (!user) {
-      user = { id: crypto.randomUUID(), email, display_name: null };
-      await db.prepare("INSERT INTO users (id, email, display_name, created_at, last_seen_at) VALUES (?1, ?2, NULL, ?3, ?3)").bind(user.id, email, now).run();
-    } else {
-      await db.prepare("UPDATE users SET last_seen_at = ?2 WHERE id = ?1").bind(user.id, now).run();
-    }
-    const token = randomToken();
-    await db.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)").bind(await sha256(token), user.id, now, now + AUTH.sessionTtlMs).run();
-    setCookie(c, SESSION_COOKIE, token, { path: "/", secure: true, httpOnly: true, sameSite: "Lax", maxAge: AUTH.sessionTtlMs / 1000 });
-    const out: User = { id: user.id, email: user.email, displayName: user.display_name };
+    const u = result.response.user;
+    // A used code ends the resend cool-down, as when the old login_codes row was deleted.
+    await db.batch([
+      db.prepare("UPDATE users SET last_seen_at = ?2 WHERE id = ?1").bind(u.id, now),
+      db.prepare("DELETE FROM rate_limits WHERE key = ?1").bind(`code:cool:${await sha256(email)}`),
+    ]);
+    passCookies(c, result.headers);
+    const out: User = { id: u.id, email: u.email, displayName: u.name || null };
     return c.json({ user: out });
   })
   .post("/logout", async (c) => {
-    const token = getCookie(c, SESSION_COOKIE);
-    if (token) await c.env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?1").bind(await sha256(token)).run();
+    if (c.req.header("Cookie")?.includes(SESSION_COOKIE)) {
+      const res = await (await auth(c)).api.signOut({ headers: c.req.raw.headers, returnHeaders: true }).catch(() => null);
+      passCookies(c, res?.headers);
+    }
     deleteCookie(c, SESSION_COOKIE, { path: "/", secure: true });
     return c.json({ ok: true });
   });
