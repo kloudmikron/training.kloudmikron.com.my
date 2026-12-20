@@ -29962,6 +29962,129 @@
    ]
   },
   {
+   "id": "saa-d4-0230",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "single",
+   "stem": "A company runs VMware virtual machines in its data center and Amazon RDS databases in AWS. It wants one managed service with central backup policies for both. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create Amazon Data Lifecycle Manager policies for the virtual machines"
+    },
+    {
+     "id": "b",
+     "text": "Write scripts that copy each virtual machine to Amazon S3"
+    },
+    {
+     "id": "c",
+     "text": "Use AWS DataSync to copy the virtual machines every night"
+    },
+    {
+     "id": "d",
+     "text": "Use AWS Backup with a backup gateway for the VMware virtual machines and a backup plan for the databases"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "AWS Backup centralizes and automates data protection across AWS services, in the cloud and on premises. It can protect on-premises VMware virtual machines through a deployed backup gateway, with the same backup policies and monitoring.",
+   "whyWrong": {
+    "a": "Data Lifecycle Manager automates EBS snapshots and AMIs, not VMware virtual machines.",
+    "b": "Scripts leave the company to build scheduling, retention and monitoring that AWS Backup provides.",
+    "c": "DataSync copies files between storage systems. It does not give backup policies and retention for virtual machines."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0231",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon EBS"
+   ],
+   "type": "single",
+   "stem": "A company stores 30 TB of data on Amazon EC2 that is read in large sequential passes only a few times each month. The company wants an HDD-backed EBS volume type that is designed for infrequently accessed data. Which volume type should the company choose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Throughput Optimized HDD (st1)"
+    },
+    {
+     "id": "b",
+     "text": "General Purpose SSD (gp3)"
+    },
+    {
+     "id": "c",
+     "text": "Provisioned IOPS SSD (io2)"
+    },
+    {
+     "id": "d",
+     "text": "Cold HDD (sc1)"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "explanation": "Cold HDD (sc1) volumes are similar to st1 volumes but designed to support infrequently accessed data, with large sequential I/O.",
+   "whyWrong": {
+    "a": "Throughput Optimized HDD targets workloads such as big data, data warehouses and log processing that read data frequently.",
+    "b": "gp3 is SSD-backed general purpose storage. The workload only needs sequential reads of rarely accessed data, which Cold HDD is designed for.",
+    "c": "Provisioned IOPS SSD is for I/O-intensive workloads that need sustained IOPS, which this workload does not."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0232",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "single",
+   "stem": "A company turned on versioning for an Amazon S3 bucket. Objects are overwritten often, and noncurrent versions pile up. The company wants to keep the five newest noncurrent versions and delete older noncurrent versions after 365 days, automatically. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Turn off versioning on the bucket"
+    },
+    {
+     "id": "b",
+     "text": "Create a lifecycle rule that expires current versions after 365 days"
+    },
+    {
+     "id": "c",
+     "text": "Create a lifecycle rule with NoncurrentVersionExpiration that sets NewerNoncurrentVersions to 5 and NoncurrentDays to 365"
+    },
+    {
+     "id": "d",
+     "text": "Run a script each month that deletes old versions"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "explanation": "A lifecycle NoncurrentVersionExpiration action can retain a number of newer noncurrent versions with NewerNoncurrentVersions. Deletion occurs when both the NoncurrentDays and NewerNoncurrentVersions values are exceeded.",
+   "whyWrong": {
+    "a": "Turning off versioning stops new versions but leaves the existing ones, and the company loses version history for later overwrites.",
+    "b": "This expires current versions, which deletes live data, and does not manage noncurrent versions.",
+    "d": "A script is manual work that a lifecycle rule does automatically."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+   ]
+  },
+  {
    "id": "saa-d4-0234",
    "exam": "SAA-C03",
    "domain": "d4",

@@ -15162,6 +15162,182 @@
      "source": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-update-storage.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0749",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's uploads to S3 are sent to the accelerate endpoint, bucket-name.s3-accelerate.amazonaws.com. Is that endpoint for Transfer Acceleration or for S3 Express One Zone?",
+   "back": "Transfer Acceleration. Clients use the bucket's s3-accelerate endpoint, and data enters at a CloudFront edge location.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0750",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "basic",
+   "front": "Regional managers want a Quick dashboard emailed to them every Monday. A scheduled email report or a manual export each week?",
+   "back": "A scheduled email report. In Enterprise edition, a dashboard can be sent as a report daily, weekly, monthly or yearly to users or groups.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/sending-reports.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0752",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Quick"
+   ],
+   "type": "basic",
+   "front": "A client imports data into SPICE in two AWS Regions. Is SPICE capacity shared across Regions or allocated for each Region?",
+   "back": "Allocated for each Region. Default capacity goes to the home Region, and capacity in each Region is allocated separately.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/quicksight/latest/user/spice.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0754",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon EMR"
+   ],
+   "type": "basic",
+   "front": "Which Amazon EMR node runs the YARN ResourceManager and tracks the status of jobs: the primary node or a core node?",
+   "back": "The primary node. It manages the cluster, runs YARN ResourceManager and the HDFS NameNode, and tracks job status.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0758",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "Amazon Athena"
+   ],
+   "type": "basic",
+   "front": "A client wants Athena to skip data blocks that cannot match a filter, using min and max statistics. Parquet or CSV?",
+   "back": "Parquet. Columnar formats support predicate pushdown, so Athena reads only the blocks it needs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0760",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Budgets"
+   ],
+   "type": "basic",
+   "front": "A client wants an alert when forecasted usage, such as monthly EC2 hours, nears a limit. A usage budget or a cost budget?",
+   "back": "A usage budget. AWS Budgets can track a fixed monthly usage amount and send forecasted notifications.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0762",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client wants its Amazon S3 data backed up on the same schedule as its databases. AWS Backup or a custom copy script?",
+   "back": "AWS Backup. Amazon S3 data is among its supported resources, so one plan can cover buckets and databases.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0764",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A lifecycle rule moves objects out of a storage class before its minimum storage duration ends. Is there a charge or no charge?",
+   "back": "A charge. Moving objects out of a class before its minimum storage duration is charged.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0771",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client turns on S3 Transfer Acceleration for uploads. Might additional data transfer charges apply, or is it free with S3?",
+   "back": "Additional data transfer charges might apply, so check Amazon S3 pricing before turning it on.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0776",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Outposts"
+   ],
+   "type": "basic",
+   "front": "An AWS Outposts rack at a factory must connect to its parent AWS Region. Through the service link or through a VPC peering connection?",
+   "back": "The service link. AWS Outposts supports WAN connectivity to its Region through the service link connection.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/region-connectivity.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0779",
+   "exam": "SAA-C03",
+   "domain": "d3",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "A client sets a Lambda function to 12,000 MB of memory. Is that allowed or is the maximum lower?",
+   "back": "The maximum is lower. Lambda memory can be set between 128 MB and 10,240 MB.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+   ],
+   "alternatives": []
   }
  ]
 }
