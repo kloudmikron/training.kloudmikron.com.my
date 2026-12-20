@@ -1,0 +1,18 @@
+id: "saa-card-0784"
+deck: "SAA-C03/d4/Amazon FSx"
+bullet: "4.1.s4"
+type: "basic"
+front: "A client increased the storage capacity of an Amazon FSx for Lustre file system and wants to increase it again two hours later. Can it do so right away, or must it wait?"
+back: "It must wait. A further storage capacity increase is not allowed until 6 hours after the last increase was requested."
+hint: null
+services:
+  - "Amazon FSx"
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/managing-storage-capacity.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

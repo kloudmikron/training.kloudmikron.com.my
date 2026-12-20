@@ -1,0 +1,18 @@
+id: "saa-card-0795"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s8"
+type: "basic"
+front: "A client's access pattern is unpredictable, and it wants no per-GB retrieval fee when objects are read. Does that suit S3 Standard-IA or S3 Intelligent-Tiering?"
+back: "S3 Intelligent-Tiering. It has no retrieval fees, but a monthly monitoring and automation fee per object. Standard-IA charges per GB retrieved."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

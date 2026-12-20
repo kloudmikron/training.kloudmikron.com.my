@@ -1,0 +1,35 @@
+id: "saa-d4-0246"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s7"
+services:
+  - "AWS DataSync"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company moves data from an on-premises NFS server to Amazon EFS with AWS DataSync over an AWS Direct Connect connection. A security policy requires that the data transfer to the DataSync service does not cross the public internet. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Use a DataSync VPC service endpoint for the agent's connection" }
+  - { id: b, text: "Use the public DataSync service endpoint with TLS enabled" }
+  - { id: c, text: "Use a FIPS DataSync service endpoint" }
+  - { id: d, text: "Move the data to Amazon S3 first and read it from there" }
+correct:
+  - "a"
+explanation: "If you use a VPC service endpoint, the data is not transferred across the public internet, and communication stays in your VPC. The public and FIPS endpoints send data over the public internet."
+whyWrong:
+  b: "TLS protects the data in transit, but the public endpoint still sends it across the public internet."
+  c: "A FIPS endpoint is a public endpoint that uses FIPS-validated encryption. It does not make the path private."
+  d: "This adds a stage and does not change how the DataSync agent reaches the DataSync service."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/choose-service-endpoint.html"
+tags:
+  - "datasync"
+  - "vpc-endpoint"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

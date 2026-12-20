@@ -1,0 +1,35 @@
+id: "saa-d4-0240"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s4"
+services:
+  - "Amazon RDS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs an Amazon RDS for PostgreSQL instance with storage autoscaling enabled. Next week it will load a data set that is much larger than the free space on the instance, and the load will write data faster than storage can be added. Which action will MOST reliably prevent the instance from running out of storage during the load?"
+options:
+  - { id: a, text: "Raise the maximum storage threshold and rely on autoscaling during the load" }
+  - { id: b, text: "Increase the allocated storage manually before the load starts" }
+  - { id: c, text: "Turn on Multi-AZ so a standby can take over when storage is full" }
+  - { id: d, text: "Create a read replica and run the load against the replica" }
+correct:
+  - "b"
+explanation: "Storage autoscaling cannot completely prevent storage-full situations for large data loads, because storage is added in increments only after free space has stayed low. Increasing the allocated storage before the load gives the instance the space up front."
+whyWrong:
+  a: "A higher maximum storage threshold only raises the ceiling. Autoscaling still reacts after free space is low and cannot keep up with a very fast load."
+  c: "A Multi-AZ standby holds a copy of the same data and has the same storage size, so it does not add space for the load."
+  d: "A read replica is read-only for this purpose and loading data into it does not add space to the source instance."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
+tags:
+  - "rds"
+  - "storage-autoscaling"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,18 @@
+id: "saa-card-0791"
+deck: "SAA-C03/d4/AWS Backup"
+bullet: "4.1.s6"
+type: "basic"
+front: "A client copies backups to a vault in a second account of the same organization and plans to use that account's default vault. Will that work, or must it be a custom vault?"
+back: "A custom vault. The destination vault cannot be the default vault, and its access policy must allow backup:CopyIntoBackupVault."
+hint: null
+services:
+  - "AWS Backup"
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

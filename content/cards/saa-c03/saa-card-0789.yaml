@@ -1,0 +1,18 @@
+id: "saa-card-0789"
+deck: "SAA-C03/d4/Amazon S3 Glacier"
+bullet: "4.1.s6"
+type: "basic"
+front: "A client may need to pull a few archived objects within minutes in an emergency. Does S3 Glacier Deep Archive offer an Expedited retrieval option, or does S3 Glacier Flexible Retrieval?"
+back: "S3 Glacier Flexible Retrieval. Expedited typically restores in 1 to 5 minutes. Deep Archive offers only Standard and Bulk retrievals."
+hint: null
+services:
+  - "Amazon S3 Glacier"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

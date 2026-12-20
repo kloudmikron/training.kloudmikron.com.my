@@ -1,0 +1,35 @@
+id: "saa-d4-0247"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s8"
+services:
+  - "Amazon S3"
+difficulty: 1
+type: "single"
+caseStudyId: null
+stem: "A company stores temporary processing files in Amazon S3. Each file is read often for about 10 days and then deleted. The company wants the LOWEST storage cost. Which storage class should the company use?"
+options:
+  - { id: a, text: "S3 Standard" }
+  - { id: b, text: "S3 Standard-IA" }
+  - { id: c, text: "S3 One Zone-IA" }
+  - { id: d, text: "S3 Glacier Flexible Retrieval" }
+correct:
+  - "a"
+explanation: "S3 Standard-IA and S3 One Zone-IA have a 30-day minimum storage duration, so deleting an object after 10 days is charged for 30 days. For short-lived, frequently read files, S3 Standard costs less overall."
+whyWrong:
+  b: "Deleting an object before the 30-day minimum duration ends is still charged for 30 days, and reads also incur retrieval fees."
+  c: "It has the same 30-day minimum duration charge and per-GB retrieval fees as the other infrequent access class."
+  d: "Objects must be restored before they can be read, and the class has a 90-day minimum storage duration."
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+tags:
+  - "s3"
+  - "storage-classes"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

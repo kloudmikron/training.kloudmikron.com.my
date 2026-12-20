@@ -1,0 +1,18 @@
+id: "saa-card-0812"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.k4"
+type: "basic"
+front: "A client needs GPU capacity for a two-week training run starting next month. Should it use EC2 Capacity Blocks for ML or Spot Instances?"
+back: "Capacity Blocks for ML. They reserve GPU instances for a defined period starting on a future date, up to 8 weeks ahead. They can't be cancelled."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-blocks-using.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

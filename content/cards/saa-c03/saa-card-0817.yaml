@@ -1,0 +1,18 @@
+id: "saa-card-0817"
+deck: "SAA-C03/d4/AWS Outposts"
+bullet: "4.2.k6"
+type: "basic"
+front: "A client wants Amazon RDS on its Outposts hardware. Is RDS available on Outposts servers, or on Outposts racks?"
+back: "Outposts racks. EC2 runs on both form factors, but EKS nodes, RDS, EBS and S3 on Outposts run on Outposts racks only."
+hint: null
+services:
+  - "AWS Outposts"
+sources:
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

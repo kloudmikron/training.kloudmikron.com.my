@@ -1,0 +1,18 @@
+id: "saa-card-0819"
+deck: "SAA-C03/d4/Amazon EC2"
+bullet: "4.2.k7"
+type: "basic"
+front: "A client stops an instance with NVMe SSD instance store volumes and expects the data to be there after restart. Does it persist, or is it lost?"
+back: "It is lost. Data on an SSD instance store volume persists only for the life of its instance, and the encryption keys are destroyed on stop or termination."
+hint: null
+services:
+  - "Amazon EC2"
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

@@ -1,0 +1,35 @@
+id: "saa-d4-0243"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s6"
+services:
+  - "AWS Backup"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A financial company must keep backups for 7 years. Regulators require that no user, including the root user, can delete a backup or shorten its retention during that time, and that the setting cannot be removed later. Which solution meets this requirement?"
+options:
+  - { id: a, text: "An AWS Backup vault locked in governance mode" }
+  - { id: b, text: "An AWS Backup vault locked in compliance mode" }
+  - { id: c, text: "A backup vault access policy that denies delete actions to all IAM users" }
+  - { id: d, text: "A backup plan with the longest retention period set on a standard vault" }
+correct:
+  - "b"
+explanation: "AWS Backup Vault Lock in compliance mode is immutable after the cooling-off period: the lock cannot be removed, and no user, including the root user, can delete a backup or change its lifecycle in the vault."
+whyWrong:
+  a: "Governance mode lets users with the right IAM permissions remove the lock, so it does not meet the requirement that the setting cannot be removed."
+  c: "An access policy can be edited by an administrator, and it does not stop the root user from changing the policy later."
+  d: "A long retention period on a standard vault can still be changed or deleted by users with enough permissions."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+tags:
+  - "aws-backup"
+  - "vault-lock"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

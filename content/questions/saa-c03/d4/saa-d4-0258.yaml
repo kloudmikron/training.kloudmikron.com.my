@@ -1,0 +1,35 @@
+id: "saa-d4-0258"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k4"
+services:
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a steady production workload in one Availability Zone for the next year. The company needs a billing discount AND the assurance that instance capacity is available in that zone when needed. Which purchasing option meets these requirements?"
+options:
+  - { id: a, text: "A zonal Reserved Instance" }
+  - { id: b, text: "A Regional Reserved Instance" }
+  - { id: c, text: "A Compute Savings Plan" }
+  - { id: d, text: "Spot Instances" }
+correct:
+  - "a"
+explanation: "A zonal Reserved Instance reserves capacity in the specified Availability Zone and gives a billing discount. Regional Reserved Instances do not reserve capacity."
+whyWrong:
+  b: "A Regional Reserved Instance gives a discount with Availability Zone flexibility but does not reserve capacity."
+  c: "A Savings Plan is a commitment to an hourly spend. It gives a discount but does not reserve capacity."
+  d: "Spot capacity can be interrupted, so it cannot give the assurance of capacity."
+sources:
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+tags:
+  - "reserved-instances"
+  - "capacity"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

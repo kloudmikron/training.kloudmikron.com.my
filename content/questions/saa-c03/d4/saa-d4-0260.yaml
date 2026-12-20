@@ -1,0 +1,35 @@
+id: "saa-d4-0260"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k5"
+services:
+  - "Amazon CloudFront"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company serves a web application through Amazon CloudFront. On each viewer request, the company must read the request body and call a third-party authorization API over HTTP before the request is forwarded. Which solution meets this requirement?"
+options:
+  - { id: a, text: "A Lambda@Edge function on the viewer request event" }
+  - { id: b, text: "A CloudFront Function on the viewer request event" }
+  - { id: c, text: "An AWS Wavelength Zone deployment" }
+  - { id: d, text: "A Lambda function in the origin Region called from the application" }
+correct:
+  - "a"
+explanation: "Lambda@Edge functions can make network calls to any destination and access the request body. CloudFront Functions are limited to one call to an origin on the same distribution and have no request body access."
+whyWrong:
+  b: "CloudFront Functions allow only one call to an origin on the same distribution and cannot access the request body."
+  c: "Wavelength is for low-latency access from mobile devices on carrier networks. It is not a way to run code on CloudFront requests."
+  d: "This runs after CloudFront forwards the request, so the check is not done before forwarding."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+tags:
+  - "lambda-edge"
+  - "cloudfront-functions"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

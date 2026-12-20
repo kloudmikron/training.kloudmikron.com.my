@@ -1,0 +1,36 @@
+id: "saa-d4-0245"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s7"
+services:
+  - "AWS DataSync"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company has 60 TB of rarely used files on an on-premises SMB file server. It wants to move the files into Amazon S3 so that they are stored directly in the S3 Glacier Deep Archive storage class, with the LEAST operational overhead. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Create an AWS DataSync task with an S3 location that uses the S3 Glacier Deep Archive storage class" }
+  - { id: b, text: "Use a DataSync task to copy to S3 Standard and run a one-time Lifecycle rule" }
+  - { id: c, text: "Create an AWS Transfer Family SFTP server and have users upload the files" }
+  - { id: d, text: "Mount the file server on Amazon EC2 and copy with a custom script" }
+correct:
+  - "a"
+explanation: "A DataSync S3 location can be set to a destination storage class such as S3 Glacier Deep Archive, so the files land in that class directly. DataSync handles the copy and verification without custom code."
+whyWrong:
+  b: "This works only with an extra step and pays Standard storage first. A direct destination class avoids both."
+  c: "Transfer Family would need each user or script to upload by SFTP, which adds work and does not set the class by itself."
+  d: "A custom script on EC2 means building and operating the copy logic and its error handling."
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+tags:
+  - "datasync"
+  - "glacier"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

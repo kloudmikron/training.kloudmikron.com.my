@@ -1,0 +1,19 @@
+id: "saa-card-0806"
+deck: "SAA-C03/d4/AWS Cost Explorer"
+bullet: "4.2.k2"
+type: "basic"
+front: "A client wants a forecast of its AWS spend for the next 18 months based on its past usage. Is that AWS Cost Explorer or the AWS Pricing Calculator?"
+back: "AWS Cost Explorer. It forecasts likely spend for the next 18 months. The Pricing Calculator estimates planned workloads."
+hint: null
+services:
+  - "AWS Cost Explorer"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+  - "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

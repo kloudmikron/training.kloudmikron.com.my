@@ -1,0 +1,35 @@
+id: "saa-d4-0251"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k1"
+services:
+  - "AWS Cost Explorer"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company tags its Amazon EC2 and Amazon RDS resources with the key CostCenter. A day later the finance team cannot group costs by CostCenter in AWS Cost Explorer. Which action will make the tag available for cost grouping?"
+options:
+  - { id: a, text: "Activate the CostCenter tag key as a cost allocation tag in the Billing and Cost Management console" }
+  - { id: b, text: "Create an AWS Config rule that requires the CostCenter tag" }
+  - { id: c, text: "Create an AWS Budgets budget filtered by the CostCenter tag" }
+  - { id: d, text: "Enable resource IDs in the Cost and Usage Report" }
+correct:
+  - "a"
+explanation: "A tag key must be activated as a cost allocation tag before it appears in Cost Explorer or on cost allocation reports. Tags can take up to 24 hours to appear after activation."
+whyWrong:
+  b: "A Config rule checks that resources are tagged. It does not make a tag usable for cost reports."
+  c: "A budget can filter by a tag only after the tag key is activated for cost allocation."
+  d: "Resource IDs add line items for each resource in a report. They do not activate a tag key for cost allocation."
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+tags:
+  - "cost-allocation-tags"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,18 @@
+id: "saa-card-0793"
+deck: "SAA-C03/d4/AWS Transfer Family"
+bullet: "4.1.s7"
+type: "basic"
+front: "A client needs partners to use plain FTP over the internet to a Transfer Family server. Can an internet-facing VPC endpoint serve FTP, or only SFTP and FTPS?"
+back: "Only SFTP and FTPS. Only SFTP and FTPS can be used on an internet-facing VPC hosted endpoint."
+hint: null
+services:
+  - "AWS Transfer Family"
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

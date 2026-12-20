@@ -1665,3 +1665,28 @@ Notes:
 - Checks: content:check, near-copy on questions and on the 7 W3 cards, unit tests. Results are in the commit message.
 
 - Bryan, 2026-12-20: saa-card-0357 deck set to AWS Systems Manager to match its service (metadata only).
+## Batch X (2026-12-20, branch content/batch-x)
+
+Domain 4, topics 4.1.s4 to 4.2.k7 (14). All items are status draft, author quill. Written from AWS documentation only; the dump banks were not opened. 23 questions (saa-d4-0240 to 0264, minus 0249 and 0259) and 33 cards (saa-card-0784 to 0819, minus 0801, 0804 and 0813). Removed before commit: 0249 (near-duplicate of saa-d4-0166), 0259 and cards 0801, 0804, 0813 (topic cap of 5).
+
+New IDs per topic (questions / cards):
+- 4.1.s4: 0240, 0241 / 0784-0786
+- 4.1.s5: 0242 / 0787-0788
+- 4.1.s6: 0243, 0244 / 0789-0791
+- 4.1.s7: 0245, 0246 / 0792-0794
+- 4.1.s8: 0247 / 0795-0796
+- 4.1.s9: 0248 / 0797-0798
+- 4.1.s10: 0250 / 0799-0800
+- 4.2.k1: 0251, 0252 / 0802-0803
+- 4.2.k2: 0253, 0254 / 0805-0807
+- 4.2.k3: 0255, 0256 / 0808-0810
+- 4.2.k4: 0257, 0258 / 0811-0812
+- 4.2.k5: 0260, 0261 / 0814-0815
+- 4.2.k6: 0262 / 0816-0817
+- 4.2.k7: 0263, 0264 / 0818-0819
+
+Not raised to 5: several topics have fewer than 5 new questions or cards because I found no further new point that a fetched AWS page supports. Pages for AWS Backup lifecycle, EFS storage classes, Cost Categories, Free Tier alerts, DataSync task schedule and Transfer Family server creation came back empty, so no claim rests on them. The coverage targets were not changed.
+
+Notes:
+- saa-d4-0247 gets a near-copy review score of 0.39 (reject is 0.42). Verity should look at it.
+- Checks: content:check 0 errors, near-copy 0 rejected (2 review), npm test 198 passed.

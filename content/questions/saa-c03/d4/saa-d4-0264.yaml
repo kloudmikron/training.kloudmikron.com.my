@@ -1,0 +1,34 @@
+id: "saa-d4-0264"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k7"
+services:
+  - "Amazon EC2"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs a NoSQL database that replicates data across nodes. It needs tens of thousands of low-latency random IOPS from storage that is attached locally to the instance. Which instance family should the company use?"
+options:
+  - { id: a, text: "Storage optimized instances" }
+  - { id: b, text: "Memory optimized instances" }
+  - { id: c, text: "Compute optimized instances" }
+  - { id: d, text: "Burstable general purpose instances" }
+correct:
+  - "a"
+explanation: "Storage optimized instances are designed for workloads that need high sequential read and write access to large data sets on local storage, and the I family delivers tens of thousands of low-latency random IOPS."
+whyWrong:
+  b: "Memory optimized instances are for processing large data sets in memory, not for local storage IOPS."
+  c: "Compute optimized instances target compute-intensive work such as batch processing, not local storage performance."
+  d: "Burstable instances provide a CPU baseline with credits and are not designed for high local storage IOPS."
+sources:
+  - "https://docs.aws.amazon.com/ec2/latest/instancetypes/so.html"
+tags:
+  - "storage-optimized"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

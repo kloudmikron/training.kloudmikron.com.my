@@ -1,0 +1,35 @@
+id: "saa-d4-0244"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s6"
+services:
+  - "AWS Backup"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stores customer documents in an Amazon S3 bucket. After an accidental bulk deletion, the company wants to be able to restore the bucket to its state at any chosen time in the past 30 days, with the LEAST operational overhead. Which solution meets this requirement?"
+options:
+  - { id: a, text: "An AWS Backup plan with continuous backups enabled for the bucket" }
+  - { id: b, text: "An AWS Backup plan with a daily scheduled backup of the bucket" }
+  - { id: c, text: "S3 Cross-Region Replication to a second bucket" }
+  - { id: d, text: "An S3 Lifecycle rule that copies each object to S3 Glacier Flexible Retrieval" }
+correct:
+  - "a"
+explanation: "AWS Backup continuous backups support point-in-time recovery for Amazon S3. You can restore to any point in time within the retention period, up to a maximum of 35 days."
+whyWrong:
+  b: "A daily scheduled backup can restore only to the times when a backup ran, not to any chosen time."
+  c: "Replication keeps a second copy of changes as they happen. It is not a point-in-time restore of the original bucket."
+  d: "A Lifecycle copy is a one-time move for cost, and it does not record the bucket's state over time."
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html"
+tags:
+  - "aws-backup"
+  - "pitr"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

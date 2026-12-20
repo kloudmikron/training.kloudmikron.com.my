@@ -1,0 +1,18 @@
+id: "saa-card-0811"
+deck: "SAA-C03/d4/Savings Plans"
+bullet: "4.2.k4"
+type: "basic"
+front: "A client's Amazon SageMaker AI instance usage is steady. Should it buy a SageMaker AI Savings Plan or an EC2 Instance Savings Plan?"
+back: "A SageMaker AI Savings Plan. It applies automatically to SageMaker AI instance usage, and its commitment terms can't be changed after purchase."
+hint: null
+services:
+  - "Savings Plans"
+sources:
+  - "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

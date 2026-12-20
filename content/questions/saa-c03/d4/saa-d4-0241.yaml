@@ -1,0 +1,37 @@
+id: "saa-d4-0241"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.1"
+bullet: "4.1.s4"
+services:
+  - "Amazon FSx"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company stored project data on an Amazon FSx for OpenZFS file system with 20 TiB of SSD storage. The project ended and only 2 TiB of data is left. The company wants to stop paying for unused capacity. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Update the file system to a 3 TiB SSD storage capacity" }
+  - { id: b, text: "Create a smaller file system and copy the data to it with AWS DataSync" }
+  - { id: c, text: "Enable storage autoscaling on the file system to shrink it" }
+  - { id: d, text: "Turn on data compression to release the unused capacity" }
+correct:
+  - "b"
+explanation: "For FSx for OpenZFS you can only increase the SSD storage capacity of a file system; you cannot decrease it. To pay for less capacity, create a smaller file system and move the data to it, for example with AWS DataSync, which works with Amazon FSx."
+whyWrong:
+  a: "A storage capacity update can only increase the capacity of an FSx for OpenZFS file system, so a lower value is rejected."
+  c: "The FSx for OpenZFS documentation describes only increasing capacity, and no setting shrinks a file system automatically."
+  d: "Compression reduces the space the data uses but does not change the provisioned SSD capacity that is billed."
+sources:
+  - "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/managing-storage-capacity.html"
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+tags:
+  - "fsx"
+  - "openzfs"
+  - "capacity"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

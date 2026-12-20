@@ -1,0 +1,18 @@
+id: "saa-card-0786"
+deck: "SAA-C03/d4/Amazon RDS"
+bullet: "4.1.s4"
+type: "basic"
+front: "A client deleted most of an Amazon RDS database's data and wants less allocated storage. Does storage autoscaling shrink it, or must the data move to a new instance?"
+back: "Move to a new instance. Storage autoscaling can't decrease allocated storage, so a smaller allocation needs a new DB instance or a blue/green deployment."
+hint: null
+services:
+  - "Amazon RDS"
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

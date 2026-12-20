@@ -1,0 +1,18 @@
+id: "saa-card-0805"
+deck: "SAA-C03/d4/AWS Cost Explorer"
+bullet: "4.2.k2"
+type: "basic"
+front: "A client wants to see how many of its instance hours were covered by Reserved Instances. Is that the RI coverage report or the RI utilization report?"
+back: "The RI coverage report. RI utilization shows how much of purchased RIs is used. You can also define a utilization target."
+hint: null
+services:
+  - "AWS Cost Explorer"
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-default-reports.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
