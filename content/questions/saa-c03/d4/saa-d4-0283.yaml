@@ -1,0 +1,38 @@
+id: "saa-d4-0283"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k6"
+services:
+  - "AWS Transit Gateway"
+  - "Amazon VPC"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company has several VPCs in us-east-1 and several in eu-west-1. Each Region has its own transit gateway, and the VPCs in a Region already reach each other through it. The company wants VPCs in the two Regions to communicate with the LEAST operational overhead and does not want to manage its own encryption devices. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a peering attachment between the two transit gateways and add static routes to each transit gateway route table" }
+  - { id: b, text: "Create a peering attachment between the two transit gateways and turn on route propagation for it" }
+  - { id: c, text: "Peer one VPC in each Region and route all cross-Region traffic through those two VPCs" }
+  - { id: d, text: "Create an AWS Site-to-Site VPN between a VPC in each Region and route traffic through it" }
+correct:
+  - "a"
+explanation: "Transit gateways can be peered inter-Region, and traffic is encrypted at the virtual network layer as it crosses Regions. With a peering attachment you must create a static route in the transit gateway route table."
+whyWrong:
+  b: "Peering attachments do not support route propagation, so the routes must be static."
+  c: "VPC peering does not support transitive peering, so traffic can't pass through a peered VPC to reach other VPCs."
+  d: "A VPN between VPCs adds tunnels and routing for the company to manage, which transit gateway peering avoids."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-peering.html"
+  - "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+  - "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+tags:
+  - "transit-gateway"
+  - "peering"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -1,0 +1,36 @@
+id: "saa-d4-0275"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k7"
+services:
+  - "AWS DMS"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs an AWS Database Migration Service (AWS DMS) task that performs a full load and then ongoing replication from an on-premises database to Amazon Relational Database Service (Amazon RDS) over three weeks. The company must keep the replication running if the Availability Zone that hosts the replication instance fails. Which change meets this requirement with the LEAST effort?"
+options:
+  - { id: a, text: "Modify the replication instance to use a Multi-AZ deployment" }
+  - { id: b, text: "Create a second task on a new replication instance that writes to the same target tables" }
+  - { id: c, text: "Run a premigration assessment for the task every day" }
+  - { id: d, text: "Move the task to a larger replication instance class" }
+correct:
+  - "a"
+explanation: "A Multi-AZ replication instance makes AWS DMS provision and maintain a synchronous standby replica of the replication instance in a different Availability Zone, so the task can continue if the Availability Zone fails."
+whyWrong:
+  b: "A second task writing to the same target tables does not provide failover for the first task, and the two tasks could conflict on the target."
+  c: "A premigration assessment evaluates a task for problems that might stop it from running as expected, and it does not add availability."
+  d: "A larger instance class adds capacity in the same Availability Zone, so an Availability Zone failure still stops the task."
+sources:
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_ReplicationInstance.html"
+  - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.AssessmentReport.html"
+tags:
+  - "dms"
+  - "multi-az"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

@@ -2,8 +2,8 @@ id: "saa-card-0840"
 deck: "SAA-C03/d4/Amazon DynamoDB"
 bullet: "4.3.k5"
 type: "cloze"
-front: "DynamoDB retains up to five minutes of unused read and write capacity for short spikes. This is called {{c1::burst capacity}}."
-back: "Burst capacity. It is not guaranteed, because DynamoDB can also use it for background maintenance and other tasks without prior notice."
+front: "A provisioned DynamoDB table briefly exceeds its throughput during a spike and is served from retained unused capacity, known as {{c1::burst capacity}}."
+back: "Burst capacity: DynamoDB retains up to five minutes of unused capacity. It is not guaranteed, because DynamoDB can also use it for background maintenance and other tasks without prior notice."
 hint: null
 services:
   - "Amazon DynamoDB"
@@ -11,8 +11,8 @@ sources:
   - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html"
 compares: []
 alternatives: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"

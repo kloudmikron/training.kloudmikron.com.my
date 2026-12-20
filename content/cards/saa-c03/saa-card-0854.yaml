@@ -1,0 +1,18 @@
+id: "saa-card-0854"
+deck: "SAA-C03/d4/AWS Organizations"
+bullet: "4.4.k1"
+type: "basic"
+front: "A client wants the creator of each resource, an AWS-generated tag, in its cost reports. Are AWS-generated tags included automatically, or must they be activated too?"
+back: "They must be activated. User-defined and AWS-generated tags both have to be activated separately before they appear in Cost Explorer or on a cost allocation report."
+hint: null
+services:
+  - "AWS Organizations"
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

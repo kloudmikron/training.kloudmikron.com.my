@@ -1,5 +1,5 @@
 id: saa-card-0674
-deck: "SAA-C03/d3/Amazon Aurora"
+deck: "SAA-C03/d3/Amazon Aurora Serverless"
 bullet: "3.3.k4"
 type: cloze
 front: "To let database capacity follow the load within a range you set, without choosing instance sizes, use {{c1::Aurora Serverless v2}}."

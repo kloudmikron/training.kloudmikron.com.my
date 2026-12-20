@@ -1,0 +1,38 @@
+id: "saa-d4-0280"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k3"
+services:
+  - "Elastic Load Balancing (ELB)"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company's partners allow-list IP addresses in their firewalls to reach the company's TCP-based service. The load balancer must terminate TLS and must keep the same fixed public IP addresses when targets are added or replaced. Which load balancer meets these requirements?"
+options:
+  - { id: a, text: "A Network Load Balancer with an Elastic IP address in each subnet and a TLS listener" }
+  - { id: b, text: "An Application Load Balancer with a TLS listener" }
+  - { id: c, text: "A Gateway Load Balancer in front of the targets" }
+  - { id: d, text: "A Classic Load Balancer with a TLS listener" }
+correct:
+  - "a"
+explanation: "A Network Load Balancer has one IP address per enabled Availability Zone, and for an internet-facing load balancer you can assign an Elastic IP address per subnet. It supports TCP, UDP and TLS listeners."
+whyWrong:
+  b: "An Application Load Balancer is recommended for flexible application management at Layer 7, not for workloads that need static IP addresses."
+  c: "A Gateway Load Balancer is reached through a route table entry and fronts virtual appliances, not a TCP service that partners connect to."
+  d: "A Classic Load Balancer is meant for applications built in EC2-Classic, and AWS recommends migrating to a current generation load balancer."
+sources:
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
+  - "https://aws.amazon.com/elasticloadbalancing/features/"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+  - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html"
+tags:
+  - "nlb"
+  - "static-ip"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

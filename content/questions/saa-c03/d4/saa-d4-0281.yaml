@@ -1,0 +1,37 @@
+id: "saa-d4-0281"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k4"
+services:
+  - "Amazon VPC"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's VPC spans three Availability Zones. Instances in private subnets in every zone need outbound internet access. The company wants a managed solution that does not require creating and maintaining a separate NAT gateway in each Availability Zone and does not involve administering NAT instances. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a regional NAT gateway" }
+  - { id: b, text: "Create one zonal NAT gateway in a public subnet of one Availability Zone" }
+  - { id: c, text: "Run a NAT instance in each Availability Zone and manage failover with scripts" }
+  - { id: d, text: "Move the instances to public subnets and assign them public IP addresses" }
+correct:
+  - "a"
+explanation: "A regional NAT gateway automatically expands across Availability Zones based on where the workload is present, and AWS manages it. That avoids creating one NAT gateway per zone."
+whyWrong:
+  b: "A zonal NAT gateway operates in a single Availability Zone, so the company would still need more gateways to cover the other zones."
+  c: "NAT instances are managed by the company, which the requirement rules out."
+  d: "Public subnets with public IP addresses expose the instances directly to the internet, and the requirement is for instances in private subnets."
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html"
+tags:
+  - "nat-gateway"
+  - "regional"
+  - "volatile"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

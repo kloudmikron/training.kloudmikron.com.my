@@ -1,0 +1,38 @@
+id: "saa-d4-0282"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k5"
+services:
+  - "AWS Direct Connect"
+  - "AWS Site-to-Site VPN"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company must encrypt traffic at Layer 2 on its AWS Direct Connect link itself. Today the company uses a 2 Gbps hosted connection from a partner. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Order a 10 Gbps dedicated connection and enable MACsec on it" }
+  - { id: b, text: "Enable MACsec on the existing hosted connection" }
+  - { id: c, text: "Order a 1 Gbps dedicated connection and enable MACsec on it" }
+  - { id: d, text: "Run an AWS Site-to-Site VPN with acceleration over the hosted connection's public virtual interface" }
+correct:
+  - "a"
+explanation: "MACsec provides Layer 2 point-to-point encryption over the cross-connect to AWS, and it is supported on 10, 100 and 400 Gbps dedicated connections."
+whyWrong:
+  b: "MACsec is not supported on hosted connections."
+  c: "MACsec is supported on 10, 100 and 400 Gbps dedicated connections, not on 1 Gbps ones."
+  d: "An accelerated VPN requires a transit gateway attachment and can't be used with a Direct Connect public virtual interface, and it does not encrypt at Layer 2 on the link."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html"
+  - "https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html"
+tags:
+  - "direct-connect"
+  - "macsec"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

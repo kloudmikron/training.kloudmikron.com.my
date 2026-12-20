@@ -1,0 +1,19 @@
+id: "saa-card-0847"
+deck: "SAA-C03/d4/Amazon Neptune"
+bullet: "4.3.k9"
+type: "basic"
+front: "A client needs to query highly connected data, such as the relationships between people. Should it use Amazon Neptune or Amazon DocumentDB (with MongoDB compatibility)?"
+back: "Amazon Neptune, a fully managed graph database service for highly connected datasets. Amazon DocumentDB suits applications that need MongoDB compatibility."
+hint: null
+services:
+  - "Amazon Neptune"
+sources:
+  - "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+  - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

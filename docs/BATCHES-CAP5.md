@@ -15,5 +15,5 @@ Each batch raises its topics' question and card targets to 5 and adds the missin
 | W | d4 | 4.1.k1 to 4.1.s3 (14) | 42 | to do |
 | X | d4 | 4.1.s4 to 4.2.k7 (14) | 42 | drafted: 23 questions, 33 cards on content/batch-x |
 | Y | d4 | 4.2.k8 to 4.3.k6 (14) | 42 | to do |
-| Z | d4 | 4.3.k7 to 4.4.k6 (14) | 42 | to do |
+| Z | d4 | 4.3.k7 to 4.4.k6 (14) | 42 | drafted: 9 questions, 15 cards, on content/batch-z |
 | AA | d4 | 4.4.k7 to 4.4.s7 (8) | 24 | to do |
