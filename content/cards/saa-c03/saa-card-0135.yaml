@@ -13,6 +13,7 @@ services:
 sources:
   - https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html
   - https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html
+  - https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
 compares:
   - block-file-object
 alternatives:
@@ -25,8 +26,8 @@ alternatives:
   - answer: Amazon S3 Files
     note: A shared file system over data that already lives in an S3 bucket, mounted over NFS from compute such as EC2; EFS fits when the data is not in S3.
     source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html
-status: draft
+status: "published"
 author: quill
-reviewer: null
+reviewer: "verity"
 createdAt: 2026-12-11
-reviewedAt: null
+reviewedAt: "2026-12-20"

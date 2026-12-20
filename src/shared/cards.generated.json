@@ -3586,6 +3586,43 @@
    ]
   },
   {
+   "id": "saa-card-0135",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon FSx (for all types)",
+    "Amazon S3"
+   ],
+   "type": "scenario",
+   "front": "Dozens of Linux instances across Availability Zones need one shared file system that grows and shrinks automatically. What fits?",
+   "back": "Amazon Elastic File System (Amazon EFS). It is a shared Network File System (NFS) file system for Linux that grows and shrinks as files are added and removed.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html",
+    "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+   ],
+   "alternatives": [
+    {
+     "answer": "Amazon EBS Multi-Attach",
+     "note": "Shares a block volume, but only within one Availability Zone and for clustered apps.",
+     "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+    },
+    {
+     "answer": "Mountpoint for Amazon S3",
+     "note": "Cheap object storage mounted as files, but not full file system behaviour.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html"
+    },
+    {
+     "answer": "Amazon S3 Files",
+     "note": "A shared file system over data that already lives in an S3 bucket, mounted over NFS from compute such as EC2; EFS fits when the data is not in S3.",
+     "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html"
+    }
+   ]
+  },
+  {
    "id": "saa-card-0136",
    "exam": "SAA-C03",
    "domain": "d3",
@@ -13126,6 +13163,22 @@
    ]
   },
   {
+   "id": "saa-card-0539",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "basic",
+   "front": "Reject malformed requests before they reach the backend of an Amazon API Gateway REST API. Request validation on the API methods or validation code in the backend?",
+   "back": "Request validation on the API methods, with required parameters and a JSON schema for the body. API Gateway returns a 400 error for an invalid request and does not call the backend.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0540",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13452,6 +13505,39 @@
    ]
   },
   {
+   "id": "saa-card-0557",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Systems Manager",
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "Administrators need a shell on private EC2 instances with no inbound ports, no key pairs and a session log. Session Manager or a bastion host with SSH?",
+   "back": "AWS Systems Manager Session Manager. The instances connect out to Systems Manager, so no inbound port is needed, and sessions can be logged to Amazon S3 or CloudWatch Logs.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0558",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "A client wants a managed way to pool and share connections to its Amazon RDS database. Amazon RDS Proxy or a connection pool inside each application?",
+   "back": "Amazon RDS Proxy between the application and the database. It pools and shares connections, so many application connections use fewer database connections.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0559",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13490,6 +13576,22 @@
    "alternatives": []
   },
   {
+   "id": "saa-card-0561",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "AWS Lambda"
+   ],
+   "type": "basic",
+   "front": "Twenty Lambda functions share one large library and helper code, and the client wants to avoid packaging it in each function. A Lambda layer or a larger deployment package per function?",
+   "back": "A Lambda layer that holds the library and code. Each function adds the layer, and an update to the layer can be rolled out as a new version.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+   ],
+   "alternatives": []
+  },
+  {
    "id": "saa-card-0563",
    "exam": "SAA-C03",
    "domain": "d2",
@@ -13510,6 +13612,22 @@
      "source": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0564",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon FSx"
+   ],
+   "type": "basic",
+   "front": "Windows servers must reach the same data over SMB and Linux servers over NFS. Amazon FSx for NetApp ONTAP or Amazon FSx for Windows File Server?",
+   "back": "Amazon FSx for NetApp ONTAP. It supports NFS, SMB and iSCSI on the same file system.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+   ],
+   "alternatives": []
   },
   {
    "id": "saa-card-0565",
@@ -13786,6 +13904,22 @@
      "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html"
     }
    ]
+  },
+  {
+   "id": "saa-card-0582",
+   "exam": "SAA-C03",
+   "domain": "d2",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "Many small, frequent S3 requests need consistent single-digit millisecond latency. S3 Express One Zone or S3 Standard?",
+   "back": "S3 Express One Zone. It stores data in one Availability Zone in a directory bucket and is built for single-digit millisecond access.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html"
+   ],
+   "alternatives": []
   },
   {
    "id": "saa-card-0584",

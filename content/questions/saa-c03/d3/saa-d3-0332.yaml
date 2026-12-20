@@ -21,16 +21,16 @@ explanation: "The Kinesis Agent is stand-alone software that continuously monito
 whyWrong:
   b: "An hourly upload delays the data by up to an hour and is not a continuous stream."
   c: "Calling the API from the application means changing the code, which the company wants to avoid."
-  d: "The AWS CLI cannot copy files to a stream, and a loop would have to handle rotation and retries itself."
+  d: "A CLI loop is custom code that the company must write and run, and it would have to handle rotation, checkpointing and retries itself."
 sources:
   - "https://docs.aws.amazon.com/streams/latest/dev/writing-with-agents.html"
 tags:
   - "kinesis"
   - "agent"
 compares: []
-status: "draft"
+status: "published"
 author: "quill"
-reviewer: null
+reviewer: "verity"
 createdAt: "2026-12-20"
-reviewedAt: null
+reviewedAt: "2026-12-20"
 examGuideVersion: "1.1"

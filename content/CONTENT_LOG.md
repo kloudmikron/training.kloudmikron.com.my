@@ -1437,3 +1437,37 @@ Checks: content:bundle (659 questions, 637 cards), content:check 0 errors 6 warn
 - Targets: all 14 topics set to 3 questions and 3 cards (not the requested 5). The session stopped at 3 per topic because of the usage budget, not for lack of material. Reaching 5 needs two more questions and cards per topic in a later batch.
 - Snow Family is not used as a correct answer anywhere.
 - content:check 0 errors; npm test run after this batch.
+
+## Batch V and W review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 41 cited AWS pages were fetched (HTTP 200) and checked against each answer, explanation, whyWrong reason and card back. Duplicates and giveaways were checked against the published bank only. Same rule as the Batch U review: a card that teaches the point of a question published in the same batch gives that question away.
+
+### Published (22)
+- Batch V questions (12): saa-d3-0325 to saa-d3-0336.
+  - saa-d3-0326: task-scheduling.html added, because working-with-locations.html does not cover running on a schedule.
+  - saa-d3-0332: whyWrong d reworded. The CLI can send records, so the reason is now that a CLI loop is custom code that must handle rotation, checkpointing and retries.
+- Batch W questions (3): saa-d4-0234, saa-d4-0235, saa-d4-0238.
+- Recast basic cards (6): saa-card-0539, 0557, 0558, 0561, 0564, 0582. Each back matches its single source. They were published before the recast, so the earlier duplicate review stands.
+- saa-card-0135: whatisefs.html added ("growing and shrinking automatically"), because the decision guide does not say it. The S3 Files alternative is supported: s3-files.html says S3 Files is mounted over NFS 4.1/4.2. The block-file-object group again has a published comparison card.
+
+### Held as draft - Batch W questions (11)
+- saa-d4-0226: saa-d4-0001 and saa-d4-0211 say in their stems that the owner keeps paying for storage. Fix: rewrite on another 4.1.k1 point.
+- saa-d4-0227: saa-card-0203 gives it away (the management account activates cost allocation tags). Fix: rewrite on another point.
+- saa-d4-0228: duplicates saa-d4-0210, saa-d4-0115 and saa-card-0152 (CUR to S3 for Athena). Fix: rewrite on another point.
+- saa-d4-0229: duplicates saa-d4-0141 and saa-card-0199 (EFS lifecycle to IA). Fix: rewrite on another point.
+- saa-d4-0230: duplicates saa-d1-0178, saa-d2-0171, saa-d4-0180, saa-d4-0219 and saa-card-0116 (Vault Lock). Fix: rewrite on another point.
+- saa-d4-0231: saa-card-0241 gives it away (gp3 IOPS independent of size). Fix: rewrite on another point.
+- saa-d4-0232: duplicates saa-d4-0143 and saa-d4-0189 (Snapshots Archive). Fix: rewrite on another point.
+- saa-d4-0233: duplicates saa-d2-0142, saa-d2-0196, saa-d3-0128, saa-card-0138 and saa-card-0302 (Transfer Family SFTP to S3). Fix: rewrite on another point.
+- saa-d4-0236: duplicates saa-d2-0148 (a block device for one instance means EBS). Fix: rewrite on another point.
+- saa-d4-0237: duplicates saa-d4-0127, saa-card-0182 and saa-card-0384 (AbortIncompleteMultipartUpload). Fix: rewrite on another point.
+- saa-d4-0239: duplicates saa-d4-0186, saa-d4-0142 and saa-d3-0117 (DataSync NFS to S3). Also, what-is-datasync.html does not mention scheduling. Fix: rewrite on another point.
+
+### Held as draft - Batch V and W cards (24)
+- Each gives away the question published with it: 0748 (d3-0325), 0749 (d3-0326; working-with-locations.html also does not cover scheduling), 0750 (d3-0327), 0751 (d3-0328), 0752 (d3-0329), 0753 (d3-0330), 0754 (d3-0331), 0755 (d3-0332; kinesis-kpl-concepts.html also does not say the KPL is code inside an application), 0756 (d3-0333; building-consumers.html does support its custom-consumer alternative), 0757 (d3-0334), 0758 (d3-0335), 0759 (d3-0336), 0766 (d4-0234), 0767 (d4-0235), 0770 (d4-0238). Fix: recast each on a point of the topic that its question does not test, or retire it.
+- Each duplicates a published card or question: 0760 (card 0152), 0761 (card 0199), 0762 (cards 0246 and 0383), 0763 (card 0241), 0764 (d4-0143, d4-0189), 0765 (cards 0138 and 0302), 0768 (card 0287), 0769 (cards 0182 and 0384), 0771 (card 0345, d4-0186). Fix: retire, or recast on a new point.
+
+### Notes
+- Retirements checked: saa-d3-0238 and cards 0512, 0600, 0631, 0639, 0642, 0644, 0651, 0652 and 0658 are status retired, with no references outside CONTENT_LOG.
+- Batch T and U drafts on this branch were left unchanged. They are covered by the Batch U review (cc36bd6 on content/batch-u).
+- Pattern: Quill writes each card on the same point as its question, so the card gives the question away. Most 4.1 W points were already in the published bank.
