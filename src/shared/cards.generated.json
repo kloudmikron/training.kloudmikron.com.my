@@ -15425,6 +15425,326 @@
     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
    ],
    "alternatives": []
+  },
+  {
+   "id": "saa-card-0784",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon FSx"
+   ],
+   "type": "basic",
+   "front": "A client increased the storage capacity of an Amazon FSx for Lustre file system and wants to increase it again two hours later. Can it do so right away, or must it wait?",
+   "back": "It must wait. A further storage capacity increase is not allowed until 6 hours after the last increase was requested.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/LustreGuide/managing-storage-capacity.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0786",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "basic",
+   "front": "A client deleted most of an Amazon RDS database's data and wants less allocated storage. Does storage autoscaling shrink it, or must the data move to a new instance?",
+   "back": "Move to a new instance. Storage autoscaling can't decrease allocated storage, so a smaller allocation needs a new DB instance or a blue/green deployment.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0787",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's S3 Lifecycle rule moves objects to S3 Glacier Deep Archive. Can a later Lifecycle rule move them back to S3 Standard, or is the transition one way?",
+   "back": "One way. The transition of objects to S3 Glacier Deep Archive can go only one way, so Lifecycle cannot move them back to a warmer class.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0788",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon S3"
+   ],
+   "type": "basic",
+   "front": "A client's bucket policy denies s3:DeleteObject to everyone, yet an S3 Lifecycle expiration rule still removes objects. Is that expected, or can the policy block the rule?",
+   "back": "Expected. You can't use a bucket policy to prevent deletions or transitions by an S3 Lifecycle rule. Change or remove the rule instead.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0791",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Backup"
+   ],
+   "type": "basic",
+   "front": "A client copies backups to a vault in a second account of the same organization and plans to use that account's default vault. Will that work, or must it be a custom vault?",
+   "back": "A custom vault. The destination vault cannot be the default vault, and its access policy must allow backup:CopyIntoBackupVault.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0793",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Transfer Family"
+   ],
+   "type": "basic",
+   "front": "A client needs partners to use plain FTP over the internet to a Transfer Family server. Can an internet-facing VPC endpoint serve FTP, or only SFTP and FTPS?",
+   "back": "Only SFTP and FTPS. Only SFTP and FTPS can be used on an internet-facing VPC hosted endpoint.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0797",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "basic",
+   "front": "A client wants EFS lifecycle management to tier only the files under one directory. Can a policy target a directory, or does it apply to the whole file system?",
+   "back": "The whole file system. EFS lifecycle policies apply to the entire file system, not to individual directories.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0802",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "basic",
+   "front": "A client's member account wants to activate cost allocation tags for its own costs. Can the member account do this, or only the management account?",
+   "back": "Only the management account. In an organization, only the management account (or a standalone account) can use the cost allocation tags manager.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0803",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost and Usage Report"
+   ],
+   "type": "basic",
+   "front": "A client is setting up a new detailed cost export. Is the legacy Cost and Usage Report the recommended option, or Data Exports with CUR 2.0?",
+   "back": "Data Exports with CUR 2.0. AWS calls it the new and recommended way to receive detailed cost and usage data.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0805",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Cost Explorer"
+   ],
+   "type": "basic",
+   "front": "A client wants to see how many of its instance hours were covered by Reserved Instances. Is that the RI coverage report or the RI utilization report?",
+   "back": "The RI coverage report. RI utilization shows how much of purchased RIs is used. You can also define a utilization target.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-default-reports.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0807",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Compute Optimizer"
+   ],
+   "type": "basic",
+   "front": "A client expects AWS Compute Optimizer to show recommendations as soon as the account exists. Does it, or must the account opt in first?",
+   "back": "It must opt in first. Compute Optimizer doesn't analyze resources or generate recommendations until you opt in. It uses 14 days of CloudWatch metrics by default.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0809",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "basic",
+   "front": "A client stores data in one Region. Does AWS copy regional resources to another Region on its own, or must the client set up replication?",
+   "back": "The client must set it up. Regional resources are specific to their Region, and AWS doesn't automatically replicate them for you.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0810",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Regions"
+   ],
+   "type": "basic",
+   "front": "A client enabling a Local Zone worries about a fee just for enabling it. Is there a charge to enable a Local Zone, or only for resources run in it?",
+   "back": "Only resources. There's no additional charge for enabling Local Zones, but resources there are priced differently from the parent Region.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0811",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Savings Plans"
+   ],
+   "type": "basic",
+   "front": "A client's Amazon SageMaker AI instance usage is steady. Should it buy a SageMaker AI Savings Plan or an EC2 Instance Savings Plan?",
+   "back": "A SageMaker AI Savings Plan. It applies automatically to SageMaker AI instance usage, and its commitment terms can't be changed after purchase.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0812",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client needs GPU capacity for a two-week training run starting next month. Should it use EC2 Capacity Blocks for ML or Spot Instances?",
+   "back": "Capacity Blocks for ML. They reserve GPU instances for a defined period starting on a future date, up to 8 weeks ahead. They can't be cancelled.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-blocks-using.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0814",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "basic",
+   "front": "A client's edge function must be written in Python. Can it use a CloudFront Function, or does it need Lambda@Edge?",
+   "back": "Lambda@Edge. It supports Node.js and Python. CloudFront Functions use JavaScript only.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0815",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "basic",
+   "front": "A client's users send POST requests through CloudFront. Do these go through the Regional edge cache, or straight to the origin?",
+   "back": "Straight to the origin. Dynamic requests and proxy methods such as PUT, POST, PATCH, OPTIONS and DELETE go directly to the origin.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0816",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon ECS Anywhere"
+   ],
+   "type": "basic",
+   "front": "A client plans to put a load balancer in front of tasks on on-premises servers registered with Amazon ECS Anywhere. Is service load balancing supported, or not?",
+   "back": "Not supported. Amazon ECS Anywhere does not support service load balancing. It also does not support capacity providers or the awsvpc network mode.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0817",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "AWS Outposts"
+   ],
+   "type": "basic",
+   "front": "A client wants Amazon RDS on its Outposts hardware. Is RDS available on Outposts servers, or on Outposts racks?",
+   "back": "Outposts racks. EC2 runs on both form factors, but EKS nodes, RDS, EBS and S3 on Outposts run on Outposts racks only.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0818",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "basic",
+   "front": "A client sees the instance type m6id.large and wonders what the d means. Is it dense storage, or instance store volumes?",
+   "back": "Instance store volumes. A lowercase d in the name means instance store volumes. An uppercase D, as in the D family, means dense storage.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html"
+   ],
+   "alternatives": []
   }
  ]
 }
