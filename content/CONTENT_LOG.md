@@ -1786,3 +1786,11 @@ Notes:
 - saa-d4-0270: services lists AWS Cost Explorer, matching saa-card-0453 for Cost Anomaly Detection. Left unchanged.
 - Deck labels: all 23 Batch Y cards and every published card match their services field. One older draft, saa-card-0674 (deck Amazon Aurora, services Amazon Aurora Serverless), does not; not in this batch, left for its author.
 - Checks: source pages, duplicates against the published bank, near-copy on questions (reject 0, review 2 = retired 0247 and held 0306; Batch Y highest 0.288) and on the 23 cards (reject 0, review 0, highest 0.211), deck vs services, content:check, unit tests. Results are in the commit message.
+
+- Quill, 2026-12-20, Batch Z (d4, 4.3.k7 to 4.4.k6) plus Batch Y holds, branch content/batch-z. All new items are status draft, author quill.
+  - Batch Y holds: the 14 duplicates retired (questions 0265, 0267, 0269, 0270, 0271, 0272, 0274; cards 0820, 0824, 0825, 0827, 0833, 0836, 0843); no new sourced point found for any of them. Card 0840 rewritten as a cloze inside a scenario sentence (burst capacity). Card 0674 deck changed to SAA-C03/d3/Amazon Aurora Serverless to match its service.
+  - New questions (9): 4.3.k7 0275; 4.3.k8 0276; 4.3.k9 0277; 4.3.s1 0278; 4.4.k2 0279; 4.4.k3 0280; 4.4.k4 0281; 4.4.k5 0282; 4.4.k6 0283. Difficulty: 7 at 3, 2 at 2 (0275, 0280).
+  - New cards (15): 4.3.k7 0845; 4.3.k8 0846; 4.3.k9 0847, 0848; 4.3.s1 0849, 0850; 4.3.s3 0851; 4.3.s5 0852; 4.4.k1 0853, 0854; 4.4.k2 0855; 4.4.k4 0856; 4.4.k5 0857; 4.4.k6 0858, 0859.
+  - Gaps, no new sourced point beyond what the bank tests (or the page did not load): no question for 4.3.s2, 4.3.s3, 4.3.s4, 4.3.s5, 4.4.k1; no card for 4.3.s2, 4.3.s4, 4.4.k3. Pages that returned empty and so were not used: DMS Schema Conversion, LOB modes, Aurora Backtrack, Aurora I/O-Optimized, Timestream pricing points.
+  - Difficulty: d4 active questions now 170: difficulty 1 21%, 2 58%, 3 20% (was 61% at difficulty 2).
+  - Checks: content:check 0 errors, near-copy 0 rejected (2 review: retired 0247 and saa-d3-0306), npm test 198 passed.

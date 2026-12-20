@@ -1,0 +1,18 @@
+id: "saa-card-0856"
+deck: "SAA-C03/d4/Amazon VPC"
+bullet: "4.4.k4"
+type: "basic"
+front: "A client needs its Network Address Translation (NAT) device to use security groups and port forwarding. Should it use a NAT gateway or a NAT instance?"
+back: "A NAT instance. You can't associate security groups with a NAT gateway, and a NAT gateway does not support port forwarding, while a NAT instance can be customized and used as a bastion."
+hint: null
+services:
+  - "Amazon VPC"
+sources:
+  - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

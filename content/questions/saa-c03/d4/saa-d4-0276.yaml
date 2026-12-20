@@ -1,0 +1,37 @@
+id: "saa-d4-0276"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.3"
+bullet: "4.3.k8"
+services:
+  - "Amazon RDS"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company runs Amazon Relational Database Service (Amazon RDS) for PostgreSQL as a Multi-AZ DB instance deployment in us-east-1. Analysts in Frankfurt run heavy read-only reports that slow the primary DB instance. The company wants the reports to run against a copy of the data in eu-central-1 and wants to keep the Multi-AZ protection of the primary. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a read replica of the DB instance in eu-central-1 and point the reports at it" }
+  - { id: b, text: "Point the reports at the standby DB instance of the Multi-AZ deployment" }
+  - { id: c, text: "Create a read replica in a second Availability Zone of us-east-1 and let the analysts connect to it from Frankfurt" }
+  - { id: d, text: "Configure synchronous replication from the primary DB instance to a DB instance in eu-central-1" }
+correct:
+  - "a"
+explanation: "A read replica can reside in a different AWS Region from its primary DB instance, and RDS keeps it current with asynchronous replication. It can coexist with the Multi-AZ standby, so the primary keeps its failover protection."
+whyWrong:
+  b: "You can't use the standby of a Multi-AZ DB instance deployment to serve read traffic. It exists for failover."
+  c: "A replica in us-east-1 does not place a copy of the data in eu-central-1, which the requirement asks for."
+  d: "The synchronous standby of a Multi-AZ deployment is kept in a different Availability Zone, and copies to other Regions use read replicas with asynchronous replication."
+sources:
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+  - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+tags:
+  - "rds"
+  - "read-replica"
+  - "cross-region"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

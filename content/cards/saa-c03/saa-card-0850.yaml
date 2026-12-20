@@ -1,0 +1,18 @@
+id: "saa-card-0850"
+deck: "SAA-C03/d4/AWS Backup"
+bullet: "4.3.s1"
+type: "basic"
+front: "A client's AWS Backup plan must copy recovery points to another Region, and it also moves older backups to cold storage. Can it copy backups that already sit in cold storage, or must it copy them while still warm?"
+back: "Copy them while still warm. AWS Backup does not support cross-Region copies for storage in cold tiers."
+hint: null
+services:
+  - "AWS Backup"
+sources:
+  - "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

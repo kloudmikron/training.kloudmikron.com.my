@@ -1,0 +1,38 @@
+id: "saa-d4-0279"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k2"
+services:
+  - "AWS Budgets"
+  - "AWS Organizations"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company uses AWS Organizations. Finance manages budgets from the management account. When a development member account exceeds its monthly budget, the company wants creation of new resources in that account to be blocked automatically, with no person acting. Which solution meets this requirement with the LEAST operational overhead?"
+options:
+  - { id: a, text: "Create an AWS Budgets budget with an action in the management account that applies a service control policy (SCP) to the member account" }
+  - { id: b, text: "Create an AWS Budgets action in the management account that stops the Amazon EC2 instances in the member account" }
+  - { id: c, text: "Send an AWS Budgets email alert to finance so that a person attaches a restrictive policy by hand" }
+  - { id: d, text: "Deliver the AWS Cost and Usage Report to Amazon S3 and run a nightly Amazon Athena query to find the overspend" }
+correct:
+  - "a"
+explanation: "AWS Budgets actions can apply an IAM policy or a service control policy (SCP), and from the management account an SCP can be applied to another account. Actions can run automatically, so no person has to react."
+whyWrong:
+  b: "From the management account, a budget action can't target Amazon EC2 or Amazon RDS instances in another account, and stopping instances does not block creation of other resources."
+  c: "A manual response depends on a person acting, which the requirement rules out."
+  d: "A nightly query only finds the overspend after the fact and has no way to block new resources."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+tags:
+  - "budgets"
+  - "actions"
+  - "scp"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

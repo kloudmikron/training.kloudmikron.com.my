@@ -1,0 +1,18 @@
+id: "saa-card-0851"
+deck: "SAA-C03/d4/Amazon DynamoDB"
+bullet: "4.3.s3"
+type: "basic"
+front: "A client's Amazon DynamoDB table has steady traffic with predictable growth, and it wants the lowest cost. Should it use provisioned capacity mode or on-demand capacity mode?"
+back: "Provisioned capacity mode fits steady workloads with predictable growth and reliably forecast capacity. On-demand mode is the default and recommended choice for most other workloads, such as spiky or unknown traffic."
+hint: null
+services:
+  - "Amazon DynamoDB"
+sources:
+  - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
