@@ -12,7 +12,7 @@ sources:
   - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
 compares: []
 alternatives: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"

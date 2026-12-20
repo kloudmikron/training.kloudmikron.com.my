@@ -1,0 +1,38 @@
+id: "saa-d4-0286"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s2"
+services:
+  - "AWS Direct Connect"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company's workload requires AWS Direct Connect connectivity that survives the failure of an entire Direct Connect location, and the company wants the highest service level AWS offers for Direct Connect. Which design meets these requirements?"
+options:
+  - { id: a, text: "Separate connections that terminate on separate devices in more than one location" }
+  - { id: b, text: "Two single connections to multiple locations" }
+  - { id: c, text: "Separate connections that terminate on separate devices in one location" }
+  - { id: d, text: "Four connections in one link aggregation group (LAG) at a single endpoint" }
+correct:
+  - "a"
+explanation: "The maximum resiliency model uses separate connections that terminate on separate devices in more than one location, and it carries the highest Direct Connect SLA, 99.99%."
+whyWrong:
+  b: "Two single connections to multiple locations is the high resiliency model. It also survives a location failure, but its SLA is 99.9%, lower than maximum resiliency."
+  c: "Separate devices in one location is the development and test model, and it does not provide resiliency against location failure."
+  d: "All connections in a LAG terminate at the same Direct Connect endpoint, so a location failure takes the whole group down."
+sources:
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/maximum_resiliency.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/high_resiliency.html"
+  - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/lags.html"
+tags:
+  - "direct-connect"
+  - "resiliency"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

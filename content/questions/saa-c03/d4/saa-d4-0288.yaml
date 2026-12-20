@@ -1,0 +1,36 @@
+id: "saa-d4-0288"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s4"
+services:
+  - "Amazon CloudFront"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company serves static files through Amazon CloudFront from a primary Amazon S3 bucket that is replicated to a bucket in another Region. Viewers only send GET requests. The company wants CloudFront to switch to the second bucket automatically when the primary bucket returns server errors, without changing DNS records. Which solution meets this requirement?"
+options:
+  - { id: a, text: "Configure an origin group with the primary and the secondary bucket" }
+  - { id: b, text: "Turn on Origin Shield for the primary bucket" }
+  - { id: c, text: "Create an invalidation for all paths when errors occur" }
+  - { id: d, text: "Add Amazon Route 53 failover records in front of the distribution" }
+correct:
+  - "a"
+explanation: "With an origin group, CloudFront automatically switches to the secondary origin if the primary is unavailable or returns specified HTTP status codes that indicate a failure, such as 500, 502, 503 and 504."
+whyWrong:
+  b: "Origin Shield is an additional caching layer that reduces origin load, and it does not fail over to another origin."
+  c: "An invalidation removes cached objects and does not change which origin CloudFront uses."
+  d: "Route 53 failover records would change DNS answers, which the company wants to avoid, and CloudFront can fail over by itself."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html"
+tags:
+  - "cloudfront"
+  - "origin-groups"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

@@ -12,7 +12,7 @@ sources:
   - "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
 compares: []
 alternatives: []
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"

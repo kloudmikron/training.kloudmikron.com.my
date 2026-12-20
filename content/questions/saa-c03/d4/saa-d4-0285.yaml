@@ -1,0 +1,39 @@
+id: "saa-d4-0285"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.k7"
+services:
+  - "Amazon Route 53"
+  - "AWS Direct Connect"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company hosts a private hosted zone in Amazon Route 53 that is associated with a VPC. Servers in the company's data center must resolve names in that zone. The data center is connected to the VPC over AWS Direct Connect, and the names must not be published in public Domain Name System (DNS). Which solution meets these requirements?"
+options:
+  - { id: a, text: "Create a Route 53 Resolver inbound endpoint in the VPC and forward the data center's DNS queries for the zone to it" }
+  - { id: b, text: "Create a Route 53 Resolver outbound endpoint and a forwarding rule for the zone" }
+  - { id: c, text: "Create a public hosted zone with the same records" }
+  - { id: d, text: "Associate the private hosted zone with the data center network" }
+correct:
+  - "a"
+explanation: "To get an answer from a private hosted zone, a query must come from an instance in an associated VPC or reach an inbound endpoint. Inbound Resolver endpoints allow DNS queries to your VPC from your on-premises network."
+whyWrong:
+  b: "An outbound endpoint forwards queries from the VPC to another network, which is the opposite direction to what the data center servers need."
+  c: "A public hosted zone publishes the names in public DNS, which the requirement rules out."
+  d: "A private hosted zone is associated with VPCs, not with an on-premises network, so queries from the data center need a Resolver inbound endpoint."
+sources:
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html"
+  - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-inbound-queries.html"
+tags:
+  - "route53"
+  - "resolver"
+  - "hybrid-dns"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

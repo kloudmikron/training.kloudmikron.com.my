@@ -1,0 +1,36 @@
+id: "saa-d4-0287"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.4"
+bullet: "4.4.s4"
+services:
+  - "Amazon CloudFront"
+difficulty: 3
+type: "single"
+caseStudyId: null
+stem: "A company streams subscription video through Amazon CloudFront. Each video is delivered as hundreds of segment files that the player requests by the URLs listed in a playlist. Only paying subscribers may watch, and the company does not want to change the URLs in the playlists. Which solution meets these requirements?"
+options:
+  - { id: a, text: "Use CloudFront signed cookies for subscribers" }
+  - { id: b, text: "Create a CloudFront signed URL for each segment file" }
+  - { id: c, text: "Use an origin access control (OAC) on the S3 origin" }
+  - { id: d, text: "Turn on field-level encryption for the distribution" }
+correct:
+  - "a"
+explanation: "Signed cookies fit when you want to provide access to multiple restricted files, or when you don't want to change your current URLs."
+whyWrong:
+  b: "Signed URLs fit access to individual files and would change every segment URL, which the company does not want."
+  c: "An OAC restricts access to the S3 bucket to CloudFront, and it does not decide which viewers may watch."
+  d: "Field-level encryption protects specific data fields in POST requests, and it does not restrict viewers."
+sources:
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html"
+  - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/field-level-encryption.html"
+tags:
+  - "cloudfront"
+  - "signed-cookies"
+compares: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null
+examGuideVersion: "1.1"

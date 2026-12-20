@@ -16035,6 +16035,55 @@
     "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html"
    ],
    "alternatives": []
+  },
+  {
+   "id": "saa-card-0861",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "type": "basic",
+   "front": "A client has several identical web servers and wants Domain Name System (DNS) to answer with only healthy ones, without adding a load balancer. Should it use multivalue answer routing or simple routing?",
+   "back": "Multivalue answer routing. Amazon Route 53 responds with up to eight healthy records selected at random. Simple routing is for a single resource that performs a given function.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-multivalue.html",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0864",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon VPC"
+   ],
+   "type": "basic",
+   "front": "A client wants to cut data transfer charges on a VPC peering connection between two VPCs in one Region. Should it place the chatty instances in the same Availability Zone or in different Availability Zones?",
+   "back": "In the same Availability Zone. There is no charge for same-AZ data transfer over a peering connection, while data transfer that crosses Availability Zones or Regions is charged.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+   ],
+   "alternatives": []
+  },
+  {
+   "id": "saa-card-0868",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "type": "basic",
+   "front": "A client plans to use Amazon API Gateway API keys to authenticate its partners. Is that appropriate, or should the keys only be paired with usage plans?",
+   "back": "Pair them with usage plans only. AWS says not to use API keys for authentication or authorization; a key holder can reach all the APIs in the plan. A usage plan sets who can access stages and methods.",
+   "hint": null,
+   "sources": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+   ],
+   "alternatives": []
   }
  ]
 }

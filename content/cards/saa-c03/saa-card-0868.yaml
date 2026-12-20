@@ -1,0 +1,18 @@
+id: "saa-card-0868"
+deck: "SAA-C03/d4/Amazon API Gateway"
+bullet: "4.4.s6"
+type: "basic"
+front: "A client plans to use Amazon API Gateway API keys to authenticate its partners. Is that appropriate, or should the keys only be paired with usage plans?"
+back: "Pair them with usage plans only. AWS says not to use API keys for authentication or authorization; a key holder can reach all the APIs in the plan. A usage plan sets who can access stages and methods."
+hint: null
+services:
+  - "Amazon API Gateway"
+sources:
+  - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
