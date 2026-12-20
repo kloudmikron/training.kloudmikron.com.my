@@ -1627,3 +1627,5 @@ Notes:
 - saa-d4-0231: saa-d4-0166's explanation mentions that sc1 is for less frequently accessed workloads; only after answering, so it is not a giveaway.
 - Retired saa-card-0767, 0768, 0770: no reference outside their own files and this log.
 - Checks: content:check, near-copy on questions and on all 29 W2 cards, unit tests. Results are in the commit message.
+
+- Bryan, 2026-12-20: deck labels on 0749, 0760, 0764, 0771 and 0776 set to match their service (metadata only).

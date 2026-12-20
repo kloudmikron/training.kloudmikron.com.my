@@ -1,5 +1,5 @@
 id: "saa-card-0764"
-deck: "SAA-C03/d4/Amazon EBS"
+deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.k7"
 type: "basic"
 front: "A lifecycle rule moves objects out of a storage class before its minimum storage duration ends. Is there a charge or no charge?"

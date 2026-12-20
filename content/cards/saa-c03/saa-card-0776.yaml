@@ -1,5 +1,5 @@
 id: "saa-card-0776"
-deck: "SAA-C03/d3/AWS Wavelength"
+deck: "SAA-C03/d3/AWS Outposts"
 bullet: "3.2.k2"
 type: "basic"
 front: "An AWS Outposts rack at a factory must connect to its parent AWS Region. Through the service link or through a VPC peering connection?"
