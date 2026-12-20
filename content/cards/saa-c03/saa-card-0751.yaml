@@ -1,8 +1,8 @@
 id: "saa-card-0751"
 deck: "SAA-C03/d3/Amazon Quick"
 bullet: "3.5.s4"
-type: "scenario"
-front: "A client wants Quick to search its sales data for unusual values over time and show what drives them. What should it add to the analysis?"
+type: "basic"
+front: "A client wants Quick to find outliers in sales over time and show the key drivers. ML-powered anomaly detection or a plain table?"
 back: "ML-powered anomaly detection. It searches the data for outliers and can analyze contributing fields as key drivers."
 hint: null
 services:
@@ -10,10 +10,7 @@ services:
 sources:
   - "https://docs.aws.amazon.com/quicksight/latest/user/anomaly-detection-function.html"
 compares: []
-alternatives:
-  - answer: "Filters on a table, checked by eye"
-    note: "Simple to set up, but someone must spot the outliers by hand."
-    source: "https://docs.aws.amazon.com/quicksight/latest/user/anomaly-detection-function.html"
+alternatives: []
 status: "draft"
 author: "quill"
 reviewer: null

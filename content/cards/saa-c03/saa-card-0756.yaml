@@ -14,7 +14,7 @@ alternatives:
   - answer: "Shared-throughput consumers"
     note: "Simpler to set up, but all consumers contend for the shard's read throughput."
     source: "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"

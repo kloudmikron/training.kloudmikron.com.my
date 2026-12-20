@@ -4,27 +4,28 @@ domain: "d4"
 task: "4.1"
 bullet: "4.1.k3"
 services:
-  - "AWS Cost Explorer"
+  - "AWS Budgets"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company wants to be alerted automatically when spend in a member account is unusual compared with its normal pattern. The company does not want to set or maintain spending thresholds. Which solution meets these requirements with the LEAST operational overhead?"
+stem: "A company wants a budget to take action by itself when spend goes over the limit: it must apply a policy that blocks creation of new resources. Which solution meets this requirement?"
 options:
-  - { id: a, text: "Create a fixed-amount cost budget for each account" }
-  - { id: b, text: "Query the cost data in Amazon Athena every morning" }
-  - { id: c, text: "Create an AWS Cost Anomaly Detection monitor with an alert subscription" }
-  - { id: d, text: "Check the Cost Explorer charts by hand each day" }
+  - { id: a, text: "Configure an AWS Budgets action that applies an IAM policy or service control policy" }
+  - { id: b, text: "Send the alert to an email list and wait for a reply" }
+  - { id: c, text: "Create a CloudWatch dashboard with the cost metric" }
+  - { id: d, text: "Use Cost Explorer to forecast the spend" }
 correct:
-  - "c"
-explanation: "AWS Cost Anomaly Detection uses machine learning models to detect and alert on anomalous spend patterns. It can monitor specific member accounts, so no fixed thresholds have to be maintained."
+  - "a"
+explanation: "AWS Budgets actions can run automatically or after manual approval. Available actions include applying an IAM policy or a service control policy, or targeting specific EC2 or RDS instances."
 whyWrong:
-  a: "A fixed-amount budget alerts at a threshold that the company must choose and keep up to date."
-  b: "Daily queries mean building and running the analysis, and they do not alert on their own."
-  d: "Looking at charts by hand is manual and depends on someone noticing the change."
+  b: "Email alone takes no action and depends on someone reading and replying."
+  c: "A dashboard displays a metric and does not apply a policy."
+  d: "A forecast shows expected spend, and it cannot apply a policy."
 sources:
-  - "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html"
 tags:
-  - "cost-anomaly-detection"
+  - "budgets"
+  - "actions"
 compares: []
 status: "draft"
 author: "quill"

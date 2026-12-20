@@ -1,0 +1,18 @@
+id: "saa-card-0783"
+deck: "SAA-C03/d4/Amazon EBS"
+bullet: "4.1.s2"
+type: "basic"
+front: "A client's EBS volume is too big and it wants to shrink it with Elastic Volumes. Is that supported, or must it migrate to a smaller volume?"
+back: "Not supported. You can increase a volume's size but not decrease it, so migrate the data to a smaller new volume."
+hint: null
+services:
+  - "Amazon EBS"
+sources:
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

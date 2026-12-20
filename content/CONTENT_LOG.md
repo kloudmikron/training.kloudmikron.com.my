@@ -1629,3 +1629,13 @@ Notes:
 - Checks: content:check, near-copy on questions and on all 29 W2 cards, unit tests. Results are in the commit message.
 
 - Bryan, 2026-12-20: deck labels on 0749, 0760, 0764, 0771 and 0776 set to match their service (metadata only).
+
+## 2026-12-20 - Batch W3 (rework of held W2 items, issue #72)
+
+- Questions rewritten on new points, draft: saa-d4-0226 (Requester Pays logging target), 0227 (Cost Categories), 0228 (Budgets actions), 0229 (EFS Elastic throughput), 0239 (DataSync include filters).
+- Questions retired, no new sourced point found: saa-d4-0233, 0236, 0237.
+- Cards fixed, draft: 0751 (recast basic, unsupported alternative removed), 0763 (recast basic), 0775 (recast basic, AWS Batch Fargate page, deck AWS Batch).
+- Cards retired: 0748, 0753, 0755, 0756, 0757, 0759, 0761, 0765, 0766, 0769, 0772, 0773, 0774, 0777, 0778. I did not find verified new points for them.
+- New cards, draft: 0780 (3.2.s3), 0781 (4.1.k10), 0782 (4.1.k11), 0783 (4.1.s2).
+- Not verified: 0780's note that Standard mode holds the instance to baseline after credits run out; the page text I read was cut off. Verity should check.
+- Checks: content:check 0 errors; near-copy reject 0; one review, saa-d3-0306, not from this batch.

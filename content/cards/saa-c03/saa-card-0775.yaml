@@ -1,14 +1,14 @@
 id: "saa-card-0775"
-deck: "SAA-C03/d3/Amazon EMR"
+deck: "SAA-C03/d3/AWS Batch"
 bullet: "3.2.k1"
 type: "basic"
-front: "A client wants AWS Batch jobs to run without managing any EC2 instances. A Fargate compute environment or an EC2 compute environment?"
-back: "A Fargate compute environment. AWS Batch supports Fargate compute environments, so no instances are managed."
+front: "A client wants AWS Batch jobs to run containers without managing servers or EC2 clusters. A Fargate compute environment or an EC2 compute environment?"
+back: "A Fargate compute environment. Fargate runs containers without managing servers or clusters of EC2 instances."
 hint: null
 services:
   - "AWS Batch"
 sources:
-  - "https://docs.aws.amazon.com/batch/latest/userguide/compute_environments.html"
+  - "https://docs.aws.amazon.com/batch/latest/userguide/fargate.html"
 compares: []
 alternatives: []
 status: "draft"

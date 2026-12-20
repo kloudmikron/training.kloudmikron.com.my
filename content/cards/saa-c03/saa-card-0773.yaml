@@ -14,7 +14,7 @@ alternatives:
   - answer: "Keep the default routing and store the cart on each target"
     note: "Needs no setting, but each target keeps its own carts, so users still lose them when requests move."
     source: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html"
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"

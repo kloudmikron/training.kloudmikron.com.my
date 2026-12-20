@@ -1,0 +1,18 @@
+id: "saa-card-0781"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.k10"
+type: "basic"
+front: "S3 Intelligent-Tiering moves objects not accessed for 90 consecutive days to which tier: Archive Instant Access or Frequent Access?"
+back: "Archive Instant Access. Objects not accessed for a minimum of 90 consecutive days move there automatically."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

@@ -14,7 +14,7 @@ alternatives:
   - answer: "An Amazon EMR cluster on EC2"
     note: "Gives control over the nodes, but the client configures and operates the cluster."
     source: "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html"
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"
