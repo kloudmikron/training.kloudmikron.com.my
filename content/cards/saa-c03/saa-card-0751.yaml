@@ -2,19 +2,18 @@ id: "saa-card-0751"
 deck: "SAA-C03/d3/Amazon Quick"
 bullet: "3.5.s4"
 type: "scenario"
-front: "A client's database sits in a private VPC subnet and has no public access. How can Quick dashboards reach it?"
-back: "Create a VPC connection in Quick. It reaches the data over a private network path that stays off the internet."
+front: "A client wants Quick to search its sales data for unusual values over time and show what drives them. What should it add to the analysis?"
+back: "ML-powered anomaly detection. It searches the data for outliers and can analyze contributing fields as key drivers."
 hint: null
 services:
   - "Amazon Quick"
-  - "Amazon VPC"
 sources:
-  - "https://docs.aws.amazon.com/quicksight/latest/user/vpc-creating-a-connection-in-quicksight.html"
+  - "https://docs.aws.amazon.com/quicksight/latest/user/anomaly-detection-function.html"
 compares: []
 alternatives:
-  - answer: "Connect to the database over the public internet"
-    note: "Needs no VPC connection, but the traffic is not on a private network path."
-    source: "https://docs.aws.amazon.com/quicksight/latest/user/vpc-creating-a-connection-in-quicksight.html"
+  - answer: "Filters on a table, checked by eye"
+    note: "Simple to set up, but someone must spot the outliers by hand."
+    source: "https://docs.aws.amazon.com/quicksight/latest/user/anomaly-detection-function.html"
 status: "draft"
 author: "quill"
 reviewer: null

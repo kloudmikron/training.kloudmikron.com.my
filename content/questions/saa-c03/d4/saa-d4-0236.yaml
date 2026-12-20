@@ -4,28 +4,28 @@ domain: "d4"
 task: "4.1"
 bullet: "4.1.k11"
 services:
+  - "Amazon EC2"
   - "Amazon EBS"
-  - "Amazon EFS"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs one Amazon EC2 instance with a database that needs a dedicated block device. The volume must be in the same Availability Zone as the instance. Which storage type matches these requirements?"
+stem: "A fleet of Amazon EC2 instances processes a pipeline and writes buffers and scratch data that is used only during processing. The data changes frequently and is replicated across the fleet. Which storage is MOST appropriate?"
 options:
   - { id: a, text: "Amazon EFS file system" }
-  - { id: b, text: "Amazon S3 bucket" }
-  - { id: c, text: "Amazon EBS volume" }
-  - { id: d, text: "AWS Storage Gateway tape" }
+  - { id: b, text: "Instance store volumes" }
+  - { id: c, text: "An S3 Glacier storage class" }
+  - { id: d, text: "Amazon EBS Provisioned IOPS SSD volumes with daily snapshots" }
 correct:
-  - "c"
-explanation: "An EBS volume is block storage that attaches to an instance in the same Availability Zone and lives independently of the instance. EFS is file storage and S3 is object storage."
+  - "b"
+explanation: "Instance store provides temporary block-level storage on disks physically attached to the host computer. It is ideal for buffers, caches, scratch data and other temporary content, including data replicated across a fleet."
 whyWrong:
-  a: "EFS is a shared file system, and a database that needs a block device cannot use it as one."
-  b: "S3 is object storage accessed over an API, not a block device."
-  d: "A virtual tape is for backup software, not for a live database volume."
+  a: "EFS is persistent shared file storage, which the temporary data does not need."
+  c: "Glacier classes are for archived data and require a restore before reads."
+  d: "Persistent volumes and daily snapshots add capability and cost that temporary scratch data does not need."
 sources:
-  - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+  - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
 tags:
-  - "ebs"
+  - "instance-store"
   - "storage-types"
 compares: []
 status: "draft"

@@ -4,28 +4,30 @@ domain: "d4"
 task: "4.1"
 bullet: "4.1.k4"
 services:
-  - "Amazon EFS"
+  - "Amazon FSx"
+  - "Amazon S3"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company stores project files on an Amazon EFS file system. Most files are not read after 30 days, but they must stay available through the same mount path. The company wants to reduce storage cost with the LEAST operational overhead. Which solution meets these requirements?"
+stem: "A company runs a two-day high performance computing job on data that is stored in Amazon S3. The job needs a fast shared file system, and the file system is deleted when the job ends. Which solution is MOST appropriate?"
 options:
-  - { id: a, text: "Write a script that moves old files to Amazon S3 and deletes them from the file system" }
-  - { id: b, text: "Configure an EFS lifecycle policy that moves files not accessed for 30 days to the Infrequent Access storage class" }
-  - { id: c, text: "Copy the old files to an Amazon EBS volume each month" }
-  - { id: d, text: "Create a second EFS file system and copy files to it manually" }
+  - { id: a, text: "Amazon FSx for Windows File Server with a Multi-AZ deployment" }
+  - { id: b, text: "A scratch file system in Amazon FSx for Lustre that is linked to the S3 bucket" }
+  - { id: c, text: "One Amazon EBS volume mounted on every node" }
+  - { id: d, text: "An Amazon S3 Glacier vault mounted by the nodes" }
 correct:
   - "b"
-explanation: "EFS lifecycle policies move files to the Infrequent Access (IA) or Archive storage classes based on when they were last accessed. The files stay in the same file system and mount path, with no scripts to maintain."
+explanation: "FSx for Lustre is built for workloads where speed matters, such as HPC, and integrates with S3. Scratch file systems are ideal for temporary storage and shorter-term processing of data."
 whyWrong:
-  a: "A script is more to build and run, and the files would leave the mount path."
-  c: "EBS volumes attach to instances in one Availability Zone and are not a shared file system, and monthly copying is manual."
-  d: "A second file system with manual copies changes the paths and adds ongoing work."
+  a: "FSx for Windows File Server is for Windows workloads that use SMB, not for HPC speed."
+  c: "An EBS volume is block storage in one Availability Zone, not a shared file system for a cluster."
+  d: "A Glacier vault is archive storage and cannot be mounted as a fast shared file system."
 sources:
-  - "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+  - "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
 tags:
-  - "efs"
-  - "lifecycle"
+  - "fsx"
+  - "lustre"
+  - "scratch"
 compares: []
 status: "draft"
 author: "quill"

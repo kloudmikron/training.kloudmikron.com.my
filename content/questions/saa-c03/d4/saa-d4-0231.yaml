@@ -8,24 +8,24 @@ services:
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company runs a database on Amazon EC2 that needs about 6,000 IOPS but only 100 GiB of storage. The company wants the LOWEST cost and wants to pay for performance only as needed. Which EBS volume type should the company use?"
+stem: "A company stores 30 TB of data on Amazon EC2 that is read in large sequential passes only a few times each month. The company wants an HDD-backed EBS volume type that is designed for infrequently accessed data. Which volume type should the company choose?"
 options:
-  - { id: a, text: "Cold HDD (sc1)" }
-  - { id: b, text: "Throughput Optimized HDD (st1)" }
-  - { id: c, text: "General Purpose SSD (gp3) with provisioned IOPS" }
-  - { id: d, text: "General Purpose SSD (gp3) sized to 2,000 GiB" }
+  - { id: a, text: "Throughput Optimized HDD (st1)" }
+  - { id: b, text: "General Purpose SSD (gp3)" }
+  - { id: c, text: "Provisioned IOPS SSD (io2)" }
+  - { id: d, text: "Cold HDD (sc1)" }
 correct:
-  - "c"
-explanation: "A gp3 volume includes a baseline of 3,000 IOPS and lets you provision more IOPS independently of volume size, up to a maximum of 80,000. So a small volume can reach 6,000 IOPS without paying for extra capacity."
+  - "d"
+explanation: "Cold HDD (sc1) volumes are similar to st1 volumes but designed to support infrequently accessed data, with large sequential I/O."
 whyWrong:
-  a: "Cold HDD volumes are for infrequently accessed, throughput-oriented data, not for a database that needs IOPS."
-  b: "Throughput Optimized HDD volumes are for large sequential workloads such as big data and log processing."
-  d: "gp3 performance does not depend on volume size, so buying 2,000 GiB adds capacity cost that the workload does not need."
+  a: "Throughput Optimized HDD targets workloads such as big data, data warehouses and log processing that read data frequently."
+  b: "gp3 is SSD-backed general purpose storage. The workload only needs sequential reads of rarely accessed data, which Cold HDD is designed for."
+  c: "Provisioned IOPS SSD is for I/O-intensive workloads that need sustained IOPS, which this workload does not."
 sources:
-  - "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+  - "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
 tags:
   - "ebs"
-  - "gp3"
+  - "sc1"
 compares: []
 status: "draft"
 author: "quill"

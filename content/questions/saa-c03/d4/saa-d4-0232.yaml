@@ -4,28 +4,29 @@ domain: "d4"
 task: "4.1"
 bullet: "4.1.k7"
 services:
-  - "Amazon EBS"
+  - "Amazon S3"
 difficulty: 2
 type: "single"
 caseStudyId: null
-stem: "A company keeps end-of-project Amazon EBS snapshots for several years. The snapshots are almost never accessed. The company wants to reduce snapshot storage cost. Which solution meets these requirements?"
+stem: "A company turned on versioning for an Amazon S3 bucket. Objects are overwritten often, and noncurrent versions pile up. The company wants to keep the five newest noncurrent versions and delete older noncurrent versions after 365 days, automatically. Which solution meets these requirements?"
 options:
-  - { id: a, text: "Move the snapshots to the EBS Snapshots Archive tier" }
-  - { id: b, text: "Copy the snapshots to another Availability Zone" }
-  - { id: c, text: "Delete every other snapshot in each chain" }
-  - { id: d, text: "Convert the volumes to Provisioned IOPS SSD" }
+  - { id: a, text: "Turn off versioning on the bucket" }
+  - { id: b, text: "Create a lifecycle rule that expires current versions after 365 days" }
+  - { id: c, text: "Create a lifecycle rule with NoncurrentVersionExpiration that sets NewerNoncurrentVersions to 5 and NoncurrentDays to 365" }
+  - { id: d, text: "Run a script each month that deletes old versions" }
 correct:
-  - "a"
-explanation: "EBS Snapshots Archive offers up to 75 percent lower snapshot storage cost for snapshots that you plan to keep for 90 days or longer and rarely need to access. An archived snapshot is converted to a full snapshot."
+  - "c"
+explanation: "A lifecycle NoncurrentVersionExpiration action can retain a number of newer noncurrent versions with NewerNoncurrentVersions. Deletion occurs when both the NoncurrentDays and NewerNoncurrentVersions values are exceeded."
 whyWrong:
-  b: "Snapshots are stored regionally, so copying to another Availability Zone does not apply and adds cost."
-  c: "Deleting snapshots from a chain risks losing data that later snapshots depend on, and it does not use a lower-cost tier."
-  d: "Changing the volume type does not change the cost of snapshots that already exist."
+  a: "Turning off versioning stops new versions but leaves the existing ones, and the company loses version history for later overwrites."
+  b: "This expires current versions, which deletes live data, and does not manage noncurrent versions."
+  d: "A script is manual work that a lifecycle rule does automatically."
 sources:
-  - "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
 tags:
-  - "ebs"
-  - "snapshot-archive"
+  - "s3"
+  - "lifecycle"
+  - "versioning"
 compares: []
 status: "draft"
 author: "quill"

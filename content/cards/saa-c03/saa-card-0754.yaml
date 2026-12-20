@@ -1,15 +1,14 @@
 id: "saa-card-0754"
 deck: "SAA-C03/d3/Amazon EMR"
 bullet: "3.5.s5"
-type: "cloze"
-front: "To keep Hive table definitions after a transient cluster ends, use the {{c1::AWS Glue Data Catalog}} as the Hive metastore."
-back: "The AWS Glue Data Catalog. It is persistent and can be shared by clusters, Athena and other services."
+type: "basic"
+front: "Which Amazon EMR node runs the YARN ResourceManager and tracks the status of jobs: the primary node or a core node?"
+back: "The primary node. It manages the cluster, runs YARN ResourceManager and the HDFS NameNode, and tracks job status."
 hint: null
 services:
   - "Amazon EMR"
-  - "AWS Glue"
 sources:
-  - "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-hive-metastore-glue.html"
+  - "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html"
 compares: []
 alternatives: []
 status: "draft"

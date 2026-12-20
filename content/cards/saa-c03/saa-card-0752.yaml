@@ -2,13 +2,13 @@ id: "saa-card-0752"
 deck: "SAA-C03/d3/Amazon Quick"
 bullet: "3.5.s4"
 type: "basic"
-front: "A client wants dashboards embedded for external customers who have no Quick accounts. Embedding API or 1-click embed code?"
-back: "The embedding API. The 1-click embed code suits internal applications where registered users sign in."
+front: "A client imports data into SPICE in two AWS Regions. Is SPICE capacity shared across Regions or allocated for each Region?"
+back: "Allocated for each Region. Default capacity goes to the home Region, and capacity in each Region is allocated separately."
 hint: null
 services:
   - "Amazon Quick"
 sources:
-  - "https://docs.aws.amazon.com/quicksight/latest/user/embedding-overview.html"
+  - "https://docs.aws.amazon.com/quicksight/latest/user/spice.html"
 compares: []
 alternatives: []
 status: "draft"

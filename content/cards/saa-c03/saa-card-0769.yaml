@@ -1,14 +1,14 @@
 id: "saa-card-0769"
 deck: "SAA-C03/d4/Amazon S3"
 bullet: "4.1.s1"
-type: "cloze"
-front: "To avoid paying for parts of failed multipart uploads, add a lifecycle rule with {{c1::AbortIncompleteMultipartUpload}}."
-back: "AbortIncompleteMultipartUpload. It removes the parts of uploads that are not completed in a set number of days."
+type: "basic"
+front: "A client wants to pause and resume a very large upload to S3. Multipart upload or a single PUT?"
+back: "Multipart upload. Parts upload in parallel and you can pause and resume the upload."
 hint: null
 services:
   - "Amazon S3"
 sources:
-  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
 compares: []
 alternatives: []
 status: "draft"

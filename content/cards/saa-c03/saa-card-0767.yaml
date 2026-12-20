@@ -14,7 +14,7 @@ alternatives:
   - answer: "Expedited retrieval"
     note: "Fastest, but it costs more and is meant for urgent requests."
     source: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
-status: "draft"
+status: "retired"
 author: "quill"
 reviewer: null
 createdAt: "2026-12-20"
