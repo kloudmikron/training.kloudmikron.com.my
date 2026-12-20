@@ -1,0 +1,18 @@
+id: "saa-card-0794"
+deck: "SAA-C03/d4/AWS Transfer Family"
+bullet: "4.1.s7"
+type: "basic"
+front: "A partner's firewall allows only fixed IP addresses to the client's Transfer Family endpoint. Should the client associate Elastic IP addresses with the endpoint, or use its default addresses?"
+back: "Associate Elastic IP addresses. They give clients a fixed address to allow in their firewalls, and the endpoint needs a public subnet or an internet gateway."
+hint: null
+services:
+  - "AWS Transfer Family"
+sources:
+  - "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

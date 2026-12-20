@@ -1,0 +1,18 @@
+id: "saa-card-0816"
+deck: "SAA-C03/d4/Amazon ECS Anywhere"
+bullet: "4.2.k6"
+type: "basic"
+front: "A client plans to put a load balancer in front of tasks on on-premises servers registered with Amazon ECS Anywhere. Is service load balancing supported, or not?"
+back: "Not supported. Amazon ECS Anywhere does not support service load balancing. It also does not support capacity providers or the awsvpc network mode."
+hint: null
+services:
+  - "Amazon ECS Anywhere"
+sources:
+  - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

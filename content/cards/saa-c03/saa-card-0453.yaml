@@ -1,5 +1,5 @@
 id: "saa-card-0453"
-deck: "SAA-C03/d4/AWS Cost Anomaly Detection"
+deck: "SAA-C03/d4/AWS Cost Explorer"
 bullet: "4.2.k1"
 type: "scenario"
 front: "A client wants to be alerted when its spend pattern is unusual, using machine learning that accounts for seasonality, without setting a fixed threshold. Which AWS Cost Management feature fits?"

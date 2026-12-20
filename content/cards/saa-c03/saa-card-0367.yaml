@@ -1,5 +1,5 @@
 id: "saa-card-0367"
-deck: "SAA-C03/d2/Disaster recovery"
+deck: "SAA-C03/d2/Amazon Route 53"
 bullet: "2.2.k4"
 type: "scenario"
 front: "A company wants its workload to run simultaneously in several Regions and serve traffic from all of them. Which disaster recovery strategy is this?"

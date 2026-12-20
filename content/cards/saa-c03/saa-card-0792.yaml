@@ -1,0 +1,18 @@
+id: "saa-card-0792"
+deck: "SAA-C03/d4/AWS DataSync"
+bullet: "4.1.s7"
+type: "basic"
+front: "A client's DataSync task is saturating a link that production traffic also uses. Should it set a bandwidth limit on the task, or add a second agent?"
+back: "Set a bandwidth limit. DataSync lets you limit bandwidth in MiB/s when creating, editing or starting a task, and changes to a running task take effect within 60 seconds."
+hint: null
+services:
+  - "AWS DataSync"
+sources:
+  - "https://docs.aws.amazon.com/datasync/latest/userguide/configure-bandwidth.html"
+compares: []
+alternatives: []
+status: "draft"
+author: "quill"
+reviewer: null
+createdAt: "2026-12-20"
+reviewedAt: null

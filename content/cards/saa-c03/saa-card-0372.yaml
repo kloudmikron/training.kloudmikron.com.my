@@ -1,5 +1,5 @@
 id: "saa-card-0372"
-deck: "SAA-C03/d2/Elastic Load Balancing"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.2.s3"
 type: "scenario"
 front: "Which Application Load Balancer metric reports the time elapsed from when a request leaves the load balancer until the target starts to send response headers?"

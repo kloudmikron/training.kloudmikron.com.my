@@ -1,0 +1,35 @@
+id: "saa-d4-0253"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k2"
+services:
+  - "AWS Budgets"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company wants to be alerted when the share of its eligible usage covered by Savings Plans falls below 80 percent. Which solution meets this requirement?"
+options:
+  - { id: a, text: "An AWS Budgets Savings Plans coverage budget with a threshold of 80 percent" }
+  - { id: b, text: "An AWS Budgets cost budget with a fixed monthly amount" }
+  - { id: c, text: "AWS Cost Explorer saved reports opened every week" }
+  - { id: d, text: "An AWS Budgets usage budget for Amazon EC2 hours" }
+correct:
+  - "a"
+explanation: "AWS Budgets has Savings Plans coverage budgets. You define a coverage threshold and get alerted when the percentage of eligible usage covered by Savings Plans falls below it."
+whyWrong:
+  b: "A cost budget tracks spend in dollars. It does not measure how much usage a Savings Plan covers."
+  c: "Reports must be opened and read by a person, and Cost Explorer does not send alerts."
+  d: "A usage budget tracks the amount of usage, such as hours, and does not measure the share that Savings Plans cover."
+sources:
+  - "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+tags:
+  - "budgets"
+  - "savings-plans"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

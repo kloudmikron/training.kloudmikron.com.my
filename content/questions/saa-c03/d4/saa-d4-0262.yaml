@@ -1,0 +1,35 @@
+id: "saa-d4-0262"
+exam: "SAA-C03"
+domain: "d4"
+task: "4.2"
+bullet: "4.2.k6"
+services:
+  - "AWS Outposts"
+difficulty: 2
+type: "single"
+caseStudyId: null
+stem: "A company runs Amazon EC2 instances on an AWS Outposts rack in its data center. Servers on the company's local network must reach the instances without sending traffic through the AWS Region. Which component enables this?"
+options:
+  - { id: a, text: "The Outposts local gateway" }
+  - { id: b, text: "The Outposts service link" }
+  - { id: c, text: "An internet gateway on the Outpost subnet" }
+  - { id: d, text: "A VPC peering connection to the parent Region" }
+correct:
+  - "a"
+explanation: "The local gateway enables communication between an Outposts rack and the on-premises network. The service link connects the Outpost to its AWS Region."
+whyWrong:
+  b: "The service link is the network route between the Outpost and its AWS Region, not between the rack and local servers."
+  c: "An internet gateway gives internet access and does not provide local network connectivity."
+  d: "Peering connects VPCs, and it does not connect an Outposts rack to the on-premises network."
+sources:
+  - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+tags:
+  - "outposts"
+  - "local-gateway"
+compares: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
+examGuideVersion: "1.1"

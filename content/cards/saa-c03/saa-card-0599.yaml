@@ -1,5 +1,5 @@
 id: saa-card-0599
-deck: "SAA-C03/d2/Elastic Load Balancing"
+deck: "SAA-C03/d2/Elastic Load Balancing (ELB)"
 bullet: "2.2.k8"
 type: cloze
 front: "Behind an Application Load Balancer, an application finds the original client IP address in the {{c1::X-Forwarded-For}} request header."

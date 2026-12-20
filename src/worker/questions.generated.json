@@ -30330,6 +30330,459 @@
    "sources": [
     "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html"
    ]
+  },
+  {
+   "id": "saa-d4-0240",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon RDS"
+   ],
+   "type": "single",
+   "stem": "A company runs an Amazon RDS for PostgreSQL instance with storage autoscaling enabled. Next week it will load a data set that is much larger than the free space on the instance, and the load will write data faster than storage can be added. Which action will MOST reliably prevent the instance from running out of storage during the load?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Raise the maximum storage threshold and rely on autoscaling during the load"
+    },
+    {
+     "id": "b",
+     "text": "Increase the allocated storage manually before the load starts"
+    },
+    {
+     "id": "c",
+     "text": "Turn on Multi-AZ so a standby can take over when storage is full"
+    },
+    {
+     "id": "d",
+     "text": "Create a read replica and run the load against the replica"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "Storage autoscaling cannot completely prevent storage-full situations for large data loads, because storage is added in increments only after free space has stayed low. Increasing the allocated storage before the load gives the instance the space up front.",
+   "whyWrong": {
+    "a": "A higher maximum storage threshold only raises the ceiling. Autoscaling still reacts after free space is low and cannot keep up with a very fast load.",
+    "c": "A Multi-AZ standby holds a copy of the same data and has the same storage size, so it does not add space for the load.",
+    "d": "A read replica is read-only for this purpose and loading data into it does not add space to the source instance."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0241",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon FSx"
+   ],
+   "type": "single",
+   "stem": "A company stored project data on an Amazon FSx for OpenZFS file system with 20 TiB of SSD storage. The project ended and only 2 TiB of data is left. The company wants to stop paying for unused capacity. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Update the file system to a 3 TiB SSD storage capacity"
+    },
+    {
+     "id": "b",
+     "text": "Create a smaller file system and copy the data to it with AWS DataSync"
+    },
+    {
+     "id": "c",
+     "text": "Enable storage autoscaling on the file system to shrink it"
+    },
+    {
+     "id": "d",
+     "text": "Turn on data compression to release the unused capacity"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "explanation": "For FSx for OpenZFS you can only increase the SSD storage capacity of a file system; you cannot decrease it. To pay for less capacity, create a smaller file system and move the data to it, for example with AWS DataSync, which works with Amazon FSx.",
+   "whyWrong": {
+    "a": "A storage capacity update can only increase the capacity of an FSx for OpenZFS file system, so a lower value is rejected.",
+    "c": "The FSx for OpenZFS documentation describes only increasing capacity, and no setting shrinks a file system automatically.",
+    "d": "Compression reduces the space the data uses but does not change the provisioned SSD capacity that is billed."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/managing-storage-capacity.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0245",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "AWS DataSync"
+   ],
+   "type": "single",
+   "stem": "A company has 60 TB of rarely used files on an on-premises SMB file server. It wants to move the files into Amazon S3 so that they are stored directly in the S3 Glacier Deep Archive storage class, with the LEAST operational overhead. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create an AWS DataSync task with an S3 location that uses the S3 Glacier Deep Archive storage class"
+    },
+    {
+     "id": "b",
+     "text": "Use a DataSync task to copy to S3 Standard and run a one-time Lifecycle rule"
+    },
+    {
+     "id": "c",
+     "text": "Create an AWS Transfer Family SFTP server and have users upload the files"
+    },
+    {
+     "id": "d",
+     "text": "Mount the file server on Amazon EC2 and copy with a custom script"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A DataSync S3 location can be set to a destination storage class such as S3 Glacier Deep Archive, so the files land in that class directly. DataSync handles the copy and verification without custom code.",
+   "whyWrong": {
+    "b": "This works only with an extra step and pays Standard storage first. A direct destination class avoids both.",
+    "c": "Transfer Family would need each user or script to upload by SFTP, which adds work and does not set the class by itself.",
+    "d": "A custom script on EC2 means building and operating the copy logic and its error handling."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0248",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.1",
+   "services": [
+    "Amazon EFS"
+   ],
+   "type": "single",
+   "stem": "A company's Amazon EFS file system moves files to the Infrequent Access storage class after 30 days without access. Some old files are suddenly in heavy use again, and the team wants any file that is read again to return to Standard storage so access is fast. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set the lifecycle policy to transition files into Standard on first access"
+    },
+    {
+     "id": "b",
+     "text": "Shorten the transition into Infrequent Access to 7 days"
+    },
+    {
+     "id": "c",
+     "text": "Add a transition into Archive after 90 days"
+    },
+    {
+     "id": "d",
+     "text": "Create a second file system and copy the active files to it"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "EFS lifecycle management has a Transition into Standard policy. Set to On first access, a file in Infrequent Access or Archive moves back to Standard when it is read. By default, accessed files stay in their class.",
+   "whyWrong": {
+    "b": "A shorter transition moves more files to the colder class sooner and does nothing to bring accessed files back.",
+    "c": "The Archive transition moves files to an even colder class, which does not help files that are in use.",
+    "d": "Copying files by hand is extra operational work, and the lifecycle policy can return them automatically."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0252",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "AWS Organizations"
+   ],
+   "type": "single",
+   "stem": "A company wants to show each business unit an internal bill with custom rates and credits, while the actual AWS invoice stays unchanged. The company uses AWS Organizations. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "AWS Billing Conductor"
+    },
+    {
+     "id": "b",
+     "text": "AWS Pricing Calculator"
+    },
+    {
+     "id": "c",
+     "text": "AWS Cost Anomaly Detection"
+    },
+    {
+     "id": "d",
+     "text": "AWS Budgets with a separate budget for each unit"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Billing Conductor supports chargeback and showback with custom pro forma pricing. Billing Conductor configurations do not affect the customer's existing invoices from AWS.",
+   "whyWrong": {
+    "b": "The Pricing Calculator estimates the cost of planned usage. It does not create bills for existing usage.",
+    "c": "Cost Anomaly Detection alerts on unusual spend. It does not produce a custom bill.",
+    "d": "Budgets track spend against thresholds. They do not apply custom rates or credits to produce a bill."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/billingconductor/latest/userguide/what-is-billingconductor.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0253",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "AWS Budgets"
+   ],
+   "type": "single",
+   "stem": "A company wants to be alerted when the share of its eligible usage covered by Savings Plans falls below 80 percent. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An AWS Budgets Savings Plans coverage budget with a threshold of 80 percent"
+    },
+    {
+     "id": "b",
+     "text": "An AWS Budgets cost budget with a fixed monthly amount"
+    },
+    {
+     "id": "c",
+     "text": "AWS Cost Explorer saved reports opened every week"
+    },
+    {
+     "id": "d",
+     "text": "An AWS Budgets usage budget for Amazon EC2 hours"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Budgets has Savings Plans coverage budgets. You define a coverage threshold and get alerted when the percentage of eligible usage covered by Savings Plans falls below it.",
+   "whyWrong": {
+    "b": "A cost budget tracks spend in dollars. It does not measure how much usage a Savings Plan covers.",
+    "c": "Reports must be opened and read by a person, and Cost Explorer does not send alerts.",
+    "d": "A usage budget tracks the amount of usage, such as hours, and does not measure the share that Savings Plans cover."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0254",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "AWS Budgets"
+   ],
+   "type": "single",
+   "stem": "A company's central operations account owns an Amazon SNS topic. A finance team creates a budget in another account and sets that topic as the alert destination, but no notifications arrive. Which change will fix the problem?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Create the SNS topic in the same account as the budget and allow the Budgets service principal to publish"
+    },
+    {
+     "id": "b",
+     "text": "Add the finance account to the SNS topic's subscription filter policy"
+    },
+    {
+     "id": "c",
+     "text": "Turn on cross-account access in the Billing console"
+    },
+    {
+     "id": "d",
+     "text": "Enable server-side encryption on the SNS topic"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "SNS topics used for budget alerts must be in the same account as the budget, and cross-account SNS is not supported. The topic policy must allow the budgets.amazonaws.com principal to publish.",
+   "whyWrong": {
+    "b": "A filter policy applies to subscriptions and does not help a budget publish to a topic in another account.",
+    "c": "There is no such setting. Budgets does not support cross-account SNS topics for alerts.",
+    "d": "Encryption protects messages and does not change which account's topic Budgets can publish to."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-sns-policy.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0258",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company runs a steady production workload in one Availability Zone for the next year. The company needs a billing discount AND the assurance that instance capacity is available in that zone when needed. Which purchasing option meets these requirements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A zonal Reserved Instance"
+    },
+    {
+     "id": "b",
+     "text": "A Regional Reserved Instance"
+    },
+    {
+     "id": "c",
+     "text": "A Compute Savings Plan"
+    },
+    {
+     "id": "d",
+     "text": "Spot Instances"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "A zonal Reserved Instance reserves capacity in the specified Availability Zone and gives a billing discount. Regional Reserved Instances do not reserve capacity.",
+   "whyWrong": {
+    "b": "A Regional Reserved Instance gives a discount with Availability Zone flexibility but does not reserve capacity.",
+    "c": "A Savings Plan is a commitment to an hourly spend. It gives a discount but does not reserve capacity.",
+    "d": "Spot capacity can be interrupted, so it cannot give the assurance of capacity."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0261",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "type": "single",
+   "stem": "A company uses Amazon CloudFront with two origins. It wants code that runs only when a request is not served from the cache, to choose the origin based on a request header, and to run at the edge. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A Lambda@Edge function on the origin request event"
+    },
+    {
+     "id": "b",
+     "text": "A CloudFront Function on the viewer request event"
+    },
+    {
+     "id": "c",
+     "text": "A CloudFront Function on the viewer response event"
+    },
+    {
+     "id": "d",
+     "text": "A Lambda@Edge function on the viewer response event"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The origin request event runs when CloudFront forwards a request to the origin, after a cache miss. Only Lambda@Edge supports origin events. CloudFront Functions support viewer request and viewer response only.",
+   "whyWrong": {
+    "b": "Viewer request code runs for every request, including cache hits, and CloudFront Functions cannot run on origin events.",
+    "c": "Viewer response runs before CloudFront returns the response to the viewer, and CloudFront Functions do not run on origin events.",
+    "d": "A viewer response function runs before CloudFront sends the response to the viewer, so it cannot choose the origin."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0262",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "AWS Outposts"
+   ],
+   "type": "single",
+   "stem": "A company runs Amazon EC2 instances on an AWS Outposts rack in its data center. Servers on the company's local network must reach the instances without sending traffic through the AWS Region. Which component enables this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The Outposts local gateway"
+    },
+    {
+     "id": "b",
+     "text": "The Outposts service link"
+    },
+    {
+     "id": "c",
+     "text": "An internet gateway on the Outpost subnet"
+    },
+    {
+     "id": "d",
+     "text": "A VPC peering connection to the parent Region"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "The local gateway enables communication between an Outposts rack and the on-premises network. The service link connects the Outpost to its AWS Region.",
+   "whyWrong": {
+    "b": "The service link is the network route between the Outpost and its AWS Region, not between the rack and local servers.",
+    "c": "An internet gateway gives internet access and does not provide local network connectivity.",
+    "d": "Peering connects VPCs, and it does not connect an Outposts rack to the on-premises network."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+   ]
+  },
+  {
+   "id": "saa-d4-0263",
+   "exam": "SAA-C03",
+   "domain": "d4",
+   "task": "4.2",
+   "services": [
+    "Amazon EC2"
+   ],
+   "type": "single",
+   "stem": "A company moves a Linux web application to Graviton-based Amazon EC2 instances to improve price performance. The launch fails because the existing x86 AMI cannot be used. What should the company do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use an AMI built for the 64-bit Arm architecture"
+    },
+    {
+     "id": "b",
+     "text": "Enable enhanced networking on the existing AMI"
+    },
+    {
+     "id": "c",
+     "text": "Launch the instance in a cluster placement group"
+    },
+    {
+     "id": "d",
+     "text": "Change the instance to a burstable instance family"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "explanation": "AWS Graviton processors use 64-bit Arm. Instances need an AMI with 64-bit Arm architecture, and Graviton supports only Linux operating systems.",
+   "whyWrong": {
+    "b": "Enhanced networking affects network performance and does not change the CPU architecture of an AMI.",
+    "c": "A placement group affects where instances run and does not make an x86 AMI work on Arm.",
+    "d": "A burstable family does not change the AMI architecture. The AMI must still match the processor architecture."
+   },
+   "sources": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"
+   ]
   }
  ]
 }

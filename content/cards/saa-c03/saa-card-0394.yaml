@@ -1,5 +1,5 @@
 id: "saa-card-0394"
-deck: "SAA-C03/d1/Availability Zones"
+deck: "SAA-C03/d1/AWS Regions"
 bullet: "1.1.k3"
 type: "scenario"
 front: "A client has end users in a large city far from any AWS Region. It needs compute and storage placed close to those users, with as little infrastructure of its own to run as possible. Which AWS infrastructure option fits best?"

@@ -1,0 +1,18 @@
+id: "saa-card-0802"
+deck: "SAA-C03/d4/AWS Organizations"
+bullet: "4.2.k1"
+type: "basic"
+front: "A client's member account wants to activate cost allocation tags for its own costs. Can the member account do this, or only the management account?"
+back: "Only the management account. In an organization, only the management account (or a standalone account) can use the cost allocation tags manager."
+hint: null
+services:
+  - "AWS Organizations"
+sources:
+  - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"

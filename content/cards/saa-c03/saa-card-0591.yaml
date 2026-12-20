@@ -1,5 +1,5 @@
 id: saa-card-0591
-deck: "SAA-C03/d2/Disaster recovery"
+deck: "SAA-C03/d2/AWS Backup"
 bullet: "2.2.k4"
 type: basic
 front: "A client says it can lose at most 15 minutes of data after a disaster and must be running again within one hour. Which of these two figures is the Recovery Point Objective (RPO), and which is the Recovery Time Objective (RTO)?"

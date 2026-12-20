@@ -1665,3 +1665,76 @@ Notes:
 - Checks: content:check, near-copy on questions and on the 7 W3 cards, unit tests. Results are in the commit message.
 
 - Bryan, 2026-12-20: saa-card-0357 deck set to AWS Systems Manager to match its service (metadata only).
+## Batch X (2026-12-20, branch content/batch-x)
+
+Domain 4, topics 4.1.s4 to 4.2.k7 (14). All items are status draft, author quill. Written from AWS documentation only; the dump banks were not opened. 23 questions (saa-d4-0240 to 0264, minus 0249 and 0259) and 33 cards (saa-card-0784 to 0819, minus 0801, 0804 and 0813). Removed before commit: 0249 (near-duplicate of saa-d4-0166), 0259 and cards 0801, 0804, 0813 (topic cap of 5).
+
+New IDs per topic (questions / cards):
+- 4.1.s4: 0240, 0241 / 0784-0786
+- 4.1.s5: 0242 / 0787-0788
+- 4.1.s6: 0243, 0244 / 0789-0791
+- 4.1.s7: 0245, 0246 / 0792-0794
+- 4.1.s8: 0247 / 0795-0796
+- 4.1.s9: 0248 / 0797-0798
+- 4.1.s10: 0250 / 0799-0800
+- 4.2.k1: 0251, 0252 / 0802-0803
+- 4.2.k2: 0253, 0254 / 0805-0807
+- 4.2.k3: 0255, 0256 / 0808-0810
+- 4.2.k4: 0257, 0258 / 0811-0812
+- 4.2.k5: 0260, 0261 / 0814-0815
+- 4.2.k6: 0262 / 0816-0817
+- 4.2.k7: 0263, 0264 / 0818-0819
+
+Not raised to 5: several topics have fewer than 5 new questions or cards because I found no further new point that a fetched AWS page supports. Pages for AWS Backup lifecycle, EFS storage classes, Cost Categories, Free Tier alerts, DataSync task schedule and Transfer Family server creation came back empty, so no claim rests on them. The coverage targets were not changed.
+
+Notes:
+- saa-d4-0247 gets a near-copy review score of 0.39 (reject is 0.42). Verity should look at it.
+- Checks: content:check 0 errors, near-copy 0 rejected (2 review), npm test 198 passed.
+
+## Batch X review (issue #72) - Verity, 2026-12-20
+
+Second check per spec 7.4 step 3. All 49 cited AWS pages were fetched (HTTP 200), and each item's claims were checked against them. Duplicates and giveaways were checked against the published bank only, with the same rule as the Batch U, V, W2 and W3 reviews.
+
+Published (31), reviewer verity:
+- Questions (11): saa-d4-0240, 0241, 0245, 0248, 0252, 0253, 0254, 0258, 0261, 0262, 0263.
+- Cards (20): saa-card-0784, 0786, 0787, 0788, 0791, 0793, 0797, 0802, 0803, 0805, 0807, 0809, 0810, 0811, 0812, 0814, 0815, 0816, 0817, 0818.
+
+Held as draft, near-copy (1). Fix: too close to legacy item, rewrite from scratch.
+- saa-d4-0247: near-copy review score 0.39 (review band 0.35, reject 0.42). Held like saa-d3-0306 (0.38).
+
+Held as draft, item problem (1). Fix: rewrite.
+- saa-d4-0257: the stem says the company bought 3-year Reserved Instances but not which offering class. Options a and b differ only by class (Standard or Convertible), so the answer depends on a fact the stem does not give. Also, whyWrong c ("Reserved Instances are not exchangeable for Savings Plans") is not stated on either cited page. The marketplace claim itself is supported: "Only Amazon EC2 Standard regional and zonal Reserved Instances can be sold in the Reserved Instance Marketplace."
+
+Held as draft, duplicate or giveaway (23). Each is supported by its source but teaches the same point as a published item, or would decide a published question. Fix: retire, or rewrite on another point.
+- saa-d4-0242: duplicates saa-d4-0232 (NoncurrentVersionExpiration with newer noncurrent versions to retain plus noncurrent days).
+- saa-d4-0243: duplicates saa-d1-0178, saa-d2-0171 and saa-card-0116 (AWS Backup Vault Lock in compliance mode).
+- saa-d4-0244: duplicates saa-d1-0227 (AWS Backup continuous backups for S3 point-in-time restore).
+- saa-d4-0246: duplicates saa-d3-0117 (DataSync VPC service endpoint keeps the transfer off the public internet over Direct Connect).
+- saa-d4-0250: duplicates saa-card-0241 and saa-d4-0102 (gp3 sets IOPS apart from size; gp2 would need oversizing).
+- saa-d4-0251: duplicates saa-d4-0002, saa-d4-0194, saa-card-0433 and saa-card-0472 (activate the tag key as a cost allocation tag).
+- saa-d4-0255: duplicates saa-d1-0123 and saa-card-0245 (match zones across accounts by AZ ID).
+- saa-d4-0256: duplicates saa-card-0641 (opt in to a Local Zone before use).
+- saa-d4-0260: duplicates saa-card-0552 (request body and external API call need Lambda@Edge).
+- saa-d4-0264: duplicates saa-d3-0236 (replicating NoSQL database with high random I/O on storage optimized instances).
+- saa-card-0785: decides saa-d3-0175 (Aurora storage grows automatically).
+- saa-card-0789: decides saa-d4-0140 (Expedited retrieval in minutes from Glacier Flexible Retrieval).
+- saa-card-0790: decides saa-d4-0235 (Bulk is the lowest-cost retrieval when time is not urgent).
+- saa-card-0792: duplicates saa-d3-0325 (DataSync task bandwidth limit).
+- saa-card-0794: decides saa-d2-0220 (Elastic IP addresses on an internet-facing Transfer Family VPC endpoint for fixed partner firewall rules).
+- saa-card-0795: decides saa-d4-0126 (Intelligent-Tiering for unknown access with no retrieval fees).
+- saa-card-0796: duplicates saa-card-0093 (One Zone-IA is not resilient to the loss of its Availability Zone).
+- saa-card-0798: duplicates saa-card-0437 and saa-d4-0105 (Data Lifecycle Manager automates snapshot creation, retention and deletion).
+- saa-card-0799: decides saa-d4-0231 (Cold HDD sc1 for infrequently accessed data).
+- saa-card-0800: decides saa-d4-0102 (gp3 steady baseline with no burst credits).
+- saa-card-0806: duplicates saa-card-0344 and saa-card-0473 (Cost Explorer 18-month forecast).
+- saa-card-0808: decides saa-d1-0131 (Regions launched after March 20, 2019 are disabled by default).
+- saa-card-0819: duplicates saa-card-0628 (instance store data is lost on stop).
+
+Notes:
+- saa-d4-0250: the general purpose SSD page now also documents gp3a volumes. No option uses gp3a, so this does not change the answer.
+- saa-d4-0258: whyWrong c (a Savings Plan does not reserve capacity) is correct AWS behaviour but is not stated on the cited reserved-instances-scope page. Published; consider adding a Savings Plans source.
+- saa-card-0799: the hdd-vols page says "The lowest-cost HDD designed for less frequently accessed workloads", not the card's exact wording. Held for the duplicate reason above.
+- Deck labels: all 33 Batch X cards' decks match their services field.
+- Checks: source pages, duplicates against the published bank, near-copy on questions and on the 33 cards, deck vs services, content:check, unit tests. Results are in the commit message.
+
+- Verity, 2026-12-20: deck labels of 14 older published cards set to SAA-C03/<domain>/<first service> so each deck matches its services field (metadata only, domain unchanged): saa-card-0017, 0368, 0372, 0595, 0599 (Elastic Load Balancing (ELB)); 0367 (Amazon Route 53); 0394 (AWS Regions); 0432 (Amazon Aurora); 0446 (Amazon Kinesis); 0453 (AWS Cost Explorer); 0585 (Amazon S3); 0591, 0619 (AWS Backup); 0641 (Amazon EC2). With saa-card-0357 fixed on main, no published card now has a deck outside its services field.

@@ -1,0 +1,18 @@
+id: "saa-card-0787"
+deck: "SAA-C03/d4/Amazon S3"
+bullet: "4.1.s5"
+type: "basic"
+front: "A client's S3 Lifecycle rule moves objects to S3 Glacier Deep Archive. Can a later Lifecycle rule move them back to S3 Standard, or is the transition one way?"
+back: "One way. The transition of objects to S3 Glacier Deep Archive can go only one way, so Lifecycle cannot move them back to a warmer class."
+hint: null
+services:
+  - "Amazon S3"
+sources:
+  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+compares: []
+alternatives: []
+status: "published"
+author: "quill"
+reviewer: "verity"
+createdAt: "2026-12-20"
+reviewedAt: "2026-12-20"
