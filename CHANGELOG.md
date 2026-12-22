@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### 2026-12-23 · Bot standing instructions in `agents/`
+- Added `agents/` with the standing instructions of the three km-training-center bots (Bryan, Quill, Verity), with personal details and local paths removed.
+
 ### 2026-12-20 · Sign-in runs on Better Auth (decision 0027, supersedes 0007)
 - Email-code sign-in now uses Better Auth with its email-code plugin. Screens, codes, limits and cookie rules stay the same.
 - New additive migration `0005_better_auth.sql` (new user columns and `ba_session`, `ba_account`, `ba_verification` tables). Not yet applied in production.
